@@ -15,6 +15,6 @@
   "voice_speed": 1.05,
   "pad": 0.15,
   "lead": 0.35,
-  "sub_cy": 850,
+  "sub_cy": 975,
   "sfx": {"rain": true, "engine": [0, 3], "brake": 1, "knock": 5, "subbass": 6}
 }
