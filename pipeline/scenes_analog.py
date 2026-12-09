@@ -97,7 +97,7 @@ SCENES = {"cam_hall": cam_hall, "cam_hall_figure": lambda lt, T: cam_hall(lt, T,
 
 
 # ----------------------------------------------------------------------------- filtro analog horror (VHS / camara)
-def analog(img, T, lt, idx, scare_idx, tstamp=None):
+def analog(img, T, lt, idx, scare_idx, tstamp=None, label="REC"):
     from PIL import ImageDraw, ImageFont
     a = np.asarray(img).astype(np.float32)
     Hh, Ww = a.shape[:2]
@@ -134,9 +134,124 @@ def analog(img, T, lt, idx, scare_idx, tstamp=None):
         f = ImageFont.load_default()
     sec = int(T)
     ts = tstamp or f"03:07:{sec % 60:02d}"
-    if int(T * 2) % 2 == 0:
-        d.ellipse([34, 52, 52, 70], fill=(235, 30, 30))
-    d.text((62, 46), "REC", font=f, fill=(235, 235, 235))
+    if label == "REC":
+        if int(T * 2) % 2 == 0:
+            d.ellipse([34, 52, 52, 70], fill=(235, 30, 30))
+        d.text((62, 46), "REC", font=f, fill=(235, 235, 235))
+    else:
+        d.text((34, 46), label, font=f, fill=(235, 235, 235))
     d.text((Ww - 210, 46), ts, font=f, fill=(235, 235, 235))
     d.text((34, 90), "SP 0:" + f"{sec // 60:02d}:{sec % 60:02d}", font=f, fill=(200, 200, 200))
     return out
+
+
+# ----------------------------------------------------------------------------- episodio "La cinta que no se pausa"
+def _fig(x, y, s, op=1.0):
+    return (f'<g transform="translate({x} {y}) scale({s})" opacity="{op}"><ellipse cx="0" cy="-196" rx="21" ry="27" fill="#020202"/>'
+            '<path d="M-30 -170 C-52 -120 -58 -30 -40 90 L-18 90 L-8 10 L8 10 L18 90 L40 90 C58 -30 52 -120 30 -170 Z" fill="#020202"/>'
+            '<path d="M-34 -150 C-70 -80 -74 0 -64 70" stroke="#020202" stroke-width="12" fill="none" stroke-linecap="round"/>'
+            '<path d="M34 -150 C70 -80 74 0 64 70" stroke="#020202" stroke-width="12" fill="none" stroke-linecap="round"/></g>')
+
+
+def _living_svg(T, stage):
+    s = '<rect width="720" height="1280" fill="#1a1d18"/>'
+    for i in range(0, 720, 36):
+        s += f'<rect x="{i}" y="0" width="18" height="930" fill="#20241d"/>'
+    s += ('<polygon points="0,930 720,930 720,1280 0,1280" fill="#15160f"/><rect x="0" y="925" width="720" height="10" fill="#0c0d09"/>'
+          '<ellipse cx="380" cy="1090" rx="300" ry="70" fill="#2a1b16" opacity=".8"/>')
+    # reloj de pared clavado en 2:47
+    cx, cy = 360, 300
+    s += f'<circle cx="{cx}" cy="{cy}" r="74" fill="#d8d2b8" stroke="#2a1d10" stroke-width="10"/>'
+    for k in range(12):
+        ang = math.radians(k * 30)
+        s += f'<line x1="{cx + 60 * math.sin(ang):.1f}" y1="{cy - 60 * math.cos(ang):.1f}" x2="{cx + 68 * math.sin(ang):.1f}" y2="{cy - 68 * math.cos(ang):.1f}" stroke="#222" stroke-width="3"/>'
+    for ang, L, w in ((83.5, 38, 6), (282, 56, 4)):
+        r = math.radians(ang)
+        s += f'<line x1="{cx}" y1="{cy}" x2="{cx + L * math.sin(r):.1f}" y2="{cy - L * math.cos(r):.1f}" stroke="#111" stroke-width="{w}" stroke-linecap="round"/>'
+    # sillon verde
+    s += ('<path d="M40 800 C40 720 100 690 170 700 L430 700 C500 690 560 720 560 800 L560 1010 L40 1010 Z" fill="#23402c"/>'
+          '<rect x="70" y="860" width="460" height="130" rx="30" fill="#2c5237"/><path d="M60 720 C60 700 120 690 180 700" stroke="#3a6b48" stroke-width="5" fill="none"/>'
+          '<rect x="20" y="780" width="70" height="230" rx="30" fill="#1d3624"/><rect x="510" y="780" width="70" height="230" rx="30" fill="#1d3624"/>')
+    # velador y cuadro
+    s += '<rect x="610" y="820" width="90" height="110" fill="#2b1d12"/><rect x="630" y="760" width="50" height="60" rx="8" fill="#3a3020"/>'
+    s += '<rect x="560" y="180" width="110" height="150" fill="#13140f" stroke="#2b1d12" stroke-width="8"/><rect x="580" y="200" width="70" height="110" fill="#2b3128"/>'
+    return s
+
+
+def crt_living(lt, T, stage=0, osd=None):
+    a = vgrad_np((8, 10, 8), (20, 22, 18))
+    a = over(a, svg(_living_svg(T, stage), W, H))
+    f = ""
+    if stage == 1: f = _fig(655, 960, 0.55, 0.9)
+    elif stage == 2: f = _fig(520, 1000, 0.85)
+    elif stage == 3: f = _fig(360, 1060, 1.5)
+    elif stage == 4: f = ('<path d="M90 330 C60 600 40 1000 70 1280 L650 1280 C680 1000 660 600 630 330 Z" fill="#010101"/>'
+                          '<path d="M90 380 C0 520 0 700 40 900" stroke="#010101" stroke-width="40" fill="none" stroke-linecap="round"/>')
+    if f: a = over(a, svg(f, W, H))
+    glow(a, 360, 300, 300, (160, 190, 150), 0.12)
+    fog(a, T, 880, 1240, (40, 46, 40), 0.15, 4)
+    img = _fin(a)
+    if osd:
+        from PIL import ImageDraw, ImageFont
+        d = ImageDraw.Draw(img)
+        try: ft = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf", 44)
+        except Exception: ft = ImageFont.load_default()
+        if int(T * 3) % 4 != 3: d.text((40, 1130), osd, font=ft, fill=(90, 255, 120))
+    return img
+
+
+def tv_reflection(lt, T):
+    """Pantalla de CRT apagada: se refleja el living y alguien parado detras del sillon."""
+    a = vgrad_np((3, 4, 5), (9, 11, 12))
+    r = '<g opacity=".55">' + _living_svg(T, 0).replace('width="720" height="1280" fill="#1a1d18"', 'width="720" height="1280" fill="#0c0e0b"') + '</g>'
+    ref = svg(r, W, H)
+    a = over(a, ref, 0, 0, 0.35)
+    a = over(a, svg(_fig(470, 900, 0.95, 0.95), W, H), 0, 0, 0.9)
+    e = max(0.0, 1.0 - lt / 0.7)
+    if e > 0: glow(a, 360, 640, 90 + 400 * (1 - e), (230, 240, 255), 0.9 * e, 1.0, 1.0)
+    fr = '<rect width="720" height="1280" fill="none" stroke="#050607" stroke-width="90"/><rect x="40" y="40" width="640" height="1200" rx="90" fill="none" stroke="#020303" stroke-width="40"/>'
+    a = over(a, svg(fr, W, H))
+    return _fin(a)
+
+
+def vhs_stall(lt, T):
+    """Puesto de feria con cajon de VHS usados y una mano que saca una cinta con etiqueta."""
+    a = vgrad_np((12, 12, 14), (30, 28, 24))
+    s = '<rect x="0" y="780" width="720" height="500" fill="#1d1a14"/><rect x="0" y="770" width="720" height="16" fill="#3a3326"/>'
+    for i in range(9):
+        x = 40 + i * 74
+        s += f'<rect x="{x}" y="{560 + (i % 3) * 18}" width="62" height="230" fill="#0d0d10" stroke="#2a2a30" stroke-width="3"/><rect x="{x + 8}" y="{600 + (i % 3) * 18}" width="46" height="90" fill="{["#c9c3a8", "#b9b090", "#d3cdb5"][i % 3]}"/>'
+    # cinta sacada con etiqueta a mano
+    s += ('<g transform="rotate(-8 360 420)"><rect x="170" y="270" width="380" height="210" rx="10" fill="#08080a" stroke="#2a2a30" stroke-width="6"/>'
+          '<rect x="215" y="300" width="290" height="70" fill="#e6dfc4"/>'
+          '<text x="360" y="352" font-family="DejaVu Sans" font-weight="bold" font-style="italic" font-size="44" fill="#1d2a6b" text-anchor="middle">NO PAUSAR</text>'
+          '<circle cx="270" cy="425" r="30" fill="#1a1a1e"/><circle cx="450" cy="425" r="30" fill="#1a1a1e"/></g>'
+          '<path d="M120 640 C170 520 250 470 330 480 L330 520 C270 530 210 580 190 700 Z" fill="#c7a487"/>'
+          '<path d="M600 640 C550 520 470 470 400 480 L400 520 C450 530 510 580 540 700 Z" fill="#b89478"/>')
+    a = over(a, svg(s, W, H))
+    glow(a, 360, 420, 520, (255, 245, 220), 0.35, 1.0, 0.8)
+    return _fin(a)
+
+
+def play_black(lt, T):
+    a = np.zeros((H, W, 3), np.float32) + 3
+    e = min(1.0, max(0.0, (lt - 0.8) / 1.2))
+    glow(a, 360, 700, 280, (70, 90, 130), 0.30 * e, 1.0, 1.0)
+    face = ('<ellipse cx="360" cy="700" rx="150" ry="205" fill="#0a0d14"/><circle cx="305" cy="660" r="16" fill="#02030a"/><circle cx="415" cy="660" r="16" fill="#02030a"/>'
+            '<path d="M300 780 C340 810 380 810 420 780" stroke="#02030a" stroke-width="8" fill="none"/>')
+    a = over(a, svg(face, W, H), 0, 0, 0.55 * e)
+    img = _fin(a)
+    from PIL import ImageDraw, ImageFont
+    d = ImageDraw.Draw(img)
+    try: ft = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf", 48)
+    except Exception: ft = ImageFont.load_default()
+    if lt < 1.0: d.text((50, 1100), "PLAY ▶", font=ft, fill=(90, 255, 120))
+    return img
+
+
+SCENES.update({
+    "vhs_stall": vhs_stall, "tv_reflection": tv_reflection, "play_black": play_black,
+    "crt_living0": lambda lt, T: crt_living(lt, T, 0), "crt_living1": lambda lt, T: crt_living(lt, T, 1, "PAUSA"),
+    "crt_living2": lambda lt, T: crt_living(lt, T, 2, "PAUSA" if int(T * 2) % 2 else None),
+    "crt_living3": lambda lt, T: crt_living(lt, T, 3, "PAUSA"), "crt_living4": lambda lt, T: crt_living(lt, T, 4, "PAUSA"),
+})

@@ -269,7 +269,7 @@ def render_frame(f):
     img = post(img, T, lt, scene, idx)
     if STORY.get('style') == 'analog':
         from scenes_analog import analog
-        img = analog(img, T, lt, idx, SCARE)
+        img = analog(img, T, lt, idx, SCARE, STORY.get('osd_time'), STORY.get('osd_label', 'REC'))
     # cut transition: quick glitch + flash
     if lt < 0.2 and idx > 0:
         img = glitch(img, 14 * (1 - lt / 0.2))
