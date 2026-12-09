@@ -15,7 +15,7 @@ Canal de YouTube Shorts de terror en español. Un video por día. **Próximo epi
 2. `N=$(python3 pipeline/next_episode.py)`; escribir `pipeline/stories/${N}_titulo.json` (formato abajo).
 3. Renderizar: `python3 -I pipeline/make_video.py pipeline/stories/${N}_titulo.json videos/${N}_titulo.mp4 /tmp/work` (1080x1920, 30 fps, ~5 min con 4 núcleos; correr en segundo plano y esperar).
 4. Verificar con `ffprobe` (1080x1920, 30 fps, 30–45 s, <50 MB) y mirar fotogramas de inicio, giro y final. Revisar que los subtítulos estén abajo y el asiento/escena coincidan con la narración.
-5. Commit y push a `main`. Subir con Windsor `upload_video` (cuenta 172166): privado + `publish_at`, `made_for_kids` falso, categoría 24, descripción con aviso de IA ("Contenido hecho con ayuda de inteligencia artificial").
+5. Commit y push a `main`. Subir con Windsor `upload_video` (cuenta 172166): privado + `publish_at` a las **21:00 hora Argentina (00:00 UTC)**, horario recomendado para terror (probar otros horarios solo si `learnings.md` lo justifica), `made_for_kids` falso, categoría 24, descripción con aviso de IA ("Contenido hecho con ayuda de inteligencia artificial").
 6. Registrar en `videos.md` (id de YouTube, título, gancho, fecha), actualizar la línea "Próximo episodio" de este archivo y hacer push.
 
 ## Formato de la historia (JSON)
