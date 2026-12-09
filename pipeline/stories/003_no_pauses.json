@@ -1,20 +1,33 @@
 {
   "title": "La cinta que no se pausa | NO PAUSES",
-  "hook": ["NO", "PAUSES"],
-  "lines": [
-    "Compré un VHS en San Telmo. En la etiqueta, a mano: no pausar.",
-    "Tres horas de un living vacío. Sillón verde. Reloj parado en las dos cuarenta y siete.",
-    "Lo pausé. En la imagen congelada había un hombre en el rincón.",
-    "Play: el rincón vacío. Pausa: el hombre, dos pasos más cerca.",
-    "Pausa: en el medio del living. Pausa: su cara ya no entra en la pantalla.",
-    "Saqué la cinta, apagué la tele. En el vidrio negro, él seguía ahí: atrás de mi sillón. El verde.",
-    "No me di vuelta. Play. Y vos, que también mirás una pantalla:"
+  "hook": [
+    "NO",
+    "PAUSES"
   ],
-  "scenes": ["vhs_stall", "crt_living0", "crt_living1", "crt_living2", "crt_living4", "tv_reflection", "play_black"],
+  "lines": [
+    "Compré un VHS en San Telmo, en una caja de cosas de una casa que nadie quería. En la etiqueta, a mano: no pausar.",
+    "Tres horas de un living vacío. Un sillón verde. Un reloj parado en las dos cuarenta y siete. Y nadie en toda la cinta.",
+    "Me dio curiosidad y lo pausé. En la imagen congelada, había un hombre parado en el rincón.",
+    "Play: el rincón vacío. Pausa: el hombre, dos pasos más cerca. Play. Pausa. Cada vez más cerca del sillón.",
+    "La última pausa: en el medio del living. Y en la siguiente, su cara ya no entraba en la pantalla.",
+    "Saqué la cinta, apagué la tele. En el vidrio negro, un reflejo: él, atrás de mi sillón. El verde. El mío.",
+    "No me di vuelta. Apreté play. Y ahora te toca a vos, que también mirás una pantalla: recordá la regla:"
+  ],
+  "scenes": [
+    "vhs_stall",
+    "crt_living0",
+    "crt_living1",
+    "crt_living2",
+    "crt_living4",
+    "tv_reflection",
+    "play_black"
+  ],
   "scare_line": 5,
   "style": "analog",
   "osd_label": "PLAY ▶",
   "osd_time": "2:47",
   "pad": 0.25,
-  "sfx": {"subbass": 5}
+  "sfx": {
+    "subbass": 5
+  }
 }

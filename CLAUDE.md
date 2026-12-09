@@ -3,6 +3,7 @@
 Canal de YouTube Shorts de terror en español. Un video por día. **Próximo episodio: 004 (pero 003 está renderizado y PENDIENTE de subir: subirlo primero)** (el número se calcula con `python3 pipeline/next_episode.py`; actualizar esta línea y `videos.md` después de cada publicación).
 
 ## Reglas (no negociables)
+0. **DURACIÓN MÍNIMA 35 s** (ideal 36-42 s, ~115-135 palabras en 7 líneas). Las historias demasiado cortas no gustan. Si el render da menos de 35 s, alargar las líneas o subir `pad` hasta llegar.
 1. **No repetir historias.** Antes de escribir, leer todos los archivos de `pipeline/stories/` y la tabla de `videos.md`. Tema, escenario, personaje y tipo de miedo deben ser distintos de los anteriores. Aplicar lo aprendido en `learnings.md`.
 2. **Voz acelerada (+12%).** El valor por defecto ya es `voice_speed = 1.03` (0,92 × 1,12) y `pad = 0.15`. Se puede subir hasta 1,05, nunca bajar. Voz Kokoro `em_alex`. Si Kokoro no está instalado el render se detiene: correr `bash pipeline/setup.sh`. Nunca publicar con la voz robótica (espeak).
 3. **Subtítulos en la zona segura inferior.** Valor por defecto `sub_cy = 975` (~450 px del borde inferior en 1080x1920). No subirlos ni taparlos con otros textos.
@@ -16,7 +17,7 @@ Canal de YouTube Shorts de terror en español. Un video por día. **Próximo epi
 1. `bash pipeline/setup.sh` (una vez por contenedor; instala Kokoro, cairosvg y la fuente).
 2. `N=$(python3 pipeline/next_episode.py)`; escribir `pipeline/stories/${N}_titulo.json` (formato abajo).
 3. Renderizar: `python3 -I pipeline/make_video.py pipeline/stories/${N}_titulo.json videos/${N}_titulo.mp4 /tmp/work` (1080x1920, 30 fps, ~5 min con 4 núcleos; correr en segundo plano y esperar).
-4. Verificar con `ffprobe` (1080x1920, 30 fps, 30–45 s, <50 MB) y mirar fotogramas de inicio, giro y final. Revisar que los subtítulos estén abajo y el asiento/escena coincidan con la narración.
+4. Verificar con `ffprobe` (1080x1920, 30 fps, 35–45 s, <50 MB) y mirar fotogramas de inicio, giro y final. Revisar que los subtítulos estén abajo y el asiento/escena coincidan con la narración.
 5. Commit y push a `main`. Subir con Windsor `upload_video` (cuenta 172166): privado + `publish_at` a las **21:00 hora Argentina (00:00 UTC)**, horario recomendado para terror (probar otros horarios solo si `learnings.md` lo justifica), `made_for_kids` falso, categoría 24, descripción con aviso de IA ("Contenido hecho con ayuda de inteligencia artificial").
 6. Registrar en `videos.md` (id de YouTube, título, gancho, fecha), actualizar la línea "Próximo episodio" de este archivo y hacer push.
 
@@ -24,7 +25,7 @@ Canal de YouTube Shorts de terror en español. Un video por día. **Próximo epi
 ```json
 {
   "title": "...", "hook": ["NO", "FRENES"],
-  "lines": ["7 líneas, 30–45 s en total"],
+  "lines": ["7 líneas, 35–45 s en total"],
   "scenes": ["una escena por línea, de scenes_svg/scenes_v3"],
   "scare_line": 4,
   "sfx": {"rain": true, "engine": [0, 3], "brake": 1, "knock": 5, "subbass": 6}
