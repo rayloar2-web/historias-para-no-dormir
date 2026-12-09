@@ -91,10 +91,13 @@ def mirror(lt, T):
     sway = 6 * math.sin(T * 1.3)
     lag = 14 * math.sin(T * 1.3 - 0.9)
     cx = 360 + sway
-    d.rectangle([cx - 95, 560, cx + 95, 898], fill=(18, 20, 26, 255))
-    d.ellipse([cx - 62, 330, cx + 62, 480], fill=(190, 160, 150, 255))
-    d.rectangle([cx - 14, 480, cx + 14, 560], fill=(190, 160, 150, 255))
-    d.ellipse([cx - 62, 320, cx + 62, 400], fill=(20, 16, 14, 255))
+    d.rectangle([cx - 95, 560, cx + 95, 898], fill=(120, 132, 150, 255))
+    d.rectangle([cx - 95, 760, cx + 95, 898], fill=(70, 84, 104, 255))
+    d.rectangle([cx - 78, 340, cx - 40, 700], fill=(14, 12, 14, 255))
+    d.rectangle([cx + 40, 340, cx + 78, 700], fill=(14, 12, 14, 255))
+    d.ellipse([cx - 62, 330, cx + 62, 480], fill=(214, 206, 206, 255))
+    d.rectangle([cx - 14, 480, cx + 14, 560], fill=(214, 206, 206, 255))
+    d.ellipse([cx - 70, 318, cx + 70, 410], fill=(14, 12, 14, 255))
     wrong = lt > 2.0
     ec = (255, 50, 50, 255) if wrong else (20, 20, 20, 255)
     for ex in (-26, 26):
