@@ -15,6 +15,8 @@ import sys, json
 from scenes_base import *
 from scenes_base import draw_scene as _base_draw
 from scenes_extra import EXTRA, EXTRA_BG
+from scenes_v3 import V3
+EXTRA.update(V3)
 BG.update(EXTRA_BG)
 def draw_scene(name, lt, T):
     return EXTRA[name](lt, T) if name in EXTRA else _base_draw(name, lt, T)
