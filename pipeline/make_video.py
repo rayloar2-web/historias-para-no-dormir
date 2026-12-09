@@ -151,10 +151,10 @@ def wr(path, x):
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
         w.writeframes((x * 32767).astype("<i2").tobytes())
 wr("voice_raw.wav", voice * 0.95); wr("music.wav", music * 0.9)
-VF = ("[0]highpass=f=90,lowpass=f=9000,acompressor=threshold=0.05:ratio=3,aecho=0.8:0.7:90:0.18,volume=1.4[v];" if KOKORO else "[0]highpass=f=140,lowpass=f=5200,acompressor=threshold=0.05:ratio=4,aecho=0.8:0.6:70|140:0.28|0.14,volume=1.5[v];")
+VF = ("[0]highpass=f=90,lowpass=f=9000,acompressor=threshold=0.05:ratio=3,aecho=0.8:0.7:90:0.18,volume=%s[v];" % STORY.get("voice_gain", 1.7 if STORY.get("style") == "analog" else 1.4) if KOKORO else "[0]highpass=f=140,lowpass=f=5200,acompressor=threshold=0.05:ratio=4,aecho=0.8:0.6:70|140:0.28|0.14,volume=1.5[v];")
 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", "voice_raw.wav", "-i", "music.wav", "-filter_complex",
                 VF +
-                "[1]volume=1.0[m];[v][m]amix=inputs=2:normalize=0,afade=t=out:st=%.2f:d=0.4,alimiter=limit=0.95[a]" % (TOTAL - 0.4),
+                "[1]volume=%.2f[m];[v][m]amix=inputs=2:normalize=0,afade=t=out:st=%.2f:d=0.4,alimiter=limit=0.95[a]" % (STORY.get("bed_gain", 0.4 if STORY.get("style") == "analog" else 0.8), TOTAL - 0.4),
                 "-map", "[a]", "-ar", "44100", "audio.wav"], check=True)
 
 # --- subtitle chunks ---
