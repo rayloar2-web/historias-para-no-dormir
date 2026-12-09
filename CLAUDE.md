@@ -1,6 +1,6 @@
 # Historias para no dormir — reglas obligatorias para cada video nuevo
 
-Canal de YouTube Shorts de terror en español. Un video por día. **Próximo episodio: 003** (el número se calcula con `python3 pipeline/next_episode.py`; actualizar esta línea y `videos.md` después de cada publicación).
+Canal de YouTube Shorts de terror en español. Un video por día. **Próximo episodio: 004 (pero 003 está renderizado y PENDIENTE de subir: subirlo primero)** (el número se calcula con `python3 pipeline/next_episode.py`; actualizar esta línea y `videos.md` después de cada publicación).
 
 ## Reglas (no negociables)
 1. **No repetir historias.** Antes de escribir, leer todos los archivos de `pipeline/stories/` y la tabla de `videos.md`. Tema, escenario, personaje y tipo de miedo deben ser distintos de los anteriores. Aplicar lo aprendido en `learnings.md`.
