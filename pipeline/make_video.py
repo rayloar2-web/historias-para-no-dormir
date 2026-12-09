@@ -267,6 +267,9 @@ def render_frame(f):
     # second "kitchen" line gets a different look: reuse scene but different time offset
     img = draw_scene(scene, lt + 3 * (idx % 3 == 2), T)
     img = post(img, T, lt, scene, idx)
+    if STORY.get('style') == 'analog':
+        from scenes_analog import analog
+        img = analog(img, T, lt, idx, SCARE)
     # cut transition: quick glitch + flash
     if lt < 0.2 and idx > 0:
         img = glitch(img, 14 * (1 - lt / 0.2))

@@ -8,7 +8,9 @@ Canal de YouTube Shorts de terror en español. Un video por día. **Próximo epi
 3. **Subtítulos en la zona segura inferior.** Valor por defecto `sub_cy = 975` (~450 px del borde inferior en 1080x1920). No subirlos ni taparlos con otros textos.
 4. **Loop perfecto.** La última línea debe terminar de modo que se una con el título/gancho inicial (ej.: "…recordá la regla:" → "NO FRENES"). El gancho (`hook`, 2 palabras) se repite como título en los primeros 2,4 s.
 5. **Escenas detalladas, nunca figuras geométricas básicas.** Usar solo las escenas de `pipeline/scenes_svg.py` y `pipeline/scenes_v3.py` (`carpov`, `carpov_near`, `mirror`, `seat`, `door`, `road`, `forest`). `make_video.py` rechaza escenas básicas (`house`, `kitchen`, `hall`, `bed`, `shadow`, `moon`). Si la historia necesita un lugar nuevo, **crear una escena nueva en `scenes_svg.py`** con ilustración SVG en capas (parallax, niebla, luz, lluvia/partículas, figuras con detalle) y registrarla en `SVG_SCENES`. La escena debe mostrar lo que dice la línea (si el texto dice "asiento vacío", no mostrar a la chica).
-6. **Sonido por capas** en el JSON (`sfx`): lluvia de fondo, motor/ambiente según la escena, un golpe o sonido puntual por giro (frenazo, golpes de puerta) y sub-bass en el giro final. Índices de línea base 0.
+6. **Variedad de escenas:** nunca repetir la misma escena más de 2 veces en un video (ni la mirilla/cama seguidas). Disponibles también: `cam_hall`, `cam_hall_figure`, `window_night`, `living_tv`, `bedroom`, `bed_under`, `door_in*`, `peephole`.
+7. **Estilo analog horror (por defecto desde el 003):** poner `"style": "analog"` en el JSON (filtro VHS: REC, timestamp, scanlines, ruido, aberración cromática, tracking). Se aplica en `scenes_analog.py`.
+8. **Sonido por capas** en el JSON (`sfx`): lluvia de fondo, motor/ambiente según la escena, un golpe o sonido puntual por giro (frenazo, golpes de puerta) y sub-bass en el giro final. Índices de línea base 0.
 
 ## Cómo hacer un episodio
 1. `bash pipeline/setup.sh` (una vez por contenedor; instala Kokoro, cairosvg y la fuente).

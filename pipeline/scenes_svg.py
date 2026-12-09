@@ -524,5 +524,8 @@ def carpov_far(lt, T): return car_pov(lt, T, near=False)
 def carpov_near(lt, T): return car_pov(lt, T, near=True, brake=max(0.0, 1 - lt / 0.7))
 
 
+from scenes_analog import SCENES as _ANALOG  # noqa
+
 SVG_SCENES = {"carpov": carpov_far, "carpov_near": carpov_near, "mirror": mirror, "seat": seat, "door": door,
               "bedroom": bedroom, "bed_under": bed_under, "door_in": door_in, "door_in_feet": door_in_feet, "door_in_quiet": door_in_quiet, "peephole": peephole}
+SVG_SCENES.update(_ANALOG)

@@ -1,6 +1,9 @@
 {
   "title": "Tres golpes a las 3:07 | NO ABRAS",
-  "hook": ["NO", "ABRAS"],
+  "hook": [
+    "NO",
+    "ABRAS"
+  ],
   "lines": [
     "Desde que me mudé, alguien golpea mi puerta todas las noches a las tres y siete.",
     "Tres golpes secos. Siempre tres. Despacio, como si supiera que estoy despierto.",
@@ -10,7 +13,25 @@
     "Entonces entendí. Los golpes venían de mi cuarto. De abajo de mi cama.",
     "Desde entonces duermo con la luz prendida. Y si alguna vez golpean tu puerta a las tres, recordá la regla:"
   ],
-  "scenes": ["bedroom", "door_in", "peephole", "door_in_quiet", "peephole", "bed_under", "door_in_feet"],
+  "scenes": [
+    "bedroom",
+    "door_in",
+    "peephole",
+    "cam_hall",
+    "door_in_quiet",
+    "bed_under",
+    "living_tv"
+  ],
   "scare_line": 5,
-  "sfx": {"rain": true, "rain_gain": 0.05, "knock": [1, 4, 6], "subbass": 5}
+  "sfx": {
+    "rain": true,
+    "rain_gain": 0.05,
+    "knock": [
+      1,
+      4,
+      6
+    ],
+    "subbass": 5
+  },
+  "style": "analog"
 }
