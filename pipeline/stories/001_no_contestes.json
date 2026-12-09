@@ -1,0 +1,7 @@
+{
+ "title": "No contestes | Historia de terror",
+ "hook": ["NO","CONTESTES"],
+ "lines": ["Nunca contestes si te llaman por tu nombre de noche.","Mi abuela me lo repetía. Yo no le creía.","Hasta que escuché a mamá llamarme desde la cocina.","Fui a oscuras. Su cuarto tenía la luz encendida.","Mamá dormía profundamente. Entonces... ¿quién me llamó?","Detrás de mí, una voz susurró: Lucas... ya te vi.","Si alguien te llama de noche... no contestes."],
+ "scenes": ["house","kitchen","kitchen","hall","bed","shadow","moon"],
+ "scare_line": 5
+}

@@ -1,0 +1,15 @@
+{
+  "title": "La chica de la ruta | Historia de terror",
+  "hook": ["NO", "FRENES"],
+  "lines": [
+    "Manejaba de madrugada por una ruta desierta cuando vi a una chica haciendo dedo.",
+    "Frené. Estaba empapada, descalza, con la mirada perdida.",
+    "Subió sin decir nada. Solo susurró: Calle del Olmo, número nueve.",
+    "Condujimos en silencio. Yo la miraba por el espejo... y ella a mí.",
+    "Al llegar, me giré para avisarle. El asiento estaba vacío y mojado.",
+    "Toqué en esa casa. Una anciana abrió llorando: Es mi hija. Murió en esa ruta hace veinte años.",
+    "Cada año, esa misma noche, alguien tiene que llevarla a casa."
+  ],
+  "scenes": ["road", "road", "mirror", "mirror", "road", "house", "forest"],
+  "scare_line": 4
+}
