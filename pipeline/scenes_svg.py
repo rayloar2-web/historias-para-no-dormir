@@ -371,6 +371,38 @@ def door(lt, T):
 
 
 # ----------------------------------------------------------------------------- departamento: dormitorio, puerta, mirilla
+
+_SEGS = {"0": "abcdef", "1": "bc", "2": "abdeg", "3": "abcdg", "4": "bcfg", "5": "acdfg", "6": "acdefg", "7": "abc", "8": "abcdefg", "9": "abcdfg"}
+
+
+def _seg_clock(txt, cx, cy, dw, dh, blink=1.0, col="#ff3a2a"):
+    """Reloj digital de 7 segmentos centrado exactamente en (cx, cy). txt = 4 digitos."""
+    t = dw * 0.24
+    g1, g2, colw = dw * 0.28, dw * 0.36, dw * 0.3
+    total = 4 * dw + 2 * g1 + 2 * g2 + colw
+    x = cx - total / 2
+    top = cy - dh / 2
+    h = dh / 2
+    out = ""
+    def seg(x0, n):
+        R = {"a": (x0, top, dw, t), "d": (x0, top + dh - t, dw, t), "g": (x0, top + h - t / 2, dw, t),
+             "f": (x0, top, t, h + t / 2), "b": (x0 + dw - t, top, t, h + t / 2),
+             "e": (x0, top + h - t / 2, t, h + t / 2), "c": (x0 + dw - t, top + h - t / 2, t, h + t / 2)}
+        p, q, w, k = R[n]
+        return f'<rect x="{p:.1f}" y="{q:.1f}" width="{w:.1f}" height="{k:.1f}" rx="{t * .35:.1f}" fill="{col}"/>'
+    for i, ch in enumerate(txt):
+        if i == 2:
+            cxd = x + g2 + colw / 2
+            for yy_ in (0.3, 0.7):
+                out += f'<circle cx="{cxd:.1f}" cy="{top + dh * yy_:.1f}" r="{t * .6:.1f}" fill="{col}" opacity="{blink}"/>'
+            x += 2 * g2 + colw
+        for n in _SEGS[ch]:
+            out += seg(x, n)
+        x += dw + (g1 if i in (0, 2) else 0)
+        if i == 1: pass
+    return out
+
+
 def _bedroom(lt, T, under=False):
     a = vgrad_np((4, 6, 14), (14, 16, 26))
     # ventana con luna y lluvia
@@ -395,7 +427,7 @@ def _bedroom(lt, T, under=False):
            '<rect x="70" y="548" width="190" height="94" rx="10" fill="#07080b" stroke="#1b1e27" stroke-width="4"/>')
     a = over(a, svg(tbl, W, H))
     blink = 1.0 if int(T * 1) % 2 == 0 else 0.25
-    clock = (f'<text x="165" y="618" font-family="DejaVu Sans Mono" font-weight="bold" font-size="56" fill="#ff3a2a" text-anchor="middle">03<tspan opacity="{blink}">:</tspan>07</text>')
+    clock = _seg_clock("0307", 165, 595, 30, 50, blink)
     ck = svg(clock, W, H)
     a = over(a, ck)
     blur_add(a, ck, 12, 1.2)
