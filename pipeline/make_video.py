@@ -131,7 +131,8 @@ if SFX:
         L2 = int(0.5 * SR); u2 = np.arange(L2) / SR
         _put(music, np.sin(2 * np.pi * 58 * u2) * np.exp(-u2 * 9) * 0.9 + _bp_noise(L2, 60, 500, 5) * np.exp(-u2 * 12) * 0.5, tb + 0.9, 0.6)
     if "knock" in SFX:
-        tk = starts[SFX["knock"]]
+      for kl in (SFX["knock"] if isinstance(SFX["knock"], list) else [SFX["knock"]]):
+        tk = starts[kl]
         for dt in SFX.get("knock_times", (0.3, 0.75, 1.2)):
             L = int(0.35 * SR); u = np.arange(L) / SR
             fk = 170 - 90 * np.minimum(1, u / 0.1)

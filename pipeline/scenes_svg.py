@@ -6,7 +6,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 import cairosvg
 import scenes_v3 as v3
-from scenes_v3 import glow, fog, vgrad_np, W, H
+from scenes_v3 import glow, fog, vgrad_np, W, H, xx, yy
 
 NS = 'xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"'
 
@@ -369,8 +369,128 @@ def door(lt, T):
     return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
 
 
+
+# ----------------------------------------------------------------------------- departamento: dormitorio, puerta, mirilla
+def _bedroom(lt, T, under=False):
+    a = vgrad_np((4, 6, 14), (14, 16, 26))
+    # ventana con luna y lluvia
+    w = ('<rect x="380" y="150" width="270" height="420" fill="#0b1626" stroke="#05070b" stroke-width="14"/>'
+         '<line x1="515" y1="150" x2="515" y2="570" stroke="#05070b" stroke-width="10"/><line x1="380" y1="360" x2="650" y2="360" stroke="#05070b" stroke-width="10"/>'
+         '<circle cx="470" cy="250" r="26" fill="#dfe6f5"/>')
+    a = over(a, svg(w, W, H))
+    glow(a, 470, 250, 190, (150, 170, 220), 0.45)
+    # cortina que se mueve
+    sw = 8 * math.sin(T * 0.8)
+    cur = f'<path d="M340 130 C{330 + sw} 300 {350 - sw} 460 {336 + sw} 640 L400 640 C{392 - sw} 470 {380 + sw} 300 {392} 130 Z" fill="#141826" opacity=".95"/>'
+    a = over(a, svg(cur, W, H))
+    # cama en primer plano
+    bed = ('<defs><linearGradient id="bl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#242a3a"/><stop offset="1" stop-color="#0c0e15"/></linearGradient></defs>'
+           '<path d="M0 760 C180 700 520 700 720 770 L720 1280 L0 1280 Z" fill="url(#bl)"/>'
+           '<path d="M0 760 C180 700 520 700 720 770" stroke="#4a5470" stroke-width="3" fill="none" opacity=".7"/>'
+           '<path d="M60 840 C160 800 300 820 360 900 C260 940 140 930 60 840 Z" fill="#0d1018" opacity=".7"/>'
+           '<path d="M420 880 C520 840 620 860 700 930 C610 960 500 950 420 880 Z" fill="#0d1018" opacity=".6"/>')
+    a = over(a, svg(bed, W, H))
+    # mesita con reloj digital 03:07
+    tbl = ('<rect x="40" y="640" width="250" height="40" rx="6" fill="#161a24"/><rect x="60" y="680" width="210" height="330" fill="#10131b"/>'
+           '<rect x="70" y="548" width="190" height="94" rx="10" fill="#07080b" stroke="#1b1e27" stroke-width="4"/>')
+    a = over(a, svg(tbl, W, H))
+    blink = 1.0 if int(T * 1) % 2 == 0 else 0.25
+    clock = (f'<text x="165" y="618" font-family="DejaVu Sans Mono" font-weight="bold" font-size="56" fill="#ff3a2a" text-anchor="middle">03<tspan opacity="{blink}">:</tspan>07</text>')
+    ck = svg(clock, W, H)
+    a = over(a, ck)
+    blur_add(a, ck, 12, 1.2)
+    glow(a, 165, 600, 300, (255, 50, 30), 0.14, 1.0, 0.9)
+    if under:
+        # hueco oscuro bajo la cama con ojos y dedos largos que asoman
+        e = min(1.0, lt / 1.5)
+        gap = '<path d="M0 1090 L720 1090 L720 1280 L0 1280 Z" fill="#020203"/><path d="M0 1090 C200 1070 520 1070 720 1092" stroke="#2a2f40" stroke-width="3" fill="none"/>'
+        a = over(a, svg(gap, W, H))
+        for ex in (300, 372):
+            glow(a, ex, 1182, 24, (255, 235, 200), 0.95 * e)
+        for ex in (300, 372):
+            glow(a, ex, 1182, 8, (255, 255, 255), 1.0 * e)
+        if lt > 2.2:
+            fs = ''.join(f'<path d="M{110 + i * 30} 1100 C{108 + i * 30} {1120 + 8 * math.sin(T * 3 + i)} {104 + i * 30} 1146 {100 + i * 30} 1178" stroke="#b9b2ac" stroke-width="9" stroke-linecap="round" fill="none"/>' for i in range(4))
+            a = over(a, svg(fs, W, H))
+    v3._rain(a, T, 40, 0.9, 0.18)
+    fog(a, T, 780, 1180, (40, 50, 70), 0.18, 5)
+    return a
+
+
+def bedroom(lt, T):
+    return Image.fromarray(np.clip(_bedroom(lt, T), 0, 255).astype(np.uint8))
+
+
+def bed_under(lt, T):
+    return Image.fromarray(np.clip(_bedroom(lt, T, True), 0, 255).astype(np.uint8))
+
+
+def door_in(lt, T, knocks=True, feet=False):
+    """Puerta de entrada vista desde adentro: cadena, cerrojo, mirilla, luz del pasillo bajo la puerta."""
+    ks = (0.3, 0.75, 1.2)
+    shake = sum(math.exp(-(lt - k) * 16) * math.sin((lt - k) * 80) * 6 for k in ks if lt > k) if knocks else 0
+    a = vgrad_np((6, 8, 14), (16, 18, 26))
+    wall = ''.join(f'<rect x="{x}" y="0" width="60" height="{H}" fill="#{"1a1d29" if (x // 60) % 2 else "171a25"}" opacity=".9"/>' for x in range(0, W, 60))
+    a = over(a, svg(wall, W, H))
+    cx = 360 + shake; dw, top, dh = 300, 170, 960
+    d = (f'<defs><linearGradient id="dd" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a2a22"/><stop offset=".5" stop-color="#4a362b"/><stop offset="1" stop-color="#2a1d17"/></linearGradient></defs>'
+         f'<rect x="{cx - dw / 2 - 18}" y="{top - 18}" width="{dw + 36}" height="{dh + 18}" fill="#0b0b0f"/>'
+         f'<rect x="{cx - dw / 2}" y="{top}" width="{dw}" height="{dh}" fill="url(#dd)"/>')
+    for i in range(0, dw, 9):
+        d += f'<line x1="{cx - dw / 2 + i}" y1="{top}" x2="{cx - dw / 2 + i + 3 * math.sin(i)}" y2="{top + dh}" stroke="#1a0f0a" stroke-width="1.5" opacity=".45"/>'
+    d += (f'<rect x="{cx - dw / 2 + 36}" y="{top + 50}" width="{dw - 72}" height="320" fill="#33231b" stroke="#1c0f09" stroke-width="5"/>'
+          f'<rect x="{cx - dw / 2 + 36}" y="{top + 420}" width="{dw - 72}" height="450" fill="#33231b" stroke="#1c0f09" stroke-width="5"/>'
+          f'<circle cx="{cx}" cy="{top + 150}" r="15" fill="#0a0a0c" stroke="#7f7a70" stroke-width="5"/><circle cx="{cx}" cy="{top + 150}" r="5" fill="#cbe0ff" opacity=".6"/>'
+          f'<rect x="{cx + 60}" y="{top + 470}" width="44" height="14" rx="4" fill="#b7a064"/><circle cx="{cx + 82}" cy="{top + 540}" r="20" fill="#b7a064" stroke="#6b5d38" stroke-width="3"/>'
+          f'<rect x="{cx + 60}" y="{top + 380}" width="44" height="14" rx="4" fill="#9ea3ad"/>'
+          f'<path d="M{cx + 90} {top + 392} C{cx + 20} {top + 440} {cx - 50} {top + 430} {cx - 110} {top + 392}" stroke="#9ea3ad" stroke-width="5" fill="none" stroke-dasharray="9 3"/>')
+    a = over(a, svg(d, W, H))
+    # luz del pasillo bajo la puerta (parpadea)
+    fl = 1.0 if (int(T * 9) % 7) else 0.25
+    gap_y = top + dh
+    strip = f'<rect x="{cx - dw / 2 - 18}" y="{gap_y - 4}" width="{dw + 36}" height="9" fill="#ffd9a0"/>'
+    st = svg(strip, W, H); a = over(a, st, k=fl)
+    glow(a, cx, gap_y, 260, (255, 200, 130), 0.4 * fl, 1.3, 0.35)
+    if feet:
+        sh = (f'<rect x="{cx - 90}" y="{gap_y - 4}" width="60" height="9" fill="#050507"/><rect x="{cx + 30}" y="{gap_y - 4}" width="60" height="9" fill="#050507"/>')
+        a = over(a, svg(sh, W, H))
+    glow(a, 360, 120, 300, (255, 210, 150), 0.07, 1.4, 0.9)
+    fog(a, T, 900, 1200, (50, 60, 80), 0.18, 5)
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+
+
+def door_in_feet(lt, T): return door_in(lt, T, knocks=True, feet=lt > 0.6)
+def door_in_quiet(lt, T): return door_in(lt, T, knocks=False)
+
+
+def peephole(lt, T):
+    """Pasillo vacío visto por la mirilla (ojo de pez), luz que parpadea."""
+    a = vgrad_np((10, 12, 14), (30, 34, 36))
+    # pasillo en perspectiva
+    hall = ('<path d="M0 0 L720 0 L720 1280 L0 1280 Z" fill="#202528"/>'
+            '<path d="M170 330 L550 330 L550 830 L170 830 Z" fill="#0d1012"/>'
+            '<path d="M0 0 L170 330 L170 830 L0 1280 Z" fill="#2c3235"/><path d="M720 0 L550 330 L550 830 L720 1280 Z" fill="#262b2e"/>'
+            '<path d="M0 0 L720 0 L550 330 L170 330 Z" fill="#161a1c"/><path d="M0 1280 L720 1280 L550 830 L170 830 Z" fill="#1a1e20"/>')
+    a = over(a, svg(hall, W, H))
+    # puertas laterales y alfombra
+    p = ('<rect x="56" y="330" width="100" height="440" fill="#3a2b22" stroke="#120c08" stroke-width="5"/><rect x="564" y="330" width="100" height="440" fill="#3a2b22" stroke="#120c08" stroke-width="5"/>'
+         '<rect x="320" y="360" width="80" height="380" fill="#080a0b"/><path d="M200 1280 L520 1280 L420 840 L300 840 Z" fill="#3b1a1a" opacity=".8"/>')
+    a = over(a, svg(p, W, H))
+    fl = 1.0 if (int(T * 11) % 9) else 0.15
+    glow(a, 360, 330, 330, (255, 235, 190), 0.55 * fl, 1.2, 0.9)
+    a *= (0.55 + 0.45 * fl)
+    # ojo de pez: viñeta circular + distorsión de color
+    r = np.sqrt(((xx - W / 2) / (W * 0.62)) ** 2 + ((yy - H / 2) / (W * 0.62)) ** 2)
+    mask = np.clip((1.0 - r) * 7, 0, 1)[..., None]
+    a = a * mask * 1.0
+    a += np.array([2, 8, 6], np.float32) * mask
+    fog(a, T, 640, 1000, (60, 70, 74), 0.15, 4)
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
+
+
 def carpov_far(lt, T): return car_pov(lt, T, near=False)
 def carpov_near(lt, T): return car_pov(lt, T, near=True, brake=max(0.0, 1 - lt / 0.7))
 
 
-SVG_SCENES = {"carpov": carpov_far, "carpov_near": carpov_near, "mirror": mirror, "seat": seat, "door": door}
+SVG_SCENES = {"carpov": carpov_far, "carpov_near": carpov_near, "mirror": mirror, "seat": seat, "door": door,
+              "bedroom": bedroom, "bed_under": bed_under, "door_in": door_in, "door_in_feet": door_in_feet, "door_in_quiet": door_in_quiet, "peephole": peephole}
