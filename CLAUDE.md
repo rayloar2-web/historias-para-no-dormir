@@ -1,0 +1,36 @@
+# Historias para no dormir — reglas obligatorias para cada video nuevo
+
+Canal de YouTube Shorts de terror en español. Un video por día. **Próximo episodio: 003** (el número se calcula con `python3 pipeline/next_episode.py`; actualizar esta línea y `videos.md` después de cada publicación).
+
+## Reglas (no negociables)
+1. **No repetir historias.** Antes de escribir, leer todos los archivos de `pipeline/stories/` y la tabla de `videos.md`. Tema, escenario, personaje y tipo de miedo deben ser distintos de los anteriores. Aplicar lo aprendido en `learnings.md`.
+2. **Voz acelerada (+12%).** El valor por defecto ya es `voice_speed = 1.03` (0,92 × 1,12) y `pad = 0.15`. Se puede subir hasta 1,05, nunca bajar. Voz Kokoro `em_alex`. Si Kokoro no está instalado el render se detiene: correr `bash pipeline/setup.sh`. Nunca publicar con la voz robótica (espeak).
+3. **Subtítulos en la zona segura inferior.** Valor por defecto `sub_cy = 975` (~450 px del borde inferior en 1080x1920). No subirlos ni taparlos con otros textos.
+4. **Loop perfecto.** La última línea debe terminar de modo que se una con el título/gancho inicial (ej.: "…recordá la regla:" → "NO FRENES"). El gancho (`hook`, 2 palabras) se repite como título en los primeros 2,4 s.
+5. **Escenas detalladas, nunca figuras geométricas básicas.** Usar solo las escenas de `pipeline/scenes_svg.py` y `pipeline/scenes_v3.py` (`carpov`, `carpov_near`, `mirror`, `seat`, `door`, `road`, `forest`). `make_video.py` rechaza escenas básicas (`house`, `kitchen`, `hall`, `bed`, `shadow`, `moon`). Si la historia necesita un lugar nuevo, **crear una escena nueva en `scenes_svg.py`** con ilustración SVG en capas (parallax, niebla, luz, lluvia/partículas, figuras con detalle) y registrarla en `SVG_SCENES`. La escena debe mostrar lo que dice la línea (si el texto dice "asiento vacío", no mostrar a la chica).
+6. **Sonido por capas** en el JSON (`sfx`): lluvia de fondo, motor/ambiente según la escena, un golpe o sonido puntual por giro (frenazo, golpes de puerta) y sub-bass en el giro final. Índices de línea base 0.
+
+## Cómo hacer un episodio
+1. `bash pipeline/setup.sh` (una vez por contenedor; instala Kokoro, cairosvg y la fuente).
+2. `N=$(python3 pipeline/next_episode.py)`; escribir `pipeline/stories/${N}_titulo.json` (formato abajo).
+3. Renderizar: `python3 -I pipeline/make_video.py pipeline/stories/${N}_titulo.json videos/${N}_titulo.mp4 /tmp/work` (1080x1920, 30 fps, ~5 min con 4 núcleos; correr en segundo plano y esperar).
+4. Verificar con `ffprobe` (1080x1920, 30 fps, 30–45 s, <50 MB) y mirar fotogramas de inicio, giro y final. Revisar que los subtítulos estén abajo y el asiento/escena coincidan con la narración.
+5. Commit y push a `main`. Subir con Windsor `upload_video` (cuenta 172166): privado + `publish_at`, `made_for_kids` falso, categoría 24, descripción con aviso de IA ("Contenido hecho con ayuda de inteligencia artificial").
+6. Registrar en `videos.md` (id de YouTube, título, gancho, fecha), actualizar la línea "Próximo episodio" de este archivo y hacer push.
+
+## Formato de la historia (JSON)
+```json
+{
+  "title": "...", "hook": ["NO", "FRENES"],
+  "lines": ["7 líneas, 30–45 s en total"],
+  "scenes": ["una escena por línea, de scenes_svg/scenes_v3"],
+  "scare_line": 4,
+  "sfx": {"rain": true, "engine": [0, 3], "brake": 1, "knock": 5, "subbass": 6}
+}
+```
+Opcionales: `voice_speed`, `pad`, `lead`, `sub_cy` (los defaults ya cumplen las reglas; no tocarlos a menos que sea para mejorar), `voice` vía `KOKORO_VOICE`.
+
+## Notas técnicas
+- El sistema es Python (Pillow + numpy + cairosvg + ffmpeg), **no Remotion**.
+- Las librerías y el modelo de voz viven en `.cache/` (ignorado por git).
+- El video 002 ya está publicado (`8Obwd66ZU8A`). `stories/002_autoestopista_v2.json` es la variante con el sistema nuevo y no se vuelve a subir.

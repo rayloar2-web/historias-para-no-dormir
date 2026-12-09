@@ -4,7 +4,10 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 W, H, FPS = 720, 1280, 30
 import sys
-if os.environ.get('KOKORO_LIB'): sys.path.insert(0, os.environ['KOKORO_LIB'])
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CACHE = os.path.join(REPO, '.cache')
+KOKORO_LIB = os.environ.get('KOKORO_LIB') or os.path.join(CACHE, 'pylib')
+if os.path.isdir(KOKORO_LIB): sys.path.insert(0, KOKORO_LIB)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 STORY_PATH = os.path.abspath(sys.argv[1]); OUT_PATH = os.path.abspath(sys.argv[2])
 WORK = os.path.abspath(sys.argv[3]) if len(sys.argv) > 3 else os.path.join(os.path.dirname(OUT_PATH), "work")
@@ -18,11 +21,8 @@ from scenes_base import draw_scene as _base_draw
 from scenes_extra import EXTRA, EXTRA_BG
 from scenes_v3 import V3
 EXTRA.update(V3)
-try:
-    from scenes_svg import SVG_SCENES
-    EXTRA.update(SVG_SCENES)
-except ImportError as _e:
-    print('sin escenas SVG (falta cairosvg):', _e)
+from scenes_svg import SVG_SCENES   # motor por defecto (si falla: correr pipeline/setup.sh)
+EXTRA.update(SVG_SCENES)
 BG.update(EXTRA_BG)
 def draw_scene(name, lt, T):
     return EXTRA[name](lt, T) if name in EXTRA else _base_draw(name, lt, T)
@@ -31,12 +31,15 @@ STORY = json.load(open(STORY_PATH))
 LINES = STORY["lines"]; SCENES = STORY["scenes"]; HOOK = STORY["hook"]; OUTNAME = OUT_PATH
 SPEED = 150
 SCARE = STORY.get("scare_line", 5)
-VSPEED = STORY.get("voice_speed", 0.92); PAD = STORY.get("pad", 0.45); LEAD = STORY.get("lead", 0.5)
-SFX = STORY.get("sfx", {}); SUB_CY = STORY.get("sub_cy", 850)
+VSPEED = STORY.get("voice_speed", 1.03); PAD = STORY.get("pad", 0.15); LEAD = STORY.get("lead", 0.35)   # 1.03 = +12% sobre 0.92
+SFX = STORY.get("sfx", {"rain": True}); SUB_CY = STORY.get("sub_cy", 975)   # tercio inferior, ~450 px del borde en 1080x1920
+_bad = [x for x in SCENES if x not in EXTRA]
+if _bad and not STORY.get("allow_legacy"):
+    sys.exit("Escenas basicas no permitidas: %s. Usa escenas de scenes_svg/scenes_v3: %s" % (_bad, sorted(EXTRA)))
 
 # Voz: Kokoro (neuronal, gratis) si hay modelo; si no, espeak-ng.
 # Variables: KOKORO_DIR (carpeta con k.onnx y v.bin), KOKORO_LIB (paquetes), KOKORO_VOICE (default em_alex)
-KDIR = os.environ.get("KOKORO_DIR")
+KDIR = os.environ.get("KOKORO_DIR") or os.path.join(CACHE, "kokoro")
 KOKORO = None
 if KDIR and os.path.exists(os.path.join(KDIR, "k.onnx")):
     if os.environ.get("KOKORO_LIB"): sys.path.insert(0, os.environ["KOKORO_LIB"])
@@ -44,6 +47,9 @@ if KDIR and os.path.exists(os.path.join(KDIR, "k.onnx")):
     import soundfile as sf
     KOKORO = Kokoro(os.path.join(KDIR, "k.onnx"), os.path.join(KDIR, "v.bin"))
     KVOICE = os.environ.get("KOKORO_VOICE", "em_alex")
+
+if not KOKORO and not STORY.get("allow_espeak"):
+    sys.exit("Voz Kokoro no instalada: correr pipeline/setup.sh (no se publica con la voz robotica).")
 
 def synth(text, path):
     if KOKORO:
