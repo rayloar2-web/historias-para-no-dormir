@@ -1,0 +1,26 @@
+{
+  "title": "Las tres reglas de mi familia",
+  "hook": ["TRES", "REGLAS"],
+  "style": "analog",
+  "osd_label": "REC",
+  "osd_time": "2:47",
+  "pad": 0.25,
+  "lines": [
+    "Mi familia tiene tres reglas. Rompí las tres, y cada una me costó algo.",
+    "Regla uno: nunca pauses una cinta vieja. Compré un VHS con una etiqueta a mano: no pausar.",
+    "Lo pausé. Había un hombre parado en el rincón del living. Play, y desapareció. Pausa: dos pasos más cerca.",
+    "Saqué la cinta, apagué la tele. En el vidrio negro, su reflejo, atrás de mi sillón.",
+    "Regla dos: si alguien te saluda desde afuera, no le contestes. En el video de mi cumpleaños, un hombre saluda desde la ventana.",
+    "Yo le contesté, tenía seis años. Anoche pasé la cinta cuadro por cuadro. No me saluda. Me dice que no.",
+    "Y tiene mi cara. La de hoy.",
+    "Regla tres: todas las noches, medio kilo de carne cruda en el palier. La portera fue muy clara.",
+    "El jueves no dejé nada y puse una cámara. Hasta las cuatro doce, el pasillo vacío.",
+    "Ahí sale algo en cuatro patas, demasiado largo para ser un perro. Busca el plato.",
+    "No lo encuentra. Vuelve a entrar por la misma puerta. La mía. Y yo vivo solo.",
+    "Esta mañana la portera me miró las manos, como contándome los dedos.",
+    "Ahora ya las sabés. No rompas ninguna, porque él también lo sabe. Repetí conmigo las:"
+  ],
+  "scenes": ["bedroom","vhs_stall","crt_living2","tv_reflection","living_tv","window_night","play_black","door_in","cam_hall","cam_hall_figure","door_in_feet","peephole","door_in_quiet"],
+  "scare_line": 9,
+  "sfx": {"subbass": 9, "knock": 10}
+}
