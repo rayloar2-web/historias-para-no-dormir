@@ -129,7 +129,7 @@ def lightning(T, seed_t=7.0):
     return 0.0
 
 
-def road(lt, T):
+def road(lt, T, eyes_after=3.0, approach=4.0, rain=True, girl_on=True):
     a = vgrad_np((3, 5, 14), (22, 26, 48), 0, 640)
     # nubes con luz de luna
     cs = int((T * 5) % W)
@@ -180,16 +180,17 @@ def road(lt, T):
     a += (np.asarray(cone, np.float32) / 255 * 255)[..., None] * np.array([1.0, 0.95, 0.78], np.float32) * 0.55
     glow(a, W / 2, hy + 10, 200, (255, 240, 200), 0.5 * fl, 1.6, 0.5)
     # figura: se acerca con el auto
-    appr = min(1.0, lt / 4.0)
+    appr = min(1.0, lt / approach)
     sc = 0.55 + 0.55 * appr; fx = 400 + 80 * appr; fyb = hy + 40 + 300 * appr ** 1.4
-    g = girl(sc, T, wrong=1.0 if lt > 3.0 else 0.0)
-    glow(a, fx, fyb - 160 * sc, 190 * sc, (180, 195, 235), 0.4)        # contraluz fantasmal
+    g = girl(sc, T, wrong=1.0 if lt > eyes_after else 0.0)
+    if not girl_on: g = Image.new('RGBA', (2, 2), (0, 0, 0, 0))
+    elif True: glow(a, fx, fyb - 160 * sc, 190 * sc, (180, 195, 235), 0.4)        # contraluz fantasmal
     layer = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)).convert("RGBA")
     layer.alpha_composite(g, (int(fx - g.size[0] / 2), int(fyb - g.size[1])))
     a = np.asarray(layer.convert("RGB"), np.float32)
-    if lt > 3.0: glow(a, fx - 11 * sc, fyb - g.size[1] + 138 * sc, 16 * sc, (255, 60, 40), 0.9); glow(a, fx + 11 * sc, fyb - g.size[1] + 138 * sc, 16 * sc, (255, 60, 40), 0.9)
+    if girl_on and lt > eyes_after: glow(a, fx - 11 * sc, fyb - g.size[1] + 138 * sc, 16 * sc, (255, 60, 40), 0.9); glow(a, fx + 11 * sc, fyb - g.size[1] + 138 * sc, 16 * sc, (255, 60, 40), 0.9)
     fog(a, T, hy - 30, hy + 260, (70, 80, 105), 0.45, 10, 120)
-    _rain(a, T)
+    if rain: _rain(a, T)
     if L: a += L * 45
     return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
 

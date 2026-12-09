@@ -2,8 +2,9 @@ import subprocess, math, random, os, wave, struct
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
-W, H, FPS = 720, 1280, 24
+W, H, FPS = 720, 1280, 30
 import sys
+if os.environ.get('KOKORO_LIB'): sys.path.insert(0, os.environ['KOKORO_LIB'])
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 STORY_PATH = os.path.abspath(sys.argv[1]); OUT_PATH = os.path.abspath(sys.argv[2])
 WORK = os.path.abspath(sys.argv[3]) if len(sys.argv) > 3 else os.path.join(os.path.dirname(OUT_PATH), "work")
@@ -17,6 +18,11 @@ from scenes_base import draw_scene as _base_draw
 from scenes_extra import EXTRA, EXTRA_BG
 from scenes_v3 import V3
 EXTRA.update(V3)
+try:
+    from scenes_svg import SVG_SCENES
+    EXTRA.update(SVG_SCENES)
+except ImportError as _e:
+    print('sin escenas SVG (falta cairosvg):', _e)
 BG.update(EXTRA_BG)
 def draw_scene(name, lt, T):
     return EXTRA[name](lt, T) if name in EXTRA else _base_draw(name, lt, T)
@@ -25,6 +31,8 @@ STORY = json.load(open(STORY_PATH))
 LINES = STORY["lines"]; SCENES = STORY["scenes"]; HOOK = STORY["hook"]; OUTNAME = OUT_PATH
 SPEED = 150
 SCARE = STORY.get("scare_line", 5)
+VSPEED = STORY.get("voice_speed", 0.92); PAD = STORY.get("pad", 0.45); LEAD = STORY.get("lead", 0.5)
+SFX = STORY.get("sfx", {}); SUB_CY = STORY.get("sub_cy", 850)
 
 # Voz: Kokoro (neuronal, gratis) si hay modelo; si no, espeak-ng.
 # Variables: KOKORO_DIR (carpeta con k.onnx y v.bin), KOKORO_LIB (paquetes), KOKORO_VOICE (default em_alex)
@@ -39,7 +47,7 @@ if KDIR and os.path.exists(os.path.join(KDIR, "k.onnx")):
 
 def synth(text, path):
     if KOKORO:
-        s, sr_ = KOKORO.create(text, voice=KVOICE, speed=0.92, lang="es")
+        s, sr_ = KOKORO.create(text, voice=KVOICE, speed=VSPEED, lang="es")
         sf.write(path, s, sr_, subtype="PCM_16")
         return len(s) / sr_
     subprocess.run(["espeak-ng", "-v", "es-419", "-s", str(SPEED), "-p", "30", "-w", path, text], check=True)
@@ -57,8 +65,7 @@ for i, t in enumerate(LINES):
     ends = [e * d / ends[-1] for e in ends]
     starts_w = [0.0] + ends[:-1]
     wtimes.append(list(zip(words, starts_w, ends)))
-PAD = 0.45
-starts, t = [], 0.5
+starts, t = [], LEAD
 for d in durs:
     starts.append(t); t += d + PAD
 TOTAL = t + 0.4
@@ -84,6 +91,53 @@ music += np.where(ph2 < 0.1, 0.09 * np.sin(2 * np.pi * 52 * ph2) * (1 - ph2 / 0.
 hs = starts[SCARE]
 hit = np.where((tt > hs) & (tt < hs + 0.6), 0.4 * np.random.randn(n) * np.exp(-(tt - hs) * 7) + 0.3 * np.sin(2 * np.pi * 38 * (tt - hs)) * np.exp(-(tt - hs) * 5), 0)
 music += hit
+
+# --- diseño sonoro por capas (solo si la historia define "sfx") ---
+def _bp_noise(n, lo, hi, seed):
+    rs = np.random.RandomState(seed); x = rs.randn(n)
+    X = np.fft.rfft(x); fr = np.fft.rfftfreq(n, 1 / SR)
+    X[(fr < lo) | (fr > hi)] = 0
+    y = np.fft.irfft(X, n); return y / (np.abs(y).max() + 1e-9)
+def _put(dst, sig, t0, gain=1.0):
+    o = int(t0 * SR)
+    if o < 0 or o >= len(dst): return
+    m = min(len(sig), len(dst) - o); dst[o:o + m] += sig[:m] * gain
+if SFX:
+    if SFX.get("rain", True):
+        rn = _bp_noise(n, 1500, 9000, 1) * (0.55 + 0.25 * np.sin(tt * 0.5)) + _bp_noise(n, 80, 400, 2) * 0.25
+        music += rn * SFX.get("rain_gain", 0.11)
+    if "engine" in SFX:
+        e0, e1 = SFX["engine"]
+        t_on = starts[e0] - 0.3; t_off = starts[e1] + SFX.get("engine_tail", 0.3)
+        env = np.clip((tt - t_on) / 0.8, 0, 1) * np.clip((t_off - tt) / 0.8, 0, 1)
+        f0 = 44 + 3 * np.sin(tt * 1.3) + 6 * np.clip((tt - starts[min(e0 + 1, e1)]) / 1.0, 0, 1) * (tt < starts[min(e0 + 1, e1)] + 0.9)
+        ph0 = 2 * np.pi * np.cumsum(f0) / SR
+        eng = sum(np.sin(ph0 * h + h) / h for h in (1, 2, 3, 4, 6)) * (0.8 + 0.2 * np.sin(ph0 * 0.5))
+        eng = eng * 0.9 + _bp_noise(n, 40, 260, 3) * 0.5
+        music += eng * env * SFX.get("engine_gain", 0.10)
+    if "brake" in SFX:
+        tb = starts[SFX["brake"]] + SFX.get("brake_delay", 0.0); L = int(1.0 * SR)
+        u = np.arange(L) / SR
+        f = 3300 - 2300 * (u / 1.0) ** 0.7
+        scr = np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.5 + _bp_noise(L, 1800, 6500, 4) * 0.7
+        scr *= np.minimum(1, u / 0.04) * np.exp(-u * 2.2)
+        _put(music, scr, tb, 0.42)
+        L2 = int(0.5 * SR); u2 = np.arange(L2) / SR
+        _put(music, np.sin(2 * np.pi * 58 * u2) * np.exp(-u2 * 9) * 0.9 + _bp_noise(L2, 60, 500, 5) * np.exp(-u2 * 12) * 0.5, tb + 0.9, 0.6)
+    if "knock" in SFX:
+        tk = starts[SFX["knock"]]
+        for dt in SFX.get("knock_times", (0.3, 0.75, 1.2)):
+            L = int(0.35 * SR); u = np.arange(L) / SR
+            fk = 170 - 90 * np.minimum(1, u / 0.1)
+            kn = np.sin(2 * np.pi * np.cumsum(fk) / SR) * np.exp(-u * 26) * 0.9
+            kn += _bp_noise(L, 300, 1800, int(dt * 100)) * np.exp(-u * 40) * 0.8
+            kn += np.sin(2 * np.pi * 62 * u) * np.exp(-u * 16) * 0.8
+            _put(music, kn, tk + dt, 0.75)
+    if "subbass" in SFX:
+        ts = starts[SFX["subbass"]]; L = int(4.0 * SR); u = np.arange(L) / SR
+        env = np.minimum(1, u / 0.35) * np.exp(-u * 0.75)
+        sb = (np.sin(2 * np.pi * 36 * u) + 0.5 * np.sin(2 * np.pi * 54 * u + 1)) * env
+        _put(music, sb, ts, 0.62)
 def wr(path, x):
     x = np.clip(x, -1, 1)
     with wave.open(path, "w") as w:
@@ -144,7 +198,7 @@ def draw_sub(img, T):
             x += d.textlength(w, font=font) + spw; idx += 1
     ln = layer.size
     layer = layer.resize((int(ln[0] * sc), int(ln[1] * sc)), Image.BICUBIC)
-    cy = 790
+    cy = SUB_CY
     img.paste(layer, (int((W - layer.size[0]) / 2), int(cy - layer.size[1] / 2)), layer)
     return img
 
@@ -196,7 +250,7 @@ BLACK = Image.new("RGB", (W, H), (0, 0, 0))
 F_T = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Black.otf", 74)
 nfr = int(TOTAL * FPS)
 os.makedirs("frames2", exist_ok=True)
-for f in range(nfr):
+def render_frame(f):
     T = f / FPS
     idx = 0
     for i in range(len(LINES)):
@@ -227,6 +281,10 @@ for f in range(nfr):
     img = draw_sub(img, T)
     img.save(f"frames2/f{f:05d}.png")
 
+import multiprocessing as mp
+if __name__ == '__main__':
+    with mp.get_context('fork').Pool(4) as pool:
+        for _ in pool.imap_unordered(render_frame, range(nfr), chunksize=6): pass
 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", "frames2/f%05d.png", "-i", "audio.wav",
                 "-vf", "scale=1080:1920:flags=lanczos,unsharp=5:5:0.6", "-c:v", "libx264", "-preset", "medium", "-crf", "27", "-maxrate", "5M", "-bufsize", "10M", "-pix_fmt", "yuv420p",
                 "-c:a", "aac", "-b:a", "192k", "-shortest", OUTNAME], check=True)

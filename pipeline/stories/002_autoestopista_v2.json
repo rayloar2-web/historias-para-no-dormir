@@ -1,0 +1,20 @@
+{
+  "title": "La chica de la ruta | NO FRENES",
+  "hook": ["NO", "FRENES"],
+  "lines": [
+    "Manejaba de madrugada por una ruta desierta cuando vi a una chica haciendo dedo.",
+    "Frené. Estaba empapada, descalza, con la mirada perdida.",
+    "Subió sin decir nada. Solo susurró: Calle del Olmo, número nueve.",
+    "Condujimos en silencio. Yo la miraba por el espejo... y ella a mí.",
+    "Al llegar, me giré para avisarle. El asiento estaba vacío y mojado.",
+    "Toqué en esa casa. Una anciana abrió llorando: Es mi hija. Murió en esa ruta hace veinte años.",
+    "Cada año, esa misma noche, alguien tiene que llevarla a casa. Y si te toca verla, recordá la regla:"
+  ],
+  "scenes": ["carpov", "carpov_near", "mirror", "mirror", "seat", "door", "forest"],
+  "scare_line": 4,
+  "voice_speed": 1.05,
+  "pad": 0.15,
+  "lead": 0.35,
+  "sub_cy": 850,
+  "sfx": {"rain": true, "engine": [0, 3], "brake": 1, "knock": 5, "subbass": 6}
+}
