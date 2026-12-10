@@ -1,0 +1,47 @@
+{
+ "title": "La silla y el ascensor",
+ "hook": [
+  "LUZ",
+  "APAGADA"
+ ],
+ "style": "analog",
+ "pad": 0.25,
+ "scenes": [
+  "bedroom",
+  "play_black",
+  "bedroom",
+  "play_black",
+  "bed_under",
+  "tv_reflection",
+  "cam_hall",
+  "peephole",
+  "cam_hall",
+  "cam_hall_figure",
+  "door_in_feet",
+  "peephole",
+  "cam_hall_figure",
+  "bed_under"
+ ],
+ "scare_line": 4,
+ "sfx": {
+  "rain": true,
+  "subbass": 12
+ },
+ "lines": [
+  "Si a las tres y siete tu silla está mirando tu cama, no prendas la luz.",
+  "Un martes me desperté y la mía estaba girada hacia la cama. Como si alguien se hubiera sentado a mirarme dormir.",
+  "Prendí la luz. Estaba en su lugar, contra el escritorio. Me reí solo y apagué.",
+  "En lo oscuro, escuché las rueditas de la silla. Despacito, acercándose a la cama.",
+  "Se frenaron al lado de mi almohada. Y la silla crujió, como cruje cuando alguien se sienta.",
+  "Con la luz apagada, se conforma con mirarte de lejos. Si la prendés, sabe que lo viste.",
+  "Y si a esa hora el ascensor se abre solo en tu piso, no te subas.",
+  "Una noche salí al pasillo a sacar la basura, y estaba ahí: abierto, vacío, con la luz parpadeando.",
+  "Puse un pie adentro, y sonó la alarma de sobrecarga.",
+  "No estaba vacío. Estaba lleno. Y olía a encierro, a mucha gente junta.",
+  "Desde esa noche, a las tres y siete, para en mi piso. Y la alarma suena cada vez menos, como si se fueran bajando.",
+  "El técnico vino tres veces. Dice que el sensor anda perfecto.",
+  "Anoche no sonó. Ya se bajaron todos.",
+  "Ahora sé por qué mi silla cruje toda la noche: se turnan para mirarme. Esta noche, por favor, dejá la"
+ ],
+ "osd_label": "REC"
+}

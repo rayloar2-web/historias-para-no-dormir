@@ -1,0 +1,47 @@
+{
+ "title": "La casa de la costa",
+ "hook": [
+  "SE",
+  "QUEDÓ"
+ ],
+ "style": "analog",
+ "pad": 0.25,
+ "scenes": [
+  "window_night",
+  "door",
+  "bedroom",
+  "window_night",
+  "play_black",
+  "tv_reflection",
+  "crt_living0",
+  "living_tv",
+  "crt_living0",
+  "door_in_quiet",
+  "seat",
+  "door",
+  "play_black"
+ ],
+ "scare_line": 4,
+ "sfx": {
+  "rain": true,
+  "rain_gain": 0.13,
+  "knock": 1,
+  "subbass": 11
+ },
+ "lines": [
+  "Nunca dejes ropa tendida de noche. Es la primera regla de la casa que alquilé en la costa.",
+  "Estaba en una lista, pegada en la heladera con un imán de caracol. La dueña me dijo: respetala, no la escribí yo.",
+  "La primera noche me olvidé una camisa en la soga. A las tres y siete, la vi por la ventana.",
+  "La lluvia caía derechita, sin viento. Y la camisa se inflaba y se desinflaba, como si alguien adentro respirara.",
+  "Salí a descolgarla. Estaba tibia. Y abotonada hasta el cuello.",
+  "La solté. Y antes de caer al barro, se quedó parada un segundo. Sola.",
+  "Regla dos: el reloj del living está parado en las dos cuarenta y siete. No le des cuerda.",
+  "Le di cuerda igual. Con el primer tic, en algún lugar de la casa, algo suspiró, como quien se despierta.",
+  "Frené las agujas con el dedo. Pero el tic tac siguió. Adentro de las paredes.",
+  "Regla tres: no abras el libro de visitas.",
+  "La última mañana, a las seis y diez, con el auto cargado, lo abrí para firmar.",
+  "Treinta veranos de inquilinos. Y al lado de cada nombre, dos palabras: se quedó.",
+  "Busqué mi nombre. Ya estaba escrito. Y al lado, con la tinta todavía fresca:"
+ ],
+ "osd_label": "REC"
+}
