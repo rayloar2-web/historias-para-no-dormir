@@ -1,6 +1,6 @@
 # Historias para no dormir — reglas obligatorias para cada video nuevo
 
-Canal de YouTube Shorts de terror en español. Un video por día. **Próximo episodio: 004 (003 = "Las tres reglas" 60+ s, PENDIENTE de subir manual; el corto 003 fue descartado)** (el número se calcula con `python3 pipeline/next_episode.py`; actualizar esta línea y `videos.md` después de cada publicación).
+Canal de YouTube Shorts de terror en español. Un video por día. **Próximo episodio: 004 (003 "Las tres reglas" ya subido a mano por el usuario el 2026-12-10; el usuario sube cada noche a las 21:00)** (el número se calcula con `python3 pipeline/next_episode.py`; actualizar esta línea y `videos.md` después de cada publicación).
 
 ## Reglas (no negociables)
 0. **DURACIÓN MÍNIMA 60 s** (el usuario pidió 60+ s, formato serie: 2-3 mini-historias de temas distintos en un mismo video, ~190-220 palabras, 12-14 líneas). Las historias demasiado cortas no gustan. Si el render da menos de 60 s, alargar las líneas o subir `pad` hasta llegar.
@@ -37,3 +37,8 @@ Opcionales: `voice_speed`, `pad`, `lead`, `sub_cy` (los defaults ya cumplen las 
 - El sistema es Python (Pillow + numpy + cairosvg + ffmpeg), **no Remotion**.
 - Las librerías y el modelo de voz viven en `.cache/` (ignorado por git).
 - El video 002 ya está publicado (`8Obwd66ZU8A`). `stories/002_autoestopista_v2.json` es la variante con el sistema nuevo y no se vuelve a subir.
+
+## Preferencias del usuario (2026-12-10)
+- Sonido VHS/ambiente BAJO: debe sentirse en el fondo, nunca tapar la voz ni los subtítulos (bed_gain 0.4, voice_gain 1.7 en analog).
+- Mejorar siempre guiones y ganchos (misterio constante, giro por mini-historia) y la animación (más movimiento de cámara/escenas nuevas) cuando sea posible.
+- El usuario sube el video a mano cada noche a las 21:00 Argentina; yo lo dejo generado de día y aviso.
