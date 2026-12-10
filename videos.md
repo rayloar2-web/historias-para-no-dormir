@@ -1,5 +1,5 @@
 # Registro de videos
-**Próximo episodio: 004**
+**Próximo episodio: 006 (004 y 005 renderizados 2026-12-10)
 
 | # | Título | Gancho | YouTube | Estado |
 |---|--------|--------|---------|--------|
