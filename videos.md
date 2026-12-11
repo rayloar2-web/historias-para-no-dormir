@@ -1,5 +1,5 @@
 # Registro de videos
-**Próximo episodio: 006** (004 y 005 renderizados 2026-12-10)
+**Próximo episodio: 007 (ya guionado, sin renderizar; usar para mañana)** (004 y 005 renderizados 2026-12-10)
 
 | # | Título | Gancho | YouTube | Estado |
 |---|--------|--------|---------|--------|
@@ -8,3 +8,5 @@
 | 003 | Las tres reglas de mi familia (serie 67 s) | "Compré un VHS en San Telmo. En la etiqueta, a mano: no pausar." | SUBIDO MANUALMENTE 2026-12-10 00:06Z, id zbmlhiGEqCk (944 vistas en ~15 h)| Guion de Opus (esfuerzo máx.), estilo analog horror. videos/003_tres_reglas.mp4. Windsor rechazó por cupo 1/día (2026-12-09). Reemplaza al 003 "Tres golpes" (descartado). Guiones 004/005 listos en pipeline/guiones_pendientes.md |
 | 004 | La silla y el ascensor (serie 68 s) | gancho LUZ APAGADA | SUBIDO por Windsor (privado, publica 2026-12-10 21:00Z = 18:00 local), id acEoUKXy_nI |
 | 005 | La casa de la costa (serie 65 s) | gancho SE QUEDÓ | PENDIENTE DE SUBIR MANUAL por el usuario a las 21:00 Argentina (00:00Z 2026-12-11) |
+
+| 006 | La señora y el permiso (serie 66 s) | hook NO MIRES | SUBIDO por Windsor (privado, publica 2026-12-11 21:00Z), id BAi7mIETsps |

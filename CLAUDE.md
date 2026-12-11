@@ -1,6 +1,6 @@
 # Historias para no dormir — reglas obligatorias para cada video nuevo
 
-Canal de YouTube Shorts de terror en español. Un video por día. **Próximo episodio: 006** (004 y 005 renderizados 2026-12-10)
+Canal de YouTube Shorts de terror en español. Un video por día. **Próximo episodio: 007** (perro_audio, guion listo, falta renderizar; 006 subido 2026-12-11). La voz pronuncia mal 'like': escribir 'dale me gusta'.
 
 ## Reglas (no negociables)
 0. **DURACIÓN MÍNIMA 60 s** (el usuario pidió 60+ s, formato serie: 2-3 mini-historias de temas distintos en un mismo video, ~190-220 palabras, 12-14 líneas). Las historias demasiado cortas no gustan. Si el render da menos de 60 s, alargar las líneas o subir `pad` hasta llegar.
