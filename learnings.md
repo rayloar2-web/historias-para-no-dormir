@@ -30,3 +30,10 @@ Texto completo: "Si tu hija te pide agua de madrugada, no se la lleves. Soy su m
 Estructura a copiar: (1) la 1.ª frase ES el título/regla, dicha en 2.ª persona ("Si tu hija…, no…"); (2) identidad inmediata en 3 palabras ("Soy su madre") + nombre propio (Lucía) + hora concreta; (3) giro a los ~10 s con diálogo directo entre comillas ("¿Mamá? ¿Con quién hablas?") que rompe lo que creías; (4) segundo giro/regla a los ~15 s que reinterpreta; (5) final con PREGUNTA al espectador ("¿Qué harías?") + CTA de interacción ("Like, comenta") para subir likes y comentarios; (6) ~85 palabras, frases de 3-8 palabras, cero relleno.
 Aplicar a nuestros series de 60 s: cada mini-historia debe seguir ese patrón comprimido (regla-título, identidad, hora, diálogo, giro) y la serie cierra con pregunta + CTA "dale like si te quedaste hasta acá". Preferir diálogo directo, nombres propios, objetos domésticos, y que cada ~8 s ocurra algo nuevo.
 Créditos vidIQ: 77 restantes tras esta consulta (el usuario también gasta créditos en Thumbnail y AI Coach).
+
+## Análisis Windsor 2026-12-11 (datos 12-08..12-11, pocos datos: orientativo)
+- 001 Nunca contestes (~30 s): 953 vistas, retención 43.6% (17 s), 16 likes (1.7%), 1 sub.
+- 002 La chica de la ruta (~46 s): 1041 vistas, retención 50.3% (23 s), 19 likes (1.8%), 2 subs. Mejor retención.
+- 003 Tres reglas (~89 s): 940 vistas, retención 29.2% (26 s), 9 likes (1.0%), 2 subs. Más minutos vistos pero peor %: demasiado largo/lento.
+- 0 comentarios en todos: cierre con pregunta directa + 'dale me gusta y comentame' (aplicado desde 006).
+- Conclusión: retención cae con duración >70 s; 004-006 (65-68 s) son el punto medio. Comparar 004/006 con estos números. Sin CTR/impresiones en Windsor.
