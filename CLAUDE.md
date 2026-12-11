@@ -42,3 +42,7 @@ Opcionales: `voice_speed`, `pad`, `lead`, `sub_cy` (los defaults ya cumplen las 
 - Sonido VHS/ambiente BAJO: debe sentirse en el fondo, nunca tapar la voz ni los subtítulos (bed_gain 0.4, voice_gain 1.7 en analog).
 - Mejorar siempre guiones y ganchos (misterio constante, giro por mini-historia) y la animación (más movimiento de cámara/escenas nuevas) cuando sea posible.
 - El usuario sube el video a mano cada noche a las 21:00 Argentina; yo lo dejo generado de día y aviso.
+
+
+## TAREA PRIORITARIA (2026-12-11)
+Leer learnings.md sección 'TAREA PRIORITARIA 2026-12-11': mejorar gancho, guion/retención y animación (más fluida y coherente) antes de generar el próximo episodio. Retención actual <45%, likes <3%.

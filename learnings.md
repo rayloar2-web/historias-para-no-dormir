@@ -17,3 +17,10 @@ Pendientes de mejora: voz natural (neural), espejo del video 002 muestra a un ho
 - Series con "P1/Parte 2" retienen y generan visitas al canal. Hora concreta (3 a. m.) y objeto doméstico (escalera, puerta, portero, vaso de agua) funcionan.
 - El 003 se subió con título "las tres reglas de mi familia ..." (sin gancho de prohibición, sin #shorts). Usar la fórmula: "Si <situación concreta>, NO <acción>. Historia de terror #Shorts" o "<N> reglas: ...".
 - Canal real: "No mires atras" @historiasdemedianoche2 (UCnEAegRunPT5-IS5zWiM1HQ), 4 suscriptores, ~3.100 vistas en 3 videos.
+
+## TAREA PRIORITARIA 2026-12-11 (pedido del usuario, datos reales de YouTube Studio)
+Menos del 45% de la gente se queda a ver el video y menos del 3% da like. Hay que mejorar, en 004/005 y todos los siguientes:
+1. GANCHO: primera línea y 3 primeros segundos más fuertes (regla/prohibición + detalle concreto + hora); sin intro lenta; el hook de 2 palabras debe aparecer ya en el segundo 0-1.
+2. GUION / RETENCIÓN: un giro o dato nuevo cada ~8-10 s, frases cortas, sin tiempos muertos, abrir un bucle de curiosidad al inicio que solo se cierra al final; pedir el like de forma natural en el cierre (ej. "si lo viste, dale like").
+3. ANIMACIÓN: más fluida y coherente: la imagen de cada línea debe corresponder a lo que se dice (usar escenas nuevas bedroom_chair, elevator_open, clothesline, guestbook propuestas en guiones_pendientes.md), cortes con movimiento de cámara continuo, sin repetir escenas, transiciones suaves.
+Medir en la siguiente revisión: retención media (>45% objetivo) y likes/vistas (>3%).
