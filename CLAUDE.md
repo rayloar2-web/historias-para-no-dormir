@@ -46,3 +46,6 @@ Opcionales: `voice_speed`, `pad`, `lead`, `sub_cy` (los defaults ya cumplen las 
 
 ## TAREA PRIORITARIA (2026-12-11)
 Leer learnings.md sección 'TAREA PRIORITARIA 2026-12-11': mejorar gancho, guion/retención y animación (más fluida y coherente) antes de generar el próximo episodio. Retención actual <45%, likes <3%.
+
+## MODO AUTOMÁTICO (2026-12-11)
+Solo 1 video por día, subido automáticamente por Windsor (privado + publish_at 21:00Z). NO hay segundo video manual (ahorro de créditos). 007_perro_audio queda guardado para otro día.
