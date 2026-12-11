@@ -1,0 +1,51 @@
+{
+ "title": "La señora y el permiso",
+ "hook": [
+  "NO",
+  "MIRES"
+ ],
+ "style": "analog",
+ "osd_label": "REC",
+ "osd_time": "2:47",
+ "pad": 0.25,
+ "lines": [
+  "Si de madrugada tu hijo te pregunta quién es la señora, no te des vuelta.",
+  "Soy papá soltero. Benja tiene cuatro años.",
+  "Anoche me quedé dormido en el sillón, con la tele prendida.",
+  "Dos cuarenta y siete. Benja me sacudió: Papi, ¿quién es la señora que te está peinando?",
+  "Ahí la sentí. Dedos fríos, separándome el pelo, mechón por mechón.",
+  "La tele se apagó sola. En la pantalla negra, la vi: parada atrás mío.",
+  "Benja me tapó los ojos: No la mires, papi. A mamá también la peinaba.",
+  "Y si tu mejor amigo te pide pasar, nunca digas que sí.",
+  "Vivo solo. Fede tiene llave de casa desde la secundaria. Nunca toca el timbre.",
+  "Anoche, a las tres y cuarto, golpeó despacito. Del otro lado: Juan, ¿puedo pasar?",
+  "Miré por la mirilla. El pasillo, vacío.",
+  "Pero abajo de la puerta, asomaban sus zapatillas rojas.",
+  "Me reí: dale, pasá. Y me escribió su mamá: Fede está en coma desde ayer.",
+  "La puerta seguía cerrada, con llave. Y pegado a mi oreja, Fede susurró: Gracias. No hacía falta abrir.",
+  "¿Qué harías vos: te das vuelta, o le decís que sí? Si te quedaste hasta acá, dale me gusta y comentame. Y si esta noche te peinan:"
+ ],
+ "scenes": [
+  "tv_reflection",
+  "crt_living0",
+  "living_tv",
+  "crt_living0",
+  "play_black",
+  "tv_reflection",
+  "play_black",
+  "cam_hall_figure",
+  "door_in_quiet",
+  "door_in",
+  "peephole",
+  "door_in_feet",
+  "cam_hall",
+  "door_in_quiet",
+  "bedroom"
+ ],
+ "scare_line": 4,
+ "sfx": {
+  "rain": true,
+  "knock": 9,
+  "subbass": 13
+ }
+}

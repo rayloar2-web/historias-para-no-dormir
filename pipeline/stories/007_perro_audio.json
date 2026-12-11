@@ -1,0 +1,50 @@
+{
+ "title": "El perro y el audio",
+ "hook": [
+  "OJOS",
+  "CERRADOS"
+ ],
+ "style": "analog",
+ "osd_label": "REC",
+ "osd_time": "3:07",
+ "pad": 0.25,
+ "lines": [
+  "Si de madrugada tu perro te lame la mano, no abras los ojos.",
+  "Vivo solo con Rocco, mi perrito. Duerme abajo de mi cama.",
+  "Cada noche dejo la mano colgando. Me la lame hasta que me duermo.",
+  "Anoche, a las tres y siete, la vecina me gritó por la ventana:",
+  "¡Martín, entrá a Rocco! Hace una hora que llora en tu patio.",
+  "La lengua se frenó. Y una mano me agarró la muñeca.",
+  "Abrí los ojos. Abajo de la cama, una voz ronca: Cerralos. Todavía no terminé.",
+  "Y si tu abuela muerta te manda un audio, no lo escuches entero.",
+  "Soy su nieto. La abuela Rosa murió en marzo. Le sigo pagando el celular.",
+  "Anoche, a las dos cuarenta y siete, me llegó un audio suyo. Duraba cuatro minutos.",
+  "Le di play. Silencio. Una heladera. Un reloj de pared. Una canilla que gotea.",
+  "Eran los ruidos de mi casa. Grabados desde adentro.",
+  "Minuto tres. Su voz: Nene, ¿por qué no me mirás? Estoy en tu sillón.",
+  "Miré el sillón. Vacío. Y el audio, en mi mano, contestó: No ahí, nene. Atrás tuyo.",
+  "¿Vos qué hacés: abrís los ojos, o escuchás el audio entero? Si te quedaste hasta acá, dale me gusta y comentame. Y si esta noche te lamen la mano:"
+ ],
+ "scenes": [
+  "bed_under",
+  "bedroom",
+  "play_black",
+  "bedroom",
+  "window_night",
+  "play_black",
+  "bed_under",
+  "door",
+  "window_night",
+  "crt_living0",
+  "living_tv",
+  "crt_living0",
+  "living_tv",
+  "tv_reflection",
+  "door"
+ ],
+ "scare_line": 6,
+ "sfx": {
+  "rain": true,
+  "subbass": 13
+ }
+}

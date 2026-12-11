@@ -1,118 +1,126 @@
-# Guiones pendientes: episodios 004 y 005 (2026-12-10)
+# Guiones pendientes: episodios 006 y 007 (2026-12-11)
 
-Reemplaza todo lo anterior: los guiones viejos de este archivo quedan descartados y no se reutilizan.
+Reemplaza todo lo anterior. 004 y 005 ya están renderizados y sus guiones viven en `pipeline/stories/`.
+
+**Objetivo:** subir la retención (hoy menos del 45 %) y los me gusta (hoy menos del 3 %). Los guiones de 004 y 005 fueron lentos y descriptivos. Estos aplican la estructura del Short viral J7-DSisOd6o (840K vistas, ver `learnings.md`).
+
+**Cómo están armados**
+- Cada episodio es una serie de 2 mini-historias de temas distintos. Cada una tiene el tamaño del viral (~80-90 palabras, ~27 s) y sigue sus pasos: regla en 2.ª persona → identidad en 3 palabras → nombre propio → hora exacta → diálogo directo que rompe lo que creías → giro que reinterpreta la regla.
+- Pasa algo nuevo cada 3-5 s (ver el inicio de cada línea). Las frases tienen 3-9 palabras y no hay descripciones largas.
+- El cierre tiene una pregunta binaria al espectador (para que comente), el pedido "Si te quedaste hasta acá, dale me gusta y comentame" y una frase que empalma con el hook del inicio (loop).
+- Temas nuevos: no repiten 001 (voz que te llama), 002 (autoestopista), 003 (VHS en pausa, el hombre de la ventana, carne cruda en el palier), 004 (silla, ascensor), 005 (ropa tendida, reloj, libro de visitas) ni los descartados (tres golpes a las 3:07, la cinta que no se pausa).
 
 **Notas para el render**
-- Base: `CLAUDE.md` + `learnings.md` (vidIQ): regla/prohibición en la primera línea, objeto doméstico concreto, hora exacta, consecuencia sin explicar, giro por mini-historia y giro final que reinterpreta.
-- Temas nuevos. No repiten 001 (voz que te llama de noche), 002 (autoestopista), 003 (VHS en pausa, el que saluda por la ventana, carne cruda en el palier) ni los descartados (golpes a las 3:07, cinta que no se pausa).
-- Duración calibrada con el 003 (208 palabras = 67 s con `pad` 0.25 y `voice_speed` 1.03): **004 ≈ 67-69 s, 005 ≈ 65-66 s**. Usar `"pad": 0.25`; si el render da menos de 60 s, subir a 0.3.
-- Las líneas se numeran desde 1. En el JSON, `scare_line` y `sfx` usan **índice base 0** (línea N → N-1).
-- Escenas por línea: la 1.ª es la recomendada (existente) y la 2.ª, una alternativa existente. "nueva" es una escena opcional para crear en `scenes_svg.py` (ver al final). El array JSON usa solo escenas existentes: máximo 2 usos por escena y nunca dos iguales seguidas.
-- `bedroom` muestra el reloj en **03:07** y `crt_living0` el reloj de pared en **2:47**; por eso esas horas aparecen en el texto.
+- Los JSON están listos y verificados con python3: `pipeline/stories/006_senora_permiso.json` y `pipeline/stories/007_perro_audio.json`. Cargan, cumplen `len(lines)==len(scenes)`, todas las escenas existen en el registro de `make_video.py`, ninguna se usa más de 2 veces y nunca hay dos iguales seguidas.
+- Duración medida con Kokoro `em_alex` (`voice_speed` 1.03, `pad` 0.25) y la misma fórmula que `make_video.py` (comprobada con 005: 65,14 s medidos contra 65,13 s del render): **006 = 66,1 s · 007 = 64,8 s**.
+- **"like" no se usa en el audio:** Kokoro (espeak en español) lo lee "líke". Por eso el cierre dice "dale me gusta", que se pronuncia bien y es el nombre del botón en YouTube en español. "laik" sonaría bien, pero se vería así en los subtítulos.
+- Las horas coinciden con los relojes de las escenas: `crt_living0` marca 2:47 y `bedroom` marca 03:07.
+- Las líneas se numeran desde 1. En el JSON, `scare_line` y `sfx` usan índice base 0 (línea N → N-1).
+- En las líneas 3, 6, 9, 12 y 15, `make_video.py` adelanta la animación 3 s. Por eso `door_in_feet` (006, línea 12) ya muestra los pies sin temblar, `play_black` (007, líneas 3 y 6) muestra la cara sin el cartel PLAY y `door` (007, línea 15) arranca con la abuela en la puerta.
+- Render: `python3 -I pipeline/make_video.py pipeline/stories/006_senora_permiso.json videos/006_senora_permiso.mp4 /tmp/work` (igual con `007_perro_audio`). Fotogramas a revisar: 006 a los 16 s (susto) y 52 s; 007 a los 22 s (susto) y 51 s.
 
 ---
 
-## 004 — La silla / El ascensor (serie de 2 + giro final)
+## 006 — La señora y el permiso
 
-- **Título (91 car.):** Si a las 3:07 tu silla está mirando tu cama, NO prendas la luz | Historia de terror #shorts
-- **Hook:** `LUZ APAGADA`. Loop: la línea 14 termina en "dejá la…" y el video vuelve a abrir con LUZ APAGADA.
-- **scare_line:** línea 5 → JSON `4`. Sub-bass en la línea 13 → JSON `12`.
-- **Extensión:** 14 líneas, 219 palabras, ≈ 68 s.
-- **Mini-historia 1 (líneas 1-6, dormitorio):** la silla con rueditas que solo se mueve a oscuras. Giro: con la luz prendida está en su lugar; a oscuras rueda hasta la almohada y cruje como cuando alguien se sienta.
-- **Mini-historia 2 (líneas 7-13, ascensor):** a las 3:07 se abre solo en mi piso; al poner un pie suena la alarma de sobrecarga. Giro: no está vacío, está lleno, y cada noche alguien se baja en mi piso.
-- **Giro final (línea 14):** los que bajaron del ascensor se turnan en la silla para mirarme.
+- **Título (99 car.):** Si a las 2:47 tu hijo te pregunta quién es la señora, NO te des vuelta | Historia de terror #shorts
+- **Hook:** `NO MIRES`. Loop: la línea 15 termina en "Y si esta noche te peinan:" y el video vuelve a abrir con NO MIRES.
+- **JSON:** `osd_time` "2:47" · `scare_line` 4 (línea 5) · `sfx` {"rain": true, "knock": 9, "subbass": 13}. Los golpes caen en la línea 10, con la puerta de `door_in` temblando. El sub-bass va en la línea 14.
+- **Extensión:** 15 líneas, 204 palabras, 66,1 s.
+- **Mini-historia 1 (líneas 1-7, living, 2:47). La señora que peina.** Identidad "Soy papá soltero", nombre Benja. Diálogo: "Papi, ¿quién es la señora que te está peinando?" (11 s). Giros: dedos fríos en el pelo (16 s), la ve reflejada en la tele apagada (20 s) y "A mamá también la peinaba" (25 s), que reinterpreta "papá soltero".
+- **Mini-historia 2 (líneas 8-14, puerta del departamento, 3:15). El amigo que pide pasar.** Identidad "Vivo solo", nombres Fede y Juan. Diálogo: "Juan, ¿puedo pasar?" (37 s). Giros: la mirilla muestra el pasillo vacío (42 s), sus zapatillas asoman abajo de la puerta (45 s), "Fede está en coma desde ayer" (48 s) y "No hacía falta abrir" (52 s): la regla no era abrir, era decir que sí.
 
-1. Si a las tres y siete tu silla está mirando tu cama, no prendas la luz.
-   ↳ `bedroom` · `play_black` · nueva: `bedroom_chair`
-2. Un martes me desperté y la mía estaba girada hacia la cama. Como si alguien se hubiera sentado a mirarme dormir.
-   ↳ `play_black` · `tv_reflection` · nueva: `bedroom_chair`
-3. Prendí la luz. Estaba en su lugar, contra el escritorio. Me reí solo y apagué.
-   ↳ `bedroom` · `living_tv` · nueva: `bedroom_lit`
-4. En lo oscuro, escuché las rueditas de la silla. Despacito, acercándose a la cama.
-   ↳ `play_black` · `bed_under`
-5. Se frenaron al lado de mi almohada. Y la silla crujió, como cruje cuando alguien se sienta. **[SUSTO]**
-   ↳ `bed_under` · `tv_reflection` · nueva: `bedroom_chair`
-6. Con la luz apagada, se conforma con mirarte de lejos. Si la prendés, sabe que lo viste.
-   ↳ `tv_reflection` · `window_night`
-7. Y si a esa hora el ascensor se abre solo en tu piso, no te subas.
-   ↳ `cam_hall` · `peephole` · nueva: `elevator_open`
-8. Una noche salí al pasillo a sacar la basura, y estaba ahí: abierto, vacío, con la luz parpadeando.
-   ↳ `peephole` · `cam_hall` · nueva: `elevator_open`
-9. Puse un pie adentro, y sonó la alarma de sobrecarga.
-   ↳ `cam_hall` · `door_in_quiet` · nueva: `elevator_open`
-10. No estaba vacío. Estaba lleno. Y olía a encierro, a mucha gente junta.
-    ↳ `cam_hall_figure` · `tv_reflection`
-11. Desde esa noche, a las tres y siete, para en mi piso. Y la alarma suena cada vez menos, como si se fueran bajando.
-    ↳ `door_in_feet` · `door_in_quiet`
-12. El técnico vino tres veces. Dice que el sensor anda perfecto.
-    ↳ `peephole` · `door_in_quiet`
-13. Anoche no sonó. Ya se bajaron todos.
-    ↳ `cam_hall_figure` · `door_in_quiet`
-14. Ahora sé por qué mi silla cruje toda la noche: se turnan para mirarme. Esta noche, por favor, dejá la
-    ↳ `bed_under` · `tv_reflection` · nueva: `bedroom_chair`
+1. (0,3 s) Si de madrugada tu hijo te pregunta quién es la señora, no te des vuelta.
+   ↳ `tv_reflection`: la señora parada atrás del sillón, en la tele apagada
+2. (4,7 s) Soy papá soltero. Benja tiene cuatro años.
+   ↳ `crt_living0`: el living de la casa
+3. (7,7 s) Anoche me quedé dormido en el sillón, con la tele prendida.
+   ↳ `living_tv`: el sillón iluminado por la estática de la tele
+4. (11,2 s) Dos cuarenta y siete. Benja me sacudió: Papi, ¿quién es la señora que te está peinando?
+   ↳ `crt_living0`: el reloj de pared marca 2:47
+5. (16,3 s) Ahí la sentí. Dedos fríos, separándome el pelo, mechón por mechón. **[SUSTO]**
+   ↳ `play_black`: oscuridad de la que sale una cara
+6. (20,3 s) La tele se apagó sola. En la pantalla negra, la vi: parada atrás mío.
+   ↳ `tv_reflection`: el reflejo en la pantalla negra, ella atrás del sillón
+7. (24,5 s) Benja me tapó los ojos: No la mires, papi. A mamá también la peinaba.
+   ↳ `play_black`: negro, porque le taparon los ojos
+8. (28,6 s) Y si tu mejor amigo te pide pasar, nunca digas que sí.
+   ↳ `cam_hall_figure`: alguien se acerca por el pasillo del edificio
+9. (32,2 s) Vivo solo. Fede tiene llave de casa desde la secundaria. Nunca toca el timbre.
+   ↳ `door_in_quiet`: la puerta del departamento
+10. (36,9 s) Anoche, a las tres y cuarto, golpeó despacito. Del otro lado: Juan, ¿puedo pasar?
+    ↳ `door_in`: la puerta tiembla con tres golpes (+ `knock`)
+11. (41,9 s) Miré por la mirilla. El pasillo, vacío.
+    ↳ `peephole`: pasillo vacío visto por la mirilla
+12. (44,5 s) Pero abajo de la puerta, asomaban sus zapatillas rojas.
+    ↳ `door_in_feet`: la sombra de dos pies en la luz de abajo de la puerta
+13. (47,9 s) Me reí: dale, pasá. Y me escribió su mamá: Fede está en coma desde ayer.
+    ↳ `cam_hall`: el pasillo sigue vacío en la cámara
+14. (52,2 s) La puerta seguía cerrada, con llave. Y pegado a mi oreja, Fede susurró: Gracias. No hacía falta abrir.
+    ↳ `door_in_quiet`: la puerta cerrada (+ sub-bass)
+15. (58,3 s) ¿Qué harías vos: te das vuelta, o le decís que sí? Si te quedaste hasta acá, dale me gusta y comentame. Y si esta noche te peinan:
+    ↳ `bedroom`: tu pieza esta noche → loop a NO MIRES
 
-```json
-"title": "La silla y el ascensor", "hook": ["LUZ", "APAGADA"], "style": "analog", "pad": 0.25,
-"scenes": ["bedroom","play_black","bedroom","play_black","bed_under","tv_reflection","cam_hall","peephole","cam_hall","cam_hall_figure","door_in_feet","peephole","cam_hall_figure","bed_under"],
-"scare_line": 4,
-"sfx": {"rain": true, "subbass": 12}
+**Descripción de YouTube**
+```
+¿Te darías vuelta? Dos reglas para la madrugada: si tu hijo te pregunta quién es la señora, no mires atrás. Y si tu mejor amigo te pide pasar, nunca le digas que sí.
+Contame en los comentarios qué harías vos y dale me gusta si llegaste hasta el final.
+Una historia de terror nueva cada noche.
+Contenido hecho con ayuda de inteligencia artificial.
+#shorts #historiasdeterror #terror #miedo #analoghorror #creepypasta #reglasdeterror #paranormal
 ```
 
-`door_in_feet` hace temblar la puerta (golpes) sin sonido: queda inquietante, así que no hace falta `knock`. El `osd_time` por defecto (03:07:ss) coincide con la historia.
+**Etiquetas:** historias de terror, historia de terror, terror, miedo, shorts, analog horror, creepypasta, reglas de terror, relatos de terror, terror en español, paranormal, la señora, no mires, puedo pasar
 
 ---
 
-## 005 — La casa de la costa (3 reglas + giro final)
+## 007 — El perro y el audio
 
-- **Título (96 car.):** 3 reglas de una casa en la costa: NUNCA dejes ropa tendida de noche | Historia de terror #shorts
-- **Hook:** `SE QUEDÓ`. Loop: la línea 13 termina en "con la tinta todavía fresca:" y vuelve a abrir con SE QUEDÓ. Es el destino del narrador, que sigue en la casa contando lo mismo.
-- **scare_line:** línea 5 → JSON `4`. Sub-bass en la línea 12 → JSON `11`.
-- **Extensión:** 13 líneas, 208 palabras, ≈ 66 s.
-- **Regla 1 (líneas 1-6, la soga del patio):** la camisa olvidada se infla sin viento. Giro: está tibia y abotonada hasta el cuello, y al soltarla se queda parada sola. Alguien la tenía puesta.
-- **Regla 2 (líneas 7-9, el reloj del living en 2:47):** le doy cuerda. Giro: algo en la casa se despierta, y el tic tac sigue adentro de las paredes aunque frene las agujas. La casa está viva.
-- **Regla 3 + giro final (líneas 10-13, libro de visitas):** al lado del nombre de cada inquilino de treinta veranos dice "se quedó"; el mío ya está escrito. Esto reinterpreta todo: la frase de la dueña "no la escribí yo", quién tenía puesta la camisa y qué late en las paredes.
+- **Título (86 car.):** Si a las 3:07 tu perro te lame la mano, NO abras los ojos | Historia de terror #shorts
+- **Hook:** `OJOS CERRADOS`. Loop: la línea 15 termina en "Y si esta noche te lamen la mano:" y el video vuelve a abrir con OJOS CERRADOS.
+- **JSON:** `osd_time` "3:07" · `scare_line` 6 (línea 7) · `sfx` {"rain": true, "subbass": 13}. El sub-bass va en la línea 14. No lleva `knock`: la puerta de `door` tiembla en silencio.
+- **Extensión:** 15 líneas, 211 palabras, 64,8 s.
+- **Mini-historia 1 (líneas 1-7, dormitorio, 3:07). La mano que lamen.** Identidad "Vivo solo con Rocco", nombres Rocco y Martín. Diálogo: la vecina grita "¡Martín, entrá a Rocco! Hace una hora que llora en tu patio" (16 s), así que lo que lame no es el perro. Giros: una mano le agarra la muñeca (19 s), abre los ojos y la voz de abajo de la cama dice "Cerralos. Todavía no terminé" (22 s).
+- **Mini-historia 2 (líneas 8-14, living, 2:47). El audio de la abuela.** Identidad "Soy su nieto", nombre Rosa, y un detalle real: le sigue pagando el celular. Giros: el audio tiene los ruidos de su casa (45 s), "Nene, ¿por qué no me mirás? Estoy en tu sillón" (48 s) y el audio contesta en vivo: "No ahí, nene. Atrás tuyo" (52 s).
 
-1. Nunca dejes ropa tendida de noche. Es la primera regla de la casa que alquilé en la costa.
-   ↳ `window_night` · `door` · nueva: `clothesline`
-2. Estaba en una lista, pegada en la heladera con un imán de caracol. La dueña me dijo: respetala, no la escribí yo.
-   ↳ `door` · `crt_living0`
-3. La primera noche me olvidé una camisa en la soga. A las tres y siete, la vi por la ventana.
-   ↳ `bedroom` · `window_night`
-4. La lluvia caía derechita, sin viento. Y la camisa se inflaba y se desinflaba, como si alguien adentro respirara.
-   ↳ `window_night` · `play_black` · nueva: `clothesline`
-5. Salí a descolgarla. Estaba tibia. Y abotonada hasta el cuello. **[SUSTO]**
-   ↳ `play_black` · `door_in_quiet` · nueva: `clothesline`
-6. La solté. Y antes de caer al barro, se quedó parada un segundo. Sola.
-   ↳ `tv_reflection` · `cam_hall_figure` · nueva: `clothesline`
-7. Regla dos: el reloj del living está parado en las dos cuarenta y siete. No le des cuerda.
-   ↳ `crt_living0` · `living_tv`
-8. Le di cuerda igual. Con el primer tic, en algún lugar de la casa, algo suspiró, como quien se despierta.
-   ↳ `living_tv` · `door_in_quiet`
-9. Frené las agujas con el dedo. Pero el tic tac siguió. Adentro de las paredes.
-   ↳ `crt_living0` · `door_in_quiet`
-10. Regla tres: no abras el libro de visitas.
-    ↳ `door_in_quiet` · `bedroom` · nueva: `guestbook`
-11. La última mañana, a las seis y diez, con el auto cargado, lo abrí para firmar.
-    ↳ `seat` · `door`
-12. Treinta veranos de inquilinos. Y al lado de cada nombre, dos palabras: se quedó.
-    ↳ `door` · `play_black` · nueva: `guestbook`
-13. Busqué mi nombre. Ya estaba escrito. Y al lado, con la tinta todavía fresca:
-    ↳ `play_black` · `bedroom` · nueva: `guestbook`
+1. (0,3 s) Si de madrugada tu perro te lame la mano, no abras los ojos.
+   ↳ `bed_under`: ojos que brillan abajo de la cama y dedos que asoman
+2. (4,0 s) Vivo solo con Rocco, mi perrito. Duerme abajo de mi cama.
+   ↳ `bedroom`: el dormitorio
+3. (7,6 s) Cada noche dejo la mano colgando. Me la lame hasta que me duermo.
+   ↳ `play_black`: oscuridad, con los ojos cerrados
+4. (11,7 s) Anoche, a las tres y siete, la vecina me gritó por la ventana:
+   ↳ `bedroom`: el reloj marca 03:07
+5. (15,5 s) ¡Martín, entrá a Rocco! Hace una hora que llora en tu patio.
+   ↳ `window_night`: afuera, de noche, una figura en la calle (la vecina)
+6. (19,1 s) La lengua se frenó. Y una mano me agarró la muñeca.
+   ↳ `play_black`: oscuridad con una cara, todavía con los ojos cerrados
+7. (22,3 s) Abrí los ojos. Abajo de la cama, una voz ronca: Cerralos. Todavía no terminé. **[SUSTO]**
+   ↳ `bed_under`: ojos y dedos abajo de la cama
+8. (27,0 s) Y si tu abuela muerta te manda un audio, no lo escuches entero.
+   ↳ `door`: una anciana abre la puerta (la abuela)
+9. (30,7 s) Soy su nieto. La abuela Rosa murió en marzo. Le sigo pagando el celular.
+   ↳ `window_night`: noche de lluvia y una silueta que mira hacia la ventana
+10. (35,2 s) Anoche, a las dos cuarenta y siete, me llegó un audio suyo. Duraba cuatro minutos.
+    ↳ `crt_living0`: el reloj de pared marca 2:47
+11. (40,1 s) Le di play. Silencio. Una heladera. Un reloj de pared. Una canilla que gotea.
+    ↳ `living_tv`: el living oscuro con el ruido de la estática
+12. (44,6 s) Eran los ruidos de mi casa. Grabados desde adentro.
+    ↳ `crt_living0`: su living, con el reloj que se escucha en el audio
+13. (47,7 s) Minuto tres. Su voz: Nene, ¿por qué no me mirás? Estoy en tu sillón.
+    ↳ `living_tv`: el sillón vacío
+14. (51,5 s) Miré el sillón. Vacío. Y el audio, en mi mano, contestó: No ahí, nene. Atrás tuyo.
+    ↳ `tv_reflection`: el sillón vacío y ella parada atrás (+ sub-bass)
+15. (56,1 s) ¿Vos qué hacés: abrís los ojos, o escuchás el audio entero? Si te quedaste hasta acá, dale me gusta y comentame. Y si esta noche te lamen la mano:
+    ↳ `door`: la abuela en la puerta abierta → loop a OJOS CERRADOS
 
-```json
-"title": "La casa de la costa", "hook": ["SE", "QUEDÓ"], "style": "analog", "pad": 0.25,
-"scenes": ["window_night","door","bedroom","window_night","play_black","tv_reflection","crt_living0","living_tv","crt_living0","door_in_quiet","seat","door","play_black"],
-"scare_line": 4,
-"sfx": {"rain": true, "rain_gain": 0.13, "knock": 1, "subbass": 11}
+**Descripción de YouTube**
+```
+¿Abrirías los ojos? Dos reglas para la madrugada: si tu perro te lame la mano, no abras los ojos. Y si tu abuela muerta te manda un audio, no lo escuches entero.
+Contame en los comentarios qué harías vos y dale me gusta si llegaste hasta el final.
+Una historia de terror nueva cada noche.
+Contenido hecho con ayuda de inteligencia artificial.
+#shorts #historiasdeterror #terror #miedo #analoghorror #creepypasta #leyendasurbanas #paranormal
 ```
 
-`door` golpea y después abre la dueña (anciana). El `knock` de la línea 2 sincroniza con esos golpes. En la línea 12, la puerta se abre justo cuando se dice "se quedó".
-
----
-
-## Escenas nuevas opcionales (mejoran el calce; si no hay tiempo, usar el array de arriba)
-- `bedroom_chair`: variante de `_bedroom` (reloj 03:07) con una silla de escritorio con rueditas girada hacia la cama y, con `lt` > 2, pegada a la almohada. Variante `bedroom_lit`: mismo cuarto con la luz prendida y la silla contra el escritorio.
-- `elevator_open`: ascensor abierto en el pasillo, cabina vacía con tubo que parpadea, espejo y cartel rojo "SOBRECARGA" que titila.
-- `clothesline`: patio de noche, lluvia vertical sin viento, soga con una camisa inflada como un torso y abotonada; con `lt` > 2 queda parada sola en el barro.
-- `guestbook`: libro de visitas abierto con columnas de nombres y "se quedó" al lado de cada uno; la última línea con tinta fresca que brilla.
-- Sonidos nuevos opcionales: zumbido de alarma de sobrecarga (004, JSON 8) y tic tac de reloj (005, JSON 7-8), siempre bajos según la preferencia del usuario.
+**Etiquetas:** historias de terror, historia de terror, terror, miedo, shorts, analog horror, creepypasta, leyendas urbanas, relatos de terror, terror en español, paranormal, ojos cerrados, perro, audio de un muerto
