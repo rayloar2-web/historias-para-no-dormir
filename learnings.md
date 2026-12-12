@@ -37,3 +37,9 @@ Créditos vidIQ: 77 restantes tras esta consulta (el usuario también gasta cré
 - 003 Tres reglas (~89 s): 940 vistas, retención 29.2% (26 s), 9 likes (1.0%), 2 subs. Más minutos vistos pero peor %: demasiado largo/lento.
 - 0 comentarios en todos: cierre con pregunta directa + 'dale me gusta y comentame' (aplicado desde 006).
 - Conclusión: retención cae con duración >70 s; 004-006 (65-68 s) son el punto medio. Comparar 004/006 con estos números. Sin CTR/impresiones en Windsor.
+
+## Análisis Windsor 2026-12-12 (noche)
+- 001 1163 v, ret 44.2%, 19 likes | 002 1061 v, ret 50.2%, 20 likes | 003 1286 v, ret 29.1% (89 s), 13 likes, 3 subs.
+- "El secreto detrás de la regla 3" (publicado por el usuario, ~005): 218 v, ret 25.8%, 4 likes.
+- 004 "Si a las 3:07 tu silla..." (formato regla-título): 47 v tras ~24 h, ret 38.2% (33 s promedio, el mayor tiempo visto), 1 like. Pocas vistas: sin conclusión fuerte aún.
+- 006/007 todavía sin datos en Windsor. 0 comentarios en todos. Likes/vistas ~1.7% (meta 3%).
