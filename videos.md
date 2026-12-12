@@ -1,5 +1,5 @@
 # Registro de videos
-**Próximo episodio: 007 (ya guionado, sin renderizar; usar para mañana)** (004 y 005 renderizados 2026-12-10)
+**Próximo episodio: 008 (guion nuevo con Opus)** (004 y 005 renderizados 2026-12-10)
 
 | # | Título | Gancho | YouTube | Estado |
 |---|--------|--------|---------|--------|
@@ -10,3 +10,4 @@
 | 005 | La casa de la costa (serie 65 s) | gancho SE QUEDÓ | PENDIENTE DE SUBIR MANUAL por el usuario a las 21:00 Argentina (00:00Z 2026-12-11) |
 
 | 006 | La señora y el permiso (serie 66 s) | hook NO MIRES | SUBIDO por Windsor (privado, publica 2026-12-11 21:00Z), id BAi7mIETsps |
+| 007 | El perro y el audio (serie 65 s) | hook OJOS CERRADOS | SUBIDO por Windsor (privado, publica 2026-12-12 21:00Z), id -zY96IwI-as |
