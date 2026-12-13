@@ -9,6 +9,7 @@ CACHE = os.path.join(REPO, '.cache')
 KOKORO_LIB = os.environ.get('KOKORO_LIB') or os.path.join(CACHE, 'pylib')
 if os.path.isdir(KOKORO_LIB): sys.path.insert(0, KOKORO_LIB)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from motion import *
 STORY_PATH = os.path.abspath(sys.argv[1]); OUT_PATH = os.path.abspath(sys.argv[2])
 WORK = os.path.abspath(sys.argv[3]) if len(sys.argv) > 3 else os.path.join(os.path.dirname(OUT_PATH), "work")
 os.makedirs(WORK, exist_ok=True); os.chdir(WORK)
@@ -181,7 +182,8 @@ def draw_sub(img, T):
     if cur is None: return img
     t0 = cur[0][1]
     age = T - t0
-    sc = 1.0 + 0.16 * math.exp(-age * 14) * math.cos(age * 22) if age >= 0 else 0.9
+    sc = 0.82 + 0.18 * spring(age, 3.2, 9.0) if age >= 0 else 0.82   # resorte con overshoot suave
+    slide = 26 * (1 - out_back(age / 0.22)) if age >= 0 else 26
     words = [w.upper() for w, _, _ in cur]
     font = F_SUB if sum(len(w) for w in words) < 17 else F_SUB_S
     layer = Image.new("RGBA", (W, 260), (0, 0, 0, 0))
@@ -206,7 +208,7 @@ def draw_sub(img, T):
     ln = layer.size
     layer = layer.resize((int(ln[0] * sc), int(ln[1] * sc)), Image.BICUBIC)
     cy = SUB_CY
-    img.paste(layer, (int((W - layer.size[0]) / 2), int(cy - layer.size[1] / 2)), layer)
+    img.paste(layer, (int((W - layer.size[0]) / 2), int(cy - layer.size[1] / 2 + slide)), layer)
     return img
 
 # --- post fx ---
@@ -216,11 +218,14 @@ GRAIN = [np.random.randn(H, W, 1) * 9 for _ in range(6)]
 dust = [(random.random() * W, random.random() * H, random.random() * 2 + 0.6, random.random() * 6) for _ in range(60)]
 
 def post(img, T, lt, scene, idx):
-    # camera: slow push-in + drift
-    z = 1.08 + 0.014 * lt + (0.06 if scene == "shadow" else 0) * min(1, lt / 2.5)
+    # camara: empuje con ease-out (nunca lineal) + golpe de entrada con anticipacion/overshoot + handheld continuo
+    punch = 0.0 if idx == 0 else 0.07 * (1 - anticipate(lt, 0.5, 0.10))          # entra encima y se asienta con rebote
+    push = 0.05 * out_cubic(lt / 3.0) + 0.02 * in_out_cubic(lt / 6.0)
+    z = 1.10 + push + punch + (0.06 if scene == "shadow" else 0) * out_cubic(lt / 2.5)
+    z += 0.02 * max(0, 1 - lt / 0.6) * (1 if idx == SCARE else 0)                  # sacudida de susto
     cw, ch = W / z, H / z
-    ox = (W - cw) / 2 + 12 * math.sin(T * 0.6 + idx)
-    oy = (H - ch) / 2 + 10 * math.cos(T * 0.5 + idx)
+    ox = (W - cw) / 2 + 14 * handheld(T, idx) + 8 * breathe(T, 5.0, idx)
+    oy = (H - ch) / 2 + 12 * handheld(T + 7, idx * 1.3) + 6 * breathe(T, 3.7, idx)
     ox = min(max(ox, 0), W - cw); oy = min(max(oy, 0), H - ch)
     img = img.resize((W, H), Image.BICUBIC, box=(ox, oy, ox + cw, oy + ch))
     d = ImageDraw.Draw(img, "RGBA")
@@ -287,10 +292,17 @@ def render_frame(f):
     # hook title (first 2.2 s)
     if T < 2.4:
         d = ImageDraw.Draw(img, "RGBA")
-        a = int(255 * min(1, T / 0.25, (2.4 - T) / 0.4))
+        a = int(255 * min(1, T / 0.2, (2.4 - T) / 0.35))
         for j, txt in enumerate(HOOK):
-            tw = d.textlength(txt, font=F_T)
-            d.text(((W - tw) / 2, 200 + j * 90), txt, font=F_T, fill=(235, 30, 45, a), stroke_width=7, stroke_fill=(0, 0, 0, a))
+            tt0 = T - 0.10 * j                                   # palabras escalonadas
+            e = anticipate(tt0, 0.5, 0.10)                       # entra con overshoot
+            ex = in_back((tt0 - 1.95) / 0.4) if tt0 > 1.95 else 0 # sale con anticipacion
+            fs = int(74 * (1.0 + 0.55 * (1 if j == len(HOOK) - 1 else 0.0)) * (0.55 + 0.45 * clamp(e, 0, 1.15)))
+            fnt = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Black.otf", max(20, fs))
+            tw = d.textlength(txt, font=fnt)
+            yy_ = 200 + j * 100 + 40 * (1 - clamp(e, 0, 1.2)) - 50 * ex
+            col = (255, 255, 255, a) if j < len(HOOK) - 1 else (235, 30, 45, a)   # contraste: palabra clave en rojo, grande
+            d.text(((W - tw) / 2, yy_), txt, font=fnt, fill=col, stroke_width=9, stroke_fill=(0, 0, 0, a))
     img = draw_sub(img, T)
     img.save(f"frames2/f{f:05d}.png")
 

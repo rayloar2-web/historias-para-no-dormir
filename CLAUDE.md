@@ -52,3 +52,11 @@ Solo 1 video por día, subido automáticamente por Windsor (privado + publish_at
 
 ## 008 (2026-12-13)
 Gancho: ver 'GANCHO PARA 008' en learnings.md. Estilo Flat Glow de prueba: avisar al usuario con el video y esperar su OK antes de subir.
+
+## REGLAS VISUALES Y DE MOVIMIENTO (2026-12-13, obligatorias)
+- Skills instaladas en `.claude/skills/`: gsap-* (easing/timeline), animation-principles + motion-art-direction + javascript-animation (iart-ai/motion-skills), impeccable (tipografía/jerarquía/contraste). Leerlas antes de tocar animación o texto.
+- Estética limpia y alto contraste: texto blanco con contorno oscuro, palabra clave resaltada (amarillo en subs, rojo en gancho); un solo foco por plano.
+- **Cero movimiento lineal.** Todo se mueve con `pipeline/motion.py` (out_cubic, in_out_cubic, out_back, anticipate, spring, handheld). Entradas con anticipación + overshoot suave; salidas con in_back/ease-in.
+- Ningún plano estático: cámara con handheld + respiración continuos, capas con parallax, niebla/partículas. Cada corte = golpe de cámara que se asienta con rebote.
+- Ritmo Shorts: cambio visual cada ≤2,5 s, gancho en 2 s, subtítulos con pop de resorte.
+- **Revisión Gemini obligatoria** tras cada render: `python3 pipeline/gemini_review.py videos/NNN.mp4 --story pipeline/stories/NNN.json` (usa GEMINI_API_KEY de `.env`, ignorado por git; nunca commitear ni imprimir la clave). Si hay fallos severidad alta (exit 2): corregir y re-renderizar antes de dar por terminado.

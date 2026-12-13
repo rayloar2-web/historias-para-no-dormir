@@ -3,6 +3,7 @@ figuras suavizadas (dibujadas a 2x y reducidas). Reemplaza road/forest de scenes
 import math, random
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
+from motion import out_cubic, in_out_cubic, out_back
 
 W, H = 720, 1280
 _r = random.Random(21)
@@ -180,7 +181,7 @@ def road(lt, T, eyes_after=3.0, approach=4.0, rain=True, girl_on=True):
     a += (np.asarray(cone, np.float32) / 255 * 255)[..., None] * np.array([1.0, 0.95, 0.78], np.float32) * 0.55
     glow(a, W / 2, hy + 10, 200, (255, 240, 200), 0.5 * fl, 1.6, 0.5)
     # figura: se acerca con el auto
-    appr = min(1.0, lt / approach)
+    appr = in_out_cubic(lt / approach)       # aproximacion con aceleracion/frenado, no lineal
     sc = 0.55 + 0.55 * appr; fx = 400 + 80 * appr; fyb = hy + 40 + 300 * appr ** 1.4
     g = girl(sc, T, wrong=1.0 if lt > eyes_after else 0.0)
     if not girl_on: g = Image.new('RGBA', (2, 2), (0, 0, 0, 0))
@@ -221,7 +222,7 @@ def forest(lt, T):
         a = a * (1 - mk) + np.array(col, np.float32) * mk
         fog(a, T, 380 + layer * 40, 1000, (46, 66, 70), 0.30, 5 + layer * 3, layer * 200)
     # figura alta y delgada entre los árboles, se acerca
-    appr = min(1.0, lt / 4.5)
+    appr = in_out_cubic(lt / 4.5)
     fx = 360 + 20 * math.sin(T * 0.5); top = 520 - 60 * appr; hgt = 360 + 220 * appr
     m = Image.new("L", (W, H), 0); dm = ImageDraw.Draw(m)
     wd = 22 + 22 * appr
@@ -232,7 +233,7 @@ def forest(lt, T):
     mk = (np.asarray(m.filter(ImageFilter.GaussianBlur(1.2)), np.float32) / 255)[..., None]
     a = a * (1 - mk * 0.96)
     if lt > 1.0 and int(T * 3) % 9:
-        e = min(1.0, (lt - 1.0) / 1.5)
+        e = out_cubic((lt - 1.0) / 1.5)
         for s in (-1, 1): glow(a, fx + s * wd * 0.35, top + wd * 1.0, 22 + 10 * appr, (255, 70, 50), 0.95 * e)
     fog(a, T, 700, 1180, (60, 80, 86), 0.5, 9, 40)
     return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))

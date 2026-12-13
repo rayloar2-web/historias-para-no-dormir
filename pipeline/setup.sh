@@ -7,7 +7,7 @@ if ! fc-list 2>/dev/null | grep -qi "inter"; then (apt-get update -qq && apt-get
 python3 -c "import numpy, PIL" 2>/dev/null || pip install -q numpy pillow
 python3 -c "import onnxruntime" 2>/dev/null || pip install -q onnxruntime
 if [ ! -f "$C/pylib/kokoro_onnx/__init__.py" ] || [ ! -d "$C/pylib/cairosvg" ]; then
-  pip install -q --target "$C/pylib" kokoro-onnx soundfile cairosvg
+  pip install -q --target "$C/pylib" kokoro-onnx soundfile cairosvg google-genai
 fi
 B=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
 [ -s "$C/kokoro/k.onnx" ] || curl -sSL -o "$C/kokoro/k.onnx" "$B/kokoro-v1.0.int8.onnx"
