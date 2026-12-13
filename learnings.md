@@ -44,3 +44,10 @@ Créditos vidIQ: 77 restantes tras esta consulta (el usuario también gasta cré
 - 004 "Si a las 3:07 tu silla..." (formato regla-título): 47 v tras ~24 h, ret 38.2% (33 s promedio, el mayor tiempo visto), 1 like. Pocas vistas: sin conclusión fuerte aún.
 - 006/007 todavía sin datos en Windsor. 0 comentarios en todos. Likes/vistas ~1.7% (meta 3%).
 - 2026-12-13: 003 llegó a 1.000 vistas aunque tiene la peor retención (29%, 89 s): el título/tema de reglas atrajo clics, pero el video largo pierde audiencia.
+
+## GANCHO PARA 008 (2026-12-13, basado en comparaciones)
+- 002 (46 s, "No frenes") = mejor retención (50%); 001 (30 s) 44%; 003 (89 s) 29% pero 1.286 vistas por el título de reglas; 004 (formato "Si a las X, NO...") mayor tiempo visto (33 s).
+- Regla: título "Si a las H:MM <situación concreta>, NO <acción>" (clics) + duración 60-66 s (mínimo permitido, no más: la retención cae con la duración).
+- Primeros 2 s: arrancar directo con la amenaza/regla en la 1ª línea hablada, sin presentación; el hook de 2 palabras en pantalla = la prohibición (ej. NO MIRES).
+- Giro a los ~8-10 s (no al final) y cierre que se une con el hook (loop). Pregunta final + 'dale me gusta y comentame'.
+- 008: estilo Flat Glow (probar). Mostrar el video al usuario y esperar su confirmación antes de subir.

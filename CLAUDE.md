@@ -49,3 +49,6 @@ Leer learnings.md sección 'TAREA PRIORITARIA 2026-12-11': mejorar gancho, guion
 
 ## MODO AUTOMÁTICO (2026-12-11)
 Solo 1 video por día, subido automáticamente por Windsor (privado + publish_at 21:00Z). NO hay segundo video manual (ahorro de créditos). 007_perro_audio queda guardado para otro día.
+
+## 008 (2026-12-13)
+Gancho: ver 'GANCHO PARA 008' en learnings.md. Estilo Flat Glow de prueba: avisar al usuario con el video y esperar su OK antes de subir.
