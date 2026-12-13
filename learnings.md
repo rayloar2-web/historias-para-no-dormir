@@ -54,3 +54,17 @@ Créditos vidIQ: 77 restantes tras esta consulta (el usuario también gasta cré
 
 ## 2026-12-13 hito 006 (1.000 vistas en ~1 día, 8 subs)
 Título fórmula "Si a las H:MM <situación concreta>, NO <acción>" + serie de 66 s funcionó mucho mejor que 001-003 (que tardaron días). Es la prueba de la fórmula: repetirla en 008 (ya aplicada). Medir retención de 006 cuando Windsor la devuelva.
+
+## ANÁLISIS 2026-12-13 22:13Z (Windsor, desde 12-08; 007 aún sin datos)
+| video | vistas | likes | subs | dur.media | retención |
+|---|---|---|---|---|---|
+| 001 Nunca contestes | 1.164 | 19 | 1 | 17 s | 44% |
+| 002 Chica de la ruta | 1.094 | 21 | 2 | 23 s | 51% |
+| 003 Tres reglas | 1.288 | 13 | 3 | 25 s | 29% |
+| 004 Secreto regla 3 | 218 | 4 | 0 | 20 s | 26% |
+| 005 Silla/cama (3:07) | 121 | 2 | 0 | 32 s | 37% |
+| 006 Señora (2:47) | 1.140 | 21 | 8 | 27 s | 35% |
+- 006 es el mejor en suscriptores (8) y minutos vistos (272) en ~1 día: la fórmula de título "Si a las H:MM…, NO…" + serie ~66 s funciona. 005 usó la misma fórmula pero solo 121 vistas (cuestión de distribución/horario, no de título).
+- Retención: los cortos (001/002, <45 s) retienen 44-51%; las series de ~65 s bajan a 29-37% pero acumulan más minutos y suscriptores. Duración media ~25-30 s → lo mejor está en los primeros 25 s: poner el giro más fuerte antes del segundo 25.
+- Likes ~1,8%; comentarios 0 en todos: la pregunta final no está generando comentarios (probar pregunta binaria corta en pantalla, no solo hablada).
+- Conclusión débil (pocas vistas): no cambiar la fórmula. 008 ya usa título H:MM + NO, Flat Glow y movimiento con easing. Medir 007/008 en 24-48 h.
