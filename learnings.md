@@ -51,3 +51,6 @@ Créditos vidIQ: 77 restantes tras esta consulta (el usuario también gasta cré
 - Primeros 2 s: arrancar directo con la amenaza/regla en la 1ª línea hablada, sin presentación; el hook de 2 palabras en pantalla = la prohibición (ej. NO MIRES).
 - Giro a los ~8-10 s (no al final) y cierre que se une con el hook (loop). Pregunta final + 'dale me gusta y comentame'.
 - 008: estilo Flat Glow (probar). Mostrar el video al usuario y esperar su confirmación antes de subir.
+
+## 2026-12-13 hito 006 (1.000 vistas en ~1 día, 8 subs)
+Título fórmula "Si a las H:MM <situación concreta>, NO <acción>" + serie de 66 s funcionó mucho mejor que 001-003 (que tardaron días). Es la prueba de la fórmula: repetirla en 008 (ya aplicada). Medir retención de 006 cuando Windsor la devuelva.
