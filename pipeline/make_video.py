@@ -270,6 +270,9 @@ def render_frame(f):
     if STORY.get('style') == 'analog':
         from scenes_analog import analog
         img = analog(img, T, lt, idx, SCARE, STORY.get('osd_time'), STORY.get('osd_label', 'REC'))
+    if STORY.get('style') == 'flatglow':
+        from scenes_flatglow import flatglow
+        img = flatglow(img, T, lt, idx, SCARE)
     # cut transition: quick glitch + flash
     if lt < 0.2 and idx > 0:
         img = glitch(img, 14 * (1 - lt / 0.2))
