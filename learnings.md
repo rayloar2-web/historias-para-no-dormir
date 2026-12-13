@@ -43,3 +43,4 @@ Créditos vidIQ: 77 restantes tras esta consulta (el usuario también gasta cré
 - "El secreto detrás de la regla 3" (publicado por el usuario, ~005): 218 v, ret 25.8%, 4 likes.
 - 004 "Si a las 3:07 tu silla..." (formato regla-título): 47 v tras ~24 h, ret 38.2% (33 s promedio, el mayor tiempo visto), 1 like. Pocas vistas: sin conclusión fuerte aún.
 - 006/007 todavía sin datos en Windsor. 0 comentarios en todos. Likes/vistas ~1.7% (meta 3%).
+- 2026-12-13: 003 llegó a 1.000 vistas aunque tiene la peor retención (29%, 89 s): el título/tema de reglas atrajo clics, pero el video largo pierde audiencia.
