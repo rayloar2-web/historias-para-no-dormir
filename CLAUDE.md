@@ -1,6 +1,6 @@
 # Historias para no dormir — reglas obligatorias para cada video nuevo
 
-Canal de YouTube Shorts de terror en español. Un video por día. **Próximo episodio: 008** (007 subido 2026-12-12). La voz pronuncia mal 'like': escribir 'dale me gusta'. Estilo opcional pedido: Flat Glow (pendiente de confirmar).
+Canal de YouTube Shorts de terror en español. Un video por día. **Próximo episodio: 009** (008 subido 2026-12-13). La voz pronuncia mal 'like': escribir 'dale me gusta'. Flat Glow usado en 008 (usuario aprobó subirlo; sin grano desde el fix del 13-12).
 
 ## Reglas (no negociables)
 0. **DURACIÓN MÍNIMA 60 s** (el usuario pidió 60+ s, formato serie: 2-3 mini-historias de temas distintos en un mismo video, ~190-220 palabras, 12-14 líneas). Las historias demasiado cortas no gustan. Si el render da menos de 60 s, alargar las líneas o subir `pad` hasta llegar.

@@ -1,5 +1,5 @@
 # Registro de videos
-**Próximo episodio: 008 (guion nuevo con Opus)** (004 y 005 renderizados 2026-12-10)
+**Próximo episodio: 009** (008 subido 2026-12-13)
 
 | # | Título | Gancho | YouTube | Estado |
 |---|--------|--------|---------|--------|
@@ -11,3 +11,4 @@
 
 | 006 | La señora y el permiso (serie 66 s) | hook NO MIRES | SUBIDO por Windsor (privado, publica 2026-12-11 21:00Z), id BAi7mIETsps |
 | 007 | El perro y el audio (serie 65 s) | hook OJOS CERRADOS | SUBIDO por Windsor (privado, publica 2026-12-12 21:00Z), id -zY96IwI-as |
+| 008 | Sonámbulo y pedido (serie 63 s, Flat Glow + easing) | hook NO VUELVAS | SUBIDO por Windsor (privado, publica 2026-12-14 00:00Z = 21:00 ARG), id Q4i5yr6HURQ, archivo 008_sonambulo_pedido_v2.mp4 |
