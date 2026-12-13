@@ -1,0 +1,54 @@
+{
+ "title": "Si a las 3:07 te despertás en el pasillo, NO vuelvas a tu cama | Historia de terror #shorts",
+ "hook": [
+  "NO",
+  "VUELVAS"
+ ],
+ "style": "flatglow",
+ "osd_label": "REC",
+ "osd_time": "3:07",
+ "pad": 0.25,
+ "lines": [
+  "Si a las tres y siete te despertás en el pasillo, no vuelvas a tu cama.",
+  "Soy sonámbulo. Anoche me desperté frente a mi puerta.",
+  "Adentro, mi novia susurró: Tomi, despertate. Hay alguien en la puerta.",
+  "Yo soy Tomi. Y desde mi cama, mi propia voz contestó: No es nadie, amor.",
+  "No soy sonámbulo. Algo me saca de la cama cada noche.",
+  "Si volvés, son dos en la cama. A la mañana, se levanta uno solo.",
+  "Ahora duermo en el pasillo. Mi novia dice que ya no camino dormido.",
+  "Y si a las dos cuarenta y siete te entra un pedido sin dirección, no lo lleves.",
+  "Soy repartidor. El pin marcaba una casa en medio del monte.",
+  "Golpeé. Me abrió una viejita: Por fin, nene. Pasá, que te mojás.",
+  "Adentro, todo era de los ochenta. Me pagó con australes.",
+  "Se cortó la luz. Y en lo oscuro: No te vayas. Ya te pagué.",
+  "Salí corriendo. Miré atrás: no había casa. Solo monte.",
+  "Hoy me entró otro pedido. Dirección: mi casa. Y ella ya está abajo.",
+  "¿Vos qué hacés: volvés a tu cama, o llevás el pedido? Si te quedaste hasta acá, dale me gusta y comentame. Y si esta noche te despertás en el pasillo:"
+ ],
+ "scenes": [
+  "bedroom",
+  "cam_hall_figure",
+  "door_in_feet",
+  "bedroom",
+  "bed_under",
+  "door_in_quiet",
+  "cam_hall",
+  "window_night",
+  "forest",
+  "door",
+  "crt_living0",
+  "play_black",
+  "forest",
+  "window_night",
+  "cam_hall_figure"
+ ],
+ "scare_line": 4,
+ "sfx": {
+  "rain": true,
+  "rain_gain": 0.12,
+  "knock": 9,
+  "subbass": 13
+ },
+ "bed_gain": 0.4,
+ "voice_gain": 1.7
+}
