@@ -245,7 +245,7 @@ def post(img, T, lt, scene, idx):
     # grade: cool shadows, warm highlights
     lum = a.mean(axis=2, keepdims=True) / 255
     a = a * np.array([0.96, 1.0, 1.08]) * (1 - lum) + a * np.array([1.08, 1.0, 0.9]) * lum
-    a = a * VIGN * 1.3 + 6 + GRAIN[int(T * FPS) % 6]
+    a = a * VIGN * 1.3 + 6 + (0 if STORY.get('style') == 'flatglow' else GRAIN[int(T * FPS) % 6])   # flatglow: sin grano (se posteriza en motas)
     return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
 
 def glitch(img, amt):
