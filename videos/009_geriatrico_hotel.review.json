@@ -1,0 +1,14 @@
+{
+ "score": 7,
+ "ok": true,
+ "issues": [
+  {
+   "t": "00:38",
+   "type": "escena_estatica",
+   "severity": "baja",
+   "detail": "Fondo visual con poca variación durante la narración de la tele.",
+   "fix": "Agregar sutiles distorsiones visuales extra."
+  }
+ ],
+ "summary": "Buena sincronización de voz y texto con estilo de terror bien definido. Ritmo constante y subtítulos legibles."
+}

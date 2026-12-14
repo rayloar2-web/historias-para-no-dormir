@@ -15,7 +15,7 @@ def _env():
 _env()
 from google import genai
 from google.genai import types
-MODEL = os.environ.get('GEMINI_MODEL', 'gemini-3.5-flash-lite')
+MODEL = os.environ.get('GEMINI_MODEL', 'gemini-3.5-flash')
 PROMPT = """Eres un editor tecnico de YouTube Shorts de terror (9:16). Revisa este video CON su audio y devuelve SOLO JSON:
 {"score": 0-10, "ok": bool, "issues": [{"t": "mm:ss", "type": "sync|corte_muerto|texto_ilegible|animacion_robotica|escena_estatica|audio|ritmo|otro", "severity": "alta|media|baja", "detail": "...", "fix": "accion concreta para el pipeline"}], "summary": "2 lineas"}
 Criterios: subtitulos sincronizados con la voz y legibles (contraste, tamano, zona segura inferior); sin cortes muertos (>0.5 s sin cambio ni movimiento); ningun plano totalmente estatico; movimientos con easing natural (no lineales/roboticos); la imagen coincide con lo narrado; gancho claro en los primeros 2 s; ritmo adecuado para Shorts; volumen de ruido de fondo que no tape la voz.
