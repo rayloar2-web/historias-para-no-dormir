@@ -1,0 +1,54 @@
+{
+ "title": "Si a las 3:07 hay 13 abuelos en 12 camas, NO cuentes en voz alta | Historia de terror #shorts",
+ "hook": [
+  "NO",
+  "CUENTES"
+ ],
+ "style": "flatglow",
+ "osd_label": "REC",
+ "osd_time": "3:07",
+ "pad": 0.25,
+ "lines": [
+  "Si a las tres y siete hay trece abuelos en doce camas, no cuentes en voz alta.",
+  "Soy enfermero de noche en un geriátrico.",
+  "Anoche conté trece. En la almohada de Don Aldo, dos cabezas.",
+  "Conté de nuevo, en voz alta: once, doce, trece...",
+  "Y el que sobraba siguió: Catorce. Y me señaló.",
+  "A la mañana, Don Aldo me apretó la mano: Gracias, nene. Venía por mí.",
+  "Hoy agregaron una cama. En la cabecera, mi nombre.",
+  "Y si en un hotel tu puerta tiene el No molestar, y no fuiste vos, no entres.",
+  "Soy viajante. Anoche volví tarde, y el cartel colgaba de mi picaporte.",
+  "Abrí con mi llave. La puerta frenó en seco: tenía la cadena puesta. Desde adentro.",
+  "Y yo viajo solo. Por la rendija, en la tele apagada, se reflejaba alguien parado.",
+  "Desde lo oscuro, me susurró: No molestar.",
+  "El conserje ni me miró: Si no lo colgó usted, ya no es su pieza. Me dio otra.",
+  "Golpes, desde adentro de la pieza nueva. Y en el picaporte, ya colgaba el cartel.",
+  "¿Vos qué hacés: contás, o entrás? Si llegaste hasta acá, dale me gusta y comentame. Y si esta noche te sobra uno:"
+ ],
+ "scenes": [
+  "bed_under",
+  "cam_hall",
+  "play_black",
+  "cam_hall_figure",
+  "bed_under",
+  "living_tv",
+  "bedroom",
+  "cam_hall",
+  "peephole",
+  "door_in",
+  "tv_reflection",
+  "play_black",
+  "crt_living0",
+  "door_in_feet",
+  "bedroom"
+ ],
+ "scare_line": 4,
+ "sfx": {
+  "rain": true,
+  "rain_gain": 0.12,
+  "knock": 13,
+  "subbass": 13
+ },
+ "bed_gain": 0.4,
+ "voice_gain": 1.7
+}
