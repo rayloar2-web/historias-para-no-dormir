@@ -1,6 +1,6 @@
 # Historias para no dormir — reglas obligatorias para cada video nuevo
 
-Canal de YouTube Shorts de terror en español. Un video por día. **Próximo episodio: 009** (008 subido 2026-12-13). La voz pronuncia mal 'like': escribir 'dale me gusta'. Flat Glow usado en 008 (usuario aprobó subirlo; sin grano desde el fix del 13-12).
+Canal de YouTube Shorts de terror en español. Un video por día. **Próximo episodio: 010** (009 subido 2026-12-14). La voz pronuncia mal 'like': escribir 'dale me gusta'. Flat Glow usado en 008 (usuario aprobó subirlo; sin grano desde el fix del 13-12).
 
 ## Reglas (no negociables)
 0. **DURACIÓN MÍNIMA 60 s** (el usuario pidió 60+ s, formato serie: 2-3 mini-historias de temas distintos en un mismo video, ~190-220 palabras, 12-14 líneas). Las historias demasiado cortas no gustan. Si el render da menos de 60 s, alargar las líneas o subir `pad` hasta llegar.
@@ -60,3 +60,4 @@ Gancho: ver 'GANCHO PARA 008' en learnings.md. Estilo Flat Glow de prueba: avisa
 - Ningún plano estático: cámara con handheld + respiración continuos, capas con parallax, niebla/partículas. Cada corte = golpe de cámara que se asienta con rebote.
 - Ritmo Shorts: cambio visual cada ≤2,5 s, gancho en 2 s, subtítulos con pop de resorte.
 - **Revisión Gemini obligatoria** tras cada render: `python3 pipeline/gemini_review.py videos/NNN.mp4 --story pipeline/stories/NNN.json` (usa GEMINI_API_KEY de `.env`, ignorado por git; nunca commitear ni imprimir la clave). Si hay fallos severidad alta (exit 2): corregir y re-renderizar antes de dar por terminado.
+- Usuario (2026-12-14): quiere que Gemini dé 9-10/10 antes de subir; iterar (pedir a Gemini qué falta, corregir, re-renderizar). El 009 se subió igual por orden expresa (7/10).
