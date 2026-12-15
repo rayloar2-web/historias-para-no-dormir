@@ -36,6 +36,9 @@ def almohada(lt, T):
     d.text((bx - 90, by + 40), "1000", fill=(20, 70, 40, 255))
     # glow of the bill
     _glow(d, bx + 70 + out * 0.5, by + 55, 220, (120, 255, 160), 9)
+    for k in range(18):
+        mx = (k * 83 + T * (8 + k)) % W; my = 200 + (k * 61) % 520 + 12 * math.sin(T + k)
+        d.ellipse([mx, my, mx + 4, my + 4], fill=(220, 230, 255, 70))
     # clock
     d.rectangle([40, 180, 250, 270], fill=(16, 8, 10, 255)); d.text((70, 205), "03:07", fill=(255, 40, 40, 255))
     # grabbing hand
@@ -93,6 +96,11 @@ def munieco(lt, T):
         d.line([(cx + ex + tilt - 8, cy - 98), (cx + ex + tilt + 8, cy - 82)], fill=(20, 10, 10, 255), width=5)
         d.line([(cx + ex + tilt - 8, cy - 82), (cx + ex + tilt + 8, cy - 98)], fill=(20, 10, 10, 255), width=5)
     d.line([(cx - 24 + tilt, cy - 52), (cx + 24 + tilt, cy - 52)], fill=(120, 20, 20, 255), width=5)
+    fl = 0.6 + 0.4 * math.sin(T * 9) * math.sin(T * 5.3)
+    _glow(d, cx, cy + 40, 360, (255, 130, 40), int(8 * fl), 40)
+    for k in range(22):
+        ex = 160 + (k * 97) % 400 + 18 * math.sin(T * 1.7 + k); ey = 1100 - ((T * (60 + k * 5) + k * 53) % 700)
+        d.ellipse([ex, ey, ex + 6, ey + 6], fill=(255, 170, 60, int(200 * fl)))
     return img
 
 
@@ -128,9 +136,13 @@ def camion(lt, T):
     d.rectangle([0, 820, W, H], fill=(16, 16, 22, 255))
     for k in range(8):
         d.rectangle([(k * 170 - (T * 220) % 170), 1030, (k * 170 - (T * 220) % 170) + 90, 1046], fill=(200, 200, 120, 110))
-    p = in_out_cubic(min(1, lt / 3.0))
+    u = min(1, lt / 3.4)
+    p = u * u * (3 - 2 * u) ** 1 if u < 1 else 1.0
     x = 900 - 1250 * p
-    shake = 6 * math.sin(T * 40) if 0.35 < p < 0.75 else 0
+    shake = 2.5 * math.sin(T * 37) + (7 * math.sin(T * 55) if 0.35 < p < 0.8 else 0)
+    for k in range(14):
+        dx = x + 40 + k * 22 + 30 * math.sin(T * 2 + k); dy = 900 - ((T * 90 + k * 37) % 220)
+        d.ellipse([dx, dy, dx + 18 + k, dy + 14 + k], fill=(150, 150, 160, 40))
     d.rectangle([x + 20, 480 + shake, x + 480, 880 + shake], fill=(200, 110, 30, 255))  # body
     d.rectangle([x + 480, 560 + shake, x + 640, 880 + shake], fill=(180, 96, 24, 255))   # cab
     d.rectangle([x + 520, 590 + shake, x + 620, 680 + shake], fill=(150, 200, 230, 255))
