@@ -1,28 +1,21 @@
 {
- "score": 6,
- "ok": false,
+ "score": 7.8,
+ "ok": true,
  "issues": [
   {
-   "t": "00:04",
-   "type": "animacion_robotica",
-   "severity": "baja",
-   "detail": "Zoom lineal sin easing en la toma del reloj.",
-   "fix": "Aplicar curvas ease-in-out en el movimiento de cámara."
+   "t": "00:16",
+   "type": "escena_estatica",
+   "severity": "media",
+   "detail": "El frasco de dientes carece de movimiento continuo durante la narración.",
+   "fix": "Aplicar zoom in suave con easing para mantener el dinamismo visual."
   },
   {
    "t": "00:36",
    "type": "animacion_robotica",
    "severity": "baja",
-   "detail": "Desplazamiento rígido del camión de basura.",
-   "fix": "Añadir aceleración progresiva y leve vibración al vehículo."
-  },
-  {
-   "t": "00:52",
-   "type": "escena_estatica",
-   "severity": "media",
-   "detail": "Toma de la ventana demasiado estática durante el CTA.",
-   "fix": "Agregar animación de lluvia o destellos para mantener la retención."
+   "detail": "La toma del contenedor resulta estática en comparación al ritmo del audio.",
+   "fix": "Agregar movimiento sutil de cámara o variación en la iluminación del poste."
   }
  ],
- "summary": "Buen ritmo de locución y subtitulado claro. Necesita pulir las animaciones secundarias y dar dinamismo al plano final."
+ "summary": "Excelente ritmo y sincronización de subtítulos con buena atmósfera de horror. Solo requiere leves ajustes de movimiento en un par de planos estáticos."
 }

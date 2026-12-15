@@ -19,6 +19,14 @@ def _glow(d, cx, cy, r0, col, a=10, step=30):
         d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=col + (a,))
 
 
+def _zoom(img, z, ox=0, oy=0):
+    w, h = img.size
+    cw, ch = w / z, h / z
+    x0 = (w - cw) / 2 + ox; y0 = (h - ch) / 2 + oy
+    x0 = max(0, min(w - cw, x0)); y0 = max(0, min(h - ch, y0))
+    return img.crop((int(x0), int(y0), int(x0 + cw), int(y0 + ch))).resize((w, h), Image.BILINEAR)
+
+
 def almohada(lt, T):
     """Almohada con billete asomando; una mano sombra se acerca."""
     img = _BG["almohada"].copy(); d = ImageDraw.Draw(img, "RGBA")
@@ -62,7 +70,7 @@ def frasco(lt, T):
     rr = random.Random(3)
     for i in range(20):
         tx = cx - 90 + rr.randint(0, 180); ty = 560 + rr.randint(-120, 180)
-        ty += int(3 * math.sin(T * 1.5 + i))
+        ty += int(3 * math.sin(T * 1.5 + i) + (5 * math.sin(T * 23 + i) if lt > 2.0 else 0))
         d.rounded_rectangle([tx - 12, ty - 14, tx + 12, ty + 14], 8, fill=(250, 246, 230, 255))
     # note tag
     d.rectangle([cx - 70, 700, cx + 70, 740], fill=(240, 232, 200, 255)); d.text((cx - 50, 712), "x20", fill=(30, 20, 20, 255))
@@ -70,7 +78,7 @@ def frasco(lt, T):
     s = out_cubic(max(0, min(1, (lt - 1.5) / 2.0)))
     d.ellipse([-120 + 190 * s, 260, 80 + 190 * s, 460], fill=(6, 4, 8, 255))
     d.ellipse([20 + 190 * s, 340, 40 + 190 * s, 356], fill=(255, 60, 40, 255))
-    return img
+    return _zoom(img, 1.0 + 0.16 * out_cubic(min(1, lt / 4.0)) + 0.01 * math.sin(T * 1.3), 8 * math.sin(T * 0.8), -20 * out_cubic(min(1, lt / 4.0)))
 
 
 def munieco(lt, T):
@@ -125,7 +133,12 @@ def contenedor(lt, T):
     d.ellipse([dx - 34, dy - 34, dx + 34, dy + 34], fill=(230, 210, 180, 255))
     d.polygon([(dx - 30, dy + 30), (dx + 30, dy + 30), (dx + 40, dy + 130), (dx - 40, dy + 130)], fill=(60, 110, 190, 255))
     d.polygon([(110, 560), (560, 560), (560, 640), (110, 640)], fill=(8, 22, 20, 120))
-    return img
+    for k in range(9):
+        mx = 530 + 90 * math.sin(T * 2.3 + k) * math.cos(T * 0.7 + k * 2); my = 262 + 70 * math.sin(T * 3.1 + k * 1.7)
+        d.ellipse([mx, my, mx + 7, my + 5], fill=(255, 240, 200, 220))
+    if f >= 1:
+        d.rectangle([100, 520 - int(14 * abs(math.sin(T * 6))), 570, 570], fill=(20, 64, 52, 255))
+    return _zoom(img, 1.04 + 0.08 * in_out_cubic(min(1, lt / 4.0)), -30 * math.sin(T * 0.5), 10 * math.sin(T * 0.7))
 
 
 def camion(lt, T):
