@@ -68,3 +68,9 @@ Título fórmula "Si a las H:MM <situación concreta>, NO <acción>" + serie de 
 - Retención: los cortos (001/002, <45 s) retienen 44-51%; las series de ~65 s bajan a 29-37% pero acumulan más minutos y suscriptores. Duración media ~25-30 s → lo mejor está en los primeros 25 s: poner el giro más fuerte antes del segundo 25.
 - Likes ~1,8%; comentarios 0 en todos: la pregunta final no está generando comentarios (probar pregunta binaria corta en pantalla, no solo hablada).
 - Conclusión débil (pocas vistas): no cambiar la fórmula. 008 ya usa título H:MM + NO, Flat Glow y movimiento con easing. Medir 007/008 en 24-48 h.
+
+## Análisis 2026-12-15 (Windsor, 8 videos)
+- 008 (pasillo, Flat Glow, título "Si a las 3:07… NO vuelvas") es el mejor en 1 día: 1.222 vistas, 25 likes (2,0%), 5 subs, ret 33%. El formato título "Si X, NO Y" con hora exacta sigue funcionando (006: 8 subs, 008: 5 subs).
+- 007 perro: 724 vistas, ret 38%, 6 likes (0,8%). 004/005 (sin formato regla en título): 215/139 vistas.
+- Retención: 001 44%, 002 51% (cortos); 003/006/008 29-34% (largos 60 s+). Sigue <45% en los largos: poner el giro antes y mantener cambio visual cada ≤2,5 s. Comentarios: 0 en todos; probar pregunta binaria en pantalla.
+- 009/010 aún sin datos. El 010 (ratón Pérez + muñeco, estilo clean) está pendiente de subir (Gemini 6-7,8/10).
