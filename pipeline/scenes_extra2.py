@@ -1,0 +1,152 @@
+import math, random
+from PIL import Image, ImageDraw
+from scenes_base import vgrad, W, H
+from motion import out_cubic, in_out_cubic, out_back
+
+_BG = {
+    "almohada": vgrad((6, 8, 24), (30, 26, 56)),
+    "frasco": vgrad((10, 8, 8), (38, 26, 22)),
+    "munieco": vgrad((8, 8, 14), (34, 30, 40)),
+    "contenedor": vgrad((4, 8, 16), (22, 30, 40)),
+    "camion": vgrad((4, 6, 14), (18, 22, 34)),
+}
+_r = random.Random(11)
+_ST = [(_r.randint(0, W), _r.randint(0, 420), _r.random() * 6) for _ in range(50)]
+
+
+def _glow(d, cx, cy, r0, col, a=10, step=30):
+    for r in range(r0, 0, -step):
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=col + (a,))
+
+
+def almohada(lt, T):
+    """Almohada con billete asomando; una mano sombra se acerca."""
+    img = _BG["almohada"].copy(); d = ImageDraw.Draw(img, "RGBA")
+    d.rectangle([0, 760, W, H], fill=(36, 30, 64, 255))
+    # moonlight shaft
+    d.polygon([(560, 0), (720, 0), (420, 900), (200, 900)], fill=(170, 190, 255, 18))
+    sway = 5 * math.sin(T * 1.1)
+    d.rounded_rectangle([90, 520 + sway, 630, 840 + sway], 70, fill=(214, 214, 232, 255))
+    d.rounded_rectangle([110, 540 + sway, 610, 820 + sway], 60, fill=(176, 178, 206, 255))
+    # bill sliding out from under the pillow
+    out = out_cubic(min(1, lt / 1.6)) * 120
+    bx, by = 330, 770 + sway
+    d.polygon([(bx - 130, by + 30), (bx + 150 + out, by - 10 + out * 0.2), (bx + 160 + out, by + 90 + out * 0.2), (bx - 120, by + 100)], fill=(120, 214, 140, 255))
+    d.ellipse([bx + 10 + out * 0.6, by + 20, bx + 90 + out * 0.6, by + 80], fill=(70, 150, 90, 255))
+    d.text((bx - 90, by + 40), "1000", fill=(20, 70, 40, 255))
+    # glow of the bill
+    _glow(d, bx + 70 + out * 0.5, by + 55, 220, (120, 255, 160), 9)
+    # clock
+    d.rectangle([40, 180, 250, 270], fill=(16, 8, 10, 255)); d.text((70, 205), "03:07", fill=(255, 40, 40, 255))
+    # grabbing hand
+    h = in_out_cubic(max(0, min(1, (lt - 1.0) / 2.5)))
+    hx = 700 - 330 * h; hy = 330 + 380 * h
+    d.polygon([(hx, hy - 50), (hx + 260, hy - 90), (hx + 260, hy + 20), (hx, hy + 30)], fill=(10, 8, 14, 255))
+    for k in range(4):
+        d.line([(hx, hy - 38 + k * 22), (hx - 70, hy - 30 + k * 24 + 8 * math.sin(T * 3 + k))], fill=(10, 8, 14, 255), width=16)
+    return img
+
+
+def frasco(lt, T):
+    """Estante con frasco de dientes de leche brillando; zoom lento."""
+    img = _BG["frasco"].copy(); d = ImageDraw.Draw(img, "RGBA")
+    d.rectangle([0, 760, W, 800], fill=(60, 40, 30, 255)); d.rectangle([0, 800, W, H], fill=(24, 16, 14, 255))
+    cx, cy = 360, 600
+    pulse = 0.7 + 0.3 * math.sin(T * 2.2)
+    _glow(d, cx, cy, 340, (255, 230, 160), int(10 * pulse), 34)
+    d.rounded_rectangle([cx - 130, cy - 170, cx + 130, 760], 40, fill=(190, 220, 230, 70), outline=(220, 240, 250, 220), width=6)
+    d.rectangle([cx - 90, cy - 220, cx + 90, cy - 168], fill=(120, 80, 50, 255))
+    rr = random.Random(3)
+    for i in range(20):
+        tx = cx - 90 + rr.randint(0, 180); ty = 560 + rr.randint(-120, 180)
+        ty += int(3 * math.sin(T * 1.5 + i))
+        d.rounded_rectangle([tx - 12, ty - 14, tx + 12, ty + 14], 8, fill=(250, 246, 230, 255))
+    # note tag
+    d.rectangle([cx - 70, 700, cx + 70, 740], fill=(240, 232, 200, 255)); d.text((cx - 50, 712), "x20", fill=(30, 20, 20, 255))
+    # shadow figure peeking at edge
+    s = out_cubic(max(0, min(1, (lt - 1.5) / 2.0)))
+    d.ellipse([-120 + 190 * s, 260, 80 + 190 * s, 460], fill=(6, 4, 8, 255))
+    d.ellipse([20 + 190 * s, 340, 40 + 190 * s, 356], fill=(255, 60, 40, 255))
+    return img
+
+
+def munieco(lt, T):
+    """Felpudo con muñeco de trapo vestido con pijama, mirando a cámara."""
+    img = _BG["munieco"].copy(); d = ImageDraw.Draw(img, "RGBA")
+    d.rectangle([0, 0, W, 760], fill=(26, 22, 32, 255))
+    d.rectangle([140, 0, 580, 760], fill=(46, 36, 30, 255)); d.rectangle([170, 40, 550, 760], fill=(36, 28, 24, 255))
+    d.ellipse([480, 380, 510, 410], fill=(200, 170, 80, 255))
+    # light from under the door
+    d.polygon([(180, 760), (540, 760), (620, 900), (100, 900)], fill=(255, 210, 140, 40))
+    d.rectangle([0, 760, W, H], fill=(18, 16, 20, 255))
+    d.rounded_rectangle([110, 830, 610, 1010], 14, fill=(80, 60, 44, 255)); d.text((300, 900), "BIENVENIDO", fill=(190, 170, 130, 255))
+    # doll (sits, head tilts)
+    tilt = 10 * math.sin(T * 0.9) + 12 * out_back(min(1, lt / 1.2))
+    cx, cy = 360, 820
+    d.polygon([(cx - 70, cy - 20), (cx + 70, cy - 20), (cx + 90, cy + 150), (cx - 90, cy + 150)], fill=(60, 110, 190, 255))
+    for k in range(5):
+        d.line([(cx - 80 + k * 40, cy - 10), (cx - 90 + k * 44, cy + 148)], fill=(220, 230, 250, 255), width=6)
+    d.polygon([(cx + 40, cy + 40), (cx + 90, cy + 150), (cx + 20, cy + 150)], fill=(18, 16, 20, 255))  # missing patch
+    d.ellipse([cx - 60 + tilt, cy - 150, cx + 60 + tilt, cy - 20], fill=(230, 210, 180, 255))
+    d.arc([cx - 60 + tilt, cy - 150, cx + 60 + tilt, cy - 70], 180, 360, fill=(30, 20, 14, 255), width=22)
+    for ex in (-22, 22):
+        d.line([(cx + ex + tilt - 8, cy - 98), (cx + ex + tilt + 8, cy - 82)], fill=(20, 10, 10, 255), width=5)
+        d.line([(cx + ex + tilt - 8, cy - 82), (cx + ex + tilt + 8, cy - 98)], fill=(20, 10, 10, 255), width=5)
+    d.line([(cx - 24 + tilt, cy - 52), (cx + 24 + tilt, cy - 52)], fill=(120, 20, 20, 255), width=5)
+    return img
+
+
+def contenedor(lt, T):
+    """Contenedor de basura en la esquina; el muñeco cae adentro."""
+    img = _BG["contenedor"].copy(); d = ImageDraw.Draw(img, "RGBA")
+    for x, y, ph in _ST:
+        d.ellipse([x, y, x + 3, y + 3], fill=(255, 255, 255, int(100 + 90 * math.sin(T * 2 + ph))))
+    d.rectangle([0, 760, W, H], fill=(14, 16, 22, 255)); d.rectangle([0, 740, W, 770], fill=(40, 44, 54, 255))
+    # streetlight
+    d.rectangle([590, 240, 604, 760], fill=(20, 22, 28, 255)); d.rectangle([520, 232, 604, 248], fill=(20, 22, 28, 255))
+    fl = 0.4 if int(T * 7) % 9 == 0 else 1.0
+    _glow(d, 530, 262, 300, (255, 225, 150), int(9 * fl), 36)
+    # dumpster
+    d.polygon([(110, 560), (560, 560), (520, 900), (150, 900)], fill=(30, 90, 70, 255))
+    d.rectangle([100, 520, 570, 570], fill=(20, 64, 52, 255))
+    for k in range(4):
+        d.line([(190 + k * 100, 580), (180 + k * 95, 890)], fill=(20, 70, 56, 255), width=5)
+    # doll falling in
+    f = in_out_cubic(min(1, lt / 2.2))
+    dx = 700 - 440 * f; dy = 300 + 260 * f - 90 * math.sin(f * math.pi)
+    d.ellipse([dx - 34, dy - 34, dx + 34, dy + 34], fill=(230, 210, 180, 255))
+    d.polygon([(dx - 30, dy + 30), (dx + 30, dy + 30), (dx + 40, dy + 130), (dx - 40, dy + 130)], fill=(60, 110, 190, 255))
+    d.polygon([(110, 560), (560, 560), (560, 640), (110, 640)], fill=(8, 22, 20, 120))
+    return img
+
+
+def camion(lt, T):
+    """Camión de basura con faros que cruza la calle; sacudida de impacto."""
+    img = _BG["camion"].copy(); d = ImageDraw.Draw(img, "RGBA")
+    for x, y, ph in _ST:
+        d.ellipse([x, y, x + 3, y + 3], fill=(255, 255, 255, int(90 + 90 * math.sin(T * 2 + ph))))
+    d.rectangle([0, 820, W, H], fill=(16, 16, 22, 255))
+    for k in range(8):
+        d.rectangle([(k * 170 - (T * 220) % 170), 1030, (k * 170 - (T * 220) % 170) + 90, 1046], fill=(200, 200, 120, 110))
+    p = in_out_cubic(min(1, lt / 3.0))
+    x = 900 - 1250 * p
+    shake = 6 * math.sin(T * 40) if 0.35 < p < 0.75 else 0
+    d.rectangle([x + 20, 480 + shake, x + 480, 880 + shake], fill=(200, 110, 30, 255))  # body
+    d.rectangle([x + 480, 560 + shake, x + 640, 880 + shake], fill=(180, 96, 24, 255))   # cab
+    d.rectangle([x + 520, 590 + shake, x + 620, 680 + shake], fill=(150, 200, 230, 255))
+    for wx in (x + 130, x + 400, x + 560):
+        d.ellipse([wx - 55, 830 + shake, wx + 55, 940 + shake], fill=(10, 10, 12, 255)); d.ellipse([wx - 22, 862 + shake, wx + 22, 906 + shake], fill=(90, 90, 100, 255))
+    # compactor mouth + red beacon
+    d.rectangle([x + 20, 500 + shake, x + 120, 880 + shake], fill=(120, 60, 16, 255))
+    bl = int(255 * (0.5 + 0.5 * math.sin(T * 9)))
+    d.ellipse([x + 540, 520 + shake, x + 570, 550 + shake], fill=(255, 40, 30, 255)); _glow(d, int(x + 555), 535, 200, (255, 40, 30), max(6, bl // 20))
+    # headlights cone
+    d.polygon([(x + 640, 720), (x - 600 + 640, 1040), (x - 600 + 640, 640)], fill=(255, 240, 180, 0))
+    d.polygon([(x + 645, 760), (x + 645 + 420, 900), (x + 645 + 420, 650)], fill=(255, 240, 180, 40))
+    # crunch flash
+    if 0.4 < p < 0.55:
+        d.rectangle([0, 0, W, H], fill=(255, 255, 255, 40))
+    return img
+
+
+EXTRA2 = {"almohada": almohada, "frasco": frasco, "munieco": munieco, "contenedor": contenedor, "camion": camion}

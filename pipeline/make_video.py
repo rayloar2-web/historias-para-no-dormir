@@ -24,6 +24,8 @@ from scenes_v3 import V3
 EXTRA.update(V3)
 from scenes_svg import SVG_SCENES   # motor por defecto (si falla: correr pipeline/setup.sh)
 EXTRA.update(SVG_SCENES)
+from scenes_extra2 import EXTRA2, _BG as _BG2
+EXTRA.update(EXTRA2)
 BG.update(EXTRA_BG)
 def draw_scene(name, lt, T):
     return EXTRA[name](lt, T) if name in EXTRA else _base_draw(name, lt, T)
