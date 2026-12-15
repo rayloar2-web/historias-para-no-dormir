@@ -1,28 +1,23 @@
-{
- "score": 5,
- "ok": false,
- "issues": [
-  {
-   "t": "00:00",
-   "type": "escena_estatica",
-   "severity": "media",
-   "detail": "Visuales abstractas repetitivas durante la introducción.",
-   "fix": "Añadir movimiento de cámara e ilustraciones asociadas al guion."
-  },
-  {
-   "t": "00:15",
-   "type": "ritmo",
-   "severity": "media",
-   "detail": "Iconografía abstracta sin representación clara del diálogo.",
-   "fix": "Sustituir con gráficos descriptivos del conflicto."
-  },
-  {
-   "t": "00:46",
-   "type": "sync",
-   "severity": "baja",
-   "detail": "Desfase menor entre el texto en pantalla y el voiceover.",
-   "fix": "Ajustar la sincronización temporal del subtítulo."
-  }
- ],
- "summary": "Mantiene buen ritmo narrativo y estilo gráfico consistente. Requiere mayor coherencia entre imagen y guion para mejorar el impacto."
-}
+[
+ {
+  "score": 5,
+  "ok": false,
+  "issues": [
+   {
+    "t": "00:00",
+    "type": "otro",
+    "severity": "media",
+    "detail": "El filtro de distorsión extrema y gráficos abstractos dificulta la comprensión visual del relato.",
+    "fix": "Reducir la intensidad del filtro de color y mostrar elementos visuales más explícitos."
+   },
+   {
+    "t": "00:24",
+    "type": "escena_estatica",
+    "severity": "media",
+    "detail": "Las animaciones de fondo son repetitivas y se sienten desconectadas del ritmo de la narración.",
+    "fix": "Variar las transiciones de escena y añadir dinamismo a las figuras."
+   }
+  ],
+  "summary": "El video tiene buena narración y subtítulos claros, pero el estilo visual excesivamente procesado y abstracto afecta la retención."
+ }
+]
