@@ -61,3 +61,10 @@ Gancho: ver 'GANCHO PARA 008' en learnings.md. Estilo Flat Glow de prueba: avisa
 - Ritmo Shorts: cambio visual cada ≤2,5 s, gancho en 2 s, subtítulos con pop de resorte.
 - **Revisión Gemini obligatoria** tras cada render: `python3 pipeline/gemini_review.py videos/NNN.mp4 --story pipeline/stories/NNN.json` (usa GEMINI_API_KEY de `.env`, ignorado por git; nunca commitear ni imprimir la clave). Si hay fallos severidad alta (exit 2): corregir y re-renderizar antes de dar por terminado.
 - Usuario (2026-12-14): quiere que Gemini dé 9-10/10 antes de subir; iterar (pedir a Gemini qué falta, corregir, re-renderizar). El 009 se subió igual por orden expresa (7/10).
+
+## SKILLS yt-* (2026-12-15, obligatorias en cada episodio nuevo)
+- Instaladas en `.claude/skills/` (yt-script, yt-viral, yt-shorts, yt-retention, yt-package, yt-seo...). Voz del canal: `.claude/youtube/voice.md`.
+- Antes de escribir: leer voice.md; generar 5 ganchos y puntuarlos con `python3 .claude/skills/yt-script/hookscore.py` (puntúa en inglés: úsalo como referencia); elegir título tipo "Si X, NO Y" (fórmula que más despega en Shorts de terror ES).
+- Estructura: gancho 0-3 s, regla numerada (3 reglas), giro antes de la línea 12, pregunta binaria + "dale me gusta y comentame", loop al gancho. 190-205 palabras.
+- Tras publicar: `yt-retention` con datos de Windsor para ajustar el siguiente. Título/descripción/tags con `yt-package`/`yt-seo`.
+- 011_camara_pasillo.json ya está escrito (175 palabras: alargar a ~195 antes de renderizar).
