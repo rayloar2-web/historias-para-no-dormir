@@ -12,8 +12,8 @@ def flatglow(img, T, lt, idx, scare_idx):
     a = 255.0 * (a / 255.0) ** 0.75 * 1.15
     a = np.clip(a, 0, 255)
     g = a.mean(axis=2, keepdims=True)
-    a = g + (a - g) * 1.55
-    lv = 6.0
+    a = g + (a - g) * 1.3
+    lv = 10.0
     a = np.round(a / 255.0 * lv) / lv * 255.0
     # bordes -> brillo neon (cian/magenta segun la zona)
     lum = a.mean(axis=2)
@@ -26,11 +26,11 @@ def flatglow(img, T, lt, idx, scare_idx):
     pulse = 0.85 + 0.15 * math.sin(T * 2.2)
     neon = np.concatenate([40 + 215 * xx, 200 - 90 * xx, 255 - 60 * xx], axis=2) * np.ones((Hh, 1, 1))
     k = 1.25 if (idx == scare_idx and lt < 0.9) else 1.0
-    a = a + e * neon * 0.85 * pulse * k
+    a = a + e * neon * 0.45 * pulse * k
     # bloom de altas luces
-    hi = np.clip(a - 150, 0, 255).astype(np.uint8)
+    hi = np.clip(a - 205, 0, 255).astype(np.uint8)
     bl = np.asarray(Image.fromarray(hi).filter(ImageFilter.GaussianBlur(14))).astype(np.float32)
-    a = a + bl * 0.9
+    a = a + bl * 0.4
     # vignette suave y tinte frio
     yy, xx2 = np.mgrid[0:Hh, 0:Ww]
     vy = (yy - Hh / 2) / (Hh / 2); vx = (xx2 - Ww / 2) / (Ww / 2)
