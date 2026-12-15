@@ -1,0 +1,28 @@
+{
+ "score": 5,
+ "ok": false,
+ "issues": [
+  {
+   "t": "00:00",
+   "type": "escena_estatica",
+   "severity": "media",
+   "detail": "Visuales abstractas repetitivas durante la introducción.",
+   "fix": "Añadir movimiento de cámara e ilustraciones asociadas al guion."
+  },
+  {
+   "t": "00:15",
+   "type": "ritmo",
+   "severity": "media",
+   "detail": "Iconografía abstracta sin representación clara del diálogo.",
+   "fix": "Sustituir con gráficos descriptivos del conflicto."
+  },
+  {
+   "t": "00:46",
+   "type": "sync",
+   "severity": "baja",
+   "detail": "Desfase menor entre el texto en pantalla y el voiceover.",
+   "fix": "Ajustar la sincronización temporal del subtítulo."
+  }
+ ],
+ "summary": "Mantiene buen ritmo narrativo y estilo gráfico consistente. Requiere mayor coherencia entre imagen y guion para mejorar el impacto."
+}

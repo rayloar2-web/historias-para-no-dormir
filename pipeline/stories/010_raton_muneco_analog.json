@@ -1,0 +1,57 @@
+{
+ "title": "Si a las 3:07 encontrás plata abajo de tu almohada, NO la agarres | Historia de terror #shorts",
+ "hook": [
+  "NO",
+  "AGARRES"
+ ],
+ "style": "analog",
+ "osd_label": "REC",
+ "osd_time": "3:07",
+ "pad": 0.25,
+ "lines": [
+  "Si a las tres y siete encontrás plata abajo de tu almohada, no la agarres.",
+  "Anoche había un billete de mil. Lo agarré.",
+  "Me desperté sin una muela. Sin sangre. Sin dolor.",
+  "Fui a lo de mi vieja. Me abrió, me miró la boca y se puso blanca: ¿Agarraste la plata?",
+  "Ella nunca le dio mis dientes de leche al Ratón Pérez. Los guardó en un frasco.",
+  "Ahora él viene a cobrarlos. Son veinte. Y esta noche dejó dos billetes.",
+  "Y si te dejan un muñeco con tu pelo en la puerta, no lo tires a la basura.",
+  "Golpearon a las dos cuarenta y siete. En el felpudo, un muñeco vestido con mi pijama.",
+  "Me miré: a mi pijama le faltaba un pedazo.",
+  "Lo tiré al contenedor de la esquina.",
+  "A las tres y siete pasó el camión. Cuando lo aplastó, a mí me crujieron las costillas.",
+  "Paró de golpe. No podía respirar. Tocaron el timbre.",
+  "Era el basurero, con el muñeco aplastado en la mano. Me dijo: Esto no se tira, Lauti. Esto se quema.",
+  "¿Vos qué hacés: agarrás la plata, o quemás el muñeco? Si llegaste hasta acá, dale me gusta y comentame.",
+  "Y si esta noche encontrás plata abajo de la almohada:"
+ ],
+ "scenes": [
+  "bed_under",
+  "bedroom",
+  "mirror",
+  "door",
+  "living_tv",
+  "bed_under",
+  "cam_hall_figure",
+  "door_in",
+  "mirror",
+  "cam_hall",
+  "road",
+  "door_in_feet",
+  "cam_hall_figure",
+  "window_night",
+  "bedroom"
+ ],
+ "scare_line": 2,
+ "sfx": {
+  "rain": true,
+  "rain_gain": 0.12,
+  "knock": [
+   3,
+   7
+  ],
+  "subbass": 12
+ },
+ "bed_gain": 0.4,
+ "voice_gain": 1.7
+}
