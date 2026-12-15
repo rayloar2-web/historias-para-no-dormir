@@ -1,21 +1,28 @@
 {
- "score": 7.8,
- "ok": true,
+ "score": 6,
+ "ok": false,
  "issues": [
   {
-   "t": "00:16",
-   "type": "escena_estatica",
+   "t": "00:00",
+   "type": "audio",
    "severity": "media",
-   "detail": "El frasco de dientes carece de movimiento continuo durante la narración.",
-   "fix": "Aplicar zoom in suave con easing para mantener el dinamismo visual."
+   "detail": "Voz generada por IA con entonacion lineal que reduce la atmosfera de suspenso.",
+   "fix": "Ajustar modulacion vocal o emplear una voz con matices mas dramaticos."
   },
   {
-   "t": "00:36",
+   "t": "00:15",
    "type": "animacion_robotica",
+   "severity": "media",
+   "detail": "Movimiento rigido en los elementos visuales y transiciones de plano.",
+   "fix": "Incorporar curvas de easing suaves y microzooms de camara."
+  },
+  {
+   "t": "00:43",
+   "type": "escena_estatica",
    "severity": "baja",
-   "detail": "La toma del contenedor resulta estática en comparación al ritmo del audio.",
-   "fix": "Agregar movimiento sutil de cámara o variación en la iluminación del poste."
+   "detail": "Encuadre fijo sostenido en la puerta que reduce el dinamismo.",
+   "fix": "Agregar efecto de camara en mano o ligero zoom continuo."
   }
  ],
- "summary": "Excelente ritmo y sincronización de subtítulos con buena atmósfera de horror. Solo requiere leves ajustes de movimiento en un par de planos estáticos."
+ "summary": "Narrativa fluida con subtitulos claros y buen ritmo visual. Necesita mayor expresividad en la locucion y dinamismo en las animaciones."
 }
