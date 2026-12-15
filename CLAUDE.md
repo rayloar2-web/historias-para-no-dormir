@@ -68,3 +68,5 @@ Gancho: ver 'GANCHO PARA 008' en learnings.md. Estilo Flat Glow de prueba: avisa
 - Estructura: gancho 0-3 s, regla numerada (3 reglas), giro antes de la línea 12, pregunta binaria + "dale me gusta y comentame", loop al gancho. 190-205 palabras.
 - Tras publicar: `yt-retention` con datos de Windsor para ajustar el siguiente. Título/descripción/tags con `yt-package`/`yt-seo`.
 - 011_camara_pasillo.json ya está escrito (175 palabras: alargar a ~195 antes de renderizar).
+
+## ESTILO (2026-12-15): el usuario descartó Flat Glow y VHS/analog. Usar `"style": "clean"` (sin filtro) en los episodios nuevos.
