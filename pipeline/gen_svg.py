@@ -1,0 +1,35 @@
+#!/usr/bin/env python3
+"""Ilustraciones de terror escritas como SVG por Gemini (texto) y rasterizadas: python3 pipeline/gen_svg.py shots.json outdir
+shots.json = {"style": "...", "shots": {"name": "descripcion"}}. Salta las ya hechas. GEMINI_API_KEY desde .env."""
+import os, sys, json, re, time
+from concurrent.futures import ThreadPoolExecutor
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(REPO, '.cache', 'pylib'))
+for l in open(os.path.join(REPO, '.env')):
+    if '=' in l and not l.startswith('#'):
+        k, v = l.strip().split('=', 1); os.environ.setdefault(k, v.strip().strip('"\''))
+from google import genai
+from google.genai import types
+import cairosvg
+MODEL = os.environ.get('GEMINI_SVG_MODEL', 'gemini-3.8-flash')
+c = genai.Client(api_key=os.environ['GEMINI_API_KEY'])
+spec = json.load(open(sys.argv[1])); out = sys.argv[2]; os.makedirs(out, exist_ok=True)
+BASE = ("Escribe un SVG (viewBox 0 0 720 1280, vertical) de una ilustracion de terror cinematografica, estilo ilustracion digital pintada, muy detallada, "
+        "con degradados lineales/radiales, capas (fondo, medio, primer plano), siluetas, luces con feGaussianBlur, niebla, texturas y sombras profundas, composicion con un unico foco claro. "
+        "Sin texto salvo el que se pida. Solo un SVG valido, sin markdown. IDs unicos. Escena: ")
+def one(item):
+    name, desc = item
+    p = os.path.join(out, name + '.png')
+    if os.path.exists(p): return name, 'skip'
+    for t in range(5):
+        try:
+            r = c.models.generate_content(model=MODEL, contents=BASE + spec.get('style', '') + ' ' + desc, config=types.GenerateContentConfig(temperature=0.7))
+            s = re.sub(r'^```\w*\n|```\s*$', '', r.text.strip()); s = s[s.find('<svg'):]
+            open(os.path.join(out, name + '.svg'), 'w').write(s)
+            cairosvg.svg2png(bytestring=s.encode(), write_to=p, output_width=1080, output_height=1920)
+            return name, 'ok'
+        except Exception as e:
+            err = str(e)[:90]; time.sleep(10)
+    return name, 'FAIL ' + err
+with ThreadPoolExecutor(4) as ex:
+    for n, st in ex.map(one, spec['shots'].items()): print(n, st, flush=True)
