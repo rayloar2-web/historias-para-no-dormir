@@ -76,3 +76,4 @@ Gancho: ver 'GANCHO PARA 008' en learnings.md. Estilo Flat Glow de prueba: avisa
 - En el JSON de la historia: `"style":"clean"`, escenas `img_NNN_a0a+img_NNN_a0b` (el `+` corta a mitad de línea; cargador en `scenes_extra2.py` hace zoom/paneo con easing, polvo y parpadeo).
 - Revisión: `gemini_review.py` con GEMINI_MODEL=gemini-3.5-flash (si da 429 usar gemini-3.5-flash-lite). Subir solo con >=9.
 - 011_camara_pasillo.json es borrador con escenas viejas: rehacer con este pipeline y ~195 palabras.
+- El usuario (2026-12-16) aprobó este estilo ("me encantó"): seguir igual o mejorarlo. No volver a Flat Glow/VHS.
