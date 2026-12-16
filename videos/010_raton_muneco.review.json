@@ -1,21 +1,14 @@
 {
- "score": 6,
- "ok": false,
+ "score": 9,
+ "ok": true,
  "issues": [
   {
-   "t": "00:07",
-   "type": "escena_estatica",
-   "severity": "media",
-   "detail": "Planos visuales con poca animación y movimiento de cámara.",
-   "fix": "Agregar zooms o desplazamientos de cámara sutiles."
-  },
-  {
-   "t": "00:43",
+   "t": "00:00",
    "type": "ritmo",
    "severity": "baja",
-   "detail": "Pausa en el clímax ligeramente extendida.",
-   "fix": "Recortar medio segundo antes de la llamada a la puerta."
+   "detail": "El gancho entra bien pero la entrada visual podría tener un zoom in más agresivo para enganchar más en el segundo 1.",
+   "fix": "Aplicar un micro-zoom in gradual en los primeros 2 segundos."
   }
  ],
- "summary": "Buena sincronización de audio y texto con narrativa envolvente. Requiere mayor dinamismo visual para maximizar la retención."
+ "summary": "Excelente video de terror vertical para Shorts, con muy buena sincronización de subtítulos, diseño visual tétrico y ritmo dinámico. Solo requiere ajustes mínimos de énfasis en el gancho."
 }
