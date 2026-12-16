@@ -21,7 +21,7 @@ def one(item):
     name, desc = item
     p = os.path.join(out, name + '.png')
     if os.path.exists(p): return name, 'skip'
-    for t in range(5):
+    for t in range(8):
         try:
             r = c.models.generate_content(model=MODEL, contents=BASE + spec.get('style', '') + ' ' + desc, config=types.GenerateContentConfig(temperature=0.7))
             s = re.sub(r'^```\w*\n|```\s*$', '', r.text.strip()); s = s[s.find('<svg'):]
@@ -29,7 +29,7 @@ def one(item):
             cairosvg.svg2png(bytestring=s.encode(), write_to=p, output_width=1080, output_height=1920)
             return name, 'ok'
         except Exception as e:
-            err = str(e)[:90]; time.sleep(10)
+            err = str(e)[:90]; time.sleep(45 if "429" in err or "503" in err else 10)
     return name, 'FAIL ' + err
-with ThreadPoolExecutor(4) as ex:
+with ThreadPoolExecutor(int(os.environ.get("GEN_WORKERS","1"))) as ex:
     for n, st in ex.map(one, spec['shots'].items()): print(n, st, flush=True)

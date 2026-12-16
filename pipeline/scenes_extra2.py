@@ -237,3 +237,41 @@ def basurero(lt, T):
 
 
 EXTRA2 = {"espejo": espejo, "pasillo_golpe": pasillo_golpe, "basurero": basurero, "timbre": timbre, "almohada": almohada, "frasco": frasco, "munieco": munieco, "contenedor": contenedor, "camion": camion}
+
+
+# ---- Escenas de imagen (ilustraciones generadas con gen_svg.py): img_<episodio>_<nombre> ----
+import os as _os, glob as _glob
+_IMG_CACHE = {}
+_ASSETS = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "assets")
+
+
+def _img_scene(path, seed):
+    rr = random.Random(seed)
+    dirx = rr.choice([-1, 1]); diry = rr.choice([-1, 1]); z1 = rr.uniform(1.16, 1.26)
+    motes = [(rr.random() * W, rr.random() * H, rr.random() * 6, rr.uniform(8, 26)) for _ in range(26)]
+
+    def f(lt, T):
+        if path not in _IMG_CACHE:
+            _IMG_CACHE[path] = Image.open(path).convert("RGB").resize((W, H), Image.LANCZOS)
+        base = _IMG_CACHE[path]
+        e = in_out_cubic(min(1, lt / 4.5))
+        z = 1.0 + (z1 - 1.0) * e + 0.006 * math.sin(T * 1.1)
+        w, h = base.size; cw, ch = w / z, h / z
+        mx, my = (w - cw) / 2, (h - ch) / 2
+        x0 = mx + dirx * mx * (e * 1.0 - 0.5) + 6 * math.sin(T * 0.8 + seed)
+        y0 = my + diry * my * (e * 1.0 - 0.5) + 5 * math.sin(T * 1.1 + seed)
+        x0 = max(0, min(w - cw, x0)); y0 = max(0, min(h - ch, y0))
+        img = base.crop((int(x0), int(y0), int(x0 + cw), int(y0 + ch))).resize((W, H), Image.BILINEAR)
+        d = ImageDraw.Draw(img, "RGBA")
+        for x, y, ph, sp in motes:    # polvo / particulas en suspension
+            px = (x + 14 * math.sin(T * 0.7 + ph)) % W; py = (y - T * sp) % H
+            d.ellipse([px, py, px + 3, py + 3], fill=(220, 230, 255, 60))
+        fl = 10 + int(10 * (0.5 + 0.5 * math.sin(T * 3.1 + seed) * math.sin(T * 1.7)))   # parpadeo de luz
+        d.rectangle([0, 0, W, H], fill=(0, 0, 0, fl))
+        return img
+    return f
+
+
+for _p in sorted(_glob.glob(_os.path.join(_ASSETS, "*", "*.png"))):
+    _ep = _os.path.basename(_os.path.dirname(_p)); _nm = _os.path.splitext(_os.path.basename(_p))[0]
+    EXTRA2["img_%s_%s" % (_ep, _nm)] = _img_scene(_p, sum(map(ord, _nm)) % 997)
