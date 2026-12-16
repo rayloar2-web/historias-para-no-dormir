@@ -170,8 +170,26 @@ def camion(lt, T):
     d.polygon([(x + 645, 760), (x + 645 + 420, 900), (x + 645 + 420, 650)], fill=(255, 240, 180, 40))
     # crunch flash
     if 0.4 < p < 0.55:
-        d.rectangle([0, 0, W, H], fill=(255, 255, 255, 40))
-    return img
+        d.rectangle([0, 0, W, H], fill=(255, 255, 255, 70))
+    z = 1.03 + 0.10 * in_out_cubic(min(1, lt / 3.4)) + (0.06 * math.sin(min(1, max(0, (p - 0.4) / 0.2)) * math.pi) if 0.4 < p < 0.6 else 0)
+    return _zoom(img, z, 10 * math.sin(T * 31) if 0.4 < p < 0.7 else 0, 8 * math.sin(T * 27) if 0.4 < p < 0.7 else 0)
 
 
-EXTRA2 = {"almohada": almohada, "frasco": frasco, "munieco": munieco, "contenedor": contenedor, "camion": camion}
+def timbre(lt, T):
+    """Puerta de noche; luz bajo la puerta, sombra de pies, boton de timbre parpadea, zoom lento."""
+    img = vgrad((6, 6, 12), (30, 24, 30)); d = ImageDraw.Draw(img, "RGBA")
+    d.rectangle([150, 0, 570, 880], fill=(52, 38, 30, 255)); d.rectangle([180, 40, 540, 880], fill=(40, 30, 24, 255))
+    d.rectangle([180, 60, 540, 420], outline=(70, 52, 40, 255), width=6)
+    d.rectangle([0, 880, W, H], fill=(14, 12, 16, 255))
+    fl = 0.6 + 0.4 * math.sin(T * 8) * math.sin(T * 3.3)
+    d.polygon([(180, 880), (540, 880), (640, 1010), (80, 1010)], fill=(255, 220, 150, int(60 * fl + 20)))
+    sh = 14 * math.sin(T * 1.7)
+    d.rectangle([290 + sh, 880, 330 + sh, 905], fill=(4, 4, 6, 255)); d.rectangle([380 + sh, 880, 420 + sh, 905], fill=(4, 4, 6, 255))
+    d.rounded_rectangle([590, 420, 650, 500], 10, fill=(30, 30, 34, 255))
+    on = int(T * 3) % 2 == 0
+    d.ellipse([605, 440, 635, 470], fill=(255, 60, 40, 255) if on else (90, 20, 16, 255))
+    _glow(d, 620, 455, 200, (255, 60, 40), 10 if on else 3, 40)
+    return _zoom(img, 1.02 + 0.14 * in_out_cubic(min(1, lt / 3.0)), 6 * math.sin(T * 0.9), 5 * math.sin(T * 1.3))
+
+
+EXTRA2 = {"timbre": timbre, "almohada": almohada, "frasco": frasco, "munieco": munieco, "contenedor": contenedor, "camion": camion}
