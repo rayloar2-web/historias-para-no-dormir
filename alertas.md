@@ -6,3 +6,4 @@
 - 006 "La señora y el permiso" (BAi7mIETsps, gancho NO MIRES, 66 s, título "Si a las 2:47 tu hijo te pregunta quién es la señora, NO te des vuelta"): 1.000 vistas AVISADO 2026-12-13 (1.140 vistas, 21 likes, 8 subs en ~1 día, el mejor del canal). Suscriptores totales 10: AVISADO 2026-12-13 (14 subs). Próximos hitos: 5.000 vistas, 100 subs.
 - 007 "Perro lame la mano" (NO ABRAS LOS OJOS): 500 vistas AVISADO 2026-12-15 (724 vistas, 6 likes, ret 38%).
 - 008 "Te despertás en el pasillo / NO VUELVAS" (Flat Glow): 1.000 vistas AVISADO 2026-12-15 (1.222 vistas, 25 likes, 5 subs, ret 33%). Total subs ~21. Próximos hitos: 5.000 vistas, 100 subs.
+- 009 "13 abuelos en 12 camas" (NO CUENTES): 1.000 vistas AVISADO 2026-12-16 (1.022 vistas, 15 likes, 5 subs, ret 25%). Total subs ~27. Próximos hitos: 5.000 vistas, 100 subs.

@@ -74,3 +74,8 @@ Título fórmula "Si a las H:MM <situación concreta>, NO <acción>" + serie de 
 - 007 perro: 724 vistas, ret 38%, 6 likes (0,8%). 004/005 (sin formato regla en título): 215/139 vistas.
 - Retención: 001 44%, 002 51% (cortos); 003/006/008 29-34% (largos 60 s+). Sigue <45% en los largos: poner el giro antes y mantener cambio visual cada ≤2,5 s. Comentarios: 0 en todos; probar pregunta binaria en pantalla.
 - 009/010 aún sin datos. El 010 (ratón Pérez + muñeco, estilo clean) está pendiente de subir (Gemini 6-7,8/10).
+
+## Análisis 2026-12-16 (Windsor, 9 videos)
+- 009 (13 abuelos, NO CUENTES): 1.022 vistas, 15 likes (1,5%), 5 subs, pero ret 25% (la peor de las largas). 008 sigue subiendo: 1.446 vistas, 28 likes, 6 subs, ret 32%. 006: 1.218 vistas, 8 subs, ret 34%. 007: 747, ret 38%.
+- Título "Si a las 3:07/2:47…, NO…" sostiene ~1.000+ vistas; el problema es la retención (25-34%) en videos de 60 s+. Probar giro antes (línea ≤8) y primeros 3 s más fuertes. 010 y 011 usan ilustraciones nuevas: medir si retienen mejor (010 sale 2026-12-17 00:00Z).
+- Comentarios 0 salvo 1; subs totales ~27 (hito 100 lejos).
