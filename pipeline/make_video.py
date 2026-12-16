@@ -36,7 +36,7 @@ SPEED = 150
 SCARE = STORY.get("scare_line", 5)
 VSPEED = STORY.get("voice_speed", 1.03); PAD = STORY.get("pad", 0.15); LEAD = STORY.get("lead", 0.35)   # 1.03 = +12% sobre 0.92
 SFX = STORY.get("sfx", {"rain": True}); SUB_CY = STORY.get("sub_cy", 975)   # tercio inferior, ~450 px del borde en 1080x1920
-_bad = [x for x in SCENES if x not in EXTRA]
+_bad = [y for x in SCENES for y in x.split('+') if y not in EXTRA]
 if _bad and not STORY.get("allow_legacy"):
     sys.exit("Escenas basicas no permitidas: %s. Usa escenas de scenes_svg/scenes_v3: %s" % (_bad, sorted(EXTRA)))
 
@@ -271,6 +271,12 @@ def render_frame(f):
         if T >= starts[i] - 0.3: idx = i
     lt = max(0, T - (starts[idx] - 0.3))
     scene = SCENES[idx]
+    if '+' in scene:   # corte intra-linea: 'a+b' cambia de escena a mitad de la linea
+        a, b = scene.split('+')[:2]
+        end = (starts[idx + 1] - 0.3) if idx + 1 < len(starts) else TOTAL
+        half = (end - (starts[idx] - 0.3)) / 2
+        if lt >= half: scene, lt = b, lt - half
+        else: scene = a
     # second "kitchen" line gets a different look: reuse scene but different time offset
     img = draw_scene(scene, lt + 3 * (idx % 3 == 2), T)
     img = post(img, T, lt, scene, idx)

@@ -1,21 +1,21 @@
 {
- "score": 6,
+ "score": 6.8,
  "ok": true,
  "issues": [
   {
-   "t": "00:04",
-   "type": "texto_ilegible",
-   "severity": "baja",
-   "detail": "Texto inferior cercano al borde de interfaz de Shorts.",
-   "fix": "Elevar sutilmente la posición vertical del texto."
+   "t": "00:07",
+   "type": "escena_estatica",
+   "severity": "media",
+   "detail": "Plano del espejo con escaso movimiento visual.",
+   "fix": "Añadir escala gradual a la imagen de fondo."
   },
   {
    "t": "00:40",
-   "type": "animacion_robotica",
-   "severity": "media",
-   "detail": "El movimiento del camión carece de dinamismo e impacto.",
-   "fix": "Aplicar easing a la animación y temblor de cámara."
+   "type": "audio",
+   "severity": "baja",
+   "detail": "SFX del crujido enmascara levemente la voz.",
+   "fix": "Ajustar volumen del efecto -2dB."
   }
  ],
- "summary": "Buen ritmo narrativo y excelente diseño sonoro. Solo requiere ajustes menores de interfaz y fluidez en la animación clave."
+ "summary": "Narrativa atrapante con subtítulos sincronizados. Requiere pequeños retocar de dinamismo visual y mezcla sonora."
 }
