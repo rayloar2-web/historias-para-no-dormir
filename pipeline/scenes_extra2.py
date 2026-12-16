@@ -1,5 +1,5 @@
 import math, random
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageEnhance
 from scenes_base import vgrad, W, H
 from motion import out_cubic, in_out_cubic, out_back
 
@@ -48,7 +48,9 @@ def almohada(lt, T):
         mx = (k * 83 + T * (8 + k)) % W; my = 200 + (k * 61) % 520 + 12 * math.sin(T + k)
         d.ellipse([mx, my, mx + 4, my + 4], fill=(220, 230, 255, 70))
     # clock
-    d.rectangle([40, 180, 250, 270], fill=(16, 8, 10, 255)); d.text((70, 205), "03:07", fill=(255, 40, 40, 255))
+    cf = 255 if int(T * 6) % 5 else 90
+    d.rectangle([40, 180, 250, 270], fill=(16, 8, 10, 255)); d.text((70, 205), "03:07", fill=(255, 40, 40, cf))
+    d.rectangle([0, 0, W, H], fill=(0, 0, 8, 70))
     # grabbing hand
     h = in_out_cubic(max(0, min(1, (lt - 1.0) / 2.5)))
     hx = 700 - 330 * h; hy = 330 + 380 * h
@@ -168,6 +170,10 @@ def camion(lt, T):
     # headlights cone
     d.polygon([(x + 640, 720), (x - 600 + 640, 1040), (x - 600 + 640, 640)], fill=(255, 240, 180, 0))
     d.polygon([(x + 645, 760), (x + 645 + 420, 900), (x + 645 + 420, 650)], fill=(255, 240, 180, 40))
+    if 0.4 < p < 0.65:
+        for k in range(18):
+            sx = x + 80 + k * 12; sy = 700 + 60 * math.sin(T * 30 + k) - (k % 5) * 22
+            d.ellipse([sx, sy, sx + 5, sy + 5], fill=(255, 200, 80, 230))
     # crunch flash
     if 0.4 < p < 0.55:
         d.rectangle([0, 0, W, H], fill=(255, 255, 255, 70))
@@ -192,4 +198,42 @@ def timbre(lt, T):
     return _zoom(img, 1.02 + 0.14 * in_out_cubic(min(1, lt / 3.0)), 6 * math.sin(T * 0.9), 5 * math.sin(T * 1.3))
 
 
-EXTRA2 = {"timbre": timbre, "almohada": almohada, "frasco": frasco, "munieco": munieco, "contenedor": contenedor, "camion": camion}
+def espejo(lt, T):
+    from scenes_extra import mirror
+    img = mirror(lt, T)
+    d = ImageDraw.Draw(img, "RGBA")
+    # sombra en la boca (falta la muela)
+    a = int(200 * out_cubic(min(1, lt / 2.0)))
+    d.ellipse([336, 440, 384, 468], fill=(0, 0, 0, a))
+    return _zoom(img, 1.0 + 0.55 * in_out_cubic(min(1, lt / 4.0)), 0, -120 * in_out_cubic(min(1, lt / 4.0)))
+
+
+def pasillo_golpe(lt, T):
+    from scenes_svg import SVG_SCENES as AS
+    img = AS["cam_hall_figure"](lt, T)
+    img = ImageEnhance.Contrast(img).enhance(1.6)
+    img = ImageEnhance.Brightness(img).enhance(0.85)
+    k = max(0.0, 1 - abs(lt - 1.2) / 0.35)   # golpe en la puerta a ~1.2 s
+    return _zoom(img, 1.05 + 0.06 * k, 18 * k * math.sin(T * 60), 14 * k * math.sin(T * 53))
+
+
+def basurero(lt, T):
+    """Puerta con la sombra alargada del basurero proyectada, creciendo."""
+    img = vgrad((6, 6, 12), (26, 22, 30)); d = ImageDraw.Draw(img, "RGBA")
+    d.rectangle([150, 0, 570, 880], fill=(52, 38, 30, 255)); d.rectangle([180, 40, 540, 880], fill=(40, 30, 24, 255))
+    d.rectangle([0, 880, W, H], fill=(14, 12, 16, 255))
+    g = out_cubic(min(1, lt / 2.5))
+    # luz fria desde atras y sombra larga
+    d.polygon([(0, 0), (W, 0), (W, 880), (0, 880)], fill=(120, 150, 255, 14))
+    hx = 360 + 12 * math.sin(T * 1.1)
+    top = 880 - 820 * g
+    d.polygon([(hx - 90, 880), (hx + 90, 880), (hx + 60, top + 120), (hx - 60, top + 120)], fill=(2, 2, 4, 240))
+    d.ellipse([hx - 70, top, hx + 70, top + 150], fill=(2, 2, 4, 250))
+    d.polygon([(hx - 220, 880), (hx + 220, 880), (hx + 100, 1100), (hx - 100, 1100)], fill=(2, 2, 4, 160))
+    # muneco aplastado en la mano
+    d.ellipse([hx + 70, 640, hx + 120, 690], fill=(230, 210, 180, 255)); d.rectangle([hx + 72, 690, hx + 118, 740], fill=(60, 110, 190, 255))
+    d.ellipse([hx - 30, top + 60, hx - 14, top + 74], fill=(255, 60, 40, 255)); d.ellipse([hx + 14, top + 60, hx + 30, top + 74], fill=(255, 60, 40, 255))
+    return _zoom(img, 1.0 + 0.12 * in_out_cubic(min(1, lt / 4.0)), 5 * math.sin(T * 0.9), 4 * math.sin(T * 1.2))
+
+
+EXTRA2 = {"espejo": espejo, "pasillo_golpe": pasillo_golpe, "basurero": basurero, "timbre": timbre, "almohada": almohada, "frasco": frasco, "munieco": munieco, "contenedor": contenedor, "camion": camion}

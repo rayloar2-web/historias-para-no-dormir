@@ -1,21 +1,21 @@
 {
- "score": 6.8,
+ "score": 6,
  "ok": true,
  "issues": [
   {
-   "t": "00:07",
+   "t": "00:00",
    "type": "escena_estatica",
-   "severity": "media",
-   "detail": "Plano del espejo con escaso movimiento visual.",
-   "fix": "Añadir escala gradual a la imagen de fondo."
+   "severity": "baja",
+   "detail": "Inicio estático con marco blanco previo al texto.",
+   "fix": "Agregar zoom de entrada inicial."
   },
   {
-   "t": "00:40",
-   "type": "audio",
-   "severity": "baja",
-   "detail": "SFX del crujido enmascara levemente la voz.",
-   "fix": "Ajustar volumen del efecto -2dB."
+   "t": "00:35",
+   "type": "animacion_robotica",
+   "severity": "media",
+   "detail": "Plano del contenedor con poca dinámica visual.",
+   "fix": "Aplicar leve balanceo o movimiento de cámara."
   }
  ],
- "summary": "Narrativa atrapante con subtítulos sincronizados. Requiere pequeños retocar de dinamismo visual y mezcla sonora."
+ "summary": "Buen ritmo narrativo y excelente sincronización de audio. Se sugiere dinamizar planos fijos."
 }
