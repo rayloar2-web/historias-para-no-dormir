@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="720" height="1280">
+  <defs>
+    <!-- Filtros de desenfoque y brillo -->
+    <filter id="horror-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="12" result="blur1" />
+      <feGaussianBlur stdDeviation="24" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="heavy-blur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="40" />
+    </filter>
+
+    <filter id="vignette-noise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch" result="noise" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.15 0" in="noise" result="coloredNoise" />
+      <feComposite operator="in" in2="SourceGraphic" />
+    </filter>
+
+    <!-- Gradientes de Fondo y Ambiente -->
+    <radialGradient id="ceiling-lamp-glow" cx="360" cy="520" r="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#d4ebf2" stop-opacity="0.9" />
+      <stop offset="30%" stop-color="#5a8296" stop-opacity="0.6" />
+      <stop offset="70%" stop-color="#142129" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#050a0f" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="wall-left-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#020406" />
+      <stop offset="60%" stop-color="#0a1217" />
+      <stop offset="100%" stop-color="#182730" />
+    </linearGradient>
+
+    <linearGradient id="wall-right-grad" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0%" stop-color="#020406" />
+      <stop offset="60%" stop-color="#0a1217" />
+      <stop offset="100%" stop-color="#182730" />
+    </linearGradient>
+
+    <linearGradient id="floor-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#05080a" />
+      <stop offset="50%" stop-color="#0d151c" />
+      <stop offset="100%" stop-color="#1b2a36" />
+    </linearGradient>
+
+    <linearGradient id="door-frame-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#111c24" />
+      <stop offset="100%" stop-color="#05090c" />
+    </linearGradient>
+
+    <!-- Gradiente para la figura en el piso (acento sutil) -->
+    <radialGradient id="doll-shadow" cx="360" cy="910" r="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="doll-body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3d444a" />
+      <stop offset="100%" stop-color="#121517" />
+    </linearGradient>
+  </defs>
+
+  <!-- ========================================== -->
+  <!-- CAPA 1: FONDO Y ARQUITECTURA DEL PASILLO   -->
+  <!-- ========================================== -->
+  
+  <!-- Fondo Base Oscuro -->
+  <rect width="720" height="1280" fill="#030507" />
+
+  <!-- Pared del Fondo (Fin del pasillo) -->
+  <rect x="260" y="460" width="200" height="420" fill="#080e12" />
+
+  <!-- Perspectiva: Pared Izquierda -->
+  <polygon points="0,0 260,460 260,880 0,1280" fill="url(#wall-left-grad)" />
+  
+  <!-- Perspectiva: Pared Derecha -->
+  <polygon points="720,0 460,460 460,880 720,1280" fill="url(#wall-right-grad)" />
+
+  <!-- Perspectiva: Techo -->
+  <polygon points="0,0 720,0 460,460 260,460" fill="#04070a" />
+
+  <!-- Perspectiva: Piso -->
+  <polygon points="0,1280 720,1280 460,880 260,880" fill="url(#floor-grad)" />
+
+  <!-- Líneas de tablas de madera en el piso (perspectiva) -->
+  <g stroke="#030507" stroke-width="1.5" opacity="0.6">
+    <line x1="360" y1="1280" x2="360" y2="880" />
+    <line x1="180" y1="1280" x2="310" y2="880" />
+    <line x1="540" y1="1280" x2="410" y2="880" />
+    <line x1="90" y1="1280" x2="280" y2="880" />
+    <line x1="630" y1="1280" x2="440" y2="880" />
+    <line x1="0" y1="1280" x2="265" y2="880" />
+    <line x1="720" y1="1280" x2="455" y2="880" />
+  </g>
+
+  <!-- Puertas a los lados (Textura y profundidad) -->
+  <!-- Puerta Izquierda 1 -->
+  <polygon points="0,200 80,260 80,950 0,1050" fill="#05080c" stroke="#090f14" stroke-width="2" />
+  <line x1="80" y1="260" x2="80" y2="950" stroke="#020304" stroke-width="4" />
+
+  <!-- Puerta Izquierda 2 -->
+  <polygon points="120,300 190,340 190,800 120,860" fill="#05080c" stroke="#090f14" stroke-width="2" />
+
+  <!-- Puerta Derecha 1 -->
+  <polygon points="720,180 630,240 630,980 720,1100" fill="#05080c" stroke="#090f14" stroke-width="2" />
+  <line x1="630" y1="240" x2="630" y2="980" stroke="#020304" stroke-width="4" />
+
+  <!-- Zócalos / Rodapiés -->
+  <polygon points="0,1280 260,880 260,888 0,1295" fill="#020305" />
+  <polygon points="720,1280 460,880 460,888 720,1295" fill="#020305" />
+
+
+  <!-- ========================================== -->
+  <!-- CAPA 2: ILUMINACIÓN Y EFECTOS ATMOSFÉRICOS  -->
+  <!-- ========================================== -->
+
+  <!-- Lámpara de techo central (Fuente de luz única) -->
+  <g transform="translate(360, 450)">
+    <!-- Soporte -->
+    <rect x="-4" y="-30" width="8" height="30" fill="#111" />
+    <!-- Pantalla de la lámpara -->
+    <path d="M-30,0 L30,0 L20,15 L-20,15 Z" fill="#1c252b" stroke="#333" stroke-width="1" />
+    <!-- Foco brillante -->
+    <ellipse cx="0" cy="15" rx="12" ry="6" fill="#ffffff" filter="url(#horror-glow)" />
+  </g>
+
+  <!-- Resplandor ambiental de la lámpara -->
+  <rect x="0" y="0" width="720" height="1280" fill="url(#ceiling-lamp-glow)" style="mix-blend-mode: screen;" />
+
+  <!-- Haz de luz cónico proyectado en el piso y paredes -->
+  <polygon points="360,465 150,1280 570,1280" fill="#a6d1e0" opacity="0.04" filter="url(#heavy-blur)" />
+
+
+  <!-- ========================================== -->
+  <!-- CAPA 3: MEDIO PLANO (LA FIGURA Y DETALLES) -->
+  <!-- ========================================== -->
+
+  <!-- Sombra de la figura -->
+  <ellipse cx="360" cy="910" rx="35" ry="12" fill="url(#doll-shadow)" />
+
+  <!-- La Figura / Muñeco sentado en el piso al fondo -->
+  <g id="creepy-doll" transform="translate(360, 875)">
+    <!-- Piernas estiradas hacia adelante (silueta oscura) -->
+    <ellipse cx="-12" cy="30" rx="18" ry="8" fill="#1a2228" />
+    <ellipse cx="12" cy="30" rx="18" ry="8" fill="#1a2228" />
+
+    <!-- Torso -->
+    <path d="M-15,10 L15,10 L18,32 L-18,32 Z" fill="url(#doll-body)" />
+
+    <!-- Brazos caídos a los lados -->
+    <rect x="-22" y="12" width="6" height="18" rx="3" fill="#151b20" />
+    <rect x="16" y="12" width="6" height="18" rx="3" fill="#151b20" />
+
+    <!-- Cabeza inclinada (Uncanny valley tilt) -->
+    <circle cx="3" cy="-4" r="14" fill="#252d33" />
+    
+    <!-- Pelo desordenado o detalles oscuros en la cabeza -->
+    <path d="M-10,-12 C-5,-18 10,-16 14,-10 C8,-18 -5,-16 -10,-12 Z" fill="#0d1114" />
+
+    <!-- Ojos sutiles (Reflejo leve o cuencas vacías inquietantes) -->
+    <circle cx="-1" cy="-5" r="1.5" fill="#5a7380" opacity="0.8" />
+    <circle cx="5" cy="-4" r="1.5" fill="#5a7380" opacity="0.8" />
+  </g>
+
+  <!-- Grietas o manchas de humedad en la pared del fondo -->
+  <path d="M300,500 Q305,530 295,570 T310,620" fill="none" stroke="#04070a" stroke-width="2" opacity="0.7" />
+  <path d="M430,480 Q425,510 435,540" fill="none" stroke="#04070a" stroke-width="1.5" opacity="0.7" />
+
+
+  <!-- ========================================== -->
+  <!-- CAPA 4: PRIMER PLANO Y AMBIENTACIÓN FINAL  -->
+  <!-- ========================================== -->
+
+  <!-- Niebla volumétrica / Bruma flotante baja -->
+  <g filter="url(#heavy-blur)" opacity="0.25">
+    <ellipse cx="360" cy="1100" rx="300" ry="120" fill="#1f3340" />
+    <ellipse cx="200" cy="800" rx="180" ry="60" fill="#101c24" />
+    <ellipse cx="520" cy="850" rx="200" ry="70" fill="#101c24" />
+  </g>
+
+  <!-- Viñeta cinematográfica pesada (Oscurecimiento de esquinas y bordes) -->
+  <radialGradient id="vignette" cx="50%" cy="50%" r="65%">
+    <stop offset="40%" stop-color="#000000" stop-opacity="0" />
+    <stop offset="80%" stop-color="#020406" stop-opacity="0.8" />
+    <stop offset="100%" stop-color="#000000" stop-opacity="0.98" />
+  </radialGradient>
+  <rect width="720" height="1280" fill="url(#vignette)" pointer-events="none" />
+
+  <!-- Capa de Ruido / Textura Analógica para grano de película -->
+  <rect width="720" height="1280" filter="url(#vignette-noise)" opacity="0.35" pointer-events="none" />
+
+</svg>

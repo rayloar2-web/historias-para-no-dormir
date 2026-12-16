@@ -1,305 +1,298 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="100%" height="100%">
   <defs>
-    <!-- Analog Grain Filter -->
-    <filter id="horror-grain" x="0%" y="0%" width="100%" height="100%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4" result="noise" />
-      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.07 0" in="noise" result="coloredNoise" />
-      <feComposite operator="in" in2="SourceGraphic" />
-    </filter>
-
-    <!-- Blur Filters for Atmospheric Glow & Fog -->
-    <filter id="glow-intense" x="-50%" y="-50%" width="200%" height="200%">
+    <!-- Filtros de iluminación y atmósfera -->
+    <filter id="horror-glow" x="-50%" y="-50%" width="200%" height="200%">
       <feGaussianBlur stdDeviation="35" result="blur1" />
-      <feGaussianBlur stdDeviation="15" result="blur2" />
+      <feGaussianBlur stdDeviation="70" result="blur2" />
       <feMerge>
-        <feMergeNode in="blur1" />
         <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
         <feMergeNode in="SourceGraphic" />
       </feMerge>
     </filter>
 
-    <filter id="soft-fog" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="25" />
-    </filter>
-
-    <filter id="rim-glow" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="6" result="blur" />
-      <feComponentTransfer>
-        <feFuncA type="linear" slope="2" />
-      </feComponentTransfer>
+    <filter id="doorway-light" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="15" result="blur" />
+      <feColorMatrix type="matrix" values="
+        1 0 0 0 0.2
+        0 0.8 0 0 0.1
+        0 0 0.5 0 0.05
+        0 0 0 1 0" result="coloredBlur"/>
       <feMerge>
-        <feMergeNode />
+        <feMergeNode in="coloredBlur" />
         <feMergeNode in="SourceGraphic" />
       </feMerge>
     </filter>
 
-    <!-- Color Gradients -->
-    <!-- Background Dark Cold Gradient -->
-    <radialGradient id="bg-void" cx="45%" cy="45%" r="75%">
-      <stop offset="0%" stop-color="#0d131d" />
-      <stop offset="50%" stop-color="#070a10" />
+    <filter id="heavy-blur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="45" />
+    </filter>
+    
+    <filter id="dust-blur">
+      <feGaussianBlur stdDeviation="2" />
+    </filter>
+
+    <!-- Degradados de Fondo y Ambiente -->
+    <radialGradient id="bg-grad" cx="50%" cy="50%" r="70%" fx="50%" fy="50%">
+      <stop offset="0%" stop-color="#111822" />
+      <stop offset="60%" stop-color="#070a0f" />
       <stop offset="100%" stop-color="#020305" />
     </radialGradient>
 
-    <!-- Light Spilling from Apartment -->
-    <radialGradient id="door-light-source" cx="35%" cy="50%" r="65%">
-      <stop offset="0%" stop-color="#fff8d6" />
-      <stop offset="30%" stop-color="#fde08d" />
-      <stop offset="65%" stop-color="#eb9f34" />
-      <stop offset="85%" stop-color="#a84e14" />
-      <stop offset="100%" stop-color="#3d1403" stop-opacity="0" />
+    <!-- Degradado del Pasillo (Profundidad) -->
+    <linearGradient id="hallway-depth" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#020305" />
+      <stop offset="40%" stop-color="#0a0f18" />
+      <stop offset="100%" stop-color="#151d2a" />
+    </linearGradient>
+
+    <!-- Luz cálida de la puerta -->
+    <radialGradient id="interior-light" cx="30%" cy="50%" r="80%">
+      <stop offset="0%" stop-color="#ffe6b3" />
+      <stop offset="30%" stop-color="#ffb84d" />
+      <stop offset="70%" stop-color="#cc6600" />
+      <stop offset="100%" stop-color="#331a00" stop-opacity="0" />
     </radialGradient>
 
-    <linearGradient id="light-beam-floor" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#fde08d" stop-opacity="0.85" />
-      <stop offset="40%" stop-color="#d97d26" stop-opacity="0.5" />
-      <stop offset="80%" stop-color="#6e2b09" stop-opacity="0.15" />
-      <stop offset="100%" stop-color="#070a10" stop-opacity="0" />
+    <!-- Proyección de luz en el suelo -->
+    <linearGradient id="floor-light" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffaa33" stop-opacity="0.8" />
+      <stop offset="20%" stop-color="#cc6600" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#05070a" stop-opacity="0" />
     </linearGradient>
 
-    <linearGradient id="light-beam-wall" x1="0" y1="0.5" x2="1" y2="0.5">
-      <stop offset="0%" stop-color="#fde08d" stop-opacity="0.3" />
-      <stop offset="50%" stop-color="#b85d19" stop-opacity="0.1" />
-      <stop offset="100%" stop-color="#070a10" stop-opacity="0" />
-    </linearGradient>
-
-    <!-- Hallway Wall Shading -->
-    <linearGradient id="wall-left" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#040609" />
-      <stop offset="70%" stop-color="#0e1724" />
-      <stop offset="100%" stop-color="#182538" />
-    </linearGradient>
-
-    <linearGradient id="wall-right" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#121b29" />
-      <stop offset="40%" stop-color="#090d14" />
-      <stop offset="100%" stop-color="#020305" />
-    </linearGradient>
-
-    <!-- Character Gradients -->
-    <linearGradient id="skin-base" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#e8ecef" />
-      <stop offset="40%" stop-color="#a6b4c0" />
-      <stop offset="80%" stop-color="#526273" />
-      <stop offset="100%" stop-color="#1c2633" />
-    </linearGradient>
-
-    <linearGradient id="skin-rim-warm" x1="1" y1="0" x2="0" y2="0">
-      <stop offset="0%" stop-color="#ffffff" />
-      <stop offset="20%" stop-color="#ffea9f" />
-      <stop offset="50%" stop-color="#d97423" />
-      <stop offset="100%" stop-color="#d97423" stop-opacity="0" />
-    </linearGradient>
-
-    <linearGradient id="gown-grad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#dce3eb" />
-      <stop offset="35%" stop-color="#8999a8" />
-      <stop offset="70%" stop-color="#3b4856" />
-      <stop offset="100%" stop-color="#121720" />
-    </linearGradient>
-
-    <linearGradient id="shadow-cast" x1="0" y1="0" x2="-1" y2="1">
-      <stop offset="0%" stop-color="#000000" stop-opacity="0.95" />
-      <stop offset="60%" stop-color="#040609" stop-opacity="0.7" />
-      <stop offset="100%" stop-color="#070a10" stop-opacity="0" />
-    </linearGradient>
-
-    <!-- Vignette -->
-    <radialGradient id="vignette" cx="50%" cy="50%" r="50%">
+    <!-- Gradiente de viñeta y oscuridad extrema -->
+    <radialGradient id="vignette" cx="50%" cy="50%" r="65%">
       <stop offset="40%" stop-color="#000000" stop-opacity="0" />
-      <stop offset="80%" stop-color="#020305" stop-opacity="0.6" />
-      <stop offset="100%" stop-color="#000000" stop-opacity="0.95" />
+      <stop offset="80%" stop-color="#020305" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.98" />
     </radialGradient>
+
+    <!-- Patrón de textura de pared sucia -->
+    <pattern id="wall-texture" width="200" height="200" patternUnits="userSpaceOnUse">
+      <path d="M0 0h200v200H0z" fill="none"/>
+      <path d="M20 30c10 5 20-5 30 10s-5 30 10 40 30-10 40 5-10 30 5 45" stroke="#ffffff" stroke-opacity="0.015" fill="none" stroke-width="1.5"/>
+      <path d="M120 10c5 15 25 10 30 25s-15 20-5 35 25 5 20 20" stroke="#000000" stroke-opacity="0.08" fill="none" stroke-width="2"/>
+    </pattern>
+
+    <!-- Máscara para la luz de la puerta -->
+    <mask id="door-mask">
+      <rect width="720" height="1280" fill="#ffffff"/>
+      <!-- Recorte del marco de la puerta abierto -->
+      <polygon points="210,310 360,265 360,985 210,1030" fill="#000000" />
+    </mask>
   </defs>
 
-  <!-- ================= BACKGROUND LAYER ================= -->
-  <!-- Deep Space Void -->
-  <rect id="bg-base" width="720" height="1280" fill="url(#bg-void)" />
+  <!-- ========================================== -->
+  <!-- CAPA 1: FONDO Y ARQUITECTURA DEL PASILLO   -->
+  <!-- ========================================== -->
 
-  <!-- Perspective Hallway Architecture -->
-  <!-- Ceiling -->
-  <polygon id="ceiling" points="0,0 720,0 720,240 500,340 200,340 0,240" fill="#06090e" />
-  <path id="ceiling-depth" d="M200,340 L500,340 L460,370 L230,370 Z" fill="#0a0f17" opacity="0.8" />
+  <!-- Fondo general -->
+  <rect width="720" height="1280" fill="url(#bg-grad)" />
 
-  <!-- Back Wall (End of Hallway) -->
-  <rect id="back-wall" x="200" y="340" width="300" height="480" fill="#0b111a" />
-  <!-- Distant closed door silhouette on back wall -->
-  <rect id="distant-door" x="230" y="440" width="70" height="340" fill="#05070c" />
-  <rect id="distant-door-frame" x="227" y="437" width="76" height="343" fill="none" stroke="#131c2b" stroke-width="2" />
-
-  <!-- Left Wall -->
-  <polygon id="wall-left-mesh" points="0,0 0,1100 200,820 200,340" fill="url(#wall-left)" />
-  <!-- Wall Baseboard Left -->
-  <polygon id="baseboard-left" points="0,1100 200,820 200,832 0,1118" fill="#080d14" />
-  <!-- Decorative Wall Molding Left -->
-  <path d="M0,450 L200,430 M0,460 L200,440" stroke="#090e17" stroke-width="3" />
-
-  <!-- Right Wall -->
-  <polygon id="wall-right-mesh" points="720,0 720,1100 500,820 500,340" fill="url(#wall-right)" />
-  <!-- Wall Baseboard Right -->
-  <polygon id="baseboard-right" points="720,1100 500,820 500,832 720,1118" fill="#04060a" />
-
-  <!-- Floor -->
-  <polygon id="floor" points="0,1100 200,820 500,820 720,1100 720,1280 0,1280" fill="#05070b" />
+  <!-- Perspectiva del Pasillo (Capas estructurales) -->
+  <!-- Pared Izquierda -->
+  <polygon points="0,0 210,310 210,1030 0,1280" fill="#0b1017" />
+  <polygon points="0,0 210,310 210,1030 0,1280" fill="url(#wall-texture)" />
   
-  <!-- Floor Perspective Tiles / Panels -->
-  <g id="floor-lines" stroke="#0e1624" stroke-width="1.5" opacity="0.4">
-    <line x1="350" y1="820" x2="200" y2="1280" />
-    <line x1="400" y1="820" x2="450" y2="1280" />
-    <line x1="450" y1="820" x2="700" y2="1280" />
-    <line x1="250" y1="820" x2="-100" y2="1280" />
-    <!-- Horizontal Tile Lines -->
-    <line x1="160" y1="875" x2="540" y2="875" />
-    <line x1="110" y1="945" x2="610" y2="945" />
-    <line x1="50" y1="1030" x2="670" y2="1030" />
-    <line x1="-30" y1="1140" x2="750" y2="1140" />
+  <!-- Pared Derecha -->
+  <polygon points="720,0 360,265 360,985 720,1280" fill="#06090d" />
+  <polygon points="720,0 360,265 360,985 720,1280" fill="url(#wall-texture)" />
+
+  <!-- Techo -->
+  <polygon points="0,0 720,0 360,265 210,310" fill="#040609" />
+  
+  <!-- Suelo -->
+  <polygon points="0,1280 720,1280 360,985 210,1030" fill="url(#hallway-depth)" />
+  
+  <!-- Tablas del suelo (perspectiva) -->
+  <g stroke="#020305" stroke-width="2" opacity="0.6">
+    <line x1="360" y1="985" x2="360" y2="1280" />
+    <line x1="285" y1="1008" x2="540" y2="1280" />
+    <line x1="247" y1="1019" x2="450" y2="1280" />
+    <line x1="228" y1="1025" x2="180" y2="1280" />
+    <line x1="322" y1="996" x2="630" y2="1280" />
   </g>
 
-  <!-- ================= MIDGROUND: OPEN DOOR & LIGHT ================= -->
-  <!-- The Cutout for the Open Apartment Door on the Left Wall -->
-  <!-- Outer Door Frame -->
-  <polygon id="door-frame-outer" points="75,410 190,390 190,835 75,895" fill="#030407" />
-  <polygon id="door-frame-inner" points="85,418 180,400 180,825 85,880" fill="#180b03" />
+  <!-- Rodapiés y detalles arquitectónicos oscuros -->
+  <polyline points="0,1280 210,1030 210,310" fill="none" stroke="#030406" stroke-width="8" />
+  <polyline points="720,1280 360,985 360,265" fill="none" stroke="#030406" stroke-width="8" />
 
-  <!-- Glowing Interior Void (Source of Horror Light) -->
-  <polygon id="interior-light-source" points="85,418 180,400 180,825 85,880" fill="url(#door-light-source)" />
-  <ellipse id="light-core-glow" cx="130" cy="600" rx="90" ry="220" fill="#fff5cc" opacity="0.85" filter="url(#glow-intense)" />
+  <!-- Cuadros oscuros y texturas en la pared izquierda (Siluetas apenas visibles) -->
+  <g opacity="0.3">
+    <rect x="50" y="400" width="80" height="110" fill="#020304" transform="skewY(35)" stroke="#151a24" stroke-width="1" />
+    <rect x="70" y="600" width="60" height="80" fill="#020304" transform="skewY(35)" stroke="#151a24" stroke-width="1" />
+  </g>
 
-  <!-- Spilling Light Beams onto Floor and Opposite Wall -->
-  <!-- Floor Light Trapezoid -->
-  <polygon id="light-beam-floor-poly" points="85,880 180,825 650,1150 210,1280" fill="url(#light-beam-floor)" opacity="0.9" style="mix-blend-mode: screen;" />
-  <polygon id="light-beam-floor-intense" points="95,875 175,827 450,1080 180,1200" fill="#ffca73" opacity="0.4" filter="url(#soft-fog)" style="mix-blend-mode: screen;" />
 
-  <!-- Ambient Light Reflection on Right Wall -->
-  <polygon id="light-wall-reflection" points="500,820 500,340 720,240 720,1100" fill="url(#light-beam-wall)" style="mix-blend-mode: screen;" />
+  <!-- ========================================== -->
+  <!-- CAPA 2: LA PUERTA Y LA FUENTE DE LUZ       -->
+  <!-- ========================================== -->
 
-  <!-- The Open Door Leaf (Cast in shadow, swinging into the hallway/room) -->
-  <polygon id="door-leaf" points="85,418 40,430 40,910 85,880" fill="#080706" />
-  <polygon id="door-leaf-edge" points="40,430 32,433 32,913 40,910" fill="#1c1917" />
-  <!-- Door Details -->
-  <path d="M50,650 L50,670" stroke="#a88944" stroke-width="3" id="door-handle" />
-
-  <!-- Dynamic Shadow Cast by Figure onto the Hallway Floor -->
-  <polygon id="figure-shadow" points="160,830 290,1050 370,1280 230,1280 120,850" fill="url(#shadow-cast)" opacity="0.85" />
-
-  <!-- ================= MIDGROUND: THE OLD WOMAN ================= -->
-  <!-- Character Group centered near threshold (x~140 to 220, y~460 to 840) -->
-  <g id="creepy-woman">
+  <!-- Marco Exterior de la Puerta -->
+  <polygon points="190,295 380,245 380,1005 190,1055" fill="#05070a" stroke="#101722" stroke-width="3" />
+  
+  <!-- Interior de la habitación (Luz cálida intensa) -->
+  <g>
+    <!-- Fondo de la habitación iluminada -->
+    <polygon points="210,310 360,265 360,985 210,1030" fill="url(#interior-light)" />
     
-    <!-- BACK/BACKGROUND HAIR & SHADOW OVERLAY -->
-    <!-- Wispy, thin, unkempt hair silhouette lit from behind -->
-    <path id="hair-backend" d="M135,475 C115,455 100,480 92,510 C85,535 90,560 98,580 C105,560 115,550 125,545 Z" fill="#e6c594" opacity="0.6" filter="url(#rim-glow)" />
-
-    <!-- NIGHTGOWN (BODY) -->
-    <!-- Base Shadow Shape -->
-    <path id="gown-base" d="M135,560 C145,560 165,565 175,575 C185,610 195,680 205,760 C210,800 215,830 210,835 C175,840 130,830 115,820 C120,760 125,670 130,600 C132,580 132,565 135,560 Z" fill="url(#gown-grad)" />
+    <!-- Foco de luz volumétrica saliendo de la puerta -->
+    <polygon points="210,310 360,265 650,1280 0,1280" fill="url(#floor-light)" style="mix-blend-mode: screen;" />
     
-    <!-- Gown Folds & Deep Shadows (Painted Details) -->
-    <path id="gown-shadow-folds" d="M140,580 Q150,650 145,825 M160,578 Q175,670 180,833 M175,640 Q190,730 200,820" stroke="#0c1017" stroke-width="4" fill="none" opacity="0.7" />
-    <path id="gown-creases-dark" d="M130,620 L155,660 L140,730 L170,800" stroke="#161e2b" stroke-width="3" fill="none" opacity="0.8" />
+    <!-- Resplandor de la puerta -->
+    <circle cx="285" cy="645" r="250" fill="#ff9900" filter="url(#horror-glow)" opacity="0.3" style="mix-blend-mode: screen;" />
+  </g>
 
-    <!-- Gown Intense Backlight Rim (Right Side - Facing Door Light) -->
-    <path id="gown-rim-light" d="M175,575 C185,610 195,680 205,760 C210,800 215,830 210,835 L200,833 C205,790 190,680 170,578 Z" fill="url(#skin-rim-warm)" filter="url(#rim-glow)" />
+  <!-- Hoja de la Puerta Abierta (Perspectiva hacia adentro) -->
+  <g>
+    <!-- El grosor de la puerta -->
+    <polygon points="210,310 190,295 190,1055 210,1030" fill="#150d05" />
+    
+    <!-- La cara interior de la puerta (oscura, con molduras) -->
+    <polygon points="190,295 80,380 80,1170 190,1055" fill="#1b1208" stroke="#0a0502" stroke-width="4" />
+    <!-- Molduras de la puerta -->
+    <polygon points="170,330 105,385 105,650 170,590" fill="none" stroke="#120c04" stroke-width="4" />
+    <polygon points="170,630 105,680 105,950 170,890" fill="none" stroke="#120c04" stroke-width="4" />
+    <!-- Pomilla de la puerta -->
+    <circle cx="105" cy="740" r="8" fill="#d4af37" filter="url(#horror-glow)" />
+    <circle cx="105" cy="740" r="5" fill="#4d3900" />
+  </g>
 
-    <!-- ARMS & HANDS -->
-    <!-- Left Arm (Viewer's Left, hanging frail & distorted) -->
-    <path id="left-arm" d="M135,565 C125,590 115,630 112,670 C110,685 108,700 110,715 C113,718 117,715 118,705 C122,680 128,635 140,585 Z" fill="url(#skin-base)" />
-    <!-- Left Hand / Bony Fingers -->
-    <path id="left-fingers" d="M110,715 C108,725 104,735 102,745 M112,717 C112,728 110,740 109,748 M115,716 C117,726 117,737 117,745" stroke="#788896" stroke-width="2" stroke-linecap="round" fill="none" />
 
-    <!-- Right Arm (Viewer's Right, raised slightly in terror/protection) -->
-    <path id="right-arm" d="M170,570 C185,590 195,615 202,640 C200,645 192,645 188,635 C182,615 174,595 165,580 Z" fill="url(#skin-base)" />
-    <path id="right-arm-rim" d="M170,570 C185,590 195,615 202,640 C203,642 199,644 195,637 C188,617 178,593 167,575 Z" fill="url(#skin-rim-warm)" />
+  <!-- ========================================== -->
+  <!-- CAPA 3: PRIMER PLANO - LA MUJER MAYOR      -->
+  <!-- ========================================== -->
 
-    <!-- NECK -->
-    <!-- Gaunt, tendons showing -->
-    <path id="neck" d="M142,525 L158,525 L162,565 L138,565 Z" fill="url(#skin-base)" />
-    <path id="neck-tendons" d="M146,530 L144,560 M154,530 L156,560" stroke="#2d3845" stroke-width="2" />
-    <path id="neck-rim" d="M158,525 L162,565 L157,565 L154,525 Z" fill="url(#skin-rim-warm)" />
+  <!-- Sombra proyectada de la mujer en el suelo y pared -->
+  <g opacity="0.7">
+    <!-- Sombra alargada hacia el pasillo oscuro -->
+    <path d="M 330,700 Q 420,900 550,1280 L 320,1280 Z" fill="#010203" filter="url(#heavy-blur)" />
+  </g>
 
-    <!-- HEAD & FACE (THE FOCAL POINT OF TERROR) -->
-    <g id="head-group">
-      <!-- Head Base Shape (Tilted, emaciated) -->
-      <path id="head-skull" d="M130,480 C130,445 155,440 165,455 C175,470 172,500 168,520 C162,535 145,535 136,520 C130,505 130,490 130,480 Z" fill="url(#skin-base)" />
+  <!-- Personaje: Anciana en el umbral -->
+  <div id="old-woman">
+    
+    <!-- Camisón blanco/grisáceo con iluminación lateral -->
+    <g id="nightgown">
+      <!-- Cuerpo principal del camisón (caótico, arrugado) -->
+      <path d="M280,500 C270,500 250,530 240,600 C230,680 220,850 215,980 C260,1010 320,1015 360,980 C360,850 350,680 340,600 C330,530 300,500 280,500 Z" fill="#b3bcc4" />
       
-      <!-- Backlit Rim on Skull & Profile -->
-      <path id="head-rim" d="M155,442 C168,450 178,470 172,510 C168,525 158,532 158,532 C158,532 171,520 174,505 C178,485 174,455 155,442 Z" fill="url(#skin-rim-warm)" filter="url(#rim-glow)" />
+      <!-- Lado del camisón iluminado por la cálida luz de la habitación -->
+      <path d="M280,500 C270,500 250,530 240,600 C230,680 220,850 215,980 C240,995 270,1000 290,990 C290,850 295,680 300,600 C305,530 290,500 280,500 Z" fill="#ffd1a4" opacity="0.8" />
 
-      <!-- Deep Sunken Eye Sockets (Darkness) -->
-      <path id="eye-socket-left" d="M135,475 C133,465 143,465 146,472 C148,480 138,485 135,475 Z" fill="#080d14" />
-      <path id="eye-socket-right" d="M152,473 C150,463 160,463 164,470 C166,478 156,483 152,473 Z" fill="#0c131f" />
-
-      <!-- Wide Terrified Eyes (Glowing faintly, tiny dilated pupils) -->
-      <ellipse cx="140" cy="474" rx="3.5" ry="4.5" fill="#e1eafd" />
-      <circle cx="140" cy="474" r="1.5" fill="#030508" />
+      <!-- Pliegues y sombras del camisón -->
+      <path d="M260,600 Q270,750 250,990" stroke="#4a5259" stroke-width="4" fill="none" />
+      <path d="M290,580 Q310,780 320,985" stroke="#363c42" stroke-width="6" fill="none" />
       
-      <ellipse cx="157" cy="472" rx="3.5" ry="4.5" fill="#fff" />
-      <circle cx="157" cy="472" r="1.5" fill="#030508" />
-      <!-- Catchlight in eyes -->
-      <circle cx="141" cy="472" r="0.8" fill="#ffffff" />
-      <circle cx="158" cy="470" r="0.8" fill="#ffffff" />
-
-      <!-- Hollow Cheeks & Wrinkles -->
-      <path id="cheek-shadow-left" d="M134,485 Q140,495 136,508" stroke="#161f2c" stroke-width="2.5" fill="none" />
-      <path id="cheek-shadow-right" d="M164,483 Q158,495 160,508" stroke="#251f20" stroke-width="2" fill="none" />
-      <path id="forehead-wrinkles" d="M138,458 Q148,454 158,456 M140,463 Q148,460 158,462" stroke="#435061" stroke-width="1" fill="none" opacity="0.6" />
-
-      <!-- Nose (Gaunt, sharp shadow) -->
-      <polygon id="nose" points="147,470 151,490 144,491" fill="#2c3747" />
-      <path id="nose-highlight" d="M148,470 L151,490" stroke="#d5deea" stroke-width="1" />
-
-      <!-- Open Mouth (Gasping/Screaming in horror) -->
-      <path id="mouth-open" d="M141,502 C145,497 154,496 158,501 C162,510 158,523 149,523 C142,523 139,512 141,502 Z" fill="#05070a" />
-      <path id="mouth-interior" d="M143,504 C147,502 152,502 156,504 C155,510 152,518 148,518 C145,518 143,512 143,504 Z" fill="#1a0a0a" />
-      <!-- Top teeth hint -->
-      <path d="M144,503 L154,503" stroke="#bdc7d4" stroke-width="1.5" stroke-dasharray="2,1" />
-
-      <!-- Thin Wispy Hair (Foreground/Over Face & Head) -->
-      <!-- Strands catching the terrifying light -->
-      <path id="hair-strands-1" d="M132,470 C120,450 135,430 150,435 C165,430 175,445 170,465" stroke="#d0dce8" stroke-width="1.5" fill="none" opacity="0.8" />
-      <path id="hair-strands-2" d="M128,485 C115,475 110,445 135,435 C155,425 180,440 178,475" stroke="#fce4b8" stroke-width="1" fill="none" opacity="0.9" filter="url(#rim-glow)" />
-      <path id="hair-messy-front" d="M140,440 L138,460 M150,436 L152,455 M160,442 L165,462" stroke="#8a9ba8" stroke-width="1" />
+      <!-- Detalle de cuello alto y encaje desgastado -->
+      <path d="M260,505 Q280,515 300,505 C305,510 290,525 280,525 C270,525 255,510 260,505 Z" fill="#e6edf2" />
     </g>
+
+    <!-- Brazos esqueléticos y manos -->
+    <g id="arms-and-hands">
+      <!-- Brazo Izquierdo (sosteniéndose del marco o colgando rígido) -->
+      <path d="M240,540 C210,570 190,620 180,680" stroke="#b3bcc4" stroke-width="16" stroke-linecap="round" fill="none" />
+      <path d="M240,540 C210,570 190,620 180,680" stroke="#e0c2a2" stroke-width="12" stroke-linecap="round" fill="none" opacity="0.9" />
+      <!-- Mano garra izquierda -->
+      <circle cx="180" cy="685" r="10" fill="#d1b391" />
+      <path d="M175,690 L170,705 M180,693 L178,708 M185,690 L190,705" stroke="#9e7e59" stroke-width="3" />
+
+      <!-- Brazo Derecho (contra su propio cuerpo o apuntando) -->
+      <path d="M320,530 C345,570 355,630 350,700" stroke="#7a828a" stroke-width="16" stroke-linecap="round" fill="none" />
+      <!-- Mano derecha -->
+      <circle cx="350" cy="705" r="9" fill="#8c7355" />
+    </g>
+
+    <!-- Cabeza y Cuello -->
+    <g id="head">
+      <!-- Cuello demacrado -->
+      <path d="M265,470 L265,510 C265,510 280,520 295,510 L295,470 Z" fill="#d4b896" />
+      <line x1="275" y1="475" x2="275" y2="510" stroke="#7a5d3d" stroke-width="2" opacity="0.5" />
+      <line x1="285" y1="475" x2="285" y2="510" stroke="#7a5d3d" stroke-width="2" opacity="0.5" />
+
+      <!-- Rostro Pálido y Terrorífico -->
+      <!-- Forma de la cabeza -->
+      <ellipse cx="280" cy="420" rx="42" ry="55" fill="#e3d6c9" />
+      
+      <!-- Iluminación lateral en el rostro (lado izquierdo recibe luz cálida) -->
+      <path d="M280,365 C260,365 240,390 238,420 C236,460 255,475 280,475 Z" fill="#ffcaa1" opacity="0.7" />
+
+      <!-- Sombras hundidas de los ojos (Ojos vacíos o blancos hiper-realistas de terror) -->
+      <ellipse cx="262" cy="410" rx="12" ry="8" fill="#2b2118" />
+      <ellipse cx="298" cy="410" rx="12" ry="8" fill="#2b2118" />
+      
+      <!-- Puntos de luz en las pupilas (mirada fija, desorbitada) -->
+      <circle cx="264" cy="410" r="3" fill="#ffffff" filter="url(#horror-glow)" />
+      <circle cx="296" cy="410" r="3" fill="#ffffff" filter="url(#horror-glow)" />
+
+      <!-- Ojeras profundas y pómulos marcados -->
+      <path d="M248,395 Q262,400 270,415" stroke="#73553a" stroke-width="3" fill="none" />
+      <path d="M312,395 Q298,400 290,415" stroke="#73553a" stroke-width="3" fill="none" />
+      
+      <!-- Nariz afilada -->
+      <path d="M280,410 L274,440 L283,443" fill="none" stroke="#b0977d" stroke-width="2" />
+
+      <!-- Boca abierta en grito silencioso o sonrisa macabra -->
+      <path d="M260,452 Q280,475 300,452 Q280,462 260,452 Z" fill="#1f1108" />
+      <path d="M262,453 Q280,460 298,453" stroke="#e0cfc2" stroke-width="2" fill="none" /> <!-- Dientes escasos -->
+
+      <!-- Cabello escaso, blanco/gris enmarañado -->
+      <path d="M238,410 C230,370 245,340 280,335 C315,340 330,370 322,410 C330,360 310,320 280,315 C250,320 230,360 238,410 Z" fill="#d1d8e0" />
+      <path d="M235,385 C220,400 225,430 220,450" stroke="#a1abb3" stroke-width="3" fill="none" />
+      <path d="M325,385 C340,400 335,430 340,450" stroke="#a1abb3" stroke-width="3" fill="none" />
+      <path d="M260,330 Q280,310 300,325" stroke="#ffffff" stroke-width="4" fill="none" />
+    </g>
+
+  </div>
+
+
+  <!-- ========================================== -->
+  <!-- CAPA 4: EFECTOS ATMOSFÉRICOS Y POLVO       -->
+  <!-- ========================================== -->
+
+  <!-- Niebla flotando en el pasillo (Grises fríos translúcidos) -->
+  <g opacity="0.25" filter="url(#heavy-blur)">
+    <ellipse cx="200" cy="900" rx="150" ry="80" fill="#4a5d78" />
+    <ellipse cx="400" cy="1100" rx="200" ry="70" fill="#2d3b4f" />
+    <ellipse cx="300" cy="600" rx="120" ry="50" fill="#364559" />
   </g>
 
-  <!-- ================= FOREGROUND & ATMOSPHERE ================= -->
-
-  <!-- Volumetric Dust Particles & Light Bleed in Ray -->
-  <g id="light-particles" opacity="0.7">
-    <circle cx="220" cy="900" r="1.5" fill="#fff" opacity="0.6" />
-    <circle cx="310" cy="980" r="2.5" fill="#ffe099" opacity="0.4" />
-    <circle cx="180" cy="1050" r="1.0" fill="#fff" opacity="0.8" />
-    <circle cx="400" cy="1120" r="3.0" fill="#ffd175" opacity="0.3" filter="url(#soft-fog)" />
-    <circle cx="280" cy="1180" r="2.0" fill="#fff" opacity="0.5" />
-    <circle cx="150" cy="950" r="1.8" fill="#ffe6b3" opacity="0.7" />
+  <!-- Partículas de polvo suspendidas en el cono de luz -->
+  <g fill="#ffdfaa" opacity="0.6" filter="url(#dust-blur)">
+    <circle cx="280" cy="500" r="2.5" />
+    <circle cx="240" cy="650" r="1.5" />
+    <circle cx="350" cy="600" r="3" />
+    <circle cx="290" cy="750" r="2" />
+    <circle cx="210" cy="850" r="3.5" />
+    <circle cx="380" cy="950" r="1.5" />
+    <circle cx="250" cy="1050" r="2" />
+    <circle cx="450" cy="1150" r="2.5" />
+    <circle cx="320" cy="880" r="1" />
+    <circle cx="220" cy="720" r="2.5" />
+    <circle cx="390" cy="780" r="3" />
   </g>
 
-  <!-- Dense Creeping Fog / Mist Layers (Bottom & Corners) -->
-  <!-- Low Floor Fog Layer 1 -->
-  <path d="M0,1150 Q180,1080 360,1170 T720,1100 L720,1280 L0,1280 Z" fill="#0a1017" opacity="0.5" filter="url(#soft-fog)" />
+  <!-- Pequeñas motas de polvo brillantes (foco nítido) -->
+  <g fill="#ffffff" opacity="0.8">
+    <circle cx="270" cy="580" r="1" />
+    <circle cx="310" cy="680" r="1.2" />
+    <circle cx="260" cy="820" r="0.8" />
+    <circle cx="340" cy="850" r="1" />
+  </g>
+
+
+  <!-- ========================================== -->
+  <!-- CAPA 5: VIÑETA Y SOMBRAS FINALES           -->
+  <!-- ========================================== -->
+
+  <!-- Viñeta cinematográfica global para encerrar el foco -->
+  <rect width="720" height="1280" fill="url(#vignette)" style="mix-blend-mode: multiply;" pointer-events="none" />
+
+  <!-- Sombra superior del marco para dar peso -->
+  <rect x="0" y="0" width="720" height="50" fill="#000000" opacity="0.7" />
   
-  <!-- Low Floor Fog Layer 2 (Warm Lit Mist near door) -->
-  <ellipse cx="280" cy="1120" rx="220" ry="60" fill="#9e561b" opacity="0.25" filter="url(#glow-intense)" style="mix-blend-mode: screen;" />
-  <ellipse cx="180" cy="980" rx="140" ry="40" fill="#ffb443" opacity="0.2" filter="url(#glow-intense)" style="mix-blend-mode: screen;" />
+  <!-- Sombra inferior de la escena -->
+  <rect x="0" y="1230" width="720" height="50" fill="#000000" opacity="0.9" />
 
-  <!-- Cold Ambient Hallway Mist (Top & Mid) -->
-  <path d="M0,300 Q360,420 720,280 L720,500 Q360,400 0,520 Z" fill="#0d1724" opacity="0.25" filter="url(#soft-fog)" />
-
-  <!-- Dark Foreground Wall Framing (Pillars on extreme left/right for cinematic depth) -->
-  <rect x="0" y="0" width="40" height="1280" fill="#010203" />
-  <rect x="680" y="0" width="40" height="1280" fill="#010203" />
-
-  <!-- Analog Horror Scanlines Effect (Subtle Horizontal Lines) -->
-  <g id="scanlines" opacity="0.15">
-    <line x1="0" y1="0" x2="720" y2="0" stroke="#fff" stroke-width="1" />
-    <line x1="0" y1="8" x2="720" y2="8" stroke="#000" stroke-width="1" />
-    <!-- Repeated via pattern look or simple key lines across focal area -->
-    <path d="M0,100 L720,100 M0,200 L720,200 M0,300 L720,300 M0,400 L720,400 M0,500 L720,500 M0,600 L720,600 M0,700 L720,700 M0,800 L720,800 M0,900 L720,900 M0,1000 L720,1000 M0,1100 L720,1100 M0,1200 L720,1200" stroke="#000" stroke-width="2" opacity="0.4" />
-  </g>
-
-  <!-- Heavy Horror Vignette Overlay -->
-  <rect id="vignette-overlay" width="720" height="1280" fill="url(#vignette)" style="mix-blend-mode: multiply;" />
-
-  <!-- Film Grain Overlay -->
-  <rect id="grain-overlay" width="720" height="1280" fill="#fff" filter="url(#horror-grain)" style="mix-blend-mode: overlay;" />
 </svg>

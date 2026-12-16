@@ -1,0 +1,223 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="720" height="1280">
+  <defs>
+    <!-- Filtros -->
+    <filter id="f-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="16" result="blur1" />
+      <feGaussianBlur stdDeviation="32" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="f-fog" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="4" seed="17" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="35" xChannelSelector="R" yChannelSelector="G" />
+      <feGaussianBlur stdDeviation="8" />
+    </filter>
+
+    <filter id="f-grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch" result="noise" />
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.18 0" />
+    </filter>
+
+    <!-- Degradados de Fondo y Ambiente -->
+    <radialGradient id="bg-grad" cx="50%" cy="30%" r="80%" fx="50%" fy="20%">
+      <stop offset="0%" stop-color="#182436" />
+      <stop offset="40%" stop-color="#0a0f18" />
+      <stop offset="100%" stop-color="#020406" />
+    </radialGradient>
+
+    <!-- Luz lateral dura (Análoga / TV / Emergencia) -->
+    <linearGradient id="light-key" x1="0%" y1="0%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#ff7b39" stop-opacity="0.85" />
+      <stop offset="35%" stop-color="#c43b12" stop-opacity="0.4" />
+      <stop offset="70%" stop-color="#182436" stop-opacity="0.0" />
+    </linearGradient>
+
+    <!-- Luz de relleno fría -->
+    <linearGradient id="light-fill" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1d394c" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="#05080c" stop-opacity="0.95" />
+    </linearGradient>
+
+    <!-- Ojos y Piel -->
+    <radialGradient id="eye-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="30%" stop-color="#d6ebff" />
+      <stop offset="70%" stop-color="#4a7696" />
+      <stop offset="100%" stop-color="#121a24" />
+    </radialGradient>
+
+    <linearGradient id="skin-tone" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#323c46" />
+      <stop offset="25%" stop-color="#222830" />
+      <stop offset="60%" stop-color="#151b22" />
+      <stop offset="100%" stop-color="#0b0e12" />
+    </linearGradient>
+
+    <!-- Patrón de scanlines para terror analógico -->
+    <pattern id="scanlines" width="100" height="4" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="100" y2="0" stroke="#000000" stroke-opacity="0.3" stroke-width="1.5" />
+    </pattern>
+  </defs>
+
+  <!-- CAPA 1: FONDO Y AMBIENTE -->
+  <rect width="720" height="1280" fill="url(#bg-grad)" />
+
+  <!-- Fondo oscuro con siluetas difusas (pasillo / habitación analógica) -->
+  <g opacity="0.4" filter="url(#f-fog)">
+    <path d="M-100 1380 L200 600 L520 600 L820 1380 Z" fill="#05080c" />
+    <rect x="280" y="450" width="160" height="250" fill="#0e151e" rx="10" />
+    <path d="M300 470 L420 470 L400 680 L320 680 Z" fill="#020304" />
+  </g>
+
+  <!-- Niebla volumétrica de fondo -->
+  <rect x="0" y="0" width="720" height="1280" fill="#1b2a38" opacity="0.15" filter="url(#f-fog)" />
+
+  <!-- CAPA 2: MEDIO - ILUMINACIÓN Y CONTRASTES -->
+  <!-- Luz principal lateral (Izquierda) -->
+  <rect x="0" y="0" width="720" height="1280" fill="url(#light-key)" style="mix-blend-mode: screen;" />
+  <!-- Luz de relleno (Derecha) -->
+  <rect x="0" y="0" width="720" height="1280" fill="url(#light-fill)" style="mix-blend-mode: multiply;" />
+
+  <!-- CAPA 3: PRIMER PLANO - ROSTRO DE LA MUJER MAYOR -->
+  <g id="elderly-face">
+    <!-- Silueta general de la cabeza (cortada por el encuadre cinematográfico) -->
+    <path d="M -100 1380 
+             C -50 900, 50 650, 360 620 
+             C 670 650, 770 900, 820 1380 Z" 
+          fill="url(#skin-tone)" />
+
+    <!-- Sombras profundas y estructura ósea (pómulos, cuencas oculares) -->
+    <!-- Cuenca Izquierda (Sombra) -->
+    <path d="M 80 570 C 130 550, 230 570, 270 630 C 290 670, 260 740, 190 750 C 120 760, 70 700, 60 630 Z" fill="#06090d" />
+    <!-- Cuenca Derecha (Sombra) -->
+    <path d="M 640 570 C 590 550, 490 570, 450 630 C 430 670, 460 740, 530 750 C 600 760, 650 700, 660 630 Z" fill="#06090d" />
+
+    <!-- Nariz y puente -->
+    <path d="M 360 550 L 330 780 C 330 810, 350 830, 370 830 C 390 830, 410 810, 410 780 L 380 550 Z" fill="#11171f" opacity="0.8" />
+    <path d="M 345 760 L 395 760 L 370 815 Z" fill="#070a0e" />
+
+    <!-- Piel detallada: Arrugas, pliegues y flacidez (Estilo ilustración pintada) -->
+    <g fill="none" stroke="#080b0f" stroke-width="3" opacity="0.9" stroke-linecap="round">
+      <!-- Frente arrugada -->
+      <path d="M 180 500 Q 360 470 540 500" />
+      <path d="M 210 525 Q 360 500 510 525" />
+      <path d="M 240 550 Q 360 530 480 550" />
+      <!-- Patas de gallo izq -->
+      <path d="M 75 620 Q 40 630 20 620" />
+      <path d="M 70 650 Q 35 660 15 655" />
+      <path d="M 80 680 Q 45 695 30 700" />
+      <!-- Patas de gallo der -->
+      <path d="M 645 620 Q 680 630 700 620" />
+      <path d="M 650 650 Q 685 660 705 655" />
+      <path d="M 640 680 Q 675 695 690 700" />
+      <!-- Arrugas bajo ojos -->
+      <path d="M 130 740 Q 180 770 240 730" stroke-width="2.5" />
+      <path d="M 590 740 Q 540 770 480 730" stroke-width="2.5" />
+      <!-- Surcos nasolabiales profundos -->
+      <path d="M 310 790 C 270 840, 230 890, 200 970" stroke-width="5" />
+      <path d="M 430 790 C 470 840, 510 890, 540 970" stroke-width="5" />
+      <path d="M 200 970 C 180 1030, 160 1100, 130 1200" stroke-width="4" />
+      <path d="M 540 970 C 560 1030, 580 1100, 610 1200" stroke-width="4" />
+    </g>
+
+    <!-- Iluminación de relieve en arrugas (Lado izquierdo más brillante) -->
+    <g fill="none" stroke="#ff7b39" stroke-width="1.5" opacity="0.4" filter="url(#f-glow)" stroke-linecap="round">
+      <path d="M 180 498 Q 360 468 540 498" />
+      <path d="M 210 523 Q 360 498 510 523" />
+      <path d="M 310 788 C 270 838, 230 888, 200 968" />
+    </g>
+
+    <!-- Labios / Boca entreabierta en gesto de horror -->
+    <path d="M 250 1030 Q 360 1000 470 1030 Q 360 1070 250 1030 Z" fill="#05070a" />
+    <path d="M 270 1030 Q 360 1015 450 1030 Q 360 1050 270 1030 Z" fill="#180c0a" />
+    <!-- Línea de separación y dientes oscuros -->
+    <path d="M 280 1032 L 440 1032" stroke="#000" stroke-width="3" />
+    <path d="M 310 1025 L 410 1025" stroke="#333" stroke-width="4" opacity="0.5" />
+
+    <!-- OJOS MUY ABIERTOS Y ATERRADOS (FOCO CLARO DE LA COMPOSICIÓN) -->
+    <g id="eyes">
+      <!-- OJO IZQUIERDO -->
+      <g transform="translate(170, 650)">
+        <!-- Esclerótica (Blanco del ojo muy iluminado por terror) -->
+        <ellipse cx="0" cy="0" rx="65" ry="50" fill="#d0e2ec" />
+        <ellipse cx="0" cy="0" rx="65" ry="50" fill="url(#light-key)" opacity="0.6" />
+        
+        <!-- Párpados estirados hacia arriba y los lados -->
+        <path d="M -70 10 C -40 -60, 40 -60, 70 10 C 40 -20, -40 -20, -70 10 Z" fill="#121820" />
+        <path d="M -70 10 C -40 45, 40 45, 70 10 C 40 25, -40 25, -70 10 Z" fill="#121820" />
+
+        <!-- Iris dilatado con terror -->
+        <circle cx="5" cy="0" r="32" fill="#0d1b2a" />
+        <!-- Anillo exterior del iris -->
+        <circle cx="5" cy="0" r="32" fill="none" stroke="#386082" stroke-width="4" />
+        
+        <!-- Pupila enorme -->
+        <circle cx="5" cy="0" r="22" fill="#010203" />
+
+        <!-- Brillo especular intenso (Punto focal absoluto) -->
+        <circle cx="-8" cy="-12" r="8" fill="#ffffff" filter="url(#f-glow)" />
+        <circle cx="15" cy="8" r="3" fill="#ffffff" opacity="0.7" />
+
+        <!-- Venas rojas reventadas por la tensión (Analog Horror detail) -->
+        <path d="M -50 15 Q -25 5 -15 0" stroke="#8a1c1c" stroke-width="2.5" fill="none" opacity="0.8" />
+        <path d="M 55 -10 Q 30 -5 15 0" stroke="#8a1c1c" stroke-width="2" fill="none" opacity="0.8" />
+        <path d="M 0 35 Q 5 15 5 10" stroke="#6b1414" stroke-width="2" fill="none" opacity="0.7" />
+      </g>
+
+      <!-- OJO DERECHO -->
+      <g transform="translate(550, 650)">
+        <!-- Esclerótica -->
+        <ellipse cx="0" cy="0" rx="65" ry="50" fill="#d0e2ec" />
+        <ellipse cx="0" cy="0" rx="65" ry="50" fill="url(#light-fill)" opacity="0.3" />
+        
+        <!-- Párpados estirados -->
+        <path d="M -70 10 C -40 -60, 40 -60, 70 10 C 40 -20, -40 -20, -70 10 Z" fill="#121820" />
+        <path d="M -70 10 C -40 45, 40 45, 70 10 C 40 25, -40 25, -70 10 Z" fill="#121820" />
+
+        <!-- Iris dilatado -->
+        <circle cx="-5" cy="0" r="32" fill="#0d1b2a" />
+        <circle cx="-5" cy="0" r="32" fill="none" stroke="#386082" stroke-width="4" />
+        
+        <!-- Pupila -->
+        <circle cx="-5" cy="0" r="22" fill="#010203" />
+
+        <!-- Brillo especular -->
+        <circle cx="8" cy="-12" r="8" fill="#ffffff" filter="url(#f-glow)" />
+        <circle cx="-15" cy="8" r="3" fill="#ffffff" opacity="0.7" />
+
+        <!-- Venas -->
+        <path d="M 50 15 Q 25 5 15 0" stroke="#8a1c1c" stroke-width="2.5" fill="none" opacity="0.8" />
+        <path d="M -55 -10 Q -30 -5 -15 0" stroke="#8a1c1c" stroke-width="2" fill="none" opacity="0.8" />
+      </g>
+    </g>
+
+    <!-- Cabello desalineado en penumbra -->
+    <path d="M -50 700 C 0 450, 150 400, 300 420 C 150 480, 50 600, -20 800 Z" fill="#0b0f14" />
+    <path d="M 770 700 C 720 450, 570 400, 420 420 C 570 480, 670 600, 740 800 Z" fill="#0b0f14" />
+  </g>
+
+  <!-- CAPA 4: EFECTOS FINALES, VIÑETA Y TEXTURAS -->
+  <!-- Viñeta cinematográfica oscura -->
+  <radialGradient id="vignette" cx="50%" cy="50%" r="60%">
+    <stop offset="50%" stop-color="#000000" stop-opacity="0.0" />
+    <stop offset="85%" stop-color="#000000" stop-opacity="0.75" />
+    <stop offset="100%" stop-color="#000000" stop-opacity="0.98" />
+  </radialGradient>
+  <rect width="720" height="1280" fill="url(#vignette)" />
+
+  <!-- Escaneo de televisión / VHS (Analog horror feel) -->
+  <rect width="720" height="1280" fill="url(#scanlines)" opacity="0.65" />
+
+  <!-- Grano de película digital -->
+  <rect width="720" height="1280" filter="url(#f-grain)" opacity="0.5" />
+
+  <!-- Aberración cromática sutil en los bordes -->
+  <g style="mix-blend-mode: screen;" opacity="0.25">
+    <rect width="720" height="1280" fill="#ff0000" x="-2" y="0" />
+    <rect width="720" height="1280" fill="#00ffff" x="2" y="0" />
+  </g>
+</svg>

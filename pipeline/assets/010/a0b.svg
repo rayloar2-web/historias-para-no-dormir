@@ -1,0 +1,312 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="720" height="1280">
+  <defs>
+    <!-- Filtros y Efectos de Luz -->
+    <filter id="horror-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="15" result="blur1" />
+      <feGaussianBlur stdDeviation="40" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="money-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="b1" />
+      <feGaussianBlur stdDeviation="25" result="b2" />
+      <feMerge>
+        <feMergeNode in="b2" />
+        <feMergeNode in="b1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="heavy-fog" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="4" seed="12" />
+      <feDisplacementMap in="SourceGraphic" scale="30" xChannelSelector="R" yChannelSelector="G" />
+      <feGaussianBlur stdDeviation="20" />
+    </filter>
+
+    <filter id="film-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch" />
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.12 0" />
+    </filter>
+
+    <!-- Degradados de Fondo y Ambiente -->
+    <radialGradient id="moonlight" cx="0.8" cy="0.1" r="0.9">
+      <stop offset="0%" stop-color="#88b2c9" stop-opacity="0.35" />
+      <stop offset="40%" stop-color="#3b5970" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#05080f" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#020408" />
+      <stop offset="50%" stop-color="#0a1018" />
+      <stop offset="100%" stop-color="#010204" />
+    </linearGradient>
+
+    <!-- Degradados del Edredón y Cama -->
+    <linearGradient id="duvet-dark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d141f" />
+      <stop offset="50%" stop-color="#070a10" />
+      <stop offset="100%" stop-color="#020305" />
+    </linearGradient>
+
+    <linearGradient id="pillow-grad" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#2a3847" />
+      <stop offset="40%" stop-color="#18222b" />
+      <stop offset="100%" stop-color="#0b1015" />
+    </linearGradient>
+
+    <radialGradient id="under-pillow-shadow" cx="0.5" cy="0" r="0.7">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.95" />
+      <stop offset="50%" stop-color="#040608" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#0a1018" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Degradados del Billete (Foco de Luz) -->
+    <linearGradient id="money-base" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6affb8" />
+      <stop offset="50%" stop-color="#14cc68" />
+      <stop offset="100%" stop-color="#064221" />
+    </linearGradient>
+
+    <radialGradient id="money-illumination" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#9effd1" stop-opacity="1" />
+      <stop offset="40%" stop-color="#22e682" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#0d5c31" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Degradados de la Mano -->
+    <linearGradient id="hand-skin" x1="0.3" y1="0" x2="0.7" y2="1">
+      <stop offset="0%" stop-color="#d4e3eb" />
+      <stop offset="30%" stop-color="#a3b8c4" />
+      <stop offset="70%" stop-color="#5a707d" />
+      <stop offset="100%" stop-color="#2c3a42" />
+    </linearGradient>
+
+    <linearGradient id="vein-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1c4866" stop-opacity="0" />
+      <stop offset="50%" stop-color="#295f82" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#122c3d" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Sombras y Viñeta -->
+    <radialGradient id="vignette" cx="0.5" cy="0.5" r="0.75">
+      <stop offset="40%" stop-color="#000000" stop-opacity="0" />
+      <stop offset="80%" stop-color="#010204" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.95" />
+    </radialGradient>
+
+    <linearGradient id="top-shadow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <!-- ========================================== -->
+  <!-- 1. FONDO Y AMBIENTE (CAPA FONDO)          -->
+  <!-- ========================================== -->
+  <rect width="720" height="1280" fill="url(#bg-grad)" />
+  <rect width="720" height="1280" fill="url(#moonlight)" />
+
+  <!-- Paredes oscuras y molduras de habitación decadente -->
+  <g id="background-room" opacity="0.6">
+    <path d="M0 0 L720 0 L720 450 L0 380 Z" fill="#04070c" />
+    <!-- Línea de horizonte de la pared/cabecera -->
+    <line x1="0" y1="380" x2="720" y2="450" stroke="#0f1722" stroke-width="4" />
+    
+    <!-- Silueta difusa de un armario o puerta al fondo -->
+    <path d="M500 100 L620 120 L620 420 L500 380 Z" fill="#030508" />
+    <path d="M510 130 L610 145 L610 405 L510 370 Z" fill="#06090f" opacity="0.5" />
+    <!-- Sombra extra en la esquina -->
+    <path d="M0 0 L250 0 L0 300 Z" fill="#000000" opacity="0.8" />
+  </g>
+
+  <!-- Niebla ambiental flotando (Analog Horror Style) -->
+  <g filter="url(#heavy-fog)" opacity="0.15">
+    <circle cx="200" cy="500" r="250" fill="#42647d" />
+    <circle cx="550" cy="650" r="300" fill="#233a4a" />
+    <ellipse cx="360" cy="400" rx="400" ry="150" fill="#1b2a36" />
+  </g>
+
+  <!-- ========================================== -->
+  <!-- 2. MEDIO PLANO: CAMA, ALMOHADA Y SÁBANAS    -->
+  <!-- ========================================== -->
+  <g id="bedding">
+    <!-- Edredón oscuro texturizado -->
+    <path d="M-50 1280 L-50 750 C100 700, 250 800, 400 730 C550 660, 650 720, 770 680 L770 1280 Z" fill="url(#duvet-dark)" />
+    
+    <!-- Pliegues del edredón -->
+    <g opacity="0.4">
+      <path d="M0 900 C150 850, 300 950, 450 880 C600 810, 700 860, 720 850" stroke="#030508" stroke-width="30" fill="none" />
+      <path d="M-20 1050 C150 1000, 300 1080, 500 990 C620 940, 700 970, 750 960" stroke="#05080d" stroke-width="40" fill="none" />
+      <path d="M100 800 L300 950" stroke="#111a26" stroke-width="15" filter="url(#horror-glow)" opacity="0.2"/>
+    </g>
+
+    <!-- Almohada principal (Volumen y textura) -->
+    <g id="pillow">
+      <!-- Sombra proyectada por la almohada -->
+      <ellipse cx="360" cy="560" rx="290" ry="110" fill="#000000" opacity="0.9" filter="url(#horror-glow)" />
+      
+      <!-- Cuerpo de la almohada -->
+      <path d="M 80 500 C 150 430, 570 430, 640 500 C 700 560, 680 620, 630 630 C 580 640, 140 640, 90 630 C 40 620, 20 560, 80 500 Z" fill="url(#pillow-grad)" />
+      
+      <!-- Pliegues y arrugas de la almohada -->
+      <path d="M 120 520 C 180 500, 220 580, 280 530" stroke="#090d12" stroke-width="8" fill="none" opacity="0.7" />
+      <path d="M 600 520 C 540 500, 500 580, 440 530" stroke="#090d12" stroke-width="8" fill="none" opacity="0.7" />
+      <path d="M 310 515 C 340 535, 380 535, 410 515" stroke="#090d12" stroke-width="5" fill="none" opacity="0.6" />
+      
+      <!-- Borde superior iluminado tenuemente por la luna -->
+      <path d="M 90 508 C 160 445, 560 445, 630 508" stroke="#4d6b82" stroke-width="2" fill="none" opacity="0.4" />
+    </g>
+
+    <!-- Oscuridad profunda debajo de la almohada (donde ocurre la acción) -->
+    <ellipse cx="360" cy="595" rx="220" ry="35" fill="url(#under-pillow-shadow)" />
+  </g>
+
+  <!-- ========================================== -->
+  <!-- 3. EL FOCO DE LUZ: EL BILLETE              -->
+  <!-- ========================================== -->
+  <!-- Halo de luz verde brillante debajo de la almohada -->
+  <ellipse cx="360" cy="600" rx="140" ry="25" fill="url(#money-illumination)" filter="url(#money-glow)" />
+
+  <g id="cash-object" transform="translate(360, 600) rotate(-4)">
+    <!-- Sombra base del billete -->
+    <rect x="-90" y="-22" width="180" height="44" rx="3" fill="#021c0e" />
+    
+    <!-- Cuerpo del billete -->
+    <rect x="-85" y="-20" width="170" height="40" rx="2" fill="url(#money-base)" filter="url(#money-glow)" />
+    
+    <!-- Detalles de seguridad y diseño estilo dólar/moneda misteriosa -->
+    <g opacity="0.7">
+      <!-- Marco interno -->
+      <rect x="-80" y="-16" width="160" height="32" rx="1" fill="none" stroke="#0a5c31" stroke-width="1.5" stroke-dasharray="4,2" />
+      <!-- Retrato central / Símbolo -->
+      <circle cx="0" cy="0" r="10" fill="#0d5c31" />
+      <circle cx="0" cy="0" r="7" fill="#6affb8" opacity="0.3" />
+      <!-- Esquinas ornamentales -->
+      <text x="-75" y="6" font-family="monospace" font-size="12" fill="#06361c" font-weight="bold">$</text>
+      <text x="63" y="6" font-family="monospace" font-size="12" fill="#06361c" font-weight="bold">$</text>
+      <!-- Líneas de grabado intaglio -->
+      <line x1="-55" y1="-12" x2="-30" y2="-12" stroke="#0a5c31" stroke-width="2" />
+      <line x1="-55" y1="12" x2="-30" y2="12" stroke="#0a5c31" stroke-width="2" />
+      <line x1="30" y1="-12" x2="55" y2="-12" stroke="#0a5c31" stroke-width="2" />
+      <line x1="30" y1="12" x2="55" y2="12" stroke="#0a5c31" stroke-width="2" />
+    </g>
+
+    <!-- Brillo especular superior en el billete -->
+    <rect x="-83" y="-18" width="166" height="8" rx="1" fill="#ffffff" opacity="0.4" />
+  </g>
+
+  <!-- ========================================== -->
+  <!-- 4. PRIMER PLANO: LA MANO PÁLIDA Y TENSAS     -->
+  <!-- ========================================== -->
+  <g id="creepy-hand" filter="url(#horror-glow)">
+    
+    <!-- Sombra proyectada por la mano en la cama -->
+    <path d="M120 750 C180 700, 260 650, 340 630 C380 620, 420 630, 450 660 Z" fill="#000000" opacity="0.85" />
+
+    <!-- Brazo saliendo desde la izquierda/abajo -->
+    <path d="M -50 950 C 50 850, 150 780, 240 700 L 290 730 C 200 820, 100 900, -20 1020 Z" fill="url(#hand-skin)" />
+
+    <!-- Palma de la mano -->
+    <path d="M 230 695 
+             C 260 670, 310 655, 350 670 
+             C 380 680, 410 700, 430 730
+             C 410 760, 360 770, 320 765
+             C 270 760, 240 730, 230 695 Z" 
+          fill="url(#hand-skin)" />
+
+    <!-- Dedo Pulgar (Estirado hacia el billete) -->
+    <path d="M 255 700 
+             C 270 650, 310 630, 345 618 
+             C 335 612, 305 620, 280 645
+             C 255 670, 245 690, 255 700 Z" 
+          fill="url(#hand-skin)" />
+
+    <!-- Dedo Índice (Alargado, arqueado, tensión extrema) -->
+    <path d="M 345 668 
+             C 365 635, 375 615, 385 595
+             C 392 610, 395 625, 380 655
+             C 365 675, 355 675, 345 668 Z" 
+          fill="url(#hand-skin)" />
+
+    <!-- Dedo Medio (Apunta directamente al dinero) -->
+    <path d="M 373 675 
+             C 400 630, 415 610, 435 590
+             C 442 610, 435 635, 400 675
+             C 390 685, 378 682, 373 675 Z" 
+          fill="url(#hand-skin)" />
+
+    <!-- Dedo Anular (Ligeramente curvado) -->
+    <path d="M 397 688 
+             C 435 655, 460 645, 485 635
+             C 485 655, 455 675, 415 700 
+             C 405 700, 398 695, 397 688 Z" 
+          fill="url(#hand-skin)" />
+
+    <!-- Dedo Meñique (Más corto, tenso) -->
+    <path d="M 413 712 
+             C 445 690, 470 680, 495 675
+             C 490 695, 460 715, 430 730
+             C 420 730, 413 720, 413 712 Z" 
+          fill="url(#hand-skin)" />
+
+    <!-- ========================================== -->
+    <!-- DETALLES ANATÓMICOS MACABROS Y VENAS        -->
+    <!-- ========================================== -->
+    
+    <!-- Venas abultadas y translúcidas (Receptor de luz verde) -->
+    <g fill="none" stroke-width="2.5" opacity="0.85">
+      <!-- Vena principal en el dorso/muñeca -->
+      <path d="M 80 900 C 140 840, 200 780, 260 715" stroke="url(#vein-grad)" />
+      <path d="M 120 870 C 170 820, 230 760, 280 705" stroke="url(#vein-grad)" stroke-width="1.5" />
+      
+      <!-- Bifurcaciones hacia los nudillos -->
+      <path d="M 245 725 C 280 710, 310 690, 340 670" stroke="url(#vein-grad)" stroke-width="1.8" />
+      <path d="M 270 740 C 310 720, 340 700, 375 678" stroke="url(#vein-grad)" stroke-width="1.2" />
+      <path d="M 310 750 C 340 735, 360 710, 395 690" stroke="url(#vein-grad)" stroke-width="1.2" />
+      
+      <!-- Venas pulsantes en los dedos largos -->
+      <path d="M 365 650 C 375 630, 380 615, 385 600" stroke="#1c6648" stroke-width="1.2" opacity="0.7" />
+      <path d="M 410 650 C 420 630, 428 615, 433 600" stroke="#1c6648" stroke-width="1.2" opacity="0.7" />
+    </g>
+
+    <!-- Nudillos huesudos y marcados (Luz de borde fría) -->
+    <g stroke="#ffffff" stroke-width="1" fill="none" opacity="0.4">
+      <path d="M 335 665 C 345 660, 355 662, 360 670" />
+      <path d="M 368 672 C 378 668, 388 670, 395 680" />
+      <path d="M 392 685 C 402 682, 410 685, 415 695" />
+    </g>
+
+    <!-- Uñas largas, oscuras y descuidadas -->
+    <g fill="#10171c">
+      <path d="M 342 616 C 345 612, 349 612, 351 616 C 350 620, 343 620, 342 616 Z" />
+      <path d="M 382 593 C 385 588, 390 588, 393 593 C 392 598, 383 598, 382 593 Z" />
+      <path d="M 432 588 C 435 583, 440 583, 443 588 C 442 593, 433 593, 432 588 Z" />
+      <path d="M 483 633 C 486 629, 490 629, 493 633 C 492 638, 484 638, 483 633 Z" />
+      <path d="M 493 673 C 496 669, 500 669, 503 673 C 502 678, 494 678, 493 673 Z" />
+    </g>
+
+    <!-- Reflejo verdoso del billete iluminando la parte inferior de los dedos -->
+    <path d="M 345 668 C 370 660, 400 665, 435 675 C 410 700, 370 710, 345 668 Z" fill="#22e682" opacity="0.35" filter="url(#money-glow)" />
+    <path d="M 270 700 C 295 685, 325 680, 350 690 C 330 715, 295 720, 270 700 Z" fill="#22e682" opacity="0.25" filter="url(#money-glow)" />
+  </g>
+
+  <!-- ========================================== -->
+  <!-- 5. CAPA SUPERIOR: SOMBRAS, VIÑETA Y GRANO   -->
+  <!-- ========================================== -->
+  
+  <!-- Sombra superior de la habitación -->
+  <rect x="0" y="0" width="720" height="300" fill="url(#top-shadow)" pointer-events="none" />
+
+  <!-- Viñeta cinematográfica oscura absoluta en bordes -->
+  <rect width="720" height="1280" fill="url(#vignette)" pointer-events="none" />
+
+  <!-- Sombra de la almohada sobre los dedos superiores (profundidad de campo) -->
+  <path d="M 250 540 C 350 570, 500 570, 600 530 L 600 600 L 250 600 Z" fill="#000000" opacity="0.45" pointer-events="none" />
+
+  <!-- Textura de grano de película analógica (Cámara de seguridad / Found Footage) -->
+  <rect width="720" height="1280" filter="url(#film-grain)" opacity="0.6" pointer-events="none" />
+</svg>

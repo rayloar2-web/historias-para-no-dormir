@@ -1,0 +1,323 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="100%" height="100%">
+  <defs>
+    <!-- Filtros y Desenfoques -->
+    <filter id="horror-blur-bg" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="35" />
+    </filter>
+    <filter id="glow-light" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="12" result="blur1" />
+      <feGaussianBlur stdDeviation="25" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="fog-blur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="18" />
+    </filter>
+    <filter id="grain-filter">
+      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="3" stitchTiles="stitch" result="noise" />
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.22 0" />
+      <feBlend mode="overlay" in="SourceGraphic" in2="noise" />
+    </filter>
+
+    <!-- Degradados -->
+    <!-- Fondo y Ambiente -->
+    <radialGradient id="grad-night-amb" cx="50%" cy="30%" r="80%" fx="50%" fy="30%">
+      <stop offset="0%" stop-color="#16202c" />
+      <stop offset="60%" stop-color="#0a0d13" />
+      <stop offset="100%" stop-color="#020305" />
+    </radialGradient>
+
+    <linearGradient id="grad-wall" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0d1219" />
+      <stop offset="50%" stop-color="#111620" />
+      <stop offset="100%" stop-color="#070a0f" />
+    </linearGradient>
+
+    <!-- Luz del pasillo (El Foco Único) -->
+    <radialGradient id="grad-hall-light" cx="50%" cy="0%" r="85%" fx="50%" fy="0%">
+      <stop offset="0%" stop-color="#ffe8b3" stop-opacity="1" />
+      <stop offset="25%" stop-color="#ffb85c" stop-opacity="0.85" />
+      <stop offset="55%" stop-color="#b86b29" stop-opacity="0.4" />
+      <stop offset="85%" stop-color="#4a2511" stop-opacity="0.1" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="grad-floor" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1c1815" />
+      <stop offset="40%" stop-color="#110e0c" />
+      <stop offset="100%" stop-color="#050403" />
+    </linearGradient>
+
+    <!-- Puerta y Marco -->
+    <linearGradient id="grad-door" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1a1412" />
+      <stop offset="15%" stop-color="#2d2420" />
+      <stop offset="85%" stop-color="#221b18" />
+      <stop offset="100%" stop-color="#0e0a09" />
+    </linearGradient>
+
+    <linearGradient id="grad-doorframe" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#362c26" />
+      <stop offset="100%" stop-color="#120e0c" />
+    </linearGradient>
+
+    <!-- Felpudo -->
+    <linearGradient id="grad-mat" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#262320" />
+      <stop offset="50%" stop-color="#1a1816" />
+      <stop offset="100%" stop-color="#0d0c0b" />
+    </linearGradient>
+
+    <!-- Muñeco de trapo -->
+    <linearGradient id="grad-doll-stripe" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#d4d4d4" />
+      <stop offset="50%" stop-color="#4a4a4a" />
+      <stop offset="100%" stop-color="#1c1c1c" />
+    </linearGradient>
+    
+    <radialGradient id="grad-doll-head" cx="35%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#e3d4bc" />
+      <stop offset="60%" stop-color="#96856b" />
+      <stop offset="100%" stop-color="#4a3f2f" />
+    </radialGradient>
+
+    <!-- Viñeta oscura cinematográfica -->
+    <radialGradient id="grad-vignette" cx="50%" cy="50%" r="70%">
+      <stop offset="40%" stop-color="#000000" stop-opacity="0" />
+      <stop offset="80%" stop-color="#020306" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.95" />
+    </radialGradient>
+
+    <!-- Patrones para texturas -->
+    <pattern id="pat-wood" width="100" height="400" patternUnits="userSpaceOnUse">
+      <path d="M0,0 Q50,200 0,400 M100,0 Q30,200 100,400" stroke="#000000" stroke-opacity="0.15" stroke-width="4" fill="none" />
+      <path d="M25,0 Q70,200 20,400" stroke="#ffffff" stroke-opacity="0.03" stroke-width="2" fill="none" />
+    </pattern>
+
+    <pattern id="pat-mat-texture" width="6" height="6" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#171513" />
+      <path d="M0 3L6 3M3 0L3 6" stroke="#26221f" stroke-width="1" />
+    </pattern>
+  </defs>
+
+  <!-- CAPA 1: FONDO Y AMBIENTE NOCTURNO -->
+  <g id="layer-background">
+    <!-- Fondo base oscuro -->
+    <rect width="720" height="1280" fill="url(#grad-night-amb)" />
+    
+    <!-- Paredes exteriores (visibles a través de la atmósfera si fuera necesario, aquí interior oscuro) -->
+    <rect x="0" y="0" width="720" height="1280" fill="url(#grad-wall)" />
+    <rect x="0" y="0" width="720" height="1280" fill="url(#pat-wood)" opacity="0.4" />
+
+    <!-- Humedad / Textura de pared degradada -->
+    <path d="M-50,0 Q150,400 0,1280 L-50,1280 Z" fill="#000" opacity="0.6" filter="url(#horror-blur-bg)" />
+    <path d="M770,0 Q570,700 720,1280 L770,1280 Z" fill="#000" opacity="0.8" filter="url(#horror-blur-bg)" />
+  </g>
+
+  <!-- CAPA 2: ARQUITECTURA (PUERTO, MARCO, SUELO) -->
+  <g id="layer-architecture">
+    <!-- Suelo (Perspectiva hacia abajo) -->
+    <polygon points="0,950 720,950 720,1280 0,1280" fill="url(#grad-floor)" />
+    <!-- Líneas de las tablas del suelo en perspectiva -->
+    <g stroke="#090706" stroke-width="2" opacity="0.7">
+      <line x1="360" y1="950" x2="360" y2="1280" />
+      <line x1="360" y1="950" x2="150" y2="1280" />
+      <line x1="360" y1="950" x2="570" y2="1280" />
+      <line x1="360" y1="950" x2="-50" y2="1280" />
+      <line x1="360" y1="950" x2="770" y2="1280" />
+      <!-- Tablas horizontales sutiles -->
+      <path d="M0,1000 L720,1000 M0,1060 L720,1060 M0,1130 L720,1130 M0,1210 L720,1210" stroke-opacity="0.4" />
+    </g>
+
+    <!-- Zócalo / Rodapié -->
+    <rect x="0" y="910" width="720" height="40" fill="#0c0908" />
+    <line x1="0" y1="910" x2="720" y2="910" stroke="#1f1814" stroke-width="3" />
+
+    <!-- Marco Exterior de la Puerta -->
+    <rect x="110" y="40" width="500" height="910" fill="url(#grad-doorframe)" />
+    <!-- Profundidad del marco -->
+    <rect x="130" y="60" width="460" height="890" fill="#080605" />
+
+    <!-- Hoja de la Puerta (Entrada principal, ligeramente abierta o empotrada) -->
+    <g id="door-leaf">
+      <rect x="140" y="70" width="440" height="880" fill="url(#grad-door)" />
+      <!-- Paneles de la puerta -->
+      <g stroke="#0a0807" stroke-width="4" fill="#15100e">
+        <!-- Panel Superior -->
+        <rect x="180" y="110" width="360" height="320" rx="10" />
+        <rect x="195" y="125" width="330" height="290" rx="5" fill="#100c0a" />
+        <!-- Panel Inferior -->
+        <rect x="180" y="480" width="360" height="420" rx="10" />
+        <rect x="195" y="495" width="330" height="390" rx="5" fill="#100c0a" />
+      </g>
+
+      <!-- Bisagras y Cerradura -->
+      <rect x="140" y="250" width="15" height="40" fill="#050404" />
+      <rect x="140" y="700" width="15" height="40" fill="#050404" />
+      <!-- Cerrojo / Pomo de seguridad estilo moderno analógico -->
+      <circle cx="530" cy="530" r="14" fill="#222" />
+      <circle cx="530" cy="530" r="8" fill="#111" />
+      <circle cx="528" cy="528" r="3" fill="#3a3a3a" />
+    </g>
+
+    <!-- Sombra proyectada por el marco en la jamba -->
+    <rect x="130" y="60" width="15" height="890" fill="#000" opacity="0.8" />
+  </g>
+
+  <!-- CAPA 3: ELEMENTOS DE MEDIO PLANO (FELPUDO Y MUÑECO) -->
+  <g id="layer-midground">
+    <!-- Felpudo de bienvenida -->
+    <g id="welcome-mat" transform="translate(200, 1010)">
+      <!-- Sombra del felpudo -->
+      <ellipse cx="160" cy="80" rx="170" ry="40" fill="#000000" opacity="0.9" filter="url(#horror-blur-bg)" />
+      
+      <!-- Base del felpudo -->
+      <path d="M 30,20 C 30,10 50,0 160,0 C 270,0 290,10 290,20 L 310,100 C 310,115 290,125 160,125 C 30,125 10,115 10,100 Z" fill="url(#grad-mat)" />
+      <path d="M 30,20 C 30,10 50,0 160,0 C 270,0 290,10 290,20 L 310,100 C 310,115 290,125 160,125 C 30,125 10,115 10,100 Z" fill="url(#pat-mat-texture)" opacity="0.7" />
+      
+      <!-- Borde gastado -->
+      <path d="M 28,22 C 28,12 48,2 160,2 C 272,2 292,12 292,22 L 308,98 C 308,112 288,122 160,122 C 32,122 12,112 12,98 Z" stroke="#3d352e" stroke-width="3" fill="none" opacity="0.6" />
+
+      <!-- Texto desgastado "WELCOME" -->
+      <g transform="translate(160, 65)" fill="#4a423a" font-family="Courier, monospace" font-weight="900" font-size="28" letter-spacing="8" text-anchor="middle" opacity="0.4">
+        WELCOME
+      </g>
+    </g>
+
+    <!-- Muñeco de trapo siniestro (Foco de atención principal) -->
+    <g id="ragdoll" transform="translate(360, 1070)">
+      <!-- Sombra del muñeco -->
+      <ellipse cx="0" cy="15" rx="75" ry="18" fill="#000000" opacity="0.95" filter="url(#horror-blur-bg)" />
+
+      <!-- Cuerpo del muñeco (Pijama de rayas) -->
+      <!-- Piernas estiradas hacia el espectador -->
+      <g id="legs">
+        <!-- Pierna Izquierda -->
+        <path d="M-25,10 Q-40,40 -45,70 L-25,75 Q-20,45 -10,15 Z" fill="url(#grad-doll-stripe)" />
+        <path d="M-30,20 L-42,55" stroke="#111" stroke-width="4" stroke-dasharray="6,4" />
+        <!-- Pie izquierdo (trapo torcido) -->
+        <ellipse cx="-50" cy="75" rx="12" ry="8" transform="rotate(-20 -50 75)" fill="#2a2522" />
+
+        <!-- Pierna Derecha (doblada de forma innatural) -->
+        <path d="M10,10 Q30,35 45,50 L30,65 Q20,40 5,20 Z" fill="url(#grad-doll-stripe)" />
+        <path d="M18,18 L38,45" stroke="#111" stroke-width="4" stroke-dasharray="6,4" />
+        <!-- Pie derecho -->
+        <ellipse cx="50" cy="55" rx="10" ry="12" transform="rotate(30 50 55)" fill="#2a2522" />
+      </g>
+
+      <!-- Torso -->
+      <g id="torso">
+        <path d="M-30,-30 C-45,-15 -35,20 -25,20 C-10,25 10,25 25,20 C35,20 45,-15 30,-30 C15,-40 -15,-40 -30,-30 Z" fill="url(#grad-doll-stripe)" />
+        <!-- Costuras del torso -->
+        <path d="M0,-35 L0,15" stroke="#050505" stroke-width="3" stroke-dasharray="4,6" />
+        <path d="M-15,-15 L15,-10" stroke="#050505" stroke-width="2" stroke-dasharray="3,3" />
+        <!-- Rayas superpuestas para volumen -->
+        <path d="M-28,-20 Q0,-10 28,-20" stroke="#000" stroke-width="3" opacity="0.4" fill="none" />
+        <path d="M-25,0 Q0,10 25,0" stroke="#000" stroke-width="3" opacity="0.4" fill="none" />
+      </g>
+
+      <!-- Brazos desarticulados -->
+      <g id="arms">
+        <!-- Brazo Izquierdo (extendido hacia la puerta/fuera) -->
+        <path d="M-32,-25 Q-65,-10 -80,-5" fill="none" stroke="url(#grad-doll-stripe)" stroke-width="16" stroke-linecap="round" />
+        <path d="M-32,-25 Q-65,-10 -80,-5" fill="none" stroke="#000" stroke-width="2" stroke-dasharray="5,5" />
+        <!-- Mano de trapo / Dedos nudosos -->
+        <circle cx="-83" cy="-4" r="7" fill="#52483d" />
+        <path d="M-88,-8 L-95,-12 M-89,-3 L-98,-3 M-88,2 L-95,8" stroke="#332d28" stroke-width="2" />
+
+        <!-- Brazo Derecho (doblado sobre el pecho) -->
+        <path d="M28,-25 Q55,-15 30,5" fill="none" stroke="url(#grad-doll-stripe)" stroke-width="15" stroke-linecap="round" />
+        <circle cx="28" cy="8" r="6" fill="#52483d" />
+      </g>
+
+      <!-- Cabeza del Muñeco -->
+      <g id="head" transform="translate(0, -65)">
+        <!-- Cuello -->
+        <rect x="-8" y="15" width="16" height="15" fill="#4a3f2f" />
+        <path d="M0,15 L0,30" stroke="#000" stroke-width="2" stroke-dasharray="2,2" />
+
+        <!-- Cabeza (Forma ligeramente abombada e irregular) -->
+        <circle cx="0" cy="0" r="38" fill="url(#grad-doll-head)" />
+        <!-- Sombra en la barbilla -->
+        <path d="M-25,15 C-10,35 10,35 25,15 C15,25 -15,25 -25,15 Z" fill="#2d261d" opacity="0.7" />
+
+        <!-- Costura central frontal -->
+        <path d="M0,-38 C5,-10 2,15 0,35" stroke="#1c1813" stroke-width="3" stroke-dasharray="4,5" />
+
+        <!-- OJOS DE BOTÓN (Elemento clave de terror analógico) -->
+        <!-- Ojo Izquierdo -->
+        <g transform="translate(-14, -5)">
+          <circle cx="0" cy="0" r="11" fill="#0d0a08" />
+          <circle cx="0" cy="0" r="9" fill="#1f1a17" />
+          <!-- Brillo inquietante muy tenue o reflejo de la luz del pasillo -->
+          <circle cx="-3" cy="-3" r="2.5" fill="#ffb85c" opacity="0.9" />
+          <!-- Agujeros del botón -->
+          <circle cx="-2" cy="-2" r="1.5" fill="#000" />
+          <circle cx="2" cy="-2" r="1.5" fill="#000" />
+          <circle cx="-2" cy="2" r="1.5" fill="#000" />
+          <circle cx="2" cy="2" r="1.5" fill="#000" />
+          <!-- Hilo cruzado negro -->
+          <path d="M-5,-5 L5,5 M-5,5 L5,-5" stroke="#050403" stroke-width="2" />
+        </g>
+
+        <!-- Ojo Derecho -->
+        <g transform="translate(14, -5)">
+          <circle cx="0" cy="0" r="11" fill="#0d0a08" />
+          <circle cx="0" cy="0" r="9" fill="#1f1a17" />
+          <circle cx="-3" cy="-3" r="2.5" fill="#ffb85c" opacity="0.4" />
+          <circle cx="-2" cy="-2" r="1.5" fill="#000" />
+          <circle cx="2" cy="-2" r="1.5" fill="#000" />
+          <circle cx="-2" cy="2" r="1.5" fill="#000" />
+          <circle cx="2" cy="2" r="1.5" fill="#000" />
+          <path d="M-5,-5 L5,5 M-5,5 L5,-5" stroke="#050403" stroke-width="2" />
+        </g>
+
+        <!-- Boca (Una sonrisa cosida, asimétrica y perturbadora) -->
+        <path d="M-18,16 Q0,28 20,14" fill="none" stroke="#0f0d0a" stroke-width="3.5" stroke-linecap="round" />
+        <!-- Puntadas de la boca -->
+        <path d="M-12,17 L-10,24 M-4,20 L-3,27 M4,20 L5,27 M12,17 L14,23" stroke="#0f0d0a" stroke-width="2.5" />
+      </g>
+    </g>
+  </g>
+
+  <!-- CAPA 4: LUZ, SOMBRAS PROFUNDAS Y EFECTOS ATMOSFÉRICOS -->
+  <g id="layer-lighting">
+    <!-- Luz cenital del pasillo / lumbrera superior (El Único Foco Claro) -->
+    <!-- Proyección de luz principal desde arriba de la puerta -->
+    <polygon points="360,60 10,950 710,950" fill="url(#grad-hall-light)" style="mix-blend-mode: screen;" />
+
+    <!-- Haz de luz más intenso justo saliendo del dintel -->
+    <path d="M160,60 L560,60 L710,950 L10,950 Z" fill="url(#grad-hall-light)" style="mix-blend-mode: color-dodge;" opacity="0.6" filter="url(#glow-light)" />
+
+    <!-- Niebla volumétrica / Bruma nocturna flotando baja -->
+    <g id="fog" filter="url(#fog-blur)" opacity="0.45">
+      <path d="M-50,850 Q180,750 400,900 Q600,1050 770,880 L770,1280 L-50,1280 Z" fill="#141c24" opacity="0.6" />
+      <path d="M0,950 Q250,880 500,980 Q650,1030 720,950 L720,1280 L0,1280 Z" fill="#1f2836" opacity="0.5" />
+      <!-- jirones de niebla iluminados por la luz del pasillo -->
+      <ellipse cx="360" cy="980" rx="250" ry="40" fill="#ffb85c" opacity="0.15" filter="url(#glow-light)" />
+    </g>
+
+    <!-- Viñeta cinematográfica para oscurecer los bordes -->
+    <rect width="720" height="1280" fill="url(#grad-vignette)" pointer-events="none" />
+    
+    <!-- Sombra superior muy profunda -->
+    <rect x="0" y="0" width="720" height="150" fill="#000" opacity="0.8" filter="url(#horror-blur-bg)" pointer-events="none" />
+  </g>
+
+  <!-- CAPA 5: TEXTURA Y ACABADO FINAL (GRANO ANALÓGICO) -->
+  <g id="layer-texture" pointer-events="none">
+    <!-- Ruido analógico global -->
+    <rect width="720" height="1280" filter="url(#grain-filter)" opacity="0.75" />
+    
+    <!-- Aberración cromática sutil / Vintaje VHS analógico (simulada con líneas de interferencia muy sutiles) -->
+    <g opacity="0.12">
+      <line x1="0" y1="200" x2="720" y2="200" stroke="#ff0055" stroke-width="1" />
+      <line x1="0" y1="201" x2="720" y2="201" stroke="#00ffff" stroke-width="1" />
+      <line x1="0" y1="850" x2="720" y2="850" stroke="#ff0055" stroke-width="1" />
+      <line x1="0" y1="851" x2="720" y2="851" stroke="#00ffff" stroke-width="1" />
+    </g>
+  </g>
+</svg>

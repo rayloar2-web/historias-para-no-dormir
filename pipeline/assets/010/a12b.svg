@@ -1,0 +1,274 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="720" height="1280">
+  <defs>
+    <!-- Filtros de Desenfoque y Atmósfera -->
+    <filter id="horror-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="12" result="blur1" />
+      <feGaussianBlur stdDeviation="24" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="street-bloom" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="heavy-fog" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.04" numOctaves="4" seed="15" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="35" xChannelSelector="R" yChannelSelector="G" />
+      <feGaussianBlur stdDeviation="18" />
+    </filter>
+
+    <filter id="grain-filter">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch" result="noise" />
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.18 0" />
+    </filter>
+
+    <!-- Degradados de Fondo y Ambiente -->
+    <linearGradient id="bg-sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#020408" />
+      <stop offset="30%" stop-color="#070c14" />
+      <stop offset="70%" stop-color="#0e1624" />
+      <stop offset="100%" stop-color="#141d2d" />
+    </linearGradient>
+
+    <!-- Foco de Luz Caliente (Farola) -->
+    <radialGradient id="street-light-cone" cx="50%" cy="0%" r="90%">
+      <stop offset="0%" stop-color="#ffe6b3" stop-opacity="0.9" />
+      <stop offset="20%" stop-color="#ffcc66" stop-opacity="0.6" />
+      <stop offset="50%" stop-color="#b37736" stop-opacity="0.25" />
+      <stop offset="80%" stop-color="#4a5d78" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="bulb-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="30%" stop-color="#ffea9f" />
+      <stop offset="70%" stop-color="#ff9900" stop-opacity="0.5" />
+      <stop offset="100%" stop-color="#ff6600" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Degradados para el Guante -->
+    <linearGradient id="dirty-leather" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3d352a" />
+      <stop offset="40%" stop-color="#28221b" />
+      <stop offset="80%" stop-color="#181410" />
+      <stop offset="100%" stop-color="#0a0806" />
+    </linearGradient>
+
+    <linearGradient id="leather-highlight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8a7355" stop-opacity="0.6" />
+      <stop offset="50%" stop-color="#3d352a" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.9" />
+    </linearGradient>
+
+    <!-- Degradados para el Muñeco de Trapo -->
+    <linearGradient id="rag-fabric" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9aa0a6" />
+      <stop offset="30%" stop-color="#d1d5db" />
+      <stop offset="70%" stop-color="#6b7280" />
+      <stop offset="100%" stop-color="#374151" />
+    </linearGradient>
+
+    <!-- Patrón de P rayas para el muñeco -->
+    <pattern id="striped-pijama" width="20" height="20" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <rect width="10" height="20" fill="#2b3748" />
+      <rect x="10" width="10" height="20" fill="#8fa3bc" />
+    </pattern>
+
+    <!-- Viñeta y Sombras Profundas -->
+    <radialGradient id="deep-vignette" cx="50%" cy="50%" r="65%">
+      <stop offset="40%" stop-color="#000000" stop-opacity="0" />
+      <stop offset="75%" stop-color="#020408" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.95" />
+    </radialGradient>
+  </defs>
+
+  <!-- ========================================== -->
+  <!-- CAPA 1: FONDO Y ENTORNO URBANO NOCTURNO     -->
+  <!-- ========================================== -->
+  <g id="layer-background">
+    <!-- Cielo Nocturno -->
+    <rect width="720" height="1280" fill="url(#bg-sky)" />
+
+    <!-- Edificios Lejanos (Siluetas con textura sutil) -->
+    <path d="M0,800 L0,300 L60,280 L90,320 L150,250 L220,290 L280,200 L350,230 L420,180 L480,220 L550,150 L620,200 L680,170 L720,210 L720,800 Z" fill="#090d16" />
+    <path d="M0,800 L0,400 L80,380 L140,430 L200,350 L270,390 L330,310 L400,360 L470,290 L530,340 L600,280 L670,330 L720,290 L720,800 Z" fill="#05080f" opacity="0.8" />
+
+    <!-- Ventanas lejanas con tenue luz enfermiza -->
+    <g fill="#425575" opacity="0.3">
+      <rect x="110" y="300" width="12" height="18" />
+      <rect x="135" y="330" width="12" height="18" />
+      <rect x="300" y="240" width="15" height="25" />
+      <rect x="450" y="210" width="10" height="15" />
+      <rect x="580" y="180" width="14" height="22" />
+      <rect x="630" y="230" width="12" height="18" />
+    </g>
+
+    <!-- Poste de la Farola (Estructura de metal oxidado) -->
+    <rect x="520" y="0" width="35" height="1280" fill="#0c1017" />
+    <path d="M510,0 L565,0 L555,450 L525,450 Z" fill="#141a26" />
+    <!-- Brazo de la farola -->
+    <path d="M537,120 L380,80 L380,105 L537,145 Z" fill="#0d111a" />
+    <path d="M380,80 L395,85 L395,170 L380,165 Z" fill="#161d2b" />
+  </g>
+
+  <!-- ========================================== -->
+  <!-- CAPA 2: MEDIO PLANO (LUCES, NIEBLA Y CALLE) -->
+  <!-- ========================================== -->
+  <g id="layer-midground">
+    <!-- Suelo mojado / asfalto -->
+    <rect x="0" y="850" width="720" height="430" fill="#06090f" />
+    <path d="M0,850 Q360,820 720,850 L720,1280 L0,1280 Z" fill="#04060a" />
+
+    <!-- Cono de Luz de la Farola (Efecto Cinemático) -->
+    <polygon points="390,160 537,160 720,1280 150,1280" fill="url(#street-light-cone)" style="mix-blend-mode: screen;" />
+
+    <!-- Fuente de Luz (Bombilla) -->
+    <circle cx="387" cy="120" r="22" fill="url(#bulb-glow)" filter="url(#street-bloom)" />
+    <circle cx="387" cy="120" r="8" fill="#ffffff" filter="url(#horror-glow)" />
+
+    <!-- Capa de Niebla Volumétrica Media -->
+    <g filter="url(#heavy-fog)" opacity="0.45">
+      <ellipse cx="360" cy="950" rx="320" ry="120" fill="#2b3b52" />
+      <ellipse cx="200" cy="880" rx="250" ry="80" fill="#1a2738" />
+      <ellipse cx="500" cy="1020" rx="280" ry="90" fill="#1f2d40" />
+    </g>
+
+    <!-- Partículas de Polvo / Humedad en suspensión iluminadas -->
+    <g fill="#ffebad" opacity="0.6" filter="url(#street-bloom)">
+      <circle cx="410" cy="400" r="3" />
+      <circle cx="350" cy="480" r="2" />
+      <circle cx="450" cy="520" r="4" />
+      <circle cx="380" cy="610" r="2.5" />
+      <circle cx="480" cy="680" r="3.5" />
+      <circle cx="310" cy="550" r="2" />
+      <circle cx="520" cy="450" r="1.5" />
+      <circle cx="280" cy="730" r="3" />
+      <circle cx="430" cy="800" r="4" />
+    </g>
+  </g>
+
+  <!-- ========================================== -->
+  <!-- CAPA 3: PRIMER PLANO (EL FOCO PRINCIPAL)   -->
+  <!-- ========================================== -->
+  <g id="layer-foreground">
+
+    <!-- Sombra proyectada del guante y el muñeco en el suelo -->
+    <ellipse cx="370" cy="1150" rx="180" ry="60" fill="#000000" opacity="0.85" filter="url(#horror-glow)" />
+
+    <!-- ====================================== -->
+    <!-- EL MUÑECO DE TRAPO APLASTADO Y MACABRO  -->
+    <!-- ====================================== -->
+    <g id="ragdoll" transform="translate(340, 980) rotate(-15)">
+      <!-- Cuerpo aplastado / Pijama de rayas -->
+      <path d="M-60,30 Q-30,-20 30,-10 Q80,0 100,50 Q110,80 60,110 Q10,130 -40,100 Q-80,70 -60,30 Z" fill="url(#rag-fabric)" />
+      
+      <!-- Aplicar Patrón de Pijama de Rayas -->
+      <path d="M-60,30 Q-30,-20 30,-10 Q80,0 100,50 Q110,80 60,110 Q10,130 -40,100 Q-80,70 -60,30 Z" fill="url(#striped-pijama)" opacity="0.85" />
+
+      <!-- Costuras grotescas -->
+      <path d="M-30,-10 L40,80 M10,40 L-20,90" stroke="#111" stroke-width="3" stroke-dasharray="6,4" fill="none" />
+      
+      <!-- Relleno saliendo de una herida -->
+      <path d="M30,30 Q50,20 70,40 Q60,60 30,30 Z" fill="#e5e7eb" filter="url(#horror-glow)" />
+      <circle cx="45" cy="35" r="4" fill="#9ca3af" />
+      <circle cx="55" cy="42" r="3" fill="#d1d5db" />
+
+      <!-- Cabeza del muñeco (girada y rota) -->
+      <g transform="translate(-45, -20) rotate(35)">
+        <ellipse cx="0" cy="0" rx="35" ry="30" fill="url(#rag-fabric)" />
+        <ellipse cx="0" cy="0" rx="35" ry="30" fill="url(#striped-pijama)" opacity="0.7" />
+        
+        <!-- Ojos (Botones asimétricos y perturbadores) -->
+        <!-- Ojo 1: Botón de 4 agujeros -->
+        <circle cx="-12" cy="-5" r="9" fill="#1f2937" />
+        <circle cx="-12" cy="-5" r="7" fill="#4b5563" />
+        <circle cx="-12" cy="-5" r="2" fill="#000" />
+        <line x1="-15" y1="-8" x2="-9" y2="-2" stroke="#000" stroke-width="1.5" />
+        <line x1="-15" y1="-2" x2="-9" y2="-8" stroke="#000" stroke-width="1.5" />
+
+        <!-- Ojo 2: Descosido / Vacío -->
+        <circle cx="12" cy="-8" r="8" fill="#111827" />
+        <path d="M6,-14 L18,-2 M6,-2 L18,-14" stroke="#991b1b" stroke-width="2" /> <!-- Sangre seca o hilo rojo -->
+
+        <!-- Boca: Costura torcida de oreja a oreja -->
+        <path d="M-18,12 Q0,22 20,10" stroke="#000" stroke-width="3" fill="none" />
+        <path d="M-10,15 L-10,21 M0,18 L0,25 M10,14 L10,20" stroke="#000" stroke-width="2.5" />
+      </g>
+
+      <!-- Extremidades rotas -->
+      <!-- Pierna doblada de forma innatural -->
+      <path d="M70,90 Q110,110 130,80 Q140,70 150,90" stroke="#374151" stroke-width="18" stroke-linecap="round" fill="none" />
+      <path d="M70,90 Q110,110 130,80 Q140,70 150,90" stroke="url(#striped-pijama)" stroke-width="14" stroke-linecap="round" fill="none" />
+    </g>
+
+    <!-- ====================================== -->
+    <!-- GUANTE DE TRABAJO SUCIO (PRIMER PLANO) -->
+    <!-- ====================================== -->
+    <g id="work-glove" transform="translate(180, 750)">
+      <!-- Sombra propia del guante -->
+      <path d="M120,180 Q180,120 280,130 Q380,140 450,220 L400,380 L180,380 Z" fill="#000000" opacity="0.6" filter="url(#horror-glow)" />
+
+      <!-- Antebrazo / Muñeca del Guante (Entrando desde la esquina inferior derecha o lateral) -->
+      <path d="M320,250 C380,230 450,240 520,270 L550,450 L300,450 Z" fill="url(#dirty-leather)" />
+      <path d="M320,250 C380,230 450,240 520,270 L550,450 L300,450 Z" fill="url(#leather-highlight)" style="mix-blend-mode: overlay;" />
+
+      <!-- Textura de Cuero / Lona Sucia (Manchas de óxido, grasa y tierra) -->
+      <!-- Mancha de sangre/grasa oscura -->
+      <path d="M350,300 Q380,280 410,310 Q430,340 390,370 Q350,400 330,350 Z" fill="#110d0a" opacity="0.85" />
+      <path d="M370,320 Q390,310 400,330 Q390,350 370,340 Z" fill="#3a1700" opacity="0.7" /> <!-- Tono rojizo oscuro -->
+
+      <!-- Dedos del guante agarrando con fuerza (Garra) -->
+      <!-- Pulgar -->
+      <path d="M280,220 Q220,240 180,290 Q160,320 185,335 Q210,340 240,290 Q270,260 295,240 Z" fill="url(#dirty-leather)" />
+      <path d="M280,220 Q220,240 180,290 Q160,320 185,335" stroke="#0a0806" stroke-width="4" fill="none" />
+
+      <!-- Dedo Índice -->
+      <path d="M300,160 Q260,110 210,120 Q190,130 195,150 Q215,160 250,190 Q280,210 305,200 Z" fill="url(#dirty-leather)" />
+      <!-- Nudillo arrugado -->
+      <path d="M275,170 Q290,165 305,185" stroke="#100c08" stroke-width="5" fill="none" />
+
+      <!-- Dedo Corazón -->
+      <path d="M335,145 Q310,90 270,95 Q250,100 255,120 Q280,140 310,175 Z" fill="url(#dirty-leather)" />
+      <path d="M305,145 Q320,135 335,160" stroke="#100c08" stroke-width="5" fill="none" />
+
+      <!-- Dedo Anular -->
+      <path d="M370,150 Q365,95 330,95 Q310,100 315,120 Q340,140 355,180 Z" fill="url(#dirty-leather)" />
+
+      <!-- Dedo Meñique -->
+      <path d="M405,170 Q415,115 385,120 Q365,125 365,145 Q385,165 390,195 Z" fill="url(#dirty-leather)" />
+
+      <!-- Iluminación superior (Luz de la farola incidiendo en el guante) -->
+      <path d="M300,160 C330,170 380,180 430,220" stroke="#d4b583" stroke-width="3" fill="none" opacity="0.6" filter="url(#street-bloom)" />
+      <path d="M320,250 C380,230 450,240 520,270" stroke="#d4b583" stroke-width="4" fill="none" opacity="0.5" filter="url(#street-bloom)" />
+
+      <!-- Costuras gruesas del guante de lona/cuero -->
+      <path d="M300,200 L320,250 M335,190 L350,230 M370,200 L385,240" stroke="#4d4031" stroke-width="2.5" stroke-dasharray="4,3" fill="none" />
+    </g>
+
+    <!-- Vapor / Bruma baja envolviendo el primer plano -->
+    <g filter="url(#heavy-fog)" opacity="0.6">
+      <path d="M-50,1100 Q150,1000 350,1120 Q550,1240 770,1050 L770,1280 L-50,1280 Z" fill="#1b2838" />
+    </g>
+
+  </g>
+
+  <!-- ========================================== -->
+  <!-- CAPA 4: ACABADOS, VIÑETA Y TEXTURA GLOBAL  -->
+  <!-- ========================================== -->
+  <!-- Viñeta Oscura Cinemática para centrar la atención -->
+  <rect width="720" height="1280" fill="url(#deep-vignette)" pointer-events="none" />
+
+  <!-- Grano de Película / Textura Analógica -->
+  <rect width="720" height="1280" filter="url(#grain-filter)" opacity="0.55" pointer-events="none" />
+
+  <!-- Marco Oscuro Fino (Estilo Fotograma de celuloide antiguo) -->
+  <rect x="0" y="0" width="720" height="1280" fill="none" stroke="#000000" stroke-width="20" pointer-events="none" />
+</svg>

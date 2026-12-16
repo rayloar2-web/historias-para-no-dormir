@@ -1,0 +1,241 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="100%" height="100%">
+  <defs>
+    <!-- Filtros de Desenfoque y Atmósfera -->
+    <filter id="f-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="15" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+    <filter id="f-deep-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="40" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+    <filter id="f-fog" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="4" seed="12" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="35" xChannelSelector="R" yChannelSelector="G" />
+      <feGaussianBlur stdDeviation="12" />
+    </filter>
+    <filter id="f-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch" result="noise" />
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.25 0" />
+    </filter>
+    <filter id="f-shadow-blur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" />
+    </filter>
+
+    <!-- Degradados -->
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#050811" />
+      <stop offset="40%" stop-color="#0b111e" />
+      <stop offset="80%" stop-color="#121a29" />
+      <stop offset="100%" stop-color="#05070a" />
+    </linearGradient>
+
+    <radialGradient id="moonlight" cx="0.8" cy="0.1" r="0.9">
+      <stop offset="0%" stop-color="#8ab4f8" stop-opacity="0.3" />
+      <stop offset="50%" stop-color="#3d5a80" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="money-glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#76ff03" stop-opacity="0.9" />
+      <stop offset="30%" stop-color="#00e676" stop-opacity="0.6" />
+      <stop offset="70%" stop-color="#1b5e20" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="money-grad" x1="0" y1="0" x2="1" y2="0.5">
+      <stop offset="0%" stop-color="#b9f6ca" />
+      <stop offset="30%" stop-color="#69f0ae" />
+      <stop offset="70%" stop-color="#00c853" />
+      <stop offset="100%" stop-color="#1b5e20" />
+    </linearGradient>
+
+    <linearGradient id="pillow-grad" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#2a3447" />
+      <stop offset="40%" stop-color="#1b2332" />
+      <stop offset="80%" stop-color="#111622" />
+      <stop offset="100%" stop-color="#0a0d14" />
+    </linearGradient>
+
+    <linearGradient id="bedsheet-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#161f30" />
+      <stop offset="50%" stop-color="#0d131d" />
+      <stop offset="100%" stop-color="#06090f" />
+    </linearGradient>
+
+    <linearGradient id="rat-shadow-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.95" />
+      <stop offset="70%" stop-color="#020408" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#050a14" stop-opacity="0" />
+    </linearGradient>
+
+    <radialGradient id="vignette" cx="0.5" cy="0.5" r="0.75">
+      <stop offset="40%" stop-color="#000000" stop-opacity="0" />
+      <stop offset="70%" stop-color="#020305" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.95" />
+    </radialGradient>
+  </defs>
+
+  <!-- CAPA 0: FONDO Y AMBIENTE -->
+  <rect width="720" height="1280" fill="url(#bg-grad)" />
+  <rect width="720" height="1280" fill="url(#moonlight)" />
+
+  <!-- Paredes del dormitorio y textura -->
+  <g id="room-structure">
+    <!-- Esquina de la habitación -->
+    <path d="M0,0 L350,0 L350,1280 L0,1280 Z" fill="#070a12" />
+    <path d="M350,0 L720,0 L720,1280 L350,1280 Z" fill="#0c121f" />
+    <!-- Línea de perspectiva del zócalo -->
+    <path d="M-100,950 L350,850 L820,980" stroke="#04060a" stroke-width="8" fill="none" />
+    <path d="M350,0 L350,850" stroke="#030508" stroke-width="4" fill="none" />
+  </g>
+
+  <!-- CAPA 1: FONDO - VENTANA Y LUZ EXTERIOR -->
+  <g id="window-frame">
+    <!-- Ventana alta en la pared derecha -->
+    <path d="M480,120 L640,120 L640,450 L480,450 Z" fill="#04060a" stroke="#0e1624" stroke-width="6" />
+    <!-- Cristales con luz de luna filtrada y persianas/rejas -->
+    <g clip-path="url(#window-clip)">
+      <clipPath id="window-clip">
+        <path d="M485,125 L635,125 L635,445 L485,445 Z" />
+      </clipPath>
+      <rect x="485" y="125" width="150" height="320" fill="#17223b" opacity="0.4" />
+      <!-- Barras de la ventana -->
+      <path d="M560,125 L560,445 M485,285 L635,285" stroke="#080c14" stroke-width="6" />
+      <!-- Resplandor exterior -->
+      <circle cx="560" cy="200" r="100" fill="#4a709c" opacity="0.15" filter="url(#f-deep-glow)" />
+    </g>
+    <!-- Proyección de luz de ventana en el suelo/pared -->
+    <polygon points="350,450 720,520 720,1050 350,750" fill="#203354" opacity="0.08" />
+  </g>
+
+  <!-- CAPA 2: MEDIO - LA SOMBRA GIGANTE DE LA RATA (Elemento de Terror Analógico) -->
+  <g id="rat-shadow-layer">
+    <!-- Sombra distorsionada que trepa desde el suelo y se extiende por la pared izquierda y central -->
+    <path d="M -50,1280 
+             C 100,1000 150,850 220,700
+             C 280,580 310,480 340,380
+             C 370,280 390,200 420,150
+             C 450,110 480,100 500,130
+             C 480,180 430,250 400,320
+             C 360,400 330,500 300,600
+             C 250,750 200,900 100,1280 Z" 
+          fill="url(#rat-shadow-grad)" filter="url(#f-shadow-blur)" opacity="0.9" />
+
+    <!-- Detalles afilados de la sombra (garras y hocico grotesco estirado) -->
+    <g fill="#010204" opacity="0.95" filter="url(#f-shadow-blur)">
+      <!-- Cabeza deformada proyectada arriba -->
+      <path d="M430,140 C450,110 490,90 520,110 C500,130 460,140 430,140 Z" />
+      <!-- Orejas gigantescas angulares -->
+      <path d="M455,115 C470,70 510,40 535,60 C510,80 480,100 455,115 Z" />
+      <path d="M410,145 C380,110 370,70 390,55 C410,70 420,110 410,145 Z" />
+      <!-- Bigotes / Pelos rígidos proyectados -->
+      <line x1="520" y1="110" x2="570" y2="100" stroke="#010204" stroke-width="2" />
+      <line x1="520" y1="115" x2="580" y2="125" stroke="#010204" stroke-width="1.5" />
+      <!-- Cola nudosa larguísima serpenteando por la pared -->
+      <path d="M350,350 Q280,450 220,600 T150,900 T80,1280" stroke="#010204" stroke-width="12" fill="none" stroke-linecap="round" />
+    </g>
+  </g>
+
+  <!-- CAPA 3: PRIMER PLANO - LA CAMA, ALMOHADA Y EL BILLETE BRILLANTE -->
+  <g id="bed-foreground">
+    <!-- Cabecera de la cama (oscura, desenfocada) -->
+    <rect x="50" y="700" width="620" height="580" rx="20" fill="#080c14" />
+    
+    <!-- Edredón / Sábanas revueltas -->
+    <path d="M 0,900 C 150,850 300,880 450,840 C 600,800 720,850 720,1280 L 0,1280 Z" fill="url(#bedsheet-grad)" />
+    <!-- Pliegues de la sábana -->
+    <path d="M0,950 Q200,900 400,960 T720,920" stroke="#05070a" stroke-width="8" fill="none" />
+    <path d="M100,1050 Q300,980 500,1080 T720,1020" stroke="#05070a" stroke-width="12" fill="none" />
+
+    <!-- ALMOHADA (Centro de la composición inferior) -->
+    <g id="pillow-group">
+      <!-- Sombra profunda debajo de la almohada -->
+      <ellipse cx="360" cy="800" rx="230" ry="80" fill="#020305" filter="url(#f-deep-glow)" />
+      
+      <!-- Cuerpo de la almohada -->
+      <path d="M 130,750 
+               C 130,670 200,650 360,650 
+               C 520,650 590,670 590,750 
+               C 590,830 520,870 360,870 
+               C 200,870 130,830 130,750 Z" 
+            fill="url(#pillow-grad)" stroke="#1a2233" stroke-width="2" />
+      
+      <!-- Textura y arrugas de la almohada -->
+      <path d="M200,720 Q280,770 360,720 T520,740" stroke="#070a10" stroke-width="4" fill="none" opacity="0.7" />
+      <path d="M180,780 Q270,740 340,800 T540,770" stroke="#151c28" stroke-width="3" fill="none" opacity="0.5" />
+      <path d="M360,660 Q350,750 370,860" stroke="#070a10" stroke-width="5" fill="none" opacity="0.8" />
+    </g>
+
+    <!-- EL BILLETE VERDE BRILLANTE (Único foco de color cálido/intenso) -->
+    <g id="money-element">
+      <!-- Halo de luz verde brillante que emana del billete -->
+      <circle cx="395" cy="740" r="120" fill="url(#money-glow)" filter="url(#f-glow)" />
+      <circle cx="395" cy="740" r="60" fill="url(#money-glow)" filter="url(#f-deep-glow)" />
+
+      <!-- Billete asomándose debajo de la almohada (doblado/arrugado) -->
+      <g transform="rotate(18, 395, 740)">
+        <!-- Sombra del billete sobre la almohada -->
+        <rect x="330" y="710" width="130" height="60" rx="3" fill="#000000" opacity="0.6" filter="url(#f-shadow-blur)" />
+        
+        <!-- Cuerpo principal del billete -->
+        <rect x="325" y="705" width="130" height="55" rx="3" fill="url(#money-grad)" stroke="#b9f6ca" stroke-width="1.5" />
+        
+        <!-- Detalles internos del billete (estética anónima/terror analógico) -->
+        <!-- Marco interior -->
+        <rect x="333" y="711" width="114" height="43" rx="1" fill="none" stroke="#004d40" stroke-width="1" stroke-dasharray="4 2" opacity="0.7" />
+        <!-- Retrato central borroso / Símbolo -->
+        <circle cx="390" cy="733" r="12" fill="#004d40" opacity="0.5" />
+        <circle cx="390" cy="733" r="8" fill="#69f0ae" opacity="0.3" />
+        <!-- Esquinas con números de denominación -->
+        <text x="337" y="722" font-family="monospace" font-size="8" fill="#004d40" font-weight="bold">100</text>
+        <text x="430" y="747" font-family="monospace" font-size="8" fill="#004d40" font-weight="bold">100</text>
+        
+        <!-- Brillo especular superior en el billete -->
+        <path d="M327,707 L453,707 L440,715 L335,715 Z" fill="#ffffff" opacity="0.4" />
+      </g>
+    </g>
+
+    <!-- Dedos o garras sutiles emergiendo del borde inferior de la cama (opcional, para incrementar tensión) -->
+    <g id="creeper-claws" opacity="0.8">
+      <path d="M 280,1280 L 290,1180 L 300,1280 Z" fill="#05070a" />
+      <path d="M 290,1180 Q 292,1170 295,1168 Q 298,1170 300,1180 Z" fill="#151b26" stroke="#000" stroke-width="1" />
+      
+      <path d="M 460,1280 L 472,1170 L 485,1280 Z" fill="#05070a" />
+      <path d="M 472,1170 Q 475,1158 479,1156 Q 482,1158 485,1170 Z" fill="#151b26" stroke="#000" stroke-width="1" />
+    </g>
+  </g>
+
+  <!-- CAPA 4: ATMÓSFERA, NIEBLA Y POLVO FLOTANTE -->
+  <g id="atmosphere-effects">
+    <!-- Niebla volumétrica baja -->
+    <rect x="0" y="800" width="720" height="480" fill="#131c2e" opacity="0.15" filter="url(#f-fog)" />
+    <rect x="0" y="500" width="720" height="780" fill="#0b1322" opacity="0.1" filter="url(#f-fog)" />
+
+    <!-- Partículas de polvo suspendidas en el haz de luz de la ventana -->
+    <g fill="#8ab4f8" opacity="0.6">
+      <circle cx="520" cy="350" r="2.5" filter="url(#f-glow)" />
+      <circle cx="490" cy="420" r="1.5" />
+      <circle cx="550" cy="480" r="3" filter="url(#f-glow)" />
+      <circle cx="460" cy="550" r="2" />
+      <circle cx="510" cy="620" r="1" />
+      <circle cx="430" cy="680" r="2.5" filter="url(#f-glow)" />
+    </g>
+
+    <!-- Partículas de polvo verde flotando alrededor del billete -->
+    <g fill="#69f0ae" opacity="0.8">
+      <circle cx="350" cy="690" r="2" filter="url(#f-glow)" />
+      <circle cx="440" cy="770" r="1.5" />
+      <circle cx="330" cy="780" r="2.5" filter="url(#f-glow)" />
+      <circle cx="460" cy="710" r="1" />
+      <circle cx="380" cy="650" r="2" filter="url(#f-glow)" />
+    </g>
+  </g>
+
+  <!-- CAPA 5: VIÑETA CINEMATOGRÁFICA Y TEXTURA FINAL -->
+  <rect width="720" height="1280" fill="url(#vignette)" pointer-events="none" />
+  
+  <!-- Textura de grano analógico / ruido general -->
+  <rect width="720" height="1280" filter="url(#f-grain)" opacity="0.4" pointer-events="none" />
+
+</svg>

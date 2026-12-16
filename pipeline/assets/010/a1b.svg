@@ -1,0 +1,243 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="720" height="1280">
+  <defs>
+    <!-- Filtros y Efectos -->
+    <filter id="horror-blur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="40" />
+    </filter>
+    
+    <filter id="rat-shadow-blur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" />
+    </filter>
+
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="15" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="4" stitchTiles="stitch" result="noise"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.25 0" in="noise" result="coloredNoise"/>
+      <feComposite operator="in" in2="SourceGraphic"/>
+    </filter>
+
+    <!-- Gradientes de Fondo y Ambiente -->
+    <radialGradient id="bg-glow" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#1c2c38" />
+      <stop offset="40%" stop-color="#0e151b" />
+      <stop offset="100%" stop-color="#05080a" />
+    </radialGradient>
+
+    <linearGradient id="fog-grad" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#0a1117" stop-opacity="0.9" />
+      <stop offset="50%" stop-color="#14222e" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#14222e" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Gradientes de Piel (Mano muerta/fría) -->
+    <linearGradient id="palm-base" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4a565c" />
+      <stop offset="30%" stop-color="#3c464c" />
+      <stop offset="70%" stop-color="#283136" />
+      <stop offset="100%" stop-color="#181e21" />
+    </linearGradient>
+
+    <radialGradient id="skin-light" cx="60%" cy="40%" r="50%">
+      <stop offset="0%" stop-color="#7a929e" stop-opacity="0.6"/>
+      <stop offset="50%" stop-color="#405059" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#181e21" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Gradientes del Billete -->
+    <linearGradient id="bill-base" x1="0%" y1="0%" x2="100%" y2="30%">
+      <stop offset="0%" stop-color="#234a36" />
+      <stop offset="50%" stop-color="#1b3a2a" />
+      <stop offset="100%" stop-color="#10241a" />
+    </linearGradient>
+
+    <linearGradient id="bill-light" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#4ef2a5" stop-opacity="0.4" />
+      <stop offset="30%" stop-color="#238253" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.6" />
+    </linearGradient>
+
+    <linearGradient id="vignette" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#000" stop-opacity="0.8"/>
+      <stop offset="50%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0.9"/>
+    </linearGradient>
+  </defs>
+
+  <!-- ========================================== -->
+  <!-- CAPA 1: FONDO (Ambiente Industrial/Oculto) -->
+  <!-- ========================================== -->
+  <rect width="720" height="1280" fill="url(#bg-glow)" />
+
+  <!-- Elementos borrosos al fondo (bokeh, maquinaria o pasillo oscuro) -->
+  <g filter="url(#horror-blur)" opacity="0.4">
+    <!-- Tubterías o vigas oxidadas fuera de foco -->
+    <rect x="-50" y="200" width="820" height="80" fill="#0b1317" transform="rotate(-15 360 240)" />
+    <rect x="100" y="-50" width="60" height="1400" fill="#080c0f" />
+    <circle cx="550" cy="300" r="120" fill="#06222b" />
+    <circle cx="200" cy="800" r="200" fill="#110d0a" />
+  </g>
+
+  <!-- Ventana o rejilla lejana con luz muy tenue y fría -->
+  <g opacity="0.25">
+    <rect x="450" y="150" width="120" height="200" fill="#09131a" stroke="#2c4252" stroke-width="4"/>
+    <line x1="510" y1="150" x2="510" y2="350" stroke="#2c4252" stroke-width="3"/>
+    <line x1="450" y1="250" x2="570" y2="250" stroke="#2c4252" stroke-width="3"/>
+    <!-- Bruma de la ventana -->
+    <path d="M450 150 L570 150 L570 350 L450 350 Z" fill="url(#fog-grad)" filter="url(#horror-blur)"/>
+  </g>
+
+  <!-- Niebla volumétrica media -->
+  <path d="M0 1280 L0 800 Q 180 750, 360 850 T 720 780 L720 1280 Z" fill="url(#fog-grad)" />
+  <path d="M0 1280 L0 950 Q 250 900, 480 1000 T 720 920 L720 1280 Z" fill="url(#fog-grad)" opacity="0.7" />
+
+
+  <!-- ========================================== -->
+  <!-- CAPA 2: MEDIO PLANO (Sombras y atmósfera)  -->
+  <!-- ========================================== -->
+  <g opacity="0.6">
+    <!-- Siluetas difusas en la oscuridad (posible entidad o entorno decadente) -->
+    <path d="M-50 1280 Q 50 1000, 150 950 T 300 980 L 300 1280 Z" fill="#040608" />
+    <path d="M770 1280 Q 650 950, 580 900 T 450 930 L 450 1280 Z" fill="#030507" />
+  </g>
+
+
+  <!-- ========================================== -->
+  <!-- CAPA 3: PRIMER PLANO (Mano, Billete y Rata) -->
+  <!-- ========================================== -->
+  
+  <!-- Sombra ambiental general de la mano proyectada -->
+  <path d="M -50 1280 C 100 1100, 200 900, 350 950 C 500 1000, 600 1200, 750 1280 Z" fill="#020304" opacity="0.8" filter="url(#horror-blur)" />
+
+  <!-- LA MANO (Primer plano extremo, fría, nudillos marcados, textura de piel grotesca/realista) -->
+  <g id="human-hand">
+    <!-- Carne base de la palma y base de los dedos -->
+    <path d="M -50 1280 
+             C 50 1150, 80 1050, 150 1020 
+             C 200 1000, 260 990, 310 1010
+             C 380 1040, 450 1100, 520 1280 
+             Z" fill="url(#palm-base)" />
+
+    <!-- Dedos curvados sosteniendo el billete (vistos desde abajo/frente) -->
+    <!-- Pulgar -->
+    <path d="M 550 1100 C 480 1050, 400 1040, 360 1060 C 340 1070, 350 1090, 380 1095 C 440 1110, 500 1130, 530 1140 Z" fill="url(#palm-base)" />
+    <!-- Índice -->
+    <path d="M 120 1040 C 140 980, 170 930, 220 910 C 240 900, 255 915, 245 930 C 210 970, 180 1010, 160 1050 Z" fill="url(#palm-base)" />
+    <!-- Medio -->
+    <path d="M 230 1020 C 260 950, 300 900, 360 885 C 380 880, 395 900, 380 915 C 330 960, 290 1000, 265 1035 Z" fill="url(#palm-base)" />
+    <!-- Anular -->
+    <path d="M 330 1020 C 370 960, 420 920, 480 915 C 500 915, 510 935, 495 945 C 445 980, 395 1010, 360 1040 Z" fill="url(#palm-base)" />
+    <!-- Meñique -->
+    <path d="M 420 1040 C 470 990, 520 960, 580 965 C 595 968, 600 990, 580 1000 C 530 1030, 480 1055, 450 1075 Z" fill="url(#palm-base)" />
+
+    <!-- Pliegues y líneas de la mano (oscuras y profundas) -->
+    <path d="M 180 1080 Q 260 1040, 380 1070" fill="none" stroke="#12171a" stroke-width="5" stroke-linecap="round" />
+    <path d="M 150 1120 Q 250 1080, 350 1130" fill="none" stroke="#12171a" stroke-width="4" stroke-linecap="round" />
+    <path d="M 280 1010 Q 330 1050, 400 1020" fill="none" stroke="#12171a" stroke-width="3" stroke-linecap="round" />
+
+    <!-- Iluminación de la piel (Luz cenital tenue, fria) -->
+    <path d="M -50 1280 C 50 1150, 80 1050, 150 1020 C 200 1000, 260 990, 310 1010 C 380 1040, 450 1100, 520 1280 Z" fill="url(#skin-light)" />
+  </g>
+
+
+  <!-- ========================================== -->
+  <!-- EL BILLETE DE MIL PESOS (Único foco claro) -->
+  <!-- ========================================== -->
+  <g id="peso-bill" transform="rotate(-6 360 1020)">
+    <!-- Cuerpo del billete -->
+    <rect x="180" y="930" width="360" height="180" rx="6" ry="6" fill="url(#bill-base)" stroke="#0d1b13" stroke-width="2" />
+    
+    <!-- Textura interna y detalles monetarios abstractos estilo analógico/terror -->
+    <!-- Marco perimetral -->
+    <rect x="192" y="942" width="336" height="156" rx="3" ry="3" fill="none" stroke="#2e6147" stroke-width="1.5" stroke-dasharray="4 2" />
+    
+    <!-- Retrato central (figura difusa y perturbadora en el billete) -->
+    <circle cx="360" cy="1020" r="38" fill="#152c20" stroke="#25523a" stroke-width="1" />
+    <ellipse cx="360" cy="1015" rx="18" ry="24" fill="#0b1711" />
+    <!-- Ojos huecos en el retrato -->
+    <circle cx="353" cy="1010" r="3" fill="#030504" />
+    <circle cx="367" cy="1010" r="3" fill="#030504" />
+    <!-- Detalles de seguridad falsos / glifos extraños -->
+    <path d="M 220 970 L 280 970 M 220 980 L 260 980" stroke="#2e6147" stroke-width="2" />
+    <path d="M 440 970 L 500 970 M 460 980 L 500 980" stroke="#2e6147" stroke-width="2" />
+    <path d="M 220 1070 L 280 1070 M 220 1080 L 260 1080" stroke="#2e6147" stroke-width="2" />
+    <path d="M 440 1070 L 500 1070 M 440 1080 L 480 1080" stroke="#2e6147" stroke-width="2" />
+
+    <!-- Numeración "1000" estilizada -->
+    <text x="210" y="1025" font-family="monospace" font-weight="bold" font-size="28" fill="#2d6147" opacity="0.6">1000</text>
+    <text x="510" y="1025" font-family="monospace" font-weight="bold" font-size="28" fill="#2d6147" opacity="0.6" text-anchor="end">1000</text>
+
+    <!-- Superposición de luz clave (Foco central intenso y frío/verdoso) -->
+    <rect x="180" y="930" width="360" height="180" fill="url(#bill-light)" filter="url(#glow)" />
+    
+    <!-- Brillo especular fuerte en el borde del billete -->
+    <rect x="180" y="930" width="360" height="6" fill="#7bf8bc" opacity="0.4" />
+  </g>
+
+
+  <!-- ========================================== -->
+  <!-- LA RATA Y SU SOMBRA EN LA PALMA           -->
+  <!-- ========================================== -->
+  <g id="rat-and-shadow" transform="translate(15, 20)">
+    
+    <!-- SOMBRA PROYECTADA DE LA RATA (Muy detallada, distorsionada sobre los pliegues de la palma) -->
+    <g id="rat-shadow" opacity="0.85" filter="url(#rat-shadow-blur)">
+      <!-- Cuerpo de la sombra -->
+      <ellipse cx="330" cy="1030" rx="35" ry="16" fill="#030504" transform="rotate(-15 330 1030)" />
+      <!-- Cabeza sombra -->
+      <circle cx="365" cy="1018" r="12" fill="#030504" />
+      <!-- Hocico y orejas sombra -->
+      <polygon points="375,1015 385,1012 370,1020" fill="#030504" />
+      <circle cx="360" cy="1008" r="5" fill="#030504" />
+      <!-- Patas sombra -->
+      <rect x="320" y="1040" width="4" height="12" rx="2" fill="#030504" transform="rotate(20 320 1040)" />
+      <rect x="340" y="1042" width="4" height="14" rx="2" fill="#030504" transform="rotate(-10 340 1042)" />
+      <!-- Cola larga y curva sombra -->
+      <path d="M 295 1030 C 260 1020, 230 1040, 200 1020 C 180 1005, 160 980, 140 990" fill="none" stroke="#030504" stroke-width="4" stroke-linecap="round" />
+    </g>
+
+    <!-- LA RATA FÍSICA (Silueta semi-oscura iluminada débilmente por el brillo del billete) -->
+    <g id="physical-rat" transform="translate(0, -5)">
+      <!-- Cola real -->
+      <path d="M 295 1030 C 260 1020, 230 1040, 200 1020 C 180 1005, 160 980, 140 990" fill="none" stroke="#0b110e" stroke-width="3" stroke-linecap="round" />
+      
+      <!-- Cuerpo -->
+      <ellipse cx="330" cy="1030" rx="32" ry="14" fill="#141c16" transform="rotate(-15 330 1030)" stroke="#1f2c23" stroke-width="1" />
+      
+      <!-- Pilo / lomo con reflejo de luz -->
+      <path d="M 300 1025 C 320 1015, 350 1020, 365 1018" fill="none" stroke="#488c67" stroke-width="1.5" opacity="0.6" />
+
+      <!-- Cabeza -->
+      <circle cx="365" cy="1018" r="11" fill="#121915" />
+      
+      <!-- Oreja -->
+      <circle cx="360" cy="1008" r="4" fill="#0a0f0c" stroke="#25382c" stroke-width="0.5" />
+      
+      <!-- Ojo brillante (Punto focal tétrico) -->
+      <circle cx="370" cy="1015" r="2" fill="#ff3333" filter="url(#glow)" />
+      <circle cx="370" cy="1015" r="0.8" fill="#ffffff" />
+
+      <!-- Patas traseras y delanteras sobre el billete/mano -->
+      <path d="M 320 1038 Q 325 1050, 330 1042" fill="none" stroke="#101713" stroke-width="3" stroke-linecap="round" />
+      <path d="M 342 1040 Q 348 1052, 352 1043" fill="none" stroke="#101713" stroke-width="3" stroke-linecap="round" />
+    </g>
+
+  </g>
+
+
+  <!-- ========================================== -->
+  <!-- CAPA 4: VIÑETA Y TEXTURAS FINALES          -->
+  <!-- ========================================== -->
+  <!-- Viñeta oscura cinematográfica para cerrar los bordes -->
+  <rect width="720" height="1280" fill="url(#vignette)" pointer-events="none" />
+
+  <!-- Capa de grano digital general para integrar toda la ilustración -->
+  <rect width="720" height="1280" filter="url(#grain)" opacity="0.45" pointer-events="none" />
+
+</svg>
