@@ -1,0 +1,410 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="100%" height="100%">
+  <defs>
+    <!-- Lighting & Atmospheric Filters -->
+    <filter id="horror-fog" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="4" result="noise"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.15 0" in="noise" result="coloredNoise"/>
+      <feComposite operator="in" in2="SourceGraphic"/>
+    </filter>
+
+    <filter id="soft-blur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+
+    <filter id="deep-blur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="40"/>
+    </filter>
+
+    <filter id="glow-light" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="shadow-drop">
+      <feDropShadow dx="0" dy="15" stdDeviation="12" flood-color="#020408" flood-opacity="0.85"/>
+    </filter>
+
+    <!-- Color Gradients -->
+    <!-- Background & Alley Walls -->
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#03060d"/>
+      <stop offset="40%" stop-color="#070d1a"/>
+      <stop offset="75%" stop-color="#050810"/>
+      <stop offset="100%" stop-color="#010204"/>
+    </linearGradient>
+
+    <!-- Volumetric Streetlamp Light Ray -->
+    <linearGradient id="light-ray-grad" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#f4f8ff" stop-opacity="0.35"/>
+      <stop offset="30%" stop-color="#a6c8e0" stop-opacity="0.18"/>
+      <stop offset="70%" stop-color="#3b6982" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#070d1a" stop-opacity="0"/>
+    </linearGradient>
+
+    <radialGradient id="lamp-source-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="25%" stop-color="#ffe8bd"/>
+      <stop offset="55%" stop-color="#7ca7c7" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#070d1a" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="warm-accent-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff6b35" stop-opacity="0.8"/>
+      <stop offset="40%" stop-color="#b83b14" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Dumpster Walls & Interior Depth -->
+    <linearGradient id="dumpster-wall-left" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#080e17"/>
+      <stop offset="70%" stop-color="#121b28"/>
+      <stop offset="100%" stop-color="#0a1019"/>
+    </linearGradient>
+
+    <linearGradient id="dumpster-inner-shadow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#050a12" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#010204" stop-opacity="0.95"/>
+    </linearGradient>
+
+    <!-- Trash Bag Materials -->
+    <radialGradient id="bag-plastic-1" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#2a3847"/>
+      <stop offset="25%" stop-color="#151d26"/>
+      <stop offset="70%" stop-color="#090d12"/>
+      <stop offset="100%" stop-color="#020305"/>
+    </radialGradient>
+
+    <radialGradient id="bag-plastic-2" cx="40%" cy="25%" r="65%">
+      <stop offset="0%" stop-color="#3b4e61"/>
+      <stop offset="30%" stop-color="#1a232c"/>
+      <stop offset="75%" stop-color="#0c1015"/>
+      <stop offset="100%" stop-color="#030406"/>
+    </radialGradient>
+
+    <linearGradient id="bag-highlight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8baec4" stop-opacity="0.4"/>
+      <stop offset="30%" stop-color="#4d6b7c" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Doll Gradients -->
+    <radialGradient id="doll-skin" cx="45%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#d9d2c9"/>
+      <stop offset="50%" stop-color="#9e968d"/>
+      <stop offset="85%" stop-color="#54504a"/>
+      <stop offset="100%" stop-color="#211f1d"/>
+    </radialGradient>
+
+    <linearGradient id="pj-stripe-light" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7a8c9e"/>
+      <stop offset="50%" stop-color="#adbccb"/>
+      <stop offset="100%" stop-color="#5c6e80"/>
+    </linearGradient>
+
+    <linearGradient id="pj-stripe-dark" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1b2531"/>
+      <stop offset="50%" stop-color="#2c3a4a"/>
+      <stop offset="100%" stop-color="#121a24"/>
+    </linearGradient>
+
+    <radialGradient id="button-eye" cx="35%" cy="30%" r="60%">
+      <stop offset="0%" stop-color="#2b2b2b"/>
+      <stop offset="40%" stop-color="#141414"/>
+      <stop offset="90%" stop-color="#050505"/>
+      <stop offset="100%" stop-color="#000000"/>
+    </radialGradient>
+
+    <radialGradient id="eye-reflection" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="40%" stop-color="#cce5ff" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#7aa4c7" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Patterns -->
+    <pattern id="pajama-stripes" width="20" height="20" patternTransform="rotate(25)" patternUnits="userSpaceOnUse">
+      <rect width="10" height="20" fill="url(#pj-stripe-light)"/>
+      <rect x="10" width="10" height="20" fill="url(#pj-stripe-dark)"/>
+    </pattern>
+
+    <!-- Clip Paths -->
+    <clipPath id="doll-body-clip">
+      <path d="M 310 700 C 310 650 410 650 410 700 L 440 880 C 420 940 300 940 280 880 Z"/>
+    </clipPath>
+
+    <clipPath id="doll-head-clip">
+      <ellipse cx="360" cy="590" rx="75" ry="85"/>
+    </clipPath>
+  </defs>
+
+  <!-- ================= BACKGROUND LAYER ================= -->
+  <!-- Deep Alley Ambient -->
+  <rect width="720" height="1280" fill="url(#bg-grad)"/>
+
+  <!-- Brick Wall Texture Shadows (Distorted Background) -->
+  <g opacity="0.15">
+    <path d="M 0 150 L 720 120 M 0 250 L 720 220 M 0 350 L 720 320 M 0 450 L 720 420" stroke="#000" stroke-width="8"/>
+    <path d="M 120 140 L 120 240 M 340 130 L 340 230 M 560 120 L 560 220" stroke="#000" stroke-width="5"/>
+    <path d="M 220 240 L 220 340 M 440 230 L 440 330 M 660 220 L 660 320" stroke="#000" stroke-width="5"/>
+  </g>
+
+  <!-- Distant Streetlamp Source (Top Right/Center Edge) -->
+  <g transform="translate(360, -40)">
+    <circle cx="0" cy="0" r="180" fill="url(#lamp-source-glow)"/>
+    <circle cx="0" cy="0" r="40" fill="#fff" filter="url(#glow-light)"/>
+    <!-- Lamp Fixture Silhouette -->
+    <path d="M -60 -20 L 60 -20 L 40 30 L -40 30 Z" fill="#04060a"/>
+    <path d="M -5 30 L 5 30 L 10 100 L -10 100 Z" fill="#04060a"/>
+  </g>
+
+  <!-- Primary Volumetric Light Beam -->
+  <polygon points="300,0 420,0 680,1280 40,1280" fill="url(#light-ray-grad)"/>
+  <polygon points="330,0 390,0 560,1280 160,1280" fill="url(#light-ray-grad)" opacity="0.7"/>
+
+  <!-- Subtle Warm Horror Accent Light (Faint unsettling streetlight bleed) -->
+  <circle cx="580" cy="300" r="250" fill="url(#warm-accent-glow)" opacity="0.4" style="mix-blend-mode: color-dodge;"/>
+
+  <!-- ================= MIDGROUND: DUMPSTER STRUCTURE ================= -->
+  <!-- Dumpster Back Wall Inner -->
+  <path d="M 60 380 L 660 380 L 700 1150 L 20 1150 Z" fill="url(#dumpster-wall-left)"/>
+  <path d="M 60 380 L 660 380 L 700 1150 L 20 1150 Z" fill="url(#dumpster-inner-shadow)"/>
+
+  <!-- Vertical Corrugation Ribs inside Dumpster -->
+  <g stroke="#03060a" stroke-width="7" opacity="0.6">
+    <line x1="160" y1="380" x2="140" y2="1150"/>
+    <line x1="260" y1="380" x2="250" y2="1150"/>
+    <line x1="360" y1="380" x2="360" y2="1150"/>
+    <line x1="460" y1="380" x2="470" y2="1150"/>
+    <line x1="560" y1="380" x2="580" y2="1150"/>
+  </g>
+
+  <!-- Grime / Rust Stains on Back Wall -->
+  <path d="M 220 380 Q 240 500 210 650 Q 200 700 230 780 L 190 780 Q 180 550 200 380 Z" fill="#0d0805" opacity="0.5"/>
+  <path d="M 450 380 Q 430 480 460 600 L 480 590 Q 450 470 470 380 Z" fill="#080c07" opacity="0.6"/>
+
+  <!-- Top Rim Silhouettes of Dumpster Lid Looming Above -->
+  <path d="M -20 350 L 220 370 L 200 320 L -20 280 Z" fill="#030508" filter="url(#shadow-drop)"/>
+  <path d="M 740 330 L 480 360 L 510 300 L 740 250 Z" fill="#020305" filter="url(#shadow-drop)"/>
+
+  <!-- Background Fog Layer inside Container -->
+  <rect x="50" y="450" width="620" height="500" fill="#2b4353" filter="url(#deep-blur)" opacity="0.15"/>
+
+  <!-- ================= TRASH PILE LAYER (BACKGROUND & SIDES) ================= -->
+  <!-- Cardboard & Debris Silhouettes -->
+  <g fill="#060a10">
+    <!-- Slanted Cardboard Box Left -->
+    <polygon points="50,750 180,680 240,790 100,880"/>
+    <!-- Rotated Box Right -->
+    <polygon points="480,720 620,700 650,820 510,840"/>
+  </g>
+
+  <!-- Deep Trash Bag Left -->
+  <path d="M 10 800 C 40 700 150 680 210 750 C 270 820 240 920 180 980 C 120 1020 20 980 10 800 Z" fill="url(#bag-plastic-1)"/>
+  <path d="M 80 720 C 120 710 160 740 150 780" stroke="url(#bag-highlight)" stroke-width="4" fill="none" filter="url(#soft-blur)"/>
+
+  <!-- Deep Trash Bag Right Base -->
+  <path d="M 460 780 C 500 660 650 670 700 760 C 740 840 710 960 620 990 C 530 1020 440 920 460 780 Z" fill="url(#bag-plastic-1)"/>
+  <path d="M 520 710 C 580 700 630 740 640 800" stroke="url(#bag-highlight)" stroke-width="5" fill="none" filter="url(#soft-blur)"/>
+
+  <!-- Crushed Newspaper / Muted Trash Creeps -->
+  <path d="M 260 750 L 310 730 L 350 770 L 300 790 Z" fill="#1c252e"/>
+  <path d="M 400 740 L 450 760 L 430 790 L 380 770 Z" fill="#131a21"/>
+
+  <!-- ================= CENTERPIECE: RAGDOLL IN TRASH ================= -->
+  <!-- Doll Shadow Base -->
+  <ellipse cx="360" cy="850" rx="190" ry="120" fill="#010204" opacity="0.85" filter="url(#soft-blur)"/>
+
+  <g id="ragdoll" transform="rotate(-8, 360, 750)">
+
+    <!-- Left Leg (Slightly Sprawled Out) -->
+    <g id="left-leg">
+      <path d="M 300 840 C 270 880 230 960 190 990 C 170 1005 140 980 150 950 C 180 900 230 840 270 810 Z" fill="url(#pajama-stripes)"/>
+      <path d="M 300 840 C 270 880 230 960 190 990 C 170 1005 140 980 150 950 C 180 900 230 840 270 810 Z" fill="#000" opacity="0.35"/>
+      <!-- Limp Foot / Sock -->
+      <path d="M 190 990 C 175 1000 145 1010 135 980 C 130 960 150 950 150 950 Z" fill="url(#doll-skin)"/>
+      <!-- Seam on foot -->
+      <path d="M 155 960 L 170 990" stroke="#3a3530" stroke-width="3" stroke-dasharray="4,3"/>
+    </g>
+
+    <!-- Right Leg (Tucked/Bent awkwardly) -->
+    <g id="right-leg">
+      <path d="M 380 840 C 420 890 450 960 490 1000 C 510 1020 530 990 510 960 C 470 910 430 850 390 810 Z" fill="url(#pajama-stripes)"/>
+      <path d="M 380 840 C 420 890 450 960 490 1000 C 510 1020 530 990 510 960 C 470 910 430 850 390 810 Z" fill="#000" opacity="0.45"/>
+      <!-- Foot -->
+      <path d="M 490 1000 C 510 1020 535 1010 525 985 C 515 960 510 960 510 960 Z" fill="url(#doll-skin)"/>
+      <path d="M 505 975 L 515 995" stroke="#3a3530" stroke-width="3" stroke-dasharray="4,3"/>
+    </g>
+
+    <!-- Torso (Pajamas) -->
+    <g id="torso">
+      <path d="M 305 670 C 290 740 280 820 310 860 C 340 880 390 880 415 860 C 440 820 430 740 415 670 Z" fill="url(#pajama-stripes)" filter="url(#shadow-drop)"/>
+
+      <!-- Grime and Stains on Torso -->
+      <path d="M 310 750 Q 340 780 330 840 Q 300 810 310 750 Z" fill="#120c06" opacity="0.6"/>
+      <path d="M 370 690 Q 410 730 390 790 Q 370 750 370 690 Z" fill="#09131c" opacity="0.5"/>
+
+      <!-- Tattered Tear with Stuffing Coming Out -->
+      <path d="M 380 760 Q 410 770 395 800 Q 370 790 380 760 Z" fill="#0a0908"/>
+      <!-- Stuffing Fibers -->
+      <path d="M 385 770 C 370 775 375 790 388 788 C 395 785 410 795 400 778 C 395 770 390 765 385 770 Z" fill="#cfc7bd"/>
+      <path d="M 380 775 C 365 780 370 795 383 793" stroke="#e8e2d8" stroke-width="2" fill="none"/>
+
+      <!-- Pajama Buttons (Mismatched/Hanging) -->
+      <circle cx="360" cy="710" r="6" fill="#111" stroke="#444" stroke-width="2"/>
+      <circle cx="358" cy="760" r="5" fill="#222" stroke="#555" stroke-width="1.5"/>
+      <!-- Hanging Thread -->
+      <path d="M 358 765 Q 362 780 359 790" stroke="#888" stroke-width="1.2" fill="none"/>
+    </g>
+
+    <!-- Left Arm (Limp, Resting on Trash) -->
+    <g id="left-arm">
+      <path d="M 305 680 C 260 710 210 760 170 800 C 150 820 175 845 195 830 C 235 785 280 740 310 710 Z" fill="url(#pajama-stripes)"/>
+      <path d="M 305 680 C 260 710 210 760 170 800 C 150 820 175 845 195 830 C 235 785 280 740 310 710 Z" fill="#000" opacity="0.3"/>
+      <!-- Cloth Hand -->
+      <path d="M 175 805 C 160 820 145 825 140 810 C 135 795 155 790 165 795 Z" fill="url(#doll-skin)"/>
+      <!-- Stitched Fingers Line -->
+      <path d="M 150 802 L 160 812 M 155 797 L 167 805" stroke="#403b35" stroke-width="2"/>
+    </g>
+
+    <!-- Right Arm (Reaching Upward/Twisted Creepily) -->
+    <g id="right-arm">
+      <path d="M 415 680 C 455 715 500 740 545 770 C 565 785 580 755 560 740 C 515 710 470 675 425 655 Z" fill="url(#pajama-stripes)"/>
+      <path d="M 415 680 C 455 715 500 740 545 770 C 565 785 580 755 560 740 C 515 710 470 675 425 655 Z" fill="#000" opacity="0.25"/>
+      <!-- Hand -->
+      <path d="M 550 765 C 570 780 585 775 580 755 C 575 740 555 745 545 750 Z" fill="url(#doll-skin)"/>
+      <path d="M 560 750 L 575 765" stroke="#403b35" stroke-width="2"/>
+    </g>
+
+    <!-- Neck Crease / Shadow -->
+    <ellipse cx="360" cy="670" rx="35" ry="15" fill="#0a0d12"/>
+
+    <!-- Head (Tilted back, gazing straight UP at the viewer/light) -->
+    <g id="head">
+      <!-- Head Base & Shadow -->
+      <ellipse cx="360" cy="590" rx="78" ry="85" fill="#05070a" filter="url(#shadow-drop)"/>
+      <ellipse cx="360" cy="590" rx="75" ry="82" fill="url(#doll-skin)"/>
+
+      <!-- Ambient Lighting Overlay on Head (Top-down lighting from lamp) -->
+      <ellipse cx="360" cy="590" rx="75" ry="82" fill="url(#dumpster-inner-shadow)" opacity="0.6"/>
+      <path d="M 290 570 C 310 510 410 510 430 570 C 400 530 320 530 290 570 Z" fill="#eef7ff" opacity="0.25" filter="url(#soft-blur)"/>
+
+      <!-- Central Fabric Seam across Face (Creepy Patchwork) -->
+      <path d="M 360 508 C 355 550 365 630 360 672" stroke="#3a332c" stroke-width="3" stroke-dasharray="8,5" fill="none"/>
+
+      <!-- Horizontal Seam under Eyes -->
+      <path d="M 288 600 C 330 605 390 605 432 600" stroke="#3a332c" stroke-width="2.5" stroke-dasharray="6,4" fill="none"/>
+
+      <!-- Stained Weathering on Face -->
+      <path d="M 300 530 Q 340 560 310 610 Q 285 570 300 530 Z" fill="#241b14" opacity="0.45"/>
+      <path d="M 380 610 Q 420 630 400 660 Q 375 640 380 610 Z" fill="#0f1924" opacity="0.5"/>
+
+      <!-- Sad / Creepy Stitching Mouth -->
+      <path d="M 325 640 Q 360 655 395 640" stroke="#1c1714" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <!-- Mouth Cross Stitches -->
+      <line x1="335" y1="641" x2="337" y2="651" stroke="#3a332c" stroke-width="2.5"/>
+      <line x1="350" y1="645" x2="351" y2="656" stroke="#3a332c" stroke-width="2.5"/>
+      <line x1="370" y1="645" x2="369" y2="656" stroke="#3a332c" stroke-width="2.5"/>
+      <line x1="385" y1="641" x2="383" y2="651" stroke="#3a332c" stroke-width="2.5"/>
+
+      <!-- LEFT EYE (Glossy Black Button, Staring UP) -->
+      <g id="left-eye" transform="translate(320, 565)">
+        <!-- Shadow behind button -->
+        <circle cx="2" cy="4" r="22" fill="#000000" opacity="0.8"/>
+        <!-- Button Base -->
+        <circle cx="0" cy="0" r="22" fill="url(#button-eye)"/>
+        <circle cx="0" cy="0" r="17" fill="none" stroke="#0a0a0a" stroke-width="2"/>
+        <!-- Thread Holes -->
+        <circle cx="-6" cy="-6" r="2.5" fill="#000"/>
+        <circle cx="6" cy="-6" r="2.5" fill="#000"/>
+        <circle cx="-6" cy="6" r="2.5" fill="#000"/>
+        <circle cx="6" cy="6" r="2.5" fill="#000"/>
+        <!-- Cross Thread (Dull Red/Brown unsettling thread) -->
+        <path d="M -6 -6 L 6 6 M 6 -6 L -6 6" stroke="#7a241e" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- High Gloss Specular Reflection (Reflecting the cold streetlamp above) -->
+        <circle cx="-5" cy="-7" r="6" fill="url(#eye-reflection)" filter="url(#glow-light)"/>
+        <circle cx="-4" cy="-6" r="2" fill="#ffffff"/>
+      </g>
+
+      <!-- RIGHT EYE (Glossy Black Button, Staring UP) -->
+      <g id="right-eye" transform="translate(400, 565)">
+        <!-- Shadow behind button -->
+        <circle cx="2" cy="4" r="22" fill="#000000" opacity="0.8"/>
+        <!-- Button Base -->
+        <circle cx="0" cy="0" r="22" fill="url(#button-eye)"/>
+        <circle cx="0" cy="0" r="17" fill="none" stroke="#0a0a0a" stroke-width="2"/>
+        <!-- Thread Holes -->
+        <circle cx="-6" cy="-6" r="2.5" fill="#000"/>
+        <circle cx="6" cy="-6" r="2.5" fill="#000"/>
+        <circle cx="-6" cy="6" r="2.5" fill="#000"/>
+        <circle cx="6" cy="6" r="2.5" fill="#000"/>
+        <!-- Cross Thread -->
+        <path d="M -6 -6 L 6 6 M 6 -6 L -6 6" stroke="#7a241e" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- High Gloss Specular Reflection -->
+        <circle cx="-5" cy="-7" r="6" fill="url(#eye-reflection)" filter="url(#glow-light)"/>
+        <circle cx="-4" cy="-6" r="2" fill="#ffffff"/>
+      </g>
+
+      <!-- Loose Yarn Hair (Sparse & Disturbing) -->
+      <path d="M 300 520 C 270 490 250 510 240 540" stroke="#1a1412" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M 320 510 C 300 460 280 470 270 500" stroke="#120e0d" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M 400 510 C 420 460 450 480 440 510" stroke="#1a1412" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M 420 525 C 450 500 480 530 470 560" stroke="#0d0a09" stroke-width="4" fill="none" stroke-linecap="round"/>
+    </g>
+
+  </g> <!-- End Ragdoll -->
+
+
+  <!-- ================= FOREGROUND TRASH & DUMPSTER RIM ================= -->
+  <!-- Main Foreground Shiny Black Trash Bag (Left Corner) -->
+  <g id="fg-bag-left" filter="url(#shadow-drop)">
+    <path d="M -60 920 C 0 850 160 840 220 920 C 270 990 240 1120 150 1190 C 60 1250 -80 1200 -100 1050 Z" fill="url(#bag-plastic-2)"/>
+    <!-- Plastic Crease Highlights -->
+    <path d="M 20 890 Q 90 870 140 920 Q 180 960 210 930" stroke="url(#bag-highlight)" stroke-width="6" fill="none" filter="url(#soft-blur)"/>
+    <path d="M 60 950 Q 110 980 130 1070" stroke="url(#bag-highlight)" stroke-width="4" fill="none" opacity="0.7"/>
+  </g>
+
+  <!-- Foreground Trash Bag (Right Corner) -->
+  <g id="fg-bag-right" filter="url(#shadow-drop)">
+    <path d="M 480 900 C 560 840 720 860 760 950 C 800 1040 760 1180 650 1230 C 540 1270 440 1150 460 1020 Z" fill="url(#bag-plastic-2)"/>
+    <!-- Creases -->
+    <path d="M 520 920 Q 600 890 670 940" stroke="url(#bag-highlight)" stroke-width="7" fill="none" filter="url(#soft-blur)"/>
+    <path d="M 580 970 Q 620 1030 610 1120" stroke="url(#bag-highlight)" stroke-width="3.5" fill="none" opacity="0.8"/>
+  </g>
+
+  <!-- Scraps of Trash Overhanging in Foreground -->
+  <!-- Moldy / Torn Newspaper Piece -->
+  <path d="M 220 1100 L 320 1060 L 350 1140 L 260 1180 Z" fill="#0d131a" stroke="#05070a" stroke-width="2"/>
+  <path d="M 240 1090 L 300 1070 M 250 1110 L 320 1085 M 270 1130 L 330 1105" stroke="#1a2530" stroke-width="3" opacity="0.6"/>
+
+  <!-- Fishbone / Rotting Debris Silhouette -->
+  <path d="M 440 1120 L 490 1150 M 450 1120 L 455 1135 M 465 1130 L 470 1145 M 480 1140 L 485 1155" stroke="#030508" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Front Lip of the Dumpster Container (Bottom Frame) -->
+  <path d="M -20 1160 L 740 1160 L 740 1300 L -20 1300 Z" fill="#040609"/>
+  <path d="M -20 1160 L 740 1160" stroke="#1b2633" stroke-width="6"/>
+  <path d="M -20 1166 L 740 1166" stroke="#0a0e14" stroke-width="4"/>
+
+  <!-- ================= ATMOSPHERIC OVERLAYS & NOISE ================= -->
+  <!-- Floating Dust Particles / Spores in Light Ray -->
+  <g fill="#eef7ff" opacity="0.4" filter="url(#glow-light)">
+    <circle cx="340" cy="350" r="2.5"/>
+    <circle cx="410" cy="420" r="1.5"/>
+    <circle cx="320" cy="480" r="3.0"/>
+    <circle cx="380" cy="250" r="2.0"/>
+    <circle cx="450" cy="510" r="1.8"/>
+    <circle cx="300" cy="620" r="2.2"/>
+    <circle cx="360" cy="520" r="1.2"/>
+    <circle cx="420" cy="670" r="2.7"/>
+  </g>
+
+  <!-- Cold Volumetric Fog Swirls over Foreground -->
+  <path d="M -50 1050 Q 180 980 360 1040 Q 540 1100 770 1010 L 770 1300 L -50 1300 Z" fill="url(#light-ray-grad)" opacity="0.2" filter="url(#deep-blur)"/>
+
+  <!-- Vignette Framing (Analog Horror Dark Border) -->
+  <rect width="720" height="1280" fill="none" stroke="#010204" stroke-width="40" opacity="0.8" style="mix-blend-mode: multiply;"/>
+  <rect width="720" height="1280" fill="none" stroke="#000000" stroke-width="20"/>
+
+</svg>

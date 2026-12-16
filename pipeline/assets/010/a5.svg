@@ -1,0 +1,395 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="100%" height="100%">
+  <defs>
+    <!-- Filters for Horror Lighting & Atmosphere -->
+    <filter id="horror-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="12" result="blur1" />
+      <feGaussianBlur in="SourceGraphic" stdDeviation="25" result="blur2" />
+      <feGaussianBlur in="SourceGraphic" stdDeviation="50" result="blur3" />
+      <feMerge>
+        <feMergeNode in="blur3" />
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="intense-green-glow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="8" result="blur1"/>
+      <feGaussianBlur stdDeviation="20" result="blur2"/>
+      <feGaussianBlur stdDeviation="40" result="blur3"/>
+      <feGaussianBlur stdDeviation="80" result="blur4"/>
+      <feMerge>
+        <feMergeNode in="blur4"/>
+        <feMergeNode in="blur3"/>
+        <feMergeNode in="blur2"/>
+        <feMergeNode in="blur1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="soft-fog" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="4" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="35" xChannelSelector="R" yChannelSelector="G" result="displaced" />
+      <feGaussianBlur in="displaced" stdDeviation="8" />
+    </filter>
+
+    <filter id="wall-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" result="noise" />
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.15 0" />
+      <feComposite operator="in" in2="SourceGraphic" />
+    </filter>
+
+    <!-- Linear & Radial Gradients -->
+    <radialGradient id="bg-radial" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#101926" />
+      <stop offset="40%" stop-color="#080d14" />
+      <stop offset="100%" stop-color="#020305" />
+    </radialGradient>
+
+    <radialGradient id="green-light-source" cx="48%" cy="62%" r="50%">
+      <stop offset="0%" stop-color="#66ff8f" stop-opacity="1" />
+      <stop offset="15%" stop-color="#00e64d" stop-opacity="0.8" />
+      <stop offset="35%" stop-color="#00802b" stop-opacity="0.5" />
+      <stop offset="65%" stop-color="#003311" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="left-wall-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#05080f" />
+      <stop offset="70%" stop-color="#0b121e" />
+      <stop offset="100%" stop-color="#04060a" />
+    </linearGradient>
+
+    <linearGradient id="right-wall-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#060911" />
+      <stop offset="30%" stop-color="#0c1524" />
+      <stop offset="100%" stop-color="#020407" />
+    </linearGradient>
+
+    <linearGradient id="ceiling-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#010204" />
+      <stop offset="100%" stop-color="#080e17" />
+    </linearGradient>
+
+    <linearGradient id="pillow-base" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#2a3832" />
+      <stop offset="35%" stop-color="#182420" />
+      <stop offset="70%" stop-color="#0d1512" />
+      <stop offset="100%" stop-color="#050807" />
+    </linearGradient>
+
+    <linearGradient id="pillow-highlight" x1="30%" y1="90%" x2="45%" y2="10%">
+      <stop offset="0%" stop-color="#55ff99" stop-opacity="0.6" />
+      <stop offset="30%" stop-color="#1ba857" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </linearGradient>
+
+    <linearGradient id="bill-grad-1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#b3ffcc" />
+      <stop offset="50%" stop-color="#00ff66" />
+      <stop offset="100%" stop-color="#006622" />
+    </linearGradient>
+
+    <linearGradient id="bill-grad-2" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#80ffaa" />
+      <stop offset="50%" stop-color="#00cc52" />
+      <stop offset="100%" stop-color="#004d1a" />
+    </linearGradient>
+
+    <radialGradient id="vignette" cx="50%" cy="50%" r="50%">
+      <stop offset="60%" stop-color="#000000" stop-opacity="0" />
+      <stop offset="85%" stop-color="#000000" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.95" />
+    </radialGradient>
+
+    <linearGradient id="ray-grad-1" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#33ff77" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#33ff77" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Reusable Rat Prototypes -->
+    <g id="rat-crawling-1">
+      <!-- Body -->
+      <path d="M 0,0 C -5,-3 -12,-3 -18,0 C -22,2 -25,7 -28,6 C -30,5 -31,2 -35,3 C -37,3.5 -42,1 -48,4 C -50,5 -46,6 -48,8 C -42,7 -36,11 -30,9 C -25,13 -18,12 -12,9 C -5,9 0,4 0,0 Z" fill="#030508" />
+      <!-- Head & Snout -->
+      <path d="M 0,0 C 4,-1 8,-2 12,-1 C 14,0 15,3 12,3 C 8,3 4,2 0,0 Z" fill="#030508" />
+      <!-- Ears -->
+      <ellipse cx="-1" cy="-3" rx="2" ry="3" fill="#060a12" transform="rotate(-15)" />
+      <ellipse cx="-3" cy="-2" rx="1.5" ry="2.5" fill="#020305" />
+      <!-- Legs -->
+      <path d="M -8,6 L -10,12 L -13,13 M -20,7 L -24,13 L -28,14 M 4,2 L 6,7 L 4,8 M -4,4 L -3,8 L -6,9" stroke="#030508" stroke-width="1.5" stroke-linecap="round" fill="none" />
+      <!-- Tail -->
+      <path d="M -48,4 Q -58,2 -65,8 T -75,18 T -82,15" stroke="#020305" stroke-width="1.2" fill="none" stroke-linecap="round" />
+      <!-- Eerie Eye Glow -->
+      <circle cx="8" cy="-0.5" r="0.8" fill="#ff3300" opacity="0.85" />
+    </g>
+
+    <g id="rat-crawling-2">
+      <!-- Arched back rat -->
+      <path d="M 0,0 C -4,-6 -12,-10 -20,-8 C -26,-6 -30,-1 -36,-2 C -40,-3 -43,-7 -50,-4 C -45,2 -38,3 -34,7 C -28,10 -18,10 -10,6 Z" fill="#04060a" />
+      <path d="M 0,0 C 3,1 7,2 10,4 C 11,6 8,6 6,5 C 3,4 0,2 0,0 Z" fill="#04060a" />
+      <ellipse cx="-2" cy="-7" rx="2.5" ry="3.5" fill="#070b14" />
+      <!-- Tail long curvy -->
+      <path d="M -50,-4 Q -62,-8 -68,-2 T -78,4 T -90,0" stroke="#030406" stroke-width="1.5" fill="none" />
+      <!-- Legs -->
+      <path d="M -6,5 L -4,12 M -22,8 L -24,15 M -32,5 L -37,11" stroke="#04060a" stroke-width="1.8" stroke-linecap="round" />
+      <circle cx="6" cy="2.5" r="0.7" fill="#aaff00" opacity="0.9" />
+    </g>
+
+    <g id="rat-small">
+      <!-- Distant/Smaller Rat Silhouette -->
+      <path d="M 0,0 C -3,-3 -8,-4 -13,-1 C -17,2 -22,0 -28,2 C -24,6 -17,7 -10,5 C -5,5 0,2 0,0 Z" fill="#020306" />
+      <path d="M 0,0 L 6,1 L 2,3 Z" fill="#020306" />
+      <path d="M -28,2 Q -38,5 -45,0" stroke="#020306" stroke-width="1" fill="none" />
+    </g>
+
+    <!-- Wallpaper Damask Pattern (Decaying/ Creepy) -->
+    <pattern id="wallpaper-pattern" width="60" height="100" patternUnits="userSpaceOnUse">
+      <path d="M 30,10 C 20,25 10,25 10,40 C 10,55 25,65 30,90 C 35,65 50,55 50,40 C 50,25 40,25 30,10 Z M 30,25 C 35,32 40,35 40,42 C 40,48 33,52 30,68 C 27,52 20,48 20,42 C 20,35 25,32 30,25 Z" fill="#050912" opacity="0.4" />
+      <path d="M 0,0 C 5,10 10,15 10,20 C 10,25 0,30 -5,45" stroke="#04060c" stroke-width="1" fill="none" opacity="0.3" />
+      <path d="M 60,0 C 55,10 50,15 50,20 C 50,25 60,30 65,45" stroke="#04060c" stroke-width="1" fill="none" opacity="0.3" />
+    </pattern>
+  </defs>
+
+  <!-- ================= BACKGROUND LAYER ================= -->
+  <!-- Base Dark Canvas -->
+  <rect width="720" height="1280" fill="#020305" />
+
+  <!-- Room Geometry: Corner, Walls, Ceiling, Floor -->
+  <!-- Left Wall -->
+  <polygon points="0,0 340,180 340,920 0,1100" fill="url(#left-wall-grad)" />
+  <!-- Right Wall -->
+  <polygon points="340,180 720,0 720,1000 340,920" fill="url(#right-wall-grad)" />
+  <!-- Ceiling -->
+  <polygon points="0,0 340,180 720,0" fill="url(#ceiling-grad)" />
+  <!-- Floor -->
+  <polygon points="0,1100 340,920 720,1000 720,1280 0,1280" fill="#030508" />
+
+  <!-- Wallpaper Texture Overlays -->
+  <polygon points="0,0 340,180 340,920 0,1100" fill="url(#wallpaper-pattern)" />
+  <polygon points="340,180 720,0 720,1000 340,920" fill="url(#wallpaper-pattern)" />
+
+  <!-- Wall Decay & Water Stains -->
+  <path d="M 340,180 L 340,500 C 310,450 280,480 260,400 C 240,320 290,280 340,180 Z" fill="#010204" opacity="0.7" filter="url(#soft-fog)" />
+  <path d="M 120,0 L 200,0 L 180,250 C 150,200 160,150 120,0 Z" fill="#000000" opacity="0.6" filter="url(#soft-fog)" />
+  <path d="M 500,60 C 550,120 520,220 580,300 C 620,350 680,320 720,280 L 720,0 L 500,0 Z" fill="#020407" opacity="0.8" />
+
+  <!-- Corner Shadow Lines -->
+  <line x1="340" y1="180" x2="340" y2="920" stroke="#000305" stroke-width="8" filter="url(#horror-glow)" />
+  <line x1="0" y1="0" x2="340" y2="180" stroke="#000204" stroke-width="6" />
+  <line x1="720" y1="0" x2="340" y2="180" stroke="#000204" stroke-width="6" />
+  <line x1="0" y1="1100" x2="340" y2="920" stroke="#010203" stroke-width="6" />
+  <line x1="720" y1="1000" x2="340" y2="920" stroke="#010203" stroke-width="6" />
+
+  <!-- ================= LIGHTING & ATMOSPHERE (MIDGROUND PRE-BED) ================= -->
+
+  <!-- Sickly Green Ambient Glow emanating from bed location -->
+  <ellipse cx="360" cy="780" rx="450" ry="350" fill="url(#green-light-source)" />
+  <ellipse cx="350" cy="750" rx="250" ry="180" fill="url(#green-light-source)" />
+
+  <!-- Volumetric Light Rays (Sickly Green Spreading Upward) -->
+  <polygon points="330,720 -50,300 50,-100" fill="url(#ray-grad-1)" style="mix-blend-mode: screen;" />
+  <polygon points="360,710 200,-50 450,-50" fill="url(#ray-grad-1)" style="mix-blend-mode: screen;" />
+  <polygon points="380,720 750,100 800,400" fill="url(#ray-grad-1)" style="mix-blend-mode: screen;" />
+  <polygon points="340,730 -100,700 -50,1000" fill="url(#ray-grad-1)" style="mix-blend-mode: screen;" />
+
+  <!-- Background Wall Shadow Cast by Bed -->
+  <polygon points="100,1050 620,1050 680,820 50,850" fill="#010204" opacity="0.8" />
+
+  <!-- ================= THE BED & PILLOW (FOCAL POINT) ================= -->
+
+  <!-- Bed Frame / Mattress Base Shadow -->
+  <path d="M 80,780 L 640,780 L 680,1150 L 30,1150 Z" fill="#04070a" />
+
+  <!-- Grimy Mattress Structure -->
+  <path d="M 90,770 Q 360,740 630,770 L 670,1080 Q 360,1120 40,1080 Z" fill="#0a111a" stroke="#020305" stroke-width="4" />
+  <!-- Mattress Stains & Shadows -->
+  <path d="M 120,775 C 250,760 450,760 600,775 C 640,920 620,1020 580,1070 C 400,1050 200,1070 80,1040 C 90,920 100,840 120,775 Z" fill="#060a10" />
+
+  <!-- Mattress Creases & Texture Lines -->
+  <path d="M 150,800 Q 350,830 580,800 M 120,860 Q 360,900 620,850 M 100,940 Q 360,980 640,930" stroke="#030508" stroke-width="3" fill="none" opacity="0.8" />
+
+  <!-- THE PILLOW (Central Focus) -->
+  <!-- Pillow Shadow Base -->
+  <path d="M 170,720 C 250,700 470,700 550,720 C 580,770 570,840 540,870 C 450,890 250,890 160,860 C 140,820 140,760 170,720 Z" fill="#010304" filter="url(#horror-glow)" />
+
+  <!-- Pillow Main Body -->
+  <path id="pillow-path" d="M 180,725 C 260,705 460,705 540,725 C 570,760 560,830 530,855 C 440,875 260,875 170,850 C 150,815 150,760 180,725 Z" fill="url(#pillow-base)" stroke="#091410" stroke-width="2" />
+
+  <!-- Pillow Green Light Reflection & Shading -->
+  <path d="M 180,725 C 260,705 460,705 540,725 C 570,760 560,830 530,855 C 440,875 260,875 170,850 C 150,815 150,760 180,725 Z" fill="url(#pillow-highlight)" style="mix-blend-mode: screen;" />
+
+  <!-- Pillow Wrinkles and Creases (Deep Horror Detail) -->
+  <path d="M 220,740 Q 280,770 340,760 T 480,750" stroke="#060d0a" stroke-width="3" fill="none" />
+  <path d="M 200,780 Q 290,800 380,790 T 510,795" stroke="#050a08" stroke-width="2.5" fill="none" />
+  <path d="M 250,830 Q 350,840 450,825" stroke="#040806" stroke-width="3" fill="none" />
+  <!-- Indentation in pillow where money peeks out -->
+  <path d="M 310,750 C 350,740 420,745 450,765 C 420,785 360,780 310,750 Z" fill="#020504" />
+
+  <!-- THE GLOWING BANKNOTES (ASOMANDO DE LA ALMOHADA) -->
+
+  <!-- Intense Back-Glow for Bills -->
+  <ellipse cx="370" cy="745" rx="90" ry="40" fill="#00ff55" filter="url(#intense-green-glow)" opacity="0.9" />
+  <ellipse cx="410" cy="735" rx="60" ry="30" fill="#ffffff" filter="url(#horror-glow)" opacity="0.7" />
+
+  <!-- Bill 1 (Underneath, slightly rotated) -->
+  <g transform="translate(320, 710) rotate(-14)">
+    <!-- Bill Shadow -->
+    <rect x="-5" y="-5" width="110" height="55" rx="3" fill="#001a08" />
+    <!-- Bill Body -->
+    <rect x="0" y="0" width="100" height="50" rx="2" fill="url(#bill-grad-2)" stroke="#b3ffcc" stroke-width="1.5" />
+    <!-- Bill Detail Lines (Eerie glowing currency) -->
+    <rect x="5" y="4" width="90" height="42" fill="none" stroke="#004d1a" stroke-width="1" stroke-dasharray="4,2" />
+    <circle cx="50" cy="25" r="12" fill="none" stroke="#004d1a" stroke-width="1.5" />
+    <circle cx="50" cy="25" r="8" fill="#00ff66" opacity="0.5" />
+    <!-- Text/Value Simulators -->
+    <path d="M 10,10 L 20,10 M 10,40 L 20,40 M 80,10 L 90,10 M 80,40 L 90,40" stroke="#003311" stroke-width="2" />
+  </g>
+
+  <!-- Bill 2 (In front, sticking out prominently, glowing intensely) -->
+  <g transform="translate(360, 715) rotate(8)">
+    <!-- Bill Outer Aura -->
+    <rect x="-4" y="-4" width="118" height="63" rx="4" fill="#55ff99" filter="url(#horror-glow)" opacity="0.8" />
+    <!-- Bill Body -->
+    <rect x="0" y="0" width="110" height="55" rx="2" fill="url(#bill-grad-1)" stroke="#ffffff" stroke-width="2" />
+    <!-- Inner Border & Oval -->
+    <rect x="6" y="5" width="98" height="45" fill="none" stroke="#006622" stroke-width="1.5" />
+    <ellipse cx="55" cy="27.5" rx="16" ry="14" fill="none" stroke="#004d1a" stroke-width="2" />
+    <!-- Ominous Eye / Symbol inside Bill -->
+    <path d="M 45,27.5 Q 55,18 65,27.5 Q 55,37 45,27.5 Z" fill="#003311" stroke="#ccffdd" stroke-width="1" />
+    <circle cx="55" cy="27.5" r="3" fill="#ffffff" />
+    <!-- Numerals Corner accents -->
+    <text x="12" y="20" font-family="monospace" font-weight="bold" font-size="10" fill="#003311">$</text>
+    <text x="92" y="44" font-family="monospace" font-weight="bold" font-size="10" fill="#003311">$</text>
+  </g>
+
+  <!-- Pillow Fold Overlay covering top of bills (Tucked in effect) -->
+  <path d="M 300,740 C 340,765 410,770 470,745 C 500,735 530,730 540,725 C 460,705 260,705 180,725 C 200,735 260,725 300,740 Z" fill="url(#pillow-base)" />
+  <path d="M 300,740 C 340,765 410,770 470,745" stroke="#00ff66" stroke-width="1.5" fill="none" opacity="0.7" filter="url(#horror-glow)" />
+  <path d="M 295,743 C 340,768 410,773 472,747" stroke="#040a07" stroke-width="3" fill="none" />
+
+  <!-- Shadow cast by pillow lip over money -->
+  <path d="M 300,745 C 350,772 420,772 470,750 L 465,758 C 415,780 345,780 298,750 Z" fill="#010402" opacity="0.9" />
+
+  <!-- ================= SWARM OF RATS (DECADENCE & HORROR) ================= -->
+
+  <!-- GROUP 1: CEILING & HIGH WALL SWARM (Distant, Dim, Numerous) -->
+  <g id="ceiling-rats" opacity="0.85">
+    <!-- Ceiling corner cluster -->
+    <use href="#rat-small" x="320" y="160" transform="scale(0.7) rotate(140 320 160)" />
+    <use href="#rat-small" x="350" y="140" transform="scale(0.6) rotate(160 350 140)" />
+    <use href="#rat-small" x="380" y="170" transform="scale(0.8) rotate(-150 380 170)" />
+    <use href="#rat-small" x="290" y="130" transform="scale(0.5) rotate(120 290 130)" />
+    <use href="#rat-small" x="420" y="120" transform="scale(0.65) rotate(-130 420 120)" />
+
+    <!-- Crawling across upper ceiling beams -->
+    <use href="#rat-crawling-1" x="150" y="80" transform="scale(0.35) rotate(15 150 80)" />
+    <use href="#rat-crawling-2" x="220" y="100" transform="scale(0.3) rotate(35 220 100)" />
+    <use href="#rat-crawling-1" x="500" y="70" transform="scale(0.4) rotate(-40 500 70)" />
+    <use href="#rat-small" x="580" y="110" transform="scale(0.6) rotate(-70 580 110)" />
+    <use href="#rat-crawling-2" x="100" y="40" transform="scale(0.35) rotate(10 100 40)" />
+  </g>
+
+  <!-- GROUP 2: WALL SWARM (Descending towards the light/pillow) -->
+  <g id="wall-rats">
+    <!-- Left Wall Crawlers -->
+    <use href="#rat-crawling-1" x="120" y="350" transform="scale(0.5) rotate(75 120 350)" />
+    <use href="#rat-crawling-2" x="80" y="480" transform="scale(0.55) rotate(60 80 480)" />
+    <use href="#rat-crawling-1" x="160" y="520" transform="scale(0.48) rotate(80 160 520)" />
+    <use href="#rat-small" x="220" y="380" transform="scale(0.8) rotate(100 220 380)" />
+    <use href="#rat-crawling-2" x="270" y="290" transform="scale(0.5) rotate(115 270 290)" />
+    <use href="#rat-crawling-1" x="50" y="650" transform="scale(0.6) rotate(45 50 650)" />
+    <use href="#rat-small" x="190" y="630" transform="scale(0.9) rotate(70 190 630)" />
+    <use href="#rat-crawling-2" x="290" y="490" transform="scale(0.55) rotate(105 290 490)" />
+
+    <!-- Center Wall Corner Stream (Descending Swarm) -->
+    <use href="#rat-crawling-1" x="335" y="260" transform="scale(0.45) rotate(90 335 260)" />
+    <use href="#rat-crawling-2" x="345" y="340" transform="scale(0.5) rotate(85 345 340)" />
+    <use href="#rat-crawling-1" x="330" y="430" transform="scale(0.55) rotate(95 330 430)" />
+    <use href="#rat-small" x="350" y="500" transform="scale(0.85) rotate(88 350 500)" />
+    <use href="#rat-crawling-2" x="338" y="580" transform="scale(0.6) rotate(92 338 580)" />
+    <use href="#rat-crawling-1" x="348" y="650" transform="scale(0.65) rotate(85 348 650)" />
+
+    <!-- Right Wall Crawlers -->
+    <use href="#rat-crawling-2" x="580" y="320" transform="scale(0.5) rotate(-110 580 320)" />
+    <use href="#rat-crawling-1" x="640" y="420" transform="scale(0.55) rotate(-95 640 420)" />
+    <use href="#rat-small" x="480" y="280" transform="scale(0.75) rotate(-125 480 280)" />
+    <use href="#rat-crawling-2" x="430" y="390" transform="scale(0.5) rotate(-100 430 390)" />
+    <use href="#rat-crawling-1" x="520" y="480" transform="scale(0.58) rotate(-85 520 480)" />
+    <use href="#rat-small" x="600" y="580" transform="scale(0.9) rotate(-105 600 580)" />
+    <use href="#rat-crawling-2" x="440" y="560" transform="scale(0.6) rotate(-75 440 560)" />
+    <use href="#rat-crawling-1" x="660" y="680" transform="scale(0.65) rotate(-90 660 680)" />
+  </g>
+
+  <!-- GROUP 3: BED & PILLOW APPROACHING RATS (Silhouetted against Green Light) -->
+  <g id="bed-rats">
+    <!-- Rats on Mattress approaching Pillow -->
+    <use href="#rat-crawling-1" x="140" y="760" transform="scale(0.7) rotate(20 140 760)" />
+    <use href="#rat-crawling-2" x="220" y="750" transform="scale(0.65) rotate(10 220 750)" />
+    <use href="#rat-crawling-1" x="560" y="765" transform="scale(0.68) rotate(-25 560 765)" />
+    <use href="#rat-crawling-2" x="490" y="745" transform="scale(0.6) rotate(-15 490 745)" />
+
+    <!-- Rats directly on the Pillow edges -->
+    <use href="#rat-crawling-2" x="165" y="790" transform="scale(0.6) rotate(-10 165 790)" />
+    <use href="#rat-small" x="530" y="800" transform="scale(1) rotate(-160 530 800)" />
+    <use href="#rat-crawling-1" x="270" y="840" transform="scale(0.65) rotate(-45 270 840)" />
+    <use href="#rat-crawling-2" x="440" y="845" transform="scale(0.65) rotate(35 440 845)" />
+  </g>
+
+  <!-- ================= FOREGROUND LAYER (LARGE SILHOUETTES & FOG) ================= -->
+
+  <!-- Dense Fog Overlay on Floor -->
+  <path d="M -50,950 Q 200,900 400,960 T 800,930 L 800,1300 L -50,1300 Z" fill="#030806" opacity="0.6" filter="url(#soft-fog)" />
+  <path d="M -50,1050 Q 250,1000 450,1070 T 800,1020 L 800,1300 L -50,1300 Z" fill="url(#green-light-source)" opacity="0.25" filter="url(#soft-fog)" />
+
+  <!-- FOREGROUND RATS (Large, Crisp, Close to Camera) -->
+  <g id="foreground-rats">
+    <!-- Bottom Left Giant Rat -->
+    <use href="#rat-crawling-1" x="90" y="1120" transform="scale(1.6) rotate(-15 90 1120)" />
+    <use href="#rat-crawling-2" x="240" y="1180" transform="scale(1.4) rotate(-35 240 1180)" />
+
+    <!-- Bottom Right Swarm -->
+    <use href="#rat-crawling-2" x="580" y="1100" transform="scale(1.7) rotate(-140 580 1100)" />
+    <use href="#rat-crawling-1" x="480" y="1190" transform="scale(1.5) rotate(-160 480 1190)" />
+    <use href="#rat-crawling-1" x="670" y="1220" transform="scale(1.9) rotate(-120 670 1220)" />
+
+    <!-- Rat climbing up foreground mattress edge -->
+    <use href="#rat-crawling-2" x="40" y="960" transform="scale(1.2) rotate(55 40 960)" />
+    <use href="#rat-crawling-1" x="680" y="940" transform="scale(1.25) rotate(-65 680 940)" />
+  </g>
+
+  <!-- Hanging Creepy Wires/Ropes from Ceiling -->
+  <path d="M 180,0 Q 160,150 210,280 T 190,450" stroke="#020305" stroke-width="3" fill="none" />
+  <path d="M 189,445 Q 200,470 195,510" stroke="#020305" stroke-width="1.5" fill="none" />
+  <path d="M 540,0 Q 570,120 530,250 T 560,380" stroke="#010204" stroke-width="4" fill="none" />
+
+  <!-- Floating Dust / Spore Particles in the Green Beam -->
+  <g fill="#aaffaa" opacity="0.4" filter="url(#horror-glow)">
+    <circle cx="340" cy="650" r="2.5" />
+    <circle cx="390" cy="600" r="1.5" />
+    <circle cx="310" cy="550" r="3" />
+    <circle cx="430" cy="520" r="2" />
+    <circle cx="360" cy="480" r="1" />
+    <circle cx="280" cy="620" r="2" />
+    <circle cx="450" cy="660" r="3.5" opacity="0.6" />
+    <circle cx="380" cy="410" r="2.5" />
+    <circle cx="320" cy="350" r="1.5" />
+  </g>
+
+  <!-- ================= ANALOG HORROR / CINEMATIC OVERLAYS ================= -->
+
+  <!-- Subtle Scanline Effect for Analog Horror Feel -->
+  <line x1="0" y1="0" x2="720" y2="0" stroke="#000000" stroke-width="1" opacity="0.3" />
+  <!-- Pattern of scanlines using small repeated rect -->
+  <pattern id="scanlines" width="720" height="4" patternUnits="userSpaceOnUse">
+    <rect x="0" y="0" width="720" height="1.5" fill="#000000" opacity="0.25" />
+    <rect x="0" y="1.5" width="720" height="2.5" fill="none" />
+  </pattern>
+  <rect width="720" height="1280" fill="url(#scanlines)" pointer-events="none" />
+
+  <!-- Vignette Frame (Darkens Edges Severely) -->
+  <rect width="720" height="1280" fill="url(#vignette)" pointer-events="none" />
+
+  <!-- Final Dark Border Trim -->
+  <rect width="720" height="1280" fill="none" stroke="#010203" stroke-width="16" />
+</svg>

@@ -1,0 +1,420 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradients -->
+    <radialGradient id="bg-glow" cx="50%" cy="55%" r="65%">
+      <stop offset="0%" stop-color="#1c2d42" stop-opacity="0.8"/>
+      <stop offset="40%" stop-color="#0b131d" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#020407"/>
+    </radialGradient>
+    
+    <radialGradient id="fire-ambient-light" cx="50%" cy="58%" r="40%">
+      <stop offset="0%" stop-color="#ff4500" stop-opacity="0.35"/>
+      <stop offset="50%" stop-color="#aa1100" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="wall-shadow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#020305"/>
+      <stop offset="50%" stop-color="#080d14"/>
+      <stop offset="100%" stop-color="#010203"/>
+    </linearGradient>
+
+    <!-- Barrel Gradients -->
+    <linearGradient id="barrel-body" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#080e14"/>
+      <stop offset="15%" stop-color="#18232e"/>
+      <stop offset="40%" stop-color="#2a3844"/>
+      <stop offset="65%" stop-color="#19232d"/>
+      <stop offset="85%" stop-color="#0d141b"/>
+      <stop offset="100%" stop-color="#040609"/>
+    </linearGradient>
+
+    <linearGradient id="barrel-rim-light" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ff7700"/>
+      <stop offset="30%" stop-color="#aa2200"/>
+      <stop offset="100%" stop-color="#0a1017"/>
+    </linearGradient>
+
+    <linearGradient id="barrel-rust" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3a1c14" stop-opacity="0.8"/>
+      <stop offset="50%" stop-color="#24100b" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#0d0705" stop-opacity="0.9"/>
+    </linearGradient>
+
+    <!-- Ragdoll Gradients -->
+    <linearGradient id="cloth-base" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c2c7cb"/>
+      <stop offset="50%" stop-color="#788591"/>
+      <stop offset="100%" stop-color="#252d35"/>
+    </linearGradient>
+
+    <linearGradient id="stripe-red" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#80161d"/>
+      <stop offset="50%" stop-color="#b3242e"/>
+      <stop offset="100%" stop-color="#4a0b10"/>
+    </linearGradient>
+
+    <radialGradient id="head-fabric" cx="40%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#d6ceb9"/>
+      <stop offset="50%" stop-color="#8c826f"/>
+      <stop offset="85%" stop-color="#3d372e"/>
+      <stop offset="100%" stop-color="#1a1712"/>
+    </radialGradient>
+
+    <radialGradient id="button-eye" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#2b2b2b"/>
+      <stop offset="50%" stop-color="#141414"/>
+      <stop offset="100%" stop-color="#030303"/>
+    </radialGradient>
+
+    <!-- Fire Gradients -->
+    <linearGradient id="fire-core" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="25%" stop-color="#ffee55"/>
+      <stop offset="55%" stop-color="#ff6600"/>
+      <stop offset="85%" stop-color="#cc1100"/>
+      <stop offset="100%" stop-color="#330000" stop-opacity="0"/>
+    </linearGradient>
+
+    <radialGradient id="char-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff5500" stop-opacity="1"/>
+      <stop offset="40%" stop-color="#b31100" stop-opacity="0.8"/>
+      <stop offset="75%" stop-color="#330000" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="smoke-grad-1" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#241614" stop-opacity="0.6"/>
+      <stop offset="30%" stop-color="#181e24" stop-opacity="0.4"/>
+      <stop offset="70%" stop-color="#0b1017" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#020407" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Filters -->
+    <filter id="blur-heavy" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="25"/>
+    </filter>
+
+    <filter id="blur-medium" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+
+    <filter id="blur-soft" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    
+    <filter id="fire-glow-filter" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="blur1"/>
+      <feGaussianBlur stdDeviation="20" result="blur2"/>
+      <feMerge>
+        <feMergeNode in="blur2"/>
+        <feMergeNode in="blur1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="analog-noise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" result="noise"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.07 0"/>
+      <feComposite in2="SourceGraphic" in="noise" operator="in"/>
+    </filter>
+
+    <!-- Patterns -->
+    <pattern id="scanlines" width="100" height="4" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="100" y2="0" stroke="#000000" stroke-opacity="0.3" stroke-width="1.5"/>
+    </pattern>
+
+    <pattern id="pajama-stripes" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(15)">
+      <rect width="40" height="40" fill="#b0b7bd"/>
+      <rect x="0" width="18" height="40" fill="#8a1c24"/>
+      <rect x="18" width="4" height="40" fill="#5e1117"/>
+      <rect x="36" width="4" height="40" fill="#7a8187"/>
+    </pattern>
+  </defs>
+
+  <!-- ================= BACKGROUND LAYER ================= -->
+  <g id="background-group">
+    <!-- Base dark background -->
+    <rect width="720" height="1280" fill="url(#wall-shadow)"/>
+    
+    <!-- Cold ambient background radial glow -->
+    <rect width="720" height="1280" fill="url(#bg-glow)"/>
+
+    <!-- Distant sinister vertical structures / basement wall silhouettes -->
+    <path d="M0 0 L120 0 L140 550 L80 1280 L0 1280 Z" fill="#05090e" opacity="0.8"/>
+    <path d="M720 0 L580 0 L560 480 L640 1280 L720 1280 Z" fill="#04070b" opacity="0.9"/>
+    <path d="M140 0 L220 0 L200 450 L150 1280 Z" fill="#080d14" opacity="0.4"/>
+    <path d="M480 0 L560 0 L530 500 L500 1280 Z" fill="#060a10" opacity="0.5"/>
+
+    <!-- Background pipes / cables -->
+    <path d="M60 -20 Q90 300 40 600 T70 1300" stroke="#0a1118" stroke-width="12" fill="none"/>
+    <path d="M680 -20 Q640 400 670 800 T650 1300" stroke="#080d12" stroke-width="8" fill="none"/>
+
+    <!-- Deep warm background light cast from barrel -->
+    <circle cx="360" cy="720" r="380" fill="url(#fire-ambient-light)"/>
+  </g>
+
+  <!-- ================= BACKGROUND FOG & SMOKE ================= -->
+  <g id="back-fog">
+    <ellipse cx="360" cy="550" rx="280" ry="180" fill="#140806" opacity="0.6" filter="url(#blur-heavy)"/>
+    <path d="M 150 650 Q 200 350 360 250 Q 520 350 570 650 Z" fill="url(#smoke-grad-1)" filter="url(#blur-heavy)"/>
+  </g>
+
+  <!-- ================= BARREL BACK INSIDE ================= -->
+  <g id="barrel-inside">
+    <!-- Interior back wall of barrel -->
+    <ellipse cx="360" cy="680" rx="210" ry="50" fill="#050303"/>
+    <path d="M 150 680 C 150 710, 570 710, 570 680 C 570 660, 150 660, 150 680 Z" fill="#120604"/>
+  </g>
+
+  <!-- ================= FIRE BASE & EMBERS (BEHIND DOLL) ================= -->
+  <g id="fire-background" filter="url(#fire-glow-filter)">
+    <!-- Deep fire base inside barrel -->
+    <ellipse cx="360" cy="675" rx="180" ry="40" fill="#ff2200" opacity="0.8"/>
+    
+    <!-- Rising background flame shapes -->
+    <path d="M 220 680 C 200 580 280 480 310 420 C 330 480 280 580 300 680 Z" fill="url(#fire-core)" opacity="0.7"/>
+    <path d="M 500 680 C 520 560 440 460 410 380 C 390 460 440 560 420 680 Z" fill="url(#fire-core)" opacity="0.7"/>
+    <path d="M 300 680 C 280 520 360 400 360 300 C 380 420 450 500 420 680 Z" fill="url(#fire-core)"/>
+  </g>
+
+  <!-- ================= RAGDOLL (BURNING FOCAL POINT) ================= -->
+  <g id="ragdoll-group">
+    
+    <!-- Torso & Body Structure (Slumped over barrel rim) -->
+    <g id="ragdoll-body">
+      <!-- Shadow cast by doll inside barrel -->
+      <path d="M 260 640 C 320 660 400 660 460 630 C 480 700 240 700 260 640 Z" fill="#000000" opacity="0.7"/>
+
+      <!-- Legs dangling inside fire (Charred/burning) -->
+      <path d="M 300 660 L 280 760 L 325 770 L 335 670 Z" fill="#140d0b"/>
+      <path d="M 300 660 L 280 760 L 325 770 L 335 670 Z" fill="url(#char-glow)" opacity="0.6"/>
+      <path d="M 410 650 L 430 740 L 390 755 L 380 655 Z" fill="#0f0908"/>
+
+      <!-- Main Torso hanging outside/over rim -->
+      <path d="M 270 630 C 260 550 310 530 360 530 C 410 530 450 560 440 630 C 430 670 450 710 420 720 C 360 735 290 710 270 630 Z" fill="url(#pajama-stripes)"/>
+      <!-- Torso Shading & Fire Light -->
+      <path d="M 270 630 C 260 550 310 530 360 530 C 410 530 450 560 440 630 C 430 670 450 710 420 720 C 360 735 290 710 270 630 Z" fill="url(#barrel-rim-light)" opacity="0.4" style="mix-blend-mode: multiply;"/>
+      <path d="M 270 630 C 290 650 360 660 430 630 C 440 680 300 740 270 630 Z" fill="#0a0503" opacity="0.85"/>
+
+      <!-- Left Arm (Dangling limply down front of barrel) -->
+      <path d="M 275 580 C 240 600 220 660 215 720 C 210 770 230 810 235 830 C 245 835 255 825 250 800 C 245 750 255 680 290 630 Z" fill="url(#pajama-stripes)"/>
+      <path d="M 275 580 C 240 600 220 660 215 720 C 210 770 230 810 235 830 C 245 835 255 825 250 800 C 245 750 255 680 290 630 Z" fill="url(#wall-shadow)" opacity="0.6"/>
+      <!-- Hand (Stuffing bursting out) -->
+      <ellipse cx="235" cy="830" rx="12" ry="15" fill="#544c40"/>
+      <path d="M 230 835 Q 220 850 225 865 Q 238 855 235 835 Z" fill="#a39681" opacity="0.8"/>
+
+      <!-- Right Arm (Charred, bent back into flames) -->
+      <path d="M 435 570 C 470 590 490 640 480 690 C 475 710 460 720 450 690 C 460 650 445 610 420 590 Z" fill="#1c1615"/>
+      <path d="M 435 570 C 470 590 490 640 480 690 Z" fill="url(#char-glow)" opacity="0.7"/>
+
+      <!-- Pajama Patches & Stitches -->
+      <rect x="310" y="560" width="30" height="35" rx="3" fill="#2d4352" transform="rotate(-10 310 560)"/>
+      <path d="M 308 558 L 342 553 M 342 553 L 337 595 M 337 595 L 303 590 M 303 590 Z" stroke="#11161a" stroke-width="2" stroke-dasharray="4,4" fill="none"/>
+    </g>
+
+    <!-- Ragdoll Head (Tilted unnaturally, haunting expression) -->
+    <g id="ragdoll-head" transform="rotate(-18 350 450)">
+      <!-- Neck -->
+      <path d="M 330 490 L 370 490 L 380 540 L 320 540 Z" fill="#3b332a"/>
+      <!-- Neck Stitches -->
+      <path d="M 325 510 L 375 515" stroke="#0f0d0a" stroke-width="3" stroke-dasharray="6,4"/>
+      
+      <!-- Head Base Structure -->
+      <ellipse cx="350" cy="430" rx="75" ry="80" fill="url(#head-fabric)"/>
+      
+      <!-- Head Shadow & Burn Degradation -->
+      <path d="M 275 430 C 275 490 330 515 390 505 C 425 460 425 410 425 410 C 425 490 340 520 275 430 Z" fill="#14100c" opacity="0.7"/>
+      <!-- Charred scalp side (right) -->
+      <path d="M 380 355 C 430 380 435 450 410 495 C 440 440 420 370 380 355 Z" fill="#0a0806"/>
+      <path d="M 380 355 C 430 380 435 450 410 495 C 440 440 420 370 380 355 Z" fill="url(#char-glow)" opacity="0.5"/>
+
+      <!-- Central Head Seam Line -->
+      <path d="M 345 350 C 340 390 348 450 355 510" stroke="#211c16" stroke-width="3" stroke-dasharray="8,5"/>
+
+      <!-- Stitched Creepy Mouth -->
+      <path d="M 310 475 Q 345 495 385 470" fill="none" stroke="#17120e" stroke-width="4"/>
+      <!-- Cross stitches on mouth -->
+      <path d="M 315 468 L 322 482 M 330 473 L 333 488 M 348 476 L 347 492 M 365 475 L 362 489 M 378 468 L 374 482" stroke="#0a0806" stroke-width="2.5"/>
+
+      <!-- EYES (Focal Point within Focal Point: Reflecting Fire) -->
+      <!-- Left Eye (Large Black 4-Hole Button) -->
+      <g id="left-eye">
+        <circle cx="315" cy="425" r="22" fill="#0a0a0a"/>
+        <circle cx="315" cy="425" r="20" fill="url(#button-eye)"/>
+        <circle cx="315" cy="425" r="15" fill="none" stroke="#080808" stroke-width="1.5"/>
+        <!-- Button holes -->
+        <circle cx="309" cy="420" r="2.5" fill="#000"/>
+        <circle cx="321" cy="420" r="2.5" fill="#000"/>
+        <circle cx="309" cy="430" r="2.5" fill="#000"/>
+        <circle cx="321" cy="430" r="2.5" fill="#000"/>
+        <!-- Thread forming an 'X' -->
+        <path d="M 309 420 L 321 430 M 321 420 L 309 430" stroke="#8c7d6b" stroke-width="1.5"/>
+        
+        <!-- FIRE REFLECTION IN LEFT EYE -->
+        <path d="M 300 435 C 305 420 312 425 315 412 C 320 422 328 418 332 432 C 322 438 308 438 300 435 Z" fill="url(#fire-core)" filter="url(#blur-soft)" opacity="0.9"/>
+        <ellipse cx="310" cy="430" rx="4" ry="2" fill="#ffffff" opacity="0.8"/>
+      </g>
+
+      <!-- Right Eye (Hanging/Tilted Smaller Button) -->
+      <g id="right-eye">
+        <circle cx="380" cy="415" r="17" fill="#0a0a0a"/>
+        <circle cx="380" cy="415" r="15" fill="url(#button-eye)"/>
+        <circle cx="380" cy="415" r="11" fill="none" stroke="#080808" stroke-width="1.5"/>
+        <!-- Button holes -->
+        <circle cx="375" cy="411" r="2" fill="#000"/>
+        <circle cx="385" cy="411" r="2" fill="#000"/>
+        <circle cx="375" cy="419" r="2" fill="#000"/>
+        <circle cx="385" cy="419" r="2" fill="#000"/>
+        <!-- Thread loose -->
+        <path d="M 375 411 L 385 419" stroke="#7a6b58" stroke-width="1.5"/>
+        <path d="M 385 419 C 390 425 395 435 390 440" stroke="#7a6b58" stroke-width="1.2" fill="none"/>
+        
+        <!-- FIRE REFLECTION IN RIGHT EYE -->
+        <path d="M 368 422 C 372 410 380 412 382 403 C 387 412 392 410 394 422 C 386 426 374 426 368 422 Z" fill="url(#fire-core)" filter="url(#blur-soft)" opacity="0.9"/>
+        <ellipse cx="376" cy="418" rx="3" ry="1.5" fill="#ffffff" opacity="0.85"/>
+      </g>
+
+      <!-- Fabric wear / tears on face -->
+      <path d="M 290 395 Q 305 400 295 410 Z" fill="#1c1712"/>
+      <path d="M 345 440 Q 355 450 340 455 Z" fill="#17120e"/>
+
+      <!-- Loose hanging thread from ear area -->
+      <path d="M 275 420 Q 260 450 268 480" stroke="#594f43" stroke-width="1.5" fill="none"/>
+    </g>
+
+    <!-- Flames directly licking the ragdoll (Foreground Fire on Doll) -->
+    <g id="fire-on-doll" filter="url(#fire-glow-filter)">
+      <!-- Flames wrapping waist/chest -->
+      <path d="M 260 670 C 250 600 290 570 300 530 C 315 570 330 610 350 670 Z" fill="url(#fire-core)"/>
+      <path d="M 400 660 C 430 580 390 540 410 480 C 420 530 440 590 450 660 Z" fill="url(#fire-core)"/>
+      <!-- Intense white-orange hot spots on body -->
+      <path d="M 280 650 Q 295 580 310 560 Q 320 610 340 660 Z" fill="#ffdd44" opacity="0.9"/>
+      <path d="M 390 640 Q 405 570 415 510 Q 425 570 435 640 Z" fill="#ffaa00" opacity="0.8"/>
+      
+      <!-- Small flame eating the left shoulder -->
+      <path d="M 285 540 C 275 490 300 480 305 450 C 315 480 310 510 320 540 Z" fill="url(#fire-core)"/>
+    </g>
+  </g>
+
+  <!-- ================= BARREL FRONT LAYER ================= -->
+  <g id="barrel-front">
+    <!-- Inner Rim Warm Highlight (Top Edge of Metal) -->
+    <ellipse cx="360" cy="680" rx="210" ry="50" fill="none" stroke="url(#barrel-rim-light)" stroke-width="6"/>
+
+    <!-- Barrel Outer Main Body -->
+    <path d="M 150 680 
+             C 145 780, 140 1000, 160 1250 
+             L 560 1250 
+             C 580 1000, 575 780, 570 680 
+             Z" fill="url(#barrel-body)"/>
+
+    <!-- Barrel Rust and Grime Overlay -->
+    <path d="M 150 680 
+             C 145 780, 140 1000, 160 1250 
+             L 560 1250 
+             C 580 1000, 575 780, 570 680 
+             Z" fill="url(#barrel-rust)"/>
+
+    <!-- Fire Light Reflection on Front Barrel Metallic Surface -->
+    <path d="M 150 680 
+             C 147 730, 145 800, 150 900 
+             C 220 930, 500 930, 570 900 
+             C 575 800, 573 730, 570 680 
+             Z" fill="url(#fire-ambient-light)" opacity="0.6" style="mix-blend-mode: screen;"/>
+
+    <!-- Metal Ribs / Bands (Horizontal Ridges on Oil Drum) -->
+    <!-- Rib 1 (Upper) -->
+    <path d="M 146 760 C 230 795, 490 795, 574 760" fill="none" stroke="#3a4b5c" stroke-width="12" opacity="0.5"/>
+    <path d="M 146 760 C 230 795, 490 795, 574 760" fill="none" stroke="#080d12" stroke-width="6" opacity="0.8"/>
+    <path d="M 146 756 C 230 791, 490 791, 574 756" fill="none" stroke="#ff6600" stroke-width="3" opacity="0.5"/>
+
+    <!-- Rib 2 (Middle) -->
+    <path d="M 142 920 C 230 960, 490 960, 578 920" fill="none" stroke="#2a3745" stroke-width="14" opacity="0.6"/>
+    <path d="M 142 920 C 230 960, 490 960, 578 920" fill="none" stroke="#05080c" stroke-width="7" opacity="0.9"/>
+    <path d="M 142 915 C 230 955, 490 955, 578 915" fill="none" stroke="#ff4400" stroke-width="2.5" opacity="0.3"/>
+
+    <!-- Rib 3 (Lower) -->
+    <path d="M 152 1100 C 230 1140, 490 1140, 568 1100" fill="none" stroke="#1c2530" stroke-width="12" opacity="0.7"/>
+    <path d="M 152 1100 C 230 1140, 490 1140, 568 1100" fill="none" stroke="#030507" stroke-width="6"/>
+
+    <!-- Dents, Scratches & Bullet/Rust Holes -->
+    <g id="barrel-details" fill="#050403">
+      <!-- Toxic/Hazard Stencil Symbol (Faded/Worn) -->
+      <g opacity="0.15" transform="translate(360, 850) scale(0.8)">
+        <circle cx="0" cy="0" r="45" fill="none" stroke="#ffaa00" stroke-width="8" stroke-dasharray="30,15"/>
+        <circle cx="0" cy="0" r="12" fill="#ffaa00"/>
+      </g>
+      
+      <!-- Rust spots & metal damage -->
+      <path d="M 180 820 C 200 830, 220 810, 210 840 C 190 850, 170 830, 180 820 Z" fill="#170a06" opacity="0.8"/>
+      <path d="M 450 980 C 480 990, 500 960, 470 1010 C 440 1000, 450 970, 450 980 Z" fill="#120603" opacity="0.85"/>
+      <path d="M 280 1150 C 320 1160, 350 1140, 310 1180 Z" fill="#0a0402"/>
+      
+      <!-- Vertical rust drips -->
+      <path d="M 210 840 L 212 910 L 207 910 Z" fill="#170a06" opacity="0.6"/>
+      <path d="M 470 1010 L 473 1080 L 468 1080 Z" fill="#120603" opacity="0.7"/>
+    </g>
+
+    <!-- Deep bottom vignetting on barrel -->
+    <rect x="100" y="1120" width="520" height="160" fill="url(#wall-shadow)" opacity="0.95"/>
+  </g>
+
+  <!-- ================= FOREGROUND SMOKE & FOG ================= -->
+  <g id="foreground-smoke" filter="url(#blur-heavy)">
+    <!-- Thick smoke rising from barrel drifting over doll -->
+    <path d="M 120 750 C 60 500 220 300 280 150 C 340 0 500 -50 600 -50 C 500 200 350 350 380 600 Z" fill="url(#smoke-grad-1)" opacity="0.8"/>
+    <path d="M 450 700 C 550 520 480 320 520 180 C 560 40 420 -20 350 -50 C 420 150 280 350 300 650 Z" fill="url(#smoke-grad-1)" opacity="0.7"/>
+
+    <!-- Cold ambient mist at very bottom -->
+    <ellipse cx="360" cy="1220" rx="400" ry="100" fill="#060c14" opacity="0.7"/>
+  </g>
+
+  <!-- ================= EMBERS & SPARKS LAYER ================= -->
+  <g id="sparks-and-embers">
+    <!-- Glowing hot embers drifting upwards (Sharp & Blurred DOF) -->
+    
+    <!-- Small sharp embers -->
+    <circle cx="310" cy="480" r="2.5" fill="#ffdd44" filter="url(#blur-soft)"/>
+    <circle cx="420" cy="430" r="1.5" fill="#ffaa00"/>
+    <circle cx="350" cy="380" r="2" fill="#ff5500"/>
+    <circle cx="280" cy="340" r="3" fill="#ffaa00" filter="url(#blur-soft)"/>
+    <circle cx="460" cy="310" r="1.5" fill="#ffeeaa"/>
+    <circle cx="330" cy="270" r="2.5" fill="#ff4400"/>
+    <circle cx="390" cy="210" r="1.8" fill="#ffbb22"/>
+    <circle cx="250" cy="200" r="2" fill="#ff3300"/>
+    <circle cx="480" cy="160" r="2.8" fill="#ff9900" filter="url(#blur-soft)"/>
+    <circle cx="310" cy="110" r="1.5" fill="#ffee88"/>
+    <circle cx="370" cy="70" r="2" fill="#ff5500"/>
+
+    <!-- Larger out-of-focus foreground embers (Depth of field effect) -->
+    <circle cx="180" cy="450" r="8" fill="#ff4500" opacity="0.6" filter="url(#blur-medium)"/>
+    <circle cx="550" cy="350" r="12" fill="#ffaa00" opacity="0.5" filter="url(#blur-heavy)"/>
+    <circle cx="240" cy="180" r="6" fill="#ff2200" opacity="0.7" filter="url(#blur-medium)"/>
+    <circle cx="490" cy="90" r="10" fill="#ffbb00" opacity="0.4" filter="url(#blur-heavy)"/>
+  </g>
+
+  <!-- ================= ANALOG HORROR / CINEMATIC OVERLAYS ================= -->
+  <g id="cinematic-overlay" pointer-events="none">
+    <!-- Intense Vignette framing the horror scene -->
+    <radialGradient id="vignette" cx="50%" cy="50%" r="50%">
+      <stop offset="60%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="85%" stop-color="#020407" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.95"/>
+    </radialGradient>
+    <rect width="720" height="1280" fill="url(#vignette)"/>
+
+    <!-- Subtle Cold Chromatic Aberration Edge Glow -->
+    <rect width="720" height="1280" fill="none" stroke="#003366" stroke-width="12" opacity="0.15"/>
+
+    <!-- Analog Scanlines Overlay -->
+    <rect width="720" height="1280" fill="url(#scanlines)" opacity="0.7" style="mix-blend-mode: overlay;"/>
+
+    <!-- Film Grain / Noise Overlay -->
+    <rect width="720" height="1280" filter="url(#analog-noise)" opacity="0.6" style="mix-blend-mode: overlay;"/>
+    
+    <!-- Top & Bottom Cinematic Aspect Bars (Subtle) -->
+    <rect x="0" y="0" width="720" height="40" fill="#010203"/>
+    <rect x="0" y="1240" width="720" height="40" fill="#010203"/>
+  </g>
+</svg>

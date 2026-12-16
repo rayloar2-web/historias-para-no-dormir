@@ -1,0 +1,377 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="100%" height="100%">
+  <defs>
+    <!-- Filters -->
+    <filter id="shadowBlur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="12" />
+    </filter>
+    
+    <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="blur1" />
+      <feGaussianBlur stdDeviation="20" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="intenseRedGlow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="4" result="blur1"/>
+      <feGaussianBlur stdDeviation="15" result="blur2"/>
+      <feGaussianBlur stdDeviation="30" result="blur3"/>
+      <feMerge>
+        <feMergeNode in="blur3"/>
+        <feMergeNode in="blur2"/>
+        <feMergeNode in="blur1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="fogFilter" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="4" result="noise" />
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.15 0" in="noise" result="coloredNoise"/>
+      <feComposite operator="in" in2="SourceGraphic"/>
+    </filter>
+
+    <filter id="glassRefract">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    <!-- Gradients -->
+    <radialGradient id="bgSpotlight" cx="50%" cy="65%" r="60%">
+      <stop offset="0%" stop-color="#1c2a38" />
+      <stop offset="40%" stop-color="#0b121b" />
+      <stop offset="80%" stop-color="#04070d" />
+      <stop offset="100%" stop-color="#010204" />
+    </radialGradient>
+
+    <linearGradient id="tableGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#0a1017" />
+      <stop offset="20%" stop-color="#05080c" />
+      <stop offset="100%" stop-color="#000001" />
+    </linearGradient>
+
+    <linearGradient id="lightBeam" x1="30%" y1="90%" x2="60%" y2="20%">
+      <stop offset="0%" stop-color="#ffb703" stop-opacity="0.18" />
+      <stop offset="30%" stop-color="#4cc9f0" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </linearGradient>
+
+    <radialGradient id="redEyeGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="25%" stop-color="#ff2a2a" />
+      <stop offset="60%" stop-color="#b90000" />
+      <stop offset="100%" stop-color="#4a0000" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="jarGlassGrad" cx="30%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.3" />
+      <stop offset="20%" stop-color="#88c0d0" stop-opacity="0.1" />
+      <stop offset="70%" stop-color="#0f2338" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#050d1a" stop-opacity="0.8" />
+    </radialGradient>
+
+    <linearGradient id="jarSpec" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.0" />
+      <stop offset="20%" stop-color="#ffffff" stop-opacity="0.5" />
+      <stop offset="30%" stop-color="#ffffff" stop-opacity="0.0" />
+      <stop offset="80%" stop-color="#88c0d0" stop-opacity="0.0" />
+      <stop offset="95%" stop-color="#88c0d0" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.0" />
+    </linearGradient>
+
+    <linearGradient id="toothGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fffdfa" />
+      <stop offset="40%" stop-color="#e6dfd3" />
+      <stop offset="85%" stop-color="#b5a895" />
+      <stop offset="100%" stop-color="#544c41" />
+    </linearGradient>
+
+    <linearGradient id="shadowGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#010305" stop-opacity="0.95" />
+      <stop offset="70%" stop-color="#040811" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#08101d" stop-opacity="0" />
+    </linearGradient>
+
+    <radialGradient id="vignette" cx="50%" cy="50%" r="50%">
+      <stop offset="60%" stop-color="#000000" stop-opacity="0" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.95" />
+    </radialGradient>
+
+    <!-- Reusable Tooth Symbol -->
+    <g id="molar">
+      <path d="M -8,-12 C -12,-10 -15,-3 -13,5 C -11,13 -8,22 -6,22 C -4,22 -4,14 -2,12 C 0,10 0,10 2,12 C 4,14 4,22 6,22 C 8,22 11,13 13,5 C 15,-3 12,-10 8,-12 C 3,-14 -3,-14 -8,-12 Z" fill="url(#toothGrad)" />
+    </g>
+    <g id="incisor">
+      <path d="M -5,-14 C -8,-14 -9,-8 -7,0 C -5,8 -3,18 -2,20 C -1,21 1,21 2,20 C 3,18 5,8 7,0 C 9,-8 8,-14 5,-14 Z" fill="url(#toothGrad)" />
+    </g>
+  </defs>
+
+  <!-- ================= BACKGROUND LAYER ================= -->
+  <!-- Wall Base -->
+  <rect width="720" height="1280" fill="url(#bgSpotlight)" />
+
+  <!-- Wall Texture / Grunge (Analog Horror Scanline feeling) -->
+  <g opacity="0.08">
+    <path d="M 0 0 L 720 0 L 720 1280 L 0 1280 Z" fill="none" stroke="#fff" stroke-width="1" stroke-dasharray="2,6" />
+    <pattern id="scanlines" width="720" height="4" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="1" x2="720" y2="1" stroke="#000" stroke-width="1.5" />
+    </pattern>
+    <rect width="720" height="1280" fill="url(#scanlines)" />
+  </g>
+
+  <!-- Ambient Wall Grime & Vignette backdrop -->
+  <path d="M0 0 L720 0 L720 1000 L0 900 Z" fill="#020509" opacity="0.6" />
+
+  <!-- Light Beam Casting Shadow -->
+  <polygon points="100,1280 650,1280 720,200 0,400" fill="url(#lightBeam)" />
+
+  <!-- ================= MIDGROUND LAYER: THE RAT SHADOW ================= -->
+  <!-- Giant Terrifying Rat Shadow on Wall -->
+  <g id="ratShadowGroup">
+    <!-- Outer Blurring Shadow Body -->
+    <path d="M 120 750 
+             C 80 650, 40 500, 70 380 
+             C 90 300, 150 210, 240 160 
+             C 310 120, 390 90, 470 110 
+             C 540 130, 610 180, 640 260 
+             C 660 320, 640 390, 610 440
+             C 580 490, 570 540, 590 600
+             C 610 650, 660 700, 700 780
+             C 730 840, 710 920, 650 950
+             L 100 950 Z" 
+          fill="#020407" 
+          filter="url(#shadowBlur)" 
+          opacity="0.85" />
+    
+    <!-- Sharp Core Shadow -->
+    <path d="M 150 720 
+             C 110 630, 80 500, 105 400 
+             C 125 320, 175 240, 255 190 
+             C 320 150, 390 120, 460 140 
+             C 520 160, 580 200, 605 270 
+             C 620 320, 600 380, 575 425
+             C 550 470, 540 520, 560 580
+             C 580 630, 630 680, 660 750
+             L 120 750 Z" 
+          fill="#010204" 
+          opacity="0.95" />
+
+    <!-- Rat Snout & Head Silhouette Accent -->
+    <!-- Profile of monstrous rat head merging into the shadow -->
+    <path d="M 230 210 
+             C 200 180, 150 160, 90 170 
+             C 60 175, 20 200, -20 230
+             C 30 240, 70 260, 110 290
+             C 160 330, 200 380, 240 430 Z" 
+          fill="#010204" 
+          filter="url(#shadowBlur)" 
+          opacity="0.9" />
+
+    <!-- Creepy Snout Profile & Jaw Sharp Core -->
+    <path d="M 250 200 
+             C 210 160, 140 145, 80 155 
+             C 40 160, -10 190, -70 230
+             C -20 235, 30 250, 80 285
+             C 140 325, 190 375, 230 425 Z" 
+          fill="#000000" />
+
+    <!-- Rat Ears Silhouette -->
+    <!-- Ear 1 -->
+    <path d="M 330 140 C 320 60, 380 10, 430 40 C 470 65, 440 130, 390 145 Z" fill="#020407" filter="url(#shadowBlur)" opacity="0.9" />
+    <path d="M 340 140 C 330 70, 380 25, 420 50 C 450 75, 430 130, 390 140 Z" fill="#000000" />
+    <!-- Ear 2 (Background) -->
+    <path d="M 460 120 C 470 50, 530 20, 560 60 C 580 90, 540 140, 490 130 Z" fill="#000000" opacity="0.8" />
+
+    <!-- Long Twitching Whiskers (Vector Paths) -->
+    <g stroke="#000000" stroke-linecap="round" opacity="0.95">
+      <!-- Top Whiskers -->
+      <path d="M 20 185 C -80 160, -180 130, -260 120" stroke-width="4" filter="url(#shadowBlur)"/>
+      <path d="M 20 185 C -80 160, -180 130, -260 120" stroke-width="2.5" />
+
+      <path d="M 0 195 C -110 180, -210 170, -310 180" stroke-width="3.5" filter="url(#shadowBlur)"/>
+      <path d="M 0 195 C -110 180, -210 170, -310 180" stroke-width="2" />
+
+      <path d="M 10 210 C -90 210, -190 220, -280 250" stroke-width="4" filter="url(#shadowBlur)"/>
+      <path d="M 10 210 C -90 210, -190 220, -280 250" stroke-width="2" />
+
+      <!-- Bottom Whiskers -->
+      <path d="M 30 225 C -50 240, -140 280, -220 330" stroke-width="3" />
+      <path d="M 50 235 C -30 270, -100 320, -160 390" stroke-width="2.5" />
+    </g>
+
+    <!-- Claws/Paws Shadow looming near jar -->
+    <path d="M 570 550 
+             C 630 530, 680 500, 710 460 
+             C 700 490, 670 540, 610 580 Z" fill="#000" />
+    <path d="M 590 590 
+             C 660 580, 710 570, 740 540 
+             C 720 570, 680 610, 620 620 Z" fill="#000" />
+  </g>
+
+  <!-- Glowing Red Rat Eyes (The Primary Terror Focal Point in Shadow) -->
+  <g id="ratEyes" filter="url(#intenseRedGlow)">
+    <!-- Left Eye (Main Visible) -->
+    <ellipse cx="140" cy="215" rx="14" ry="18" transform="rotate(-15 140 215)" fill="url(#redEyeGrad)" />
+    <ellipse cx="141" cy="214" rx="4" ry="6" transform="rotate(-15 140 215)" fill="#ffffff" />
+    
+    <!-- Right Eye (Perspective Slit/Secondary) -->
+    <ellipse cx="210" cy="205" rx="8" ry="15" transform="rotate(-5 210 205)" fill="url(#redEyeGrad)" opacity="0.85" />
+    <ellipse cx="210" cy="204" rx="2" ry="5" transform="rotate(-5 210 205)" fill="#ffffff" opacity="0.9" />
+  </g>
+
+  <!-- Extra Ambient Red Eye Aura -->
+  <circle cx="140" cy="215" r="90" fill="#ff0000" opacity="0.08" filter="url(#shadowBlur)" />
+
+  <!-- Fog/Mist Layer 1 (Behind Table & Jar) -->
+  <rect x="0" y="500" width="720" height="400" fill="#203a43" filter="url(#fogFilter)" opacity="0.4" />
+
+  <!-- ================= FOREGROUND LAYER: TABLE & TEETH JAR ================= -->
+  <!-- Wooden/Stone Dark Table Surface -->
+  <g id="foregroundTable">
+    <!-- Table Top -->
+    <polygon points="-50,920 770,920 770,960 -50,960" fill="#0d1520" />
+    <line x1="-50" y1="920" x2="770" y2="920" stroke="#2c3e50" stroke-width="3" />
+    
+    <!-- Table Front Edge Shadow -->
+    <rect x="-50" y="924" width="820" height="360" fill="url(#tableGrad)" />
+    
+    <!-- Cast Shadow OF THE JAR onto the table -->
+    <ellipse cx="360" cy="940" rx="190" ry="25" fill="#010305" opacity="0.9" filter="url(#shadowBlur)" />
+    <ellipse cx="370" cy="942" rx="130" ry="15" fill="#000000" opacity="0.95" />
+  </g>
+
+  <!-- THE JAR OF BABY TEETH (Centerpiece) -->
+  <g id="teethJar" transform="translate(180, 560)">
+    
+    <!-- Back Glass Wall & Dark Interior Fluid/Air -->
+    <rect x="50" y="100" width="260" height="270" rx="40" fill="#060d14" opacity="0.85" />
+    <path d="M 70 80 L 290 80 L 270 110 L 90 110 Z" fill="#0a1520" opacity="0.9" />
+
+    <!-- Jar Rim / Neck Back -->
+    <ellipse cx="180" cy="80" rx="110" ry="20" fill="#081017" stroke="#1e3245" stroke-width="4" />
+
+    <!-- CORK STOPPER -->
+    <g id="cork">
+      <path d="M 85 75 C 85 50, 95 20, 105 10 C 140 0, 220 0, 255 10 C 265 20, 275 50, 275 75 Z" fill="#2a1f1d" />
+      <!-- Cork Texture & Highlights -->
+      <path d="M 105 10 C 140 18, 220 18, 255 10" stroke="#4a3b32" stroke-width="4" fill="none" />
+      <path d="M 90 60 C 130 70, 230 70, 270 60" stroke="#150f0e" stroke-width="6" fill="none" />
+      <path d="M 120 25 C 130 35, 150 25, 170 35" stroke="#1a1210" stroke-width="3" fill="none" />
+      <path d="M 200 30 C 220 40, 240 25, 250 35" stroke="#1a1210" stroke-width="3" fill="none" />
+      <!-- Top Lid Shadow -->
+      <ellipse cx="180" cy="75" rx="95" ry="12" fill="#120c0b" opacity="0.8" />
+    </g>
+
+    <!-- INSIDE THE JAR: Accumulation of Baby Teeth -->
+    <g id="teethPile" filter="url(#glassRefract)">
+      <!-- Deep Background Teeth (Darker/Shadowed) -->
+      <g fill="#7a7063" opacity="0.7">
+        <use href="#molar" x="110" y="300" transform="scale(0.9) rotate(45 110 300)" />
+        <use href="#incisor" x="140" y="320" transform="scale(0.8) rotate(-30 140 320)" />
+        <use href="#molar" x="210" y="310" transform="scale(0.85) rotate(110 210 310)" />
+        <use href="#incisor" x="250" y="290" transform="scale(0.9) rotate(-70 250 290)" />
+        <use href="#molar" x="180" y="280" transform="scale(0.75) rotate(15 180 280)" />
+      </g>
+
+      <!-- Mid-layer Teeth Pile -->
+      <use href="#molar" x="100" y="340" transform="rotate(-20 100 340)" />
+      <use href="#incisor" x="120" y="330" transform="rotate(60 120 330)" />
+      <use href="#molar" x="150" y="345" transform="rotate(-5 150 345)" />
+      <use href="#incisor" x="175" y="325" transform="rotate(-45 175 325)" />
+      <use href="#molar" x="200" y="350" transform="rotate(80 200 350)" />
+      <use href="#molar" x="230" y="335" transform="rotate(-60 230 335)" />
+      <use href="#incisor" x="260" y="340" transform="rotate(15 260 340)" />
+
+      <!-- Dense Bottom Layer -->
+      <use href="#incisor" x="90" y="355" transform="rotate(80 90 355)" />
+      <use href="#molar" x="115" y="360" transform="rotate(-40 115 360)" />
+      <use href="#molar" x="135" y="350" transform="rotate(30 135 350)" />
+      <use href="#incisor" x="160" y="365" transform="rotate(-10 160 365)" />
+      <use href="#molar" x="185" y="355" transform="rotate(105 185 355)" />
+      <use href="#incisor" x="215" y="360" transform="rotate(-75 215 360)" />
+      <use href="#molar" x="245" y="355" transform="rotate(25 245 355)" />
+      <use href="#incisor" x="270" y="350" transform="rotate(-30 270 350)" />
+
+      <!-- Foreground Prominent Teeth (Detailed) -->
+      <use href="#molar" x="130" y="330" transform="scale(1.2) rotate(15 130 330)" />
+      <use href="#incisor" x="170" y="340" transform="scale(1.1) rotate(-25 170 340)" />
+      <use href="#molar" x="210" y="325" transform="scale(1.15) rotate(-50 210 325)" />
+      <use href="#incisor" x="240" y="330" transform="scale(1.2) rotate(40 240 330)" />
+      
+      <!-- Top Scattered Teeth on pile -->
+      <use href="#incisor" x="145" y="305" transform="scale(1.0) rotate(-85 145 305)" />
+      <use href="#molar" x="185" y="295" transform="scale(1.05) rotate(35 185 295)" />
+      <use href="#incisor" x="220" y="305" transform="scale(0.95) rotate(-10 220 305)" />
+      <use href="#molar" x="165" y="285" transform="scale(0.9) rotate(140 165 285)" />
+
+      <!-- Creepy Blood / Decay Stains on Teeth Accent -->
+      <circle cx="132" cy="328" r="3" fill="#500" opacity="0.7" />
+      <circle cx="212" cy="330" r="2.5" fill="#400" opacity="0.8" />
+      <circle cx="184" cy="298" r="3.5" fill="#600" opacity="0.65" />
+    </g>
+
+    <!-- Glass Jar Outer Body & Volume -->
+    <rect x="50" y="100" width="260" height="280" rx="40" fill="url(#jarGlassGrad)" stroke="#2b455b" stroke-width="3" />
+    
+    <!-- Jar Shoulder Curves -->
+    <path d="M 50 140 C 50 100, 80 90, 100 90 L 260 90 C 280 90, 310 100, 310 140 Z" fill="url(#jarGlassGrad)" opacity="0.6" />
+
+    <!-- Thick Glass Base -->
+    <path d="M 60 360 C 60 345, 90 340, 180 340 C 270 340, 300 345, 300 360 C 300 375, 260 380, 180 380 C 100 380, 60 375, 60 360 Z" fill="#122536" opacity="0.7" stroke="#486985" stroke-width="2" />
+
+    <!-- Glass Highlights / Specular Reflections -->
+    <!-- Left Curved Highlight -->
+    <path d="M 68 130 C 63 170, 63 300, 72 340" stroke="url(#jarSpec)" stroke-width="12" stroke-linecap="round" fill="none" opacity="0.8" />
+    <path d="M 68 130 C 63 170, 63 300, 72 340" stroke="#ffffff" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.9" />
+
+    <!-- Right Secondary Edge Highlight -->
+    <path d="M 292 140 C 297 180, 297 280, 290 330" stroke="#52789c" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.4" />
+    <path d="M 292 140 C 297 180, 297 280, 290 330" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.6" />
+
+    <!-- Red Eye Reflection on Glass Surface (Eerie Detail) -->
+    <ellipse cx="120" cy="180" rx="4" ry="10" transform="rotate(-20 120 180)" fill="#ff3333" opacity="0.5" filter="url(#softGlow)" />
+    <ellipse cx="135" cy="178" rx="2" ry="6" transform="rotate(-20 135 178)" fill="#ff3333" opacity="0.4" filter="url(#softGlow)" />
+    
+    <!-- Label on Jar (Old, Damaged, Creepy) -->
+    <g id="jarLabel" transform="translate(110, 170) rotate(-2)">
+      <!-- Label Paper -->
+      <polygon points="0,0 140,5 136,85 4,80" fill="#c2b49b" opacity="0.85" />
+      <polygon points="0,0 140,5 136,85 4,80" fill="none" stroke="#4a3f31" stroke-width="1.5" />
+      <!-- Label Stains/Grime -->
+      <path d="M 5 5 L 40 8 L 30 35 L 2 20 Z" fill="#594833" opacity="0.4" />
+      <circle cx="110" cy="60" r="15" fill="#3b2d1d" opacity="0.3" />
+      <!-- Label Text lines (Faded/Illegible) -->
+      <line x1="20" y1="25" x2="120" y2="28" stroke="#2b2118" stroke-width="4" stroke-dasharray="10,6,18,4" opacity="0.7" />
+      <line x1="20" y1="45" x2="100" y2="47" stroke="#2b2118" stroke-width="3" stroke-dasharray="8,4,12,5" opacity="0.6" />
+      <line x1="20" y1="62" x2="115" y2="64" stroke="#8a1c1c" stroke-width="3.5" stroke-dasharray="15,5,8,4" opacity="0.75" />
+    </g>
+  </g>
+
+  <!-- ================= FOREGROUND ATMOSPHERE & PARTICLES ================= -->
+  <!-- Low Heavy Fog over Table & Jar Base -->
+  <rect x="0" y="850" width="720" height="430" fill="#09131f" filter="url(#fogFilter)" opacity="0.5" />
+  <rect x="0" y="950" width="720" height="330" fill="#020509" filter="url(#fogFilter)" opacity="0.7" />
+
+  <!-- Floating Dust / Spore Particles (Analog Horror Vibe) -->
+  <g fill="#4cc9f0" opacity="0.3" filter="url(#softGlow)">
+    <circle cx="220" cy="750" r="2" />
+    <circle cx="480" cy="820" r="1.5" />
+    <circle cx="150" cy="420" r="2.5" />
+    <circle cx="550" cy="380" r="1.2" />
+    <circle cx="320" cy="910" r="3" />
+  </g>
+  <g fill="#ff4d4d" opacity="0.4" filter="url(#softGlow)">
+    <circle cx="280" cy="300" r="1.8" />
+    <circle cx="100" cy="250" r="1.2" />
+    <circle cx="410" cy="480" r="2" />
+  </g>
+
+  <!-- Dark Shadow Vignette Overlay (Cinematic Framing) -->
+  <rect width="720" height="1280" fill="url(#vignette)" style="mix-blend-mode: multiply;" />
+
+  <!-- VHS Noise / Frame Edge Darkness Layer -->
+  <rect width="720" height="1280" fill="none" stroke="#000000" stroke-width="30" opacity="0.8" />
+  <rect width="720" height="1280" fill="none" stroke="#050d1a" stroke-width="12" opacity="0.5" />
+</svg>

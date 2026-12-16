@@ -1,0 +1,423 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="100%" height="100%">
+  <defs>
+    <!-- Analog Horror Noise / Grain Filter -->
+    <filter id="ah-noise" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4" result="noise"/>
+      <feColorMatrix type="matrix" values="0.15 0 0 0 0  0 0.15 0 0 0  0 0 0.18 0 0  0 0 0 0.08 0" result="coloredNoise"/>
+      <feComposite operator="in" in2="SourceGraphic"/>
+    </filter>
+
+    <!-- Heavy Volumetric Glow / Blur Filters -->
+    <filter id="glow-heavy" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="35" result="blur1"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="12" result="blur2"/>
+      <feMerge>
+        <feMergeNode in="blur1"/>
+        <feMergeNode in="blur2"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="fog-soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+
+    <filter id="shadow-drop" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="15" stdDeviation="20" flood-color="#020408" flood-opacity="0.95"/>
+    </filter>
+
+    <filter id="shadow-tight" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#000000" flood-opacity="0.8"/>
+    </filter>
+
+    <!-- Pajama Stripe Pattern -->
+    <pattern id="pajama-stripe" width="40" height="40" patternTransform="rotate(15 0 0)" patternUnits="userSpaceOnUse">
+      <rect width="40" height="40" fill="#1b2a47"/>
+      <rect x="0" width="18" height="40" fill="#5879a2"/>
+      <rect x="18" width="4" height="40" fill="#8caecf"/>
+      <rect x="22" width="4" height="40" fill="#0f192d"/>
+    </pattern>
+
+    <!-- Doormat Texture Pattern -->
+    <pattern id="mat-texture" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#1c1815"/>
+      <path d="M 0 2 L 10 2 M 0 7 L 10 7 M 2 0 L 2 10 M 7 0 L 7 10" stroke="#0d0b0a" stroke-width="1.5"/>
+      <circle cx="5" cy="5" r="1" fill="#2d2620"/>
+    </pattern>
+
+    <!-- Gradients -->
+    <radialGradient id="bg-radial" cx="50%" cy="30%" r="80%">
+      <stop offset="0%" stop-color="#141f33"/>
+      <stop offset="45%" stop-color="#0a0f1a"/>
+      <stop offset="100%" stop-color="#020306"/>
+    </radialGradient>
+
+    <linearGradient id="door-light-beam" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffb854" stop-opacity="0.45"/>
+      <stop offset="30%" stop-color="#c68a4c" stop-opacity="0.25"/>
+      <stop offset="70%" stop-color="#3a5266" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#050811" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="eerie-warm-glow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffd07b" stop-opacity="0.8"/>
+      <stop offset="50%" stop-color="#e68a2e" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#0a0f1a" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="pajama-shading" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.15"/>
+      <stop offset="40%" stop-color="#000000" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#02050b" stop-opacity="0.85"/>
+    </linearGradient>
+
+    <linearGradient id="skin-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c5b6a7"/>
+      <stop offset="50%" stop-color="#8a7b70"/>
+      <stop offset="100%" stop-color="#423935"/>
+    </linearGradient>
+
+    <radialGradient id="spotlight-floor" cx="42%" cy="45%" r="35%">
+      <stop offset="0%" stop-color="#ffe3a3" stop-opacity="0.35"/>
+      <stop offset="40%" stop-color="#7a5c36" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="vignette" cx="50%" cy="50%" r="50%">
+      <stop offset="60%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="88%" stop-color="#030509" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#000103" stop-opacity="0.98"/>
+    </radialGradient>
+  </defs>
+
+  <!-- ================= BACKGROUND LAYER ================= -->
+  <!-- Base dark room -->
+  <rect width="720" height="1280" fill="url(#bg-radial)"/>
+
+  <!-- Perspective Floor Grid / Wood Planks (Dimly Visible) -->
+  <g opacity="0.25">
+    <path d="M-100 1280 L280 520 L440 520 L820 1280 Z" fill="#080d1a"/>
+    <!-- Floorboard perspective lines -->
+    <line x1="360" y1="520" x2="360" y2="1280" stroke="#1c283d" stroke-width="2"/>
+    <line x1="330" y1="520" x2="100" y2="1280" stroke="#1c283d" stroke-width="2"/>
+    <line x1="300" y1="520" x2="-160" y2="1280" stroke="#1c283d" stroke-width="1.5"/>
+    <line x1="390" y1="520" x2="620" y2="1280" stroke="#1c283d" stroke-width="2"/>
+    <line x1="420" y1="520" x2="880" y2="1280" stroke="#1c283d" stroke-width="1.5"/>
+  </g>
+
+  <!-- Background Corridor & Doorway Structure -->
+  <!-- Back Wall -->
+  <path d="M 0 0 L 720 0 L 720 560 L 480 520 L 240 520 L 0 560 Z" fill="#050811"/>
+  <path d="M 240 520 L 240 220 L 480 220 L 480 520 Z" fill="#020306"/> <!-- Door Recess -->
+
+  <!-- Open Door Casting Light -->
+  <!-- Light Beam Splashing on Floor -->
+  <polygon points="460,230 480,220 720,680 720,790 320,620" fill="url(#door-light-beam)" filter="url(#glow-heavy)"/>
+  <polygon points="460,230 480,220 680,1000 320,620" fill="url(#spotlight-floor)"/>
+
+  <!-- Creepy Slightly Open Door Silhouette -->
+  <path d="M 480 220 L 430 235 L 430 528 L 480 520 Z" fill="#080706"/>
+  <path d="M 430 235 L 430 528" stroke="#ffb854" stroke-width="1.5" opacity="0.7" filter="url(#glow-heavy)"/> <!-- Bright door edge -->
+
+  <!-- Door Frame Shadows & Molding -->
+  <path d="M 235 215 L 485 215 L 485 525 L 475 525 L 475 225 L 245 225 L 245 525 L 235 525 Z" fill="#0a0e17"/>
+
+  <!-- Ambient Eerie Wall Shadows -->
+  <path d="M 0 0 L 240 220 L 240 520 L 0 560 Z" fill="#04060c" opacity="0.8"/>
+  <path d="M 720 0 L 480 220 L 480 520 L 720 560 Z" fill="#060912" opacity="0.7"/>
+
+  <!-- Baseboards -->
+  <path d="M 0 560 L 240 520 L 240 528 L 0 570 Z" fill="#101726"/>
+  <path d="M 480 520 L 720 560 L 720 570 L 480 528 Z" fill="#0c121e"/>
+
+  <!-- Background Dust Motes / Horror Particles -->
+  <g opacity="0.4">
+    <circle cx="420" cy="400" r="1.5" fill="#ffe3a3" filter="url(#shadow-tight)"/>
+    <circle cx="450" cy="350" r="2.5" fill="#ffe3a3" filter="url(#glow-heavy)"/>
+    <circle cx="380" cy="480" r="1" fill="#ffffff"/>
+    <circle cx="500" cy="450" r="2" fill="#ffc87c"/>
+    <circle cx="330" cy="550" r="1.5" fill="#7a9bb8"/>
+  </g>
+
+  <!-- Cold Atmospheric Fog in Background Corridor -->
+  <ellipse cx="360" cy="500" rx="280" ry="70" fill="#1a2942" opacity="0.35" filter="url(#fog-soft)"/>
+  <ellipse cx="440" cy="540" rx="180" ry="50" fill="#3d2c1e" opacity="0.25" filter="url(#fog-soft)"/>
+
+  <!-- ================= MIDGROUND LAYER: THE DOORMAT & DOLL ================= -->
+  <!-- Doormat on the floor -->
+  <g id="doormat-group">
+    <!-- Mat Shadow -->
+    <polygon points="270,580 470,580 495,625 245,625" fill="#000000" opacity="0.85"/>
+    <!-- Mat Base -->
+    <polygon points="275,578 465,578 488,620 252,620" fill="url(#mat-texture)"/>
+    <!-- Mat Thick Edge -->
+    <polygon points="252,620 488,620 485,624 255,624" fill="#0a0807"/>
+    <!-- Mat Warm Highlight Rim from Door Light -->
+    <path d="M 410 578 L 465 578 L 488 620 L 450 620" fill="url(#eerie-warm-glow)" opacity="0.4"/>
+  </g>
+
+  <!-- THE DOLL (Sitting eerie on the doormat) -->
+  <g id="doll-group" filter="url(#shadow-tight)">
+    <!-- Doll Cast Shadow -->
+    <ellipse cx="370" cy="612" rx="45" ry="12" fill="#010204" opacity="0.9"/>
+
+    <!-- Doll Legs (Slouched forward) -->
+    <path d="M 345 595 C 340 605 330 610 320 612 C 315 613 315 605 325 602 C 335 598 342 593 345 595 Z" fill="#1c1a18"/>
+    <path d="M 375 595 C 380 605 395 610 405 611 C 410 611 410 604 400 601 C 388 597 378 593 375 595 Z" fill="#141312"/>
+    <!-- Doll Small Porcelain Shoes -->
+    <ellipse cx="317" cy="610" rx="5" ry="3" fill="#050505"/>
+    <ellipse cx="407" cy="609" rx="5" ry="3" fill="#050505"/>
+
+    <!-- Doll Body / Vintage Dress -->
+    <path d="M 340 565 Q 360 558 380 565 L 390 600 Q 360 606 330 600 Z" fill="#2b2625"/>
+    <!-- Dress Collar/Details -->
+    <path d="M 348 565 Q 360 573 372 565" stroke="#7a7067" stroke-width="2" fill="none"/>
+    <path d="M 360 571 L 360 595" stroke="#12100f" stroke-width="1.5" stroke-dasharray="2,2"/>
+
+    <!-- Doll Arms -->
+    <!-- Left Arm down -->
+    <path d="M 342 566 Q 330 580 338 592" stroke="#2b2625" stroke-width="9" stroke-linecap="round" fill="none"/>
+    <!-- Right Arm extended holding torn cloth -->
+    <path d="M 378 566 Q 395 575 390 590" stroke="#2b2625" stroke-width="9" stroke-linecap="round" fill="none"/>
+
+    <!-- Doll Porcelain Hands -->
+    <ellipse cx="339" cy="593" rx="4" ry="3" fill="#9e9488"/>
+    <ellipse cx="390" cy="591" rx="4" ry="3" fill="#b5a99a"/>
+
+    <!-- TORN PAJAMA SCRAP IN DOLL'S HAND (Matching Focal Point 1) -->
+    <g id="doll-torn-scrap">
+      <!-- Scrap Shadow -->
+      <path d="M 392 590 L 422 598 L 415 615 L 388 602 Z" fill="#000000" opacity="0.6"/>
+      <!-- Scrap Fabric with Pajama Pattern -->
+      <path d="M 390 588 L 420 594 L 428 606 L 412 616 L 398 610 L 402 600 Z" fill="url(#pajama-stripe)"/>
+      <!-- Jagged Edges Highlight -->
+      <path d="M 390 588 L 420 594 L 428 606 L 412 616 L 398 610 L 402 600 Z" fill="none" stroke="#8caecf" stroke-width="0.8" stroke-dasharray="3,1,2,1"/>
+      <!-- Dangling threads -->
+      <path d="M 420 594 L 425 591 M 428 606 L 434 610 M 412 616 L 413 622 M 398 610 L 394 614" stroke="#d0e2f2" stroke-width="0.8"/>
+      <!-- Warm rim light on scrap -->
+      <path d="M 410 592 L 425 600 L 420 610" stroke="#ffc87c" stroke-width="1.2" fill="none" opacity="0.8" filter="url(#glow-heavy)"/>
+    </g>
+
+    <!-- Doll Head -->
+    <path d="M 345 542 C 345 525 375 525 375 542 C 375 558 370 566 360 566 C 350 566 345 558 345 542 Z" fill="#a89f91"/>
+    <!-- Face Shading (Creepy Depth) -->
+    <path d="M 345 542 C 345 525 375 525 375 542 C 375 558 370 566 360 566 C 350 566 345 558 345 542 Z" fill="url(#pajama-shading)" opacity="0.7"/>
+
+    <!-- Creepy Doll Hair (Sparse, Crackling) -->
+    <path d="M 344 542 C 340 520 360 518 360 518 C 360 518 380 520 376 542 C 378 530 368 522 360 522 C 352 522 344 530 344 542 Z" fill="#120e0c"/>
+    <path d="M 346 528 Q 340 535 342 545 M 374 528 Q 380 535 377 547" stroke="#120e0c" stroke-width="1.5" fill="none"/>
+
+    <!-- Doll Face Features (Horror Details) -->
+    <!-- Hollow / Button Eyes -->
+    <ellipse cx="353" cy="542" rx="3.5" ry="4.5" fill="#080706"/>
+    <ellipse cx="367" cy="542" rx="4" ry="4" fill="#050403"/>
+    <circle cx="368" cy="541" r="1" fill="#d9c0a3" opacity="0.8"/> <!-- Uncanny reflection in one eye -->
+    <!-- Crack on Face -->
+    <path d="M 355 535 L 358 539 L 356 544 L 360 546" stroke="#2b241f" stroke-width="0.8" fill="none"/>
+    <!-- Stitched / Slit Mouth -->
+    <path d="M 352 555 Q 360 558 367 554" stroke="#1c1613" stroke-width="1.2" fill="none"/>
+    <line x1="355" y1="553" x2="355" y2="557" stroke="#1c1613" stroke-width="0.8"/>
+    <line x1="360" y1="554" x2="360" y2="558" stroke="#1c1613" stroke-width="0.8"/>
+    <line x1="364" y1="553" x2="364" y2="557" stroke="#1c1613" stroke-width="0.8"/>
+
+    <!-- Eerie Highlight on Doll's Side from Light Source -->
+    <path d="M 373 530 C 376 540 374 555 372 565 C 380 575 385 585 383 595" stroke="#ffb854" stroke-width="1.5" fill="none" opacity="0.6" filter="url(#glow-heavy)"/>
+  </g>
+
+  <!-- Volumetric Fog Overlaying Midground -->
+  <path d="M -50 650 Q 200 580 450 640 T 800 600 L 800 750 L -50 750 Z" fill="#0a1324" opacity="0.5" filter="url(#fog-soft)"/>
+  <path d="M 100 620 Q 350 670 650 610 L 750 720 L 0 720 Z" fill="#1c140e" opacity="0.2" filter="url(#fog-soft)"/>
+
+  <!-- ================= FOREGROUND LAYER: YOUNG BOY & RIPPED PAJAMAS ================= -->
+  <!-- Framing Silhouette & Torso (Bottom of Screen) -->
+  <g id="foreground-person">
+
+    <!-- Deep Drop Shadow for Foreground Depth -->
+    <path d="M 0 680 Q 200 640 360 670 Q 520 640 720 680 L 720 1280 L 0 1280 Z" fill="#000000" opacity="0.5" filter="url(#shadow-drop)"/>
+
+    <!-- Boy's Neck / Upper Chest (Visible in V-Neck / Pulled Collar) -->
+    <path d="M 300 760 Q 360 790 420 760 L 430 840 Q 360 880 290 840 Z" fill="url(#skin-grad)"/>
+    <!-- Neck Shadow -->
+    <path d="M 300 760 Q 360 790 420 760 L 425 790 Q 360 820 295 790 Z" fill="#181311" opacity="0.75"/>
+    <path d="M 350 775 Q 360 820 355 845" stroke="#2b201c" stroke-width="3" fill="none" opacity="0.4" filter="url(#fog-soft)"/>
+
+    <!-- MAIN PAJAMA SHIRT (Spanning Foreground) -->
+    <!-- Left Shoulder & Torso Segment -->
+    <path d="M -40 780 Q 150 720 290 750 L 320 950 L -40 1020 Z" fill="url(#pajama-stripe)"/>
+    <path d="M -40 780 Q 150 720 290 750 L 320 950 L -40 1020 Z" fill="url(#pajama-shading)"/>
+
+    <!-- Right Shoulder & Torso Segment -->
+    <path d="M 760 780 Q 570 720 430 750 L 400 950 L 760 1020 Z" fill="url(#pajama-stripe)"/>
+    <path d="M 760 780 Q 570 720 430 750 L 400 950 L 760 1020 Z" fill="url(#pajama-shading)"/>
+
+    <!-- Center/Lower Shirt Body Stretching Down -->
+    <path d="M 120 850 L 600 850 L 680 1280 L 40 1280 Z" fill="url(#pajama-stripe)"/>
+
+    <!-- Dramatic Folds & Wrinkles Shading -->
+    <path d="M 160 850 Q 250 920 270 1050 Q 200 1150 150 1280" fill="none" stroke="#090e17" stroke-width="14" opacity="0.7" filter="url(#fog-soft)"/>
+    <path d="M 560 850 Q 470 920 450 1050 Q 520 1150 570 1280" fill="none" stroke="#090e17" stroke-width="14" opacity="0.7" filter="url(#fog-soft)"/>
+    <path d="M 290 750 Q 330 820 300 900" fill="none" stroke="#0d1524" stroke-width="8" opacity="0.8"/>
+    <path d="M 430 750 Q 390 820 420 900" fill="none" stroke="#0d1524" stroke-width="8" opacity="0.8"/>
+
+    <!-- THE MISSING PIECE / JAGGED TORN HOLE (Focal Point 2) -->
+    <g id="shirt-rip-hole">
+      <!-- Exposed Skin / Dark Void Behind Rip -->
+      <path d="M 260 910 
+               L 295 895 
+               L 330 920 
+               L 365 885 
+               L 410 915 
+               L 450 890 
+               L 475 935 
+               L 440 980 
+               L 465 1020 
+               L 420 1055 
+               L 380 1030 
+               L 340 1065 
+               L 290 1025 
+               L 310 970 
+               L 270 945 Z" fill="#080709"/>
+      
+      <!-- Interior Shadow of the Hole -->
+      <path d="M 260 910 
+               L 295 895 
+               L 330 920 
+               L 365 885 
+               L 410 915 
+               L 450 890 
+               L 475 935 
+               L 440 980 
+               L 465 1020 
+               L 420 1055 
+               L 380 1030 
+               L 340 1065 
+               L 290 1025 
+               L 310 970 
+               L 270 945 Z" fill="none" stroke="#000000" stroke-width="10" opacity="0.9"/>
+
+      <!-- Pale Skin Revealed Inside Tear -->
+      <path d="M 280 930 Q 360 910 430 940 Q 400 1030 330 1020 Z" fill="url(#skin-grad)" opacity="0.4"/>
+      <!-- Deep Shadow on Exposed Skin -->
+      <path d="M 280 930 Q 360 910 430 940 Q 400 1030 330 1020 Z" fill="#050810" opacity="0.65"/>
+
+      <!-- Frayed Jagged Fabric Edges (White/Light Blue Threads) -->
+      <path d="M 260 910 
+               L 295 895 
+               L 330 920 
+               L 365 885 
+               L 410 915 
+               L 450 890 
+               L 475 935 
+               L 440 980 
+               L 465 1020 
+               L 420 1055 
+               L 380 1030 
+               L 340 1065 
+               L 290 1025 
+               L 310 970 
+               L 270 945 Z" fill="none" stroke="#7a9bb8" stroke-width="3" stroke-linejoin="round"/>
+
+      <path d="M 260 910 
+               L 295 895 
+               L 330 920 
+               L 365 885 
+               L 410 915 
+               L 450 890 
+               L 475 935 
+               L 440 980 
+               L 465 1020 
+               L 420 1055 
+               L 380 1030 
+               L 340 1065 
+               L 290 1025 
+               L 310 970 
+               L 270 945 Z" fill="none" stroke="#d0e2f2" stroke-width="1" stroke-dasharray="4,2,7,1,3,3"/>
+
+      <!-- Individual Loose Hanging Threads -->
+      <g stroke="#d9e8f5" stroke-width="1.2" fill="none">
+        <path d="M 295 895 C 293 910 298 920 296 930"/>
+        <path d="M 365 885 C 368 900 363 915 367 925"/>
+        <path d="M 450 890 C 453 905 448 915 452 930"/>
+        <path d="M 475 935 C 465 940 460 950 455 960"/>
+        <path d="M 420 1055 C 418 1070 422 1080 419 1095"/>
+        <path d="M 340 1065 C 338 1080 343 1090 339 1105"/>
+        <path d="M 290 1025 C 285 1035 288 1045 282 1055"/>
+        <path d="M 310 970 C 320 972 325 978 335 976"/>
+      </g>
+    </g> <!-- End Rip Hole -->
+
+    <!-- BOY'S HANDS (Holding & Stretching the Shirt) -->
+    
+    <!-- Left Hand (Gripping Fabric on Left) -->
+    <g id="left-hand" filter="url(#shadow-tight)">
+      <!-- Arm/Wrist coming from bottom-left -->
+      <path d="M 80 1080 Q 150 1010 220 940 L 255 970 L 170 1140 Z" fill="url(#skin-grad)"/>
+      <path d="M 80 1080 Q 150 1010 220 940 L 255 970 L 170 1140 Z" fill="#04070d" opacity="0.5"/>
+      <!-- Knuckles & Fingers curling around fabric -->
+      <!-- Thumb -->
+      <path d="M 215 920 C 230 915 245 925 240 940 C 235 950 220 945 215 930 Z" fill="#b8a798"/>
+      <!-- Index Finger -->
+      <path d="M 235 930 C 255 925 270 940 260 955 C 250 965 235 955 230 945 Z" fill="#a69587"/>
+      <!-- Middle Finger -->
+      <path d="M 240 950 C 260 948 270 960 262 972 C 252 982 238 972 235 960 Z" fill="#948477"/>
+      <!-- Ring Finger -->
+      <path d="M 235 968 C 252 968 260 980 252 990 C 242 998 230 988 228 978 Z" fill="#827366"/>
+      <!-- Pinky Finger -->
+      <path d="M 225 985 C 240 985 245 995 240 1005 C 232 1012 222 1002 220 992 Z" fill="#6e6054"/>
+      <!-- Clenched Fabric Folds around Left Hand -->
+      <path d="M 250 940 Q 280 945 300 930" stroke="#0a101d" stroke-width="6" fill="none"/>
+      <path d="M 245 965 Q 275 975 290 960" stroke="#0a101d" stroke-width="5" fill="none"/>
+    </g>
+
+    <!-- Right Hand (Gripping Fabric on Right) -->
+    <g id="right-hand" filter="url(#shadow-tight)">
+      <!-- Arm/Wrist coming from bottom-right -->
+      <path d="M 640 1080 Q 570 1010 500 940 L 465 970 L 550 1140 Z" fill="url(#skin-grad)"/>
+      <path d="M 640 1080 Q 570 1010 500 940 L 465 970 L 550 1140 Z" fill="#04070d" opacity="0.5"/>
+      <!-- Knuckles & Fingers curling around fabric -->
+      <!-- Thumb -->
+      <path d="M 505 920 C 490 915 475 925 480 940 C 485 950 500 945 505 930 Z" fill="#c4b3a3"/>
+      <!-- Index Finger -->
+      <path d="M 485 930 C 465 925 450 940 460 955 C 470 965 485 955 490 945 Z" fill="#b0a091"/>
+      <!-- Middle Finger -->
+      <path d="M 480 950 C 460 948 450 960 458 972 C 468 982 482 972 485 960 Z" fill="#9e8e81"/>
+      <!-- Ring Finger -->
+      <path d="M 485 968 C 468 968 460 980 468 990 C 478 998 490 988 492 978 Z" fill="#8c7d70"/>
+      <!-- Pinky Finger -->
+      <path d="M 495 985 C 480 985 475 995 480 1005 C 488 1012 498 1002 500 992 Z" fill="#7a6b5e"/>
+      <!-- Clenched Fabric Folds around Right Hand -->
+      <path d="M 470 940 Q 440 945 420 930" stroke="#0a101d" stroke-width="6" fill="none"/>
+      <path d="M 475 965 Q 445 975 430 960" stroke="#0a101d" stroke-width="5" fill="none"/>
+    </g>
+
+    <!-- Cold Ambient Edge Light on Boy's Hands & Arms (Highlights) -->
+    <path d="M 220 940 L 255 970" stroke="#7a9bb8" stroke-width="2" fill="none" opacity="0.6"/>
+    <path d="M 500 940 L 465 970" stroke="#7a9bb8" stroke-width="2" fill="none" opacity="0.6"/>
+
+    <!-- Bottom Vignette Gradient Integration for Foreground Body -->
+    <rect x="0" y="1000" width="720" height="280" fill="url(#pajama-shading)" opacity="0.9"/>
+  </g> <!-- End Foreground Person -->
+
+  <!-- ================= LIGHTING ACCENTS & ATMOSPHERIC EFFECTS ================= -->
+  
+  <!-- Subtle Eerie Cold Spotlight on Foreground Tear -->
+  <ellipse cx="360" cy="970" rx="180" ry="120" fill="#3a587a" opacity="0.12" filter="url(#glow-heavy)"/>
+
+  <!-- Dim Scanlines for Analog Horror Aesthetic -->
+  <g opacity="0.08">
+    <line x1="0" y1="0" x2="720" y2="0" stroke="#ffffff" stroke-width="1"/>
+    <pattern id="scanline" width="720" height="4" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="2" x2="720" y2="2" stroke="#000000" stroke-width="1.5"/>
+    </pattern>
+    <rect width="720" height="1280" fill="url(#scanline)"/>
+  </g>
+
+  <!-- Overall Deep Horror Vignette Framing -->
+  <rect width="720" height="1280" fill="url(#vignette)" style="mix-blend-mode: multiply;"/>
+
+  <!-- Color Grade Cold Overlay -->
+  <rect width="720" height="1280" fill="#040a17" opacity="0.12" style="mix-blend-mode: color-burn;"/>
+
+  <!-- Noise Overlay Applied to Whole Image -->
+  <rect width="720" height="1280" fill="#788a9c" filter="url(#ah-noise)" style="mix-blend-mode: overlay;" opacity="0.65"/>
+</svg>

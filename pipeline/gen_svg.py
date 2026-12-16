@@ -27,6 +27,10 @@ def one(item):
             s = re.sub(r'^```\w*\n|```\s*$', '', r.text.strip()); s = s[s.find('<svg'):]
             open(os.path.join(out, name + '.svg'), 'w').write(s)
             cairosvg.svg2png(bytestring=s.encode(), write_to=p, output_width=1080, output_height=1920)
+            from PIL import Image, ImageStat
+            st = ImageStat.Stat(Image.open(p).convert('L').resize((180, 320))); mean, sd = st.mean[0], st.stddev[0]
+            if sd < 7 or (mean > 200 and sd < 40) or mean < 4:   # imagen vacia / blanca / negra: descartar y reintentar
+                os.remove(p); raise RuntimeError('imagen mala mean=%d sd=%d' % (mean, sd))
             return name, 'ok'
         except Exception as e:
             err = str(e)[:90]; time.sleep(45 if "429" in err or "503" in err else 10)

@@ -252,7 +252,11 @@ def _img_scene(path, seed):
 
     def f(lt, T):
         if path not in _IMG_CACHE:
-            _IMG_CACHE[path] = Image.open(path).convert("RGB").resize((W, H), Image.LANCZOS)
+            im = Image.open(path).convert("RGB").resize((W, H), Image.LANCZOS)
+            m = max(1.0, sum(im.convert("L").resize((90, 160)).getdata()) / (90 * 160))
+            g = max(0.45, min(1.0, math.log(48 / 255.0) / math.log(m / 255.0))) if m < 48 else 1.0   # levanta imagenes muy oscuras
+            im = im.point([int(255 * ((i / 255.0) ** g)) for i in range(256)] * 3)
+            _IMG_CACHE[path] = im
         base = _IMG_CACHE[path]
         e = in_out_cubic(min(1, lt / 4.5))
         z = 1.0 + (z1 - 1.0) * e + 0.006 * math.sin(T * 1.1)

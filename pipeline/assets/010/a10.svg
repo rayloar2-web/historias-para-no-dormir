@@ -1,0 +1,482 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="100%" height="100%">
+  <defs>
+    <!-- Filters for Atmosphere & Lighting -->
+    <filter id="horror-blur-heavy" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="35"/>
+    </filter>
+    <filter id="horror-blur-medium" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="15"/>
+    </filter>
+    <filter id="horror-blur-soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <filter id="glow-intense" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="blur1"/>
+      <feGaussianBlur stdDeviation="25" result="blur2"/>
+      <feMerge>
+        <feMergeNode in="blur2"/>
+        <feMergeNode in="blur1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="spark-glare">
+      <feGaussianBlur stdDeviation="3" result="b1"/>
+      <feGaussianBlur stdDeviation="1" result="b2"/>
+      <feMerge>
+        <feMergeNode in="b1"/>
+        <feMergeNode in="b2"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Color Gradients -->
+    <linearGradient id="sky-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#020408"/>
+      <stop offset="40%" stop-color="#070c14"/>
+      <stop offset="70%" stop-color="#0d1522"/>
+      <stop offset="100%" stop-color="#111a28"/>
+    </linearGradient>
+
+    <linearGradient id="ground-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0a1017"/>
+      <stop offset="30%" stop-color="#06080d"/>
+      <stop offset="100%" stop-color="#020305"/>
+    </linearGradient>
+
+    <radialGradient id="red-beacon-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff2a3b" stop-opacity="1"/>
+      <stop offset="25%" stop-color="#ff001e" stop-opacity="0.8"/>
+      <stop offset="60%" stop-color="#a80012" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#4a0006" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="red-light-cone" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#ff1a2d" stop-opacity="0.8"/>
+      <stop offset="30%" stop-color="#e60017" stop-opacity="0.35"/>
+      <stop offset="70%" stop-color="#99000f" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#4a0006" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="truck-metal-base" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e2936"/>
+      <stop offset="40%" stop-color="#121824"/>
+      <stop offset="80%" stop-color="#090d14"/>
+      <stop offset="100%" stop-color="#040609"/>
+    </linearGradient>
+
+    <linearGradient id="truck-metal-highlight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3a4b5c"/>
+      <stop offset="20%" stop-color="#1f2a38"/>
+      <stop offset="100%" stop-color="#080c12"/>
+    </linearGradient>
+
+    <linearGradient id="hydraulic-plate" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#151c24"/>
+      <stop offset="30%" stop-color="#2a3644"/>
+      <stop offset="50%" stop-color="#48586a"/>
+      <stop offset="70%" stop-color="#1c2530"/>
+      <stop offset="100%" stop-color="#0d1218"/>
+    </linearGradient>
+
+    <linearGradient id="trash-plastic-1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2c3540"/>
+      <stop offset="30%" stop-color="#151a21"/>
+      <stop offset="70%" stop-color="#080a0e"/>
+      <stop offset="100%" stop-color="#020304"/>
+    </linearGradient>
+
+    <linearGradient id="trash-plastic-2" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1a2330"/>
+      <stop offset="40%" stop-color="#0d131c"/>
+      <stop offset="80%" stop-color="#05070a"/>
+    </linearGradient>
+
+    <radialGradient id="spark-core" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="20%" stop-color="#fff4ab"/>
+      <stop offset="50%" stop-color="#ff8c1a"/>
+      <stop offset="80%" stop-color="#e62e00"/>
+      <stop offset="100%" stop-color="#b30000" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="street-reflection" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#d6001c" stop-opacity="0.45"/>
+      <stop offset="40%" stop-color="#800011" stop-opacity="0.2"/>
+      <stop offset="80%" stop-color="#101b2b" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.8"/>
+    </linearGradient>
+
+    <radialGradient id="vignette" cx="50%" cy="50%" r="70%">
+      <stop offset="40%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="80%" stop-color="#020407" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.95"/>
+    </radialGradient>
+
+    <linearGradient id="hazard-stripe" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8a7314"/>
+      <stop offset="50%" stop-color="#55460a"/>
+      <stop offset="100%" stop-color="#1a1500"/>
+    </linearGradient>
+
+    <!-- CRT Scanline Pattern for Analog Horror Style -->
+    <pattern id="scanlines" width="720" height="4" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="720" y2="0" stroke="#000000" stroke-width="1.2" opacity="0.3"/>
+    </pattern>
+  </defs>
+
+  <!-- ================= BACKGROUND LAYER ================= -->
+  <!-- Deep Sky -->
+  <rect id="bg-sky" width="720" height="1280" fill="url(#sky-grad)"/>
+
+  <!-- Distant City & Industrial Silhouettes -->
+  <g id="background-silhouette" opacity="0.6">
+    <!-- Far Distant Buildings -->
+    <path d="M0 550 L40 550 L40 520 L90 520 L90 480 L130 480 L130 550 L210 550 L210 460 L250 460 L280 490 L320 490 L320 550 L480 550 L480 510 L540 510 L540 470 L600 470 L600 550 L720 550 L720 700 L0 700 Z" fill="#050912"/>
+    
+    <!-- Mid-distance Structures & Power Poles -->
+    <path d="M-10 580 L60 580 L60 540 L110 540 L160 580 L290 580 L290 530 L310 510 L340 510 L360 530 L360 580 L520 580 L570 530 L630 580 L730 580 L730 720 L-10 720 Z" fill="#080d1a"/>
+    
+    <!-- Utility Pole & Wires Silhouette -->
+    <path d="M620 380 L628 380 L628 580 L620 580 Z M590 400 L658 400 L658 405 L590 405 Z M600 420 L648 420 L648 424 L600 424 Z" fill="#04060a"/>
+    <path d="M0 420 Q 300 470 600 401" stroke="#04060a" stroke-width="1.5" fill="none" opacity="0.5"/>
+    <path d="M0 435 Q 300 485 600 421" stroke="#04060a" stroke-width="1.2" fill="none" opacity="0.4"/>
+    <path d="M648 421 Q 680 430 720 435" stroke="#04060a" stroke-width="1.2" fill="none" opacity="0.4"/>
+  </g>
+
+  <!-- Distant Cold Streetlight Glows -->
+  <g id="distant-lights">
+    <circle cx="100" cy="530" r="45" fill="#1e3a5f" filter="url(#horror-blur-heavy)" opacity="0.5"/>
+    <circle cx="100" cy="530" r="5" fill="#8ab4e6" filter="url(#horror-blur-soft)" opacity="0.6"/>
+    
+    <circle cx="640" cy="500" r="60" fill="#162d4a" filter="url(#horror-blur-heavy)" opacity="0.6"/>
+    <circle cx="640" cy="500" r="4" fill="#a3c7f7" filter="url(#horror-blur-soft)" opacity="0.7"/>
+  </g>
+
+  <!-- Cold Volumetric Background Fog -->
+  <ellipse cx="360" cy="620" rx="450" ry="120" fill="#0d1b2e" filter="url(#horror-blur-heavy)" opacity="0.7"/>
+
+  <!-- ================= GROUND / STREET LAYER ================= -->
+  <g id="street-ground">
+    <!-- Asphalt Base -->
+    <path d="M0 650 L720 650 L720 1280 L0 1280 Z" fill="url(#ground-grad)"/>
+
+    <!-- Wet Road Texture / Perspective Lines -->
+    <path d="M-100 1280 L280 650 L300 650 L-40 1280 Z" fill="#0a1017" opacity="0.3"/>
+    <path d="M820 1280 L440 650 L460 650 L860 1280 Z" fill="#0a1017" opacity="0.3"/>
+    
+    <!-- Pavement Curbs -->
+    <path d="M0 670 L180 670 L120 1280 L0 1280 Z" fill="#05070a"/>
+    <path d="M180 670 L184 670 L126 1280 L120 1280 Z" fill="#1a2433" opacity="0.4"/>
+    
+    <path d="M720 670 L540 670 L600 1280 L720 1280 Z" fill="#040608"/>
+    <path d="M540 670 L536 670 L594 1280 L600 1280 Z" fill="#121a24" opacity="0.3"/>
+
+    <!-- Large Wet Reflection Zone (Red Light Cast) -->
+    <ellipse cx="370" cy="980" rx="280" ry="220" fill="url(#street-reflection)" filter="url(#horror-blur-medium)"/>
+    <polygon points="260,720 480,720 580,1280 160,1280" fill="url(#street-reflection)" opacity="0.6" filter="url(#horror-blur-heavy)"/>
+    
+    <!-- Puddles with Sharp Reflective Edges -->
+    <g id="puddles" opacity="0.7">
+      <!-- Central Creepy Puddle -->
+      <path d="M 220 950 Q 280 930 380 960 Q 480 990 420 1040 Q 310 1070 240 1020 Z" fill="#030406" stroke="#1f0306" stroke-width="2"/>
+      <path d="M 230 955 Q 285 940 375 965 Q 465 990 410 1030 Q 315 1055 245 1015 Z" fill="url(#red-light-cone)" opacity="0.5" filter="url(#horror-blur-soft)"/>
+      <path d="M 310 970 Q 360 960 400 980 Q 370 1010 320 995 Z" fill="#ff4d5e" opacity="0.3" filter="url(#horror-blur-soft)"/>
+
+      <!-- Foreground Right Puddle -->
+      <path d="M 480 1100 Q 560 1080 620 1120 Q 650 1170 570 1190 Q 500 1200 460 1150 Z" fill="#020203" stroke="#121824" stroke-width="1.5"/>
+      <path d="M 490 1110 Q 555 1095 605 1125 Q 630 1160 565 1175 Q 505 1185 475 1145 Z" fill="#7a000e" opacity="0.4" filter="url(#horror-blur-soft)"/>
+    </g>
+  </g>
+
+  <!-- ================= MIDGROUND: GARBAGE TRUCK ================= -->
+  <!-- The Truck is positioned low-angle, huge, dominating the center-upper framed area -->
+  <g id="garbage-truck">
+
+    <!-- Heavy Shadow Underneath Truck -->
+    <ellipse cx="360" cy="850" rx="300" ry="70" fill="#000000" filter="url(#horror-blur-heavy)" opacity="0.95"/>
+    <polygon points="120,840 600,840 660,900 60,900" fill="#010203" filter="url(#horror-blur-medium)" opacity="0.9"/>
+
+    <!-- Rear Wheels / Undercarriage -->
+    <g id="wheels">
+      <!-- Left Dual Tires -->
+      <rect x="110" y="720" width="75" height="150" rx="20" fill="#05070a" stroke="#000" stroke-width="4"/>
+      <rect x="120" y="730" width="25" height="130" rx="10" fill="#0d131c" opacity="0.6"/>
+      <rect x="175" y="720" width="60" height="145" rx="18" fill="#040507" stroke="#000" stroke-width="4"/>
+      <!-- Right Dual Tires -->
+      <rect x="485" y="720" width="60" height="145" rx="18" fill="#040507" stroke="#000" stroke-width="4"/>
+      <rect x="535" y="720" width="75" height="150" rx="20" fill="#05070a" stroke="#000" stroke-width="4"/>
+      <rect x="575" y="730" width="25" height="130" rx="10" fill="#0d131c" opacity="0.6"/>
+      <!-- Axle & Mudflaps -->
+      <rect x="170" y="780" width="380" height="30" fill="#080a0f"/>
+      <rect x="90" y="790" width="85" height="75" fill="#030406"/>
+      <rect x="545" y="790" width="85" height="75" fill="#030406"/>
+    </g>
+
+    <!-- Main Truck Body Outer Hull (Massive Brutalist Box Silhouette) -->
+    <g id="truck-chassis">
+      <!-- Upper Body Structure -->
+      <path d="M 120 280 L 600 280 L 640 450 L 640 780 L 590 830 L 130 830 L 80 780 L 80 450 Z" fill="url(#truck-metal-base)" stroke="#0a1017" stroke-width="3"/>
+      
+      <!-- Upper Roof Curved Cap -->
+      <path d="M 120 280 Q 360 250 600 280 L 615 340 L 105 340 Z" fill="url(#truck-metal-highlight)"/>
+      <path d="M 105 340 L 615 340 L 625 390 L 95 390 Z" fill="#121822"/>
+
+      <!-- Outer Wall Reinforcement Ribs (Vertical Heavy Bars) -->
+      <path d="M 130 340 L 160 340 L 165 760 L 135 760 Z" fill="#1a2330" stroke="#080c12" stroke-width="2"/>
+      <path d="M 560 340 L 590 340 L 585 760 L 555 760 Z" fill="#161e2b" stroke="#080c12" stroke-width="2"/>
+      
+      <!-- Side Panels (Perspective Depth) -->
+      <path d="M 80 450 L 130 430 L 135 760 L 80 780 Z" fill="#0a0f17"/>
+      <path d="M 640 450 L 590 430 L 585 760 L 640 780 Z" fill="#0f1621"/>
+
+      <!-- Rusty Texture Overlays on Metal -->
+      <path d="M 160 400 Q 200 420 180 480 Q 150 500 160 400 Z" fill="#2b170c" opacity="0.4" filter="url(#horror-blur-soft)"/>
+      <path d="M 540 450 Q 580 500 550 560 Q 520 520 540 450 Z" fill="#241208" opacity="0.5" filter="url(#horror-blur-soft)"/>
+      <path d="M 220 300 L 380 310 L 350 330 L 200 315 Z" fill="#3a1e10" opacity="0.3" filter="url(#horror-blur-soft)"/>
+    </g>
+
+    <!-- Hazard Stripes & Rear Bumper -->
+    <g id="rear-bumper">
+      <!-- Bumper Base -->
+      <rect x="120" y="800" width="480" height="35" fill="#0a0d14" stroke="#000" stroke-width="2"/>
+      
+      <!-- Hazard Tape Pattern (Muted Dirty Yellow/Black) -->
+      <g opacity="0.7" clip-path="url(#bumper-clip)">
+        <clipPath id="bumper-clip">
+          <rect x="125" y="803" width="470" height="29"/>
+        </clipPath>
+        <rect x="100" y="790" width="520" height="50" fill="#141105"/>
+        <path d="M 100 850 L 130 790 L 150 790 L 120 850 Z M 140 850 L 170 790 L 190 790 L 160 850 Z M 180 850 L 210 790 L 230 790 L 200 850 Z M 220 850 L 250 790 L 270 790 L 240 850 Z M 260 850 L 290 790 L 310 790 L 280 850 Z M 300 850 L 330 790 L 350 790 L 320 850 Z M 340 850 L 370 790 L 390 790 L 360 850 Z M 380 850 L 410 790 L 430 790 L 400 850 Z M 420 850 L 450 790 L 470 790 L 440 850 Z M 460 850 L 490 790 L 510 790 L 480 850 Z M 500 850 L 530 790 L 550 790 L 520 850 Z M 540 850 L 570 790 L 590 790 L 560 850 Z" fill="url(#hazard-stripe)"/>
+      </g>
+      <!-- Dirt / Grime on bumper -->
+      <rect x="120" y="800" width="480" height="35" fill="#000000" opacity="0.4"/>
+    </g>
+
+    <!-- THE HOPPER CAVITY (The Dark Void Where Crushing Happens) -->
+    <g id="hopper-cavity">
+      <!-- Deep Inner Cavity Darkness -->
+      <path d="M 160 450 L 560 450 L 540 760 L 180 760 Z" fill="#020305"/>
+      <path d="M 180 470 L 540 470 L 520 740 L 200 740 Z" fill="#000000"/>
+
+      <!-- Internal Side Walls (In Perspective) -->
+      <path d="M 160 450 L 200 470 L 200 740 L 180 760 Z" fill="#0a1017"/>
+      <path d="M 560 450 L 520 470 L 520 740 L 540 760 Z" fill="#121a24"/>
+      
+      <!-- Top Inner Lip Shadow -->
+      <path d="M 160 450 L 560 450 L 520 480 L 200 480 Z" fill="#05070a"/>
+    </g>
+
+    <!-- HYDRAULIC PRESS MECHANISM & COMPACTOR BLADE -->
+    <!-- This is the menacing violent element coming down -->
+    <g id="hydraulic-press">
+      <!-- Heavy Hydraulic Arms (Left & Right) -->
+      <!-- Left Cylinder -->
+      <g id="left-piston">
+        <rect x="185" y="420" width="24" height="160" rx="5" fill="url(#hydraulic-plate)" transform="rotate(12, 185, 420)"/>
+        <rect x="192" y="460" width="10" height="140" fill="#8a9ba8" transform="rotate(12, 185, 420)"/>
+        <!-- Piston Joint -->
+        <circle cx="190" cy="425" r="10" fill="#0a0f14" stroke="#2a3644" stroke-width="3"/>
+      </g>
+
+      <!-- Right Cylinder -->
+      <g id="right-piston">
+        <rect x="510" y="420" width="24" height="160" rx="5" fill="url(#hydraulic-plate)" transform="rotate(-12, 534, 420)"/>
+        <rect x="517" y="460" width="10" height="140" fill="#8a9ba8" transform="rotate(-12, 534, 420)"/>
+        <!-- Piston Joint -->
+        <circle cx="530" cy="425" r="10" fill="#0a0f14" stroke="#2a3644" stroke-width="3"/>
+      </g>
+
+      <!-- Main Compactor Crushing Plate (Angled Downward, Impose Weight) -->
+      <path d="M 170 530 L 550 530 L 530 670 L 190 670 Z" fill="url(#hydraulic-plate)" stroke="#05070a" stroke-width="3"/>
+      
+      <!-- Blade Edge / Teeth (Angular Brutal Metal) -->
+      <path d="M 190 670 L 230 660 L 270 675 L 320 660 L 370 675 L 420 660 L 470 675 L 530 670 L 520 690 L 200 690 Z" fill="#090d12" stroke="#2c3947" stroke-width="1.5"/>
+
+      <!-- Plate Highlights & Scratches -->
+      <line x1="210" y1="550" x2="230" y2="650" stroke="#5a6e82" stroke-width="2" opacity="0.5"/>
+      <line x1="510" y1="540" x2="490" y2="640" stroke="#3b4b5a" stroke-width="2" opacity="0.4"/>
+      <line x1="340" y1="540" x2="350" y2="660" stroke="#687c91" stroke-width="1.5" opacity="0.6"/>
+
+      <!-- Wet Metallic Sheen on Blade Edge -->
+      <path d="M 200 670 L 520 670 L 515 674 L 205 674 Z" fill="#cbe0f5" filter="url(#horror-blur-soft)" opacity="0.7"/>
+    </g>
+
+    <!-- CRUSHED TRASH BAGS & OMINOUS CONTENTS (The Focal Point of Violence/Horror) -->
+    <g id="crushed-trash">
+      <!-- Viscous Dark Fluid Dripping Below Press -->
+      <g id="slime-drips" fill="#050002">
+        <path d="M 220 680 Q 225 740 222 790 Q 218 740 220 680 Z"/>
+        <path d="M 310 675 Q 315 760 312 820 Q 307 760 310 675 Z"/>
+        <path d="M 440 680 Q 446 750 442 805 Q 437 750 440 680 Z"/>
+        <path d="M 490 675 Q 494 720 491 765 Q 487 720 490 675 Z"/>
+      </g>
+
+      <!-- Main Crushed Mass (Deformed Bags Bursting) -->
+      <!-- Bag 1 (Left - Bursting) -->
+      <path d="M 180 730 C 160 700, 210 640, 260 660 C 300 675, 290 730, 270 760 C 240 780, 190 760, 180 730 Z" fill="url(#trash-plastic-1)"/>
+      <path d="M 195 675 C 220 660, 250 670, 265 695 C 250 720, 215 730, 195 675 Z" fill="#3a4859" opacity="0.4" filter="url(#horror-blur-soft)"/>
+      
+      <!-- Bag 2 (Center - Severely Compressed under Blade) -->
+      <path d="M 250 670 C 300 630, 420 630, 470 665 C 500 700, 480 760, 430 770 C 360 780, 280 775, 250 740 C 230 710, 220 680, 250 670 Z" fill="url(#trash-plastic-2)"/>
+      
+      <!-- Bag 3 (Right - Deformed Plastic Wrinkles) -->
+      <path d="M 440 660 C 500 640, 550 680, 540 730 C 530 770, 470 785, 430 760 C 420 720, 410 680, 440 660 Z" fill="url(#trash-plastic-1)"/>
+
+      <!-- Plastic Specular Highlights (Sharp, Wrinkled Look) -->
+      <g id="plastic-highlights" stroke="#7e9bbd" stroke-width="1.5" fill="none" opacity="0.6">
+        <!-- Tension Folds -->
+        <path d="M 230 670 Q 260 700 240 740"/>
+        <path d="M 270 665 Q 320 710 350 760"/>
+        <path d="M 290 680 Q 360 690 410 750"/>
+        <path d="M 450 660 Q 480 700 460 750"/>
+        <path d="M 480 675 Q 520 710 510 750"/>
+        <!-- Sharp Creases -->
+        <path d="M 330 655 L 380 665 L 430 650" stroke="#badaff" stroke-width="2"/>
+        <path d="M 250 730 Q 330 755 420 740" stroke="#526880" stroke-width="2"/>
+      </g>
+
+      <!-- Mysterious Organic / Unsettling Silhouette Protruding (Analog Horror Element) -->
+      <!-- Ambiguous form extending from torn bag -->
+      <path d="M 350 710 Q 365 740 355 770 Q 345 795 350 810 Q 358 815 362 795 Q 375 750 365 710 Z" fill="#080304" stroke="#1f0a0d" stroke-width="1"/>
+      <path d="M 380 720 Q 400 745 405 775 Q 408 790 415 785 Q 412 770 405 740 Q 395 715 380 720 Z" fill="#050203"/>
+    </g>
+
+    <!-- MECHANICAL DETAILS: Cables, Chains & Logos -->
+    <g id="truck-details">
+      <!-- Hydraulic Hoses -->
+      <path d="M 150 420 Q 130 500 165 580" stroke="#080b10" stroke-width="8" fill="none"/>
+      <path d="M 150 420 Q 130 500 165 580" stroke="#1b2430" stroke-width="4" fill="none"/>
+      
+      <path d="M 570 420 Q 590 500 555 580" stroke="#080b10" stroke-width="8" fill="none"/>
+      <path d="M 570 420 Q 590 500 555 580" stroke="#1b2430" stroke-width="4" fill="none"/>
+
+      <!-- Rivets & Bolts along the frame -->
+      <g fill="#3a4b5c" opacity="0.5">
+        <circle cx="145" cy="360" r="3"/>
+        <circle cx="145" cy="380" r="3"/>
+        <circle cx="145" cy="400" r="3"/>
+        <circle cx="145" cy="420" r="3"/>
+        <circle cx="575" cy="360" r="3"/>
+        <circle cx="575" cy="380" r="3"/>
+        <circle cx="575" cy="400" r="3"/>
+        <circle cx="575" cy="420" r="3"/>
+      </g>
+    </g>
+
+  </g> <!-- END GARBAGE TRUCK -->
+
+
+  <!-- ================= LIGHTING, SPARKS & ATMOSPHERE (THE DRAMA) ================= -->
+
+  <!-- FRICTION SPARKS (Bursting from crushing steel & metal contact) -->
+  <g id="sparks-and-friction" filter="url(#spark-glare)">
+    <!-- Central Intense Spark Glow Point -->
+    <circle cx="340" cy="660" r="45" fill="url(#spark-core)" opacity="0.85"/>
+    <circle cx="440" cy="655" r="35" fill="url(#spark-core)" opacity="0.75"/>
+    <circle cx="250" cy="668" r="25" fill="url(#spark-core)" opacity="0.65"/>
+
+    <!-- Individual Flying Sparks (Sharp Lines & Dots) -->
+    <g stroke="#ffffff" stroke-width="1.5" stroke-linecap="round">
+      <line x1="340" y1="660" x2="310" y2="620"/>
+      <line x1="340" y1="660" x2="290" y2="640"/>
+      <line x1="340" y1="660" x2="330" y2="590"/>
+      <line x1="340" y1="660" x2="360" y2="600"/>
+      <line x1="340" y1="660" x2="380" y2="615"/>
+      <line x1="340" y1="660" x2="270" y2="670"/>
+      <line x1="340" y1="660" x2="300" y2="700"/>
+
+      <line x1="440" y1="655" x2="470" y2="600"/>
+      <line x1="440" y1="655" x2="500" y2="625"/>
+      <line x1="440" y1="655" x2="430" y2="585"/>
+      <line x1="440" y1="655" x2="480" y2="680"/>
+      <line x1="440" y1="655" x2="450" y2="710"/>
+
+      <line x1="250" y1="668" x2="210" y2="635"/>
+      <line x1="250" y1="668" x2="220" y2="690"/>
+    </g>
+
+    <!-- Orange/Yellow Particle Dots -->
+    <g fill="#ffcc00">
+      <circle cx="295" cy="625" r="2.5"/>
+      <circle cx="325" cy="585" r="3"/>
+      <circle cx="375" cy="595" r="2"/>
+      <circle cx="485" cy="610" r="3.5"/>
+      <circle cx="515" cy="630" r="2"/>
+      <circle cx="215" cy="640" r="2"/>
+      <circle cx="350" cy="715" r="3"/>
+      <circle cx="435" cy="725" r="2.5"/>
+    </g>
+    <g fill="#ff3300">
+      <circle cx="280" cy="610" r="4"/>
+      <circle cx="390" cy="580" r="3"/>
+      <circle cx="525" cy="605" r="3.5"/>
+      <circle cx="195" cy="620" r="3"/>
+      <circle cx="460" cy="735" r="4"/>
+    </g>
+  </g>
+
+  <!-- RED ROTATING BEACON LIGHT (Top of Truck) -->
+  <g id="red-beacon">
+    <!-- Beacon Base Frame -->
+    <rect x="342" y="240" width="36" height="15" fill="#0a0f14" stroke="#1a2330" stroke-width="2"/>
+    
+    <!-- Red Dome Glass -->
+    <path d="M 345 240 Q 360 215 375 240 Z" fill="#ff001e" stroke="#ffffff" stroke-width="1"/>
+    <path d="M 350 238 Q 360 220 370 238 Z" fill="#ffffff" opacity="0.7" filter="url(#horror-blur-soft)"/>
+
+    <!-- Massive Volumetric Red Aura (Filter Blur) -->
+    <circle cx="360" cy="230" r="140" fill="url(#red-beacon-glow)" filter="url(#glow-intense)" opacity="0.85"/>
+    <circle cx="360" cy="230" r="40" fill="#ffffff" filter="url(#horror-blur-soft)" opacity="0.9"/>
+
+    <!-- Downward Crimson Volumetric Light Cone -->
+    <polygon points="360,230 50,850 670,850" fill="url(#red-light-cone)" opacity="0.5" style="mix-blend-mode: screen;"/>
+    <polygon points="360,230 140,780 580,780" fill="url(#red-light-cone)" opacity="0.4" filter="url(#horror-blur-soft)"/>
+  </g>
+
+  <!-- STEAM, EXHAUST & VOLUMETRIC FOG (Dense Atmosphere) -->
+  <g id="steam-fog" opacity="0.65">
+    <!-- Cold Fog Billowing from Under Vehicle -->
+    <ellipse cx="200" cy="840" rx="160" ry="45" fill="#25354a" filter="url(#horror-blur-heavy)"/>
+    <ellipse cx="520" cy="850" rx="180" ry="50" fill="#1d2c3f" filter="url(#horror-blur-heavy)"/>
+    
+    <!-- Thick Steam Rising from Hydraulic Press (Illuminated by Red Light & Sparks) -->
+    <!-- Warm/Red Steam inside Hopper -->
+    <path d="M 220 720 Q 180 620 250 540 Q 320 480 300 620 Z" fill="#8c0c1b" filter="url(#horror-blur-heavy)" opacity="0.7"/>
+    <path d="M 450 710 Q 520 600 440 520 Q 360 460 400 600 Z" fill="#9e1122" filter="url(#horror-blur-heavy)" opacity="0.6"/>
+    
+    <!-- White Hot Vapor Cloud right at Crushing Point -->
+    <ellipse cx="360" cy="650" rx="110" ry="35" fill="#d9e8f5" filter="url(#horror-blur-medium)" opacity="0.5"/>
+    <ellipse cx="360" cy="640" rx="60" ry="20" fill="#ffffff" filter="url(#horror-blur-soft)" opacity="0.6"/>
+
+    <!-- Exhaust Pipe Smoke (Top Left of Truck) -->
+    <path d="M 130 290 Q 90 220 110 140 Q 140 80 180 50" stroke="#1a2736" stroke-width="35" fill="none" filter="url(#horror-blur-heavy)" opacity="0.6"/>
+    <path d="M 130 290 Q 90 220 110 140" stroke="#4a5e75" stroke-width="15" fill="none" filter="url(#horror-blur-medium)" opacity="0.3"/>
+  </g>
+
+  <!-- ================= FOREGROUND LAYER ================= -->
+  <g id="foreground">
+    <!-- Left Foreground Silhouette: Sidewalk Curb & Trash Can Shadow -->
+    <path d="M -20 1000 L 140 1280 L -20 1280 Z" fill="#010203"/>
+    
+    <!-- Right Foreground Silhouette: Stray Abandoned Trash Bag & Debris framing camera -->
+    <path d="M 580 1280 C 560 1220, 600 1160, 660 1170 C 710 1180, 730 1230, 730 1280 Z" fill="#020305" stroke="#000" stroke-width="2"/>
+    <path d="M 600 1200 C 620 1180, 650 1190, 660 1210 Z" fill="#1c2533" opacity="0.3" filter="url(#horror-blur-soft)"/>
+    
+    <!-- Foreground Asphalt Shadow Overlay -->
+    <rect x="0" y="1150" width="720" height="130" fill="url(#ground-grad)" opacity="0.7"/>
+
+    <!-- Spilled Liquids in Immediate Foreground -->
+    <path d="M 280 1220 Q 360 1200 420 1240 Q 340 1270 280 1220 Z" fill="#000000" opacity="0.9"/>
+    <path d="M 290 1225 Q 360 1210 410 1240 Z" stroke="#66000d" stroke-width="2" fill="none" opacity="0.6" filter="url(#horror-blur-soft)"/>
+  </g>
+
+  <!-- ================= CINEMATIC ANALOG HORROR OVERLAYS ================= -->
+  <!-- Dark Vignette Framing -->
+  <rect id="vignette-overlay" width="720" height="1280" fill="url(#vignette)" style="mix-blend-mode: multiply;"/>
+
+  <!-- Analog VHS Scanlines Overlay -->
+  <rect id="scanline-overlay" width="720" height="1280" fill="url(#scanlines)" pointer-events="none"/>
+
+  <!-- Subtle Film Grain / Color Noise Rim (Simulated via SVG Gradient Border framing) -->
+  <rect x="0" y="0" width="720" height="1280" fill="none" stroke="#120204" stroke-width="12" opacity="0.8"/>
+</svg>

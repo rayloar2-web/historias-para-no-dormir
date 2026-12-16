@@ -1,0 +1,398 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 720 1280" width="100%" height="100%">
+  <defs>
+    <!-- Noise Filter for Analog Horror Grain -->
+    <filter id="horror-grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="4" result="noise" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.15 0" />
+      <feComposite operator="in" in2="SourceGraphic" />
+    </filter>
+
+    <!-- Blur Filters for Atmosphere & Glow -->
+    <filter id="blur-deep" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="40" />
+    </filter>
+    <filter id="blur-medium" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="15" />
+    </filter>
+    <filter id="blur-soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="5" />
+    </filter>
+    <filter id="glow-intense" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="25" result="blur1" />
+      <feGaussianBlur stdDeviation="10" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur1" />
+        <feMergeNode in="blur2" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- Gradients: Cold Background & Ambient -->
+    <radialGradient id="bg-glow" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#1e293b" />
+      <stop offset="40%" stop-color="#0f172a" />
+      <stop offset="80%" stop-color="#040711" />
+      <stop offset="100%" stop-color="#010204" />
+    </radialGradient>
+
+    <linearGradient id="window-light" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.15" />
+      <stop offset="40%" stop-color="#1e3a8a" stop-opacity="0.05" />
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
+    </linearGradient>
+
+    <linearGradient id="wall-texture" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.6" />
+      <stop offset="50%" stop-color="#000000" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.8" />
+    </linearGradient>
+
+    <!-- Gradients: Warm Focal Light (The Jar & Teeth Glow) -->
+    <radialGradient id="jar-amber-glow" cx="50%" cy="55%" r="50%">
+      <stop offset="0%" stop-color="#ffea9f" stop-opacity="1" />
+      <stop offset="25%" stop-color="#d97706" stop-opacity="0.85" />
+      <stop offset="55%" stop-color="#b45309" stop-opacity="0.5" />
+      <stop offset="85%" stop-color="#451a03" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="inner-jar-light" cx="45%" cy="60%" r="40%">
+      <stop offset="0%" stop-color="#fffbeb" />
+      <stop offset="35%" stop-color="#f59e0b" />
+      <stop offset="70%" stop-color="#78350f" />
+      <stop offset="100%" stop-color="#1c1917" />
+    </radialGradient>
+
+    <!-- Glass Gradients -->
+    <linearGradient id="glass-edge" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.4" />
+      <stop offset="15%" stop-color="#ffffff" stop-opacity="0.1" />
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.02" />
+      <stop offset="85%" stop-color="#38bdf8" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.5" />
+    </linearGradient>
+
+    <linearGradient id="glass-specular" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.8" />
+      <stop offset="20%" stop-color="#ffffff" stop-opacity="0.1" />
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Wood Shelf Gradients -->
+    <linearGradient id="wood-top" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0c0a09" />
+      <stop offset="35%" stop-color="#292524" />
+      <stop offset="50%" stop-color="#44403c" />
+      <stop offset="65%" stop-color="#292524" />
+      <stop offset="100%" stop-color="#0c0a09" />
+    </linearGradient>
+
+    <linearGradient id="wood-side" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#292524" />
+      <stop offset="10%" stop-color="#1c1917" />
+      <stop offset="100%" stop-color="#040404" />
+    </linearGradient>
+
+    <!-- Teeth Gradients -->
+    <linearGradient id="tooth-grad-1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="40%" stop-color="#fef3c7" />
+      <stop offset="85%" stop-color="#d97706" />
+      <stop offset="100%" stop-color="#451a03" />
+    </linearGradient>
+
+    <linearGradient id="tooth-grad-2" x1="30%" y1="0%" x2="70%" y2="100%">
+      <stop offset="0%" stop-color="#fffbeb" />
+      <stop offset="50%" stop-color="#fde68a" />
+      <stop offset="80%" stop-color="#b45309" />
+      <stop offset="100%" stop-color="#781d1d" />
+    </linearGradient>
+
+    <linearGradient id="tooth-shadow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0" />
+      <stop offset="100%" stop-color="#1a0400" stop-opacity="0.8" />
+    </linearGradient>
+
+    <!-- Vignette Gradient -->
+    <radialGradient id="vignette" cx="50%" cy="50%" r="50%">
+      <stop offset="60%" stop-color="#000000" stop-opacity="0" />
+      <stop offset="85%" stop-color="#02040a" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.98" />
+    </radialGradient>
+
+    <!-- Reusable Tooth Prototypes -->
+    <g id="molar">
+      <!-- Crown -->
+      <path d="M -12,-10 C -14,-25 14,-25 12,-10 C 15,-5 15,5 10,8 C 5,6 0,8 -2,5 C -5,8 -10,6 -11,8 C -15,5 -15,-5 -12,-10 Z" fill="url(#tooth-grad-1)" />
+      <!-- Roots -->
+      <path d="M -10,7 C -12,18 -15,25 -8,28 C -6,22 -5,15 -2,7 Z" fill="#eab308" opacity="0.9" />
+      <path d="M 2,7 C 4,15 6,24 10,27 C 12,22 10,14 8,7 Z" fill="#d97706" opacity="0.9" />
+      <path d="M -6,7 C -4,15 -2,22 0,29 C 2,22 1,14 2,7 Z" fill="#78350f" />
+      <!-- Occlusal shadows/details -->
+      <path d="M -7,-12 C -3,-8 3,-8 7,-12" stroke="#78350f" stroke-width="1.5" fill="none" opacity="0.6" />
+      <path d="M -2,-15 L -1,-6" stroke="#78350f" stroke-width="1.2" fill="none" opacity="0.5" />
+    </g>
+
+    <g id="incisor">
+      <!-- Crown -->
+      <path d="M -6,-15 C -8,-16 8,-16 6,-15 C 9,-5 7,5 5,10 C 0,9 -3,9 -5,10 C -7,5 -9,-5 -6,-15 Z" fill="url(#tooth-grad-2)" />
+      <!-- Root -->
+      <path d="M -4,9 C -2,20 -1,32 0,35 C 2,32 3,20 4,9 Z" fill="#b45309" />
+    </g>
+  </defs>
+
+  <!-- ==================== LAYER 1: BACKGROUND (Cold Kitchen Night) ==================== -->
+  <rect width="720" height="1280" fill="url(#bg-glow)" />
+
+  <!-- Distant Kitchen Wall Tiles (Faint, decaying) -->
+  <g opacity="0.08" stroke="#334155" stroke-width="1">
+    <path d="M 0,100 L 720,100 M 0,200 L 720,200 M 0,300 L 720,300 M 0,400 L 720,400 M 0,500 L 720,500 M 0,600 L 720,600 M 0,700 L 720,700" />
+    <path d="M 80,0 L 80,700 M 240,0 L 240,700 M 400,0 L 400,700 M 560,0 L 560,700" stroke-dasharray="100, 100" />
+    <path d="M 160,0 L 160,700 M 320,0 L 320,700 M 480,0 L 480,700 M 640,0 L 640,700" stroke-dasharray="0, 100, 100, 0" />
+  </g>
+
+  <!-- Wall Grime & Shadow Overlay -->
+  <rect width="720" height="1280" fill="url(#wall-texture)" />
+
+  <!-- Eerie High Window Silhouette (Top Right) -->
+  <g id="window-silhoute">
+    <!-- Cold Moonlight Shaft -->
+    <polygon points="520,0 680,0 450,900 150,900" fill="url(#window-light)" />
+    
+    <!-- Window Frame in Shadows -->
+    <rect x="520" y="40" width="160" height="220" fill="#030712" rx="5" />
+    <rect x="530" y="50" width="65" height="95" fill="#1e293b" opacity="0.3" />
+    <rect x="605" y="50" width="65" height="95" fill="#1e293b" opacity="0.2" />
+    <rect x="530" y="155" width="65" height="95" fill="#0f172a" opacity="0.4" />
+    <rect x="605" y="155" width="65" height="95" fill="#1e293b" opacity="0.25" />
+    <!-- Window Grime / Crossbars -->
+    <path d="M 520,148 L 680,148 M 600,40 L 600,260" stroke="#020617" stroke-width="6" />
+  </g>
+
+  <!-- Background Shadowy Kitchen Elements (Out of focus background) -->
+  <g id="background-objects" opacity="0.4">
+    <!-- Hanging Rusty Cleaver Silhouette -->
+    <path d="M 120,200 L 125,200 L 125,280 L 155,290 L 155,340 L 110,340 Z" fill="#030712" />
+    <path d="M 120,200 L 125,200 L 125,280 L 155,290 L 155,340 L 110,340 Z" fill="none" stroke="#1e293b" stroke-width="1" />
+    <!-- Distant Cabinet Outline Left -->
+    <rect x="0" y="150" width="90" height="450" fill="#020617" />
+    <line x1="90" y1="150" x2="90" y2="600" stroke="#0f172a" stroke-width="2" />
+  </g>
+
+  <!-- Cold Background Fog/Mist Layers -->
+  <path d="M -50,650 Q 180,550 360,620 T 770,580 L 770,850 L -50,850 Z" fill="#0f172a" opacity="0.4" filter="url(#blur-deep)" />
+  <path d="M -50,500 Q 220,600 450,520 T 770,600 L 770,900 L -50,900 Z" fill="#1e293b" opacity="0.2" filter="url(#blur-deep)" />
+
+  <!-- ==================== LAYER 2: MIDGROUND (Shelf, Light Source, Focal Jar) ==================== -->
+
+  <!-- Deep Backlight Glow behind the Jar -->
+  <circle cx="360" cy="740" r="280" fill="url(#jar-amber-glow)" opacity="0.85" filter="url(#glow-intense)" />
+  <circle cx="360" cy="760" r="140" fill="#f59e0b" opacity="0.3" filter="url(#blur-deep)" />
+
+  <!-- Shadow Cast by Shelf Base -->
+  <polygon points="40,880 680,880 720,1050 0,1050" fill="#01040a" />
+
+  <!-- WOODEN SHELF -->
+  <g id="wooden-shelf">
+    <!-- Shelf Top Surface -->
+    <polygon points="30,830 690,830 720,865 0,865" fill="url(#wood-top)" />
+    <!-- Shelf Edge Highlight (Warm rim from jar, fading at sides) -->
+    <line x1="0" y1="865" x2="720" y2="865" stroke="#78350f" stroke-width="1" />
+    <line x1="220" y1="865" x2="500" y2="865" stroke="#fbbf24" stroke-width="2" filter="url(#blur-soft)" opacity="0.8" />
+    <!-- Shelf Front Lip -->
+    <rect x="0" y="865" width="720" height="25" fill="url(#wood-side)" />
+    <!-- Shelf Bottom Shadow -->
+    <rect x="0" y="890" width="720" height="15" fill="#020408" opacity="0.9" />
+    
+    <!-- Shelf Surface Wood Grain Details -->
+    <path d="M 50,840 C 200,835 400,845 670,838" stroke="#1c1917" stroke-width="1.5" fill="none" opacity="0.7" />
+    <path d="M 20,855 C 250,848 500,860 700,850" stroke="#090807" stroke-width="2" fill="none" opacity="0.8" />
+    <!-- Wood Crack -->
+    <path d="M 480,832 L 520,858 L 540,863" stroke="#000000" stroke-width="2" fill="none" />
+  </g>
+
+  <!-- Shadow of the Jar on the Shelf -->
+  <ellipse cx="365" cy="860" rx="145" ry="12" fill="#000000" opacity="0.95" filter="url(#blur-soft)" />
+
+  <!-- THE GLASS JAR (FOCAL POINT) -->
+  <g id="glass-jar-container">
+    
+    <!-- Jar Interior Warm Base Light -->
+    <rect x="235" y="540" width="250" height="300" rx="40" fill="url(#inner-jar-light)" opacity="0.4" />
+
+    <!-- BACK GLASS WALL & INNER REFRACTION -->
+    <rect x="230" y="530" width="260" height="320" rx="45" fill="#451a03" opacity="0.3" stroke="#78350f" stroke-width="2" />
+    
+    <!-- ==================== THE TEETH (Inside the Jar) ==================== -->
+    <g id="teeth-pile">
+      <!-- Deep Background Teeth Layer (Shadowed/Bloody) -->
+      <g opacity="0.6" filter="url(#blur-soft)">
+        <use href="#molar" x="300" y="780" transform="rotate(45 300 780) scale(1.1)" />
+        <use href="#molar" x="400" y="790" transform="rotate(-30 400 790) scale(1)" />
+        <use href="#incisor" x="350" y="800" transform="rotate(15 350 800) scale(1.2)" />
+        <use href="#incisor" x="270" y="810" transform="rotate(-80 270 810) scale(1.1)" />
+        <use href="#molar" x="430" y="810" transform="rotate(110 430 810) scale(1)" />
+      </g>
+
+      <!-- Liquid / Viscous Decay Layer at Bottom of Jar -->
+      <path d="M 232,790 Q 360,820 488,790 L 488,825 Q 360,860 232,825 Z" fill="#581c87" opacity="0.4" />
+      <path d="M 232,800 Q 360,830 488,800 L 488,825 Q 360,860 232,825 Z" fill="#450a0a" opacity="0.7" />
+
+      <!-- Dense Mid-layer Teeth -->
+      <use href="#molar" x="260" y="815" transform="rotate(12 260 815) scale(1.15)" />
+      <use href="#incisor" x="285" y="790" transform="rotate(-45 285 790) scale(1.1)" />
+      <use href="#molar" x="310" y="820" transform="rotate(-15 310 820) scale(1.3)" />
+      <use href="#incisor" x="330" y="785" transform="rotate(75 330 785) scale(1.05)" />
+      <use href="#molar" x="360" y="825" transform="rotate(160 360 825) scale(1.2)" />
+      <use href="#molar" x="385" y="795" transform="rotate(-85 385 795) scale(1.25)" />
+      <use href="#incisor" x="415" y="810" transform="rotate(35 415 810) scale(1.15)" />
+      <use href="#molar" x="445" y="820" transform="rotate(-120 445 820) scale(1.1)" />
+      <use href="#incisor" x="460" y="790" transform="rotate(20 460 790) scale(1)" />
+
+      <!-- Upper / Crisp Foreground Teeth Layer (High Detail, Direct Light) -->
+      <!-- Scattered Heap Creepy Arrangement -->
+      <use href="#molar" x="275" y="760" transform="rotate(-65 275 760) scale(1.2)" />
+      <use href="#incisor" x="305" y="740" transform="rotate(25 305 740) scale(1.25)" />
+      <use href="#molar" x="340" y="755" transform="rotate(140 340 755) scale(1.3)" />
+      <use href="#molar" x="380" y="745" transform="rotate(-15 380 745) scale(1.2)" />
+      <use href="#incisor" x="410" y="750" transform="rotate(-105 410 750) scale(1.15)" />
+      <use href="#molar" x="440" y="765" transform="rotate(50 440 765) scale(1.2)" />
+
+      <!-- Topmost Floating/Leaning Teeth -->
+      <use href="#incisor" x="325" y="710" transform="rotate(-15 325 710) scale(1.3)" />
+      <use href="#molar" x="355" y="700" transform="rotate(80 355 700) scale(1.35)" />
+      <use href="#incisor" x="390" y="715" transform="rotate(-40 390 715) scale(1.2)" />
+      
+      <!-- Single Disturbing Tooth Standing Upright at Front -->
+      <use href="#molar" x="360" y="775" transform="rotate(5 360 775) scale(1.4)" />
+      <!-- Extra Incisor leaning on front glass -->
+      <use href="#incisor" x="295" y="770" transform="rotate(-170 295 770) scale(1.3)" />
+
+      <!-- Shadow overlay inside jar bottom to ground teeth -->
+      <path d="M 230,810 C 300,850 420,850 490,810 C 490,845 430,855 360,855 C 290,855 230,845 230,810 Z" fill="url(#tooth-shadow)" />
+    </g>
+
+    <!-- FRONT GLASS CONTAINER (Body, Neck, Lip, Reflections) -->
+    <!-- Main Glass Body Fill (Translucent) -->
+    <rect x="230" y="530" width="260" height="320" rx="45" fill="url(#glass-edge)" opacity="0.6" />
+    
+    <!-- Jar Shoulder & Neck -->
+    <path d="M 230,570 C 230,520 280,500 280,500 L 440,500 C 440,500 490,520 490,570 Z" fill="url(#glass-edge)" opacity="0.5" />
+    <rect x="275" y="465" width="170" height="40" rx="8" fill="url(#glass-edge)" opacity="0.7" />
+    <!-- Jar Lip/Rim -->
+    <rect x="265" y="450" width="190" height="20" rx="6" fill="url(#glass-edge)" opacity="0.8" />
+    <ellipse cx="360" cy="450" rx="95" ry="10" fill="#ffffff" opacity="0.2" />
+
+    <!-- OLD CORK STOPPER -->
+    <g id="cork-stopper">
+      <path d="M 278,453 L 285,395 C 285,395 320,385 360,385 C 400,385 435,395 435,395 L 442,453 Z" fill="#44403c" />
+      <path d="M 278,453 L 285,395 C 285,395 320,385 360,385 C 400,385 435,395 435,395 L 442,453 Z" fill="url(#tooth-shadow)" opacity="0.7" />
+      <ellipse cx="360" cy="395" rx="75" ry="10" fill="#78350f" opacity="0.8" />
+      <!-- Cork Texture Grime -->
+      <path d="M 300,410 L 330,415 M 380,405 L 410,412 M 320,435 L 360,438" stroke="#1c1917" stroke-width="3" stroke-linecap="round" opacity="0.6" />
+      <!-- Shadow under stopper lip -->
+      <ellipse cx="360" cy="456" rx="90" ry="8" fill="#000000" opacity="0.8" />
+    </g>
+
+    <!-- Glass Specular Highlights & Reflections (Creates Depth & Realism) -->
+    <!-- Left Curved Highlight -->
+    <path d="M 245,550 Q 240,680 250,810" stroke="#ffffff" stroke-width="8" stroke-linecap="round" fill="none" opacity="0.6" filter="url(#blur-soft)" />
+    <path d="M 245,550 Q 240,680 250,810" stroke="#ffffff" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.9" />
+    <path d="M 256,540 Q 252,650 258,780" stroke="#ffffff" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.4" />
+
+    <!-- Right Rim Shadow & Glow -->
+    <path d="M 475,550 Q 480,680 470,810" stroke="#ffb703" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.6" filter="url(#blur-soft)" />
+    <path d="M 475,550 Q 480,680 470,810" stroke="#ffffff" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.5" />
+
+    <!-- Strong Top-Left Specular Flare -->
+    <path d="M 270,535 Q 330,515 380,520" stroke="#ffffff" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.75" />
+
+    <!-- Glass Bottom Curved Reflection -->
+    <path d="M 260,835 Q 360,865 460,835" stroke="#ffffff" stroke-width="3" fill="none" opacity="0.4" />
+    <path d="M 280,845 Q 360,870 440,845" stroke="#fbbf24" stroke-width="4" fill="none" opacity="0.5" filter="url(#blur-soft)" />
+
+    <!-- Grime / Handprints on Glass Surface -->
+    <g opacity="0.25">
+      <ellipse cx="310" cy="620" rx="15" ry="25" fill="#ffffff" filter="url(#blur-soft)" transform="rotate(-15 310 620)" />
+      <ellipse cx="330" cy="600" rx="10" ry="20" fill="#ffffff" filter="url(#blur-soft)" transform="rotate(-10 330 600)" />
+      <ellipse cx="350" cy="595" rx="9" ry="22" fill="#ffffff" filter="url(#blur-soft)" transform="rotate(-5 350 595)" />
+      <ellipse cx="370" cy="605" rx="8" ry="18" fill="#ffffff" filter="url(#blur-soft)" transform="rotate(5 370 605)" />
+      <!-- Smear mark -->
+      <path d="M 400,660 C 430,680 410,730 440,750" stroke="#ffffff" stroke-width="12" fill="none" filter="url(#blur-medium)" opacity="0.6" />
+    </g>
+
+    <!-- Tag tied to Jar Neck with String (Creepy detail) -->
+    <g id="jar-label">
+      <!-- Twine String -->
+      <path d="M 275,485 Q 230,500 210,540" stroke="#78350f" stroke-width="2.5" fill="none" />
+      <path d="M 275,485 Q 240,510 215,545" stroke="#451a03" stroke-width="1.5" fill="none" />
+      <!-- Label Tag -->
+      <g transform="translate(170, 535) rotate(15)">
+        <polygon points="0,0 45,-10 75,50 30,60" fill="#78350f" opacity="0.9" />
+        <polygon points="2,2 43,-8 71,48 28,58" fill="#d97706" opacity="0.8" />
+        <polygon points="5,5 40,-5 67,45 25,53" fill="#fef3c7" opacity="0.85" />
+        <!-- String Hole -->
+        <circle cx="20" cy="10" r="3" fill="#451a03" />
+        <!-- Unsettling Scribble on Label (No actual text) -->
+        <path d="M 15,25 L 50,15 M 18,33 L 55,22 M 22,42 L 45,35" stroke="#451a03" stroke-width="2" stroke-linecap="round" opacity="0.7" />
+      </g>
+    </g>
+  </g>
+
+  <!-- Floating Dust Particles & Light Motes (Eerie atmosphere) -->
+  <g id="dust-particles">
+    <circle cx="310" cy="680" r="1.5" fill="#ffedd5" opacity="0.8" filter="url(#blur-soft)" />
+    <circle cx="420" cy="620" r="2.5" fill="#fef08a" opacity="0.6" filter="url(#blur-soft)" />
+    <circle cx="350" cy="550" r="1" fill="#ffffff" opacity="0.9" />
+    <circle cx="280" cy="720" r="2" fill="#fde047" opacity="0.5" filter="url(#blur-soft)" />
+    <circle cx="450" cy="710" r="1.8" fill="#ffedd5" opacity="0.7" />
+    <circle cx="380" cy="490" r="1.2" fill="#fef08a" opacity="0.8" />
+    <circle cx="230" cy="640" r="2.2" fill="#f59e0b" opacity="0.4" filter="url(#blur-soft)" />
+    <circle cx="490" cy="650" r="1.5" fill="#fef3c7" opacity="0.6" />
+    <circle cx="330" cy="790" r="2" fill="#ffffff" opacity="0.7" filter="url(#blur-soft)" />
+    <circle cx="395" cy="770" r="1.2" fill="#fde047" opacity="0.9" />
+    <circle cx="260" cy="580" r="2.8" fill="#d97706" opacity="0.3" filter="url(#blur-soft)" />
+    <circle cx="430" cy="530" r="1.7" fill="#ffedd5" opacity="0.8" />
+  </g>
+
+  <!-- Volumetric Light Beam Overlay on Jar (Focal Enhancement) -->
+  <polygon points="360,400 200,850 520,850" fill="url(#jar-amber-glow)" opacity="0.2" filter="url(#blur-deep)" mix-blend-mode="screen" />
+
+  <!-- ==================== LAYER 3: FOREGROUND (Shadows, Vignette, Framing Horror) ==================== -->
+
+  <!-- Top Dark Framing Elements (Ceiling/Hanging Slime/Structure) -->
+  <g id="foreground-top-frame" fill="#010204">
+    <!-- Hanging Peeling Wallpaper / Silhouette from top left -->
+    <path d="M 0,0 L 220,0 C 180,80 150,120 110,190 C 90,140 50,100 0,60 Z" />
+    <!-- Hanging Cable / Chain Right -->
+    <path d="M 580,0 Q 560,150 590,320" stroke="#020408" stroke-width="4" fill="none" />
+    <path d="M 580,0 Q 560,150 590,320" stroke="#0f172a" stroke-width="1" fill="none" opacity="0.5" />
+  </g>
+
+  <!-- Bottom Foreground Occlusion (Out of focus object framing bottom right) -->
+  <g id="foreground-bottom-frame">
+    <!-- Blurry Foreground Shadow Silhouette on Left -->
+    <path d="M 0,1050 Q 120,980 180,1280 L 0,1280 Z" fill="#000000" filter="url(#blur-medium)" opacity="0.85" />
+    <!-- Blurry Foreground Edge Right -->
+    <path d="M 540,1280 Q 600,1020 720,990 L 720,1280 Z" fill="#000000" filter="url(#blur-medium)" opacity="0.9" />
+  </g>
+
+  <!-- Modern Analog Horror Scanlines Overlay -->
+  <g id="scanlines" opacity="0.12" stroke="#000000" stroke-width="1">
+    <line x1="0" y1="4" x2="720" y2="4" stroke-dasharray="720" />
+    <pattern id="scanline-pattern" width="720" height="4" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="2" x2="720" y2="2" stroke="#000000" stroke-width="1.5" />
+    </pattern>
+    <rect width="720" height="1280" fill="url(#scanline-pattern)" />
+  </g>
+
+  <!-- Vignette Layer (Pulls focus directly to the glowing jar of teeth) -->
+  <rect width="720" height="1280" fill="url(#vignette)" style="mix-blend-mode: multiply;" />
+
+  <!-- Final Noise / Grain Texture Overlay -->
+  <rect width="720" height="1280" filter="url(#horror-grain)" opacity="0.7" style="mix-blend-mode: overlay;" />
+
+  <!-- Mysterious Subtle Lens Flare Dot on Glass Rim -->
+  <circle cx="268" cy="452" r="3" fill="#ffffff" opacity="0.9" filter="url(#blur-soft)" />
+  <circle cx="268" cy="452" r="1" fill="#ffffff" />
+</svg>
