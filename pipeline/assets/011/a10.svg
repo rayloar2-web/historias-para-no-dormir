@@ -1,0 +1,50 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="blur-glow">
+      <feGaussianBlur stdDeviation="4" />
+    </filter>
+    <filter id="noise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+    </filter>
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a0e14" />
+      <stop offset="100%" stop-color="#1a202c" />
+    </linearGradient>
+    <radialGradient id="screen-light">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#000" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Fondo: Dormitorio oscuro -->
+  <rect width="720" height="1280" fill="url(#bg-grad)" />
+  <rect width="720" height="1280" filter="url(#noise)" opacity="0.15" />
+
+  <!-- Capa Media: Silueta de la cama y muebles -->
+  <path d="M0 800 L720 800 L720 1280 L0 1280 Z" fill="#0f172a" />
+  <rect x="150" y="750" width="420" height="100" rx="20" fill="#1e293b" />
+
+  <!-- Figura en la cama -->
+  <g id="figure">
+    <ellipse cx="360" cy="720" rx="60" ry="80" fill="#020617" />
+    <circle cx="360" cy="680" r="40" fill="#020617" />
+    <!-- Cabeza girada -->
+    <circle cx="410" cy="680" r="35" fill="#0f172a" stroke="#334155" stroke-width="2" />
+    <circle cx="420" cy="675" r="5" fill="#ef4444" filter="url(#blur-glow)" />
+  </g>
+
+  <!-- Pantalla de Celular (Vigilancia) -->
+  <g id="phone-screen" transform="translate(160, 200)">
+    <rect width="400" height="300" rx="10" fill="#000" stroke="#334155" stroke-width="4" />
+    <rect width="400" height="300" rx="10" fill="url(#screen-light)" />
+    <!-- Interfaz de vigilancia -->
+    <circle cx="360" cy="40" r="10" fill="#ef4444" />
+    <text x="30" y="40" font-family="monospace" fill="#fff" font-size="20">REC 00:14:02</text>
+    <path d="M20 260 L60 260 M40 240 L40 280" stroke="#fff" stroke-width="2" />
+  </g>
+
+  <!-- Niebla y Efectos de Luz -->
+  <rect width="720" height="1280" fill="url(#screen-light)" filter="url(#blur-glow)" opacity="0.3" />
+  <path d="M0 0 L720 0 L720 1280 L0 1280 Z" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1" />
+</svg>

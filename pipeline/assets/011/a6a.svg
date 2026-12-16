@@ -1,0 +1,59 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="eye-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#87CEFA" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="f-blur">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <linearGradient id="fog" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a1a2e" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0f0f1a" stop-opacity="0.8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Fondo: Oscuridad profunda -->
+  <rect width="720" height="1280" fill="#050508"/>
+  
+  <!-- Niebla ambiental -->
+  <rect width="720" height="1280" fill="url(#fog)"/>
+
+  <!-- Estructura del Ojo (Primer plano extremo) -->
+  <g id="eye-container" transform="translate(360, 640)">
+    <!-- Esclerótica con venas sutiles -->
+    <ellipse cx="0" cy="0" rx="320" ry="220" fill="#1a1a1a" stroke="#000" stroke-width="20"/>
+    <ellipse cx="0" cy="0" rx="280" ry="180" fill="#101015"/>
+    
+    <!-- Iris -->
+    <circle cx="0" cy="0" r="140" fill="#0a0a12"/>
+    
+    <!-- Reflejo de pantalla (Celular) -->
+    <rect x="-60" y="-80" width="120" height="160" rx="10" fill="#3498db" filter="url(#f-blur)" opacity="0.7"/>
+    <rect x="-55" y="-75" width="110" height="150" rx="8" fill="#e0f7fa" opacity="0.3"/>
+    
+    <!-- Pupila dilatada -->
+    <circle cx="0" cy="0" r="60" fill="#000"/>
+    
+    <!-- Brillo especular intenso -->
+    <ellipse cx="-40" cy="-40" rx="20" ry="30" fill="#fff" opacity="0.9" transform="rotate(-20 -40 -40)"/>
+  </g>
+
+  <!-- Pestañas (Primer plano) -->
+  <g id="lashes" stroke="#000" stroke-width="4" stroke-linecap="round">
+    <path d="M100 500 Q 200 400 300 450" fill="none"/>
+    <path d="M120 520 Q 220 420 320 470" fill="none"/>
+    <path d="M500 500 Q 400 400 300 450" fill="none"/>
+    <path d="M480 520 Q 380 420 280 470" fill="none"/>
+  </g>
+
+  <!-- Capa de Sombras profundas (Vignette) -->
+  <ellipse cx="360" cy="640" rx="600" ry="800" fill="url(#eye-glow)" opacity="0.4"/>
+  
+  <!-- Textura de ruido analógico sutil -->
+  <filter id="noise">
+    <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/>
+    <feColorMatrix type="saturate" values="0"/>
+  </filter>
+  <rect width="720" height="1280" filter="url(#noise)" opacity="0.05"/>
+</svg>

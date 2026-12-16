@@ -1,0 +1,51 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="bg-grad" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#1a1c24"/>
+      <stop offset="100%" stop-color="#050508"/>
+    </radialGradient>
+    <linearGradient id="metal-shine" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.8"/>
+      <stop offset="50%" stop-color="#4a5568"/>
+      <stop offset="100%" stop-color="#1a202c"/>
+    </linearGradient>
+    <filter id="blur-fog">
+      <feGaussianBlur stdDeviation="15"/>
+    </filter>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Fondo: Oscuridad profunda y niebla -->
+  <rect width="720" height="1280" fill="url(#bg-grad)"/>
+  <rect width="720" height="1280" fill="#2d3748" opacity="0.15" filter="url(#blur-fog)"/>
+
+  <!-- Medio: Silueta de puerta antigua -->
+  <path d="M200 200h320v800h-320z" fill="#0f1115" stroke="#000" stroke-width="2"/>
+  <rect x="210" y="210" width="300" height="780" fill="none" stroke="#1a202c" stroke-width="5"/>
+
+  <!-- Primer plano: Picaporte (mecanismo de terror) -->
+  <g id="door-handle" transform="translate(360, 640) rotate(25)">
+    <!-- Base del picaporte -->
+    <circle cx="0" cy="0" r="40" fill="#2d3748"/>
+    <!-- Cuerpo del picaporte -->
+    <rect x="-10" y="-100" width="20" height="100" rx="10" fill="url(#metal-shine)"/>
+    <!-- Destello frio (Foco de luz) -->
+    <circle cx="0" cy="-90" r="15" fill="#e2e8f0" filter="url(#glow)"/>
+  </g>
+
+  <!-- Capa de sombras profundas y viñeteado -->
+  <radialGradient id="vignette" cx="0.5" cy="0.5" r="0.7">
+    <stop offset="0%" stop-color="transparent"/>
+    <stop offset="100%" stop-color="#000" stop-opacity="0.8"/>
+  </radialGradient>
+  <rect width="720" height="1280" fill="url(#vignette)"/>
+
+  <!-- Acento calido puntual (luz de vigilancia lejana) -->
+  <circle cx="600" cy="100" r="3" fill="#ff4500" filter="url(#glow)"/>
+</svg>

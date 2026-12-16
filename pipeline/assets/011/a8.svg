@@ -1,0 +1,53 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGradient" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a0c10"/>
+      <stop offset="100%" stop-color="#1a1d24"/>
+    </linearGradient>
+    <radialGradient id="lightSource" cx="0.5" cy="0.2" r="0.5">
+      <stop offset="0%" stop-color="#fdf4dc" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blurFilter">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <filter id="noiseFilter">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.15"/>
+      </feComponentTransfer>
+    </filter>
+  </defs>
+
+  <!-- Fondo / Paredes -->
+  <rect width="720" height="1280" fill="url(#bgGradient)"/>
+  <path d="M0 0 L250 400 L250 1280 L0 1280 Z" fill="#15181f"/>
+  <path d="M720 0 L470 400 L470 1280 L720 1280 Z" fill="#15181f"/>
+  
+  <!-- Pasillo central (Fondo) -->
+  <rect x="250" y="400" width="220" height="880" fill="#0d0f14"/>
+  
+  <!-- Luz del fondo -->
+  <ellipse cx="360" cy="420" rx="80" ry="30" fill="#fdf4dc" filter="url(#blurFilter)"/>
+  <rect x="330" y="420" width="60" height="200" fill="url(#lightSource)"/>
+
+  <!-- Piso brillante -->
+  <polygon points="250,400 470,400 720,1280 0,1280" fill="#1a1d24" opacity="0.8"/>
+  <rect x="0" y="800" width="720" height="480" fill="url(#lightSource)" opacity="0.2"/>
+
+  <!-- Capa de niebla/atmosfera -->
+  <rect width="720" height="1280" fill="white" filter="url(#noiseFilter)"/>
+
+  <!-- Vignette/Sombras profundas -->
+  <rect width="720" height="1280" fill="url(#radialGradient)"/>
+  <radialGradient id="radialGradient">
+    <stop offset="0%" stop-color="transparent"/>
+    <stop offset="100%" stop-color="#000000" stop-opacity="0.9"/>
+  </radialGradient>
+
+  <!-- Interfaz de vigilancia (UI sutil) -->
+  <text x="30" y="60" font-family="monospace" fill="#ffffff" opacity="0.4" font-size="20">REC [●]</text>
+  <text x="30" y="90" font-family="monospace" fill="#ffffff" opacity="0.4" font-size="20">CORR-04: SEC-B</text>
+  <line x1="20" y1="1200" x2="700" y2="1200" stroke="#ffffff" stroke-width="2" opacity="0.2"/>
+</svg>

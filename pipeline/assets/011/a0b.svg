@@ -1,0 +1,55 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="grad-vignette" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#05080a" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.9"/>
+    </radialGradient>
+    <linearGradient id="grad-screen-light" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2a4a6e" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#0a121d" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="blur-fog">
+      <feGaussianBlur stdDeviation="15"/>
+    </filter>
+    <filter id="noise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" result="noise"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.1 0"/>
+    </filter>
+  </defs>
+
+  <rect width="720" height="1280" fill="#020406"/>
+
+  <g id="background-hallway">
+    <rect width="720" height="1280" fill="#0a0e14"/>
+    <rect x="200" y="0" width="320" height="1280" fill="#151a22"/>
+    <path d="M200 0 L0 300 L0 1280 L200 1280 Z" fill="#0d1117"/>
+    <path d="M520 0 L720 300 L720 1280 L520 1280 Z" fill="#0d1117"/>
+    <rect x="280" y="400" width="160" height="200" fill="#05070a" filter="url(#blur-fog)"/>
+    <circle cx="360" cy="500" r="40" fill="#1a2b40" filter="url(#blur-fog)"/>
+    <rect x="355" y="450" width="10" height="150" fill="#000" rx="5"/>
+  </g>
+
+  <g id="phone-screen" transform="translate(160, 450)">
+    <rect width="400" height="700" rx="30" fill="#000" stroke="#333" stroke-width="4"/>
+    <rect x="20" y="20" width="360" height="660" rx="20" fill="#0f1520"/>
+    <rect x="20" y="20" width="360" height="660" rx="20" fill="url(#grad-screen-light)"/>
+    
+    <g id="security-feed">
+      <rect x="60" y="100" width="280" height="200" fill="#1b2a3a" opacity="0.5"/>
+      <path d="M180 150 L220 150 L210 300 L190 300 Z" fill="#050a12" opacity="0.8"/>
+      <ellipse cx="200" cy="130" rx="15" ry="20" fill="#050a12"/>
+      <rect x="180" y="280" width="40" height="20" fill="#4a6a8e" opacity="0.3"/>
+    </g>
+    
+    <text x="50" y="60" font-family="monospace" fill="#5588cc" font-size="20">REC 00:42:19</text>
+  </g>
+
+  <g id="foreground-girl">
+    <path d="M0 800 C100 700, 300 700, 400 800 L400 1280 L0 1280 Z" fill="#05070a"/>
+    <path d="M200 1000 C250 900, 450 900, 500 1000" stroke="#2a4a6e" stroke-width="2" fill="none" opacity="0.6"/>
+    <circle cx="360" cy="850" r="150" fill="url(#grad-screen-light)" opacity="0.3" filter="url(#blur-fog)"/>
+  </g>
+
+  <rect width="720" height="1280" fill="url(#grad-vignette)"/>
+  <rect width="720" height="1280" filter="url(#noise)" opacity="0.2"/>
+</svg>

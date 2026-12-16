@@ -1,0 +1,55 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#05080f"/>
+      <stop offset="100%" stop-color="#1a202c"/>
+    </linearGradient>
+    <radialGradient id="screenGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#1e3a8a" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blurFog">
+      <feGaussianBlur stdDeviation="15"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo -->
+  <rect width="720" height="1280" fill="url(#bgGrad)"/>
+  <rect width="720" height="1280" fill="#000" opacity="0.3"/>
+
+  <!-- Puerta al fondo (Silueta) -->
+  <rect x="280" y="400" width="160" height="300" fill="#0c1017" rx="10"/>
+  <rect x="355" y="550" width="10" height="20" fill="#2d3748" rx="5"/>
+  <rect x="280" y="400" width="160" height="300" fill="url(#bgGrad)" opacity="0.2"/>
+
+  <!-- Niebla -->
+  <ellipse cx="360" cy="800" rx="400" ry="200" fill="#2d3748" filter="url(#blurFog)" opacity="0.15"/>
+
+  <!-- Cama y Chica (Primer Plano) -->
+  <path d="M0 1280 L720 1280 L650 850 L70 850 Z" fill="#111827"/>
+  
+  <!-- Silueta Chica -->
+  <path d="M150 950 Q300 800 450 950 L400 1100 L200 1100 Z" fill="#0f172a"/>
+  
+  <!-- Celular y Luz -->
+  <rect x="320" y="900" width="80" height="140" rx="10" fill="#000" stroke="#3b82f6" stroke-width="2"/>
+  <rect x="330" y="910" width="60" height="120" fill="#1e293b"/>
+  
+  <!-- Luz de pantalla (Foco principal) -->
+  <circle cx="360" cy="970" r="250" fill="url(#screenGlow)" opacity="0.4"/>
+  
+  <!-- Detalle pantalla (Analog horror) -->
+  <rect x="335" y="920" width="50" height="100" fill="#000"/>
+  <rect x="345" y="930" width="30" height="20" fill="#3b82f6" opacity="0.6"/>
+  <circle cx="360" cy="940" r="5" fill="#ef4444"/>
+
+  <!-- Sombras Profundas -->
+  <rect width="720" height="1280" fill="url(#bgGrad)" opacity="0.4" style="mix-blend-mode: multiply;"/>
+  
+  <!-- Ruido/Textura de vigilancia -->
+  <filter id="noise">
+    <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/>
+    <feColorMatrix type="saturate" values="0"/>
+  </filter>
+  <rect width="720" height="1280" filter="url(#noise)" opacity="0.05"/>
+</svg>

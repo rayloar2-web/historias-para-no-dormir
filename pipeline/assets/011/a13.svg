@@ -1,0 +1,54 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="grad-foco" cx="50%" cy="40%" r="50%">
+      <stop offset="0%" stop-color="#334455" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#05080a" stop-opacity="1"/>
+    </radialGradient>
+    <linearGradient id="grad-puerta" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffaa00" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#442200" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="blur-niebla">
+      <feGaussianBlur stdDeviation="15"/>
+    </filter>
+    <filter id="glow-cel">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+    <pattern id="grain" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="1" height="1" fill="#ffffff" fill-opacity="0.05"/>
+    </pattern>
+  </defs>
+
+  <!-- Fondo: Paredes y Pasillo -->
+  <rect width="720" height="1280" fill="#0a0c10"/>
+  <rect width="720" height="1280" fill="url(#grad-foco)"/>
+  
+  <!-- Perspectiva Pasillo -->
+  <path d="M0 0 L280 400 L280 1280 L0 1280 Z" fill="#151a20"/>
+  <path d="M720 0 L440 400 L440 1280 L720 1280 Z" fill="#151a20"/>
+  <rect x="280" y="400" width="160" height="200" fill="#222830"/>
+  
+  <!-- Puerta al fondo -->
+  <rect x="310" y="420" width="100" height="160" fill="#000"/>
+  <rect x="310" y="420" width="100" height="160" fill="url(#grad-puerta)" opacity="0.6"/>
+  
+  <!-- Silueta tenue -->
+  <ellipse cx="360" cy="480" rx="20" ry="40" fill="#1a1e24" filter="url(#blur-niebla)"/>
+  
+  <!-- Niebla -->
+  <rect width="720" height="1280" fill="#778899" opacity="0.1" filter="url(#blur-niebla)"/>
+  
+  <!-- Celular en el suelo -->
+  <g transform="translate(300, 900) rotate(-10)">
+    <rect width="120" height="200" rx="10" fill="#000" stroke="#333" stroke-width="2"/>
+    <rect x="10" y="20" width="100" height="160" fill="#1a2530"/>
+    <circle cx="60" cy="100" r="15" fill="#fff" opacity="0.8" filter="url(#glow-cel)"/>
+    <path d="M30 140 L90 140 M30 150 L80 150" stroke="#556677" stroke-width="2"/>
+  </g>
+  
+  <!-- Textura de ruido -->
+  <rect width="720" height="1280" fill="url(#grain)"/>
+  
+  <!-- Sombra profunda primer plano -->
+  <path d="M0 1280 L360 800 L720 1280 Z" fill="#000" opacity="0.4"/>
+</svg>

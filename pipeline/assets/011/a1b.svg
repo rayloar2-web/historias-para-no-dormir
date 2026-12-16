@@ -1,0 +1,55 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="moonlight" cx="0.2" cy="0.2" r="0.8">
+      <stop offset="0%" stop-color="#a0b4d4" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#050810" stop-opacity="1"/>
+    </radialGradient>
+    <filter id="blurFog">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2"/>
+    </filter>
+    <linearGradient id="doorShadow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0a0a12"/>
+      <stop offset="100%" stop-color="#1a1a2e"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Fondo: Pasillo oscuro -->
+  <rect width="720" height="1280" fill="url(#moonlight)"/>
+  
+  <!-- Niebla ambiental -->
+  <rect width="720" height="1280" fill="#2c3e50" opacity="0.15" filter="url(#blurFog)"/>
+
+  <!-- Puerta (Medio plano) -->
+  <rect id="doorframe" x="350" y="200" width="300" height="800" fill="url(#doorShadow)" rx="10"/>
+  
+  <!-- Hermana en la puerta -->
+  <g id="sister_watching">
+    <path d="M400 300 Q450 280 500 300 L500 600 Q450 620 400 600 Z" fill="#1e2a38"/>
+    <circle cx="450" cy="320" r="25" fill="#2c3e50"/>
+    <path d="M420 400 L440 450 L460 400" stroke="#5d6d7e" stroke-width="4" fill="none"/>
+  </g>
+
+  <!-- Chica en camisón (Primer plano) -->
+  <g id="sleepwalker">
+    <path d="M150 500 Q200 480 250 500 L250 1100 L150 1100 Z" fill="#d1d8e0"/>
+    <circle cx="200" cy="480" r="30" fill="#a4b0be"/>
+    <!-- Ojos cerrados -->
+    <line x1="185" y1="480" x2="215" y2="480" stroke="#2f3542" stroke-width="2"/>
+  </g>
+
+  <!-- Luz de luna entrando por ventana (Foco) -->
+  <polygon points="0,0 300,0 150,1280 0,1280" fill="white" opacity="0.05">
+    <animate attributeName="opacity" values="0.05;0.08;0.05" dur="4s" repeatCount="indefinite"/>
+  </polygon>
+
+  <!-- Acento cálido puntual (Luz de pasillo lejana) -->
+  <circle cx="600" cy="100" r="10" fill="#ff9f43" filter="url(#glow)">
+    <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Sombra proyectada -->
+  <ellipse cx="200" cy="1200" rx="60" ry="20" fill="black" opacity="0.4"/>
+</svg>

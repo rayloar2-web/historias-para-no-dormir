@@ -1,0 +1,56 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="blur-fog">
+      <feGaussianBlur stdDeviation="8" />
+    </filter>
+    <radialGradient id="grad-light" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#fff5e6" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#000" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="wall-gradient" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a1f2e" />
+      <stop offset="100%" stop-color="#0a0c12" />
+    </linearGradient>
+  </defs>
+
+  <!-- Fondo: Paredes y sombras -->
+  <rect width="720" height="1280" fill="url(#wall-gradient)" />
+  <rect x="0" y="0" width="720" height="1280" fill="black" fill-opacity="0.3" />
+
+  <!-- Puerta cerrada (Foco de vigilancia) -->
+  <rect id="door" x="260" y="200" width="200" height="400" rx="10" fill="#050505" stroke="#222" stroke-width="4" />
+  <circle id="doorknob" cx="430" cy="400" r="8" fill="#333" />
+  <rect x="250" y="190" width="220" height="420" fill="none" stroke="#000" stroke-width="20" filter="url(#blur-fog)" opacity="0.5" />
+
+  <!-- Cama deshecha (Medio plano) -->
+  <path id="bed" d="M100 800 L620 800 L650 1100 L70 1100 Z" fill="#1e2530" />
+  <path id="blanket-floor" d="M150 1050 Q300 1200 450 1080 L400 1250 L100 1200 Z" fill="#2a3340" />
+  
+  <!-- Zapatillas -->
+  <ellipse cx="200" cy="1150" rx="30" ry="20" fill="#111" />
+  <ellipse cx="250" cy="1160" rx="30" ry="20" fill="#111" />
+
+  <!-- Chica (Primer plano - Silueta tensa) -->
+  <g id="girl">
+    <circle cx="360" cy="850" r="40" fill="#0f1218" />
+    <path d="M320 880 L400 880 L390 1000 L330 1000 Z" fill="#1a1f2e" />
+    <!-- Ojos alerta (Acento cálido tenue) -->
+    <circle cx="345" cy="845" r="3" fill="#ffb347" />
+    <circle cx="375" cy="845" r="3" fill="#ffb347" />
+  </g>
+
+  <!-- Atmósfera: Niebla y vigilancia -->
+  <rect width="720" height="1280" fill="url(#grad-light)" opacity="0.4" />
+  <path d="M0 0 L720 0 L720 1280 L0 1280 Z" fill="url(#grad-light)" filter="url(#blur-fog)" />
+  
+  <!-- Grano/Textura de vigilancia -->
+  <rect width="720" height="1280" fill="url(#noise)" opacity="0.05" />
+  <defs>
+    <pattern id="noise" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="1" height="1" fill="#fff" fill-opacity="0.2" />
+    </pattern>
+  </defs>
+
+  <!-- Sombra proyectada de la chica hacia la puerta -->
+  <path d="M360 1000 L320 1200 L400 1200 Z" fill="black" opacity="0.6" />
+</svg>

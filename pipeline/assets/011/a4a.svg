@@ -1,0 +1,52 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="grad-vignette" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#05080a" stop-opacity="0" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.9" />
+    </radialGradient>
+    <linearGradient id="grad-cold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a192f" />
+      <stop offset="100%" stop-color="#020508" />
+    </linearGradient>
+    <filter id="blur-fog">
+      <feGaussianBlur stdDeviation="15" />
+    </filter>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Fondo: Habitación oscura -->
+  <rect width="720" height="1280" fill="url(#grad-cold)" />
+  <rect width="720" height="1280" fill="url(#grad-vignette)" />
+
+  <!-- Niebla ambiental -->
+  <path d="M0 800 Q 360 700 720 800 L 720 1280 L 0 1280 Z" fill="#1a2a3a" opacity="0.4" filter="url(#blur-fog)" />
+
+  <!-- Cama y sábanas (Capas medias) -->
+  <path d="M50 1100 Q 360 950 670 1100 L 700 1280 L 20 1280 Z" fill="#1e293b" />
+  <path d="M100 1150 Q 360 1050 620 1150 Q 360 1200 100 1150" fill="#2d3748" />
+
+  <!-- Chica (Silueta detallada) -->
+  <g id="girl">
+    <ellipse cx="360" cy="850" rx="60" ry="80" fill="#1a202c" />
+    <path d="M300 800 Q 360 750 420 800 L 400 950 L 320 950 Z" fill="#2d3748" />
+    <!-- Ojos muy abiertos -->
+    <circle cx="340" cy="840" r="8" fill="#e2e8f0" />
+    <circle cx="380" cy="840" r="8" fill="#e2e8f0" />
+    <circle cx="340" cy="840" r="3" fill="#000" />
+    <circle cx="380" cy="840" r="3" fill="#000" />
+  </g>
+
+  <!-- Celular (Foco principal) -->
+  <g id="phone" filter="url(#glow)">
+    <rect x="280" y="900" width="160" height="280" rx="10" fill="#0ea5e9" opacity="0.8" />
+    <rect x="295" y="920" width="130" height="240" fill="#000" />
+    <!-- Luz del celular reflejada en cara -->
+    <path d="M300 850 Q 360 880 420 850 L 360 900 Z" fill="#bae6fd" opacity="0.3" />
+  </g>
+
+  <!-- Sombras profundas y texturas -->
+  <rect width="720" height="1280" fill="url(#grad-vignette)" opacity="0.6" />
+</svg>

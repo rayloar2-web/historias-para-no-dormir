@@ -1,0 +1,57 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="wallGradient" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c3e50" />
+      <stop offset="100%" stop-color="#1a252f" />
+    </linearGradient>
+    <radialGradient id="lightFocus" cx="0.8" cy="0.2" r="0.5">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+    <filter id="blurFog">
+      <feGaussianBlur stdDeviation="5" />
+    </filter>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur" />
+      <feMerge>
+        <feMergeNode in="coloredBlur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Fondo: Pasillo profundo -->
+  <rect width="720" height="1280" fill="url(#wallGradient)" />
+  <path d="M200 0 L520 200 L520 1080 L200 1280 Z" fill="#16212b" />
+  <rect x="0" y="0" width="720" height="1280" fill="url(#lightFocus)" />
+
+  <!-- Niebla/Ambiente -->
+  <rect width="720" height="1280" fill="#34495e" opacity="0.2" filter="url(#blurFog)" />
+
+  <!-- Escalera de mano (Silueta oscura) -->
+  <g id="ladder" transform="translate(150, 400)">
+    <rect x="0" y="0" width="20" height="800" fill="#0d1117" />
+    <rect x="100" y="0" width="20" height="800" fill="#0d1117" />
+    <rect x="0" y="200" width="120" height="15" fill="#0d1117" />
+    <rect x="0" y="400" width="120" height="15" fill="#0d1117" />
+  </g>
+
+  <!-- Chica joven (Silueta detallada) -->
+  <g id="girl" transform="translate(180, 250)">
+    <ellipse cx="60" cy="50" rx="30" ry="35" fill="#2c3e50" /> <!-- Cabeza -->
+    <rect x="40" y="85" width="40" height="150" fill="#2c3e50" /> <!-- Cuerpo -->
+    <path d="M70 100 L120 150" stroke="#2c3e50" stroke-width="15" stroke-linecap="round" /> <!-- Brazo levantado -->
+  </g>
+
+  <!-- Foco: Cámara Blanca -->
+  <g id="camera" filter="url(#glow)">
+    <rect x="280" y="240" width="40" height="30" rx="5" fill="#ecf0f1" />
+    <circle cx="300" cy="255" r="8" fill="#34495e" />
+    <!-- Luz cálida puntual de la cámara -->
+    <circle cx="300" cy="255" r="3" fill="#e74c3c" />
+  </g>
+
+  <!-- Sombras profundas (Primer plano) -->
+  <rect x="0" y="1000" width="720" height="280" fill="#000" opacity="0.6" />
+  <path d="M0 1280 L720 1280 L720 800 Q360 1000 0 800 Z" fill="#000" opacity="0.3" />
+</svg>
