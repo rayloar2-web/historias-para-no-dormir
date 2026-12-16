@@ -1,21 +1,21 @@
 {
  "score": 6,
- "ok": true,
+ "ok": false,
  "issues": [
   {
-   "t": "00:00",
+   "t": "00:07",
    "type": "escena_estatica",
-   "severity": "baja",
-   "detail": "Inicio estático con marco blanco previo al texto.",
-   "fix": "Agregar zoom de entrada inicial."
+   "severity": "media",
+   "detail": "Planos visuales con poca animación y movimiento de cámara.",
+   "fix": "Agregar zooms o desplazamientos de cámara sutiles."
   },
   {
-   "t": "00:35",
-   "type": "animacion_robotica",
-   "severity": "media",
-   "detail": "Plano del contenedor con poca dinámica visual.",
-   "fix": "Aplicar leve balanceo o movimiento de cámara."
+   "t": "00:43",
+   "type": "ritmo",
+   "severity": "baja",
+   "detail": "Pausa en el clímax ligeramente extendida.",
+   "fix": "Recortar medio segundo antes de la llamada a la puerta."
   }
  ],
- "summary": "Buen ritmo narrativo y excelente sincronización de audio. Se sugiere dinamizar planos fijos."
+ "summary": "Buena sincronización de audio y texto con narrativa envolvente. Requiere mayor dinamismo visual para maximizar la retención."
 }
