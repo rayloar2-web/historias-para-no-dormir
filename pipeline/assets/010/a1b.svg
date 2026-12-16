@@ -1,0 +1,350 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="100%" height="100%">
+  <defs>
+    <!-- Filters for Atmosphere and Analog Horror -->
+    <filter id="f-grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="4" result="noise" />
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.13 0" />
+      <feBlend mode="overlay" in2="SourceGraphic" />
+    </filter>
+
+    <filter id="f-soft-blur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="12" />
+    </filter>
+
+    <filter id="f-deep-blur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="35" />
+    </filter>
+
+    <filter id="f-shadow-blur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" />
+    </filter>
+
+    <filter id="f-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feColorMatrix type="matrix" values="1 0 0 0 0.2  0 1 0 0 0.5  0 0 1 0 0.4  0 0 0 0.8 0" result="col" />
+      <feMerge>
+        <feMergeNode in="col" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- Gradients -->
+    <!-- Dark Cold Background Gradient -->
+    <radialGradient id="g-bg" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#14212b" />
+      <stop offset="50%" stop-color="#091017" />
+      <stop offset="100%" stop-color="#020406" />
+    </radialGradient>
+
+    <!-- Cold Atmospheric Beam -->
+    <linearGradient id="g-light-beam" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5a7e93" stop-opacity="0.25" />
+      <stop offset="40%" stop-color="#2a4555" stop-opacity="0.1" />
+      <stop offset="100%" stop-color="#050a0f" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Warm Accent Spot (Eerie Distant Flashlight/Flicker) -->
+    <radialGradient id="g-warm-accent" cx="75%" cy="25%" r="35%">
+      <stop offset="0%" stop-color="#d97736" stop-opacity="0.2" />
+      <stop offset="50%" stop-color="#8a3e14" stop-opacity="0.05" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Hand Skin Gradients (Cold, Pale, Sickly) -->
+    <linearGradient id="g-skin-base" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#8ba1b0" />
+      <stop offset="35%" stop-color="#576d7c" />
+      <stop offset="70%" stop-color="#2d3d49" />
+      <stop offset="100%" stop-color="#131d24" />
+    </linearGradient>
+
+    <linearGradient id="g-skin-highlight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c1d5e0" stop-opacity="0.6" />
+      <stop offset="50%" stop-color="#738c9c" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#2a3842" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- 1000 Peso Banknote Gradients (Desaturated Eerie Green) -->
+    <linearGradient id="g-bill-base" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2d5e43" />
+      <stop offset="40%" stop-color="#1b422e" />
+      <stop offset="80%" stop-color="#0d261a" />
+      <stop offset="100%" stop-color="#05120c" />
+    </linearGradient>
+
+    <linearGradient id="g-bill-pattern" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#4ea375" stop-opacity="0.4" />
+      <stop offset="50%" stop-color="#245439" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#0a1d13" stop-opacity="0.5" />
+    </linearGradient>
+
+    <!-- Shadow Cast Gradient -->
+    <radialGradient id="g-rat-shadow" cx="40%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#020305" stop-opacity="0.95" />
+      <stop offset="70%" stop-color="#060a0e" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#0c141c" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Vignette -->
+    <radialGradient id="g-vignette" cx="50%" cy="50%" r="50%">
+      <stop offset="60%" stop-color="#000000" stop-opacity="0" />
+      <stop offset="90%" stop-color="#020508" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.95" />
+    </radialGradient>
+
+    <!-- Patterns -->
+    <!-- Banknote Guilloche / Fine Fine Security Lines -->
+    <pattern id="p-guilloche" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 0 20 Q 10 0, 20 20 T 40 20" fill="none" stroke="#66c292" stroke-width="0.5" stroke-opacity="0.2" />
+      <path d="M 0 10 Q 10 30, 20 10 T 40 10" fill="none" stroke="#377a56" stroke-width="0.5" stroke-opacity="0.25" />
+      <circle cx="20" cy="20" r="8" fill="none" stroke="#52b380" stroke-width="0.4" stroke-opacity="0.2" />
+    </pattern>
+
+    <!-- Scanline Pattern for Analog Horror Effect -->
+    <pattern id="p-scanlines" width="720" height="6" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="720" y2="0" stroke="#000000" stroke-width="1.5" stroke-opacity="0.35" />
+    </pattern>
+  </defs>
+
+  <!-- ==================== LAYER 1: BACKGROUND (FONDO) ==================== -->
+  <g id="layer-background">
+    <!-- Solid Dark Base -->
+    <rect width="720" height="1280" fill="#020406" />
+    <!-- Cold Radial Background -->
+    <rect width="720" height="1280" fill="url(#g-bg)" />
+
+    <!-- Out-of-focus Horror Background Geometry (Decayed Wall / Distant Shadows) -->
+    <path d="M -50 -50 L 280 -50 L 220 1330 L -50 1330 Z" fill="#060c12" opacity="0.7" />
+    <path d="M 500 -50 L 770 -50 L 770 1330 L 420 1330 Z" fill="#04080d" opacity="0.8" />
+    <!-- Distant sinister vertical elements -->
+    <rect x="120" y="0" width="15" height="900" fill="#010305" opacity="0.6" filter="url(#f-soft-blur)" />
+    <rect x="580" y="0" width="35" height="1000" fill="#010305" opacity="0.8" filter="url(#f-soft-blur)" />
+    <rect x="640" y="0" width="8" height="800" fill="#081017" opacity="0.4" filter="url(#f-soft-blur)" />
+
+    <!-- Subtle Warm Ambient Glow in Far Corner (Creepy Contrast) -->
+    <rect width="720" height="1280" fill="url(#g-warm-accent)" />
+
+    <!-- Deep Background Fog/Mist -->
+    <ellipse cx="360" cy="450" rx="450" ry="250" fill="#1b2e3c" opacity="0.12" filter="url(#f-deep-blur)" />
+    <ellipse cx="200" cy="700" rx="300" ry="180" fill="#0f1d27" opacity="0.2" filter="url(#f-deep-blur)" />
+  </g>
+
+  <!-- ==================== LAYER 2: MIDGROUND LIGHT & FOG (MEDIO) ==================== -->
+  <g id="layer-midground-environment">
+    <!-- Volumetric Light Beams (Cold Eerie Spotlight from Top Left) -->
+    <polygon points="-50,-50 350,-50 770,1100 200,1330" fill="url(#g-light-beam)" />
+    <polygon points="100,-50 250,-50 650,900 350,1100" fill="url(#g-light-beam)" opacity="0.6" />
+
+    <!-- Atmospheric Dust / Cold Fog Strands -->
+    <path d="M -50 400 Q 200 350 450 480 T 770 420 L 770 580 Q 500 500 200 620 L -50 500 Z" fill="#3a5666" opacity="0.06" filter="url(#f-soft-blur)" />
+    <path d="M 100 200 Q 400 300 770 150 L 770 280 Q 350 400 100 310 Z" fill="#4c6e82" opacity="0.05" filter="url(#f-soft-blur)" />
+  </g>
+
+  <!-- ==================== LAYER 3: FOREGROUND HAND & ARM (PRIMER PLANO) ==================== -->
+  <!-- Hand coming from bottom-left in extreme close-up, palm open holding the note -->
+  <g id="layer-hand">
+    <!-- Drop Shadow of the Hand itself into the background depth -->
+    <path d="M -80 1330 C -20 1050 80 880 180 760 C 230 700 300 660 380 670 C 470 680 540 750 570 840 C 600 930 580 1080 540 1330 Z" fill="#010204" opacity="0.85" filter="url(#f-deep-blur)" />
+
+    <!-- Arm Base / Wrist Structure -->
+    <path d="M -60 1330 C -10 1080 60 920 150 810 C 190 760 240 720 290 700 C 280 770 260 880 230 990 C 190 1120 130 1260 100 1330 Z" fill="url(#g-skin-base)" />
+
+    <!-- Main Palm & Flesh Volume -->
+    <!-- Base Palm Contour -->
+    <path d="M 130 830 C 170 740 230 670 320 650 C 420 630 510 680 570 760 C 620 830 640 920 610 1020 C 570 1150 490 1280 440 1330 L 70 1330 C 120 1200 100 950 130 830 Z" fill="url(#g-skin-base)" />
+
+    <!-- Skin Highlights (Cold volumetric sheen on thumb muscle and outer edge of palm) -->
+    <!-- Thenar Eminence (Thumb Muscle) Highlight -->
+    <path d="M 160 830 C 190 750 250 700 320 680 C 370 670 410 700 410 760 C 400 840 330 920 250 950 C 180 975 140 910 160 830 Z" fill="url(#g-skin-highlight)" opacity="0.7" />
+
+    <!-- Hypothenar (Outer Palm Edge) Shadow & Rim Light -->
+    <path d="M 440 700 C 520 740 580 820 590 910 C 600 1000 560 1120 500 1240 L 450 1220 C 510 1110 540 1000 530 920 C 520 840 470 780 410 740 Z" fill="#182530" opacity="0.8" />
+    <path d="M 520 760 C 570 830 585 910 575 990 C 565 1070 525 1170 480 1250" fill="none" stroke="#9bb3c4" stroke-width="3" opacity="0.5" filter="url(#f-soft-blur)" />
+
+    <!-- Deep Palm Creases / Wrinkles (Dark horror detail) -->
+    <path d="M 240 940 C 310 910 390 850 440 770" fill="none" stroke="#0d151c" stroke-width="4" opacity="0.8" />
+    <path d="M 250 944 C 320 914 395 854 443 774" fill="none" stroke="#485e6e" stroke-width="1.5" opacity="0.5" />
+
+    <path d="M 210 860 C 290 840 350 780 380 720" fill="none" stroke="#0a1117" stroke-width="3.5" opacity="0.75" />
+    <path d="M 280 960 C 340 980 420 960 480 900" fill="none" stroke="#0d151c" stroke-width="3" opacity="0.7" />
+
+    <path d="M 180 810 C 230 830 270 870 280 920" fill="none" stroke="#091016" stroke-width="2.5" opacity="0.6" />
+
+    <!-- Subtle Subsurface Cold Veins -->
+    <path d="M 120 1150 Q 180 1050 210 950" fill="none" stroke="#1d4254" stroke-width="8" opacity="0.35" filter="url(#f-soft-blur)" />
+    <path d="M 210 950 Q 240 880 230 830" fill="none" stroke="#1a3b4b" stroke-width="5" opacity="0.3" filter="url(#f-soft-blur)" />
+    <path d="M 460 1180 Q 480 1050 460 950" fill="none" stroke="#153342" stroke-width="7" opacity="0.3" filter="url(#f-soft-blur)" />
+
+    <!-- Thumb (Foreground Left, pressing against/under the bill) -->
+    <path d="M 80 860 C 90 770 140 700 210 650 C 260 615 300 625 310 660 C 320 700 270 760 210 820 C 160 870 100 910 80 860 Z" fill="url(#g-skin-base)" />
+    <path d="M 210 650 C 250 620 290 630 300 660 C 305 680 280 720 240 760 C 210 740 180 700 210 650 Z" fill="url(#g-skin-highlight)" opacity="0.5" />
+    <!-- Thumb Nail (Desaturated, Cold Tone) -->
+    <path d="M 245 640 C 270 630 290 640 295 655 C 290 670 270 680 250 675 C 240 665 240 650 245 640 Z" fill="#3d515e" opacity="0.8" />
+    <path d="M 250 643 C 270 635 285 643 290 653" fill="none" stroke="#8ca6b8" stroke-width="1.5" opacity="0.6" />
+
+    <!-- Fingers Wrapping From Behind/Right Edge -->
+    <!-- Index Finger Top Right -->
+    <path d="M 470 620 C 510 580 570 590 600 630 C 620 660 610 700 560 730 L 480 670 Z" fill="url(#g-skin-base)" />
+    <path d="M 570 605 C 590 625 595 650 575 670" fill="none" stroke="#9bb3c4" stroke-width="2" opacity="0.4" />
+
+    <!-- Middle Finger -->
+    <path d="M 540 700 C 590 670 640 690 660 740 C 675 775 650 810 590 820 L 520 760 Z" fill="#243440" />
+    <path d="M 620 710 C 645 735 645 765 625 785" fill="none" stroke="#718999" stroke-width="2" opacity="0.3" />
+
+    <!-- Ring Finger -->
+    <path d="M 560 800 C 620 780 660 810 670 850 C 680 890 640 920 580 910 L 520 840 Z" fill="#1b2832" />
+
+    <!-- Pinky Finger -->
+    <path d="M 530 890 C 580 880 620 910 625 950 C 630 985 580 1010 530 980 L 480 910 Z" fill="#141f28" />
+  </g>
+
+  <!-- ==================== LAYER 4: THE BANKNOTE (BILLETE DE MIL PESOS) ==================== -->
+  <!-- Crisp, detailed 1000 Peso bill held in the hand, perspective angled -->
+  <g id="layer-banknote">
+    <!-- Drop Shadow of Bill onto Palm -->
+    <path d="M 140 740 L 590 530 L 670 840 L 220 1060 Z" fill="#03070a" opacity="0.75" filter="url(#f-shadow-blur)" />
+
+    <!-- Main Banknote Body -->
+    <g id="banknote-transform" transform="rotate(-14, 380, 750)">
+      <!-- Base Paper Layer -->
+      <polygon points="120,530 640,530 640,900 120,900" fill="url(#g-bill-base)" />
+
+      <!-- Inner Border / Margin -->
+      <rect x="135" y="545" width="490" height="340" fill="none" stroke="#3d855e" stroke-width="2" opacity="0.6" />
+      <rect x="140" y="550" width="480" height="330" fill="none" stroke="#235238" stroke-width="1" opacity="0.8" />
+
+      <!-- Security Micro-Pattern Overlay -->
+      <rect x="140" y="550" width="480" height="330" fill="url(#p-guilloche)" />
+
+      <!-- Ornamental Corner Accents -->
+      <path d="M 140 580 L 170 550 M 620 550 L 650 580 M 650 870 L 620 900 M 170 900 L 140 870" fill="none" stroke="#52b380" stroke-width="2" opacity="0.5" />
+
+      <!-- Central Oval / Watermark Frame (Eerie Blank Portrait area) -->
+      <ellipse cx="270" cy="715" rx="80" ry="100" fill="#0e261b" stroke="#3b7a57" stroke-width="3" opacity="0.85" />
+      <!-- Creepy Distant Watermark Silhouette inside Oval -->
+      <ellipse cx="270" cy="700" rx="35" ry="45" fill="#163827" opacity="0.5" filter="url(#f-soft-blur)" />
+      <path d="M 235 760 C 235 730 250 710 270 710 C 290 710 305 730 305 760 Z" fill="#163827" opacity="0.5" filter="url(#f-soft-blur)" />
+
+      <!-- Large "1000" Numerals (Top Right & Bottom Left) -->
+      <!-- Top Right 1000 -->
+      <g transform="translate(470, 565)" fill="url(#g-bill-pattern)" stroke="#52b380" stroke-width="1" filter="url(#f-glow)">
+        <text x="0" y="50" font-family="monospace, serif" font-weight="900" font-size="52" letter-spacing="2">1000</text>
+      </g>
+      <!-- Bottom Left 1000 -->
+      <g transform="translate(155, 830)" fill="url(#g-bill-pattern)" stroke="#52b380" stroke-width="1">
+        <text x="0" y="45" font-family="monospace, serif" font-weight="900" font-size="44" letter-spacing="2">1000</text>
+      </g>
+
+      <!-- Text: "MIL PESOS" & "BANCO CENTRAL" (Horror Stylized / Faded) -->
+      <text x="370" y="650" font-family="serif" font-weight="bold" font-size="32" fill="#6bc494" opacity="0.75" letter-spacing="4">MIL PESOS</text>
+      <text x="370" y="680" font-family="sans-serif" font-size="14" fill="#3b7a57" opacity="0.8" letter-spacing="6">REPUBLICA ESPECTRAL</text>
+      <text x="370" y="730" font-family="serif" font-style="italic" font-size="16" fill="#4ea375" opacity="0.6">Convertibles de curso legal</text>
+
+      <!-- Intricate Central Rosette Emblem -->
+      <circle cx="440" cy="780" r="45" fill="none" stroke="#418a61" stroke-width="1.5" stroke-dasharray="4,2" opacity="0.7" />
+      <circle cx="440" cy="780" r="35" fill="none" stroke="#6bc494" stroke-width="1" opacity="0.5" />
+      <polygon points="440,740 450,770 480,780 450,790 440,820 430,790 400,780 430,770" fill="#2d6647" opacity="0.4" />
+
+      <!-- Metallic Security Thread Strip -->
+      <rect x="380" y="530" width="12" height="370" fill="#1b402e" />
+      <rect x="382" y="530" width="8" height="370" fill="#52b380" opacity="0.3" stroke="#8ce0b3" stroke-width="0.5" stroke-dasharray="15,8" />
+
+      <!-- Banknote Creases, Wear & Stains (Analog Horror Ageing) -->
+      <!-- Center Vertical Fold -->
+      <line x1="380" y1="530" x2="380" y2="900" stroke="#000000" stroke-width="4" opacity="0.4" filter="url(#f-shadow-blur)" />
+      <line x1="381" y1="530" x2="381" y2="900" stroke="#ffffff" stroke-width="1" opacity="0.15" />
+      <!-- Diagonal Crease -->
+      <line x1="160" y1="540" x2="520" y2="880" stroke="#040a07" stroke-width="3" opacity="0.5" filter="url(#f-shadow-blur)" />
+      <!-- Grime Spots -->
+      <ellipse cx="550" cy="820" rx="40" ry="25" fill="#040806" opacity="0.6" filter="url(#f-soft-blur)" />
+      <ellipse cx="200" cy="600" rx="30" ry="30" fill="#050d09" opacity="0.5" filter="url(#f-soft-blur)" />
+
+      <!-- Cold Specular Rim Light on Top Edge of Note -->
+      <line x1="120" y1="530" x2="640" y2="530" stroke="#bce3ce" stroke-width="2.5" opacity="0.7" filter="url(#f-glow)" />
+    </g>
+  </g>
+
+  <!-- ==================== LAYER 5: THE RAT SHADOW & LIGHTING FOCUS ==================== -->
+  <!-- Crisp, ominous projection of a rat shadow cast directly over the illuminated palm & note -->
+  <g id="layer-rat-shadow">
+    <!-- Shadow Group with blend mode and slight blur for casting realism -->
+    <g filter="url(#f-shadow-blur)" opacity="0.92">
+
+      <!-- Dark Ambient Shadow Base Spread -->
+      <ellipse cx="370" cy="740" rx="180" ry="140" fill="url(#g-rat-shadow)" opacity="0.6" />
+
+      <!-- RAT SILHOUETTE SHADOW -->
+      <!-- Cast from an unseen off-screen rat close to the light source -->
+      <!-- Sharp, recognizable rat posture: hunched back, twitching snout, sharp ears, paws, long winding tail -->
+      <path d="
+        M 490 850
+        C 530 870, 580 890, 630 905
+        C 660 915, 680 930, 670 940
+        C 660 945, 635 930, 600 918
+        C 550 900, 500 880, 465 855
+        C 440 865, 410 875, 375 870
+        C 350 865, 330 855, 315 840
+        C 305 850, 295 860, 285 855
+        C 275 850, 280 835, 290 825
+        C 270 810, 245 790, 220 765
+        C 205 750, 180 735, 160 730
+        C 150 728, 145 720, 150 715
+        C 155 710, 165 712, 175 718
+        C 195 715, 215 700, 225 680
+        C 222 660, 225 640, 235 635
+        C 242 630, 248 642, 246 655
+        C 255 650, 268 640, 275 645
+        C 282 650, 278 662, 268 672
+        C 285 675, 305 670, 330 655
+        C 365 635, 410 630, 445 655
+        C 480 680, 500 720, 495 765
+        C 490 795, 475 825, 465 845
+        Z"
+        fill="#020508" />
+
+      <!-- Rat Micro-Details for creepy clarity (Whiskers & Claws silhouettes) -->
+      <!-- Snout Whiskers -->
+      <path d="M 160 725 L 120 715 M 162 728 L 115 728 M 165 732 L 125 740" stroke="#020508" stroke-width="2" stroke-linecap="round" />
+      <!-- Paws / Claws -->
+      <path d="M 280 855 L 275 870 M 285 857 L 283 873 M 290 855 L 292 871" stroke="#020508" stroke-width="2.5" stroke-linecap="round" />
+      <path d="M 380 870 L 382 888 M 388 868 L 393 886" stroke="#020508" stroke-width="3" stroke-linecap="round" />
+
+      <!-- Extra Soft Edge Layer to mimic realistic light penumbra -->
+      <path d="
+        M 485 845
+        C 525 865, 575 885, 625 900
+        C 495 875, 455 860, 370 865
+        C 320 840, 260 800, 215 760
+        C 175 725, 215 690, 230 675
+        C 275 670, 325 650, 440 655
+        C 475 680, 495 720, 485 845 Z"
+        fill="#050b12" opacity="0.5" filter="url(#f-soft-blur)" />
+    </g>
+
+    <!-- Focal Light Contrast: Bright Cold Rim Highlights focusing on the Hand/Bill interface right next to the shadow -->
+    <path d="M 230 610 C 310 570 420 570 510 615" fill="none" stroke="#a6cddc" stroke-width="2" opacity="0.4" filter="url(#f-glow)" />
+  </g>
+
+  <!-- ==================== LAYER 6: ANALOG HORROR OVERLAYS & VIGNETTE ==================== -->
+  <g id="layer-analog-horror-fx" style="mix-blend-mode: overlay;">
+    <!-- CRT Scanlines -->
+    <rect width="720" height="1280" fill="url(#p-scanlines)" opacity="0.7" />
+
+    <!-- Chromatic Aberration / Color Distortion Strips on Edges -->
+    <rect x="0" y="0" width="720" height="1280" fill="none" stroke="#ff0055" stroke-width="4" opacity="0.12" transform="translate(-2, 1)" />
+    <rect x="0" y="0" width="720" height="1280" fill="none" stroke="#00ffff" stroke-width="4" opacity="0.12" transform="translate(2, -1)" />
+
+    <!-- Analog Horror VHS Glitch Bar (Subtle Signal Degradation) -->
+    <g opacity="0.18">
+      <rect x="0" y="320" width="720" height="12" fill="#ffffff" filter="url(#f-soft-blur)" />
+      <rect x="0" y="328" width="720" height="4" fill="#000000" />
+      <rect x="0" y="890" width="720" height="8" fill="#a6e3be" filter="url(#f-soft-blur)" />
+    </g>
+
+    <!-- Heavy Vignette Frame -->
+    <rect width="720" height="1280" fill="url(#g-vignette)" style="mix-blend-mode: multiply;" />
+
+    <!-- Film Grain / VHS Noise Overlay -->
+    <rect width="720" height="1280" fill="#808080" filter="url(#f-grain)" style="mix-blend-mode: overlay;" opacity="0.85" />
+  </g>
+</svg>

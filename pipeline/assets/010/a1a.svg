@@ -1,0 +1,391 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="100%" height="100%">
+  <defs>
+    <!-- Color Gradients -->
+    <radialGradient id="bg-glow" cx="30%" cy="30%" r="85%">
+      <stop offset="0%" stop-color="#1e293b" />
+      <stop offset="40%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#020617" />
+    </radialGradient>
+
+    <linearGradient id="window-light" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#94a3b8" stop-opacity="0.45" />
+      <stop offset="30%" stop-color="#38bdf8" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
+    </linearGradient>
+
+    <linearGradient id="window-beam" x1="0%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#e2e8f0" stop-opacity="0.35" />
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#020617" stop-opacity="0" />
+    </linearGradient>
+
+    <radialGradient id="tv-glitch-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffedd5" stop-opacity="0.8" />
+      <stop offset="30%" stop-color="#f97316" stop-opacity="0.3" />
+      <stop offset="70%" stop-color="#7c2d12" stop-opacity="0.1" />
+      <stop offset="100%" stop-color="#020617" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="bill-focal-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#4ade80" stop-opacity="0.9" />
+      <stop offset="25%" stop-color="#22c55e" stop-opacity="0.6" />
+      <stop offset="60%" stop-color="#15803d" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#020617" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="bill-texture" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#86efac" />
+      <stop offset="50%" stop-color="#22c55e" />
+      <stop offset="100%" stop-color="#14532d" />
+    </linearGradient>
+
+    <linearGradient id="hoodie-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#334155" />
+      <stop offset="40%" stop-color="#1e293b" />
+      <stop offset="80%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#020617" />
+    </linearGradient>
+
+    <linearGradient id="hoodie-rim" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#cbd5e1" stop-opacity="0.6" />
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#020617" stop-opacity="0" />
+    </linearGradient>
+
+    <linearGradient id="skin-rim" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#94a3b8" />
+      <stop offset="50%" stop-color="#475569" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+
+    <linearGradient id="bed-sheet-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" />
+      <stop offset="30%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#020617" />
+    </linearGradient>
+
+    <radialGradient id="vignette" cx="50%" cy="50%" r="70%">
+      <stop offset="40%" stop-color="#000000" stop-opacity="0" />
+      <stop offset="80%" stop-color="#020617" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.95" />
+    </radialGradient>
+
+    <!-- Filters -->
+    <filter id="blur-soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" />
+    </filter>
+
+    <filter id="blur-heavy" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="25" />
+    </filter>
+
+    <filter id="blur-extreme" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="60" />
+    </filter>
+
+    <filter id="glow-intense" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- Analog Horror Grain / Noise Filter -->
+    <filter id="analog-noise" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" result="noise" />
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.07 0" in="noise" result="coloredNoise" />
+      <feComposite operator="in" in2="SourceGraphic" />
+    </filter>
+
+    <!-- Scanline Pattern -->
+    <pattern id="scanlines" width="100" height="4" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="100" y2="0" stroke="#000000" stroke-width="1.5" opacity="0.3" />
+    </pattern>
+  </defs>
+
+  <!-- ================= BACKGROUND LAYER ================= -->
+  <!-- Base Dark Room -->
+  <rect width="720" height="1280" fill="url(#bg-glow)" />
+
+  <!-- Peeling Wallpaper Texture Lines / Mold (Horror Atmosphere) -->
+  <path d="M 0 0 Q 180 300 120 600 T 0 1280" stroke="#020617" stroke-width="40" fill="none" opacity="0.4" filter="url(#blur-soft)" />
+  <path d="M 400 0 Q 550 200 480 500 T 600 1280" stroke="#020617" stroke-width="60" fill="none" opacity="0.6" filter="url(#blur-soft)" />
+  
+  <!-- Creepy Wall Stain Shadows -->
+  <path d="M 150 180 C 200 120, 280 150, 250 250 C 220 350, 300 450, 220 500 C 170 540, 120 400, 150 180 Z" fill="#020617" opacity="0.7" filter="url(#blur-heavy)" />
+
+  <!-- Dawn Window Frame (Left Side) -->
+  <g id="window-group">
+    <!-- Window Light Bleed Outer -->
+    <polygon points="50,180 240,140 240,620 50,700" fill="#38bdf8" opacity="0.08" filter="url(#blur-heavy)" />
+    
+    <!-- Window Aperture Glow -->
+    <polygon points="60,200 220,160 220,600 60,670" fill="url(#window-light)" />
+    
+    <!-- Window Panes (Cold Dawn Grey Sky Outside) -->
+    <polygon points="70,210 130,197 130,380 70,395" fill="#cbd5e1" opacity="0.4" />
+    <polygon points="145,194 210,180 210,365 145,378" fill="#94a3b8" opacity="0.3" />
+    <polygon points="70,410 130,395 130,580 70,600" fill="#64748b" opacity="0.35" />
+    <polygon points="145,393 210,380 210,560 145,575" fill="#475569" opacity="0.25" />
+
+    <!-- Window Grid Frames (Silhouettes) -->
+    <path d="M 60 200 L 220 160 L 220 600 L 60 670 Z" fill="none" stroke="#090d16" stroke-width="10" />
+    <line x1="137.5" y1="195" x2="137.5" y2="587" stroke="#090d16" stroke-width="8" />
+    <line x1="60" y1="400" x2="220" y2="372" stroke="#090d16" stroke-width="8" />
+
+    <!-- Distorted Shadow Silhouette outside window (Unsettling Analog Horror shape) -->
+    <path d="M 150 300 C 160 270, 190 260, 185 310 C 180 340, 200 370, 190 450 L 145 440 Z" fill="#090d16" opacity="0.75" filter="url(#blur-soft)" />
+
+    <!-- Volumetric Dawn Light Beams -->
+    <polygon points="70,210 720,550 720,1100 210,600" fill="url(#window-beam)" />
+    <polygon points="145,194 720,400 720,750 145,378" fill="url(#window-beam)" opacity="0.7" />
+  </g>
+
+  <!-- CRT TV in Background Right Corner (Analog Horror Motif) -->
+  <g id="tv-corner" transform="translate(500, 320)">
+    <!-- TV Stand -->
+    <path d="M 40 220 L 160 200 L 170 380 L 30 400 Z" fill="#070a12" />
+    
+    <!-- TV Box -->
+    <rect x="20" y="80" width="140" height="120" rx="10" fill="#0f172a" stroke="#020617" stroke-width="4" />
+    <!-- TV Screen Glowing Static -->
+    <rect x="30" y="90" width="100" height="90" rx="15" fill="#fdba74" opacity="0.15" filter="url(#blur-soft)" />
+    <rect x="33" y="93" width="94" height="84" rx="12" fill="#ffedd5" opacity="0.7" filter="url(#glow-intense)" />
+    <!-- TV Static Face/Distortion Silhouette -->
+    <path d="M 50 150 Q 80 100 110 145 Q 80 180 50 150 Z" fill="#7c2d12" opacity="0.5" filter="url(#blur-soft)" />
+    <circle cx="65" cy="130" r="6" fill="#020617" />
+    <circle cx="95" cy="128" r="7" fill="#020617" />
+    <!-- Ambient TV Light Emission onto surrounding wall -->
+    <circle cx="80" cy="135" r="180" fill="url(#tv-glitch-glow)" opacity="0.8" style="mix-blend-mode: screen;" />
+  </g>
+
+  <!-- Wall Cables & Horror Clutter -->
+  <path d="M 540 500 Q 500 650 580 800 T 620 1050" fill="none" stroke="#020617" stroke-width="5" />
+  <path d="M 560 500 Q 520 680 610 850" fill="none" stroke="#070a12" stroke-width="3" />
+
+  <!-- ================= MIDGROUND LAYER: THE ROOM & BED ================= -->
+  <!-- Floor base -->
+  <polygon points="0,750 720,620 720,1280 0,1280" fill="#070a13" />
+
+  <!-- Floor Perspective Planks (Dark, barely visible) -->
+  <path d="M 0 900 L 720 730 M 0 1080 L 720 870 M 200 1280 L 350 700 M 450 1280 L 520 660" stroke="#0f172a" stroke-width="2" opacity="0.4" />
+
+  <!-- Scattered Trash on Floor (Foreground/Midground Clutter) -->
+  <!-- Crushed Cans / Paper -->
+  <path d="M 160 920 L 180 910 L 190 930 L 165 940 Z" fill="#1e293b" stroke="#475569" stroke-width="1" />
+  <path d="M 120 980 C 130 960, 160 970, 150 990 C 140 1010, 110 1000, 120 980 Z" fill="#0f172a" stroke="#334155" stroke-width="1" />
+  <!-- Shadow under floor clutter -->
+  <ellipse cx="150" cy="995" rx="40" ry="10" fill="#020617" opacity="0.8" filter="url(#blur-soft)" />
+
+  <!-- THE BED STRUCTURE -->
+  <g id="bed-group">
+    <!-- Bed Frame Shadow -->
+    <polygon points="120,850 680,720 720,1150 160,1280" fill="#020617" filter="url(#blur-soft)" opacity="0.9" />
+
+    <!-- Bed Mattress Base -->
+    <path d="M 160 780 L 680 670 L 720 950 L 180 1100 Z" fill="#0f172a" stroke="#020617" stroke-width="4" />
+
+    <!-- Messy Bed Sheets (Folds and Shadows) -->
+    <path d="M 170 770 Q 300 740 450 730 T 680 670 L 710 930 Q 500 980 350 990 T 180 1100 Z" fill="url(#bed-sheet-grad)" />
+
+    <!-- Crumpled Sheet Folds (Vector Details) -->
+    <path d="M 220 780 C 280 810, 320 760, 400 800 C 480 840, 550 770, 650 810" fill="none" stroke="#020617" stroke-width="8" filter="url(#blur-soft)" />
+    <path d="M 220 780 C 280 810, 320 760, 400 800 C 480 840, 550 770, 650 810" fill="none" stroke="#334155" stroke-width="2" opacity="0.6" />
+    
+    <path d="M 180 890 C 250 900, 300 860, 380 920 C 420 950, 500 910, 600 950" fill="none" stroke="#020617" stroke-width="12" filter="url(#blur-soft)" />
+    <path d="M 180 890 C 250 900, 300 860, 380 920" fill="none" stroke="#1e293b" stroke-width="3" />
+
+    <!-- Cold Light Rim on Bed Edge -->
+    <path d="M 170 770 L 680 670" stroke="#64748b" stroke-width="3" opacity="0.5" />
+    <path d="M 180 1100 L 170 770" stroke="#475569" stroke-width="2" opacity="0.4" />
+
+    <!-- Discarded Pillow -->
+    <path d="M 520 700 C 540 670, 620 660, 640 690 C 660 720, 620 760, 580 750 C 540 740, 500 730, 520 700 Z" fill="#1e293b" stroke="#0f172a" stroke-width="3" />
+    <!-- Pillow Highlight from TV/Window -->
+    <path d="M 540 680 C 580 670, 620 675, 635 695" fill="none" stroke="#94a3b8" stroke-width="2" opacity="0.3" />
+  </g>
+
+  <!-- ================= SUBJECT: YOUNG MAN (CENTER / FOCAL) ================= -->
+  <!-- Positioned seated on the edge of the bed, facing away -->
+  <g id="character-man">
+    
+    <!-- Cast Shadow of Man on Bed/Floor -->
+    <ellipse cx="400" cy="1050" rx="160" ry="60" fill="#020617" opacity="0.85" filter="url(#blur-heavy)" />
+    <path d="M 320 850 Q 250 950 200 1020 L 400 1100 Z" fill="#020617" opacity="0.7" filter="url(#blur-heavy)" />
+
+    <!-- Lower Body / Pants (Sitting slouch) -->
+    <!-- Left Leg Silhouette -->
+    <path d="M 310 880 C 300 940, 290 1000, 295 1060 C 300 1080, 330 1080, 340 1050 C 340 990, 350 930, 360 880 Z" fill="#090d16" />
+    <!-- Right Leg Silhouette -->
+    <path d="M 410 880 C 420 940, 440 1010, 450 1080 C 455 1100, 485 1090, 485 1060 C 475 990, 460 930, 440 880 Z" fill="#0f172a" />
+    <!-- Pants Folds & Shading -->
+    <path d="M 440 930 C 460 970, 445 1020, 470 1060" fill="none" stroke="#020617" stroke-width="4" />
+    <path d="M 310 920 C 295 960, 315 1010, 305 1050" fill="none" stroke="#020617" stroke-width="4" />
+    <path d="M 430 900 L 450 1060" stroke="#38bdf8" stroke-width="1" opacity="0.15" /> <!-- Cold window rim light on leg -->
+
+    <!-- Feet / Barely visible socks -->
+    <path d="M 290 1060 C 280 1070, 270 1085, 285 1095 C 300 1100, 320 1090, 310 1070 Z" fill="#020617" />
+    <path d="M 450 1070 C 450 1085, 465 1105, 485 1100 C 500 1095, 490 1075, 475 1065 Z" fill="#070a12" />
+
+    <!-- Upper Body / Oversized Slouching Hoodie -->
+    <!-- Main Back Body Path -->
+    <path d="M 300 700 
+             C 280 740, 270 820, 290 870 
+             C 320 890, 430 890, 455 870 
+             C 480 810, 470 740, 440 700 
+             C 410 660, 330 660, 300 700 Z" 
+          fill="url(#hoodie-grad)" />
+
+    <!-- Hoodie Wrinkles & Deep Anatomy Shading -->
+    <!-- Spine Slouch Fold -->
+    <path d="M 370 680 C 360 730, 385 790, 375 870" fill="none" stroke="#020617" stroke-width="7" filter="url(#blur-soft)" />
+    <path d="M 370 680 C 360 730, 385 790, 375 870" fill="none" stroke="#0f172a" stroke-width="3" />
+    
+    <!-- Shoulder & Rib Folds -->
+    <path d="M 310 720 C 340 750, 350 800, 315 840" fill="none" stroke="#020617" stroke-width="6" opacity="0.8" />
+    <path d="M 430 710 C 400 740, 410 810, 445 840" fill="none" stroke="#020617" stroke-width="8" opacity="0.9" />
+    <path d="M 430 710 C 400 740, 410 810, 445 840" fill="none" stroke="#1e293b" stroke-width="2" />
+
+    <!-- Cold Rim Light on Left Shoulder/Back (From Window) -->
+    <path d="M 300 700 C 280 740, 270 820, 290 870" fill="none" stroke="url(#hoodie-rim)" stroke-width="4" />
+    <path d="M 330 670 C 310 680, 305 700, 300 720" fill="none" stroke="#cbd5e1" stroke-width="2" opacity="0.7" />
+
+    <!-- Warm Glitch Rim Light on Right Edge (From TV) -->
+    <path d="M 440 700 C 470 740, 480 810, 455 870" fill="none" stroke="#f97316" stroke-width="2" opacity="0.3" />
+
+    <!-- Bare Neck & Slouched Head (Back of Head View) -->
+    <!-- Neck -->
+    <path d="M 350 650 L 390 650 L 395 680 L 345 680 Z" fill="url(#skin-rim)" />
+    <!-- Neck Shadow -->
+    <path d="M 345 670 L 395 670 L 400 690 L 340 690 Z" fill="#020617" opacity="0.7" />
+    
+    <!-- Head / Messy Hair -->
+    <path d="M 340 640 
+             C 330 610, 340 560, 370 560 
+             C 400 560, 415 600, 405 640 
+             C 395 665, 350 665, 340 640 Z" 
+          fill="#0f172a" />
+    
+    <!-- Hair Texture / Strands Silhouettes -->
+    <path d="M 345 610 C 340 580, 360 550, 375 555" fill="none" stroke="#1e293b" stroke-width="3" />
+    <path d="M 370 555 C 390 550, 410 570, 405 600" fill="none" stroke="#1e293b" stroke-width="3" />
+    <path d="M 335 630 C 330 610, 335 590, 345 580" fill="none" stroke="#020617" stroke-width="4" />
+    
+    <!-- Hair Rim Light (Cold Dawn Top-Left Light) -->
+    <path d="M 340 610 C 335 585, 350 562, 370 560" fill="none" stroke="#cbd5e1" stroke-width="3" opacity="0.8" />
+    <path d="M 370 560 C 390 560, 405 575, 410 595" fill="none" stroke="#38bdf8" stroke-width="1.5" opacity="0.5" />
+
+    <!-- Drooped Hood on Back -->
+    <path d="M 330 675 C 350 660, 390 660, 410 675 C 425 710, 315 710, 330 675 Z" fill="#1e293b" stroke="#020617" stroke-width="3" />
+    <path d="M 340 685 C 360 675, 380 675, 400 685" fill="none" stroke="#0f172a" stroke-width="3" />
+
+    <!-- LEFT ARM (Resting on thigh, relaxed/dead weight) -->
+    <path d="M 300 720 C 270 760, 255 810, 265 850 C 270 870, 285 870, 295 850 C 295 810, 310 770, 320 730 Z" fill="#0f172a" />
+    <path d="M 265 850 C 260 880, 275 915, 290 930 C 295 935, 310 925, 305 910 C 295 895, 285 870, 285 850 Z" fill="#1e293b" />
+    <!-- Left Hand (Dangling near knee) -->
+    <path d="M 290 930 C 285 945, 290 960, 300 965 C 305 960, 310 945, 305 930 Z" fill="#334155" />
+
+    <!-- RIGHT ARM & HAND (THE FOCAL POINT: Holding Glowing Money) -->
+    <!-- Upper Right Arm -->
+    <path d="M 440 720 C 470 760, 480 810, 475 850 C 470 870, 455 870, 445 850 C 455 810, 450 770, 430 730 Z" fill="#0f172a" />
+    
+    <!-- Forearm extending forward/down towards center -->
+    <path d="M 470 840 C 485 865, 475 900, 445 925 C 430 935, 420 920, 435 905 C 455 890, 460 865, 450 840 Z" fill="#1e293b" />
+    <path d="M 475 850 L 445 925" stroke="#020617" stroke-width="4" />
+
+    <!-- Right Hand Details (Gripping Bill) -->
+    <!-- Hand Shadow Base -->
+    <ellipse cx="430" cy="930" rx="18" ry="14" fill="#020617" />
+    <!-- Skin of Hand (Lit by Green Glow) -->
+    <path d="M 440 915 C 450 920, 445 940, 435 945 C 420 950, 415 935, 425 920 Z" fill="#475569" />
+    <!-- Fingers curled around bill -->
+    <path d="M 435 920 C 425 918, 418 928, 422 936" fill="none" stroke="#86efac" stroke-width="3" />
+    <path d="M 438 925 C 428 923, 420 933, 425 941" fill="none" stroke="#4ade80" stroke-width="3" />
+    <path d="M 440 932 C 430 930, 424 940, 429 947" fill="none" stroke="#22c55e" stroke-width="2.5" />
+
+    <!-- ================= THE FOCAL POINT: THE GREEN BILL ================= -->
+    <g id="glowing-dollar-bill">
+      <!-- Intense Ambient Green Glow behind the bill -->
+      <circle cx="410" cy="940" r="140" fill="url(#bill-focal-glow)" style="mix-blend-mode: screen;" />
+      <circle cx="410" cy="940" r="60" fill="#4ade80" opacity="0.4" filter="url(#blur-heavy)" />
+      
+      <!-- Light rays emitting specifically from money -->
+      <polygon points="410,940 330,850 360,820" fill="#86efac" opacity="0.15" filter="url(#blur-soft)" />
+      <polygon points="410,940 480,1050 420,1080" fill="#4ade80" opacity="0.15" filter="url(#blur-soft)" />
+      <polygon points="410,940 300,990 280,940" fill="#22c55e" opacity="0.2" filter="url(#blur-soft)" />
+
+      <!-- The Dollar Bill Object (Tilted, held firmly) -->
+      <g transform="translate(410, 940) rotate(-18)">
+        <!-- Bill Base Shadow/Border -->
+        <rect x="-47" y="-27" width="94" height="54" rx="2" fill="#020617" />
+        
+        <!-- Bill Body -->
+        <rect x="-45" y="-25" width="90" height="50" rx="1" fill="url(#bill-texture)" stroke="#dcfce7" stroke-width="1.5" filter="url(#glow-intense)" />
+        
+        <!-- Bill Fine Details (Vector Engraving Look) -->
+        <rect x="-40" y="-20" width="80" height="40" fill="none" stroke="#14532d" stroke-width="1" stroke-dasharray="4,2" />
+        
+        <!-- Oval Center Portrait Frame -->
+        <ellipse cx="0" cy="0" rx="14" ry="17" fill="#166534" stroke="#bbf7d0" stroke-width="1.5" />
+        <!-- Unsettling/Creepy Portrait Silhouette inside bill (Analog Horror detail) -->
+        <circle cx="0" cy="-4" r="6" fill="#020617" />
+        <path d="M -8 10 C -8 3, 8 3, 8 10 Z" fill="#020617" />
+        
+        <!-- Corner '100' or '$' Symbols -->
+        <text x="-34" y="-9" font-family="monospace" font-size="9" font-weight="bold" fill="#052e16">$</text>
+        <text x="26" y="-9" font-family="monospace" font-size="9" font-weight="bold" fill="#052e16">$</text>
+        <text x="-35" y="17" font-family="monospace" font-size="8" font-weight="bold" fill="#052e16">100</text>
+        <text x="23" y="17" font-family="monospace" font-size="8" font-weight="bold" fill="#052e16">100</text>
+
+        <!-- Intense Edge Highlight (Bright emerald bounce) -->
+        <path d="M -45 -25 L 45 -25" stroke="#ffffff" stroke-width="2" opacity="0.9" />
+        <path d="M -45 -25 L -45 25" stroke="#ffffff" stroke-width="1.5" opacity="0.7" />
+      </g>
+
+      <!-- Light Reflection from Bill onto Man's Torso & Legs -->
+      <path d="M 370 870 C 400 890, 430 890, 450 860 C 430 910, 390 920, 370 870 Z" fill="#4ade80" opacity="0.25" filter="url(#blur-soft)" />
+      <path d="M 420 880 C 440 920, 460 950, 470 1000" fill="none" stroke="#22c55e" stroke-width="4" opacity="0.4" filter="url(#blur-soft)" />
+    </g>
+  </g>
+
+  <!-- ================= FOREGROUND & ATMOSPHERIC LAYERS ================= -->
+
+  <!-- Atmospheric Fog / Mist Layers (Depth of Field) -->
+  <!-- Layer 1: Mid-depth Fog -->
+  <path d="M -50 650 Q 200 500 450 680 T 770 700 L 770 900 L -50 900 Z" fill="#1e293b" opacity="0.15" filter="url(#blur-extreme)" />
+  
+  <!-- Layer 2: Low Floor Fog (Creeping Horror Fog) -->
+  <path d="M -50 1100 Q 180 950 420 1080 T 770 1020 L 770 1280 L -50 1280 Z" fill="#0f172a" opacity="0.4" filter="url(#blur-heavy)" />
+  <path d="M 0 1180 Q 300 1050 650 1220 L 720 1280 L 0 1280 Z" fill="#38bdf8" opacity="0.06" filter="url(#blur-heavy)" />
+
+  <!-- Foreground Silhouettes framing the picture (Out of Focus) -->
+  <!-- Left Foreground Doorframe Edge -->
+  <polygon points="0,0 40,0 25,1280 0,1280" fill="#000000" />
+  <path d="M 40 0 L 25 1280" stroke="#020617" stroke-width="10" filter="url(#blur-soft)" />
+
+  <!-- Foreground Hanging Wire (Top Right) -->
+  <path d="M 620 0 Q 580 180 720 310" fill="none" stroke="#000000" stroke-width="14" filter="url(#blur-soft)" />
+  <path d="M 620 0 Q 580 180 720 310" fill="none" stroke="#090d16" stroke-width="8" />
+
+  <!-- Foreground Out-of-focus Object (Bottom Right Chair/Table Corner) -->
+  <polygon points="580,1280 720,980 720,1280" fill="#000000" filter="url(#blur-soft)" opacity="0.95" />
+
+  <!-- Vignette Overlay (Focusing Eye on Center-Right) -->
+  <rect width="720" height="1280" fill="url(#vignette)" style="mix-blend-mode: multiply;" />
+
+  <!-- ================= ANALOG HORROR TEXTURE OVERLAYS ================= -->
+  <!-- Scanlines Overlay -->
+  <rect width="720" height="1280" fill="url(#scanlines)" pointer-events="none" opacity="0.7" />
+
+  <!-- Noise / Grain Layer -->
+  <rect width="720" height="1280" fill="#808080" filter="url(#analog-noise)" style="mix-blend-mode: overlay;" pointer-events="none" opacity="0.6" />
+
+  <!-- Chromatic Aberration / VHS Color Glitch Edge Accent -->
+  <path d="M 0 0 L 720 0" stroke="#ef4444" stroke-width="2" opacity="0.3" style="mix-blend-mode: screen;" />
+  <path d="M 0 1280 L 720 1280" stroke="#3b82f6" stroke-width="2" opacity="0.4" style="mix-blend-mode: screen;" />
+
+  <!-- Final Darkness Frame Border -->
+  <rect width="720" height="1280" fill="none" stroke="#020617" stroke-width="16" />
+</svg>
