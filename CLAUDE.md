@@ -1,6 +1,6 @@
 # Historias para no dormir — reglas obligatorias para cada video nuevo
 
-Canal de YouTube Shorts de terror en español. Un video por día. **Próximo episodio: 010** (009 subido 2026-12-14). La voz pronuncia mal 'like': escribir 'dale me gusta'. Flat Glow usado en 008 (usuario aprobó subirlo; sin grano desde el fix del 13-12).
+Canal de YouTube Shorts de terror en español. Un video por día. **Próximo episodio: 011** (010 subido 2026-12-16). La voz pronuncia mal 'like': escribir 'dale me gusta'. Flat Glow usado en 008 (usuario aprobó subirlo; sin grano desde el fix del 13-12).
 
 ## Reglas (no negociables)
 0. **DURACIÓN MÍNIMA 60 s** (el usuario pidió 60+ s, formato serie: 2-3 mini-historias de temas distintos en un mismo video, ~190-220 palabras, 12-14 líneas). Las historias demasiado cortas no gustan. Si el render da menos de 60 s, alargar las líneas o subir `pad` hasta llegar.
@@ -70,3 +70,9 @@ Gancho: ver 'GANCHO PARA 008' en learnings.md. Estilo Flat Glow de prueba: avisa
 - 011_camara_pasillo.json ya está escrito (175 palabras: alargar a ~195 antes de renderizar).
 
 ## ESTILO (2026-12-15): el usuario descartó Flat Glow y VHS/analog. Usar `"style": "clean"` (sin filtro) en los episodios nuevos.
+
+## PIPELINE VISUAL NUEVO (2026-12-16, el que dio 9/10 en el 010)
+- Ya no se usan las escenas vectoriales ni filtros. Por episodio: escribir `pipeline/assets/NNN_shots.json` ({style, shots:{a0a:desc,...}}, 1-2 tomas por línea) y correr `GEMINI_SVG_MODEL=gemini-3.5-flash-lite python3 pipeline/gen_svg.py pipeline/assets/NNN_shots.json pipeline/assets/NNN` (Gemini escribe SVG; filtro de calidad descarta vacías; reintenta ante 429).
+- En el JSON de la historia: `"style":"clean"`, escenas `img_NNN_a0a+img_NNN_a0b` (el `+` corta a mitad de línea; cargador en `scenes_extra2.py` hace zoom/paneo con easing, polvo y parpadeo).
+- Revisión: `gemini_review.py` con GEMINI_MODEL=gemini-3.5-flash (si da 429 usar gemini-3.5-flash-lite). Subir solo con >=9.
+- 011_camara_pasillo.json es borrador con escenas viejas: rehacer con este pipeline y ~195 palabras.
