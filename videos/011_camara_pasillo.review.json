@@ -1,16 +1,14 @@
-[
- {
-  "score": 9,
-  "ok": true,
-  "issues": [
-   {
-    "t": "00:04",
-    "type": "ritmo",
-    "severity": "baja",
-    "detail": "La transición entre la regla y la historia es un poco abrupta.",
-    "fix": "Añadir un ligero efecto de sonido de estática o un fundido rápido para suavizar la transición."
-   }
-  ],
-  "summary": "El video tiene un excelente ritmo, subtítulos claros y una narrativa envolvente que mantiene la atención. La calidad técnica es alta y está listo para publicar con ajustes mínimos."
- }
-]
+{
+ "score": 9,
+ "ok": true,
+ "issues": [
+  {
+   "t": "00:01",
+   "type": "ritmo",
+   "severity": "baja",
+   "detail": "El texto aparece un poco después de que comienza la locución.",
+   "fix": "Ajustar el keyframe de entrada del texto para que coincida exactamente con el inicio de la palabra 'Si'."
+  }
+ ],
+ "summary": "El video es altamente efectivo, con una narrativa de terror bien estructurada y un ritmo visual dinámico que mantiene la atención. La sincronización de los subtítulos es precisa y el estilo visual es coherente con el género."
+}
