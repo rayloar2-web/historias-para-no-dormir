@@ -79,3 +79,7 @@ Título fórmula "Si a las H:MM <situación concreta>, NO <acción>" + serie de 
 - 009 (13 abuelos, NO CUENTES): 1.022 vistas, 15 likes (1,5%), 5 subs, pero ret 25% (la peor de las largas). 008 sigue subiendo: 1.446 vistas, 28 likes, 6 subs, ret 32%. 006: 1.218 vistas, 8 subs, ret 34%. 007: 747, ret 38%.
 - Título "Si a las 3:07/2:47…, NO…" sostiene ~1.000+ vistas; el problema es la retención (25-34%) en videos de 60 s+. Probar giro antes (línea ≤8) y primeros 3 s más fuertes. 010 y 011 usan ilustraciones nuevas: medir si retienen mejor (010 sale 2026-12-17 00:00Z).
 - Comentarios 0 salvo 1; subs totales ~27 (hito 100 lejos).
+
+## Análisis 2026-12-17 (Windsor, 9 videos; sin cambios fuertes vs 12-16)
+- 008 1.455 vistas/28 likes/6 subs (ret 32%); 009 1.069 (ret 25%); 006 1.218 (ret 34%). 010 (publicado 2026-12-17 00:00Z) aún sin datos en Windsor; 011 sale 2026-12-18 00:00Z.
+- Pendiente medir si ilustraciones nuevas + voz calmada (011) mejoran retención frente a 25-34%. Pocos datos: sin conclusiones fuertes.
