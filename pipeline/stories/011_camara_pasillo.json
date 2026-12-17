@@ -49,5 +49,6 @@
  },
  "bed_gain": 0.4,
  "voice_gain": 1.7,
- "sub_cy": 915
+ "sub_cy": 915,
+ "voice_speed": 0.86
 }
