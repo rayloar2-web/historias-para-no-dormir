@@ -1,0 +1,56 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="grad-screen" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#2a4a6e" />
+      <stop offset="100%" stop-color="#050a12" />
+    </radialGradient>
+    <linearGradient id="grad-hallway" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a1f25" />
+      <stop offset="100%" stop-color="#000000" />
+    </linearGradient>
+    <filter id="blur-fog">
+      <feGaussianBlur stdDeviation="8" />
+    </filter>
+    <filter id="glow-thumb">
+      <feGaussianBlur stdDeviation="3" />
+    </filter>
+  </defs>
+
+  <!-- Fondo: Pasillo oscuro vigilado -->
+  <rect width="720" height="1280" fill="#0a0c10" />
+  <rect x="100" y="200" width="520" height="800" fill="url(#grad-hallway)" rx="20" />
+  
+  <!-- Efecto de cámara (ruido analógico sutil) -->
+  <path d="M100 200 H620 V1000 H100 Z" fill="none" stroke="#222" stroke-width="2" opacity="0.3" />
+  
+  <!-- Silueta al fondo del pasillo -->
+  <ellipse cx="360" cy="350" rx="20" ry="30" fill="#111" filter="url(#blur-fog)" />
+  <rect x="355" y="380" width="10" height="60" fill="#111" />
+
+  <!-- Pantalla del celular (Foco principal) -->
+  <rect x="140" y="400" width="440" height="780" rx="30" fill="url(#grad-screen)" />
+  <rect x="140" y="400" width="440" height="780" rx="30" fill="none" stroke="#3d6b99" stroke-width="4" opacity="0.6" />
+
+  <!-- Reflejo azul en la pantalla -->
+  <path d="M140 400 L580 400 L580 600 L140 1180 Z" fill="#4a90e2" opacity="0.15" />
+
+  <!-- Primer plano: Dedo pulgar temblando -->
+  <g id="thumb" transform="translate(400, 850) rotate(-15)">
+    <path d="M0 0 C-20 -50 20 -120 60 -140 C100 -160 140 -120 130 -60 C120 0 60 50 20 40 Z" fill="#5c6a7a" />
+    <!-- Uña -->
+    <path d="M30 -100 C40 -120 80 -120 90 -100 C80 -90 40 -90 30 -100 Z" fill="#3a4552" opacity="0.8" />
+    <!-- Sombra del dedo -->
+    <path d="M10 40 C30 60 100 50 120 20 L130 50 C100 80 20 90 0 50 Z" fill="#000" opacity="0.4" />
+  </g>
+
+  <!-- Niebla/Atmosfera -->
+  <rect width="720" height="1280" fill="url(#grad-hallway)" opacity="0.2" filter="url(#blur-fog)" />
+
+  <!-- Acento cálido puntual (Luz de notificación o cámara activa) -->
+  <circle cx="530" cy="450" r="8" fill="#ff3333">
+    <animate attributeName="opacity" values="1;0;1" dur="2s" repeatCount="indefinite" />
+  </circle>
+
+  <!-- Sombras profundas de marco -->
+  <rect x="0" y="0" width="720" height="1280" fill="url(#grad-hallway)" opacity="0.4" />
+</svg>
