@@ -5,7 +5,7 @@
   "SUBAS"
  ],
  "style": "clean",
- "pad": 0.2,
+ "pad": 0.12,
  "lines": [
   "Si la cámara del pasillo muestra a alguien parado... no subas.",
   "Instalé una cámara en casa porque mi hermana dice que camino dormida.",
@@ -50,5 +50,5 @@
  "bed_gain": 0.4,
  "voice_gain": 1.7,
  "sub_cy": 915,
- "voice_speed": 0.86
+ "voice_speed": 0.92
 }
