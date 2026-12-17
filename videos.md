@@ -1,5 +1,5 @@
 # Registro de videos
-**Próximo episodio: 011** (010 subido 2026-12-16; slot siguiente: 2026-12-18T00:00Z)
+**Próximo episodio: 012** (011 subido 2026-12-17; slot siguiente: 2026-12-19T00:00Z; voz calmada voice_speed ~0.92)
 
 | # | Título | Gancho | YouTube | Estado |
 |---|--------|--------|---------|--------|
@@ -14,5 +14,4 @@
 | 008 | Sonámbulo y pedido (serie 63 s, Flat Glow + easing) | hook NO VUELVAS | SUBIDO por Windsor (privado, publica 2026-12-14 00:00Z = 21:00 ARG), id Q4i5yr6HURQ, archivo 008_sonambulo_pedido_v2.mp4 |
 | 009 | Geriátrico y hotel (serie 62 s, Flat Glow sin grano) | hook NO CUENTES | SUBIDO por Windsor (privado, publica 2026-12-15 00:00Z = 21:00 ARG), id JEWuG7SJC2w; Gemini 7/10 (fallo menor: plano estático ~0:38 en la tele). Pendiente: subir calidad hasta 9+ en 010 |
 | 010 | Ratón Pérez + muñeco (serie 61,6 s, ilustraciones generadas, sin filtro) | hook NO AGARRES | SUBIDO por Windsor (privado, publica 2026-12-17 00:00Z = 21:00 ARG), id TWwrPRUWivs; Gemini 9.5/9/9 (3.5-flash-lite; con 3.5-flash daba 6-7.8 con escenas vectoriales) |
-
-- 011 (camara pasillo): video listo, Gemini 9/10; NO subido: Windsor limita 1 upload/dia (010 ya subido 2026-12-16). Subir tras 08:00Z 2026-12-17 con publish_at 2026-12-18T00:00Z (recordatorio programado).
+| 011 | Cámara del pasillo (65 s, ilustraciones, voz calmada 0.92) | hook NO SUBAS | SUBIDO por Windsor (privado, publica 2026-12-18 00:00Z = 21:00 ARG), id TGorTHUSa8E; Gemini 9/10 (3.1-flash-lite; 8 con 3.5-flash-lite) |
