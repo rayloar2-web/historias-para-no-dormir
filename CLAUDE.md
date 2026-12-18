@@ -77,3 +77,6 @@ Gancho: ver 'GANCHO PARA 008' en learnings.md. Estilo Flat Glow de prueba: avisa
 - Revisión: `gemini_review.py` con GEMINI_MODEL=gemini-3.5-flash (si da 429 usar gemini-3.5-flash-lite). Subir solo con >=9.
 - 011_camara_pasillo.json es borrador con escenas viejas: rehacer con este pipeline y ~195 palabras.
 - El usuario (2026-12-16) aprobó este estilo ("me encantó"): seguir igual o mejorarlo. No volver a Flat Glow/VHS.
+
+## AUDIO SUAVE (2026-12-18)
+El usuario pidió voz más suave/relajada y sin el ruido tipo VHS (lluvia/hiss, eco). En el guion: `"audio":"soft"` (cadena sin eco, lowpass 7.8k), `"voice":"em_santa"` o `"ef_dora"` (Kokoro), `voice_speed` ~0.88, `sfx` sin `rain`, `bed_gain` 0.3. Ver `pipeline/stories/_voz_suave_plantilla.json`. Elegir voz según muestras que el usuario apruebe. El 011 ya publicado usa la voz vieja.
