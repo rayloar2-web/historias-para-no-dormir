@@ -1,53 +1,483 @@
-<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="100%" height="100%">
   <defs>
-    <radialGradient id="grad-fondo" cx="0.5" cy="0.3" r="0.7">
-      <stop offset="0%" stop-color="#1a2a3a"/>
-      <stop offset="100%" stop-color="#05080a"/>
-    </radialGradient>
-    <filter id="blur-niebla">
-      <feGaussianBlur stdDeviation="8"/>
-    </filter>
-    <filter id="glow">
-      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+    <!-- Filtros de atmósfera y horror analógico -->
+    <filter id="horrorGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
       <feMerge>
-        <feMergeNode in="coloredBlur"/>
-        <feMergeNode in="SourceGraphic"/>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
       </feMerge>
     </filter>
+
+    <filter id="softMist" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="4" result="noise" />
+      <feColorMatrix type="matrix" values="1 0 0 0 0.05  0 1 0 0 0.1  0 0 1 0 0.12  0 0 0 0.28 0" result="coloredNoise" />
+      <feComposite in="coloredNoise" in2="SourceGraphic" operator="in" />
+    </filter>
+
+    <filter id="dripBlur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2" />
+    </filter>
+
+    <filter id="subtleDistort">
+      <feTurbulence type="turbulence" baseFrequency="0.05 0.95" numOctaves="1" result="warp" />
+      <feDisplacementMap xChannelSelector="R" yChannelSelector="G" scale="4" in="SourceGraphic" in2="warp" />
+    </filter>
+
+    <!-- Degradados: Entorno e Iluminación Fría -->
+    <radialGradient id="flickerLight" cx="45%" cy="18%" r="65%">
+      <stop offset="0%" stop-color="#7da8a3" stop-opacity="0.45" />
+      <stop offset="35%" stop-color="#3b585c" stop-opacity="0.25" />
+      <stop offset="70%" stop-color="#111c24" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#04070a" stop-opacity="0.98" />
+    </radialGradient>
+
+    <linearGradient id="wallTileGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#162224" />
+      <stop offset="50%" stop-color="#0d171a" />
+      <stop offset="100%" stop-color="#060b0d" />
+    </linearGradient>
+
+    <!-- Cerámica del Lavabo Blanco Envejecido -->
+    <linearGradient id="sinkRimGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d4dede" />
+      <stop offset="20%" stop-color="#99a8a8" />
+      <stop offset="60%" stop-color="#4d5f63" />
+      <stop offset="100%" stop-color="#131c1e" />
+    </linearGradient>
+
+    <radialGradient id="basinDepth" cx="50%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#081014" />
+      <stop offset="65%" stop-color="#1c2d30" />
+      <stop offset="85%" stop-color="#607577" />
+      <stop offset="100%" stop-color="#a3b4b5" />
+    </radialGradient>
+
+    <!-- Metal Cromado y Sucio de la Canilla -->
+    <linearGradient id="faucetChrome" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1a2527" />
+      <stop offset="25%" stop-color="#55696c" />
+      <stop offset="45%" stop-color="#bcced0" />
+      <stop offset="55%" stop-color="#eaf4f5" />
+      <stop offset="75%" stop-color="#4b5d60" />
+      <stop offset="100%" stop-color="#131b1c" />
+    </linearGradient>
+
+    <!-- Piel Cadavérica Fría -->
+    <linearGradient id="paleSkin" x1="0" y1="1" x2="0.6" y2="0">
+      <stop offset="0%" stop-color="#2a3838" />
+      <stop offset="35%" stop-color="#556e6d" />
+      <stop offset="65%" stop-color="#9bb3b0" />
+      <stop offset="90%" stop-color="#cbe0dc" />
+      <stop offset="100%" stop-color="#e5f2ee" />
+    </linearGradient>
+
+    <linearGradient id="tendonShade" x1="0" y1="0" x2="1" y2="0.8">
+      <stop offset="0%" stop-color="#1f2a2b" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#141a1a" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Cepillo y Pasta de Dientes -->
+    <linearGradient id="brushHandle" x1="0" y1="0" x2="1" y2="0.2">
+      <stop offset="0%" stop-color="#0a2a2f" />
+      <stop offset="40%" stop-color="#14575c" />
+      <stop offset="70%" stop-color="#2bd1c7" />
+      <stop offset="100%" stop-color="#0d3538" />
+    </linearGradient>
+
+    <linearGradient id="toothpasteGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="45%" stop-color="#cadde0" />
+      <stop offset="75%" stop-color="#58858a" />
+      <stop offset="90%" stop-color="#49131a" />
+      <stop offset="100%" stop-color="#1e0508" />
+    </linearGradient>
+
+    <!-- Patrón de Azulejos de Fondo -->
+    <pattern id="tilePattern" width="90" height="60" patternUnits="userSpaceOnUse">
+      <rect width="90" height="60" fill="#0b1315" stroke="#040708" stroke-width="2.5" />
+      <line x1="0" y1="59" x2="90" y2="59" stroke="#162325" stroke-width="1.2" opacity="0.4" />
+      <line x1="89" y1="0" x2="89" y2="60" stroke="#000000" stroke-width="1.5" />
+      <circle cx="45" cy="30" r="1.5" fill="#05090a" />
+    </pattern>
   </defs>
 
-  <!-- Fondo: Azulejos oscuros y textura lavabo -->
-  <rect width="720" height="1280" fill="url(#grad-fondo)"/>
-  <rect x="0" y="600" width="720" height="680" fill="#2c3e50" opacity="0.4"/>
-  <path d="M0 600 L720 600 L720 1280 L0 1280 Z" fill="url(#grad-fondo)"/>
-  
-  <!-- Lavabo blanco con sombras -->
-  <path d="M100 850 Q360 800 620 850 L580 1280 L140 1280 Z" fill="#bdc3c7" stroke="#7f8c8d" stroke-width="2"/>
-  <ellipse cx="360" cy="950" rx="150" ry="60" fill="#1a1a1a" opacity="0.8"/>
-  
-  <!-- Canilla goteando -->
-  <path d="M360 500 L360 650 M360 650 L380 650" stroke="#95a5a6" stroke-width="15" stroke-linecap="round"/>
-  <circle cx="380" cy="660" r="4" fill="#ecf0f1" filter="url(#glow)"/>
-  
-  <!-- Mano pálida (Primer plano) -->
-  <g id="mano" transform="translate(50, 600)">
-    <path d="M100 200 C100 100 200 50 300 100 L350 250 L250 400 Z" fill="#dcdde1"/>
-    <path d="M280 120 L450 150 L470 200 L320 220 Z" fill="#dcdde1"/>
-    <!-- Dedos -->
-    <rect x="440" y="140" width="80" height="20" rx="10" fill="#dcdde1"/>
-    <rect x="430" y="170" width="80" height="20" rx="10" fill="#dcdde1"/>
+  <!-- ================= CAPA 1: FONDO (Pared, Azulejos, Espejo Tenebroso) ================= -->
+  <g id="BackgroundLayer">
+    <!-- Pared con Azulejos -->
+    <rect width="720" height="1280" fill="url(#wallTileGrad)" />
+    <rect width="720" height="800" fill="url(#tilePattern)" />
+
+    <!-- Suciedad y moho en pared -->
+    <path d="M0,0 L250,0 C210,120 280,240 180,360 C120,440 40,490 0,520 Z" fill="#050808" opacity="0.85" />
+    <path d="M720,0 L520,0 C540,90 490,180 550,290 C620,410 650,470 720,530 Z" fill="#040607" opacity="0.9" />
+
+    <!-- Humedad escurriendo (Azulejos sucios) -->
+    <path d="M140,120 Q145,260 142,380 Q138,440 143,510" stroke="#05090a" stroke-width="4.5" fill="none" opacity="0.7" />
+    <path d="M580,60 Q575,200 578,340 Q582,420 579,480" stroke="#030606" stroke-width="6" fill="none" opacity="0.8" />
+    <path d="M310,40 Q315,140 312,250" stroke="#081012" stroke-width="3" fill="none" opacity="0.6" />
+
+    <!-- Marco del Espejo / Botiquín Vintage empotrado -->
+    <rect x="120" y="70" width="480" height="490" rx="6" fill="#080c0d" stroke="#1c2b2d" stroke-width="7" />
+    <rect x="135" y="85" width="450" height="460" rx="3" fill="#0b1618" />
+
+    <!-- Interior del espejo: Reflejo macabro con figura acechando -->
+    <g id="MirrorReflection">
+      <!-- Fondo turbio del espejo -->
+      <rect x="135" y="85" width="450" height="460" fill="#132022" />
+      <path d="M135,85 L585,545 L135,545 Z" fill="#091012" opacity="0.6" />
+
+      <!-- Azulejos reflejados distorsionados -->
+      <g opacity="0.15" stroke="#3d5759" stroke-width="1">
+        <line x1="135" y1="160" x2="585" y2="160" />
+        <line x1="135" y1="240" x2="585" y2="240" />
+        <line x1="135" y1="320" x2="585" y2="320" />
+        <line x1="220" y1="85" x2="220" y2="545" />
+        <line x1="320" y1="85" x2="320" y2="545" />
+        <line x1="420" y1="85" x2="420" y2="545" />
+        <line x1="520" y1="85" x2="520" y2="545" />
+      </g>
+
+      <!-- Habitación trasera oscura reflejada -->
+      <rect x="235" y="110" width="250" height="435" fill="#040607" />
+
+      <!-- Entidad acechante en el umbral del reflejo (Analog Horror entity) -->
+      <g id="LurkingEntity" opacity="0.88">
+        <!-- Silueta humanoide elongada -->
+        <path d="M330,225 C330,195 345,170 360,170 C375,170 390,195 390,225 C390,250 378,268 360,268 C342,268 330,250 330,225 Z" fill="#020304" />
+        <path d="M320,270 C340,265 380,265 400,270 C415,280 435,340 440,430 L280,430 C285,340 305,280 320,270 Z" fill="#020304" />
+        <!-- Cabeza ladeada anormalmente perturbadora -->
+        <ellipse cx="360" cy="220" rx="22" ry="30" fill="#080d0e" />
+        <!-- Ojos fijos brillantes y vacíos característicos de analog horror -->
+        <ellipse cx="351" cy="216" rx="3.5" ry="4.5" fill="#b8d4cf" />
+        <ellipse cx="369" cy="217" rx="3.5" ry="4.5" fill="#b8d4cf" />
+        <circle cx="351" cy="216" r="1.2" fill="#020404" />
+        <circle cx="369" cy="217" r="1.2" fill="#020404" />
+        <!-- Sonrisa sutilmente antinatural, alargada y oscura -->
+        <path d="M346,236 Q360,246 374,236" stroke="#000000" stroke-width="2.5" fill="none" />
+        <path d="M348,237 Q360,245 372,237" stroke="#3b5250" stroke-width="0.8" fill="none" />
+      </g>
+
+      <!-- Manchas de humedad y corrosión en el cristal del espejo -->
+      <path d="M135,85 Q220,130 180,220 Q150,260 135,280 Z" fill="#203332" opacity="0.4" />
+      <path d="M540,85 Q510,180 570,240 Q585,250 585,260 L585,85 Z" fill="#182729" opacity="0.5" />
+      <path d="M280,545 Q360,490 440,545 Z" fill="#0b1617" opacity="0.7" />
+
+      <!-- Grieta vertical pronunciada en el espejo -->
+      <path d="M260,85 L285,190 L275,250 L310,360 L295,440 L330,545" stroke="#486263" stroke-width="2" fill="none" opacity="0.7" />
+      <path d="M285,190 L320,230" stroke="#334749" stroke-width="1.2" fill="none" opacity="0.6" />
+      <path d="M310,360 L280,390" stroke="#334749" stroke-width="1.2" fill="none" opacity="0.6" />
+    </g>
+
+    <!-- Repisa del espejo inferior con sombra proyectada -->
+    <rect x="105" y="550" width="510" height="22" rx="3" fill="#1d2a2d" stroke="#0a1012" stroke-width="2" />
+    <path d="M110,572 L610,572 L580,615 L140,615 Z" fill="#030506" opacity="0.8" />
   </g>
 
-  <!-- Cepillo de dientes con pasta -->
-  <g id="cepillo" transform="translate(350, 750) rotate(-20)">
-    <rect x="0" y="0" width="200" height="15" rx="5" fill="#34495e"/>
-    <rect x="180" y="-10" width="40" height="30" rx="5" fill="#ecf0f1"/>
-    <path d="M220 -5 L240 -5 L230 15 Z" fill="#a29bfe" filter="url(#glow)"/>
+  <!-- ================= CAPA 2: PLANO MEDIO (Lavabo de Porcelana, Canilla y Goteo) ================= -->
+  <g id="MidgroundSink">
+    <!-- Tubería visible bajo el lavabo / Pared inferior en sombras -->
+    <rect x="335" y="930" width="50" height="220" fill="#080e10" stroke="#020405" stroke-width="3" />
+    <path d="M335,1040 Q335,1110 270,1110 L250,1110 L250,1140 L275,1140 Q365,1140 365,1040 Z" fill="#0c1517" />
+
+    <!-- Reborde exterior y estructura del lavabo de porcelana blanco sucio -->
+    <!-- Gran cuenco de cerámica visto en perspectiva semipicada -->
+    <path d="M40,730 C40,630 180,615 360,615 C540,615 680,630 680,730 C680,890 560,980 360,980 C160,980 40,890 40,730 Z" fill="url(#sinkRimGrad)" stroke="#19282b" stroke-width="4" />
+
+    <!-- Interior de la bacha / cuenca profunda del lavabo -->
+    <ellipse cx="360" cy="765" rx="275" ry="175" fill="url(#basinDepth)" />
+
+    <!-- Manchas de óxido, sarro y suciedad en el desagüe -->
+    <path d="M360,775 C310,775 285,810 285,835 C285,875 330,900 360,900 C390,900 435,875 435,835 C435,810 410,775 360,775 Z" fill="#0c1a1a" opacity="0.9" />
+    <path d="M340,720 Q360,780 355,830" stroke="#2a1e13" stroke-width="12" fill="none" opacity="0.45" filter="url(#dripBlur)" />
+    <path d="M365,710 Q370,760 368,830" stroke="#1c2415" stroke-width="9" fill="none" opacity="0.5" filter="url(#dripBlur)" />
+
+    <!-- Desagüe cromado con rejilla oscura -->
+    <ellipse cx="360" cy="840" rx="34" ry="20" fill="#070b0c" stroke="#3a4c4e" stroke-width="4" />
+    <ellipse cx="360" cy="840" rx="22" ry="12" fill="#000000" />
+    <!-- Huecos del desagüe -->
+    <circle cx="360" cy="840" r="4.5" fill="#030506" />
+    <circle cx="350" cy="838" r="3" fill="#030506" />
+    <circle cx="370" cy="838" r="3" fill="#030506" />
+    <circle cx="355" cy="844" r="3" fill="#030506" />
+    <circle cx="365" cy="844" r="3" fill="#030506" />
+
+    <!-- Agua estancada turbia alrededor del fondo -->
+    <ellipse cx="360" cy="846" rx="85" ry="32" fill="#162e30" opacity="0.4" />
+    <ellipse cx="360" cy="846" rx="70" ry="24" fill="none" stroke="#3a6063" stroke-width="1.5" opacity="0.4" />
+    <ellipse cx="360" cy="847" rx="105" ry="40" fill="none" stroke="#254245" stroke-width="1.2" opacity="0.3" />
+
+    <!-- Rebordes y brillos de luz en la porcelana curva -->
+    <path d="M90,720 C140,650 250,635 360,635 C470,635 580,650 630,720 C540,670 450,655 360,655 C270,655 180,670 90,720 Z" fill="#a8bcbd" opacity="0.4" />
+    <path d="M120,770 C160,860 250,935 360,945 C470,945 560,860 600,770 C530,860 450,915 360,915 C270,915 190,860 120,770 Z" fill="#091214" opacity="0.6" />
+
+    <!-- Grifería / Canilla Vintage Cromada -->
+    <g id="VintageFaucet">
+      <!-- Sombra proyectada por el grifo sobre el lavabo -->
+      <path d="M360,620 Q395,680 430,750 Q410,765 375,760 Q350,710 345,620 Z" fill="#040708" opacity="0.75" />
+
+      <!-- Base montada en la pared/lavabo -->
+      <path d="M325,615 L395,615 L405,628 L315,628 Z" fill="#131c1e" stroke="#080c0d" stroke-width="2" />
+      <rect x="330" y="585" width="60" height="30" rx="4" fill="url(#faucetChrome)" stroke="#090f10" stroke-width="1.5" />
+      <cylinder cx="360" cy="585" rx="20" ry="8" />
+      
+      <!-- Cuello de ganso curvado hacia adelante -->
+      <path d="M342,590 C340,430 350,420 360,420 C370,420 380,430 378,590 Z" fill="url(#faucetChrome)" />
+      <!-- Curva pronunciada saliendo hacia el espectador y abajo -->
+      <path d="M342,470 C340,390 355,360 360,360 C365,360 380,390 378,470 Z" fill="url(#faucetChrome)" />
+      <!-- Cabeza de la canilla curvada hacia abajo apuntando a la bacha -->
+      <path d="M343,410 C343,365 377,365 377,410 L382,490 C382,505 338,505 338,490 Z" fill="url(#faucetChrome)" stroke="#111819" stroke-width="2" />
+
+      <!-- Boca del grifo / Aireador sucio con sarro verde/calcáreo -->
+      <ellipse cx="360" cy="495" rx="21" ry="9" fill="#1b292b" stroke="#090f10" stroke-width="2" />
+      <ellipse cx="360" cy="496" rx="15" ry="6" fill="#050808" />
+      <ellipse cx="360" cy="497" rx="12" ry="4" fill="#2d4233" /> <!-- Moho verdoso en la boca -->
+
+      <!-- Llaves laterales del agua (Fría y Caliente estilo cruz antigua) -->
+      <!-- Llave Izquierda -->
+      <path d="M265,595 L315,605 L310,615 L260,605 Z" fill="url(#faucetChrome)" />
+      <circle cx="260" cy="600" r="16" fill="url(#faucetChrome)" stroke="#0e1718" stroke-width="2" />
+      <circle cx="260" cy="600" r="5" fill="#2f4244" />
+      
+      <!-- Llave Derecha -->
+      <path d="M455,595 L405,605 L410,615 L460,605 Z" fill="url(#faucetChrome)" />
+      <circle cx="460" cy="600" r="16" fill="url(#faucetChrome)" stroke="#0e1718" stroke-width="2" />
+      <circle cx="460" cy="600" r="5" fill="#3b1d1d" /> <!-- Mancha herrumbrosa/roja -->
+
+      <!-- Reflejos de luz especular en el metal -->
+      <path d="M356,368 C358,410 357,485 357,493" stroke="#e6f4f5" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.85" />
+      <path d="M348,390 C349,430 348,475 346,488" stroke="#162325" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.9" />
+
+      <!-- GOTA DE AGUA GOTICULANDO (Tensión y congelamiento del instante) -->
+      <!-- Gota alargándose desde la boca del grifo -->
+      <path d="M358,500 C356,515 354,530 358,542 C360,548 364,548 365,542 C368,530 365,515 363,500 Z" fill="#8cb9ba" opacity="0.75" />
+      <ellipse cx="360.5" cy="542" rx="3.5" ry="4.5" fill="#c7e6e5" opacity="0.9" />
+
+      <!-- Gota solitaria suspendida cayendo en el aire -->
+      <g transform="translate(0, 110)">
+        <path d="M360,570 C354,582 352,592 355,599 C358,605 363,605 366,599 C369,592 367,582 360,570 Z" fill="#95c2bf" opacity="0.85" filter="url(#horrorGlow)" />
+        <ellipse cx="358" cy="596" rx="2" ry="3" fill="#ffffff" opacity="0.95" />
+        <circle cx="361" cy="593" r="1" fill="#1c3033" />
+      </g>
+
+      <!-- Onda expansiva donde cayeron gotas previas en la bacha -->
+      <ellipse cx="360" cy="830" rx="42" ry="15" fill="none" stroke="#487173" stroke-width="1.8" opacity="0.7" />
+      <ellipse cx="360" cy="830" rx="25" ry="9" fill="none" stroke="#719d9e" stroke-width="2.2" opacity="0.85" />
+      <circle cx="360" cy="830" r="3" fill="#9ee2df" opacity="0.9" />
+    </g>
   </g>
 
-  <!-- Niebla y atmósfera -->
-  <rect width="720" height="1280" fill="#34495e" opacity="0.15" filter="url(#blur-niebla)"/>
-  
-  <!-- Sombras profundas -->
-  <rect x="0" y="0" width="720" height="1280" fill="url(#grad-fondo)" opacity="0.3"/>
+  <!-- ================= CAPA 3: PRIMER PLANO (Mano Pálida Realista sosteniendo el Cepillo) ================= -->
+  <g id="ForegroundHandAndBrush">
+    <!-- Sombra propia masiva de la mano proyectándose hacia el fondo/lavabo -->
+    <path d="M220,1280 C230,1100 240,1000 310,930 C380,860 450,840 540,860 C630,880 720,950 720,1050 L720,1280 Z" fill="#020405" opacity="0.8" filter="url(#dripBlur)" />
+
+    <!-- Sombra arrojada por los dedos sobre el cepillo -->
+    <ellipse cx="380" cy="980" rx="140" ry="25" fill="#050809" opacity="0.6" filter="url(#dripBlur)" />
+
+    <!-- CEPILLO DE DIENTES (En posición diagonal prominente) -->
+    <g id="Toothbrush">
+      <!-- Mango del cepillo (Perspectiva anatómica, ergonómica) -->
+      <!-- Extremo del mango que se aleja hacia la izquierda abajo -->
+      <path d="M120,1065 C160,1045 230,1015 320,990 L335,972 C240,995 170,1025 125,1050 Z" fill="#0a2a2b" opacity="0.8" />
+      
+      <!-- Cuerpo del mango bajo y entre los dedos -->
+      <path d="M115,1055 C220,1005 310,970 410,935 C480,910 520,880 570,845 L590,830 C600,822 612,828 610,838 C605,855 570,880 500,925 C410,980 290,1035 125,1075 Z" fill="url(#brushHandle)" stroke="#092021" stroke-width="2" />
+      
+      <!-- Inserción de goma antideslizante grisácea/verde oscura en el mango -->
+      <path d="M260,995 C310,975 365,955 425,930 L430,940 C370,965 315,985 265,1005 Z" fill="#071718" />
+      <path d="M280,988 L295,982 M315,975 L330,969 M350,962 L365,956 M385,948 L400,942" stroke="#1b3f3f" stroke-width="2" />
+
+      <!-- Cuello estrecho del cepillo hacia el cabezal -->
+      <path d="M545,860 L595,825 C605,818 615,815 625,820 L640,828 C645,832 642,840 632,845 L585,880 Z" fill="#1b6366" />
+
+      <!-- Cabezal blanco del cepillo -->
+      <path d="M605,820 C615,810 635,795 660,780 C680,768 695,775 690,790 C680,815 655,835 630,850 Z" fill="#d3e3e0" stroke="#486967" stroke-width="2" />
+
+      <!-- CERDAS DEL CEPILLO (Bloque denso y detallado orientado hacia arriba) -->
+      <!-- Base de cerdas oscuras/sombra -->
+      <path d="M625,818 L678,778 L668,760 L615,800 Z" fill="#1b3336" />
+
+      <!-- Cerdas individuales y textura (Verdes azuladas y blancas) -->
+      <g stroke="#9de0d6" stroke-width="1.2" opacity="0.85">
+        <!-- Mechones en hilera -->
+        <line x1="620" y1="805" x2="605" y2="760" />
+        <line x1="625" y1="800" x2="610" y2="755" />
+        <line x1="630" y1="796" x2="615" y2="750" />
+        <line x1="635" y1="792" x2="620" y2="746" />
+        <line x1="642" y1="787" x2="628" y2="742" />
+        <line x1="650" y1="782" x2="635" y2="738" />
+        <line x1="658" y1="777" x2="643" y2="733" />
+        <line x1="665" y1="772" x2="650" y2="728" />
+        <line x1="672" y1="768" x2="658" y2="724" />
+        <line x1="678" y1="764" x2="665" y2="720" />
+      </g>
+      <!-- Mechones frontales blancos -->
+      <g stroke="#ffffff" stroke-width="1.4" opacity="0.95">
+        <line x1="628" y1="812" x2="614" y2="765" />
+        <line x1="636" y1="806" x2="622" y2="760" />
+        <line x1="645" y1="800" x2="632" y2="754" />
+        <line x1="655" y1="794" x2="642" y2="748" />
+        <line x1="664" y1="788" x2="652" y2="742" />
+        <line x1="672" y1="782" x2="660" y2="738" />
+      </g>
+
+      <!-- PASTA DENTAL (Ominosa, densa, realista con relieve tridimensional) -->
+      <!-- Pasta blanca con una perturbadora veta oscura/rojo negruzco casi imperceptible -->
+      <!-- Masa principal ondulada sobre las cerdas -->
+      <path d="M608,765 C615,740 635,735 650,738 C665,740 675,730 682,720 C688,710 695,720 688,730 C675,750 660,755 645,750 C630,745 620,765 612,772 Z" fill="url(#toothpasteGrad)" stroke="#39585c" stroke-width="1.2" />
+
+      <!-- Volumen superior iluminado (brillo húmedo de la pasta) -->
+      <path d="M616,758 C625,745 638,742 652,744 C668,746 678,732 684,724" stroke="#ffffff" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.9" />
+      <!-- Veta enfermiza coagulada/rojiza oscura en el centro de la pasta (Detalle macabro sutil) -->
+      <path d="M622,760 C632,752 645,749 660,750 C672,750 680,738 683,730" stroke="#5a0e17" stroke-width="2" fill="none" opacity="0.75" />
+
+      <!-- Pequeño copo o gota colgante de pasta viscosa a punto de caer -->
+      <path d="M610,772 C608,780 610,788 614,792 C617,794 619,790 618,784 C616,778 616,774 612,772 Z" fill="#eaf2f1" opacity="0.9" />
+    </g>
+
+    <!-- LA MANO PÁLIDA (Anatomía detallada: Palma dorsal, Nudillos, Uñas cianóticas) -->
+    <!-- Entrando dramáticamente desde la esquina inferior derecha -->
+    <g id="HandAnatomy">
+      <!-- Antebrazo y muñeca saliendo del encuadre inferior derecho -->
+      <path d="M470,1280 L440,1180 C430,1130 435,1080 430,1050 C420,1010 395,995 380,980 L350,960 L380,920 C420,930 460,960 490,990 C540,1040 590,1120 640,1280 Z" fill="url(#paleSkin)" />
+
+      <!-- Sombra de tendones y huecos anatómicos dorsales -->
+      <path d="M460,1180 C455,1110 445,1060 415,1015 L435,1010 C465,1055 475,1110 480,1180 Z" fill="url(#tendonShade)" />
+      <path d="M510,1190 C515,1125 520,1070 500,1025 L518,1020 C540,1065 535,1125 530,1190 Z" fill="url(#tendonShade)" />
+
+      <!-- Venas subcutáneas abultadas azuladas/violáceas (Signo de descomposición / frío extremo) -->
+      <g fill="none" opacity="0.45">
+        <path d="M545,1230 Q530,1160 515,1120 Q505,1085 512,1045 Q515,1020 500,995" stroke="#254d5c" stroke-width="4.5" stroke-linecap="round" />
+        <path d="M515,1120 Q485,1090 470,1045 Q460,1010 440,990" stroke="#2c5157" stroke-width="3" stroke-linecap="round" />
+        <path d="M465,1250 Q455,1190 445,1150 Q435,1105 440,1070" stroke="#334759" stroke-width="3.5" stroke-linecap="round" />
+        <path d="M530,1145 Q560,1105 565,1065" stroke="#234354" stroke-width="2.5" stroke-linecap="round" />
+      </g>
+
+      <!-- DEDO ÍNDICE (Envuelve firmemente el mango por arriba) -->
+      <!-- Falange proximal, medial y distal del índice -->
+      <g id="IndexFinger">
+        <!-- Sombra base del índice -->
+        <path d="M420,945 C410,910 420,865 445,845 C470,825 505,820 535,840 C550,850 560,870 550,890 C540,910 500,935 445,955 Z" fill="#324545" />
+
+        <!-- Cuerpo del dedo índice con volumen tridimensional -->
+        <path d="M430,940 C420,900 435,855 460,838 C482,822 515,822 540,840 C555,852 558,870 545,885 C528,905 480,935 435,945 Z" fill="url(#paleSkin)" stroke="#223334" stroke-width="1.5" />
+
+        <!-- Nudillo del índice arrugado y tenso -->
+        <path d="M438,918 C432,900 436,878 448,862 C460,850 478,845 495,848" fill="none" stroke="#688280" stroke-width="1.8" opacity="0.75" />
+        <path d="M452,875 C458,868 468,865 476,866" fill="none" stroke="#233536" stroke-width="1.5" />
+        <path d="M455,882 C462,875 472,872 480,874" fill="none" stroke="#233536" stroke-width="1.5" />
+
+        <!-- Uña del índice (Cianótica, amoratada en la base, realista) -->
+        <path d="M530,845 C540,848 548,856 544,868 C540,874 532,872 525,865 C522,855 524,848 530,845 Z" fill="#526970" stroke="#1d282b" stroke-width="1" />
+        <path d="M532,848 C538,851 542,858 540,865" stroke="#8da8ad" stroke-width="1.2" fill="none" opacity="0.8" />
+        <ellipse cx="528" cy="860" rx="3" ry="5" fill="#2d1c24" opacity="0.7" /> <!-- Mancha de sangre seca subungueal -->
+      </g>
+
+      <!-- DEDO PULGAR (En primer plano oponiéndose y presionando el mango) -->
+      <g id="ThumbFinger">
+        <!-- Sombra proyectada bajo el pulgar -->
+        <path d="M330,990 C330,950 360,920 400,905 C435,895 470,910 475,935 C480,960 450,985 410,1005 C370,1020 335,1015 330,990 Z" fill="#0d1718" opacity="0.8" />
+
+        <!-- Masa muscular del pulgar (Eminencia tenar potente) -->
+        <path d="M350,1110 C330,1070 325,1030 340,990 C355,950 380,925 425,910 C465,898 485,915 480,940 C475,968 440,995 400,1025 C370,1050 365,1085 350,1110 Z" fill="url(#paleSkin)" stroke="#1a2729" stroke-width="2" />
+
+        <!-- Nudillo inter读取fálangico del pulgar doblado con fuerza -->
+        <path d="M410,925 C430,918 450,922 462,935 C468,945 465,958 455,968" fill="none" stroke="#7e9996" stroke-width="2" opacity="0.8" />
+        <path d="M425,932 C438,928 448,932 455,940" fill="none" stroke="#223334" stroke-width="1.5" />
+        <path d="M428,940 C438,936 446,940 452,946" fill="none" stroke="#223334" stroke-width="1.5" />
+
+        <!-- Falange distal del pulgar ejerciendo presión directa sobre el cepillo -->
+        <path d="M425,915 C440,905 468,905 485,918 C498,928 500,945 490,958 C478,970 455,972 435,965 Z" fill="url(#paleSkin)" />
+
+        <!-- Uña del pulgar muy visible en escorzo -->
+        <path d="M465,912 C478,914 488,922 485,936 C482,944 472,946 462,940 C458,930 460,918 465,912 Z" fill="#60797f" stroke="#1c282a" stroke-width="1.2" />
+        <!-- Brillo en la uña pálida -->
+        <path d="M468,916 C476,918 482,925 480,933" stroke="#b2cbcf" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.85" />
+        <!-- Cutícula seca y agrietada -->
+        <path d="M460,922 C462,932 468,938 474,940" stroke="#1d0d10" stroke-width="1.2" fill="none" opacity="0.8" />
+      </g>
+
+      <!-- DEDO MEDIO (Visible debajo del mango envolviéndolo desde abajo) -->
+      <g id="MiddleFinger">
+        <path d="M450,970 C480,955 515,950 535,965 C550,978 548,995 530,1010 C510,1025 470,1035 440,1020 Z" fill="url(#paleSkin)" stroke="#1a2527" stroke-width="1.8" />
+        <!-- Nudillo y arrugas del medio -->
+        <path d="M485,970 C498,968 512,972 522,982" fill="none" stroke="#233535" stroke-width="1.6" />
+        <!-- Extremo y uña apenas asomando por detrás -->
+        <path d="M528,975 C538,978 542,988 538,998 C532,1002 525,998 522,990 Z" fill="#4d6469" />
+      </g>
+
+      <!-- DEDO ANULAR Y MEÑIQUE (Plegados hacia la palma en tensión crispada) -->
+      <g id="RingAndPinky">
+        <!-- Anular -->
+        <path d="M430,1015 C460,1005 490,1008 505,1022 C518,1035 515,1050 495,1062 C475,1072 445,1065 425,1045 Z" fill="#435959" stroke="#182324" stroke-width="1.5" />
+        <path d="M460,1020 C472,1020 485,1025 492,1034" fill="none" stroke="#1a2727" stroke-width="1.5" />
+
+        <!-- Meñique crispado más abajo -->
+        <path d="M415,1060 C440,1050 468,1055 480,1070 C490,1082 485,1098 468,1108 C448,1118 425,1108 410,1088 Z" fill="#324545" stroke="#131d1e" stroke-width="1.5" />
+        <path d="M440,1068 C450,1068 460,1072 468,1080" fill="none" stroke="#152121" stroke-width="1.4" />
+      </g>
+
+      <!-- Gotas de agua helada resbalando por la muñeca y mano pálida -->
+      <path d="M495,1060 Q492,1080 493,1100" stroke="#79a3a1" stroke-width="1.8" fill="none" opacity="0.6" />
+      <circle cx="493" cy="1102" r="2.2" fill="#b9dcda" opacity="0.8" />
+      <path d="M420,1060 Q418,1095 422,1125" stroke="#688e8c" stroke-width="1.5" fill="none" opacity="0.5" />
+      <circle cx="422" cy="1126" r="1.8" fill="#a6cfcc" opacity="0.75" />
+    </g>
+  </g>
+
+  <!-- ================= CAPA 4: EFECTOS CINEMATOGRÁFICOS Y ANALOG HORROR ================= -->
+  <!-- Niebla espesa baja y condensación flotando en el ambiente -->
+  <rect x="0" y="0" width="720" height="1280" fill="#0c1d21" filter="url(#softMist)" opacity="0.32" pointer-events="none" />
+
+  <!-- Iluminación dramática superior: Tubo fluorescente macilento y parpadeante fuera de campo -->
+  <rect width="720" height="1280" fill="url(#flickerLight)" pointer-events="none" />
+
+  <!-- Viñeta cinematográfica oscura en bordes y esquinas pronunciadas -->
+  <radialGradient id="vignette" cx="50%" cy="50%" r="70%">
+    <stop offset="40%" stop-color="#000000" stop-opacity="0" />
+    <stop offset="80%" stop-color="#020507" stop-opacity="0.75" />
+    <stop offset="100%" stop-color="#000203" stop-opacity="0.96" />
+  </radialGradient>
+  <rect width="720" height="1280" fill="url(#vignette)" pointer-events="none" />
+
+  <!-- Efecto Scanlines de cinta VHS / Pantalla CRT sutil (Terror Analógico) -->
+  <g opacity="0.12" stroke="#000000" stroke-width="1.5" pointer-events="none">
+    <line x1="0" y1="40" x2="720" y2="40" />
+    <line x1="0" y1="80" x2="720" y2="80" />
+    <line x1="0" y1="120" x2="720" y2="120" />
+    <line x1="0" y1="160" x2="720" y2="160" />
+    <line x1="0" y1="200" x2="720" y2="200" />
+    <line x1="0" y1="240" x2="720" y2="240" />
+    <line x1="0" y1="280" x2="720" y2="280" />
+    <line x1="0" y1="320" x2="720" y2="320" />
+    <line x1="0" y1="360" x2="720" y2="360" />
+    <line x1="0" y1="400" x2="720" y2="400" />
+    <line x1="0" y1="440" x2="720" y2="440" />
+    <line x1="0" y1="480" x2="720" y2="480" />
+    <line x1="0" y1="520" x2="720" y2="520" />
+    <line x1="0" y1="560" x2="720" y2="560" />
+    <line x1="0" y1="600" x2="720" y2="600" />
+    <line x1="0" y1="640" x2="720" y2="640" />
+    <line x1="0" y1="680" x2="720" y2="680" />
+    <line x1="0" y1="720" x2="720" y2="720" />
+    <line x1="0" y1="760" x2="720" y2="760" />
+    <line x1="0" y1="800" x2="720" y2="800" />
+    <line x1="0" y1="840" x2="720" y2="840" />
+    <line x1="0" y1="880" x2="720" y2="880" />
+    <line x1="0" y1="920" x2="720" y2="920" />
+    <line x1="0" y1="960" x2="720" y2="960" />
+    <line x1="0" y1="1000" x2="720" y2="1000" />
+    <line x1="0" y1="1040" x2="720" y2="1040" />
+    <line x1="0" y1="1080" x2="720" y2="1080" />
+    <line x1="0" y1="1120" x2="720" y2="1120" />
+    <line x1="0" y1="1160" x2="720" y2="1160" />
+    <line x1="0" y1="1200" x2="720" y2="1200" />
+    <line x1="0" y1="1240" x2="720" y2="1240" />
+  </g>
+
+  <!-- Aberración cromática / Glitch estático en borde inferior (clásico Analog Horror) -->
+  <path d="M0,1268 L720,1268" stroke="#38ffe9" stroke-width="2" opacity="0.15" />
+  <path d="M0,1272 L720,1272" stroke="#ff2a4b" stroke-width="1.5" opacity="0.18" />
+  <rect x="0" y="1265" width="720" height="15" fill="#000000" opacity="0.4" />
 </svg>

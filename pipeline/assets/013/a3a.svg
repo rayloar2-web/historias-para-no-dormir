@@ -1,53 +1,435 @@
-<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="100%" height="100%">
   <defs>
-    <radialGradient id="grad-vignette" cx="50%" cy="50%" r="70%">
-      <stop offset="0%" stop-color="transparent" />
-      <stop offset="100%" stop-color="#05080a" />
-    </radialGradient>
-    <linearGradient id="grad-cold-light" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#2c3e50" />
-      <stop offset="100%" stop-color="#000000" />
-    </linearGradient>
-    <filter id="blur-fog">
+    <!-- Analog Horror Grain & Noise Filters -->
+    <filter id="horror-grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4" result="noise" />
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.07 0" />
+      <feBlend in="SourceGraphic" in2="noise" mode="overlay" />
+    </filter>
+
+    <!-- Blur Filters for Depth of Field -->
+    <filter id="blur-background" x="-20%" y="-20%" width="140%" height="140%">
       <feGaussianBlur stdDeviation="8" />
     </filter>
+    
+    <filter id="blur-foreground" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="15" />
+    </filter>
+
+    <filter id="blur-fog" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="25" />
+    </filter>
+
+    <filter id="glow-light" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="12" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" mode="over" />
+    </filter>
+
+    <!-- Color Gradients -->
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#03080c" />
+      <stop offset="50%" stop-color="#08131a" />
+      <stop offset="100%" stop-color="#020406" />
+    </linearGradient>
+
+    <radialGradient id="cold-light-cone" cx="70%" cy="20%" r="80%">
+      <stop offset="0%" stop-color="#3b6e79" stop-opacity="0.45" />
+      <stop offset="40%" stop-color="#18363e" stop-opacity="0.25" />
+      <stop offset="80%" stop-color="#061014" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#020507" stop-opacity="0.98" />
+    </radialGradient>
+
+    <linearGradient id="tile-h-light" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1c333d" stop-opacity="0.6" />
+      <stop offset="50%" stop-color="#0b171d" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#04090c" stop-opacity="0.95" />
+    </linearGradient>
+
+    <!-- Skin Base & Shading Gradients -->
+    <linearGradient id="skin-base" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#677f8a" />
+      <stop offset="50%" stop-color="#435963" />
+      <stop offset="100%" stop-color="#23323a" />
+    </linearGradient>
+
+    <radialGradient id="skin-highlight" cx="50%" cy="30%" r="60%">
+      <stop offset="0%" stop-color="#9cb9c4" stop-opacity="0.7" />
+      <stop offset="50%" stop-color="#55707c" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#203038" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="eye-socket-shadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#070d12" stop-opacity="0.95" />
+      <stop offset="60%" stop-color="#111c24" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#2c3e47" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Eye Gradients -->
+    <radialGradient id="sclera-grad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#cbe0e8" />
+      <stop offset="60%" stop-color="#8ba4ad" />
+      <stop offset="90%" stop-color="#496069" />
+      <stop offset="100%" stop-color="#22333b" />
+    </radialGradient>
+
+    <radialGradient id="iris-grad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#112229" />
+      <stop offset="25%" stop-color="#1d4854" />
+      <stop offset="60%" stop-color="#3da1b5" />
+      <stop offset="85%" stop-color="#1b5663" />
+      <stop offset="100%" stop-color="#081a21" />
+    </radialGradient>
+
+    <linearGradient id="mirror-frame-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1f2d33" />
+      <stop offset="25%" stop-color="#0d1518" />
+      <stop offset="50%" stop-color="#2a3b42" />
+      <stop offset="75%" stop-color="#080e10" />
+      <stop offset="100%" stop-color="#141f24" />
+    </linearGradient>
+
+    <linearGradient id="glass-reflection" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5fa4b5" stop-opacity="0.15" />
+      <stop offset="30%" stop-color="#ffffff" stop-opacity="0.03" />
+      <stop offset="70%" stop-color="#000000" stop-opacity="0.1" />
+      <stop offset="100%" stop-color="#2f5b66" stop-opacity="0.08" />
+    </linearGradient>
+
+    <!-- Scanline Pattern for Analog Horror Vibe -->
+    <pattern id="scanlines" width="720" height="4" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="720" y2="0" stroke="#000000" stroke-width="1.2" opacity="0.3" />
+    </pattern>
+
+    <!-- Tile Pattern for Wall -->
+    <pattern id="tile-pattern" width="60" height="40" patternUnits="userSpaceOnUse">
+      <rect width="60" height="40" fill="none" stroke="#050b0e" stroke-width="2" />
+      <path d="M 0 0 L 60 0 M 0 20 L 60 20 M 30 0 L 30 20 M 0 20 L 0 40 M 45 20 L 45 40" stroke="#04080a" stroke-width="1.5" fill="none" />
+    </pattern>
   </defs>
 
-  <!-- Fondo / Pared del baño -->
-  <rect width="720" height="1280" fill="#0a0f14" />
-  <rect width="720" height="1280" fill="url(#grad-vignette)" />
+  <!-- ==================== LAYER 1: BACKGROUND (FAR DEPTH) ==================== -->
+  <g id="layer1-background">
+    <!-- Dark Base -->
+    <rect width="720" height="1280" fill="url(#bg-grad)" />
 
-  <!-- Espejo (Marco y cristal) -->
-  <rect x="100" y="200" width="520" height="700" fill="#1a1a1a" stroke="#333" stroke-width="10" />
-  <rect x="110" y="210" width="500" height="680" fill="#0f161f" />
-  
-  <!-- Reflejo - Zona de ojos -->
-  <g id="eyes-reflection">
-    <!-- Esclerótica -->
-    <ellipse cx="280" cy="550" rx="60" ry="35" fill="#d1d9e0" />
-    <ellipse cx="440" cy="550" rx="60" ry="35" fill="#d1d9e0" />
-    <!-- Iris -->
-    <circle cx="280" cy="550" r="25" fill="#1a2a3a" />
-    <circle cx="440" cy="550" r="25" fill="#1a2a3a" />
-    <!-- Pupilas -->
-    <circle cx="280" cy="550" r="10" fill="#000" />
-    <circle cx="440" cy="550" r="10" fill="#000" />
-    <!-- Brillo luz fría -->
-    <circle cx="270" cy="540" r="5" fill="#ffffff" filter="url(#blur-fog)" />
-    <circle cx="430" cy="540" r="5" fill="#ffffff" filter="url(#blur-fog)" />
+    <!-- Tiled Bathroom Wall -->
+    <rect width="720" height="1280" fill="url(#tile-h-light)" />
+    <rect width="720" height="1280" fill="url(#tile-pattern)" opacity="0.7" />
+
+    <!-- Wall Grime & Mold Spots -->
+    <g id="wall-grime" opacity="0.6" filter="url(#blur-background)">
+      <path d="M 0 0 Q 180 150 300 40 Q 450 200 720 80 L 720 0 Z" fill="#030709" />
+      <ellipse cx="100" cy="300" rx="120" ry="200" fill="#040a0d" />
+      <ellipse cx="650" cy="450" rx="90" ry="150" fill="#020608" />
+      <path d="M 400 0 C 450 300 350 500 500 700 L 720 700 L 720 0 Z" fill="#050e12" opacity="0.5" />
+    </g>
+
+    <!-- Eerie Volumetric Fog in Background -->
+    <g id="background-fog" filter="url(#blur-fog)">
+      <ellipse cx="500" cy="350" rx="350" ry="250" fill="#1c3e47" opacity="0.25" />
+      <ellipse cx="200" cy="750" rx="300" ry="200" fill="#0f252c" opacity="0.35" />
+      <path d="M -100 200 C 200 400 400 200 800 500 L 800 1000 L -100 1000 Z" fill="#08141a" opacity="0.4" />
+    </g>
   </g>
 
-  <!-- Capa de niebla/vidrio sucio -->
-  <rect x="110" y="210" width="500" height="680" fill="#788896" opacity="0.15" filter="url(#blur-fog)" />
+  <!-- ==================== LAYER 2: MIDGROUND (MIRROR & REFLECTION) ==================== -->
+  <g id="layer2-midground">
+    
+    <!-- Mirror Frame Outer Shadow -->
+    <rect x="42" y="142" width="636" height="996" rx="26" fill="#000000" opacity="0.8" filter="url(#blur-background)" />
 
-  <!-- Primer plano: Sombras profundas en marco -->
-  <path d="M100 200 L160 260 L160 840 L100 900 Z" fill="#000" opacity="0.6" />
-  <path d="M620 200 L560 260 L560 840 L620 900 Z" fill="#000" opacity="0.6" />
+    <!-- Mirror Frame (Beveled Antique Metal) -->
+    <rect x="40" y="140" width="640" height="1000" rx="24" fill="url(#mirror-frame-grad)" stroke="#050a0d" stroke-width="4" />
+    <rect x="52" y="152" width="616" height="976" rx="16" fill="#070d10" stroke="#25373d" stroke-width="2" />
+    <rect x="65" y="165" width="590" height="950" rx="10" fill="#010304" />
 
-  <!-- Detalles de textura en espejo -->
-  <line x1="110" y1="210" x2="610" y2="890" stroke="#ffffff" stroke-width="0.5" opacity="0.1" />
-  <line x1="610" y1="210" x2="110" y2="890" stroke="#ffffff" stroke-width="0.5" opacity="0.1" />
+    <!-- MIRROR CANVAS (CLIPPED REFLECTION CONTENT) -->
+    <g id="mirror-reflection-content">
+      <clipPath id="mirror-clip">
+        <rect x="68" y="168" width="584" height="944" rx="8" />
+      </clipPath>
 
-  <!-- Iluminación final -->
-  <rect width="720" height="1280" fill="url(#grad-cold-light)" opacity="0.2" />
+      <g clip-path="url(#mirror-clip)">
+        <!-- Mirror Background Tint -->
+        <rect x="68" y="168" width="584" height="944" fill="#071015" />
+        <rect x="68" y="168" width="584" height="944" fill="url(#tile-pattern)" opacity="0.3" />
+        
+        <!-- Cold Light Spot on Reflection Wall -->
+        <ellipse cx="360" cy="400" rx="400" ry="300" fill="url(#cold-light-cone)" />
+
+        <!-- ================= WOMAN'S FACE (CLOSE UP REFLECTION) ================= -->
+        <g id="woman-face-reflection">
+          
+          <!-- Deep Ambient Shadow behind Head -->
+          <ellipse cx="360" cy="550" rx="270" ry="360" fill="#020507" opacity="0.9" />
+
+          <!-- Main Face Base (Upper Portion: Forehead to Nose Bridge) -->
+          <!-- Face Shape Cutout -->
+          <path d="M 140 380 C 140 220, 580 220, 580 380 C 580 580, 560 780, 360 840 C 160 780, 140 580, 140 380 Z" fill="url(#skin-base)" />
+          
+          <!-- Skin Shading Layer & 3D Contour Shadows -->
+          <path d="M 140 380 C 140 220, 580 220, 580 380 C 580 580, 560 780, 360 840 C 160 780, 140 580, 140 380 Z" fill="url(#skin-highlight)" />
+
+          <!-- Forehead Shadow from Hair/Top Light -->
+          <path d="M 150 320 Q 360 400 570 320 L 580 250 C 400 200 320 200 140 260 Z" fill="#0c161c" opacity="0.75" />
+
+          <!-- Temple Shadows -->
+          <path d="M 140 350 Q 220 420 180 550 Q 140 480 140 350 Z" fill="#101a21" opacity="0.8" />
+          <path d="M 580 350 Q 500 420 540 550 Q 580 480 580 350 Z" fill="#0c151b" opacity="0.85" />
+
+          <!-- Nose Bridge Geometry & Shading -->
+          <!-- Center Nose Highlight -->
+          <path d="M 348 440 L 372 440 L 378 680 L 342 680 Z" fill="#6d8994" opacity="0.4" filter="url(#blur-background)" />
+          <path d="M 355 450 L 365 450 L 370 650 L 350 650 Z" fill="#8caab5" opacity="0.6" />
+          <!-- Nose Shadows (Left & Right Cast) -->
+          <path d="M 320 470 Q 345 460 350 660 Q 330 670 310 540 Z" fill="#121e26" opacity="0.7" />
+          <path d="M 400 470 Q 375 460 370 660 Q 390 670 410 540 Z" fill="#0b1318" opacity="0.85" />
+          <!-- Nostril Tip Suggestion -->
+          <path d="M 320 670 Q 360 650 400 670 Q 360 710 320 670 Z" fill="#17242c" />
+          <path d="M 335 680 Q 360 670 385 680 Q 360 695 335 680 Z" fill="#091014" />
+
+          <!-- Sunken Eye Socket Cavities (Horror Atmosphere) -->
+          <ellipse cx="255" cy="530" rx="95" ry="75" fill="url(#eye-socket-shadow)" />
+          <ellipse cx="465" cy="530" rx="95" ry="75" fill="url(#eye-socket-shadow)" />
+
+          <!-- Dark Under-Eye Circles / Exhaustion & Terror Marks -->
+          <path d="M 170 560 Q 255 630 335 560 Q 255 600 170 560 Z" fill="#091217" opacity="0.7" />
+          <path d="M 385 560 Q 465 630 550 560 Q 465 600 385 560 Z" fill="#070f14" opacity="0.75" />
+          
+          <path d="M 185 570 Q 255 620 320 575" stroke="#1c2d35" stroke-width="3" fill="none" opacity="0.5" filter="url(#blur-background)" />
+          <path d="M 400 575 Q 465 620 535 570" stroke="#15242b" stroke-width="3" fill="none" opacity="0.6" filter="url(#blur-background)" />
+
+          <!-- Forehead Stress Wrinkles (Fixed Fear Expression) -->
+          <path d="M 260 360 Q 360 340 460 360" stroke="#253740" stroke-width="2" fill="none" opacity="0.5" />
+          <path d="M 240 385 Q 360 365 480 385" stroke="#1d2c33" stroke-width="2.5" fill="none" opacity="0.6" />
+          <path d="M 290 410 Q 360 395 430 410" stroke="#18252c" stroke-width="2" fill="none" opacity="0.4" />
+
+          <!-- Eyebrows (Strained, High Arched, Terrified) -->
+          <!-- Left Eyebrow -->
+          <g id="left-eyebrow">
+            <path d="M 165 485 Q 240 435 330 465 Q 240 445 165 485 Z" fill="#091014" />
+            <!-- Hair Texturing -->
+            <path d="M 170 482 Q 200 465 230 452 M 220 455 Q 260 445 300 458 M 280 455 Q 310 458 330 467" stroke="#16232a" stroke-width="1.5" fill="none" />
+          </g>
+
+          <!-- Right Eyebrow -->
+          <g id="right-eyebrow">
+            <path d="M 555 485 Q 480 435 390 465 Q 480 445 555 485 Z" fill="#060c0f" />
+            <!-- Hair Texturing -->
+            <path d="M 550 482 Q 520 465 490 452 M 500 455 Q 460 445 420 458 M 440 455 Q 410 458 390 467" stroke="#101a20" stroke-width="1.5" fill="none" />
+          </g>
+
+          <!-- Inter-eyebrow Frustration/Horror Creases -->
+          <path d="M 345 470 Q 350 440 340 430" stroke="#142026" stroke-width="2" fill="none" />
+          <path d="M 375 470 Q 370 440 380 430" stroke="#0e171c" stroke-width="2" fill="none" />
+
+          <!-- ================= THE EYES (WIDE, UNBLINKING, IDENTICAL) ================= -->
+
+          <!-- LEFT EYE -->
+          <g id="left-eye">
+            <!-- Eye Opening / Sclera Base (Stretched Wide Open) -->
+            <path d="M 170 530 Q 255 460 340 530 Q 255 600 170 530 Z" fill="url(#sclera-grad)" stroke="#0d181f" stroke-width="3" />
+            
+            <!-- Sclera Shadows (Top & Corner Shadows) -->
+            <path d="M 170 530 Q 255 460 340 530 Q 255 485 170 530 Z" fill="#0a131a" opacity="0.65" />
+            <path d="M 170 530 Q 195 500 210 530 Q 190 550 170 530 Z" fill="#54252a" opacity="0.4" /> <!-- Inner Caruncle shadow -->
+            <path d="M 340 530 Q 320 500 305 530 Q 325 550 340 530 Z" fill="#3a1c20" opacity="0.35" />
+
+            <!-- Terrified Blood Vessels / Veins in Eye -->
+            <path d="M 175 530 Q 200 525 220 535 M 185 520 Q 205 525 215 515 M 335 530 Q 310 525 290 535 M 325 540 Q 305 535 295 545" stroke="#782932" stroke-width="1.2" fill="none" opacity="0.75" />
+            
+            <!-- Iris (Centered, Frozen, Unblinking) -->
+            <circle cx="255" cy="530" r="40" fill="url(#iris-grad)" />
+            <circle cx="255" cy="530" r="40" stroke="#050d11" stroke-width="3" fill="none" />
+            
+            <!-- Iris Detail Fibers -->
+            <g opacity="0.5">
+              <line x1="255" y1="490" x2="255" y2="570" stroke="#8ce2f0" stroke-width="1" />
+              <line x1="215" y1="530" x2="295" y2="530" stroke="#8ce2f0" stroke-width="1" />
+              <line x1="227" y1="502" x2="283" y2="558" stroke="#8ce2f0" stroke-width="1" />
+              <line x1="227" y1="558" x2="283" y2="502" stroke="#8ce2f0" stroke-width="1" />
+              <circle cx="255" cy="530" r="30" stroke="#165261" stroke-width="2" fill="none" />
+            </g>
+
+            <!-- Pupil (Dilated in Horror) -->
+            <circle cx="255" cy="530" r="21" fill="#020405" />
+            <circle cx="255" cy="530" r="21" stroke="#0d252c" stroke-width="1.5" fill="none" />
+
+            <!-- Catchlight / Glare (Cold Metallic Window/Flash Reflection) -->
+            <rect x="240" y="505" width="10" height="18" rx="2" fill="#ffffff" opacity="0.9" filter="url(#glow-light)" />
+            <circle cx="272" cy="545" r="3.5" fill="#cbf4fc" opacity="0.8" />
+            <path d="M 230 520 Q 255 500 280 520" stroke="#ffffff" stroke-width="1" fill="none" opacity="0.25" />
+
+            <!-- Eyelids (Upper & Lower Fold Details) -->
+            <!-- Upper Lid Crease -->
+            <path d="M 155 515 Q 255 435 355 515" stroke="#081015" stroke-width="3.5" fill="none" />
+            <path d="M 165 520 Q 255 445 345 520" stroke="#526e7a" stroke-width="1.5" fill="none" opacity="0.8" />
+            <!-- Lower Lid Rim -->
+            <path d="M 170 533 Q 255 603 340 533" stroke="#1d2e36" stroke-width="2" fill="none" />
+            <path d="M 180 536 Q 255 595 330 536" stroke="#48606b" stroke-width="1" fill="none" opacity="0.6" />
+
+            <!-- Eyelashes (Upper Dense & Lower Sparse) -->
+            <g stroke="#050a0d" stroke-width="2" fill="none">
+              <!-- Upper Lashes -->
+              <path d="M 180 518 Q 175 500 170 495 M 200 500 Q 197 480 192 475 M 220 488 Q 220 468 217 460 M 240 482 Q 242 460 242 452 M 265 480 Q 270 460 273 452 M 288 483 Q 295 463 300 458 M 310 492 Q 320 475 328 470 M 332 510 Q 342 495 350 490" />
+              <!-- Lower Lashes -->
+              <path d="M 190 545 Q 185 558 180 562 M 220 558 Q 217 572 212 578 M 255 563 Q 255 580 255 585 M 290 558 Q 295 572 300 578 M 325 548 Q 332 560 338 563" stroke-width="1.3" opacity="0.7" />
+            </g>
+          </g>
+
+          <!-- RIGHT EYE (IDENTICAL GAZE AND SHAPE) -->
+          <g id="right-eye">
+            <!-- Eye Opening / Sclera Base -->
+            <path d="M 380 530 Q 465 460 550 530 Q 465 600 380 530 Z" fill="url(#sclera-grad)" stroke="#091218" stroke-width="3" />
+            
+            <!-- Sclera Shadows -->
+            <path d="M 380 530 Q 465 460 550 530 Q 465 485 380 530 Z" fill="#081017" opacity="0.7" />
+            <path d="M 380 530 Q 400 500 415 530 Q 395 550 380 530 Z" fill="#3a1c20" opacity="0.35" />
+            <path d="M 550 530 Q 530 500 515 530 Q 535 550 550 530 Z" fill="#54252a" opacity="0.4" />
+
+            <!-- Terrified Blood Vessels -->
+            <path d="M 385 530 Q 410 525 430 535 M 395 540 Q 415 535 425 545 M 545 530 Q 520 525 500 535 M 535 520 Q 515 525 505 515" stroke="#782932" stroke-width="1.2" fill="none" opacity="0.75" />
+
+            <!-- Iris -->
+            <circle cx="465" cy="530" r="40" fill="url(#iris-grad)" />
+            <circle cx="465" cy="530" r="40" stroke="#03080b" stroke-width="3" fill="none" />
+            
+            <!-- Iris Detail Fibers -->
+            <g opacity="0.5">
+              <line x1="465" y1="490" x2="465" y2="570" stroke="#8ce2f0" stroke-width="1" />
+              <line x1="425" y1="530" x2="505" y2="530" stroke="#8ce2f0" stroke-width="1" />
+              <line x1="437" y1="502" x2="493" y2="558" stroke="#8ce2f0" stroke-width="1" />
+              <line x1="437" y1="558" x2="493" y2="502" stroke="#8ce2f0" stroke-width="1" />
+              <circle cx="465" cy="530" r="30" stroke="#165261" stroke-width="2" fill="none" />
+            </g>
+
+            <!-- Pupil -->
+            <circle cx="465" cy="530" r="21" fill="#010304" />
+            <circle cx="465" cy="530" r="21" stroke="#0a1d23" stroke-width="1.5" fill="none" />
+
+            <!-- Catchlight / Glare -->
+            <rect x="450" y="505" width="10" height="18" rx="2" fill="#ffffff" opacity="0.9" filter="url(#glow-light)" />
+            <circle cx="482" cy="545" r="3.5" fill="#cbf4fc" opacity="0.8" />
+            <path d="M 440 520 Q 465 500 490 520" stroke="#ffffff" stroke-width="1" fill="none" opacity="0.25" />
+
+            <!-- Eyelids -->
+            <!-- Upper Lid Crease -->
+            <path d="M 365 515 Q 465 435 565 515" stroke="#050b0e" stroke-width="3.5" fill="none" />
+            <path d="M 375 520 Q 465 445 555 520" stroke="#455f6b" stroke-width="1.5" fill="none" opacity="0.8" />
+            <!-- Lower Lid Rim -->
+            <path d="M 380 533 Q 465 603 550 533" stroke="#15242c" stroke-width="2" fill="none" />
+            <path d="M 390 536 Q 465 595 540 536" stroke="#3b525e" stroke-width="1" fill="none" opacity="0.6" />
+
+            <!-- Eyelashes -->
+            <g stroke="#030709" stroke-width="2" fill="none">
+              <!-- Upper Lashes -->
+              <path d="M 390 510 Q 380 495 372 490 M 410 492 Q 400 475 392 470 M 432 483 Q 425 463 420 458 M 455 480 Q 450 460 447 452 M 480 482 Q 478 460 478 452 M 500 488 Q 500 468 503 460 M 520 500 Q 523 480 528 475 M 540 518 Q 545 500 550 495" />
+              <!-- Lower Lashes -->
+              <path d="M 395 548 Q 388 560 382 563 M 430 558 Q 425 572 420 578 M 465 563 Q 465 580 465 585 M 500 558 Q 503 572 508 578 M 530 545 Q 535 558 540 562" stroke-width="1.3" opacity="0.7" />
+            </g>
+          </g>
+
+          <!-- Shadow Under Nose and Lower Face Fade Out -->
+          <path d="M 140 700 C 200 650 520 650 580 700 L 600 950 L 120 950 Z" fill="#03070a" opacity="0.8" />
+
+          <!-- Wet/Matted Strands of Hair Falling over Face -->
+          <g id="hair-strands-reflection" stroke="#04070a" fill="none">
+            <!-- Left Side Hair -->
+            <path d="M 160 250 Q 190 380 180 500 Q 170 600 190 700" stroke-width="12" opacity="0.9" />
+            <path d="M 160 250 Q 190 380 180 500 Q 170 600 190 700" stroke="#121e24" stroke-width="4" opacity="0.8" />
+            
+            <path d="M 210 230 Q 230 340 210 440 Q 200 490 215 550" stroke-width="6" opacity="0.85" />
+            <path d="M 250 220 Q 280 300 270 380 Q 260 420 275 460" stroke-width="4" opacity="0.9" />
+
+            <!-- Center/Right Hair Strands -->
+            <path d="M 520 230 Q 480 350 500 480 Q 520 580 490 720" stroke-width="14" opacity="0.9" />
+            <path d="M 520 230 Q 480 350 500 480 Q 520 580 490 720" stroke="#0e181e" stroke-width="5" opacity="0.8" />
+
+            <path d="M 450 220 Q 430 300 445 410 Q 450 450 440 500" stroke-width="5" opacity="0.8" />
+            <path d="M 360 210 Q 370 280 350 340" stroke-width="3" opacity="0.7" />
+          </g>
+        </g> <!-- End Woman Face Reflection -->
+
+        <!-- Glass Texture, Grime, Droplets & Cracks Overlay -->
+        <g id="glass-specular-and-cracks">
+          <!-- Cold Reflection Sheen -->
+          <rect x="68" y="168" width="584" height="944" fill="url(#glass-reflection)" />
+          
+          <!-- Diagonal Light Flare on Glass -->
+          <polygon points="68,168 300,168 68,600" fill="#ffffff" opacity="0.04" />
+          <polygon points="250,1112 652,650 652,900" fill="#3fa0b5" opacity="0.03" />
+
+          <!-- Aged Glass Scratches and Cracks (Top Left Corner Crack) -->
+          <g stroke="#bce3ec" stroke-width="1" fill="none" opacity="0.45">
+            <!-- Main Impact Point -->
+            <path d="M 120 220 L 180 270 M 180 270 L 260 290 M 180 270 L 190 350 M 180 270 L 130 310" />
+            <path d="M 180 270 L 210 210 M 260 290 L 330 310 M 260 290 L 290 360 M 190 350 L 220 420" stroke-width="0.7" />
+            <!-- Micro-cracks -->
+            <path d="M 140 240 L 150 260 M 175 290 L 160 320 M 215 280 L 230 270" stroke-width="0.5" opacity="0.6" />
+          </g>
+
+          <!-- Water Condensation / Hand Smudge Prints on Glass -->
+          <g opacity="0.25" filter="url(#blur-background)">
+            <!-- Hand smudge creepy mark -->
+            <ellipse cx="550" cy="750" rx="45" ry="65" fill="#a4c4ce" />
+            <ellipse cx="520" cy="670" rx="10" ry="25" fill="#a4c4ce" />
+            <ellipse cx="545" cy="655" rx="11" ry="30" fill="#a4c4ce" />
+            <ellipse cx="575" cy="660" rx="11" ry="28" fill="#a4c4ce" />
+            <ellipse cx="600" cy="680" rx="9" ry="22" fill="#a4c4ce" />
+            <!-- Drips -->
+            <path d="M 150 300 L 150 450 M 280 200 L 280 380 M 450 800 L 450 950 M 580 400 L 580 600" stroke="#7bb1c0" stroke-width="3" stroke-dasharray="10,20,4,15" />
+          </g>
+        </g>
+      </g> <!-- End Clip-path -->
+    </g> <!-- End Mirror Content -->
+
+    <!-- Inner Frame Shadow Overlay for Depth -->
+    <rect x="68" y="168" width="584" height="944" rx="8" fill="none" stroke="#000000" stroke-width="14" opacity="0.7" />
+    <rect x="68" y="168" width="584" height="944" rx="8" fill="none" stroke="#081318" stroke-width="6" opacity="0.9" />
+
+  </g> <!-- End Layer 2 -->
+
+  <!-- ==================== LAYER 3: FOREGROUND (OUT OF FOCUS / DEPTH) ==================== -->
+  <g id="layer3-foreground">
+    
+    <!-- Silhouette of the Back/Side of Woman's Head in Foreground (Creating extreme cinematic depth) -->
+    <!-- Positioned at bottom right framing the mirror -->
+    <g filter="url(#blur-foreground)">
+      <!-- Back of Head Silhouette -->
+      <path d="M 380 1280 C 350 1050, 420 880, 580 820 C 670 780, 720 810, 770 850 L 800 1280 Z" fill="#010406" opacity="0.95" />
+      
+      <!-- Out of Focus Hair Strands Foreground Left & Right -->
+      <path d="M -50 600 C 50 700, 100 900, 80 1280 L -100 1280 Z" fill="#020507" opacity="0.9" />
+      <path d="M 450 850 Q 380 1000 320 1280" stroke="#020406" stroke-width="35" fill="none" opacity="0.8" />
+      <path d="M 520 800 Q 460 950 420 1280" stroke="#050a0d" stroke-width="18" fill="none" opacity="0.7" />
+      <path d="M 10 750 Q 80 950 150 1280" stroke="#010304" stroke-width="25" fill="none" opacity="0.85" />
+    </g>
+
+    <!-- Foreground Cold Vignette Fog Edge -->
+    <path d="M 0 0 L 720 0 L 720 1280 L 0 1280 Z" fill="none" stroke="#03080a" stroke-width="40" opacity="0.6" />
+
+  </g> <!-- End Layer 3 -->
+
+  <!-- ==================== LAYER 4: ANALOG HORROR OVERLAYS & POST-PROCESSING ==================== -->
+  <g id="layer4-analog-horror-effects" style="mix-blend-mode: overlay;">
+    
+    <!-- CRT Scanlines Overlay -->
+    <rect width="720" height="1280" fill="url(#scanlines)" pointer-events="none" />
+
+    <!-- Heavy Horror Film Grain Overlay -->
+    <rect width="720" height="1280" fill="#3a5a66" filter="url(#horror-grain)" pointer-events="none" opacity="0.65" />
+
+    <!-- Chromatic Vignette Edge (Dark Cold Corners) -->
+    <radialGradient id="vignette" cx="50%" cy="50%" r="50%">
+      <stop offset="60%" stop-color="#000000" stop-opacity="0" />
+      <stop offset="85%" stop-color="#02090d" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="#000305" stop-opacity="0.95" />
+    </radialGradient>
+    <rect width="720" height="1280" fill="url(#vignette)" pointer-events="none" />
+
+    <!-- Subtle Cold VHS Color Glitch Bar -->
+    <rect x="0" y="840" width="720" height="6" fill="#5ee6ff" opacity="0.08" pointer-events="none" />
+    <rect x="0" y="846" width="720" height="4" fill="#ff4a4a" opacity="0.05" pointer-events="none" />
+  </g>
+
 </svg>

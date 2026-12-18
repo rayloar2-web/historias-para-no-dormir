@@ -1,55 +1,463 @@
-<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="100%" height="100%">
   <defs>
-    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#0a0f14"/>
-      <stop offset="100%" stop-color="#1c252c"/>
+    <!-- Filters for Atmosphere -->
+    <filter id="fog-blur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="25" />
+    </filter>
+    
+    <filter id="soft-shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="12" />
+    </filter>
+    
+    <filter id="mirror-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" />
+    </filter>
+    
+    <filter id="subtle-blur" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="3" />
+    </filter>
+
+    <!-- Color Gradients -->
+    <linearGradient id="bg-wall-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050a0f" />
+      <stop offset="50%" stop-color="#0a151d" />
+      <stop offset="100%" stop-color="#030609" />
     </linearGradient>
-    <radialGradient id="lightFocus" cx="0.3" cy="0.4" r="0.5">
-      <stop offset="0%" stop-color="#3d4f5e" stop-opacity="0.4"/>
-      <stop offset="100%" stop-color="transparent" stop-opacity="0"/>
+
+    <linearGradient id="tile-h-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0d1b24" stop-opacity="0.8" />
+      <stop offset="50%" stop-color="#162936" stop-opacity="0.5" />
+      <stop offset="100%" stop-color="#071017" stop-opacity="0.9" />
+    </linearGradient>
+
+    <linearGradient id="floor-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0a141a" />
+      <stop offset="40%" stop-color="#05090d" />
+      <stop offset="100%" stop-color="#010304" />
+    </linearGradient>
+
+    <radialGradient id="door-light-glow" cx="90%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#1c3a40" stop-opacity="0.35" />
+      <stop offset="40%" stop-color="#0e2026" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
     </radialGradient>
-    <filter id="fog">
-      <feGaussianBlur stdDeviation="5"/>
-    </filter>
-    <filter id="glow">
-      <feGaussianBlur stdDeviation="2"/>
-    </filter>
+
+    <radialGradient id="mirror-focal-glow" cx="48%" cy="40%" r="45%">
+      <stop offset="0%" stop-color="#2a4852" stop-opacity="0.4" />
+      <stop offset="60%" stop-color="#0d1b22" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#040a0e" stop-opacity="0.8" />
+    </radialGradient>
+
+    <!-- Skin & Character Gradients -->
+    <linearGradient id="skin-refl-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#a3b8c2" />
+      <stop offset="40%" stop-color="#697e8a" />
+      <stop offset="80%" stop-color="#3d4e57" />
+      <stop offset="100%" stop-color="#1c2830" />
+    </linearGradient>
+
+    <linearGradient id="skin-real-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#526470" />
+      <stop offset="50%" stop-color="#31404a" />
+      <stop offset="100%" stop-color="#121a21" />
+    </linearGradient>
+
+    <linearGradient id="hair-real-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1c2329" />
+      <stop offset="50%" stop-color="#0d1217" />
+      <stop offset="100%" stop-color="#030507" />
+    </linearGradient>
+
+    <linearGradient id="mirror-glass-sheen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.15" />
+      <stop offset="30%" stop-color="#ffffff" stop-opacity="0.03" />
+      <stop offset="70%" stop-color="#000000" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#052026" stop-opacity="0.35" />
+    </linearGradient>
+
+    <!-- Clip Paths -->
+    <clipPath id="mirror-inner-clip">
+      <path d="M 175 190 C 175 130, 545 130, 545 190 L 545 740 C 545 750, 535 760, 525 760 L 195 760 C 185 760, 175 750, 175 740 Z" />
+    </clipPath>
+
+    <clipPath id="door-open-clip">
+      <polygon points="560,220 690,160 690,1050 560,980" />
+    </clipPath>
   </defs>
 
-  <!-- Fondo: Paredes del baño -->
-  <rect width="720" height="1280" fill="url(#bgGrad)"/>
-  <rect x="0" y="0" width="720" height="1280" fill="#05080a" fill-opacity="0.3"/>
-  <rect x="100" y="200" width="520" height="600" fill="#2a3238" stroke="#1a2024" stroke-width="2"/>
-  
-  <!-- Espejo -->
-  <rect id="mirror" x="260" y="250" width="200" height="300" fill="#1e252a" stroke="#4a5560" stroke-width="8"/>
-  
-  <!-- Reflejo en espejo (Mirando hacia afuera) -->
-  <g id="reflection">
-    <ellipse cx="360" cy="320" rx="30" ry="40" fill="#151a1e"/>
-    <path d="M340 330 Q360 350 380 330" stroke="#5a6a7a" stroke-width="2" fill="none"/>
-    <circle cx="345" cy="315" r="3" fill="#8899aa" filter="url(#glow)"/>
-    <circle cx="375" cy="315" r="3" fill="#8899aa" filter="url(#glow)"/>
+  <!-- ==================== DEPTH LAYER 1: BACKGROUND & ARCHITECTURE ==================== -->
+  <g id="layer-background">
+    <!-- Main Wall Base -->
+    <rect x="0" y="0" width="720" height="1280" fill="url(#bg-wall-grad)" />
+
+    <!-- Bathroom Wall Tiles (Grid Pattern with Perspective Shading) -->
+    <rect x="0" y="0" width="720" height="920" fill="url(#tile-h-grad)" />
+    
+    <!-- Tile Horizontal Seams -->
+    <path d="
+      M 0 100 L 720 100 M 0 180 L 720 180 M 0 260 L 720 260 M 0 340 L 720 340 
+      M 0 420 L 720 420 M 0 500 L 720 500 M 0 580 L 720 580 M 0 660 L 720 660 
+      M 0 740 L 720 740 M 0 820 L 720 820 M 0 900 L 720 900
+    " stroke="#050b10" stroke-width="2.5" opacity="0.8" />
+    
+    <!-- Tile Vertical Seams (Staggered) -->
+    <path d="
+      M 80 0 L 80 100 M 240 0 L 240 100 M 400 0 L 400 100 M 560 0 L 560 100
+      M 160 100 L 160 180 M 320 100 L 320 180 M 480 100 L 480 180 M 640 100 L 640 180
+      M 80 180 L 80 260 M 240 180 L 240 260 M 400 180 L 400 260 M 560 180 L 560 260
+      M 160 260 L 160 340 M 320 260 L 320 340 M 480 260 L 480 340 M 640 260 L 640 340
+      M 80 340 L 80 420 M 240 340 L 240 420 M 400 340 L 400 420 M 560 340 L 560 420
+      M 160 420 L 160 500 M 320 420 L 320 500 M 480 420 L 480 500 M 640 420 L 640 500
+      M 80 500 L 80 580 M 240 500 L 240 580 M 400 500 L 400 580 M 560 500 L 560 580
+      M 160 580 L 160 660 M 320 580 L 320 660 M 480 580 L 480 660 M 640 580 L 640 660
+      M 80 660 L 80 740 M 240 660 L 240 740 M 400 660 L 400 740 M 560 660 L 560 740
+      M 160 740 L 160 820 M 320 740 L 320 820 M 480 740 L 480 820 M 640 740 L 640 820
+    " stroke="#050b10" stroke-width="2" opacity="0.6" />
+
+    <!-- Dirt / Mold Stains on Tiles -->
+    <path d="M 0 180 Q 60 220 40 350 Q 20 400 0 450 Z" fill="#020608" opacity="0.5" filter="url(#subtle-blur)" />
+    <path d="M 450 0 Q 490 120 420 220 Q 390 280 410 340 L 520 200 Z" fill="#03080c" opacity="0.4" filter="url(#subtle-blur)" />
+
+    <!-- Bathroom Floor with Perspective Lines -->
+    <path d="M 0 900 L 720 900 L 720 1280 L 0 1280 Z" fill="url(#floor-grad)" />
+    <path d="
+      M -100 1280 L 200 900 M 150 1280 L 330 900 M 400 1280 L 460 900 
+      M 650 1280 L 580 900 M 900 1280 L 680 900
+    " stroke="#04080c" stroke-width="3" />
+    <path d="M 0 960 L 720 960 M 0 1040 L 720 1040 M 0 1140 L 720 1140 M 0 1250 L 720 1250" stroke="#04080c" stroke-width="2.5" />
+
+    <!-- Ambient Shadow overlay on floor -->
+    <rect x="0" y="900" width="720" height="380" fill="#000000" opacity="0.4" />
+
+    <!-- THE DOORWAY (Right Side, Partially Open into Pitch Blackness) -->
+    <!-- Door Frame Outer -->
+    <polygon points="545,180 565,170 698,130 698,1070 545,990" fill="#070d12" />
+    <polygon points="555,200 565,195 690,155 690,1050 555,980" fill="#020406" />
+    
+    <!-- Dark Void Inside Open Door -->
+    <g clip-path="url(#door-open-clip)">
+      <rect x="540" y="100" width="170" height="1000" fill="#000203" />
+      <!-- Creepy Ambient Light Spill from Unknown Source Outside Door -->
+      <rect x="540" y="100" width="170" height="1000" fill="url(#door-light-glow)" />
+      <!-- Mysterious Shadow in Door Crack -->
+      <path d="M 640 300 Q 670 450 630 700 L 690 1050 L 560 980 Z" fill="#000000" opacity="0.8" />
+    </g>
+
+    <!-- Door Edge (The Physical Door Panel Angling Out) -->
+    <polygon points="560,220 548,223 548,983 560,980" fill="#15222b" />
+    <polygon points="560,220 548,223 548,983 560,980" fill="#0a1217" opacity="0.6" />
+    <!-- Door Knob -->
+    <circle cx="554" cy="610" r="6" fill="#2d3f4a" />
+    <circle cx="553" cy="609" r="4" fill="#526978" />
   </g>
 
-  <!-- Mujer (Primer plano) -->
-  <g id="woman">
-    <!-- Cuerpo -->
-    <path d="M300 1280 L300 800 Q360 750 420 800 L420 1280" fill="#12171a"/>
-    <!-- Cabeza girando -->
-    <circle cx="360" cy="720" r="50" fill="#1a2024"/>
-    <path d="M360 720 L450 680" stroke="#1a2024" stroke-width="40" stroke-linecap="round"/>
-    <!-- Cabello -->
-    <path d="M310 700 Q360 650 410 700 Q430 750 360 800 Q290 750 310 700" fill="#050708"/>
+  <!-- Ambient Light Beam Crossing the Room towards Door -->
+  <polygon points="175,130 720,400 720,1000 175,760" fill="url(#door-light-glow)" opacity="0.6" style="mix-blend-mode: screen;" />
+
+  <!-- ==================== DEPTH LAYER 2: MIDGROUND (MIRROR & VANITY) ==================== -->
+  <g id="layer-midground">
+    
+    <!-- Mirror Shadow on Wall -->
+    <path d="M 160 140 C 160 80, 560 80, 560 140 L 560 780 C 560 795, 545 810, 530 810 L 190 810 C 175 810, 160 795, 160 780 Z" fill="#010406" filter="url(#soft-shadow)" opacity="0.9" />
+
+    <!-- Outer Wooden / Metallic Mirror Frame -->
+    <path d="M 165 185 C 165 120, 555 120, 555 185 L 555 745 C 555 760, 540 770, 525 770 L 195 770 C 180 770, 165 760, 165 745 Z" fill="#111c24" stroke="#080d12" stroke-width="4" />
+    <!-- Frame Inner Bevel Highlight -->
+    <path d="M 170 188 C 170 125, 550 125, 550 188 L 550 742 C 550 755, 538 765, 522 765 L 198 765 C 182 765, 170 755, 170 742 Z" fill="none" stroke="#253744" stroke-width="2" opacity="0.7" />
+
+    <!-- ==================== THE MIRROR REFLECTION (THE HORROR FOCAL POINT) ==================== -->
+    <g clip-path="url(#mirror-inner-clip)">
+      <!-- Mirror Interior Dark Background -->
+      <rect x="160" y="120" width="400" height="660" fill="#04090d" />
+      <rect x="160" y="120" width="400" height="660" fill="url(#mirror-focal-glow)" />
+
+      <!-- Reflected Tile Background (Slightly distorted / darker) -->
+      <path d="M 175 300 L 545 300 M 175 420 L 545 420 M 175 540 L 545 540" stroke="#0a1721" stroke-width="2" opacity="0.6" />
+      <path d="M 280 130 L 280 760 M 440 130 L 440 760" stroke="#0a1721" stroke-width="2" opacity="0.4" />
+
+      <!-- CREEEPY REFLECTED WOMAN: FACING DIRECTLY AT THE VIEWER -->
+      <g id="reflected-woman">
+        <!-- Reflected Shoulders / Torso (Frontal view) -->
+        <path d="M 240 760 L 260 620 C 270 580, 310 565, 360 565 C 410 565, 450 580, 460 620 L 480 760 Z" fill="#091017" />
+        <!-- Clothes / Strap Detail in Reflection -->
+        <path d="M 280 760 L 295 615 C 310 600, 410 600, 425 615 L 440 760 Z" fill="#05080c" />
+        <path d="M 295 615 L 305 575 M 425 615 L 415 575" stroke="#0f1922" stroke-width="4" />
+
+        <!-- Reflected Neck -->
+        <path d="M 330 580 L 330 480 C 330 470, 390 470, 390 480 L 390 580 Z" fill="url(#skin-refl-grad)" />
+        <!-- Neck Shadows -->
+        <path d="M 330 480 Q 360 510 390 480 Q 360 560 330 480 Z" fill="#131e26" opacity="0.6" />
+        <path d="M 345 480 L 345 550 M 375 480 L 375 550" stroke="#1d2b36" stroke-width="3" opacity="0.5" />
+
+        <!-- Reflected Head Base & Jaw -->
+        <!-- Hair Backing inside mirror -->
+        <path d="M 280 430 C 270 320, 310 240, 360 240 C 410 240, 450 320, 440 430 C 440 490, 420 530, 360 530 C 300 530, 280 490, 280 430 Z" fill="#060a0e" />
+        
+        <!-- Reflected Face Structure -->
+        <path d="M 305 370 C 305 290, 415 290, 415 370 C 415 440, 390 485, 360 485 C 330 485, 305 440, 305 370 Z" fill="url(#skin-refl-grad)" />
+
+        <!-- Cheeks & Facial Contour Shading (Uncanny / Hollow look) -->
+        <path d="M 306 380 Q 330 410 320 440 Q 345 470 360 470 Q 375 470 400 440 Q 390 410 414 380 Q 420 450 360 482 Q 300 450 306 380 Z" fill="#17242d" opacity="0.7" />
+        <!-- Deep Eye Socket Shadows -->
+        <ellipse cx="335" cy="365" rx="20" ry="14" fill="#121c24" opacity="0.8" />
+        <ellipse cx="385" cy="365" rx="20" ry="14" fill="#121c24" opacity="0.8" />
+
+        <!-- Eyes (WIDE, UNBLINKING, STARING DIRECTLY AT YOU) -->
+        <!-- Left Eye -->
+        <path d="M 318 365 Q 335 353 352 365 Q 335 375 318 365 Z" fill="#d9e5ab" opacity="0.8" />
+        <ellipse cx="335" cy="364" rx="7" ry="7" fill="#091517" />
+        <circle cx="335" cy="364" r="3" fill="#000000" />
+        <circle cx="337" cy="362" r="1.5" fill="#ffffff" /> <!-- Dead glassy highlight -->
+
+        <!-- Right Eye -->
+        <path d="M 368 365 Q 385 353 402 365 Q 385 375 368 365 Z" fill="#d9e5ab" opacity="0.8" />
+        <ellipse cx="385" cy="364" rx="7" ry="7" fill="#091517" />
+        <circle cx="385" cy="364" r="3" fill="#000000" />
+        <circle cx="387" cy="362" r="1.5" fill="#ffffff" /> <!-- Dead glassy highlight -->
+
+        <!-- Eyebrows (Slightly raised, disturbed expression) -->
+        <path d="M 318 350 Q 335 343 353 352" stroke="#101921" stroke-width="3.5" fill="none" stroke-linecap="round" />
+        <path d="M 367 352 Q 385 343 402 350" stroke="#101921" stroke-width="3.5" fill="none" stroke-linecap="round" />
+
+        <!-- Nose Anatomy -->
+        <path d="M 360 355 L 356 405 L 348 412 Q 360 417 372 412 L 364 405 Z" fill="#2a3c47" opacity="0.5" />
+        <path d="M 356 405 Q 360 408 364 405" stroke="#526875" stroke-width="1.5" fill="none" />
+        <!-- Nostrils -->
+        <ellipse cx="353" cy="411" rx="2.5" ry="1.5" fill="#0a1014" />
+        <ellipse cx="367" cy="411" rx="2.5" ry="1.5" fill="#0a1014" />
+
+        <!-- Nose Bridge Highlight -->
+        <path d="M 360 360 L 360 402" stroke="#8ca2ad" stroke-width="1.5" opacity="0.4" />
+
+        <!-- Mouth (Uncanny, slight wide unnerving neutral/smile) -->
+        <path d="M 332 442 Q 360 439 388 442" stroke="#0a1117" stroke-width="3" fill="none" />
+        <path d="M 332 442 Q 360 455 388 442 Q 360 447 332 442 Z" fill="#1a2730" />
+        <!-- Subtle dark gap in lips -->
+        <path d="M 336 443 Q 360 448 384 443" stroke="#04070a" stroke-width="2" fill="none" />
+
+        <!-- Hair Framing Face (Reflected) -->
+        <path d="
+          M 360 240 
+          C 310 240, 295 280, 295 340 
+          C 295 370, 305 410, 300 470 
+          C 295 520, 270 560, 260 630
+          C 285 630, 310 520, 315 450
+          C 320 400, 310 340, 360 240 Z
+        " fill="#090e13" />
+        <path d="
+          M 360 240 
+          C 410 240, 425 280, 425 340 
+          C 425 370, 415 410, 420 470 
+          C 425 520, 450 560, 460 630
+          C 435 630, 410 520, 405 450
+          C 400 400, 410 340, 360 240 Z
+        " fill="#090e13" />
+        
+        <!-- Stray Hair Strands over Face -->
+        <path d="M 340 250 Q 320 310 328 380" stroke="#0c141c" stroke-width="2" fill="none" />
+        <path d="M 375 248 Q 395 320 382 390" stroke="#0c141c" stroke-width="2" fill="none" />
+      </g>
+
+      <!-- Glass Dirt, Condensation & Horror Vignette inside Mirror -->
+      <!-- Smudges -->
+      <path d="M 175 190 Q 250 220 220 350 Q 180 300 175 190 Z" fill="#1c333d" opacity="0.15" filter="url(#fog-blur)" />
+      <path d="M 500 500 Q 550 600 420 740 Q 480 750 545 700 Z" fill="#1c333d" opacity="0.2" filter="url(#fog-blur)" />
+      
+      <!-- Diagonal Light Reflection Streaks on Glass -->
+      <polygon points="220,130 270,130 180,760 175,760" fill="url(#mirror-glass-sheen)" />
+      <polygon points="380,130 450,130 210,760 175,760" fill="url(#mirror-glass-sheen)" opacity="0.6" />
+
+      <!-- Inner Glass Darkness Overlay -->
+      <rect x="160" y="120" width="400" height="660" fill="url(#mirror-glass-sheen)" style="mix-blend-mode: multiply;" />
+    </g>
+
+    <!-- Mirror Frame Outer Highlights & Corners -->
+    <path d="M 175 190 C 175 130, 545 130, 545 190" fill="none" stroke="#374e5e" stroke-width="3" opacity="0.5" />
+
+    <!-- VANITY SINK COUNTER (Positioned right under mirror) -->
+    <!-- Counter Top Surface -->
+    <polygon points="80,820 640,820 680,870 40,870" fill="#0f1921" />
+    <polygon points="80,820 640,820 680,870 40,870" fill="url(#bg-wall-grad)" opacity="0.5" />
+    <!-- Counter Front Rim -->
+    <polygon points="40,870 680,870 670,895 50,895" fill="#080d12" />
+    <line x1="40" y1="870" x2="680" y2="870" stroke="#2c4152" stroke-width="2" />
+
+    <!-- Sink Basin -->
+    <ellipse cx="360" cy="845" rx="160" ry="20" fill="#060a0d" />
+    <path d="M 200 845 C 200 875, 520 875, 520 845 C 520 860, 450 880, 360 880 C 270 880, 200 860, 200 845 Z" fill="#0c141a" />
+    <ellipse cx="360" cy="868" rx="20" ry="4" fill="#020405" /> <!-- Drain -->
+
+    <!-- Metallic Faucet -->
+    <path d="M 355 820 L 365 820 L 367 780 Q 367 765 360 765 Q 353 765 353 780 Z" fill="#2d3d47" />
+    <path d="M 357 765 L 363 765 L 363 780 L 357 780 Z" fill="#607887" />
+    <!-- Faucet Shadow -->
+    <ellipse cx="360" cy="823" rx="12" ry="4" fill="#000000" opacity="0.8" />
   </g>
 
-  <!-- Puerta al fondo -->
-  <rect id="door" x="550" y="400" width="120" height="400" fill="#080a0c" stroke="#222"/>
-  <circle cx="580" cy="600" r="8" fill="#333"/>
+  <!-- ==================== DEPTH LAYER 3: FOREGROUND CHARACTER & ATMOSPHERE ==================== -->
+  <g id="layer-foreground">
 
-  <!-- Niebla y atmósfera -->
-  <rect width="720" height="1280" fill="url(#lightFocus)" filter="url(#fog)"/>
-  
-  <!-- Sombras profundas -->
-  <path d="M0 1000 L720 1000 L720 1280 L0 1280" fill="black" fill-opacity="0.6"/>
+    <!-- REAL WOMAN (FOREGROUND): BODY FACING SINK, HEAD SHARPLY ROTATED RIGHT TOWARDS DOOR -->
+    <g id="real-woman">
+      
+      <!-- Back Shadow / Drop Shadow of Woman -->
+      <path d="M 120 1280 C 140 1000, 220 720, 340 680 C 440 650, 520 750, 600 1280 Z" fill="#000000" filter="url(#fog-blur)" opacity="0.8" />
+
+      <!-- Real Woman Torso & Back (Seen from behind / 3/4 angle) -->
+      <path d="
+        M 160 1280 
+        C 180 1020, 210 880, 260 760 
+        C 280 710, 310 670, 370 660
+        C 430 650, 500 680, 540 760
+        C 580 840, 610 1000, 650 1280 Z
+      " fill="url(#skin-real-grad)" />
+
+      <!-- Dark Tank Top / Clothing on Back -->
+      <path d="
+        M 230 1280 
+        L 272 770 
+        C 290 730, 330 715, 370 715 
+        C 420 715, 460 735, 485 770 
+        L 540 1280 Z
+      " fill="#06090c" />
+      
+      <!-- Clothing Straps on Real Shoulder -->
+      <path d="M 288 745 L 305 675 L 325 678 L 302 755 Z" fill="#020305" />
+      <path d="M 465 745 L 442 675 L 422 678 L 452 755 Z" fill="#020305" />
+
+      <!-- Upper Back & Shoulder Blade Muscle Shading -->
+      <path d="M 370 660 C 330 660, 290 690, 275 745 C 320 720, 370 730, 370 660 Z" fill="#1a252c" opacity="0.6" />
+      <path d="M 370 660 C 410 660, 445 690, 460 745 C 415 720, 370 730, 370 660 Z" fill="#121b21" opacity="0.8" />
+
+      <!-- Strained Neck (ROTATED SHARPLY TO THE RIGHT) -->
+      <!-- The tension lines of the neck muscles turning right towards the open door -->
+      <path d="M 330 670 C 345 610, 370 560, 420 540 C 445 570, 450 620, 435 670 Z" fill="url(#skin-real-grad)" />
+      <!-- Neck Muscle Strain Shadows -->
+      <path d="M 350 660 Q 375 600 415 550 Q 390 610 375 665 Z" fill="#0d1419" opacity="0.8" />
+      <path d="M 380 660 Q 410 620 435 575 Q 425 630 405 665 Z" fill="#090d12" opacity="0.7" />
+
+      <!-- REAL HEAD: TURNED AWAY FROM MIRROR, LOOKING RIGHT (AT DOOR) -->
+      <!-- Base Silhouette of Head Turned Profile/3/4 Right -->
+      <path d="
+        M 350 560 
+        C 330 500, 335 430, 380 400 
+        C 430 370, 490 390, 525 440 
+        C 545 470, 545 520, 515 560 
+        C 480 600, 420 600, 370 580
+        Z
+      " fill="url(#skin-real-grad)" />
+
+      <!-- Shading on Back of Head & Jawline pointing to the Door -->
+      <path d="M 350 560 C 340 480, 380 410, 430 400 C 400 440, 390 510, 420 565 Z" fill="#141e26" />
+
+      <!-- REAL HAIR (Covering most of back of head, flowing down left shoulder) -->
+      <!-- Hair Volume Back -->
+      <path d="
+        M 370 400 
+        C 320 400, 290 450, 285 520 
+        C 280 580, 300 640, 310 700 
+        C 320 760, 315 820, 300 880
+        C 340 860, 350 780, 345 710
+        C 340 650, 345 560, 370 520
+        C 390 490, 390 430, 370 400 Z
+      " fill="url(#hair-real-grad)" />
+
+      <!-- Hair Mass Top & Left Side -->
+      <path d="
+        M 370 400 
+        C 410 390, 460 400, 485 435 
+        C 460 420, 420 425, 395 450
+        C 370 475, 360 520, 345 570
+        C 335 520, 340 430, 370 400 Z
+      " fill="#0a0f14" />
+
+      <!-- Dark Strands & Flow Details (Real Hair) -->
+      <path d="M 430 405 C 380 420, 355 480, 340 580 C 330 650, 335 750, 310 840" stroke="#05080b" stroke-width="8" fill="none" />
+      <path d="M 400 400 C 360 440, 345 520, 340 620 C 335 700, 320 780, 295 860" stroke="#161f26" stroke-width="4" fill="none" opacity="0.6" />
+      <path d="M 445 420 C 410 440, 385 500, 370 580" stroke="#05080b" stroke-width="6" fill="none" />
+
+      <!-- Profile Highlight of Nose/Cheek Turned Right (Glint from Door Light) -->
+      <path d="M 515 480 Q 535 500 520 535 Q 500 560 475 575" stroke="#486070" stroke-width="2.5" fill="none" opacity="0.7" />
+      <!-- Ear Profile (Right side of head, turned away) -->
+      <path d="M 455 485 C 470 480, 475 505, 460 520 C 450 530, 445 510, 455 485 Z" fill="#2a3945" />
+      <path d="M 458 492 C 465 490, 467 502, 460 510" fill="none" stroke="#17222a" stroke-width="1.5" />
+
+      <!-- WOMAN'S LEFT HAND GRIPPING THE VANITY SINK (Foreground Detail) -->
+      <g id="foreground-hand">
+        <!-- Wrist -->
+        <path d="M 170 850 L 210 825 L 235 845 L 185 880 Z" fill="#273640" />
+        <!-- Knuckles & Palm Edge Clinging to Sink Edge -->
+        <path d="M 200 825 C 215 810, 245 815, 255 830 C 265 845, 245 860, 220 855 Z" fill="#3a4c57" />
+        <!-- Individual Curved Fingers Gripping Marble Edge -->
+        <!-- Index Finger -->
+        <path d="M 215 818 C 215 805, 225 802, 230 812 L 232 828 Z" fill="#4a5e6b" stroke="#0d151c" stroke-width="1" />
+        <!-- Middle Finger -->
+        <path d="M 227 812 C 229 798, 240 796, 244 808 L 243 828 Z" fill="#4a5e6b" stroke="#0d151c" stroke-width="1" />
+        <!-- Ring Finger -->
+        <path d="M 241 814 C 244 802, 253 802, 255 814 L 251 832 Z" fill="#3c4e59" stroke="#0d151c" stroke-width="1" />
+        <!-- Pinky Finger -->
+        <path d="M 253 822 C 257 812, 265 814, 264 824 L 257 838 Z" fill="#2d3c45" stroke="#0d151c" stroke-width="1" />
+        <!-- Finger Shadows on Porcelain -->
+        <path d="M 210 830 Q 240 820 265 835" stroke="#000000" stroke-width="4" fill="none" opacity="0.7" filter="url(#subtle-blur)" />
+      </g>
+
+    </g> <!-- End Real Woman -->
+
+    <!-- CREEPING FLOOR FOG / ANALOG HORROR MIST (Depth Layer 3 Foot) -->
+    <ellipse cx="360" cy="1200" rx="450" ry="120" fill="#0d1c24" opacity="0.5" filter="url(#fog-blur)" />
+    <path d="M -50 1100 Q 180 1000 450 1150 Q 650 1050 800 1200 L 800 1280 L -50 1280 Z" fill="#061017" opacity="0.6" filter="url(#fog-blur)" />
+    <ellipse cx="550" cy="1050" rx="250" ry="60" fill="#142b36" opacity="0.25" filter="url(#fog-blur)" />
+
+  </g>
+
+  <!-- ==================== DEPTH LAYER 4: OVERLAY, VIGNETTE & ANALOG FILTER EFFECTS ==================== -->
+  <g id="layer-overlays" pointer-events="none">
+    
+    <!-- Dramatic Lighting Vignette (Darkening Frame Edges) -->
+    <radialGradient id="vignette" cx="50%" cy="45%" r="65%">
+      <stop offset="50%" stop-color="#000000" stop-opacity="0" />
+      <stop offset="80%" stop-color="#020508" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="#000203" stop-opacity="0.95" />
+    </radialGradient>
+    <rect x="0" y="0" width="720" height="1280" fill="url(#vignette)" />
+
+    <!-- Analog Horror Scanlines Effect -->
+    <path d="
+      M 0 4 L 720 4 M 0 12 L 720 12 M 0 20 L 720 20 M 0 28 L 720 28 M 0 36 L 720 36 
+      M 0 44 L 720 44 M 0 52 L 720 52 M 0 60 L 720 60 M 0 68 L 720 68 M 0 76 L 720 76 
+      M 0 84 L 720 84 M 0 92 L 720 92 M 0 100 L 720 100 M 0 108 L 720 108 M 0 116 L 720 116
+      M 0 124 L 720 124 M 0 132 L 720 132 M 0 140 L 720 140 M 0 148 L 720 148 M 0 156 L 720 156
+      M 0 164 L 720 164 M 0 172 L 720 172 M 0 180 L 720 180 M 0 188 L 720 188 M 0 196 L 720 196
+      M 0 204 L 720 204 M 0 212 L 720 212 M 0 220 L 720 220 M 0 228 L 720 228 M 0 236 L 720 236
+      M 0 244 L 720 244 M 0 252 L 720 252 M 0 260 L 720 260 M 0 268 L 720 268 M 0 276 L 720 276
+      M 0 284 L 720 284 M 0 292 L 720 292 M 0 300 L 720 300 M 0 308 L 720 308 M 0 316 L 720 316
+      M 0 324 L 720 324 M 0 332 L 720 332 M 0 340 L 720 340 M 0 348 L 720 348 M 0 356 L 720 356
+      M 0 364 L 720 364 M 0 372 L 720 372 M 0 380 L 720 380 M 0 388 L 720 388 M 0 396 L 720 396
+      M 0 404 L 720 404 M 0 412 L 720 412 M 0 420 L 720 420 M 0 428 L 720 428 M 0 436 L 720 436
+      M 0 444 L 720 444 M 0 452 L 720 452 M 0 460 L 720 460 M 0 468 L 720 468 M 0 476 L 720 476
+      M 0 484 L 720 484 M 0 492 L 720 492 M 0 500 L 720 500 M 0 508 L 720 508 M 0 516 L 720 516
+      M 0 524 L 720 524 M 0 532 L 720 532 M 0 540 L 720 540 M 0 548 L 720 548 M 0 556 L 720 556
+      M 0 564 L 720 564 M 0 572 L 720 572 M 0 580 L 720 580 M 0 588 L 720 588 M 0 596 L 720 596
+      M 0 604 L 720 604 M 0 612 L 720 612 M 0 620 L 720 620 M 0 628 L 720 628 M 0 636 L 720 636
+      M 0 644 L 720 644 M 0 652 L 720 652 M 0 660 L 720 660 M 0 668 L 720 668 M 0 676 L 720 676
+      M 0 684 L 720 684 M 0 692 L 720 692 M 0 700 L 720 700 M 0 708 L 720 708 M 0 716 L 720 716
+      M 0 724 L 720 724 M 0 732 L 720 732 M 0 740 L 720 740 M 0 748 L 720 748 M 0 756 L 720 756
+      M 0 764 L 720 764 M 0 772 L 720 772 M 0 780 L 720 780 M 0 788 L 720 788 M 0 796 L 720 796
+      M 0 804 L 720 804 M 0 812 L 720 812 M 0 820 L 720 820 M 0 828 L 720 828 M 0 836 L 720 836
+      M 0 844 L 720 844 M 0 852 L 720 852 M 0 860 L 720 860 M 0 868 L 720 868 M 0 876 L 720 876
+      M 0 884 L 720 884 M 0 892 L 720 892 M 0 900 L 720 900 M 0 908 L 720 908 M 0 916 L 720 916
+      M 0 924 L 720 924 M 0 932 L 720 932 M 0 940 L 720 940 M 0 948 L 720 948 M 0 956 L 720 956
+      M 0 964 L 720 964 M 0 972 L 720 972 M 0 980 L 720 980 M 0 988 L 720 988 M 0 996 L 720 996
+      M 0 1004 L 720 1004 M 0 1012 L 720 1012 M 0 1020 L 720 1020 M 0 1028 L 720 1028 M 0 1036 L 720 1036
+      M 0 1044 L 720 1044 M 0 1052 L 720 1052 M 0 1060 L 720 1060 M 0 1068 L 720 1068 M 0 1076 L 720 1076
+      M 0 1084 L 720 1084 M 0 1092 L 720 1092 M 0 1100 L 720 1100 M 0 1108 L 720 1108 M 0 1116 L 720 1116
+      M 0 1124 L 720 1124 M 0 1132 L 720 1132 M 0 1140 L 720 1140 M 0 1148 L 720 1148 M 0 1156 L 720 1156
+      M 0 1164 L 720 1164 M 0 1172 L 720 1172 M 0 1180 L 720 1180 M 0 1188 L 720 1188 M 0 1196 L 720 1196
+      M 0 1204 L 720 1204 M 0 1212 L 720 1212 M 0 1220 L 720 1220 M 0 1228 L 720 1228 M 0 1236 L 720 1236
+      M 0 1244 L 720 1244 M 0 1252 L 720 1252 M 0 1260 L 720 1260 M 0 1268 L 720 1268 M 0 1276 L 720 1276
+    " stroke="#000000" stroke-width="1.5" opacity="0.15" />
+
+    <!-- Subtle Cold Color Tint Overlay for Analog Horror Palette -->
+    <rect x="0" y="0" width="720" height="1280" fill="#082530" opacity="0.08" style="mix-blend-mode: color;" />
+  </g>
 </svg>

@@ -1,55 +1,473 @@
-<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="100%" height="100%">
   <defs>
-    <radialGradient id="g-light" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0%" stop-color="#e0f7fa" stop-opacity="0.3"/>
-      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    <!-- Analog Noise & Grain Filter -->
+    <filter id="analog-grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4" result="noise"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.08 0" in="noise" result="coloredNoise"/>
+      <feComposite operator="in" in2="SourceGraphic"/>
+    </filter>
+
+    <!-- Deep Background Blur for Depth of Field -->
+    <filter id="bg-blur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+
+    <!-- Medium Fog Blur -->
+    <filter id="fog-blur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="25"/>
+    </filter>
+
+    <!-- Subtle Blur for Reflection Distort -->
+    <filter id="reflection-blur" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+
+    <!-- Ethereal Glow Filter for Light Source -->
+    <filter id="light-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="18" result="blur1"/>
+      <feGaussianBlur stdDeviation="40" result="blur2"/>
+      <feMerge>
+        <feMergeNode in="blur2"/>
+        <feMergeNode in="blur1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Color Gradients -->
+    <!-- Upward Key Light emanating from the horror document -->
+    <radialGradient id="key-light" cx="50%" cy="85%" r="65%">
+      <stop offset="0%" stop-color="#b4eae3" stop-opacity="0.85"/>
+      <stop offset="30%" stop-color="#468280" stop-opacity="0.55"/>
+      <stop offset="65%" stop-color="#0f2b33" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#03080c" stop-opacity="0"/>
     </radialGradient>
-    <filter id="f-blur">
-      <feGaussianBlur stdDeviation="4"/>
-    </filter>
-    <filter id="f-fog">
-      <feTurbulence type="fractalNoise" baseFrequency="0.01" numOctaves="3" seed="1"/>
-      <feDisplacementMap in="SourceGraphic" scale="20"/>
-    </filter>
+
+    <!-- Face Upward Highlight Gradient -->
+    <linearGradient id="face-up-light" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#73aba3"/>
+      <stop offset="45%" stop-color="#2d5252"/>
+      <stop offset="80%" stop-color="#0e1f26"/>
+      <stop offset="100%" stop-color="#050a0d"/>
+    </linearGradient>
+
+    <!-- Shadow Vignette -->
+    <radialGradient id="vignette" cx="50%" cy="45%" r="60%">
+      <stop offset="40%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="80%" stop-color="#04090d" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#010305" stop-opacity="0.95"/>
+    </radialGradient>
+
+    <!-- Document Glowing Light -->
+    <linearGradient id="doc-surface" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#142b33"/>
+      <stop offset="40%" stop-color="#80c4bc"/>
+      <stop offset="100%" stop-color="#d6f5f0"/>
+    </linearGradient>
+
+    <!-- Cold Ambient Background Wall Gradient -->
+    <linearGradient id="bg-wall" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060c12"/>
+      <stop offset="50%" stop-color="#0b1721"/>
+      <stop offset="100%" stop-color="#04070a"/>
+    </linearGradient>
+
+    <!-- Iris Gradient -->
+    <radialGradient id="iris-grad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#020405"/>
+      <stop offset="40%" stop-color="#0d2c33"/>
+      <stop offset="75%" stop-color="#347575"/>
+      <stop offset="100%" stop-color="#123036"/>
+    </radialGradient>
+
+    <!-- Scanline Pattern for Analog Horror Aesthetic -->
+    <pattern id="scanlines" width="100" height="4" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="100" y2="0" stroke="#000000" stroke-width="1.2" opacity="0.3"/>
+    </pattern>
+
+    <!-- Wall Tile Pattern -->
+    <pattern id="tiles" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#0e1f2b" stroke-width="1.5" opacity="0.4"/>
+    </pattern>
   </defs>
 
-  <!-- Fondo: Habitación oscura y decadente -->
-  <rect width="720" height="1280" fill="#0a0f14"/>
-  <rect width="720" height="1280" fill="url(#g-light)" opacity="0.4"/>
-  
-  <!-- Niebla de fondo -->
-  <rect width="720" height="1280" fill="#2c3e50" filter="url(#f-fog)" opacity="0.2"/>
+  <!-- ========================================== -->
+  <!-- LAYER 1: BACKGROUND (DEEP DEPTH)           -->
+  <!-- ========================================== -->
+  <g id="layer-background">
+    <!-- Dark Room Base Wall -->
+    <rect width="720" height="1280" fill="url(#bg-wall)"/>
 
-  <!-- Medio plano: Objetos difusos -->
-  <path d="M0 800 L720 800 L720 1280 L0 1280 Z" fill="#05080a"/>
-  <circle cx="500" cy="400" r="150" fill="#1a252f" filter="url(#f-blur)"/>
+    <!-- Tiled Bathroom/Interrogation Wall Grid -->
+    <rect width="720" height="1280" fill="url(#tiles)"/>
 
-  <!-- Primer plano: La mujer leyendo -->
-  <g id="face">
-    <!-- Piel pálida -->
-    <path d="M200 300 Q200 600 360 650 Q520 600 520 300 Z" fill="#b0bec5"/>
-    
-    <!-- Ojos de horror -->
-    <ellipse cx="280" cy="400" rx="40" ry="25" fill="#fff"/>
-    <ellipse cx="440" cy="400" rx="40" ry="25" fill="#fff"/>
-    <circle cx="280" cy="400" r="15" fill="#000"/>
-    <circle cx="440" cy="400" r="15" fill="#000"/>
-    
-    <!-- Reflejo en ojos -->
-    <circle cx="285" cy="395" r="5" fill="#fff" opacity="0.6"/>
-    <circle cx="445" cy="395" r="5" fill="#fff" opacity="0.6"/>
+    <!-- Cold Shadowed Floor Line / Perspective -->
+    <path d="M 0 850 L 720 850" stroke="#07111a" stroke-width="4"/>
+    <path d="M 0 850 L 720 1000 L 0 1000 Z" fill="#03060a" opacity="0.8"/>
 
-    <!-- Boca abierta -->
-    <ellipse cx="360" cy="550" rx="30" ry="20" fill="#263238"/>
+    <!-- Dim Background Mirror / Glass Door Frame (Out of focus) -->
+    <g id="bg-mirror" filter="url(#bg-blur)">
+      <!-- Frame -->
+      <rect x="180" y="120" width="360" height="520" rx="8" fill="#04080c" stroke="#102230" stroke-width="6"/>
+      <!-- Glass Inner Surface -->
+      <rect x="195" y="135" width="330" height="490" fill="#07131c" opacity="0.9"/>
+      
+      <!-- Creepy Distorted Reflection Silhouette in Background (The Threat) -->
+      <!-- Uncanny tall figure with elongated neck standing behind -->
+      <path d="M 360 220 
+               C 330 220 315 245 315 285 
+               C 315 320 330 340 330 370 
+               C 320 410 270 440 250 530 
+               L 470 530 
+               C 450 440 400 410 390 370 
+               C 390 340 405 320 405 285 
+               C 405 245 390 220 360 220 Z" fill="#010305" opacity="0.95"/>
+      
+      <!-- Faint Uncanny Glowing Eyes in Reflection -->
+      <ellipse cx="340" cy="280" rx="4" ry="2" fill="#6ee2d5" opacity="0.7"/>
+      <ellipse cx="380" cy="280" rx="4" ry="2" fill="#6ee2d5" opacity="0.7"/>
+
+      <!-- Mirror Diagonal Streak Light -->
+      <path d="M 195 135 L 350 135 L 220 625 L 195 625 Z" fill="#1c3b47" opacity="0.08"/>
+    </g>
+
+    <!-- Ambient Cold Fog Layers (Depth) -->
+    <path d="M -50 400 Q 200 300 450 450 T 770 380 L 770 700 L -50 700 Z" fill="#0a1c24" opacity="0.25" filter="url(#fog-blur)"/>
+    <path d="M -50 200 Q 300 350 770 180 L 770 500 L -50 500 Z" fill="#051017" opacity="0.35" filter="url(#fog-blur)"/>
   </g>
 
-  <!-- Libro/Papel que sujeta -->
-  <rect x="150" y="600" width="420" height="300" fill="#cfd8dc" rx="10"/>
-  <path d="M170 630 H530 M170 680 H530 M170 730 H500" stroke="#455a64" stroke-width="4"/>
+  <!-- ========================================== -->
+  <!-- LAYER 2: MIDGROUND (MAIN SUBJECT - WOMAN)  -->
+  <!-- ========================================== -->
+  <g id="layer-subject">
 
-  <!-- Sombras profundas (Vignette) -->
-  <rect width="720" height="1280" fill="url(#g-light)" transform="scale(2) translate(-180 -320)"/>
-  
-  <!-- Iluminación final -->
-  <circle cx="360" cy="450" r="400" fill="url(#g-light)" opacity="0.2"/>
+    <!-- Shoulder / Torso Silhouette in Shadow -->
+    <path d="M 80 1280 
+             C 100 950 170 820 270 760 
+             C 330 790 390 790 450 760 
+             C 550 820 620 950 640 1280 Z" fill="#04080c"/>
+    
+    <!-- Clothes / Jacket Collar Contour Lit from Below -->
+    <path d="M 230 810 C 280 840 330 860 360 860 C 390 860 440 840 490 810" stroke="#25474a" stroke-width="4" fill="none"/>
+    <path d="M 270 760 C 310 810 360 840 360 840 C 360 840 410 810 450 760" stroke="#122630" stroke-width="3" fill="none"/>
+
+    <!-- Neck Anatomy -->
+    <!-- Base Neck Shape -->
+    <path d="M 295 650 L 285 770 C 330 795 390 795 435 770 L 425 650 Z" fill="#0b1721"/>
+    <!-- Upward Light on Neck (Chiaroscuro) -->
+    <path d="M 310 660 L 305 765 C 340 780 380 780 415 765 L 410 660 C 380 680 340 680 310 660 Z" fill="url(#face-up-light)" opacity="0.6"/>
+    <!-- Tense Neck Tendons (Fear response) -->
+    <path d="M 325 670 Q 335 730 320 765" stroke="#487573" stroke-width="3" fill="none" opacity="0.7"/>
+    <path d="M 395 670 Q 385 730 400 765" stroke="#487573" stroke-width="3" fill="none" opacity="0.7"/>
+
+    <!-- Back Hair Mass -->
+    <path d="M 170 450 C 150 600 180 750 230 850 L 490 850 C 540 750 570 600 550 450 C 540 300 480 200 360 200 C 240 200 180 300 170 450 Z" fill="#020508"/>
+
+    <!-- Head & Face Structure -->
+    <g id="woman-head">
+      <!-- Main Face Base Shape (Tilted slightly down, looking up) -->
+      <!-- Jawline, Cheeks, Forehead -->
+      <path id="face-base" d="M 235 440 
+               C 225 540 240 610 295 665 
+               C 330 698 390 698 425 665 
+               C 480 610 495 540 485 440 
+               C 475 340 430 280 360 280 
+               C 290 280 245 340 235 440 Z" fill="#0c1924"/>
+
+      <!-- Upward Dramatic Light Mask on Face Skin -->
+      <path d="M 238 450 
+               C 230 540 245 605 298 660 
+               C 332 690 388 690 422 660 
+               C 475 605 490 540 482 450 
+               C 450 490 390 510 360 510 
+               C 330 510 270 490 238 450 Z" fill="url(#face-up-light)" opacity="0.85"/>
+
+      <!-- Cheekbone & Jaw Rim Highlights (Extreme Light from Below) -->
+      <path d="M 295 665 C 330 698 390 698 425 665 C 390 680 330 680 295 665 Z" fill="#aee3dc" opacity="0.7"/>
+      <!-- Left Jaw Rim -->
+      <path d="M 240 480 C 245 560 270 620 310 665 C 300 620 280 560 275 480 Z" fill="#528a85" opacity="0.5"/>
+      <!-- Right Jaw Rim -->
+      <path d="M 480 480 C 475 560 450 620 410 665 C 420 620 440 560 445 480 Z" fill="#528a85" opacity="0.5"/>
+
+      <!-- Forehead Heavy Top Shadow (Cast from Above/Pitch Darkness) -->
+      <path d="M 235 440 C 250 360 290 300 360 300 C 430 300 470 360 485 440 C 430 410 290 410 235 440 Z" fill="#04080c" opacity="0.95"/>
+
+      <!-- EARS -->
+      <!-- Left Ear -->
+      <path d="M 235 460 C 220 460 210 490 220 530 C 228 550 238 550 238 530 Z" fill="#09141d" stroke="#1b3642" stroke-width="1.5"/>
+      <!-- Right Ear -->
+      <path d="M 485 460 C 500 460 510 490 500 530 C 492 550 482 550 482 530 Z" fill="#09141d" stroke="#1b3642" stroke-width="1.5"/>
+
+      <!-- EYES (WIDE WITH HORROR, TERRIFIED EXPRESSION) -->
+      <!-- Deep Shadowy Eye Sockets -->
+      <ellipse cx="295" cy="475" rx="42" ry="30" fill="#050b10" opacity="0.9"/>
+      <ellipse cx="425" cy="475" rx="42" ry="30" fill="#050b10" opacity="0.9"/>
+
+      <!-- Left Eyeball (Wide Sclera) -->
+      <g id="left-eye">
+        <path d="M 260 475 C 260 450 330 450 330 475 C 330 500 260 500 260 475 Z" fill="#c3dad7"/>
+        <!-- Eye Shading Top/Bottom -->
+        <path d="M 260 475 C 270 455 320 455 330 475 Z" fill="#182e36" opacity="0.6"/>
+        <path d="M 260 475 C 270 460 320 460 330 475 Z" fill="#0a141a" opacity="0.8"/>
+        <!-- Iris (Large, Dilated in Terror) -->
+        <circle cx="295" cy="475" r="19" fill="url(#iris-grad)"/>
+        <circle cx="295" cy="475" r="19" stroke="#529997" stroke-width="1" fill="none" opacity="0.8"/>
+        <!-- Pupil (Dilated) -->
+        <circle cx="295" cy="475" r="12" fill="#010304"/>
+        <!-- Reflection of Horror Document/Scary Silhouette in Pupil -->
+        <polygon points="288,467 302,467 304,480 286,480" fill="#e1ffff" opacity="0.85"/>
+        <path d="M 292 472 L 298 472 L 298 478 L 292 478 Z" fill="#010304"/> <!-- Uncanny shape in reflection -->
+        <!-- Eyelids & Tension Lines -->
+        <!-- Upper Eyelid (Raised high) -->
+        <path d="M 255 470 C 270 435 320 435 335 470" stroke="#060c12" stroke-width="3.5" fill="none"/>
+        <path d="M 260 462 C 275 440 315 440 330 462" stroke="#2c4f52" stroke-width="1.5" fill="none"/>
+        <!-- Lower Eyelid (Tense) -->
+        <path d="M 258 480 C 275 505 315 505 332 480" stroke="#081017" stroke-width="2.5" fill="none"/>
+        <path d="M 265 487 C 280 508 310 508 325 487" stroke="#4a7c79" stroke-width="1.5" fill="none" opacity="0.7"/>
+        <!-- Eyelashes -->
+        <path d="M 262 465 L 257 458 M 272 452 L 269 443 M 290 447 L 290 438 M 310 450 L 313 441 M 326 460 L 332 453" stroke="#030608" stroke-width="2"/>
+      </g>
+
+      <!-- Right Eyeball (Wide Sclera) -->
+      <g id="right-eye">
+        <path d="M 390 475 C 390 450 460 450 460 475 C 460 500 390 500 390 475 Z" fill="#c3dad7"/>
+        <!-- Eye Shading Top/Bottom -->
+        <path d="M 390 475 C 400 455 450 455 460 475 Z" fill="#182e36" opacity="0.6"/>
+        <path d="M 390 475 C 400 460 450 460 460 475 Z" fill="#0a141a" opacity="0.8"/>
+        <!-- Iris (Large, Dilated) -->
+        <circle cx="425" cy="475" r="19" fill="url(#iris-grad)"/>
+        <circle cx="425" cy="475" r="19" stroke="#529997" stroke-width="1" fill="none" opacity="0.8"/>
+        <!-- Pupil (Dilated) -->
+        <circle cx="425" cy="475" r="12" fill="#010304"/>
+        <!-- Reflection of Horror Document in Pupil -->
+        <polygon points="418,467 432,467 434,480 416,480" fill="#e1ffff" opacity="0.85"/>
+        <path d="M 422 472 L 428 472 L 428 478 L 422 478 Z" fill="#010304"/>
+        <!-- Eyelids & Tension Lines -->
+        <!-- Upper Eyelid -->
+        <path d="M 385 470 C 400 435 450 435 465 470" stroke="#060c12" stroke-width="3.5" fill="none"/>
+        <path d="M 390 462 C 405 440 445 440 460 462" stroke="#2c4f52" stroke-width="1.5" fill="none"/>
+        <!-- Lower Eyelid -->
+        <path d="M 388 480 C 405 505 445 505 462 480" stroke="#081017" stroke-width="2.5" fill="none"/>
+        <path d="M 395 487 C 410 508 440 508 455 487" stroke="#4a7c79" stroke-width="1.5" fill="none" opacity="0.7"/>
+        <!-- Eyelashes -->
+        <path d="M 394 460 L 388 453 M 408 450 L 405 441 M 428 447 L 428 438 M 448 452 L 451 443 M 458 465 L 463 458" stroke="#030608" stroke-width="2"/>
+      </g>
+
+      <!-- EYEBROWS (HIGH, ARCHED IN EXTREME FEAR/DISTRESS) -->
+      <path d="M 250 435 Q 290 395 340 430" stroke="#050a0e" stroke-width="6" stroke-linecap="round" fill="none"/>
+      <path d="M 252 435 Q 290 397 338 430" stroke="#1d3840" stroke-width="3" stroke-linecap="round" fill="none"/>
+      
+      <path d="M 470 435 Q 430 395 380 430" stroke="#050a0e" stroke-width="6" stroke-linecap="round" fill="none"/>
+      <path d="M 468 435 Q 430 397 382 430" stroke="#1d3840" stroke-width="3" stroke-linecap="round" fill="none"/>
+
+      <!-- Forehead Distress Wrinkles (Fear indicator) -->
+      <path d="M 310 410 Q 360 398 410 410" stroke="#27494d" stroke-width="2" fill="none" opacity="0.6"/>
+      <path d="M 325 395 Q 360 388 395 395" stroke="#27494d" stroke-width="1.5" fill="none" opacity="0.5"/>
+
+      <!-- NOSE (REALISTIC ANATOMY, LIT FROM BELOW) -->
+      <!-- Nose Bridge Line/Shadow -->
+      <path d="M 342 435 L 348 535 L 332 550 L 345 560 L 360 563 L 375 560 L 388 550 L 372 535 L 378 435 Z" fill="#071118" opacity="0.5"/>
+      <!-- Nose Bridge Highlight Edges (Upward light) -->
+      <path d="M 348 470 L 343 540 L 335 550" stroke="#5da199" stroke-width="2" fill="none" opacity="0.8"/>
+      <path d="M 372 470 L 377 540 L 385 550" stroke="#5da199" stroke-width="2" fill="none" opacity="0.8"/>
+      <!-- Nose Tip Highlight -->
+      <ellipse cx="360" cy="552" rx="10" ry="6" fill="#aee3dc" opacity="0.85"/>
+      <!-- Flared Nostrils (Fear breathing) -->
+      <!-- Left Nostril -->
+      <path d="M 335 555 C 330 555 325 565 332 572 C 340 578 348 570 348 560 Z" fill="#030608"/>
+      <path d="M 330 562 C 325 565 330 575 342 573" stroke="#487a77" stroke-width="1.5" fill="none"/>
+      <!-- Right Nostril -->
+      <path d="M 385 555 C 390 555 395 565 388 572 C 380 578 372 570 372 560 Z" fill="#030608"/>
+      <path d="M 390 562 C 395 565 390 575 378 573" stroke="#487a77" stroke-width="1.5" fill="none"/>
+
+      <!-- MOUTH (PARTED IN HORRIFIED GASP / TREMBLING) -->
+      <g id="mouth">
+        <!-- Outer Mouth Shadow Socket -->
+        <path d="M 315 615 Q 360 595 405 615 Q 415 645 360 660 Q 305 645 315 615 Z" fill="#04070a"/>
+        
+        <!-- Deep Oral Cavity -->
+        <path d="M 325 618 Q 360 608 395 618 Q 402 645 360 652 Q 318 645 325 618 Z" fill="#010203"/>
+        
+        <!-- Upper Teeth Row (Lit from bottom, shadowy) -->
+        <path d="M 330 618 Q 360 614 390 618 L 387 626 Q 360 622 333 626 Z" fill="#7a9e9a" opacity="0.85"/>
+        <path d="M 342 617 L 342 624 M 351 616 L 351 624 M 360 615 L 360 624 M 369 616 L 369 624 M 378 617 L 378 624" stroke="#162b30" stroke-width="1"/>
+
+        <!-- Lower Teeth (Subtle in shadow) -->
+        <path d="M 338 644 Q 360 648 382 644 L 380 639 Q 360 642 340 639 Z" fill="#3d5c5a" opacity="0.5"/>
+
+        <!-- Tongue Back Surface -->
+        <path d="M 338 638 Q 360 630 382 638 Q 360 648 338 638 Z" fill="#1b0f14"/>
+
+        <!-- Upper Lip Contour & Shadow -->
+        <path d="M 315 615 Q 340 610 360 614 Q 380 610 405 615 Q 380 600 360 604 Q 340 600 315 615 Z" fill="#0d1c24"/>
+        <path d="M 315 615 Q 340 608 360 612 Q 380 608 405 615" stroke="#3b6664" stroke-width="1.5" fill="none"/>
+
+        <!-- Lower Lip (Stretched & Lit Brightly from Below) -->
+        <path d="M 320 632 Q 360 662 400 632 Q 385 655 360 657 Q 335 655 320 632 Z" fill="#4b7d7a"/>
+        <path d="M 325 638 Q 360 665 395 638" stroke="#9ee0d7" stroke-width="2.5" fill="none" opacity="0.9"/>
+      </g>
+
+      <!-- Expression Lines (Nasolabial Folds / Fear Tremor) -->
+      <path d="M 330 575 C 320 595 310 620 305 640" stroke="#162b33" stroke-width="2" fill="none"/>
+      <path d="M 328 578 C 322 595 315 618 310 635" stroke="#3d6966" stroke-width="1" fill="none" opacity="0.6"/>
+      
+      <path d="M 390 575 C 400 595 410 620 415 640" stroke="#162b33" stroke-width="2" fill="none"/>
+      <path d="M 392 578 C 398 595 405 618 410 635" stroke="#3d6966" stroke-width="1" fill="none" opacity="0.6"/>
+
+      <!-- Sweat Drop / Fear Teardrop on Temple/Cheek -->
+      <path d="M 445 490 Q 448 510 444 525 C 442 530 447 532 449 527 Q 452 510 447 490 Z" fill="#aee3dc" opacity="0.75"/>
+
+      <!-- DETAILED HAIR STRANDS (FRAMING FACE IN DISHEVELED FEAR) -->
+      <g id="hair-strands">
+        <!-- Left Side Hair Clumps -->
+        <path d="M 240 330 C 200 380 180 480 195 580 C 205 640 220 720 180 820" stroke="#03070a" stroke-width="22" fill="none" stroke-linecap="round"/>
+        <path d="M 260 310 C 210 380 200 480 215 600 C 225 670 240 730 210 840" stroke="#09141c" stroke-width="12" fill="none"/>
+        <path d="M 275 300 C 240 370 230 440 240 520 C 245 560 235 620 225 680" stroke="#1d3845" stroke-width="4" fill="none" opacity="0.7"/>
+
+        <!-- Hair Strand Crossing Face (Distressed look) -->
+        <path d="M 260 340 Q 240 420 265 485 T 255 580" stroke="#0a151f" stroke-width="5" fill="none"/>
+        <path d="M 262 340 Q 242 420 267 485" stroke="#386366" stroke-width="1.5" fill="none" opacity="0.6"/>
+
+        <!-- Right Side Hair Clumps -->
+        <path d="M 480 330 C 520 380 540 480 525 580 C 515 640 500 720 540 820" stroke="#03070a" stroke-width="22" fill="none" stroke-linecap="round"/>
+        <path d="M 460 310 C 510 380 520 480 505 600 C 495 670 480 730 510 840" stroke="#09141c" stroke-width="12" fill="none"/>
+        <path d="M 445 300 C 480 370 490 440 480 520 C 475 560 485 620 495 680" stroke="#1d3845" stroke-width="4" fill="none" opacity="0.7"/>
+
+        <!-- Stray Hair Strands across forehead -->
+        <path d="M 330 300 Q 310 350 280 380" stroke="#08111a" stroke-width="3" fill="none"/>
+        <path d="M 380 295 Q 410 340 435 375" stroke="#08111a" stroke-width="3" fill="none"/>
+        <path d="M 350 290 Q 360 340 355 400" stroke="#1a333d" stroke-width="2" fill="none" opacity="0.8"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- ========================================== -->
+  <!-- LAYER 3: FOREGROUND (HANDS & DOCUMENT)     -->
+  <!-- ========================================== -->
+  <g id="layer-foreground">
+
+    <!-- Primary Upward Light Source Geometry (Beam from Document) -->
+    <polygon points="120,1280 600,1280 520,870 200,870" fill="url(#key-light)" style="mix-blend-mode: screen;"/>
+
+    <!-- THE HORROR DOCUMENT / POLAROID PHOTO BEING READ -->
+    <g id="creepy-document">
+      <!-- Paper Shadow Cast Downward -->
+      <polygon points="155,875 565,875 595,1280 125,1280" fill="#010305" opacity="0.9"/>
+      
+      <!-- Main Paper Sheet (Angled slightly toward viewer) -->
+      <polygon points="160,870 560,870 585,1280 135,1280" fill="url(#doc-surface)" stroke="#457373" stroke-width="3"/>
+      
+      <!-- Document Inner Border / Polaroid Photo Frame -->
+      <polygon points="190,890 530,890 550,1240 170,1240" fill="#09141a" stroke="#19333d" stroke-width="2"/>
+
+      <!-- Distorted Disturbing Image inside the File/Polaroid -->
+      <g id="photo-content">
+        <rect x="210" y="910" width="300" height="260" fill="#03070a"/>
+        <!-- Uncanny Face / Static Entity inside the photo she's reading -->
+        <circle cx="360" cy="1020" r="65" fill="#142830" filter="url(#reflection-blur)"/>
+        <!-- Hollow eyes on photo image -->
+        <ellipse cx="335" cy="1010" rx="14" ry="20" fill="#020406"/>
+        <ellipse cx="385" cy="1010" rx="14" ry="20" fill="#020406"/>
+        <ellipse cx="335" cy="1012" rx="4" ry="5" fill="#aee3dc"/>
+        <ellipse cx="385" cy="1012" rx="4" ry="5" fill="#aee3dc"/>
+        <!-- Creepy elongated smile on photo image -->
+        <path d="M 315 1045 Q 360 1085 405 1045 Q 360 1060 315 1045 Z" fill="#010204"/>
+        <!-- Analog TV Static Noise Lines over photo -->
+        <path d="M 210 930 L 510 930 M 210 970 L 510 970 M 210 1050 L 510 1050 M 210 1110 L 510 1110" stroke="#2c5559" stroke-width="2" opacity="0.4" stroke-dasharray="12 6 4 8"/>
+      </g>
+
+      <!-- Redacted Text Lines / Classified Stamp Effect on Document -->
+      <rect x="210" y="1190" width="180" height="12" fill="#030608"/>
+      <rect x="400" y="1190" width="100" height="12" fill="#030608"/>
+      <rect x="210" y="1210" width="260" height="12" fill="#030608"/>
+      <!-- Warning Symbol -->
+      <polygon points="490,1200 510,1235 470,1235" fill="#8c2e2e" opacity="0.8"/>
+      <circle cx="490" cy="1225" r="2" fill="#d9f2ef"/>
+    </g>
+
+    <!-- REALISTIC HANDS GRIPPING THE CANVASES EDGES -->
+
+    <!-- LEFT HAND (Clamping Left Edge of Document) -->
+    <g id="left-hand">
+      <!-- Hand Wrist & Palm Shadow coming from bottom-left corner -->
+      <path d="M 50 1280 C 70 1180 110 1080 155 980 L 195 995 C 160 1090 120 1190 100 1280 Z" fill="#071017"/>
+
+      <!-- Thumb (Front of Paper) -->
+      <!-- Anatomical shape with joints and fingernail -->
+      <path d="M 125 1015 
+               C 140 990 165 960 190 955 
+               C 200 953 208 962 202 973 
+               C 190 990 165 1020 145 1030 Z" fill="#1d3842" stroke="#0a141c" stroke-width="2"/>
+      <!-- Thumb Upward Light Highlight -->
+      <path d="M 140 995 C 160 970 180 960 195 960 C 197 965 190 980 170 1005 Z" fill="#6ba8a0" opacity="0.75"/>
+      <!-- Thumb Nail -->
+      <path d="M 185 960 C 192 958 197 963 194 969 C 188 974 182 970 185 960 Z" fill="#a4ded7" opacity="0.6"/>
+
+      <!-- Index Finger (Wrapping edge from behind) -->
+      <path d="M 145 930 C 135 915 145 890 162 890 C 172 890 175 905 168 925 Z" fill="#132730" stroke="#060c12" stroke-width="2"/>
+      <path d="M 155 892 C 164 892 167 905 163 920" stroke="#6ba8a0" stroke-width="1.5" fill="none" opacity="0.8"/>
+
+      <!-- Middle Finger -->
+      <path d="M 130 955 C 120 940 130 915 147 915 C 157 915 160 930 153 950 Z" fill="#11222b" stroke="#060c12" stroke-width="2"/>
+      <path d="M 140 917 C 149 917 152 930 148 945" stroke="#6ba8a0" stroke-width="1.5" fill="none" opacity="0.8"/>
+
+      <!-- Ring Finger -->
+      <path d="M 120 980 C 110 965 120 945 135 945 C 145 945 148 960 140 978 Z" fill="#0e1c24" stroke="#060c12" stroke-width="2"/>
+
+      <!-- Pinky Finger -->
+      <path d="M 110 1005 C 100 995 110 975 123 975 C 131 975 134 990 128 1005 Z" fill="#0b161d" stroke="#060c12" stroke-width="2"/>
+    </g>
+
+    <!-- RIGHT HAND (Clamping Right Edge of Document) -->
+    <g id="right-hand">
+      <!-- Hand Wrist & Palm Shadow coming from bottom-right corner -->
+      <path d="M 670 1280 C 650 1180 610 1080 565 980 L 525 995 C 560 1090 600 1190 620 1280 Z" fill="#071017"/>
+
+      <!-- Thumb (Front of Paper) -->
+      <!-- Anatomical shape with joints and fingernail -->
+      <path d="M 595 1015 
+               C 580 990 555 960 530 955 
+               C 520 953 512 962 518 973 
+               C 530 990 555 1020 575 1030 Z" fill="#1d3842" stroke="#0a141c" stroke-width="2"/>
+      <!-- Thumb Upward Light Highlight -->
+      <path d="M 580 995 C 560 970 540 960 525 960 C 523 965 530 980 550 1005 Z" fill="#6ba8a0" opacity="0.75"/>
+      <!-- Thumb Nail -->
+      <path d="M 535 960 C 528 958 523 963 526 969 C 532 974 538 970 535 960 Z" fill="#a4ded7" opacity="0.6"/>
+
+      <!-- Index Finger (Wrapping edge from behind) -->
+      <path d="M 575 930 C 585 915 575 890 558 890 C 548 890 545 905 552 925 Z" fill="#132730" stroke="#060c12" stroke-width="2"/>
+      <path d="M 565 892 C 556 892 553 905 557 920" stroke="#6ba8a0" stroke-width="1.5" fill="none" opacity="0.8"/>
+
+      <!-- Middle Finger -->
+      <path d="M 590 955 C 600 940 590 915 573 915 C 563 915 560 930 567 950 Z" fill="#11222b" stroke="#060c12" stroke-width="2"/>
+      <path d="M 580 917 C 571 917 568 930 572 945" stroke="#6ba8a0" stroke-width="1.5" fill="none" opacity="0.8"/>
+
+      <!-- Ring Finger -->
+      <path d="M 600 980 C 610 965 600 945 585 945 C 575 945 572 960 580 978 Z" fill="#0e1c24" stroke="#060c12" stroke-width="2"/>
+
+      <!-- Pinky Finger -->
+      <path d="M 610 1005 C 620 995 610 975 597 975 C 589 975 586 990 592 1005 Z" fill="#0b161d" stroke="#060c12" stroke-width="2"/>
+    </g>
+
+  </g>
+
+  <!-- ========================================== -->
+  <!-- LAYER 4: ANALOG HORROR OVERLAYS & POST-FX  -->
+  <!-- ========================================== -->
+  <g id="layer-overlays" pointer-events="none">
+    <!-- Ethereal Light Glow Bloom -->
+    <ellipse cx="360" cy="980" rx="280" ry="180" fill="url(#key-light)" filter="url(#light-glow)" style="mix-blend-mode: screen;" opacity="0.6"/>
+
+    <!-- Dark Cinematic Vignette Outer Framing -->
+    <rect width="720" height="1280" fill="url(#vignette)"/>
+
+    <!-- CRT Scanlines Overlay -->
+    <rect width="720" height="1280" fill="url(#scanlines)" opacity="0.7"/>
+
+    <!-- Analog Grain / VHS Noise Texture -->
+    <rect width="720" height="1280" fill="#aee3dc" filter="url(#analog-grain)" style="mix-blend-mode: overlay;" opacity="0.65"/>
+
+    <!-- Edge Chromatic Aberration / Color Bleed Simulation -->
+    <rect x="0" y="0" width="720" height="1280" fill="none" stroke="#00ffff" stroke-width="2" opacity="0.15" style="mix-blend-mode: screen;"/>
+    <rect x="2" y="2" width="716" height="1276" fill="none" stroke="#ff0055" stroke-width="1.5" opacity="0.1" style="mix-blend-mode: screen;"/>
+  </g>
 </svg>

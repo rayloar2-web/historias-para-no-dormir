@@ -1,51 +1,444 @@
-<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="100%" height="100%">
   <defs>
-    <radialGradient id="grad-luz" cx="50%" cy="30%" r="50%">
-      <stop offset="0%" style="stop-color:#aaccff;stop-opacity:0.3"/>
-      <stop offset="100%" style="stop-color:#000000;stop-opacity:0"/>
+    <!-- Filtros de iluminación, terror analógico y niebla -->
+    <filter id="horrorGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="softFog" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="16" result="fogBlur" />
+    </filter>
+
+    <filter id="ledGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3.5" result="glow1" />
+      <feGaussianBlur stdDeviation="9" result="glow2" />
+      <feMerge>
+        <feMergeNode in="glow2" />
+        <feMergeNode in="glow1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="dripBlur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="1.5" />
+    </filter>
+
+    <!-- Gradientes de paleta fría y tétrica -->
+    <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#050B0E" />
+      <stop offset="40%" stop-color="#0A151C" />
+      <stop offset="100%" stop-color="#04070A" />
+    </linearGradient>
+
+    <linearGradient id="tileHighlight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E333D" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#081015" stop-opacity="0.8" />
+    </linearGradient>
+
+    <radialGradient id="fluorescentBeam" cx="50%" cy="10%" r="70%">
+      <stop offset="0%" stop-color="#729EA8" stop-opacity="0.32" />
+      <stop offset="35%" stop-color="#355863" stop-opacity="0.16" />
+      <stop offset="70%" stop-color="#0E1C22" stop-opacity="0.05" />
+      <stop offset="100%" stop-color="#020406" stop-opacity="0.9" />
     </radialGradient>
-    <filter id="blur-niebla">
-      <feGaussianBlur stdDeviation="8"/>
-    </filter>
-    <filter id="glow-reloj">
-      <feGaussianBlur stdDeviation="2"/>
-    </filter>
+
+    <radialGradient id="mirrorAmbience" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#28444E" stop-opacity="0.7" />
+      <stop offset="50%" stop-color="#14242B" stop-opacity="0.85" />
+      <stop offset="90%" stop-color="#081116" stop-opacity="0.98" />
+    </radialGradient>
+
+    <!-- Gradientes de piel de ultratumba (fría, cadavérica y realista) -->
+    <linearGradient id="faceSkin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B2C5C5" />
+      <stop offset="40%" stop-color="#90A7A9" />
+      <stop offset="75%" stop-color="#60767B" />
+      <stop offset="100%" stop-color="#3A4D53" />
+    </linearGradient>
+
+    <radialGradient id="eyeShadowGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1E1721" stop-opacity="0.9" />
+      <stop offset="60%" stop-color="#1C2C33" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="#121D22" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="lipGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6A6572" />
+      <stop offset="50%" stop-color="#4E4753" />
+      <stop offset="100%" stop-color="#2F2934" />
+    </linearGradient>
+
+    <linearGradient id="porcelainGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#46626B" />
+      <stop offset="25%" stop-color="#2D434A" />
+      <stop offset="70%" stop-color="#132025" />
+      <stop offset="100%" stop-color="#091013" />
+    </linearGradient>
+
+    <linearGradient id="faucetMetal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2D444C" />
+      <stop offset="35%" stop-color="#7C9DA6" />
+      <stop offset="60%" stop-color="#3F5A63" />
+      <stop offset="100%" stop-color="#1B292E" />
+    </linearGradient>
+
+    <!-- Patrón de azulejos de baño retro/institucional -->
+    <pattern id="tilePattern" width="60" height="40" patternUnits="userSpaceOnUse">
+      <rect width="60" height="40" fill="#0C171E" stroke="#060C10" stroke-width="2.5" />
+      <rect x="2" y="2" width="56" height="36" fill="url(#tileHighlight)" />
+      <path d="M 0,39 L 60,39 M 59,0 L 59,40" stroke="#04080B" stroke-width="2" />
+      <path d="M 1,1 L 59,1 M 1,1 L 1,39" stroke="#253E49" stroke-width="0.8" stroke-opacity="0.25" />
+    </pattern>
+
+    <!-- Patrón de líneas analógicas CRT -->
+    <pattern id="scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="1" x2="4" y2="1" stroke="#000000" stroke-width="1.2" stroke-opacity="0.35" />
+    </pattern>
+
+    <!-- Máscara de espejo con vaho limpiado irregularmente con la mano -->
+    <mask id="wipeMask">
+      <rect width="720" height="1280" fill="#666666" />
+      <!-- Parte central frotada y despejada por una mano temblorosa -->
+      <ellipse cx="360" cy="460" rx="190" ry="240" fill="#FFFFFF" filter="url(#softFog)" />
+      <circle cx="340" cy="440" r="145" fill="#FFFFFF" />
+      <!-- Chorretones de condensación verticales -->
+      <path d="M 240,460 Q 242,560 238,680 Q 236,740 239,800" stroke="#FFFFFF" stroke-width="14" fill="none" opacity="0.6" filter="url(#dripBlur)" />
+      <path d="M 450,480 Q 454,580 448,720 Q 446,780 449,820" stroke="#FFFFFF" stroke-width="18" fill="none" opacity="0.6" filter="url(#dripBlur)" />
+      <path d="M 310,550 Q 308,640 312,770" stroke="#FFFFFF" stroke-width="10" fill="none" opacity="0.5" filter="url(#dripBlur)" />
+    </mask>
+
+    <radialGradient id="vignette" cx="50%" cy="50%" r="50%">
+      <stop offset="60%" stop-color="#000000" stop-opacity="0" />
+      <stop offset="85%" stop-color="#020507" stop-opacity="0.65" />
+      <stop offset="100%" stop-color="#000102" stop-opacity="0.95" />
+    </radialGradient>
   </defs>
 
-  <!-- Fondo: Azulejos oscuros -->
-  <rect width="720" height="1280" fill="#0a0e14"/>
-  <pattern id="azulejos" width="80" height="80" patternUnits="userSpaceOnUse">
-    <rect width="80" height="80" fill="none" stroke="#1a2028" stroke-width="2"/>
-  </pattern>
-  <rect width="720" height="1280" fill="url(#azulejos)"/>
+  <!-- ================= CAPA 3: FONDO Y ARQUITECTURA ================= -->
+  <!-- Pared con azulejos -->
+  <rect width="720" height="1280" fill="url(#wallGrad)" />
+  <rect width="720" height="920" fill="url(#tilePattern)" />
 
-  <!-- Capa Medio: Espejo y Repisa -->
-  <rect x="160" y="200" width="400" height="500" fill="#2c3e50" stroke="#000" stroke-width="10"/>
-  <rect x="160" y="700" width="400" height="30" fill="#1b2631"/>
-  
-  <!-- Reloj Digital -->
-  <g transform="translate(480, 710)">
-    <rect width="60" height="25" fill="#000" stroke="#333"/>
-    <text x="5" y="20" font-family="monospace" font-size="20" fill="#ff0000" filter="url(#glow-reloj)">3:15</text>
+  <!-- Sombra lúgubre superior y en esquinas -->
+  <rect width="720" height="1280" fill="url(#fluorescentBeam)" />
+
+  <!-- Lámpara fluorescente parpadeante superior fuera de cuadro (resplandor) -->
+  <ellipse cx="360" cy="0" rx="220" ry="50" fill="#9FC2C9" opacity="0.12" filter="url(#softFog)" />
+  <rect x="220" y="0" width="280" height="12" fill="#20333A" />
+  <rect x="235" y="12" width="250" height="6" fill="#C5E2E8" opacity="0.5" filter="url(#horrorGlow)" />
+
+  <!-- Tubería oxidada de desagüe en esquina izquierda -->
+  <rect x="25" y="0" width="18" height="920" fill="#0C1417" />
+  <rect x="28" y="0" width="5" height="920" fill="#1C2E35" opacity="0.4" />
+  <!-- Juntas de la tubería -->
+  <rect x="22" y="240" width="24" height="14" fill="#090E11" stroke="#162429" stroke-width="1" />
+  <rect x="22" y="580" width="24" height="14" fill="#090E11" stroke="#162429" stroke-width="1" />
+
+  <!-- Puerta trasera entreabierta reflejada en la oscuridad de la izquierda -->
+  <path d="M 60,180 L 110,210 L 110,750 L 60,730 Z" fill="#020406" />
+  <line x1="110" y1="210" x2="110" y2="750" stroke="#000000" stroke-width="3" />
+
+  <!-- ================= CAPA 2: PLANO MEDIO (ESPEJO, REPISA, REFLEJO) ================= -->
+  <!-- Marco del espejo (desgastado, metálico e institucional) -->
+  <rect x="110" y="130" width="500" height="710" rx="12" fill="#080E11" stroke="#182A31" stroke-width="6" />
+  <rect x="116" y="136" width="488" height="698" rx="8" fill="#05090C" />
+
+  <!-- Vidrio del espejo -->
+  <g mask="url(#wipeMask)">
+    <!-- Fondo reflectante interior del espejo -->
+    <rect x="120" y="140" width="480" height="690" rx="6" fill="url(#mirrorAmbience)" />
+
+    <!-- Azulejos y puerta reflejados en el fondo del espejo -->
+    <path d="M 120,140 L 600,140 L 600,830 L 120,830 Z" fill="#081419" opacity="0.7" />
+    <line x1="220" y1="140" x2="220" y2="830" stroke="#0F2026" stroke-width="2" opacity="0.4" />
+    <line x1="500" y1="140" x2="500" y2="830" stroke="#0F2026" stroke-width="2" opacity="0.4" />
+    <line x1="120" y1="320" x2="600" y2="320" stroke="#0F2026" stroke-width="2" opacity="0.4" />
+    <!-- Esquina oscura del baño en reflejo: una silueta espectral apenas sugerida en la lejanía -->
+    <path d="M 470,220 L 530,240 L 530,550 L 470,520 Z" fill="#030608" opacity="0.9" />
+
+    <!-- EL REFLEJO DE LA MUJER (ANALOG HORROR: Expresión rígida, ojos desorbitados clavados en el espectador) -->
+    <!-- Cuello y hombros reflejados -->
+    <path d="M 280,680 Q 290,560 320,530 L 400,530 Q 430,560 440,680 Z" fill="#1C2D32" />
+    <!-- Clavículas sombrías y base del cuello -->
+    <path d="M 320,530 Q 360,565 400,530 Q 375,610 360,610 Q 345,610 320,530 Z" fill="url(#faceSkin)" />
+    <path d="M 335,565 Q 360,585 385,565" stroke="#25383E" stroke-width="2.5" fill="none" opacity="0.7" />
+
+    <!-- Masa de cabello oscuro y lacio mojado que cuelga -->
+    <path d="M 265,370 C 265,220 455,220 455,370 C 455,450 470,560 475,640 C 465,645 440,640 435,580 C 435,500 445,370 435,320 C 410,250 310,250 285,320 C 275,370 285,500 285,580 C 280,640 255,645 245,640 C 250,560 265,450 265,370 Z" fill="#04080B" />
+
+    <!-- Forma base del rostro (proporciones realistas) -->
+    <path d="M 295,355 C 295,290 315,265 360,265 C 405,265 425,290 425,355 C 425,430 405,485 360,505 C 315,485 295,430 295,355 Z" fill="url(#faceSkin)" />
+
+    <!-- Sombras profundas anatómicas: cuencas, pómulos cadavéricos, mandíbula -->
+    <path d="M 298,375 C 305,430 325,475 360,498 C 395,475 415,430 422,375 C 400,405 380,410 360,410 C 340,410 320,405 298,375 Z" fill="#203339" opacity="0.55" />
+    <ellipse cx="328" cy="365" rx="26" ry="20" fill="url(#eyeShadowGrad)" />
+    <ellipse cx="392" cy="365" rx="26" ry="20" fill="url(#eyeShadowGrad)" />
+
+    <!-- Nariz realista sombreada -->
+    <path d="M 358,340 L 354,405 L 347,418 Q 360,424 373,418 L 366,405 L 362,340 Z" fill="#4B6369" opacity="0.5" />
+    <path d="M 351,417 C 354,413 366,413 369,417" stroke="#1D2A2E" stroke-width="2.5" fill="none" />
+    <ellipse cx="353" cy="416" rx="2.8" ry="1.8" fill="#0E1618" />
+    <ellipse cx="367" cy="416" rx="2.8" ry="1.8" fill="#0E1618" />
+
+    <!-- Ojos de terror analógico: pupilas dilatadas, escleróticas lechosas e inyectadas mirando fijo -->
+    <!-- Esclerótica izquierda -->
+    <path d="M 314,364 Q 328,354 343,364 Q 328,375 314,364 Z" fill="#D2DDDC" />
+    <!-- Esclerótica derecha -->
+    <path d="M 377,364 Q 392,354 406,364 Q 392,375 377,364 Z" fill="#D2DDDC" />
+    <!-- Iris y pupilas gigantes desorbitadas -->
+    <circle cx="328.5" cy="364.5" r="7" fill="#132427" />
+    <circle cx="328.5" cy="364.5" r="4.8" fill="#020505" />
+    <circle cx="391.5" cy="364.5" r="7" fill="#132427" />
+    <circle cx="391.5" cy="364.5" r="4.8" fill="#020505" />
+    <!-- Brillo especular frío y muerto en la mirada -->
+    <circle cx="326.5" cy="362.5" r="1.3" fill="#FFFFFF" opacity="0.85" />
+    <circle cx="389.5" cy="362.5" r="1.3" fill="#FFFFFF" opacity="0.85" />
+
+    <!-- Párpados tensos y ojeras profundas -->
+    <path d="M 312,363 Q 328,350 345,363" stroke="#253539" stroke-width="2" fill="none" />
+    <path d="M 375,363 Q 392,350 408,363" stroke="#253539" stroke-width="2" fill="none" />
+    <path d="M 315,373 Q 328,382 342,373" stroke="#1D2A2E" stroke-width="1.8" fill="none" opacity="0.8" />
+    <path d="M 378,373 Q 392,382 405,373" stroke="#1D2A2E" stroke-width="1.8" fill="none" opacity="0.8" />
+
+    <!-- Cejas delgadas, rectas, perturbadoramente inexpresivas -->
+    <path d="M 311,348 Q 328,344 345,349" stroke="#131B1E" stroke-width="2.2" stroke-linecap="round" fill="none" />
+    <path d="M 375,349 Q 392,344 409,348" stroke="#131B1E" stroke-width="2.2" stroke-linecap="round" fill="none" />
+
+    <!-- Boca: ligeramente entreabierta, sin color, comisuras rígidas -->
+    <path d="M 340,455 Q 360,451 380,455 Q 360,463 340,455 Z" fill="url(#lipGrad)" />
+    <!-- Separación oscura del interior de la boca -->
+    <path d="M 344,455 Q 360,453 376,455" stroke="#0A080C" stroke-width="2" fill="none" />
+    <!-- Dientes superiores apenas discernibles en la penumbra -->
+    <rect x="355" y="454" width="10" height="2" fill="#889A9E" opacity="0.6" />
+    <!-- Sombra bajo el labio inferior -->
+    <path d="M 348,467 Q 360,472 372,467" stroke="#223338" stroke-width="2" fill="none" opacity="0.7" />
+
+    <!-- Mechones de cabello húmedo que caen sobre la frente y mejillas -->
+    <path d="M 310,270 Q 305,330 318,370" stroke="#050A0C" stroke-width="3" fill="none" />
+    <path d="M 330,265 Q 338,310 332,340" stroke="#050A0C" stroke-width="2" fill="none" />
+    <path d="M 405,270 Q 400,320 405,355" stroke="#050A0C" stroke-width="2.5" fill="none" />
+    <path d="M 420,290 Q 412,350 418,410" stroke="#050A0C" stroke-width="3" fill="none" />
   </g>
 
-  <!-- Capa Primer Plano: Mujer -->
-  <g id="mujer">
-    <!-- Silueta/Cuerpo -->
-    <path d="M360 450 C 300 450, 280 550, 280 650 L 440 650 C 440 550, 420 450, 360 450" fill="#16212e"/>
-    <!-- Rostro -->
-    <circle cx="360" cy="400" r="50" fill="#2c3e50"/>
-    <!-- Reflejo en espejo (desplazado) -->
-    <path d="M360 450 C 300 450, 280 550, 280 650" fill="none" stroke="#4a5d72" stroke-width="2" opacity="0.6"/>
+  <!-- Efecto de vaho y humedad sobre el espejo (fuera de la zona limpiada) -->
+  <rect x="116" y="136" width="488" height="698" rx="8" fill="#587A84" opacity="0.18" pointer-events="none" />
+  <!-- Manchas y chorretes sobre el cristal exterior -->
+  <g opacity="0.35" stroke="#90AFB8" stroke-width="1.5" fill="none" filter="url(#dripBlur)">
+    <path d="M 180,150 L 180,320 Q 182,340 179,390" />
+    <path d="M 215,140 L 214,240" />
+    <path d="M 520,160 L 522,380 Q 520,410 523,490" />
+    <path d="M 565,140 L 564,290" />
+    <path d="M 250,710 L 250,780" />
+    <path d="M 430,730 L 429,810" />
   </g>
 
-  <!-- Iluminación y Efectos -->
-  <rect width="720" height="1280" fill="url(#grad-luz)"/>
-  <rect width="720" height="1280" fill="#4a5d72" opacity="0.15" filter="url(#blur-niebla)"/>
-  
-  <!-- Sombras Profundas -->
-  <rect x="0" y="0" width="720" height="1280" fill="url(#grad-luz)" style="mix-blend-mode: multiply;"/>
-  
-  <!-- Vapor -->
-  <ellipse cx="360" cy="500" rx="200" ry="300" fill="#ffffff" opacity="0.05" filter="url(#blur-niebla)"/>
+  <!-- Gotas condensadas individuales -->
+  <circle cx="180" cy="392" r="2.5" fill="#A8C7CE" opacity="0.5" />
+  <circle cx="523" cy="493" r="3" fill="#A8C7CE" opacity="0.5" />
+  <circle cx="429" cy="812" r="2" fill="#A8C7CE" opacity="0.6" />
+
+  <!-- REPISA BAJO EL ESPEJO -->
+  <polygon points="80,836 640,836 620,858 100,858" fill="#18282E" stroke="#091114" stroke-width="2" />
+  <rect x="98" y="854" width="524" height="8" fill="#0C1518" />
+
+  <!-- Frasco de medicamentos y vaso turbio en la repisa (esquina derecha) -->
+  <rect x="525" y="785" width="22" height="52" rx="3" fill="#1C3026" opacity="0.75" stroke="#08140F" stroke-width="1.5" />
+  <rect x="529" y="777" width="14" height="9" fill="#D3DED9" opacity="0.6" />
+  <ellipse cx="536" cy="810" rx="9" ry="14" fill="#3D5A4C" opacity="0.3" />
+
+  <path d="M 565,770 L 585,770 L 580,836 L 568,836 Z" fill="#334C54" opacity="0.4" stroke="#4A6A74" stroke-width="1" />
+  <!-- Cepillo de dientes en el vaso -->
+  <line x1="575" y1="775" x2="560" y2="735" stroke="#9E4B4B" stroke-width="4" stroke-linecap="round" />
+  <rect x="556" y="730" width="7" height="12" rx="2" fill="#E2EBE8" />
+
+  <!-- RELOJ DIGITAL 03:15 (Elemento clave de horror/tiempo congelado) -->
+  <!-- Carcasa del reloj despertador retro -->
+  <rect x="145" y="780" width="130" height="56" rx="6" fill="#0A0C0E" stroke="#1A2226" stroke-width="2" />
+  <rect x="150" y="785" width="120" height="46" rx="4" fill="#040203" />
+
+  <!-- Resplandor rojo/carmesí siniestro emitido por el reloj sobre la repisa -->
+  <ellipse cx="210" cy="820" rx="75" ry="30" fill="#FF1122" opacity="0.18" filter="url(#ledGlow)" />
+  <rect x="135" y="837" width="150" height="15" fill="#FF1122" opacity="0.12" filter="url(#ledGlow)" />
+
+  <!-- Display LED de 7 segmentos mostrando "03:15" -->
+  <g fill="#FF2233" filter="url(#ledGlow)">
+    <!-- Dígito 0 -->
+    <g transform="translate(162, 794)">
+      <rect x="2" y="0" width="14" height="3.5" rx="1" />
+      <rect x="0" y="2" width="3.5" height="12" rx="1" />
+      <rect x="14" y="2" width="3.5" height="12" rx="1" />
+      <rect x="0" y="14" width="3.5" height="12" rx="1" />
+      <rect x="14" y="14" width="3.5" height="12" rx="1" />
+      <rect x="2" y="24" width="14" height="3.5" rx="1" />
+    </g>
+
+    <!-- Dígito 3 -->
+    <g transform="translate(187, 794)">
+      <rect x="2" y="0" width="14" height="3.5" rx="1" />
+      <rect x="14" y="2" width="3.5" height="11" rx="1" />
+      <rect x="3" y="12" width="13" height="3.5" rx="1" />
+      <rect x="14" y="14" width="3.5" height="11" rx="1" />
+      <rect x="2" y="24" width="14" height="3.5" rx="1" />
+    </g>
+
+    <!-- Dos puntos intermitentes ( : ) -->
+    <g transform="translate(208, 794)">
+      <circle cx="3" cy="8" r="2.2" />
+      <circle cx="3" cy="20" r="2.2" />
+    </g>
+
+    <!-- Dígito 1 -->
+    <g transform="translate(218, 794)">
+      <rect x="12" y="0" width="3.5" height="27" rx="1" />
+      <polygon points="12,3 7,6 7,2.5 12,0" />
+    </g>
+
+    <!-- Dígito 5 -->
+    <g transform="translate(239, 794)">
+      <rect x="2" y="0" width="15" height="3.5" rx="1" />
+      <rect x="0" y="2" width="3.5" height="11" rx="1" />
+      <rect x="2" y="12" width="14" height="3.5" rx="1" />
+      <rect x="13.5" y="14" width="3.5" height="11" rx="1" />
+      <rect x="1" y="24" width="15" height="3.5" rx="1" />
+    </g>
+  </g>
+
+  <!-- GRIFO METÁLICO Y GOTA CAYENDO -->
+  <g transform="translate(360, 840)">
+    <!-- Base del grifo -->
+    <path d="M -35,50 L 35,50 L 25,10 L -25,10 Z" fill="url(#faucetMetal)" />
+    <!-- Cuello curvado de cisne hacia adelante -->
+    <path d="M -14,15 C -14,-45 -8,-75 0,-75 C 8,-75 14,-45 14,15 Z" fill="url(#faucetMetal)" />
+    <!-- Pico del grifo -->
+    <path d="M -10,-60 C -10,-85 10,-85 10,-60 L 8,-40 L -8,-40 Z" fill="#20363E" stroke="#5A7D87" stroke-width="1.2" />
+    <!-- Llaves izquierda y derecha -->
+    <path d="M -60,28 L -35,28 L -35,38 L -60,38 Z" fill="url(#faucetMetal)" />
+    <path d="M -52,18 L -43,18 L -43,48 L -52,48 Z" fill="#1C2E35" />
+    <path d="M 35,28 L 60,28 L 60,38 L 35,38 Z" fill="url(#faucetMetal)" />
+    <path d="M 43,18 L 52,18 L 52,48 L 43,48 Z" fill="#1C2E35" />
+    <!-- Gota de agua suspendida a punto de caer -->
+    <ellipse cx="0" cy="-35" rx="2.5" ry="4" fill="#B5D7DE" opacity="0.8" filter="url(#horrorGlow)" />
+  </g>
+
+
+  <!-- ================= CAPA 1: PRIMER PLANO (LA MUJER DE ESPALDAS Y LAVABO) ================= -->
+  <!-- Lavabo de porcelana (visto desde arriba/frente inmediato) -->
+  <path d="M 40,890 L 680,890 C 695,950 670,1080 360,1080 C 50,1080 25,950 40,890 Z" fill="url(#porcelainGrad)" stroke="#162930" stroke-width="4" />
+  <!-- Borde superior iluminado del lavabo -->
+  <path d="M 45,894 L 675,894" stroke="#486973" stroke-width="2.5" opacity="0.45" />
+
+  <!-- Cuenco interior del lavabo en sombra pronunciada -->
+  <ellipse cx="360" cy="960" rx="240" ry="85" fill="#060C0E" stroke="#122026" stroke-width="3" />
+  <!-- Desagüe negro y oxidado -->
+  <ellipse cx="360" cy="985" rx="24" ry="10" fill="#000000" stroke="#23353A" stroke-width="2" />
+  <circle cx="360" cy="985" r="7" fill="#05080A" />
+
+  <!-- Reflejo rojo del reloj 3:15 sobre la cerámica húmeda izquierda del lavabo -->
+  <ellipse cx="180" cy="910" rx="60" ry="15" fill="#FF1122" opacity="0.14" filter="url(#ledGlow)" />
+
+  <!-- SILUETA DE LA MUJER (DE ESPALDAS, EN PRIMER PLANO) -->
+  <!-- Torso / Espalda / Hombros -->
+  <path d="M 120,1280 L 140,1110 C 150,1030 205,970 265,945 C 295,932 315,885 320,830 L 400,830 C 405,885 425,932 455,945 C 515,970 570,1030 580,1110 L 600,1280 Z" fill="#080F13" />
+
+  <!-- Camisón / Ropa oscura y desaliñada con pliegues realistas -->
+  <path d="M 230,1280 Q 250,1120 280,1020 Q 360,1050 440,1020 Q 470,1120 490,1280 Z" fill="#05090C" />
+  <!-- Pliegues de tensión en la espalda por la postura inclinada -->
+  <path d="M 270,990 Q 360,1040 450,990" stroke="#132127" stroke-width="4" fill="none" opacity="0.6" />
+  <path d="M 290,1060 Q 360,1100 430,1060" stroke="#0E191E" stroke-width="5" fill="none" opacity="0.7" />
+  <path d="M 360,945 L 360,1160" stroke="#0B1318" stroke-width="3" fill="none" opacity="0.5" />
+
+  <!-- Nuca expuesta y cuello tenso -->
+  <path d="M 326,830 Q 360,855 394,830 L 390,785 Q 360,795 330,785 Z" fill="#3D535A" />
+  <!-- Tendones tensos del cuello en penumbra -->
+  <path d="M 338,825 Q 346,795 342,780" stroke="#5C777E" stroke-width="2" fill="none" opacity="0.4" />
+  <path d="M 382,825 Q 374,795 378,780" stroke="#5C777E" stroke-width="2" fill="none" opacity="0.4" />
+
+  <!-- Cabeza vista de atrás: Cabello desgreñado, húmedo y apelmazado -->
+  <!-- Masa principal de la cabeza -->
+  <path d="M 285,730 C 275,610 445,610 435,730 C 435,795 410,825 360,825 C 310,825 285,795 285,730 Z" fill="#020406" />
+
+  <!-- Mechones individuales de pelo con luz de contorno superior fría -->
+  <path d="M 295,710 C 290,620 430,620 425,710" stroke="#375159" stroke-width="2.5" fill="none" opacity="0.4" />
+  <path d="M 320,640 C 350,625 380,625 405,645" stroke="#688B94" stroke-width="1.8" fill="none" opacity="0.5" />
+  <path d="M 280,730 Q 275,810 295,860" stroke="#040708" stroke-width="5" fill="none" />
+  <path d="M 440,730 Q 445,810 425,860" stroke="#040708" stroke-width="5" fill="none" />
+  <path d="M 360,630 L 360,780" stroke="#060A0C" stroke-width="4" fill="none" />
+
+  <!-- BRAZOS Y MANOS CON ANATOMÍA DETALLADA AFERRANDO EL BORDE DEL LAVABO -->
+  <!-- Brazo izquierdo en escorzo bajando hacia el lavabo -->
+  <path d="M 160,990 Q 150,910 185,885 C 205,870 215,890 220,930 L 180,1050 Z" fill="#0C171C" />
+
+  <!-- Mano izquierda: nudillos crispados, dedos curvados agarrando el borde firmemente -->
+  <!-- Muñeca izquierda -->
+  <path d="M 178,895 L 205,882 L 210,910 L 185,920 Z" fill="#3D535A" />
+  <!-- Tendones tensores del dorso de la mano -->
+  <path d="M 188,890 L 175,860" stroke="#5E7880" stroke-width="1.5" opacity="0.5" />
+  <path d="M 194,887 L 186,857" stroke="#5E7880" stroke-width="1.5" opacity="0.5" />
+  <path d="M 200,885 L 198,858" stroke="#5E7880" stroke-width="1.5" opacity="0.5" />
+  <!-- 4 Dedos curvados sobre la losa del lavabo (meñique, anular, medio, índice) -->
+  <!-- Dedo índice -->
+  <path d="M 205,880 C 210,865 212,852 208,846 C 204,842 198,845 198,855 L 199,878 Z" fill="#526E77" stroke="#16252B" stroke-width="1.2" />
+  <!-- Dedo corazón -->
+  <path d="M 196,880 C 199,860 200,847 195,842 C 190,838 186,842 186,855 L 188,881 Z" fill="#5A7780" stroke="#16252B" stroke-width="1.2" />
+  <!-- Dedo anular -->
+  <path d="M 186,883 C 188,865 188,850 183,845 C 178,841 174,846 175,858 L 178,885 Z" fill="#4C6770" stroke="#16252B" stroke-width="1.2" />
+  <!-- Dedo meñique -->
+  <path d="M 176,887 C 177,872 176,858 171,854 C 166,851 163,856 164,868 L 168,892 Z" fill="#3E565E" stroke="#16252B" stroke-width="1.2" />
+  <!-- Pulgar apoyado sobre la superficie plana -->
+  <path d="M 208,892 Q 222,885 220,872 Q 212,868 205,878 Z" fill="#4B656E" stroke="#16252B" stroke-width="1" />
+  <!-- Uñas pálidas y azuladas -->
+  <ellipse cx="206" cy="848" rx="2" ry="1.2" fill="#8FAAB0" />
+  <ellipse cx="194" cy="844" rx="2.2" ry="1.2" fill="#8FAAB0" />
+  <ellipse cx="182" cy="847" rx="2" ry="1.2" fill="#8FAAB0" />
+
+  <!-- Brazo derecho en escorzo simétrico -->
+  <path d="M 560,990 Q 570,910 535,885 C 515,870 505,890 500,930 L 540,1050 Z" fill="#0C171C" />
+
+  <!-- Mano derecha: dedos aferrados en tensión histérica -->
+  <!-- Muñeca derecha -->
+  <path d="M 542,895 L 515,882 L 510,910 L 535,920 Z" fill="#364C52" />
+  <!-- Tendones -->
+  <path d="M 532,890 L 545,860" stroke="#4C656C" stroke-width="1.5" opacity="0.4" />
+  <path d="M 526,887 L 534,857" stroke="#4C656C" stroke-width="1.5" opacity="0.4" />
+  <!-- Dedos de la mano derecha -->
+  <!-- Dedo índice -->
+  <path d="M 515,880 C 510,865 508,852 512,846 C 516,842 522,845 522,855 L 521,878 Z" fill="#47626A" stroke="#16252B" stroke-width="1.2" />
+  <!-- Dedo corazón -->
+  <path d="M 524,880 C 521,860 520,847 525,842 C 530,838 534,842 534,855 L 532,881 Z" fill="#4F6A72" stroke="#16252B" stroke-width="1.2" />
+  <!-- Dedo anular -->
+  <path d="M 534,883 C 532,865 532,850 537,845 C 542,841 546,846 545,858 L 542,885 Z" fill="#435C64" stroke="#16252B" stroke-width="1.2" />
+  <!-- Dedo meñique -->
+  <path d="M 544,887 C 543,872 544,858 549,854 C 554,851 557,856 556,868 L 552,892 Z" fill="#384E55" stroke="#16252B" stroke-width="1.2" />
+  <!-- Pulgar derecho -->
+  <path d="M 512,892 Q 498,885 500,872 Q 508,868 515,878 Z" fill="#425B62" stroke="#16252B" stroke-width="1" />
+  <!-- Uñas -->
+  <ellipse cx="514" cy="848" rx="2" ry="1.2" fill="#809DA3" />
+  <ellipse cx="526" cy="844" rx="2.2" ry="1.2" fill="#809DA3" />
+  <ellipse cx="538" cy="847" rx="2" ry="1.2" fill="#809DA3" />
+
+  <!-- Luz de recorte espectral en los hombros de la mujer (luz cenital fría) -->
+  <path d="M 175,975 C 215,945 255,930 295,920" stroke="#799EA7" stroke-width="2.5" fill="none" opacity="0.4" filter="url(#horrorGlow)" />
+  <path d="M 545,975 C 505,945 465,930 425,920" stroke="#799EA7" stroke-width="2.5" fill="none" opacity="0.4" filter="url(#horrorGlow)" />
+
+  <!-- NIEBLA Y VAPOR SUSPENDIDO EN EL AIRE (ATMÓSFERA CINEMATOGRÁFICA) -->
+  <ellipse cx="360" cy="860" rx="280" ry="60" fill="#4E7079" opacity="0.08" filter="url(#softFog)" />
+  <ellipse cx="260" cy="620" rx="160" ry="120" fill="#3D5F68" opacity="0.07" filter="url(#softFog)" />
+  <ellipse cx="480" cy="520" rx="140" ry="140" fill="#3D5F68" opacity="0.06" filter="url(#softFog)" />
+
+  <!-- CAPA ANALOG HORROR FINAL: INTERFERENCIA, SCANLINES Y VIÑETA PESADA -->
+  <!-- Scanlines CRT tenue -->
+  <rect width="720" height="1280" fill="url(#scanlines)" pointer-events="none" />
+
+  <!-- Ruido/glitch horizontal estático intermitente típico de cinta VHS -->
+  <line x1="0" y1="365" x2="720" y2="365" stroke="#FFFFFF" stroke-width="1" opacity="0.07" />
+  <line x1="0" y1="368" x2="720" y2="368" stroke="#35D0BA" stroke-width="0.8" opacity="0.05" />
+  <line x1="0" y1="820" x2="720" y2="820" stroke="#FF2A2A" stroke-width="0.7" opacity="0.06" />
+
+  <!-- Fuerte viñeta cinematográfica envolvente -->
+  <rect width="720" height="1280" fill="url(#vignette)" pointer-events="none" />
 </svg>

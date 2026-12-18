@@ -1,49 +1,363 @@
-<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="100%" height="100%">
   <defs>
-    <radialGradient id="focoLuz" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.1"/>
-      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    <!-- Analog Horror Grain Filter -->
+    <filter id="horror-grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.80" numOctaves="4" result="noise" />
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.07 0" />
+      <feBlend mode="overlay" in2="SourceGraphic" />
+    </filter>
+
+    <!-- Blur Filters for Fog and Atmosphere -->
+    <filter id="heavy-blur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="25" />
+    </filter>
+    <filter id="medium-blur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="10" />
+    </filter>
+    <filter id="soft-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.4 0" />
+      <feMerge>
+        <feMergeNode />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="reflection-distortion">
+      <feTurbulence type="turbulence" baseFrequency="0.02" numOctaves="2" result="warp" />
+      <feDisplacementMap xChannelSelector="R" yChannelSelector="G" scale="8" in="SourceGraphic" in2="warp" />
+      <feGaussianBlur stdDeviation="1.5" />
+    </filter>
+
+    <!-- Dark Gradients -->
+    <radialGradient id="bg-spotlight" cx="35%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#1c2d37" />
+      <stop offset="50%" stop-color="#0c141a" />
+      <stop offset="100%" stop-color="#020508" />
     </radialGradient>
-    <filter id="niebla">
-      <feGaussianBlur stdDeviation="15"/>
-    </filter>
-    <filter id="brilloEspejo">
-      <feGaussianBlur stdDeviation="5"/>
-    </filter>
-    <linearGradient id="degradadoFondo" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#0a0f14"/>
-      <stop offset="100%" stop-color="#1b262c"/>
+
+    <radialGradient id="flashlight-beam" cx="80%" cy="85%" r="75%">
+      <stop offset="0%" stop-color="#7be5ff" stop-opacity="0.25" />
+      <stop offset="30%" stop-color="#3b889e" stop-opacity="0.12" />
+      <stop offset="70%" stop-color="#12252e" stop-opacity="0.03" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="metal-handle" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d1e0e5" />
+      <stop offset="30%" stop-color="#677b85" />
+      <stop offset="55%" stop-color="#233138" />
+      <stop offset="85%" stop-color="#4c616c" />
+      <stop offset="100%" stop-color="#0c1417" />
     </linearGradient>
+
+    <linearGradient id="door-wood" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#080d12" />
+      <stop offset="40%" stop-color="#121b24" />
+      <stop offset="70%" stop-color="#1a2632" />
+      <stop offset="100%" stop-color="#0a1017" />
+    </linearGradient>
+
+    <linearGradient id="female-skin-light" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#b6c9cf" />
+      <stop offset="35%" stop-color="#7a9299" />
+      <stop offset="70%" stop-color="#3d5158" />
+      <stop offset="100%" stop-color="#1b272c" />
+    </linearGradient>
+
+    <linearGradient id="skin-highlight" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e1f3f7" stop-opacity="0.8" />
+      <stop offset="50%" stop-color="#9bb5bd" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#4d646c" stop-opacity="0" />
+    </linearGradient>
+
+    <radialGradient id="mirror-vignette" cx="50%" cy="50%" r="50%">
+      <stop offset="60%" stop-color="#000000" stop-opacity="0" />
+      <stop offset="90%" stop-color="#061014" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#010405" stop-opacity="0.95" />
+    </radialGradient>
+
+    <linearGradient id="tile-bevel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2a3d47" stop-opacity="0.6"/>
+      <stop offset="50%" stop-color="#101920" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#05090c" stop-opacity="0.95"/>
+    </linearGradient>
+
+    <!-- Tile Pattern -->
+    <pattern id="bathroom-tiles" width="60" height="60" patternUnits="userSpaceOnUse">
+      <rect width="60" height="60" fill="url(#tile-bevel)" stroke="#050a0d" stroke-width="2" />
+      <path d="M 0 0 L 60 0 M 0 0 L 0 60" stroke="#384e59" stroke-opacity="0.15" stroke-width="1" />
+      <!-- Water Drip Stains on Tiles -->
+      <path d="M 20 0 Q 22 15 20 30 T 21 60" stroke="#04070a" stroke-width="3" fill="none" opacity="0.4" />
+    </pattern>
   </defs>
 
-  <!-- Fondo: Paredes y Penumbra -->
-  <rect width="720" height="1280" fill="url(#degradadoFondo)"/>
-  <rect width="720" height="1280" fill="black" fill-opacity="0.3"/>
+  <!-- ==================== LAYER 1: BACKGROUND (WALL & TILES) ==================== -->
+  <g id="layer-background">
+    <!-- Base Dark Background -->
+    <rect width="720" height="1280" fill="url(#bg-spotlight)" />
 
-  <!-- Espejo (Medio plano) -->
-  <rect x="200" y="200" width="320" height="400" fill="#2c3e50" stroke="#1a252f" stroke-width="10"/>
-  <rect x="210" y="210" width="300" height="380" fill="#1e272e"/>
-  
-  <!-- Reflejo en espejo: Sonrisa (Analog Horror style) -->
-  <path d="M300 350 Q360 420 420 350" fill="none" stroke="#5d6d7e" stroke-width="4" filter="url(#brilloEspejo)"/>
-  <circle cx="320" cy="320" r="15" fill="#2c3e50"/>
-  <circle cx="400" cy="320" r="15" fill="#2c3e50"/>
+    <!-- Tiled Wall -->
+    <rect width="720" height="1000" fill="url(#bathroom-tiles)" opacity="0.7" />
+    
+    <!-- Floor / Wall Junction Shadow -->
+    <rect y="980" width="720" height="300" fill="#030608" />
+    <path d="M 0 980 L 720 980" stroke="#000000" stroke-width="6" />
+    <path d="M 0 980 L 720 1020 L 720 1280 L 0 1280 Z" fill="#060a0d" opacity="0.9" />
+    <!-- Floor Tile Perspective Lines -->
+    <path d="M 0 1040 L 720 1040 M 0 1120 L 720 1120 M 0 1210 L 720 1210" stroke="#0d151c" stroke-width="2" />
+    <path d="M 100 980 L -50 1280 M 280 980 L 150 1280 M 460 980 L 450 1280 M 640 980 L 780 1280" stroke="#0d151c" stroke-width="2" />
 
-  <!-- Puerta y Picaporte (Primer plano) -->
-  <rect x="0" y="0" width="720" height="1280" fill="url(#focoLuz)" opacity="0.4"/>
-  <path d="M50 700 L670 700 L670 1280 L50 1280 Z" fill="#1b262c" stroke="#0a0f14" stroke-width="5"/>
-  
-  <!-- Mano de mujer agarrando el picaporte -->
-  <g id="mano">
-    <circle cx="550" cy="900" r="40" fill="#7f8c8d" opacity="0.8"/>
-    <path d="M550 900 L580 950 L610 930 L580 880 Z" fill="#95a5a6"/>
-    <path d="M530 920 L550 980 L580 970 L560 910 Z" fill="#95a5a6"/>
+    <!-- Grime and Water Stains on Wall -->
+    <path d="M 0 0 Q 180 300 120 700 Q 80 900 0 1000 Z" fill="#020406" opacity="0.6" filter="url(#medium-blur)" />
+    <path d="M 500 0 Q 600 400 720 600 L 720 0 Z" fill="#020406" opacity="0.7" filter="url(#heavy-blur)" />
   </g>
 
-  <!-- Niebla y Atmosfera -->
-  <rect width="720" height="1280" fill="#bdc3c7" filter="url(#niebla)" opacity="0.15"/>
-  
-  <!-- Sombras profundas -->
-  <path d="M0 0 L720 0 L720 200 L0 500 Z" fill="black" opacity="0.6"/>
-  <path d="M0 1000 L720 1280 L0 1280 Z" fill="black" opacity="0.4"/>
+  <!-- ==================== LAYER 2: MIDGROUND (MIRROR & CREEPY REFLECTION) ==================== -->
+  <g id="layer-mirror">
+    <!-- Mirror Outer Frame (Wooden/Metal bevel) -->
+    <rect x="135" y="115" width="450" height="670" rx="225" fill="#080d12" stroke="#18252e" stroke-width="6" />
+    <rect x="140" y="120" width="440" height="660" rx="220" fill="#030507" />
+
+    <!-- Inner Mirror Glass Area -->
+    <g id="mirror-glass-contents">
+      <rect x="148" y="128" width="424" height="644" rx="212" fill="#0d171e" />
+
+      <!-- Deep Reflection Background (Distorted Room Behind) -->
+      <path d="M 148 128 Q 360 200 572 128 L 572 772 L 148 772 Z" fill="#050a0e" />
+      <path d="M 200 128 L 240 772" stroke="#081017" stroke-width="12" filter="url(#medium-blur)" />
+
+      <!-- CREEPY REFLECTION (FACIAL ANATOMY) -->
+      <g id="reflected-entity" filter="url(#reflection-distortion)">
+        <!-- Shadowy Body/Shoulders in Reflection -->
+        <path d="M 210 772 C 230 620 280 570 360 570 C 440 570 490 620 510 772 Z" fill="#04070a" />
+
+        <!-- Neck -->
+        <path d="M 325 500 L 395 500 L 405 580 L 315 580 Z" fill="#0b1318" />
+        <!-- Neck Tendons/Shadows -->
+        <path d="M 340 500 L 335 570 M 380 500 L 385 570" stroke="#05080b" stroke-width="3" />
+
+        <!-- Head Base -->
+        <path d="M 285 380 C 275 480 310 540 360 540 C 410 540 445 480 435 380 C 435 300 410 260 360 260 C 310 260 285 300 285 380 Z" fill="#131e24" />
+        <!-- Pale Skin Highlights on Face -->
+        <path d="M 290 370 C 285 450 315 525 360 525 C 405 525 435 450 430 370 C 425 310 405 275 360 275 C 315 275 295 310 290 370 Z" fill="#25353d" opacity="0.7" />
+
+        <!-- Sunken Dark Eye Sockets -->
+        <ellipse cx="325" cy="370" rx="24" ry="30" fill="#05080b" />
+        <ellipse cx="395" cy="370" rx="24" ry="30" fill="#05080b" />
+
+        <!-- Wide Unblinking Eyes -->
+        <ellipse cx="327" cy="368" rx="11" ry="13" fill="#d9e5e8" />
+        <ellipse cx="393" cy="368" rx="11" ry="13" fill="#d9e5e8" />
+        <!-- Tiny Irises looking straight at viewer -->
+        <circle cx="327" cy="368" r="4" fill="#0f2b33" />
+        <circle cx="393" cy="368" r="4" fill="#0f2b33" />
+        <circle cx="327" cy="368" r="1.5" fill="#000000" />
+        <circle cx="393" cy="368" r="1.5" fill="#000000" />
+        <!-- Pinprick Red Horror Light in Pupil -->
+        <circle cx="327.5" cy="367.5" r="0.7" fill="#ff4d4d" />
+        <circle cx="393.5" cy="367.5" r="0.7" fill="#ff4d4d" />
+
+        <!-- Nose Anatomy -->
+        <path d="M 360 360 L 353 415 L 360 422 L 367 415 Z" fill="#17242b" />
+        <path d="M 353 420 Q 360 426 367 420" stroke="#080d12" stroke-width="2" fill="none" />
+        <ellipse cx="351" cy="421" rx="2.5" ry="1.5" fill="#040608" />
+        <ellipse cx="369" cy="421" rx="2.5" ry="1.5" fill="#040608" />
+
+        <!-- THE UNCANNY HORROR SMILE (Detailed Teeth & Gums) -->
+        <!-- Dark Mouth Cavity - Unnaturally Wide -->
+        <path d="M 295 445 Q 360 435 425 445 Q 435 495 360 510 Q 285 495 295 445 Z" fill="#020304" />
+        <!-- Pale Wet Gums -->
+        <path d="M 300 447 Q 360 440 420 447 Q 415 456 360 453 Q 305 456 300 447 Z" fill="#3d2227" />
+        <path d="M 305 492 Q 360 503 415 492 Q 410 484 360 486 Q 310 484 305 492 Z" fill="#3d2227" />
+        
+        <!-- Upper Row of Sharp/Distorted Teeth -->
+        <path d="M 305 450 L 310 460 L 315 450 L 321 461 L 327 450 L 334 463 L 341 450 L 350 464 L 359 450 L 368 464 L 377 450 L 385 463 L 392 450 L 398 461 L 404 450 L 410 459 L 414 450" stroke="#e0e8e8" stroke-width="1.5" fill="#c2d1d1" />
+        <!-- Lower Row of Teeth -->
+        <path d="M 310 488 L 315 478 L 322 488 L 328 477 L 335 487 L 343 476 L 352 487 L 361 476 L 370 487 L 378 476 L 386 486 L 393 477 L 399 487 L 405 479 L 409 487" stroke="#d0dede" stroke-width="1.5" fill="#a9bcbc" />
+        
+        <!-- Wet Lip Shadows -->
+        <path d="M 293 444 Q 360 432 427 444" stroke="#090e12" stroke-width="4" fill="none" />
+        <path d="M 293 444 Q 360 515 427 444" stroke="#070b0e" stroke-width="3" fill="none" />
+
+        <!-- Stringy Wet Hair Draping Down -->
+        <path d="M 280 340 Q 270 420 290 500" stroke="#05080a" stroke-width="8" fill="none" />
+        <path d="M 295 300 Q 310 400 305 530" stroke="#080d11" stroke-width="6" fill="none" />
+        <path d="M 350 260 Q 340 320 330 360" stroke="#040608" stroke-width="5" fill="none" />
+        <path d="M 410 280 Q 425 380 435 490" stroke="#06090c" stroke-width="9" fill="none" />
+        <path d="M 435 330 Q 450 430 440 520" stroke="#030406" stroke-width="7" fill="none" />
+      </g>
+
+      <!-- Glass Condensation / Smudges & Vignette Overlay -->
+      <rect x="148" y="128" width="424" height="644" rx="212" fill="url(#mirror-vignette)" />
+      <!-- Glass Diagonal Glare Line -->
+      <path d="M 400 128 L 550 280 L 470 760 L 430 760 L 510 300 L 360 128 Z" fill="#ffffff" opacity="0.04" />
+      <path d="M 280 128 L 320 128 L 170 600 L 150 550 Z" fill="#ffffff" opacity="0.02" />
+
+      <!-- Water drops on mirror -->
+      <circle cx="250" cy="300" r="3" fill="#ffffff" opacity="0.15" />
+      <path d="M 250 303 Q 251 315 250 325" stroke="#ffffff" stroke-width="1" opacity="0.1" fill="none" />
+      <circle cx="480" cy="450" r="4" fill="#ffffff" opacity="0.12" />
+      <circle cx="310" cy="600" r="2.5" fill="#ffffff" opacity="0.18" />
+    </g>
+
+    <!-- Mirror Frame Highlights & Shadows -->
+    <path d="M 135 340 A 225 225 0 0 1 585 340" fill="none" stroke="#2c3e47" stroke-width="3" opacity="0.4" />
+    <path d="M 140 600 A 220 220 0 0 0 580 600" fill="none" stroke="#000000" stroke-width="8" opacity="0.8" />
+  </g>
+
+  <!-- Fog Layer 1 (Behind Door) -->
+  <rect y="400" width="720" height="880" fill="#09131a" opacity="0.25" filter="url(#heavy-blur)" />
+
+  <!-- ==================== LAYER 3: FOREGROUND (DOOR, KNOB, WOMAN'S HAND) ==================== -->
+  <g id="layer-foreground-door-and-hand">
+    <!-- Door Frame Edge (Left side of door slit) -->
+    <path d="M 420 0 L 720 0 L 720 1280 L 380 1280 Z" fill="#04070a" />
+    
+    <!-- Wooden Door Panel (In Perspective, slightly open or foreground) -->
+    <path d="M 440 0 L 720 0 L 720 1280 L 400 1280 Z" fill="url(#door-wood)" stroke="#020305" stroke-width="4" />
+    <!-- Door Bevel Details / Panels -->
+    <path d="M 470 80 L 690 60 L 690 550 L 460 570 Z" fill="#0b1218" stroke="#05080b" stroke-width="3" />
+    <path d="M 460 630 L 690 610 L 690 1240 L 440 1260 Z" fill="#0b1218" stroke="#05080b" stroke-width="3" />
+    <path d="M 475 95 L 675 77 L 675 535 L 470 552 Z" fill="#15202a" opacity="0.5" />
+
+    <!-- Light beam leaking through door crack/angle -->
+    <polygon points="0,0 440,0 400,1280 0,1280" fill="url(#flashlight-beam)" style="mix-blend-mode: screen;" />
+
+    <!-- DOOR HANDLE / MECHANISM -->
+    <g id="door-handle-assembly">
+      <!-- Backplate (Brass/Metal Vintage Plate) -->
+      <rect x="425" y="700" width="45" height="220" rx="8" transform="rotate(-4, 447, 810)" fill="url(#metal-handle)" stroke="#090d10" stroke-width="3" />
+      <!-- Backplate Screws -->
+      <circle cx="445" cy="718" r="3" fill="#1a252b" stroke="#000000" stroke-width="1" />
+      <circle cx="437" cy="902" r="3" fill="#1a252b" stroke="#000000" stroke-width="1" />
+      <!-- Keyhole -->
+      <circle cx="441" cy="865" r="5" fill="#040607" />
+      <polygon points="438,865 444,865 446,877 436,877" fill="#040607" />
+
+      <!-- Handle Base Mount (Spherical socket) -->
+      <ellipse cx="442" cy="765" rx="14" ry="16" fill="url(#metal-handle)" stroke="#0a1014" stroke-width="2" />
+
+      <!-- Metal Lever Handle (Extending Leftwards, wrapped by hand) -->
+      <!-- Shadow of handle -->
+      <path d="M 440 775 L 290 795 L 285 825 L 435 795 Z" fill="#030507" opacity="0.6" filter="url(#soft-glow)" />
+      <!-- The Metallic Lever Stem -->
+      <path d="M 442 756 L 295 776 C 280 778 270 790 275 805 C 280 818 295 822 310 820 L 440 782 Z" fill="url(#metal-handle)" stroke="#172329" stroke-width="2" />
+      <!-- Metallic Highlight Edge on Lever -->
+      <path d="M 440 758 L 295 778 C 285 780 278 788 282 798" stroke="#edf7fa" stroke-width="2" fill="none" opacity="0.8" />
+    </g>
+
+    <!-- WOMAN'S HAND (Gripping the handle tight - Anatomically Detailed) -->
+    <g id="womans-hand">
+      <!-- Hand Base Shadow -->
+      <path d="M 120 1280 C 180 1150 240 1020 310 910 C 340 860 380 830 420 820 C 400 860 360 930 330 990 C 260 1100 190 1210 140 1280 Z" fill="#030507" opacity="0.7" filter="url(#medium-blur)" />
+
+      <!-- Arm / Wrist (Extending from bottom left corner) -->
+      <!-- Forearm Muscle & Skin Base -->
+      <path d="M 0 1200 C 100 1140 210 1010 275 920 C 290 899 310 860 325 845 L 375 885 C 340 920 300 980 230 1090 C 150 1210 80 1280 0 1280 Z" fill="url(#female-skin-light)" />
+      <!-- Sleeve Edge (Dark sweater/shirt pulling back) -->
+      <path d="M 0 1210 C 60 1170 140 1090 180 1030 L 140 1000 C 90 1070 30 1130 0 1160 Z" fill="#0a1117" stroke="#040608" stroke-width="2" />
+
+      <!-- Wrist Bone Highlight & Structure -->
+      <path d="M 245 950 C 260 930 280 895 300 875 L 325 895 C 300 920 275 960 255 980 Z" fill="url(#skin-highlight)" opacity="0.4" />
+
+      <!-- Palm (Side view wrapped around lever) -->
+      <path d="M 300 865 C 315 840 345 810 385 805 C 410 802 430 815 425 835 C 415 855 380 880 345 895 Z" fill="url(#female-skin-light)" />
+
+      <!-- FINGERS WRAPPING THE HANDLE -->
+
+      <!-- FINGER 1: THUMB (Resting on top of the handle lever) -->
+      <g id="thumb">
+        <!-- Thumb Shadow -->
+        <path d="M 315 850 C 320 810 345 770 375 755 C 390 748 405 755 400 770 C 390 785 360 815 335 855 Z" fill="#080e12" opacity="0.5" />
+        <!-- Thumb Base & Thenar Eminence -->
+        <path d="M 305 865 C 315 835 335 790 360 765 C 375 750 395 745 400 758 C 405 772 385 795 365 820 C 345 845 325 875 305 865 Z" fill="url(#female-skin-light)" />
+        <!-- Thumb Highlight along top edge -->
+        <path d="M 330 810 C 350 780 375 755 392 752 C 398 755 398 763 388 775 C 370 795 350 820 335 840" stroke="url(#skin-highlight)" stroke-width="3" fill="none" />
+        <!-- Thumb Nail -->
+        <path d="M 385 755 C 392 752 397 756 395 763 C 391 768 385 768 380 762 Z" fill="#2d3d44" stroke="#687e85" stroke-width="0.8" />
+      </g>
+
+      <!-- FINGER 2: INDEX FINGER (Curled over top and around front) -->
+      <g id="index-finger">
+        <!-- Main Finger Body -->
+        <path d="M 355 815 C 365 790 390 775 415 780 C 430 783 438 798 430 815 C 420 830 395 840 370 835 Z" fill="url(#female-skin-light)" />
+        <!-- Finger Joint Creases (Knuckles) -->
+        <path d="M 380 792 C 383 800 382 812 378 822" stroke="#1d2a30" stroke-width="2" fill="none" opacity="0.7" />
+        <path d="M 402 783 C 406 792 404 805 399 816" stroke="#1d2a30" stroke-width="2" fill="none" opacity="0.7" />
+        <!-- Highlight -->
+        <path d="M 365 798 C 385 785 410 780 423 788" stroke="url(#skin-highlight)" stroke-width="2.5" fill="none" />
+        <!-- Fingernail (Visible at tip curling under) -->
+        <path d="M 426 802 C 431 806 430 813 423 816 C 418 815 418 808 423 803 Z" fill="#2d3d44" stroke="#8ca3ab" stroke-width="0.8" />
+      </g>
+
+      <!-- FINGER 3: MIDDLE FINGER (Wrapped around lever center, strong grip) -->
+      <g id="middle-finger">
+        <path d="M 335 840 C 345 815 375 800 405 805 C 425 808 430 825 420 840 C 405 858 375 865 348 860 Z" fill="url(#female-skin-light)" />
+        <!-- Knuckle Shadows & Creases -->
+        <path d="M 365 820 C 368 830 366 845 360 855" stroke="#172328" stroke-width="2" fill="none" opacity="0.8" />
+        <path d="M 390 810 C 395 820 393 835 385 848" stroke="#172328" stroke-width="2" fill="none" opacity="0.8" />
+        <!-- Highlight -->
+        <path d="M 350 825 C 375 810 400 808 415 815" stroke="url(#skin-highlight)" stroke-width="2.5" fill="none" />
+        <!-- Fingernail -->
+        <path d="M 416 828 C 423 832 422 839 415 842 C 410 840 409 833 414 829 Z" fill="#2d3d44" stroke="#8ca3ab" stroke-width="0.8" />
+      </g>
+
+      <!-- FINGER 4: RING FINGER (Curled lower on handle) -->
+      <g id="ring-finger">
+        <path d="M 315 865 C 330 840 360 830 388 835 C 408 838 412 855 400 870 C 380 888 350 890 325 885 Z" fill="url(#female-skin-light)" />
+        <!-- Creases -->
+        <path d="M 345 848 C 348 858 344 870 338 878" stroke="#121b20" stroke-width="2" fill="none" opacity="0.8" />
+        <path d="M 372 840 C 375 850 371 865 364 875" stroke="#121b20" stroke-width="2" fill="none" opacity="0.8" />
+        <!-- Highlight -->
+        <path d="M 330 853 C 355 838 380 836 398 845" stroke="url(#skin-highlight)" stroke-width="2" fill="none" />
+        <!-- Fingernail -->
+        <path d="M 398 857 C 404 861 402 867 395 870 C 390 868 390 862 395 858 Z" fill="#223036" stroke="#778e96" stroke-width="0.8" />
+      </g>
+
+      <!-- FINGER 5: PINKY FINGER (Tightly curled at bottom) -->
+      <g id="pinky-finger">
+        <path d="M 298 890 C 310 870 340 860 365 868 C 380 872 385 888 375 900 C 358 915 330 918 308 910 Z" fill="url(#female-skin-light)" />
+        <!-- Creases -->
+        <path d="M 325 878 C 328 888 324 898 318 905" stroke="#0e171c" stroke-width="2" fill="none" opacity="0.8" />
+        <path d="M 348 872 C 351 882 347 894 340 904" stroke="#0e171c" stroke-width="2" fill="none" opacity="0.8" />
+        <!-- Highlight -->
+        <path d="M 310 883 C 330 870 355 868 370 878" stroke="url(#skin-highlight)" stroke-width="1.8" fill="none" />
+        <!-- Fingernail -->
+        <path d="M 370 888 C 376 892 374 897 368 900 C 363 898 363 892 368 889 Z" fill="#1c282d" stroke="#677e87" stroke-width="0.8" />
+      </g>
+      
+      <!-- Tension Lines & Tendons on Back of Hand (Enhancing Realism & Fear) -->
+      <path d="M 305 910 C 320 880 340 850 360 830" stroke="#131e24" stroke-width="2" fill="none" opacity="0.6" />
+      <path d="M 280 930 C 300 895 325 865 345 845" stroke="#131e24" stroke-width="2.5" fill="none" opacity="0.6" />
+      <path d="M 260 960 C 285 920 305 890 320 870" stroke="url(#skin-highlight)" stroke-width="1.5" fill="none" opacity="0.5" />
+    </g>
+  </g>
+
+  <!-- ==================== LAYER 4: ATMOSPHERIC OVERLAYS & ANALOG HORROR EFFECTS ==================== -->
+  <g id="layer-atmosphere" pointer-events="none">
+    <!-- Volumetric Fog Floating in Foreground -->
+    <ellipse cx="200" cy="1000" rx="350" ry="180" fill="#13242e" opacity="0.3" filter="url(#heavy-blur)" />
+    <ellipse cx="550" cy="850" rx="250" ry="120" fill="#0b171f" opacity="0.4" filter="url(#heavy-blur)" />
+    <ellipse cx="360" cy="600" rx="400" ry="200" fill="#050e14" opacity="0.25" filter="url(#heavy-blur)" />
+
+    <!-- Cold Shadow Vignette around whole frame -->
+    <radialGradient id="frame-vignette" cx="50%" cy="50%" r="50%">
+      <stop offset="50%" stop-color="#000000" stop-opacity="0" />
+      <stop offset="80%" stop-color="#03070a" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="#000203" stop-opacity="0.95" />
+    </radialGradient>
+    <rect width="720" height="1280" fill="url(#frame-vignette)" />
+
+    <!-- Scanlines (Analog Horror Effect) -->
+    <line x1="0" y1="0" x2="720" y2="0" stroke="#000" stroke-width="1" opacity="0.1" />
+    <pattern id="scanlines" width="100" height="4" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="100" y2="0" stroke="#000000" stroke-width="1.5" opacity="0.3" />
+      <line x1="0" y1="2" x2="100" y2="2" stroke="#ffffff" stroke-width="0.5" opacity="0.03" />
+    </pattern>
+    <rect width="720" height="1280" fill="url(#scanlines)" />
+
+    <!-- VHS Color Aberration / Tint Overlay -->
+    <rect width="720" height="1280" fill="#00bfff" style="mix-blend-mode: color-burn;" opacity="0.04" />
+    <rect width="720" height="1280" fill="#000000" filter="url(#horror-grain)" />
+  </g>
 </svg>
