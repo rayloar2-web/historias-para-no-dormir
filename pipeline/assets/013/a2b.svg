@@ -1,0 +1,50 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="fog-gradient" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#1a2a3a" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#050a0f" stop-opacity="0.8"/>
+    </radialGradient>
+    <filter id="blur-effect">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <filter id="glow-effect">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo: Paredes y ambiente oscuro -->
+  <rect width="720" height="1280" fill="#050a0f"/>
+  <rect x="0" y="0" width="720" height="1280" fill="url(#fog-gradient)"/>
+  
+  <!-- Espejo -->
+  <rect x="160" y="200" width="400" height="600" fill="#2c3e50" stroke="#4a5d70" stroke-width="10"/>
+  <rect x="170" y="210" width="380" height="580" fill="#1a2228"/>
+  
+  <!-- Niebla ambiental -->
+  <ellipse cx="360" cy="500" rx="300" ry="500" fill="#34495e" opacity="0.15" filter="url(#blur-effect)"/>
+
+  <!-- Reflejo en el espejo (Mano empezando a subir) -->
+  <path d="M300 650 C 310 600, 320 580, 340 570 L 350 560 L 360 580" fill="#2c3e50" stroke="#5d6d7e" stroke-width="3" opacity="0.6"/>
+  
+  <!-- Primer plano: Mano real levantada (más oscura y detallada) -->
+  <g id="real-hand">
+    <path d="M200 1280 C 220 1000, 250 900, 300 850 C 320 820, 350 800, 400 820 L 420 850 L 400 900 Z" fill="#0a0f14"/>
+    <path d="M300 850 L 310 750 L 330 760 L 320 860" fill="#0a0f14"/>
+    <path d="M330 840 L 350 720 L 370 730 L 360 850" fill="#0a0f14"/>
+    <path d="M370 830 L 400 740 L 420 750 L 400 840" fill="#0a0f14"/>
+  </g>
+
+  <!-- Iluminación focal (Luz fría tenue) -->
+  <circle cx="360" cy="500" r="150" fill="white" opacity="0.03" filter="url(#glow-effect)"/>
+  
+  <!-- Textura de grano/ruido analógico -->
+  <rect width="720" height="1280" fill="url(#noise)" opacity="0.05"/>
+  <defs>
+    <pattern id="noise" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="1" height="1" fill="#ffffff" opacity="0.2"/>
+    </pattern>
+  </defs>
+  
+  <!-- Sombra profunda del marco -->
+  <rect x="160" y="200" width="400" height="600" fill="none" stroke="black" stroke-width="20" opacity="0.4"/>
+</svg>

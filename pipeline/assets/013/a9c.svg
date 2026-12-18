@@ -1,0 +1,44 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="bgGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#0a0f14;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#020305;stop-opacity:1" />
+    </radialGradient>
+    <filter id="fBlur">
+      <feGaussianBlur stdDeviation="4" />
+    </filter>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="8" />
+    </filter>
+  </defs>
+
+  <!-- Fondo: Pasillo oscuro -->
+  <rect width="720" height="1280" fill="url(#bgGrad)" />
+  <rect x="150" y="0" width="420" height="1280" fill="#151920" />
+  
+  <!-- Niebla ambiental -->
+  <rect width="720" height="1280" fill="#2c3e50" opacity="0.15" filter="url(#fBlur)" />
+
+  <!-- Espejo antiguo (Medio) -->
+  <rect x="180" y="300" width="360" height="500" rx="20" fill="#050505" stroke="#34495e" stroke-width="10" />
+  
+  <!-- Reflejo en el espejo (Terror) -->
+  <g id="reflection">
+    <ellipse cx="360" cy="550" rx="120" ry="150" fill="#1a252f" />
+    <!-- Boca abierta con dientes -->
+    <path d="M280 580 Q360 700 440 580 Q360 620 280 580" fill="#000" />
+    <path d="M290 590 L310 630 L330 590 L350 630 L370 590 L390 630 L410 590 L430 630" fill="#dfe6e9" />
+  </g>
+
+  <!-- Vapor / Vaho en el espejo -->
+  <path d="M200 350 Q360 300 520 350 Q360 400 200 350" fill="#ffffff" opacity="0.08" filter="url(#fBlur)" />
+
+  <!-- Primer plano: Objeto / Mesa -->
+  <path d="M0 1000 L720 1000 L680 1280 L40 1280 Z" fill="#0a0a0a" />
+  
+  <!-- Luz tenue focalizada en el espejo -->
+  <circle cx="360" cy="550" r="200" fill="url(#glow)" opacity="0.2" />
+
+  <!-- Sombras profundas (Viñeteado) -->
+  <rect width="720" height="1280" fill="url(#bgGrad)" opacity="0.4" />
+</svg>

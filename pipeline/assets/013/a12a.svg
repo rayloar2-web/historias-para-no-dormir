@@ -1,0 +1,48 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGradient" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#050a0f"/>
+      <stop offset="100%" stop-color="#1a2228"/>
+    </linearGradient>
+    <radialGradient id="lightSpot" cx="0.3" cy="0.4" r="0.5">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blurFog">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo: Pasillo oscuro -->
+  <rect width="720" height="1280" fill="url(#bgGradient)"/>
+  <rect width="720" height="1280" fill="url(#lightSpot)"/>
+  
+  <!-- Niebla atmosférica -->
+  <rect width="720" height="1280" fill="#4a5568" opacity="0.1" filter="url(#blurFog)"/>
+
+  <!-- Espejo entero (Izquierda) -->
+  <rect x="80" y="300" width="180" height="400" fill="#2d3748" stroke="#4a5568" stroke-width="5"/>
+  <rect x="90" y="310" width="160" height="380" fill="#0f172a"/>
+  
+  <!-- Espejo roto (Derecha) -->
+  <path d="M460 300 H640 V700 H460 Z" fill="#2d3748" stroke="#4a5568" stroke-width="5"/>
+  <path d="M460 300 L640 700 M640 300 L460 700" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="470" y="310" width="160" height="380" fill="#0f172a"/>
+
+  <!-- Mujer (Silueta detallada) -->
+  <g id="woman">
+    <circle cx="360" cy="250" r="40" fill="#1e293b"/>
+    <path d="M320 290 Q360 270 400 290 L380 550 L340 550 Z" fill="#1e293b"/>
+    <ellipse cx="360" cy="250" rx="15" ry="20" fill="#334155" opacity="0.5"/>
+  </g>
+
+  <!-- Luz fría focal -->
+  <circle cx="360" cy="300" r="150" fill="url(#lightSpot)" filter="url(#blurFog)"/>
+
+  <!-- Suelo con reflejo -->
+  <rect x="0" y="700" width="720" height="580" fill="url(#bgGradient)"/>
+  <line x1="0" y1="700" x2="720" y2="700" stroke="#334155" stroke-width="2"/>
+
+  <!-- Sombras profundas proyectadas -->
+  <ellipse cx="360" cy="720" rx="100" ry="20" fill="#000000" opacity="0.6"/>
+</svg>

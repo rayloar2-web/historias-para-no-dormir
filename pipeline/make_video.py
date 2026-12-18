@@ -303,11 +303,11 @@ def render_frame(f):
     lt = max(0, T - (starts[idx] - 0.3))
     scene = SCENES[idx]
     if '+' in scene:   # corte intra-linea: 'a+b' cambia de escena a mitad de la linea
-        a, b = scene.split('+')[:2]
+        parts = scene.split('+')
         end = (starts[idx + 1] - 0.3) if idx + 1 < len(starts) else TOTAL
-        half = (end - (starts[idx] - 0.3)) / 2
-        if lt >= half: scene, lt = b, lt - half
-        else: scene = a
+        seg = (end - (starts[idx] - 0.3)) / len(parts)
+        k = min(len(parts) - 1, int(lt / seg))
+        scene, lt = parts[k], lt - k * seg
     # second "kitchen" line gets a different look: reuse scene but different time offset
     img = draw_scene(scene, lt + 3 * (idx % 3 == 2), T)
     img = post(img, T, lt, scene, idx)

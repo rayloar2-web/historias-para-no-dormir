@@ -1,5 +1,5 @@
 # Registro de videos
-**Próximo episodio: 013** (012 subido 2026-12-18; slot siguiente: 2026-12-20T00:00Z; voz Francisco vidIQ)
+**Próximo episodio: 013 pendiente** (013 espejo renderizado pero Gemini 8/7 <9 y ilustraciones aún abstractas; NO subido. Slot: 2026-12-20T00:00Z; Windsor 1 upload/día)
 
 | # | Título | Gancho | YouTube | Estado |
 |---|--------|--------|---------|--------|

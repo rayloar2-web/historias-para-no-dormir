@@ -1,0 +1,54 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="grad-fondo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#0a0f14"/>
+      <stop offset="100%" stop-color="#020305"/>
+    </radialGradient>
+    <linearGradient id="grad-espejo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c3e50" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.9"/>
+    </linearGradient>
+    <filter id="blur-niebla">
+      <feGaussianBlur stdDeviation="15"/>
+    </filter>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="5" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Fondo -->
+  <rect width="720" height="1280" fill="url(#grad-fondo)"/>
+  
+  <!-- Paredes habitación oscura -->
+  <rect x="0" y="0" width="720" height="1280" fill="#0d1117" opacity="0.6"/>
+
+  <!-- Espejo (Marco) -->
+  <rect x="160" y="250" width="400" height="700" fill="#1a1a1a" stroke="#333" stroke-width="10"/>
+  <rect x="175" y="265" width="370" height="670" fill="url(#grad-espejo)"/>
+
+  <!-- Reflejo interior (Oscuridad densa) -->
+  <rect x="175" y="265" width="370" height="670" fill="#050505" opacity="0.4"/>
+
+  <!-- Mano del reflejo (Primer plano) -->
+  <g id="mano-espejo" filter="url(#glow)">
+    <path d="M360 500 c-20-40 10-80 40-90 s60 10 70 40 l-10 120 c-10 30-40 40-60 20 z" fill="#b8c6d1"/>
+    <path d="M340 480 c-10-50 10-90 30-100 s50 10 60 40 l-5 130 c-10 30-30 40-50 20 z" fill="#aab7c2"/>
+    <path d="M320 490 c-10-40 5-80 25-90 s40 10 50 40 l-5 110 c-10 20-30 30-45 15 z" fill="#9daab5"/>
+    <!-- Puntos de presión en el vidrio -->
+    <circle cx="380" cy="420" r="15" fill="#e0e8f0" opacity="0.6" filter="url(#blur-niebla)"/>
+    <circle cx="350" cy="400" r="12" fill="#e0e8f0" opacity="0.6" filter="url(#blur-niebla)"/>
+  </g>
+
+  <!-- Vapor/Vaho sobre el espejo -->
+  <ellipse cx="360" cy="600" rx="200" ry="300" fill="#ffffff" opacity="0.08" filter="url(#blur-niebla)"/>
+
+  <!-- Niebla ambiente -->
+  <rect width="720" height="1280" fill="#4a5568" opacity="0.15" filter="url(#blur-niebla)"/>
+
+  <!-- Sombras profundas en el marco -->
+  <rect x="160" y="250" width="400" height="700" fill="none" stroke="#000" stroke-width="20" opacity="0.5"/>
+</svg>

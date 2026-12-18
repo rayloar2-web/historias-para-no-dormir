@@ -1,0 +1,55 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#05080a"/>
+      <stop offset="100%" stop-color="#1a2025"/>
+    </linearGradient>
+    <radialGradient id="lightSource" cx="0.8" cy="0.5" r="0.6">
+      <stop offset="0%" stop-color="#e0f7fa" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blurFog">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="15" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Fondo: Pasillo -->
+  <rect width="720" height="1280" fill="url(#bgGrad)"/>
+  <rect x="0" y="0" width="720" height="1280" fill="url(#lightSource)" opacity="0.3"/>
+  
+  <!-- Paredes y perspectiva -->
+  <path d="M0 0 L250 400 L250 1280 L0 1280 Z" fill="#0d1114"/>
+  <path d="M720 0 L470 400 L470 1280 L720 1280 Z" fill="#0d1114"/>
+  
+  <!-- Puerta del baño (Foco de luz) -->
+  <rect id="bathroomDoor" x="280" y="450" width="160" height="300" fill="#2c3e50" stroke="#000" stroke-width="5"/>
+  <rect id="doorLight" x="290" y="460" width="140" height="280" fill="#a0c0d0" filter="url(#glow)"/>
+  
+  <!-- Niebla -->
+  <rect x="0" y="400" width="720" height="880" fill="#4a5568" opacity="0.15" filter="url(#blurFog)"/>
+
+  <!-- Personaje: Mujer corriendo -->
+  <g id="woman" transform="translate(360, 800)">
+    <ellipse cx="0" cy="-50" rx="20" ry="30" fill="#1a1a1a"/>
+    <path d="M-10 -20 L-40 50 M10 -20 L40 50 M0 -20 L0 100 M0 100 L-20 180 M0 100 L20 180" stroke="#1a1a1a" stroke-width="15" stroke-linecap="round"/>
+    <ellipse cx="-5" cy="-60" rx="5" ry="5" fill="#333"/>
+  </g>
+
+  <!-- Sombras proyectadas -->
+  <path d="M300 1280 L420 1280 L380 950 L320 950 Z" fill="#000" opacity="0.6"/>
+
+  <!-- Detalles de textura (Ruido analógico) -->
+  <rect width="720" height="1280" fill="url(#noise)" opacity="0.05"/>
+  <defs>
+    <pattern id="noise" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="1" height="1" fill="#fff"/>
+    </pattern>
+  </defs>
+</svg>

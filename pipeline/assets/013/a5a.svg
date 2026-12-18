@@ -1,0 +1,50 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a0f14"/>
+      <stop offset="100%" stop-color="#1a252d"/>
+    </linearGradient>
+    <radialGradient id="lightFocus" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#4a5d6e" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blurMist">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.15"/>
+      </feComponentTransfer>
+    </filter>
+  </defs>
+
+  <!-- Fondo: Habitación oscura -->
+  <rect width="720" height="1280" fill="url(#bgGrad)"/>
+  <rect width="720" height="1280" filter="url(#grain)"/>
+
+  <!-- Espejo (Marco) -->
+  <rect x="100" y="200" width="520" height="700" fill="#050505" stroke="#2c3e50" stroke-width="12"/>
+  
+  <!-- Reflejo: Labios (Primer plano, foco claro) -->
+  <g id="reflection-lips">
+    <path d="M250 600 Q360 580 470 600 Q360 620 250 600" fill="#3d4a52" filter="url(#blurMist)"/>
+    <path d="M260 600 Q360 590 460 600" fill="#1a2226" stroke="#5d6d7e" stroke-width="2"/>
+  </g>
+
+  <!-- Mujer Real (Silueta en penumbra) -->
+  <g id="real-woman" transform="translate(50, 0)">
+    <path d="M300 300 C 300 200, 500 200, 500 300 L 500 800 C 500 900, 300 900, 300 800 Z" fill="#0d1114"/>
+    <ellipse cx="400" cy="250" rx="60" ry="80" fill="#050505"/>
+  </g>
+
+  <!-- Niebla Atmosférica -->
+  <rect width="720" height="1280" fill="url(#lightFocus)" filter="url(#blurMist)"/>
+
+  <!-- Detalles de textura de espejo -->
+  <path d="M100 200 L620 200 L620 900 L100 900 Z" fill="none" stroke="#ffffff" stroke-opacity="0.05" stroke-width="2"/>
+  
+  <!-- Sombra profunda inferior -->
+  <rect x="0" y="1000" width="720" height="280" fill="black"/>
+</svg>

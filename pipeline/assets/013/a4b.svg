@@ -1,0 +1,53 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="focoLuz" cx="50%" cy="40%" r="50%">
+      <stop offset="0%" stop-color="#4a6e6a" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#0a0f0e" stop-opacity="1"/>
+    </radialGradient>
+    <filter id="niebla">
+      <feTurbulence type="fractalNoise" baseFrequency="0.01" numOctaves="3" result="noise"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="5"/>
+    </filter>
+    <filter id="brilloVerde">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 0.8 0 0 0 0 0 1 0"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo: Paredes oscuras con textura -->
+  <rect width="720" height="1280" fill="#0a0d0d"/>
+  <rect width="720" height="1280" fill="url(#focoLuz)"/>
+  
+  <!-- Espejo (Marco y cristal) -->
+  <rect x="160" y="240" width="400" height="600" fill="#1a1c1c" stroke="#333" stroke-width="15"/>
+  <rect x="175" y="255" width="370" height="570" fill="#2c3533"/>
+  
+  <!-- Reflejo: Mujer -->
+  <g id="mujerReflejo">
+    <!-- Piel gris -->
+    <ellipse cx="360" cy="400" rx="80" ry="100" fill="#7a8583"/>
+    <!-- Ojeras profundas -->
+    <ellipse cx="320" cy="380" rx="25" ry="15" fill="#2a302f"/>
+    <ellipse cx="400" cy="380" rx="25" ry="15" fill="#2a302f"/>
+    <!-- Ojos -->
+    <circle cx="320" cy="380" r="8" fill="#d1d6d5"/>
+    <circle cx="400" cy="380" r="8" fill="#d1d6d5"/>
+    <!-- Boca -->
+    <path d="M 330 460 Q 360 450 390 460" stroke="#4a504f" stroke-width="3" fill="none"/>
+  </g>
+
+  <!-- Luz verdosa sobre el espejo -->
+  <rect x="175" y="255" width="370" height="570" fill="#a8c4bd" filter="url(#brilloVerde)" opacity="0.3"/>
+
+  <!-- Primer plano: Sombras y Niebla -->
+  <rect width="720" height="1280" fill="url(#niebla)" opacity="0.2"/>
+  
+  <!-- Marco de ventana o puerta (Silueta) -->
+  <path d="M0 0 L720 0 L720 1280 L0 1280 Z M50 50 L670 50 L670 1230 L50 1230 Z" fill="#050505" fill-rule="evenodd" opacity="0.6"/>
+  
+  <!-- Textura de grano fino -->
+  <filter id="grano">
+    <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="1" stitchTiles="stitch"/>
+  </filter>
+  <rect width="720" height="1280" filter="url(#grano)" opacity="0.05"/>
+</svg>

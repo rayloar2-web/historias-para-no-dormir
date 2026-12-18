@@ -1,0 +1,51 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="grad-luz" cx="50%" cy="30%" r="50%">
+      <stop offset="0%" style="stop-color:#aaccff;stop-opacity:0.3"/>
+      <stop offset="100%" style="stop-color:#000000;stop-opacity:0"/>
+    </radialGradient>
+    <filter id="blur-niebla">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+    <filter id="glow-reloj">
+      <feGaussianBlur stdDeviation="2"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo: Azulejos oscuros -->
+  <rect width="720" height="1280" fill="#0a0e14"/>
+  <pattern id="azulejos" width="80" height="80" patternUnits="userSpaceOnUse">
+    <rect width="80" height="80" fill="none" stroke="#1a2028" stroke-width="2"/>
+  </pattern>
+  <rect width="720" height="1280" fill="url(#azulejos)"/>
+
+  <!-- Capa Medio: Espejo y Repisa -->
+  <rect x="160" y="200" width="400" height="500" fill="#2c3e50" stroke="#000" stroke-width="10"/>
+  <rect x="160" y="700" width="400" height="30" fill="#1b2631"/>
+  
+  <!-- Reloj Digital -->
+  <g transform="translate(480, 710)">
+    <rect width="60" height="25" fill="#000" stroke="#333"/>
+    <text x="5" y="20" font-family="monospace" font-size="20" fill="#ff0000" filter="url(#glow-reloj)">3:15</text>
+  </g>
+
+  <!-- Capa Primer Plano: Mujer -->
+  <g id="mujer">
+    <!-- Silueta/Cuerpo -->
+    <path d="M360 450 C 300 450, 280 550, 280 650 L 440 650 C 440 550, 420 450, 360 450" fill="#16212e"/>
+    <!-- Rostro -->
+    <circle cx="360" cy="400" r="50" fill="#2c3e50"/>
+    <!-- Reflejo en espejo (desplazado) -->
+    <path d="M360 450 C 300 450, 280 550, 280 650" fill="none" stroke="#4a5d72" stroke-width="2" opacity="0.6"/>
+  </g>
+
+  <!-- Iluminación y Efectos -->
+  <rect width="720" height="1280" fill="url(#grad-luz)"/>
+  <rect width="720" height="1280" fill="#4a5d72" opacity="0.15" filter="url(#blur-niebla)"/>
+  
+  <!-- Sombras Profundas -->
+  <rect x="0" y="0" width="720" height="1280" fill="url(#grad-luz)" style="mix-blend-mode: multiply;"/>
+  
+  <!-- Vapor -->
+  <ellipse cx="360" cy="500" rx="200" ry="300" fill="#ffffff" opacity="0.05" filter="url(#blur-niebla)"/>
+</svg>

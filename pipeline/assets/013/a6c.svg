@@ -1,0 +1,56 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="fog-light" cx="0.5" cy="0.3" r="0.6">
+      <stop offset="0%" stop-color="#3b5e7d" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#0a0f14" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur-filter">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="5" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <pattern id="fog-texture" width="100" height="100" patternUnits="userSpaceOnUse">
+      <circle cx="50" cy="50" r="40" fill="#ffffff" fill-opacity="0.05" filter="url(#blur-filter)"/>
+    </pattern>
+  </defs>
+
+  <!-- Fondo: Paredes oscuras -->
+  <rect width="720" height="1280" fill="#0d1117"/>
+  <rect width="720" height="1280" fill="url(#fog-texture)"/>
+
+  <!-- Espejo -->
+  <rect x="120" y="200" width="480" height="700" rx="20" fill="#1c252e" stroke="#2d3a45" stroke-width="10"/>
+  <rect x="135" y="215" width="450" height="670" rx="10" fill="#2c3e50"/>
+  
+  <!-- Vidrio empañado (Capa de opacidad) -->
+  <rect x="135" y="215" width="450" height="670" rx="10" fill="#bdc3c7" fill-opacity="0.3"/>
+
+  <!-- Silueta en el espejo -->
+  <path d="M360 300 C 300 300 280 400 300 500 C 320 600 400 600 420 500 C 440 400 420 300 360 300 Z" fill="#05070a"/>
+  
+  <!-- Luz azul focal -->
+  <circle cx="360" cy="400" r="150" fill="url(#fog-light)" filter="url(#glow)"/>
+
+  <!-- Texto goteando -->
+  <g fill="#7fb3d5" font-family="sans-serif" font-size="60" font-weight="bold" filter="url(#glow)">
+    <text x="180" y="450" transform="rotate(-5 360 450)">H E L P</text>
+    <path d="M200 450 L 200 500 M250 450 L 250 520 M320 450 L 320 480" stroke="#7fb3d5" stroke-width="4"/>
+  </g>
+
+  <!-- Primer plano: Marco y sombras -->
+  <rect x="0" y="0" width="720" height="1280" fill="url(#vignette)" fill-opacity="0.6"/>
+  <defs>
+    <radialGradient id="vignette">
+      <stop offset="0%" stop-color="transparent"/>
+      <stop offset="90%" stop-color="#000000"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Detalles de suciedad en el vidrio -->
+  <path d="M140 220 Q 200 300 250 250 T 400 300" stroke="#ffffff" stroke-opacity="0.1" fill="none" stroke-width="2"/>
+</svg>

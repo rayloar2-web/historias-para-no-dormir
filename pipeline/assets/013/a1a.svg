@@ -1,0 +1,54 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <filter id="blurGlow">
+      <feGaussianBlur stdDeviation="4" />
+    </filter>
+    <filter id="mist">
+      <feTurbulence type="fractalNoise" baseFrequency="0.01" numOctaves="3" result="noise" />
+      <feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 0.2 0" />
+    </filter>
+    <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a2026" />
+      <stop offset="100%" stop-color="#0d1114" />
+    </linearGradient>
+    <radialGradient id="fluorescentLight" cx="0.5" cy="0.2" r="0.6">
+      <stop offset="0%" stop-color="#e0f7fa" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#000" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Fondo: Paredes del baño -->
+  <rect width="720" height="1280" fill="url(#wallGrad)" />
+  <rect x="50" y="50" width="620" height="1180" fill="#263238" opacity="0.4" />
+  
+  <!-- Espejo (Medio plano) -->
+  <rect x="200" y="200" width="320" height="400" fill="#101416" stroke="#455a64" stroke-width="8" />
+  <rect x="215" y="215" width="290" height="370" fill="#37474f" />
+  
+  <!-- Luz fluorescente (Efecto en techo) -->
+  <rect x="250" y="0" width="220" height="40" fill="#e0f7fa" filter="url(#blurGlow)" opacity="0.6" />
+  <ellipse cx="360" cy="20" rx="300" ry="80" fill="url(#fluorescentLight)" />
+
+  <!-- Personaje: Mujer joven -->
+  <g id="woman">
+    <!-- Silueta pijama -->
+    <path d="M280 650 Q360 620 440 650 L430 950 L290 950 Z" fill="#4f5b62" />
+    <!-- Cabeza -->
+    <circle cx="360" cy="550" r="70" fill="#90a4ae" />
+    <!-- Cabello desordenado -->
+    <path d="M300 520 Q360 450 420 520 Q400 480 360 480 Q320 480 300 520" fill="#1b262c" />
+    <!-- Espuma en boca -->
+    <circle cx="365" cy="565" r="15" fill="#ffffff" filter="url(#blurGlow)" />
+  </g>
+
+  <!-- Elementos: Lavabo -->
+  <rect x="150" y="600" width="420" height="100" fill="#263238" />
+  <ellipse cx="360" cy="620" rx="100" ry="40" fill="#0d1114" />
+  
+  <!-- Niebla y Textura ambiental -->
+  <rect width="720" height="1280" fill="url(#mist)" opacity="0.3" />
+  
+  <!-- Sombras profundas (Primer plano) -->
+  <rect x="0" y="0" width="720" height="1280" fill="url(#fluorescentLight)" opacity="0.5" />
+  <path d="M0 1280 L720 1280 L720 1000 Q360 800 0 1000 Z" fill="#000" opacity="0.7" />
+</svg>

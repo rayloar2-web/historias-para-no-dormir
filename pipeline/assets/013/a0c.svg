@@ -1,0 +1,48 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="fog-gradient" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#2c3e50" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.8"/>
+    </radialGradient>
+    <filter id="blur-light">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+    <filter id="fog-effect">
+      <feTurbulence type="fractalNoise" baseFrequency="0.01" numOctaves="3" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="20"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo: Pared de baño con textura -->
+  <rect width="720" height="1280" fill="#1a202c"/>
+  <rect width="720" height="1280" fill="url(#fog-gradient)"/>
+  <path d="M0 800 L720 800 L720 1280 L0 1280 Z" fill="#0f172a"/>
+  
+  <!-- Repisa -->
+  <rect x="100" y="750" width="520" height="30" fill="#2d3748" rx="5"/>
+  <rect x="100" y="780" width="520" height="10" fill="#1a202c"/>
+
+  <!-- Cepillo de dientes -->
+  <g transform="translate(450, 680) rotate(15)">
+    <rect width="20" height="100" fill="#cbd5e0" rx="2"/>
+    <rect x="-5" y="0" width="30" height="20" fill="#4a5568" rx="2"/>
+    <rect x="-2" y="2" width="24" height="15" fill="#718096"/>
+  </g>
+
+  <!-- Reloj Digital -->
+  <g id="clock-body">
+    <rect x="180" y="650" width="200" height="100" fill="#000" rx="10" stroke="#4a5568" stroke-width="2"/>
+    <!-- Pantalla roja 3:15 -->
+    <text x="210" y="720" font-family="monospace" font-size="70" fill="#ff0000" filter="url(#blur-light)">3:15</text>
+    <rect x="180" y="650" width="200" height="100" fill="url(#fog-gradient)" opacity="0.3"/>
+  </g>
+
+  <!-- Niebla y Penumbra -->
+  <rect width="720" height="1280" fill="#000" opacity="0.4" filter="url(#fog-effect)"/>
+  
+  <!-- Sombras profundas -->
+  <path d="M0 800 Q360 750 720 800 L720 1280 L0 1280 Z" fill="black" opacity="0.6"/>
+  
+  <!-- Luz tenue del reloj -->
+  <circle cx="280" cy="700" r="150" fill="radial-gradient(circle, rgba(255,0,0,0.15), transparent)"/>
+</svg>

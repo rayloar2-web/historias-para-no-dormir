@@ -1,0 +1,55 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a0f14"/>
+      <stop offset="100%" stop-color="#1c252c"/>
+    </linearGradient>
+    <radialGradient id="lightFocus" cx="0.3" cy="0.4" r="0.5">
+      <stop offset="0%" stop-color="#3d4f5e" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="transparent" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="fog">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo: Paredes del baño -->
+  <rect width="720" height="1280" fill="url(#bgGrad)"/>
+  <rect x="0" y="0" width="720" height="1280" fill="#05080a" fill-opacity="0.3"/>
+  <rect x="100" y="200" width="520" height="600" fill="#2a3238" stroke="#1a2024" stroke-width="2"/>
+  
+  <!-- Espejo -->
+  <rect id="mirror" x="260" y="250" width="200" height="300" fill="#1e252a" stroke="#4a5560" stroke-width="8"/>
+  
+  <!-- Reflejo en espejo (Mirando hacia afuera) -->
+  <g id="reflection">
+    <ellipse cx="360" cy="320" rx="30" ry="40" fill="#151a1e"/>
+    <path d="M340 330 Q360 350 380 330" stroke="#5a6a7a" stroke-width="2" fill="none"/>
+    <circle cx="345" cy="315" r="3" fill="#8899aa" filter="url(#glow)"/>
+    <circle cx="375" cy="315" r="3" fill="#8899aa" filter="url(#glow)"/>
+  </g>
+
+  <!-- Mujer (Primer plano) -->
+  <g id="woman">
+    <!-- Cuerpo -->
+    <path d="M300 1280 L300 800 Q360 750 420 800 L420 1280" fill="#12171a"/>
+    <!-- Cabeza girando -->
+    <circle cx="360" cy="720" r="50" fill="#1a2024"/>
+    <path d="M360 720 L450 680" stroke="#1a2024" stroke-width="40" stroke-linecap="round"/>
+    <!-- Cabello -->
+    <path d="M310 700 Q360 650 410 700 Q430 750 360 800 Q290 750 310 700" fill="#050708"/>
+  </g>
+
+  <!-- Puerta al fondo -->
+  <rect id="door" x="550" y="400" width="120" height="400" fill="#080a0c" stroke="#222"/>
+  <circle cx="580" cy="600" r="8" fill="#333"/>
+
+  <!-- Niebla y atmósfera -->
+  <rect width="720" height="1280" fill="url(#lightFocus)" filter="url(#fog)"/>
+  
+  <!-- Sombras profundas -->
+  <path d="M0 1000 L720 1000 L720 1280 L0 1280" fill="black" fill-opacity="0.6"/>
+</svg>

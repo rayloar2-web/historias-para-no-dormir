@@ -1,0 +1,51 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="lightSource" cx="0.5" cy="0.3" r="0.5">
+      <stop offset="0%" stop-color="#fff7cc" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#1a202c" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blurFog">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo: Pasillo Oscuro -->
+  <rect width="720" height="1280" fill="#0f172a"/>
+  <rect x="200" y="0" width="320" height="1280" fill="#1e293b"/>
+  <path d="M200 0 L0 200 L0 1280 L200 1280 Z" fill="#020617" opacity="0.6"/>
+  <path d="M520 0 L720 200 L720 1280 L520 1280 Z" fill="#020617" opacity="0.6"/>
+
+  <!-- Espejo -->
+  <rect x="260" y="300" width="200" height="600" fill="#334155" stroke="#475569" stroke-width="10"/>
+  <rect x="270" y="310" width="180" height="580" fill="#1e293b"/>
+  
+  <!-- Reflejo (la mujer sonriendo) -->
+  <g id="reflection">
+    <ellipse cx="360" cy="400" rx="30" ry="40" fill="#94a3b8"/>
+    <path d="M345 390 Q360 410 375 390" stroke="#000" stroke-width="2" fill="none"/>
+    <rect x="330" y="460" width="60" height="150" fill="#475569"/>
+    <path d="M340 420 Q360 430 380 420" stroke="#000" stroke-width="3" fill="none"/>
+  </g>
+
+  <!-- Mujer en primer plano (sin sonrisa) -->
+  <g id="woman">
+    <ellipse cx="360" cy="500" rx="40" ry="50" fill="#0f172a"/>
+    <rect x="300" y="550" width="120" height="300" fill="#1e293b"/>
+    <path d="M340 490 L380 490" stroke="#475569" stroke-width="2"/>
+  </g>
+
+  <!-- Luz tenue -->
+  <circle cx="360" cy="200" r="400" fill="url(#lightSource)"/>
+  
+  <!-- Niebla -->
+  <rect width="720" height="1280" fill="#cbd5e1" filter="url(#blurFog)" opacity="0.15"/>
+
+  <!-- Sombras profundas -->
+  <rect x="0" y="1000" width="720" height="280" fill="url(#shadowGradient)"/>
+  <defs>
+    <linearGradient id="shadowGradient" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0.8"/>
+    </linearGradient>
+  </defs>
+</svg>

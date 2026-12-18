@@ -1,0 +1,53 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="grad-vignette" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="transparent" />
+      <stop offset="100%" stop-color="#05080a" />
+    </radialGradient>
+    <linearGradient id="grad-cold-light" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c3e50" />
+      <stop offset="100%" stop-color="#000000" />
+    </linearGradient>
+    <filter id="blur-fog">
+      <feGaussianBlur stdDeviation="8" />
+    </filter>
+  </defs>
+
+  <!-- Fondo / Pared del baño -->
+  <rect width="720" height="1280" fill="#0a0f14" />
+  <rect width="720" height="1280" fill="url(#grad-vignette)" />
+
+  <!-- Espejo (Marco y cristal) -->
+  <rect x="100" y="200" width="520" height="700" fill="#1a1a1a" stroke="#333" stroke-width="10" />
+  <rect x="110" y="210" width="500" height="680" fill="#0f161f" />
+  
+  <!-- Reflejo - Zona de ojos -->
+  <g id="eyes-reflection">
+    <!-- Esclerótica -->
+    <ellipse cx="280" cy="550" rx="60" ry="35" fill="#d1d9e0" />
+    <ellipse cx="440" cy="550" rx="60" ry="35" fill="#d1d9e0" />
+    <!-- Iris -->
+    <circle cx="280" cy="550" r="25" fill="#1a2a3a" />
+    <circle cx="440" cy="550" r="25" fill="#1a2a3a" />
+    <!-- Pupilas -->
+    <circle cx="280" cy="550" r="10" fill="#000" />
+    <circle cx="440" cy="550" r="10" fill="#000" />
+    <!-- Brillo luz fría -->
+    <circle cx="270" cy="540" r="5" fill="#ffffff" filter="url(#blur-fog)" />
+    <circle cx="430" cy="540" r="5" fill="#ffffff" filter="url(#blur-fog)" />
+  </g>
+
+  <!-- Capa de niebla/vidrio sucio -->
+  <rect x="110" y="210" width="500" height="680" fill="#788896" opacity="0.15" filter="url(#blur-fog)" />
+
+  <!-- Primer plano: Sombras profundas en marco -->
+  <path d="M100 200 L160 260 L160 840 L100 900 Z" fill="#000" opacity="0.6" />
+  <path d="M620 200 L560 260 L560 840 L620 900 Z" fill="#000" opacity="0.6" />
+
+  <!-- Detalles de textura en espejo -->
+  <line x1="110" y1="210" x2="610" y2="890" stroke="#ffffff" stroke-width="0.5" opacity="0.1" />
+  <line x1="610" y1="210" x2="110" y2="890" stroke="#ffffff" stroke-width="0.5" opacity="0.1" />
+
+  <!-- Iluminación final -->
+  <rect width="720" height="1280" fill="url(#grad-cold-light)" opacity="0.2" />
+</svg>

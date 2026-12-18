@@ -1,0 +1,54 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="blur-fog">
+      <feGaussianBlur stdDeviation="8" />
+    </filter>
+    <filter id="flicker-light">
+      <feGaussianBlur stdDeviation="15" />
+    </filter>
+    <linearGradient id="bg-gradient" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#05080a" />
+      <stop offset="100%" stop-color="#1a2024" />
+    </linearGradient>
+    <radialGradient id="flicker-glow" cx="0.5" cy="0.2" r="0.6">
+      <stop offset="0%" stop-color="#e0e8ff" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="#000" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Fondo: Paredes del baño -->
+  <rect width="720" height="1280" fill="url(#bg-gradient)" />
+  <rect x="0" y="0" width="720" height="1280" fill="#000" fill-opacity="0.3" />
+  
+  <!-- Azulejos (Textura sutil) -->
+  <g stroke="#2c3e50" stroke-width="1" fill="none" opacity="0.2">
+    <path d="M0 100h720M0 300h720M0 500h720M0 700h720M0 900h720M0 1100h720" />
+    <path d="M180 0v1280M360 0v1280M540 0v1280" />
+  </g>
+
+  <!-- Espejo -->
+  <rect x="210" y="150" width="300" height="400" fill="#1a1c1e" stroke="#444" stroke-width="5" />
+  <rect x="220" y="160" width="280" height="380" fill="#2c343a" />
+  
+  <!-- Sonrisa borrosa en el vidrio -->
+  <path d="M260 350 Q360 450 460 350 Q360 400 260 350" fill="#4a5568" opacity="0.4" filter="url(#blur-fog)" />
+
+  <!-- Lavabo -->
+  <path d="M150 550 L570 550 L540 650 L180 650 Z" fill="#2d3436" />
+  <ellipse cx="360" cy="580" rx="100" ry="40" fill="#0a0a0a" />
+
+  <!-- Luz parpadeante -->
+  <circle cx="360" cy="50" r="250" fill="url(#flicker-glow)" filter="url(#flicker-light)" />
+  <rect x="350" y="0" width="20" height="60" fill="#bdc3c7" />
+
+  <!-- Niebla/Atmósfera -->
+  <rect width="720" height="1280" fill="#7f8c8d" opacity="0.15" filter="url(#blur-fog)" />
+
+  <!-- Sombras profundas (Primer plano) -->
+  <path d="M0 1280 L0 800 L720 1280 Z" fill="#000" opacity="0.6" />
+  <path d="M720 1280 L720 800 L0 1280 Z" fill="#000" opacity="0.6" />
+
+  <!-- Detalle: Manchas de humedad -->
+  <circle cx="100" cy="200" r="20" fill="#1e272e" opacity="0.5" />
+  <circle cx="600" cy="400" r="30" fill="#1e272e" opacity="0.5" />
+</svg>

@@ -1,0 +1,55 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="g-light" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#e0f7fa" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="f-blur">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <filter id="f-fog">
+      <feTurbulence type="fractalNoise" baseFrequency="0.01" numOctaves="3" seed="1"/>
+      <feDisplacementMap in="SourceGraphic" scale="20"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo: Habitación oscura y decadente -->
+  <rect width="720" height="1280" fill="#0a0f14"/>
+  <rect width="720" height="1280" fill="url(#g-light)" opacity="0.4"/>
+  
+  <!-- Niebla de fondo -->
+  <rect width="720" height="1280" fill="#2c3e50" filter="url(#f-fog)" opacity="0.2"/>
+
+  <!-- Medio plano: Objetos difusos -->
+  <path d="M0 800 L720 800 L720 1280 L0 1280 Z" fill="#05080a"/>
+  <circle cx="500" cy="400" r="150" fill="#1a252f" filter="url(#f-blur)"/>
+
+  <!-- Primer plano: La mujer leyendo -->
+  <g id="face">
+    <!-- Piel pálida -->
+    <path d="M200 300 Q200 600 360 650 Q520 600 520 300 Z" fill="#b0bec5"/>
+    
+    <!-- Ojos de horror -->
+    <ellipse cx="280" cy="400" rx="40" ry="25" fill="#fff"/>
+    <ellipse cx="440" cy="400" rx="40" ry="25" fill="#fff"/>
+    <circle cx="280" cy="400" r="15" fill="#000"/>
+    <circle cx="440" cy="400" r="15" fill="#000"/>
+    
+    <!-- Reflejo en ojos -->
+    <circle cx="285" cy="395" r="5" fill="#fff" opacity="0.6"/>
+    <circle cx="445" cy="395" r="5" fill="#fff" opacity="0.6"/>
+
+    <!-- Boca abierta -->
+    <ellipse cx="360" cy="550" rx="30" ry="20" fill="#263238"/>
+  </g>
+
+  <!-- Libro/Papel que sujeta -->
+  <rect x="150" y="600" width="420" height="300" fill="#cfd8dc" rx="10"/>
+  <path d="M170 630 H530 M170 680 H530 M170 730 H500" stroke="#455a64" stroke-width="4"/>
+
+  <!-- Sombras profundas (Vignette) -->
+  <rect width="720" height="1280" fill="url(#g-light)" transform="scale(2) translate(-180 -320)"/>
+  
+  <!-- Iluminación final -->
+  <circle cx="360" cy="450" r="400" fill="url(#g-light)" opacity="0.2"/>
+</svg>

@@ -1,0 +1,52 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a0f14"/>
+      <stop offset="100%" stop-color="#1b2631"/>
+    </linearGradient>
+    <radialGradient id="lightFocus" cx="0.5" cy="0.4" r="0.5">
+      <stop offset="0%" stop-color="#4a90e2" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blurFog">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <filter id="glassTexture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" result="noise"/>
+      <feComposite operator="in" in="noise" in2="SourceGraphic" result="grain"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo: Paredes de azulejos oscuros -->
+  <rect width="720" height="1280" fill="url(#bgGrad)"/>
+  <rect x="0" y="0" width="720" height="1280" fill="url(#glassTexture)" opacity="0.1"/>
+  
+  <!-- Medio: Espejo marco -->
+  <rect x="160" y="340" width="400" height="600" fill="#2c3e50" stroke="#1a1a1a" stroke-width="10"/>
+  
+  <!-- Reflejo: Capa de profundidad -->
+  <g id="reflection">
+    <rect x="170" y="350" width="380" height="580" fill="#16212e"/>
+    <!-- Silueta del rostro -->
+    <path d="M260 450 Q360 400 460 450 L440 650 Q360 700 280 650 Z" fill="#1a2733"/>
+    <!-- Sonrisa apenas formándose -->
+    <path d="M300 600 Q360 620 420 600" stroke="#34495e" stroke-width="3" fill="none" filter="url(#blurFog)"/>
+    <!-- Luz tenue azul -->
+    <circle cx="360" cy="450" r="150" fill="url(#lightFocus)"/>
+  </g>
+
+  <!-- Primer plano: Gotas de agua en el vidrio -->
+  <g id="droplets" opacity="0.6">
+    <circle cx="200" cy="400" r="4" fill="#bdc3c7"/>
+    <circle cx="450" cy="550" r="6" fill="#bdc3c7"/>
+    <circle cx="300" cy="800" r="3" fill="#bdc3c7"/>
+    <path d="M500 400 Q505 450 500 500" stroke="#bdc3c7" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Niebla atmosférica -->
+  <rect width="720" height="1280" fill="#000" opacity="0.2" filter="url(#blurFog)"/>
+
+  <!-- Sombras profundas laterales -->
+  <rect x="0" y="0" width="160" height="1280" fill="black"/>
+  <rect x="560" y="0" width="160" height="1280" fill="black"/>
+</svg>

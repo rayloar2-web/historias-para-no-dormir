@@ -1,0 +1,55 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="grad-luz-bano" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#e0f7fa" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#263238" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur-niebla">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="15" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <pattern id="textura-pared" width="20" height="20" patternUnits="userSpaceOnUse">
+      <rect width="20" height="20" fill="#37474f"/>
+      <path d="M0 20L20 0M10 20L20 10M0 10L10 0" stroke="#263238" stroke-width="0.5"/>
+    </pattern>
+  </defs>
+
+  <!-- Fondo: Pasillo oscuro -->
+  <rect width="720" height="1280" fill="#101416"/>
+  <rect x="200" y="0" width="320" height="1280" fill="url(#textura-pared)"/>
+  <rect x="200" y="0" width="320" height="1280" fill="url(#grad-luz-bano)" opacity="0.3"/>
+
+  <!-- Puerta del baño (Medio plano) -->
+  <g id="puerta-grupo" transform="translate(180, 300)">
+    <rect x="0" y="0" width="100" height="600" fill="#0a0d0f" stroke="#263238" stroke-width="2"/>
+    <path d="M100 0 L250 50 L250 650 L100 600 Z" fill="#1a1d20" stroke="#000"/>
+    <circle cx="220" cy="350" r="8" fill="#455a64"/>
+  </g>
+
+  <!-- Interior del baño (Foco de luz) -->
+  <g id="luz-bano" filter="url(#glow)">
+    <rect x="280" y="350" width="250" height="500" fill="#000"/>
+    <path d="M280 350 L530 350 L530 850 L280 850 Z" fill="url(#grad-luz-bano)" opacity="0.6"/>
+    <!-- Espejo roto -->
+    <rect x="320" y="400" width="150" height="200" fill="#37474f" stroke="#cfd8dc" stroke-width="3"/>
+    <path d="M320 400 L470 600 M470 400 L320 600" stroke="#90a4ae" stroke-width="2"/>
+  </g>
+
+  <!-- Niebla y Sombras (Primer plano) -->
+  <rect width="720" height="1280" fill="url(#grad-luz-bano)" filter="url(#blur-niebla)" opacity="0.2"/>
+  <rect x="0" y="1000" width="720" height="280" fill="url(#grad-luz-bano)" opacity="0.4"/>
+  
+  <!-- Silueta al fondo -->
+  <ellipse cx="400" cy="700" rx="30" ry="60" fill="#000" opacity="0.8"/>
+  <circle cx="400" cy="650" r="20" fill="#000"/>
+  
+  <!-- Marcos de puertas / Sombras laterales -->
+  <rect x="0" y="0" width="180" height="1280" fill="#050505"/>
+  <rect x="540" y="0" width="180" height="1280" fill="#050505"/>
+</svg>

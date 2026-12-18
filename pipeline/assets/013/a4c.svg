@@ -1,0 +1,47 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="focoLuz" cx="0.5" cy="0.3" r="0.4">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#0a0a12" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="niebla">
+      <feTurbulence type="fractalNoise" baseFrequency="0.01" numOctaves="3" seed="5"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 0.2 0"/>
+    </filter>
+    <filter id="desenfoque">
+      <feGaussianBlur stdDeviation="2"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo -->
+  <rect width="720" height="1280" fill="#05080a"/>
+  <rect width="720" height="1280" filter="url(#niebla)" opacity="0.3"/>
+
+  <!-- Espejo (Marco y cristal) -->
+  <rect x="180" y="200" width="360" height="500" fill="#1a1c20" stroke="#000" stroke-width="10"/>
+  <rect x="195" y="215" width="330" height="470" fill="#2c3e50"/>
+  
+  <!-- Reflejo distorsionado (La entidad) -->
+  <path d="M220 250 Q 360 200 500 250 L 500 600 Q 360 650 220 600 Z" fill="#0f1a1a" opacity="0.8"/>
+  <circle cx="360" cy="350" r="40" fill="#2c504a" filter="url(#desenfoque)"/>
+  <path d="M330 340 L 350 360 M 390 340 L 370 360" stroke="#507060" stroke-width="4"/>
+
+  <!-- Mujer (Primer plano) -->
+  <g id="mujer">
+    <!-- Silueta cuerpo -->
+    <path d="M100 1280 C 100 800 620 800 620 1280" fill="#0a0d10"/>
+    <!-- Cara -->
+    <ellipse cx="360" cy="850" rx="90" ry="110" fill="#20252a"/>
+    <!-- Mano en boca -->
+    <path d="M300 880 C 280 850 350 820 400 850 L 380 900" fill="#181c20" stroke="#050505" stroke-width="2"/>
+    <!-- Ojos horror -->
+    <circle cx="320" cy="830" r="10" fill="#800000"/>
+    <circle cx="400" cy="830" r="10" fill="#800000"/>
+  </g>
+
+  <!-- Iluminacion focal -->
+  <ellipse cx="360" cy="400" rx="200" ry="300" fill="url(#focoLuz)"/>
+  
+  <!-- Sombras profundas -->
+  <rect x="0" y="0" width="720" height="1280" fill="url(#focoLuz)" opacity="0.4" style="mix-blend-mode: multiply;"/>
+</svg>

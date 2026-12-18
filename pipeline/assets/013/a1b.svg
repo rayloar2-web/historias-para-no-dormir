@@ -1,0 +1,53 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="grad-fondo" cx="0.5" cy="0.3" r="0.7">
+      <stop offset="0%" stop-color="#1a2a3a"/>
+      <stop offset="100%" stop-color="#05080a"/>
+    </radialGradient>
+    <filter id="blur-niebla">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Fondo: Azulejos oscuros y textura lavabo -->
+  <rect width="720" height="1280" fill="url(#grad-fondo)"/>
+  <rect x="0" y="600" width="720" height="680" fill="#2c3e50" opacity="0.4"/>
+  <path d="M0 600 L720 600 L720 1280 L0 1280 Z" fill="url(#grad-fondo)"/>
+  
+  <!-- Lavabo blanco con sombras -->
+  <path d="M100 850 Q360 800 620 850 L580 1280 L140 1280 Z" fill="#bdc3c7" stroke="#7f8c8d" stroke-width="2"/>
+  <ellipse cx="360" cy="950" rx="150" ry="60" fill="#1a1a1a" opacity="0.8"/>
+  
+  <!-- Canilla goteando -->
+  <path d="M360 500 L360 650 M360 650 L380 650" stroke="#95a5a6" stroke-width="15" stroke-linecap="round"/>
+  <circle cx="380" cy="660" r="4" fill="#ecf0f1" filter="url(#glow)"/>
+  
+  <!-- Mano pálida (Primer plano) -->
+  <g id="mano" transform="translate(50, 600)">
+    <path d="M100 200 C100 100 200 50 300 100 L350 250 L250 400 Z" fill="#dcdde1"/>
+    <path d="M280 120 L450 150 L470 200 L320 220 Z" fill="#dcdde1"/>
+    <!-- Dedos -->
+    <rect x="440" y="140" width="80" height="20" rx="10" fill="#dcdde1"/>
+    <rect x="430" y="170" width="80" height="20" rx="10" fill="#dcdde1"/>
+  </g>
+
+  <!-- Cepillo de dientes con pasta -->
+  <g id="cepillo" transform="translate(350, 750) rotate(-20)">
+    <rect x="0" y="0" width="200" height="15" rx="5" fill="#34495e"/>
+    <rect x="180" y="-10" width="40" height="30" rx="5" fill="#ecf0f1"/>
+    <path d="M220 -5 L240 -5 L230 15 Z" fill="#a29bfe" filter="url(#glow)"/>
+  </g>
+
+  <!-- Niebla y atmósfera -->
+  <rect width="720" height="1280" fill="#34495e" opacity="0.15" filter="url(#blur-niebla)"/>
+  
+  <!-- Sombras profundas -->
+  <rect x="0" y="0" width="720" height="1280" fill="url(#grad-fondo)" opacity="0.3"/>
+</svg>

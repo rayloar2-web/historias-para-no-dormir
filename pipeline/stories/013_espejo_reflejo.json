@@ -1,0 +1,54 @@
+{
+ "title": "Si a las 3:15 tu reflejo se mueve tarde, NO le sonrías | Historia de terror #shorts",
+ "hook": [
+  "NO",
+  "SONRÍAS"
+ ],
+ "style": "clean",
+ "pad": 0.35,
+ "lines": [
+  "Si a las 3:15 tu reflejo se mueve tarde, no le sonrías.",
+  "Me pasó anoche. Estaba lavándome los dientes en el baño.",
+  "Levanté la mano para secarme la cara. Mi reflejo tardó un segundo en levantarla.",
+  "Regla uno. No dejes de mirar tus propios ojos.",
+  "Yo los aparté un instante. Y al volver, el reflejo ya no tenía mis ojeras.",
+  "Regla dos. No hables, aunque el reflejo mueva la boca.",
+  "Movió los labios despacio. Sin sonido. Repetía algo, una y otra vez.",
+  "Lo leí en el vapor. Decía: ya casi salgo.",
+  "Regla tres. Si el reflejo sonríe primero, cierra la puerta y no vuelvas.",
+  "Sonrió. Con muchos más dientes de los que yo tengo.",
+  "Cerré la puerta y corrí. Pero en el espejo del pasillo, mi reflejo ya me esperaba.",
+  "Sonriendo. Y yo no estaba sonriendo.",
+  "Si tu reflejo te sonríe primero, ¿te quedarías mirando o romperías el espejo? Dale me gusta y comentame.",
+  "Y recordá la regla:"
+ ],
+ "scenes": [
+  "img_013_a0a+img_013_a0b+img_013_a0c",
+  "img_013_a1a+img_013_a1b+img_013_a1c",
+  "img_013_a2a+img_013_a2b+img_013_a2c",
+  "img_013_a3a+img_013_a3b+img_013_a3c",
+  "img_013_a4a+img_013_a4b+img_013_a4c",
+  "img_013_a5a+img_013_a5b+img_013_a5c",
+  "img_013_a6a+img_013_a6b+img_013_a6c",
+  "img_013_a7a+img_013_a7b+img_013_a7c",
+  "img_013_a8a+img_013_a8b+img_013_a8c",
+  "img_013_a9a+img_013_a9b+img_013_a9c",
+  "img_013_a10a+img_013_a10b+img_013_a10c",
+  "img_013_a11a+img_013_a11b+img_013_a11c",
+  "img_013_a12a+img_013_a12b+img_013_a12c",
+  "img_013_a13a+img_013_a13b+img_013_a13c"
+ ],
+ "scare_line": 9,
+ "sfx": {
+  "rain": false,
+  "knock": 8,
+  "subbass": 9
+ },
+ "bed_gain": 0.3,
+ "voice_gain": 1.7,
+ "sub_cy": 915,
+ "engine": "vidiq",
+ "voice_dir": "pipeline/voice/013",
+ "voice_tempo": 0.9,
+ "audio": "soft"
+}

@@ -1,0 +1,61 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a0f14"/>
+      <stop offset="100%" stop-color="#1a252a"/>
+    </linearGradient>
+    <radialGradient id="lightFocus" cx="0.5" cy="0.4" r="0.5">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blurFog">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Fondo -->
+  <rect width="720" height="1280" fill="url(#bgGrad)"/>
+  <rect width="720" height="1280" fill="#000" opacity="0.3"/>
+  
+  <!-- Niebla -->
+  <ellipse cx="360" cy="800" rx="400" ry="200" fill="#2c3e50" filter="url(#blurFog)" opacity="0.4"/>
+
+  <!-- Espejo (Medio) -->
+  <rect x="180" y="200" width="360" height="500" fill="#151b1e" stroke="#445566" stroke-width="4"/>
+  <rect x="190" y="210" width="340" height="480" fill="#222" />
+  
+  <!-- Reflejo en el espejo -->
+  <g id="reflection" opacity="0.6">
+    <path d="M250 300 Q360 280 470 300 Q480 400 360 450 Q240 400 250 300" fill="#3a4a50"/>
+    <circle cx="300" cy="350" r="15" fill="#000"/>
+    <circle cx="420" cy="350" r="15" fill="#000"/>
+    <path d="M300 420 Q360 440 420 420" stroke="#000" stroke-width="8" fill="none"/>
+  </g>
+
+  <!-- Rostro Primer Plano -->
+  <g id="foregroundFace" filter="url(#glow)">
+    <path d="M100 600 C100 400, 620 400, 620 600 C620 1000, 100 1000, 100 600" fill="#b0b8bc"/>
+    <!-- Ojos negros -->
+    <circle cx="280" cy="750" r="30" fill="#000"/>
+    <circle cx="440" cy="750" r="30" fill="#000"/>
+    <!-- Boca abierta -->
+    <ellipse cx="360" cy="900" rx="60" ry="30" fill="#000"/>
+  </g>
+
+  <!-- Foco de luz central -->
+  <rect width="720" height="1280" fill="url(#lightFocus)"/>
+
+  <!-- Textura de grano/analog -->
+  <filter id="noise">
+    <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/>
+    <feColorMatrix type="saturate" values="0"/>
+  </filter>
+  <rect width="720" height="1280" filter="url(#noise)" opacity="0.05"/>
+</svg>

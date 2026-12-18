@@ -1,0 +1,56 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="grad-vignette" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="transparent" />
+      <stop offset="100%" stop-color="#05070a" />
+    </radialGradient>
+    <linearGradient id="grad-fog" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c3e50" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#1a252f" stop-opacity="0.6" />
+    </linearGradient>
+    <filter id="blur-fog">
+      <feGaussianBlur stdDeviation="8" />
+    </filter>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" />
+    </filter>
+  </defs>
+
+  <!-- Fondo: Paredes habitación oscura -->
+  <rect width="720" height="1280" fill="#0a0f14" />
+  <rect width="720" height="1280" fill="url(#grad-vignette)" />
+
+  <!-- Espejo (Marco y cristal) -->
+  <rect x="180" y="250" width="360" height="600" fill="#1b2631" stroke="#000" stroke-width="10" />
+  <rect x="195" y="265" width="330" height="570" fill="#2c3e50" />
+
+  <!-- Reflejo: La figura detrás -->
+  <g id="reflection-entity" opacity="0.4">
+    <ellipse cx="360" cy="450" rx="40" ry="50" fill="#162129" />
+    <path d="M330 500 Q 360 520 390 500" stroke="#4a5d6e" stroke-width="2" fill="none" />
+    <circle cx="345" cy="440" r="5" fill="#000" />
+    <circle cx="375" cy="440" r="5" fill="#000" />
+  </g>
+
+  <!-- Primer Plano: Rostro de la mujer -->
+  <g id="woman-face">
+    <!-- Contorno rostro -->
+    <path d="M220 300 C 220 200, 500 200, 500 300 C 500 500, 220 500, 220 300" fill="#34495e" />
+    
+    <!-- Ojos muy abiertos (Foco de luz) -->
+    <circle cx="300" cy="350" r="25" fill="#fff" filter="url(#glow)" />
+    <circle cx="420" cy="350" r="25" fill="#fff" filter="url(#glow)" />
+    <circle cx="300" cy="350" r="10" fill="#000" />
+    <circle cx="420" cy="350" r="10" fill="#000" />
+    
+    <!-- Detalles rostro -->
+    <path d="M300 420 Q 360 450 420 420" stroke="#1a252f" stroke-width="4" fill="none" />
+  </g>
+
+  <!-- Niebla ambiental -->
+  <rect width="720" height="1280" fill="url(#grad-fog)" filter="url(#blur-fog)" pointer-events="none" />
+
+  <!-- Sombras profundas laterales -->
+  <rect x="0" y="0" width="100" height="1280" fill="#000" />
+  <rect x="620" y="0" width="100" height="1280" fill="#000" />
+</svg>

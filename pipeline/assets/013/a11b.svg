@@ -1,0 +1,56 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#050a0f"/>
+      <stop offset="100%" stop-color="#1a2226"/>
+    </linearGradient>
+    <radialGradient id="lightFocus" cx="0.5" cy="0.8" r="0.5">
+      <stop offset="0%" stop-color="#b0c4de" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="transparent" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blurFog">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Fondo: Pasillo oscuro -->
+  <rect width="720" height="1280" fill="url(#bgGrad)"/>
+  <rect x="200" y="0" width="320" height="1280" fill="#0c1114" opacity="0.6"/>
+  
+  <!-- Niebla ambiental -->
+  <rect width="720" height="1280" fill="#2c3e50" opacity="0.15" filter="url(#blurFog)"/>
+
+  <!-- Espejo -->
+  <rect x="240" y="300" width="240" height="400" fill="#000" stroke="#2f4f4f" stroke-width="10"/>
+  <rect x="250" y="310" width="220" height="380" fill="#1b1e23"/>
+
+  <!-- Reflejo: Rostro pálido -->
+  <g id="reflection" filter="url(#glow)">
+    <ellipse cx="360" cy="500" rx="60" ry="80" fill="#d0dce0"/>
+    <!-- Ojos hundidos -->
+    <ellipse cx="330" cy="480" rx="10" ry="5" fill="#050505"/>
+    <ellipse cx="390" cy="480" rx="10" ry="5" fill="#050505"/>
+    <!-- Sonrisa grotesca -->
+    <path d="M 320 540 Q 360 580 400 540" stroke="#000" stroke-width="4" fill="none"/>
+    <!-- Iluminacion desde abajo -->
+    <path d="M 300 560 L 420 560 L 360 450 Z" fill="white" opacity="0.2"/>
+  </g>
+
+  <!-- Elementos de primer plano: Marco de puerta -->
+  <path d="M0 0 L150 150 L150 1130 L0 1280 Z" fill="#05080a"/>
+  <path d="M720 0 L570 150 L570 1130 L720 1280 Z" fill="#05080a"/>
+
+  <!-- Suelo con sombras largas -->
+  <rect x="0" y="1000" width="720" height="280" fill="#0a0f12"/>
+  <path d="M240 700 L480 700 L600 1280 L120 1280 Z" fill="#000" opacity="0.4"/>
+
+  <!-- Foco de luz sutil -->
+  <ellipse cx="360" cy="900" rx="300" ry="100" fill="url(#lightFocus)"/>
+</svg>

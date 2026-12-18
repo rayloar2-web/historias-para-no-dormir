@@ -1,0 +1,50 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="bgGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1a2026"/>
+      <stop offset="100%" stop-color="#05070a"/>
+    </radialGradient>
+    <filter id="blurGlow">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <filter id="fog">
+      <feTurbulence type="fractalNoise" baseFrequency="0.01" numOctaves="3" seed="1"/>
+      <feDisplacementMap in="SourceGraphic" scale="20"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo -->
+  <rect width="720" height="1280" fill="url(#bgGrad)"/>
+  <rect width="720" height="1280" fill="#2c3e50" opacity="0.2" filter="url(#fog)"/>
+
+  <!-- Espejo (Medio) -->
+  <rect x="160" y="340" width="400" height="600" fill="#1c2833" stroke="#5d6d7e" stroke-width="8"/>
+  <path d="M160 340 L560 340 L560 940 L160 940 Z" fill="url(#mirrorGrad)" opacity="0.6"/>
+  <radialGradient id="mirrorGrad">
+    <stop offset="0%" stop-color="#34495e"/>
+    <stop offset="100%" stop-color="#000000"/>
+  </radialGradient>
+
+  <!-- Grietas -->
+  <path d="M360 340 L380 600 L320 940 M360 340 L450 500 M360 340 L250 450" stroke="#bdc3c7" stroke-width="3" fill="none"/>
+
+  <!-- Personaje / Silueta (Primer Plano) -->
+  <path d="M100 1280 L100 800 Q360 700 620 800 L620 1280 Z" fill="#0a0f14"/>
+  
+  <!-- Brazo y Martillo -->
+  <g id="hand-hammer">
+    <path d="M450 750 L520 650 L550 680 L480 780 Z" fill="#2c3e50" stroke="#17202a" stroke-width="2"/>
+    <rect x="520" y="640" width="20" height="80" fill="#34495e" transform="rotate(20 530 680)"/>
+    <rect x="500" y="620" width="60" height="30" fill="#7f8c8d" transform="rotate(20 530 635)"/>
+  </g>
+
+  <!-- Destellos y Luces -->
+  <circle cx="530" cy="635" r="5" fill="#ffffff" filter="url(#blurGlow)"/>
+  <circle cx="360" cy="340" r="10" fill="#ffffff" opacity="0.5" filter="url(#blurGlow)"/>
+
+  <!-- Sombras Profundas -->
+  <path d="M0 1000 L720 1000 L720 1280 L0 1280 Z" fill="black" opacity="0.8"/>
+  
+  <!-- Niebla final -->
+  <rect width="720" height="1280" fill="white" opacity="0.05" filter="url(#fog)"/>
+</svg>

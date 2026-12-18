@@ -1,0 +1,48 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="fogGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2c3e50" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blurEffect">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <linearGradient id="coldLight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a0c4ff"/>
+      <stop offset="100%" stop-color="#203a43"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Fondo: Paredes oscuras con texturas -->
+  <rect width="720" height="1280" fill="#0d1117"/>
+  <rect width="720" height="1280" fill="url(#fogGlow)" opacity="0.6"/>
+
+  <!-- Espejo -->
+  <rect x="160" y="200" width="400" height="600" fill="#1a1f24" stroke="#4a5568" stroke-width="8"/>
+  <rect x="170" y="210" width="380" height="580" fill="#2c3e50"/>
+  
+  <!-- Reflejo: Mujer -->
+  <g id="woman-reflection">
+    <!-- Cara -->
+    <ellipse cx="360" cy="350" rx="90" ry="110" fill="#7f8c8d"/>
+    <!-- Ojos llorosos -->
+    <circle cx="320" cy="340" r="15" fill="white"/>
+    <circle cx="400" cy="340" r="15" fill="white"/>
+    <circle cx="320" cy="340" r="5" fill="#2c3e50"/>
+    <circle cx="400" cy="340" r="5" fill="#2c3e50"/>
+    <!-- Mano tapando boca -->
+    <path d="M280 420 Q360 400 440 420 L420 480 Q360 460 300 480 Z" fill="#95a5a6"/>
+    <!-- Sudor -->
+    <path d="M360 280 Q370 300 360 310" stroke="#bdc3c7" stroke-width="2" fill="none"/>
+  </g>
+
+  <!-- Luz fría sobre el personaje -->
+  <ellipse cx="360" cy="350" rx="150" ry="200" fill="url(#coldLight)" filter="url(#blurEffect)" opacity="0.4"/>
+
+  <!-- Primer plano: Sombras profundas en los bordes -->
+  <rect x="0" y="0" width="720" height="1280" fill="url(#fogGlow)" opacity="0.8"/>
+  
+  <!-- Detalles de niebla -->
+  <circle cx="100" cy="1000" r="300" fill="#2c3e50" filter="url(#blurEffect)" opacity="0.2"/>
+  <circle cx="600" cy="800" r="250" fill="#000000" filter="url(#blurEffect)" opacity="0.4"/>
+</svg>

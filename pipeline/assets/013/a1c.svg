@@ -1,0 +1,58 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a0f14"/>
+      <stop offset="100%" stop-color="#1c252a"/>
+    </linearGradient>
+    <radialGradient id="lightFocus" cx="0.3" cy="0.4" r="0.5">
+      <stop offset="0%" stop-color="#e0e8ff" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blurMist">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+    <filter id="shadowBlur">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo: Paredes del baño -->
+  <rect width="720" height="1280" fill="url(#bgGrad)"/>
+  <rect x="0" y="0" width="720" height="1280" fill="#2d3436" opacity="0.1"/>
+  
+  <!-- Cortina de ducha (Fondo) -->
+  <rect x="450" y="200" width="220" height="700" fill="#57606f" rx="10"/>
+  <path d="M450 200 L670 200 L650 900 L470 900 Z" fill="#2f3542" opacity="0.6"/>
+
+  <!-- Lavabo (Medio) -->
+  <path d="M50 800 h200 v50 h-200 z" fill="#747d8c"/>
+  <ellipse cx="150" cy="800" rx="80" ry="30" fill="#1e272e"/>
+  
+  <!-- Espejo -->
+  <rect x="80" y="300" width="300" height="200" fill="#4b5563" stroke="#2f3542" stroke-width="5"/>
+  <rect x="90" y="310" width="280" height="180" fill="#1e272e" opacity="0.8"/>
+  
+  <!-- Sombra larga en la pared (Analog Horror style) -->
+  <path id="longShadow" d="M350 400 L600 550 L580 1100 L330 950 Z" fill="#000" filter="url(#shadowBlur)" opacity="0.7"/>
+
+  <!-- Foco de luz (Cinematic) -->
+  <circle cx="300" cy="400" r="400" fill="url(#lightFocus)"/>
+
+  <!-- Niebla atmosférica -->
+  <rect x="0" y="0" width="720" height="1280" fill="#dfe6e9" filter="url(#blurMist)" opacity="0.05"/>
+
+  <!-- Detalles de textura (Azulejos sutiles) -->
+  <g stroke="#000" stroke-width="1" opacity="0.1">
+    <line x1="0" y1="200" x2="720" y2="200"/>
+    <line x1="0" y1="400" x2="720" y2="400"/>
+    <line x1="0" y1="600" x2="720" y2="600"/>
+    <line x1="0" y1="800" x2="720" y2="800"/>
+    <line x1="0" y1="1000" x2="720" y2="1000"/>
+  </g>
+
+  <!-- Objeto: Grifo -->
+  <rect x="140" y="750" width="20" height="50" fill="#b2bec3"/>
+  
+  <!-- Sombra del personaje (El horror) -->
+  <ellipse cx="500" cy="600" rx="40" ry="120" fill="#000" filter="url(#shadowBlur)" opacity="0.8"/>
+</svg>

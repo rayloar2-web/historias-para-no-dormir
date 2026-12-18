@@ -1,0 +1,49 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a0f14"/>
+      <stop offset="100%" stop-color="#1b262c"/>
+    </linearGradient>
+    <radialGradient id="lightFocus" cx="0.5" cy="0.4" r="0.5">
+      <stop offset="0%" stop-color="#4a5d6a" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="fBlur">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <filter id="mist">
+      <feTurbulence type="fractalNoise" baseFrequency="0.01" numOctaves="3" result="noise"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 0.2 0"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo -->
+  <rect width="720" height="1280" fill="url(#bgGrad)"/>
+  <rect width="720" height="1280" filter="url(#mist)" opacity="0.4"/>
+
+  <!-- Paredes y Espejo -->
+  <rect x="150" y="200" width="420" height="600" fill="#2c3e50" stroke="#1a252f" stroke-width="10"/>
+  <rect x="170" y="220" width="380" height="560" fill="#1e2a33"/>
+  <rect x="170" y="220" width="380" height="560" fill="url(#lightFocus)"/>
+
+  <!-- Reflejo (Desfasado) -->
+  <g id="reflection" opacity="0.6" transform="translate(-20, 10)">
+    <path d="M300 350 c-20 50 -20 150 0 250" stroke="#7f8c8d" stroke-width="4" fill="none"/>
+    <circle cx="300" cy="300" r="40" fill="#7f8c8d"/>
+    <rect x="280" y="550" width="40" height="100" fill="#7f8c8d"/>
+  </g>
+
+  <!-- Mujer (Primer Plano) -->
+  <g id="woman">
+    <circle cx="360" cy="300" r="50" fill="#34495e"/>
+    <path d="M360 350 L360 600" stroke="#34495e" stroke-width="80" stroke-linecap="round"/>
+    <!-- Brazo levantado -->
+    <path d="M380 400 L450 300" stroke="#34495e" stroke-width="20" stroke-linecap="round"/>
+    <!-- Toalla -->
+    <rect x="420" y="280" width="60" height="80" fill="#95a5a6" filter="url(#fBlur)"/>
+  </g>
+
+  <!-- Sombras profundas -->
+  <rect x="0" y="0" width="720" height="1280" fill="black" opacity="0.2"/>
+  <path d="M0 800 Q360 700 720 800 L720 1280 L0 1280 Z" fill="black" opacity="0.5"/>
+</svg>

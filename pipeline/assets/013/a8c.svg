@@ -1,0 +1,54 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="grad-luz" cx="0.3" cy="0.3" r="0.7">
+      <stop offset="0%" stop-color="#aaccff" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur-niebla">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo: Paredes oscuras y textura -->
+  <rect width="720" height="1280" fill="#0a0f14"/>
+  <rect width="720" height="1280" fill="url(#grad-luz)" opacity="0.4"/>
+  
+  <!-- Niebla ambiental -->
+  <rect width="720" height="1280" fill="#2c3e50" opacity="0.15" filter="url(#blur-niebla)"/>
+
+  <!-- Espejo (Medio plano) -->
+  <rect x="400" y="200" width="200" height="400" fill="#1a2026" stroke="#4a5568" stroke-width="8"/>
+  <!-- Reflejo (El rostro sonriente) -->
+  <g id="reflejo">
+    <ellipse cx="500" cy="280" rx="40" ry="50" fill="#2c3e50"/>
+    <path d="M475 300 Q500 330 525 300" stroke="#000" stroke-width="4" fill="none"/>
+    <circle cx="485" cy="270" r="5" fill="#000"/>
+    <circle cx="515" cy="270" r="5" fill="#000"/>
+  </g>
+
+  <!-- Mujer (Primer plano, silueta detallada) -->
+  <g id="mujer">
+    <!-- Cuerpo -->
+    <path d="M150 1280 L150 800 L220 750 L280 800 L280 1280 Z" fill="#0f172a"/>
+    <!-- Cabeza -->
+    <circle cx="215" cy="720" r="50" fill="#1e293b"/>
+    <!-- Mirada de reojo -->
+    <circle cx="235" cy="710" r="8" fill="#000"/>
+    <!-- Cabello -->
+    <path d="M170 680 Q215 650 260 680 L260 800 L170 800 Z" fill="#020617"/>
+  </g>
+
+  <!-- Puerta (Fondo) -->
+  <rect x="50" y="300" width="150" height="350" fill="#050505" stroke="#2d3748" stroke-width="4"/>
+  <circle cx="170" cy="480" r="10" fill="#4a5568" filter="url(#glow)"/>
+
+  <!-- Sombras profundas (Capas de profundidad) -->
+  <rect x="0" y="0" width="720" height="1280" fill="url(#grad-luz)" opacity="0.6" style="mix-blend-mode: multiply;"/>
+  
+  <!-- Detalles de suelo -->
+  <rect x="0" y="1100" width="720" height="180" fill="#020617"/>
+  <line x1="0" y1="1100" x2="720" y2="1100" stroke="#334155" stroke-width="2"/>
+</svg>
