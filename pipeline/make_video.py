@@ -91,7 +91,7 @@ for i, t in enumerate(LINES):
     words = t.split()
     if VIDIQ:
         src = os.path.join(REPO, STORY["voice_dir"], "l%d.mp3" % i)
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-af", "atempo=%s,silenceremove=start_periods=1:start_threshold=-50dB:stop_periods=1:stop_threshold=-50dB:stop_silence=0.05" % STORY.get("voice_tempo", 0.9), "-ar", "24000", "-ac", "1", f"l{i}.wav"], check=True)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-af", "atempo=%s" % STORY.get("voice_tempo", 0.9), "-ar", "24000", "-ac", "1", f"l{i}.wav"], check=True)
         with wave.open(f"l{i}.wav") as _w: d = _w.getnframes() / _w.getframerate()
         durs.append(d)
         cum = np.cumsum([len(w) + 1 for w in words]); ends = list(d * cum / cum[-1])
