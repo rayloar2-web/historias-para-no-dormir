@@ -1,0 +1,14 @@
+{
+ "score": 9.5,
+ "ok": true,
+ "issues": [
+  {
+   "t": "00:03",
+   "type": "texto_ilegible",
+   "severity": "baja",
+   "detail": "El texto amarillo sobre fondo azul claro en la interfaz del telefono puede perder un poco de contraste.",
+   "fix": "Agregar un sutil trazo negro o sombra al subtitulo para mejorar la legibilidad en fondos claros."
+  }
+ ],
+ "summary": "Excelente video corto de terror vertical con gran ritmo, excelente uso de animaciones y transiciones sincronizadas con la voz en off. La narrativa de misterio y creepypasta esta muy bien ejecutada para retener la audiencia."
+}
