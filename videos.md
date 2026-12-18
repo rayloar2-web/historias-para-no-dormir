@@ -1,5 +1,5 @@
 # Registro de videos
-**Próximo episodio: 012** (011 subido 2026-12-17; slot siguiente: 2026-12-19T00:00Z; voz calmada voice_speed ~0.92)
+**Próximo episodio: 013** (012 subido 2026-12-18; slot siguiente: 2026-12-20T00:00Z; voz Francisco vidIQ)
 
 | # | Título | Gancho | YouTube | Estado |
 |---|--------|--------|---------|--------|
@@ -16,4 +16,4 @@
 | 010 | Ratón Pérez + muñeco (serie 61,6 s, ilustraciones generadas, sin filtro) | hook NO AGARRES | SUBIDO por Windsor (privado, publica 2026-12-17 00:00Z = 21:00 ARG), id TWwrPRUWivs; Gemini 9.5/9/9 (3.5-flash-lite; con 3.5-flash daba 6-7.8 con escenas vectoriales) |
 | 011 | Cámara del pasillo (65 s, ilustraciones, voz calmada 0.92) | hook NO SUBAS | SUBIDO por Windsor (privado, publica 2026-12-18 00:00Z = 21:00 ARG), id TGorTHUSa8E; Gemini 9/10 (3.1-flash-lite; 8 con 3.5-flash-lite) |
 
-- 012 (foto celular, voz Francisco): video listo, Gemini 9.5; NO subido aun: Windsor 1 upload/dia (011 subido 2026-12-17). Subir tras 08:00Z 2026-12-18 con publish_at 2026-12-19T00:00Z (recordatorio programado).
+| 012 | Foto del celular (65 s, voz Francisco, ilustraciones) | NO ABRAS | SUBIDO por Windsor privado, publica 2026-12-19 00:00Z (21:00 ARG), id aTy8IrVYAyo; Gemini 9.5 (3.5-flash-lite) |
