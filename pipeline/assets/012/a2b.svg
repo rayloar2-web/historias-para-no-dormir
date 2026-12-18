@@ -1,0 +1,52 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a0c10"/>
+      <stop offset="100%" stop-color="#1a1f26"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff0000" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="fBlur">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <filter id="mist">
+      <feTurbulence type="fractalNoise" baseFrequency="0.01" numOctaves="3"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 0.2 0"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo -->
+  <rect width="720" height="1280" fill="url(#bgGrad)"/>
+  <rect width="720" height="1280" filter="url(#mist)" opacity="0.3"/>
+
+  <!-- Pantalla de Celular (Medio) -->
+  <g id="phone" transform="translate(110, 240)">
+    <rect width="500" height="800" rx="40" fill="#050505" stroke="#333" stroke-width="2"/>
+    <rect x="20" y="20" width="460" height="760" rx="30" fill="#111"/>
+    
+    <!-- Grid Galería -->
+    <g id="gallery-grid" fill="#222">
+      <rect x="40" y="40" width="130" height="130" rx="10"/>
+      <rect x="185" y="40" width="130" height="130" rx="10"/>
+      <rect x="330" y="40" width="130" height="130" rx="10"/>
+      <rect x="40" y="185" width="130" height="130" rx="10"/>
+      
+      <!-- Miniatura Oscura (Foco) -->
+      <rect id="dark-thumb" x="185" y="185" width="130" height="130" rx="10" fill="#000" stroke="#444" stroke-width="2"/>
+      <path d="M220 220 L280 280 M280 220 L220 280" stroke="#1a1a1a" stroke-width="4"/>
+    </g>
+
+    <!-- Notificación Roja -->
+    <circle cx="315" cy="185" r="10" fill="#ff0000">
+      <animate attributeName="opacity" values="1;0.5;1" dur="2s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- Primer Plano (Sombras y Niebla) -->
+  <path d="M0 1280 L720 1280 L720 800 Q360 900 0 800 Z" fill="black" opacity="0.6" filter="url(#fBlur)"/>
+  
+  <!-- Efecto de Luz cinematográfica -->
+  <circle cx="360" cy="640" r="600" fill="url(#glow)" style="pointer-events:none"/>
+</svg>

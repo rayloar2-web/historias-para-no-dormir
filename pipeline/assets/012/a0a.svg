@@ -1,0 +1,54 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="grad-luz-celular" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#fff" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur-niebla">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+    <filter id="glow-reloj">
+      <feGaussianBlur stdDeviation="1.5"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo: Paredes y Oscuridad -->
+  <rect width="720" height="1280" fill="#0a0c10"/>
+  <rect x="0" y="0" width="720" height="1280" fill="url(#grad-fondo)" opacity="0.4"/>
+  <radialGradient id="grad-fondo" cx="0.5" cy="0.3" r="0.7">
+    <stop offset="0%" stop-color="#1e293b"/>
+    <stop offset="100%" stop-color="#020617"/>
+  </radialGradient>
+
+  <!-- Medio: Mesada y Cocina -->
+  <rect x="0" y="700" width="720" height="580" fill="#1e293b"/>
+  <rect x="0" y="700" width="720" height="20" fill="#0f172a"/>
+  
+  <!-- Reloj del horno -->
+  <rect x="300" y="750" width="120" height="40" rx="5" fill="#000"/>
+  <text x="360" y="782" font-family="monospace" font-size="32" fill="#ef4444" text-anchor="middle" filter="url(#glow-reloj)">4:13</text>
+
+  <!-- Primer plano: Mujer -->
+  <g id="mujer">
+    <path d="M280 1280 C 280 1000, 320 900, 360 850 C 400 900, 440 1000, 440 1280 Z" fill="#0f172a"/>
+    <ellipse cx="360" cy="800" rx="40" ry="50" fill="#1e293b"/>
+    <rect x="345" y="840" width="30" height="40" fill="#1e293b"/>
+  </g>
+
+  <!-- Vaso y mano -->
+  <rect x="390" y="750" width="20" height="40" fill="#e2e8f0" opacity="0.3"/>
+  
+  <!-- Celular (Foco de luz) -->
+  <rect x="450" y="720" width="80" height="140" rx="10" fill="#bfdbfe"/>
+  <circle cx="490" cy="790" r="100" fill="url(#grad-luz-celular)" opacity="0.5"/>
+
+  <!-- Niebla Atmosferica -->
+  <rect x="0" y="0" width="720" height="1280" fill="#475569" opacity="0.15" filter="url(#blur-niebla)"/>
+
+  <!-- Sombras profundas (Vignette) -->
+  <rect width="720" height="1280" fill="url(#vignette)"/>
+  <radialGradient id="vignette">
+    <stop offset="0%" stop-color="transparent"/>
+    <stop offset="100%" stop-color="#000"/>
+  </radialGradient>
+</svg>

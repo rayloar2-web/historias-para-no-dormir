@@ -1,0 +1,54 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="blur-fog">
+      <feGaussianBlur stdDeviation="15" />
+    </filter>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="5" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <radialGradient id="phone-light" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#87CEEB" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#000033" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Fondo: Oscuridad profunda -->
+  <rect width="100%" height="100%" fill="#05080a" />
+  
+  <!-- Capa: Niebla atmosférica -->
+  <rect width="100%" height="100%" fill="#1a2a3a" opacity="0.3" filter="url(#blur-fog)" />
+
+  <!-- Capa: Siluetas de fondo (habitacion oscura) -->
+  <path d="M0 1280 L0 800 L200 600 L500 650 L720 800 L720 1280 Z" fill="#0a0f14" />
+
+  <!-- Capa: Primer plano extremo (Ojos) -->
+  <g id="eyes-container">
+    <!-- Cuenca ocular izquierda -->
+    <path d="M120 600 C120 500, 280 500, 280 600 C280 700, 120 700, 120 600" fill="#000" stroke="#111" stroke-width="2" />
+    <!-- Cuenca ocular derecha -->
+    <path d="M440 600 C440 500, 600 500, 600 600 C600 700, 440 700, 440 600" fill="#000" stroke="#111" stroke-width="2" />
+    
+    <!-- Esclerótica con textura -->
+    <ellipse cx="200" cy="600" rx="60" ry="40" fill="#d1d8e0" />
+    <ellipse cx="520" cy="600" rx="60" ry="40" fill="#d1d8e0" />
+    
+    <!-- Iris y Pupila -->
+    <circle cx="200" cy="600" r="25" fill="#1a1a1a" />
+    <circle cx="520" cy="600" r="25" fill="#1a1a1a" />
+    
+    <!-- Reflejo celular (Luz azul intensa) -->
+    <circle cx="210" cy="590" r="10" fill="#e0f7fa" filter="url(#glow)" />
+    <circle cx="530" cy="590" r="10" fill="#e0f7fa" filter="url(#glow)" />
+  </g>
+
+  <!-- Foco de luz: Brillo del celular iluminando la parte inferior -->
+  <ellipse cx="360" cy="1100" rx="400" ry="200" fill="url(#phone-light)" opacity="0.4" />
+  
+  <!-- Detalles de textura: Sombras profundas alrededor de los ojos -->
+  <path d="M100 550 Q200 500 300 550 Q200 600 100 550" fill="#050505" opacity="0.6" />
+  <path d="M420 550 Q520 500 620 550 Q520 600 420 550" fill="#050505" opacity="0.6" />
+</svg>

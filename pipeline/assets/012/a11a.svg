@@ -1,0 +1,48 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="grad-luz" cx="50%" cy="30%" r="50%">
+      <stop offset="0%" stop-color="#3b4d61" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#0a0f14" stop-opacity="1"/>
+    </radialGradient>
+    <filter id="blur-niebla">
+      <feGaussianBlur stdDeviation="15"/>
+    </filter>
+    <filter id="brillo-sonrisa">
+      <feGaussianBlur stdDeviation="2"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo: Cocina oscura -->
+  <rect width="720" height="1280" fill="#0a0f14"/>
+  <rect width="720" height="1280" fill="url(#grad-luz)"/>
+  
+  <!-- Elementos de cocina (Siluetas) -->
+  <rect x="0" y="400" width="720" height="20" fill="#151a20"/>
+  <rect x="50" y="200" width="100" height="400" fill="#0d1116"/>
+  <rect x="570" y="200" width="100" height="400" fill="#0d1116"/>
+
+  <!-- Niebla -->
+  <rect width="720" height="1280" fill="#2c3e50" fill-opacity="0.15" filter="url(#blur-niebla)"/>
+
+  <!-- Mujer en primer plano -->
+  <g id="mujer">
+    <path d="M300 600 Q360 580 420 600 L400 1280 L320 1280 Z" fill="#2c3e50"/>
+    <!-- Pijama rayas -->
+    <line x1="320" y1="700" x2="400" y2="700" stroke="#4a5d70" stroke-width="10"/>
+    <line x1="320" y1="750" x2="400" y2="750" stroke="#4a5d70" stroke-width="10"/>
+    <circle cx="360" cy="550" r="60" fill="#1a222a"/>
+  </g>
+
+  <!-- Figura oscura -->
+  <g id="figura-oscura">
+    <rect x="250" y="300" width="220" height="400" fill="#050505"/>
+    <!-- Sonrisa enorme -->
+    <path d="M280 450 Q360 520 440 450 Q360 550 280 450" fill="#ffffff" filter="url(#brillo-sonrisa)"/>
+    <!-- Ojos apenas visibles -->
+    <circle cx="310" cy="410" r="5" fill="#1a0000"/>
+    <circle cx="410" cy="410" r="5" fill="#1a0000"/>
+  </g>
+
+  <!-- Luz focal (la cocina) -->
+  <circle cx="360" cy="450" r="150" fill="white" fill-opacity="0.03"/>
+</svg>

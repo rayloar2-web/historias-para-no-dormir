@@ -1,0 +1,49 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="focoLuz" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="niebla">
+      <feGaussianBlur stdDeviation="15"/>
+    </filter>
+    <linearGradient id="sueloGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a1c20"/>
+      <stop offset="100%" stop-color="#050505"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Fondo: Cocina oscura -->
+  <rect width="720" height="1280" fill="#0a0a0c"/>
+  <rect y="800" width="720" height="480" fill="url(#sueloGrad)"/>
+  
+  <!-- Niebla ambiental -->
+  <rect width="720" height="1280" fill="#2c3e50" filter="url(#niebla)" opacity="0.2"/>
+
+  <!-- Sombra de los pies -->
+  <ellipse cx="400" cy="950" rx="120" ry="40" fill="#000" opacity="0.6"/>
+
+  <!-- Celular en el suelo -->
+  <g id="celular" transform="translate(200, 1000) rotate(-15)">
+    <rect width="120" height="240" rx="10" fill="#111" stroke="#333" stroke-width="2"/>
+    <rect x="10" y="30" width="100" height="180" fill="#222"/>
+    <!-- Pantalla encendida -->
+    <rect x="15" y="35" width="90" height="170" fill="#8899aa">
+      <animate attributeName="opacity" values="0.8; 1; 0.9; 1" dur="2s" repeatCount="indefinite"/>
+    </rect>
+    <!-- Brillo de pantalla -->
+    <circle cx="60" cy="120" r="150" fill="url(#focoLuz)" opacity="0.5"/>
+  </g>
+
+  <!-- Pies (Silueta en primer plano) -->
+  <g id="pies" fill="#050505">
+    <path d="M320 850 C300 950, 320 1050, 360 1080 L400 1080 C440 1050, 460 950, 440 850 Z"/>
+    <path d="M460 850 C440 950, 460 1050, 500 1080 L540 1080 C580 1050, 600 950, 580 850 Z"/>
+  </g>
+
+  <!-- Acentos de luz fría (Reflejos en suelo) -->
+  <circle cx="250" cy="1100" r="80" fill="#34495e" filter="url(#niebla)" opacity="0.3"/>
+  
+  <!-- Luz cálida puntual (Destello en pantalla) -->
+  <circle cx="260" cy="1120" r="5" fill="#ffccaa" opacity="0.8"/>
+</svg>

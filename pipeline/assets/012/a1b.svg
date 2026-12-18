@@ -1,0 +1,44 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="grad-foco" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#1a2a3a" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#05080a" stop-opacity="1"/>
+    </radialGradient>
+    <filter id="blur-niebla">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+    <filter id="glow-reloj">
+      <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Fondo: Cocina profunda -->
+  <rect width="720" height="1280" fill="#05080a"/>
+  <rect width="720" height="1280" fill="url(#grad-foco)"/>
+
+  <!-- Capa Medio: Ventana con reflejo tenue -->
+  <rect id="ventana" x="150" y="200" width="420" height="300" fill="#121820" stroke="#2a3540" stroke-width="4"/>
+  <path id="reflejo-ventana" d="M150 200 L570 500 M570 200 L150 500" stroke="#25303d" stroke-width="1" opacity="0.4"/>
+  
+  <!-- Niebla -->
+  <rect id="niebla" width="720" height="1280" fill="#ffffff" opacity="0.05" filter="url(#blur-niebla)"/>
+
+  <!-- Capa Primer Plano: Horno y Reloj -->
+  <rect id="horno" x="100" y="600" width="520" height="400" rx="10" fill="#0d0f12" stroke="#1a1d22" stroke-width="8"/>
+  
+  <!-- Reloj Digital 4:13 -->
+  <g id="reloj-digital" filter="url(#glow-reloj)" transform="translate(260, 750)">
+    <text x="0" y="60" font-family="monospace" font-size="80" fill="#00ff40" font-weight="bold">4:13</text>
+  </g>
+
+  <!-- Sombras profundas (Siluetas) -->
+  <path id="sombra-encimera" d="M0 1000 L720 1000 L720 1280 L0 1280 Z" fill="#020305"/>
+  <path id="silueta-objeto" d="M600 850 L720 850 L720 1280 L600 1280 Z" fill="#080a0d"/>
+
+  <!-- Acento de luz puntual (Reflejo del reloj en superficie) -->
+  <ellipse cx="360" cy="1000" rx="100" ry="20" fill="#00ff40" opacity="0.03" filter="url(#blur-niebla)"/>
+</svg>

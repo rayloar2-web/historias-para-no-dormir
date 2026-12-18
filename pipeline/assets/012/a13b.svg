@@ -1,0 +1,58 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="bgGradient" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#1a202c;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0a0d14;stop-opacity:1" />
+    </radialGradient>
+    <filter id="blurFog">
+      <feGaussianBlur stdDeviation="15" />
+    </filter>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="8" result="coloredBlur" />
+      <feMerge>
+        <feMergeNode in="coloredBlur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <linearGradient id="counterGradient" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" style="stop-color:#2d3748" />
+      <stop offset="100%" style="stop-color:#1a202c" />
+    </linearGradient>
+  </defs>
+
+  <!-- Fondo: Paredes oscuras -->
+  <rect width="720" height="1280" fill="url(#bgGradient)" />
+  
+  <!-- Niebla ambiental -->
+  <rect width="720" height="1280" fill="#2d3748" opacity="0.15" filter="url(#blurFog)" />
+
+  <!-- Mesada (Medio plano) -->
+  <rect x="0" y="600" width="720" height="680" fill="url(#counterGradient)" />
+  <rect x="0" y="600" width="720" height="20" fill="#1a202c" />
+
+  <!-- Vaso de agua volcado -->
+  <g transform="translate(150, 550)">
+    <path d="M40 0 L80 0 L70 100 L50 100 Z" fill="#4a5568" opacity="0.6" />
+    <ellipse cx="60" cy="100" rx="20" ry="5" fill="#63b3ed" opacity="0.4" />
+    <!-- Charco de agua -->
+    <path d="M20 100 Q 150 150 300 110 L 320 130 Q 100 170 0 120 Z" fill="#63b3ed" opacity="0.2" />
+  </g>
+
+  <!-- Celular (Primer plano - Foco de luz) -->
+  <g transform="translate(450, 620)" filter="url(#glow)">
+    <rect width="120" height="220" rx="10" fill="#000" />
+    <rect x="10" y="10" width="100" height="200" rx="5" fill="#e2e8f0" />
+    <!-- Reflejo de pantalla -->
+    <rect x="10" y="10" width="100" height="200" rx="5" fill="white" opacity="0.3" />
+  </g>
+
+  <!-- Sombras profundas bajo mesada -->
+  <rect x="0" y="700" width="720" height="580" fill="black" opacity="0.4" />
+
+  <!-- Acento de luz fría en la escena -->
+  <circle cx="510" cy="730" r="150" fill="#63b3ed" opacity="0.05" />
+
+  <!-- Silueta de ventana lejana -->
+  <rect x="100" y="100" width="200" height="300" fill="#000" opacity="0.3" />
+  <path d="M100 250 L300 250 M200 100 L200 400" stroke="#2d3748" stroke-width="5" />
+</svg>

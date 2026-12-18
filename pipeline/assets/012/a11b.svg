@@ -1,0 +1,53 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="blur-fog">
+      <feGaussianBlur stdDeviation="15" />
+    </filter>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="8" result="coloredBlur" />
+      <feMerge>
+        <feMergeNode in="coloredBlur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <radialGradient id="vignette" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="transparent" />
+      <stop offset="100%" stop-color="#05080a" />
+    </radialGradient>
+    <linearGradient id="pijama-stripes" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2c3e50" />
+      <stop offset="50%" stop-color="#34495e" />
+      <stop offset="100%" stop-color="#2c3e50" />
+    </linearGradient>
+  </defs>
+
+  <!-- Fondo: Niebla oscura -->
+  <rect width="720" height="1280" fill="#0a0f14" />
+  <rect width="720" height="1280" fill="url(#vignette)" />
+  <ellipse cx="360" cy="600" rx="400" ry="600" fill="#16212e" filter="url(#blur-fog)" opacity="0.6" />
+
+  <!-- Medio plano: Mujer (Silueta oscura) -->
+  <path d="M200 400 Q360 350 520 400 L500 1280 L220 1280 Z" fill="#0d131a" />
+  <circle cx="360" cy="350" r="80" fill="#0d131a" />
+
+  <!-- Primer plano: Pijama de rayas -->
+  <rect x="220" y="450" width="280" height="200" fill="url(#pijama-stripes)" />
+  <rect x="220" y="450" width="280" height="200" fill="url(#pijama-stripes)" opacity="0.3" style="mix-blend-mode: overlay;" />
+
+  <!-- Mano pálida -->
+  <g id="hand" filter="url(#glow)">
+    <path d="M380 430 Q420 420 450 460 Q480 450 490 480 Q470 510 440 500 L430 550 Q400 560 390 520 Z" fill="#bdc3c7" />
+    <path d="M440 470 L460 465" stroke="#95a5a6" stroke-width="2" />
+  </g>
+
+  <!-- Luz fría (Foco) -->
+  <circle cx="440" cy="460" r="120" fill="radial-gradient(circle, rgba(174, 214, 241, 0.2) 0%, transparent 70%)" />
+  
+  <!-- Detalles finales: Partículas/Textura -->
+  <rect width="720" height="1280" fill="url(#noise)" opacity="0.05" />
+  <defs>
+    <pattern id="noise" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="1" height="1" fill="#ffffff" />
+    </pattern>
+  </defs>
+</svg>

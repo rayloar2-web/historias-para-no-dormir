@@ -1,0 +1,57 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="grad-luz-celular" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff" stop-opacity="0.8"/>
+      <stop offset="40%" stop-color="#aaccff" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="niebla">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo: Cocina oscura -->
+  <rect width="720" height="1280" fill="#0a0b10"/>
+  <rect x="0" y="600" width="720" height="680" fill="url(#grad-fondo)"/>
+  <defs>
+    <linearGradient id="grad-fondo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a1c25"/>
+      <stop offset="100%" stop-color="#050505"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Elementos de cocina (Siluetas) -->
+  <rect x="0" y="700" width="720" height="580" fill="#12141d"/>
+  <rect x="100" y="750" width="520" height="20" fill="#050505" rx="5"/>
+
+  <!-- Celular (Foco de luz) -->
+  <rect x="310" y="760" width="100" height="180" rx="10" fill="#e0f7fa"/>
+  <circle cx="360" cy="850" r="150" fill="url(#grad-luz-celular)" filter="url(#glow)"/>
+
+  <!-- Mujer (Silueta detallada) -->
+  <g id="mujer">
+    <path d="M280 400 C280 300, 440 300, 440 400 L430 700 L290 700 Z" fill="#1a1d26"/>
+    <!-- Mano sobre el pecho -->
+    <path d="M330 500 Q360 480 390 500 Q400 520 380 530" fill="#252a36" stroke="#000" stroke-width="2"/>
+    <!-- Cabeza -->
+    <ellipse cx="360" cy="350" rx="60" ry="80" fill="#15171f"/>
+    <!-- Mirada fija (Brillo tenue en ojos) -->
+    <circle cx="340" cy="340" r="3" fill="#fff" filter="url(#glow)"/>
+    <circle cx="380" cy="340" r="3" fill="#fff" filter="url(#glow)"/>
+  </g>
+
+  <!-- Niebla Atmosferica -->
+  <rect width="720" height="1280" fill="#ffffff" fill-opacity="0.05" filter="url(#niebla)"/>
+
+  <!-- Sombras profundas (Viñeteado) -->
+  <rect width="720" height="1280" fill="url(#vignette)"/>
+  <defs>
+    <radialGradient id="vignette" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="transparent"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0.9"/>
+    </radialGradient>
+  </defs>
+</svg>

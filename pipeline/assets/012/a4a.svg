@@ -1,0 +1,50 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="grad-frio" cx="50%" cy="80%" r="70%">
+      <stop offset="0%" stop-color="#1a2a3a" />
+      <stop offset="100%" stop-color="#05080a" />
+    </radialGradient>
+    <filter id="niebla">
+      <feGaussianBlur stdDeviation="15" />
+    </filter>
+    <filter id="luz-suave">
+      <feGaussianBlur stdDeviation="10" />
+    </filter>
+  </defs>
+
+  <!-- Fondo: Cocina oscura -->
+  <rect width="720" height="1280" fill="url(#grad-frio)" />
+  <rect x="0" y="400" width="720" height="880" fill="#0a0f14" opacity="0.5" />
+  
+  <!-- Elementos de cocina (siluetas) -->
+  <path d="M0 800h720v480H0z" fill="#0d131a" />
+  <rect x="50" y="850" width="200" height="400" fill="#05080a" />
+  <rect x="470" y="850" width="200" height="400" fill="#05080a" />
+
+  <!-- Niebla ambiental -->
+  <ellipse cx="360" cy="1000" rx="400" ry="200" fill="#2c3e50" opacity="0.2" filter="url(#niebla)" />
+
+  <!-- Mujer (Silueta detallada) -->
+  <g id="mujer">
+    <path d="M300 900c-20-100 20-250 60-300 40-50 80-50 120 0 40 50 80 200 60 300Z" fill="#121820" />
+    <circle cx="360" cy="580" r="45" fill="#121820" /> <!-- Cabeza -->
+    <!-- Expresión: Ojos mirando arriba -->
+    <circle cx="345" cy="570" r="5" fill="#000" />
+    <circle cx="375" cy="570" r="5" fill="#000" />
+  </g>
+
+  <!-- Luz fría desde abajo (Key Light) -->
+  <path d="M250 1280 L360 600 L470 1280 Z" fill="url(#grad-frio)" opacity="0.3" filter="url(#luz-suave)" />
+  <radialGradient id="foco-frio" cx="50%" cy="90%" r="50%">
+    <stop offset="0%" stop-color="#5dade2" stop-opacity="0.4" />
+    <stop offset="100%" stop-color="transparent" />
+  </radialGradient>
+  <rect width="720" height="1280" fill="url(#foco-frio)" />
+
+  <!-- Acento cálido puntual (Analog horror glitch/luz remota) -->
+  <circle cx="360" cy="100" r="10" fill="#ff4500" filter="url(#luz-suave)" />
+  <circle cx="360" cy="100" r="3" fill="#ffffff" />
+
+  <!-- Sombras profundas en primer plano -->
+  <rect x="0" y="1100" width="720" height="180" fill="#000" />
+</svg>

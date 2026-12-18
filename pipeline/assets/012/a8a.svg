@@ -1,0 +1,59 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="blur-fog">
+      <feGaussianBlur stdDeviation="5" />
+    </filter>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="8" result="coloredBlur" />
+      <feMerge>
+        <feMergeNode in="coloredBlur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a0e14" />
+      <stop offset="100%" stop-color="#1a202c" />
+    </linearGradient>
+  </defs>
+
+  <!-- Fondo -->
+  <rect width="720" height="1280" fill="url(#bg-grad)" />
+  <rect width="720" height="1280" fill="url(#noise)" opacity="0.05" />
+
+  <!-- Celular (Cuerpo) -->
+  <rect x="80" y="200" width="560" height="900" rx="40" fill="#000" stroke="#333" stroke-width="4" />
+  
+  <!-- Pantalla / Galeria -->
+  <g id="gallery-grid">
+    <rect x="100" y="220" width="520" height="860" fill="#111" rx="20" />
+    
+    <!-- 6 Miniaturas -->
+    <g id="thumbnails" transform="translate(120, 240)">
+      <rect x="0" y="0" width="240" height="240" fill="#222" />
+      <rect x="260" y="0" width="240" height="240" fill="#222" />
+      <rect x="0" y="260" width="240" height="240" fill="#222" />
+      <rect x="260" y="260" width="240" height="240" fill="#222" />
+      <rect x="0" y="520" width="240" height="240" fill="#222" />
+      <rect x="260" y="520" width="240" height="240" fill="#222" />
+    </g>
+
+    <!-- Contenido Miniaturas (Estilo Analog Horror) -->
+    <g id="thumb-art" fill="#4a5568">
+      <circle cx="240" cy="360" r="80" fill="#1a1a1a" /> <!-- Mujer -->
+      <path d="M260 340 L300 340 L280 400 Z" fill="#000" /> <!-- Silueta -->
+      <rect x="380" y="240" width="240" height="240" fill="#1a202c" />
+      <circle cx="500" cy="360" r="70" fill="#2d3748" />
+      <path d="M520 340 L560 340 L540 400 Z" fill="#000" />
+    </g>
+  </g>
+
+  <!-- Luz focal (Linterna del celular) -->
+  <circle cx="360" cy="1150" r="150" fill="url(#glow)" fill-opacity="0.3" filter="url(#blur-fog)" />
+  <circle cx="360" cy="1150" r="20" fill="#fff" filter="url(#glow)" />
+
+  <!-- Niebla/Atmosfera -->
+  <rect width="720" height="1280" fill="white" opacity="0.03" filter="url(#blur-fog)" />
+
+  <!-- Detalles Finales: Sombras Profundas -->
+  <rect x="80" y="200" width="560" height="900" rx="40" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="2" />
+</svg>

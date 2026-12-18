@@ -1,0 +1,45 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="grad-luz-celular" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#e0f7fa" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#006064" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur-niebla">
+      <feGaussianBlur stdDeviation="15"/>
+    </filter>
+    <filter id="blur-sombra">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo: Cocina oscura -->
+  <rect width="720" height="1280" fill="#10151a"/>
+  <rect x="0" y="0" width="720" height="1280" fill="url(#grad-luz-celular)" opacity="0.1"/>
+
+  <!-- Pared y detalles de cocina -->
+  <rect x="100" y="200" width="520" height="600" fill="#263238"/>
+  <line x1="100" y1="500" x2="620" y2="500" stroke="#1a2024" stroke-width="4"/>
+
+  <!-- Sombra proyectada (La parte terrorífica) -->
+  <path d="M250 300 Q 400 250 500 700 L 400 900 L 200 800 Z" fill="#000000" filter="url(#blur-sombra)" opacity="0.6"/>
+
+  <!-- Mujer (Silueta detallada) -->
+  <g id="mujer">
+    <!-- Cuerpo -->
+    <path d="M300 450 C 280 450 270 500 270 600 L 270 950 L 370 950 L 370 600 C 370 500 360 450 340 450 Z" fill="#1a1a1a"/>
+    <!-- Cabeza -->
+    <circle cx="320" cy="400" r="45" fill="#1a1a1a"/>
+    <!-- Brazo sosteniendo celular -->
+    <path d="M330 500 L 400 550" stroke="#1a1a1a" stroke-width="20" stroke-linecap="round"/>
+    <!-- Celular (Foco de luz) -->
+    <rect x="390" y="540" width="30" height="50" rx="5" fill="#ffffff"/>
+    <circle cx="405" cy="565" r="2" fill="#000"/>
+  </g>
+
+  <!-- Niebla ambiental -->
+  <rect x="0" y="0" width="720" height="1280" fill="#cfd8dc" filter="url(#blur-niebla)" opacity="0.05"/>
+
+  <!-- Luz fría ambiental (Ventanales) -->
+  <rect x="50" y="100" width="150" height="300" fill="#37474f" opacity="0.2"/>
+  <rect x="520" y="100" width="150" height="300" fill="#37474f" opacity="0.2"/>
+</svg>

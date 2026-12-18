@@ -1,0 +1,53 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.15"/>
+      </feComponentTransfer>
+    </filter>
+    <filter id="blur">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#050a10"/>
+      <stop offset="1" stop-color="#1a222d"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Fondo -->
+  <rect width="720" height="1280" fill="url(#bgGrad)"/>
+  <rect width="720" height="1280" fill="url(#grain)"/>
+
+  <!-- Cocina (Medio Plano) -->
+  <path d="M0 600h720v680H0z" fill="#0f151c"/>
+  <rect x="50" y="700" width="620" height="15" fill="#2c3e50"/>
+  <rect x="50" y="715" width="620" height="200" fill="#1b2631"/>
+
+  <!-- Silueta Mujer -->
+  <g id="woman">
+    <path d="M300 650c-20 0-30 40-30 100v200c0 30 20 50 40 50h40c20 0 40-20 40-50V750c0-60-10-100-30-100z" fill="#0a0a0c"/>
+    <ellipse cx="320" cy="620" rx="30" ry="35" fill="#0a0a0c"/>
+    <rect x="250" y="750" width="30" height="80" fill="#0a0a0c" transform="rotate(-10 250 750)"/>
+  </g>
+
+  <!-- Vaso (Foco Cálido) -->
+  <rect x="240" y="740" width="20" height="40" fill="#fdfd96" opacity="0.8">
+    <animate attributeName="opacity" values="0.8;0.4;0.8" dur="2s" repeatCount="indefinite"/>
+  </rect>
+  <circle cx="250" cy="740" r="25" fill="#fdfd96" filter="url(#blur)" opacity="0.3"/>
+
+  <!-- Pantalla Celular (Primer Plano) -->
+  <rect x="160" y="200" width="400" height="300" rx="20" fill="#000" stroke="#333" stroke-width="5"/>
+  <rect x="180" y="220" width="360" height="260" fill="#222"/>
+  
+  <!-- Imagen granulada en pantalla -->
+  <rect x="180" y="220" width="360" height="260" fill="url(#grain)"/>
+  <path d="M280 250c-10 0-15 20-15 50v100c0 15 10 25 20 25h20c10 0 20-10 20-25V300c0-30-5-50-15-50z" fill="#444"/>
+  <circle cx="290" cy="235" r="15" fill="#444"/>
+  
+  <!-- Niebla Atmosférica -->
+  <rect width="720" height="1280" fill="url(#grain)" opacity="0.2"/>
+  <ellipse cx="360" cy="900" rx="400" ry="150" fill="#2c3e50" filter="url(#blur)" opacity="0.2"/>
+</svg>

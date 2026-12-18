@@ -1,0 +1,55 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="bgGrad" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#1a1f26"/>
+      <stop offset="100%" stop-color="#0a0c10"/>
+    </radialGradient>
+    <filter id="blurGlow">
+      <feGaussianBlur stdDeviation="8" result="soft"/>
+    </filter>
+    <filter id="noise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.15"/>
+      </feComponentTransfer>
+    </filter>
+  </defs>
+
+  <!-- Fondo: Niebla y sombras profundas -->
+  <rect width="720" height="1280" fill="url(#bgGrad)"/>
+  <rect width="720" height="1280" filter="url(#noise)"/>
+  
+  <!-- Fondo: Silueta desenfocada de habitacion -->
+  <path d="M0 600 L720 600 L720 1280 L0 1280 Z" fill="#0d1117"/>
+  <circle cx="360" cy="200" r="400" fill="#1e293b" filter="url(#blurGlow)" opacity="0.3"/>
+
+  <!-- Medio: Brazo y mano sosteniendo celular -->
+  <path d="M150 900 C150 700, 570 700, 570 900 L500 1280 L220 1280 Z" fill="#161b22" stroke="#0a0c10" stroke-width="2"/>
+  
+  <!-- Primer plano: Celular -->
+  <rect x="200" y="450" width="320" height="600" rx="20" fill="#000" stroke="#334155" stroke-width="4"/>
+  
+  <!-- Pantalla del celular: Foto cargando -->
+  <rect x="210" y="460" width="300" height="580" rx="15" fill="#0f172a"/>
+  
+  <!-- Efecto luz azul pantalla -->
+  <rect x="210" y="460" width="300" height="580" rx="15" fill="url(#blueGlow)" opacity="0.4"/>
+  <defs>
+    <linearGradient id="blueGlow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#1e3a8a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Circulo de carga -->
+  <circle cx="360" cy="750" r="40" fill="none" stroke="#60a5fa" stroke-width="6" stroke-dasharray="180 60" opacity="0.8">
+    <animateTransform attributeName="transform" type="rotate" from="0 360 750" to="360 360 750" dur="2s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Silueta distorsionada en pantalla -->
+  <path d="M300 650 Q360 620 420 650 Q420 750 360 850 Q300 750 300 650" fill="#000" opacity="0.6"/>
+
+  <!-- Destello de luz calida puntual en la habitacion -->
+  <circle cx="600" cy="100" r="100" fill="#fbbf24" filter="url(#blurGlow)" opacity="0.1"/>
+</svg>

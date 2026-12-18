@@ -1,0 +1,46 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="grad-kitchen" cx="0.5" cy="0.5" r="0.8">
+      <stop offset="0%" stop-color="#1a1c22"/>
+      <stop offset="100%" stop-color="#050507"/>
+    </radialGradient>
+    <filter id="blur-fog">
+      <feGaussianBlur stdDeviation="15"/>
+    </filter>
+    <filter id="static-noise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0, 0 0 0 0 0, 0 0 0 0 0, 0 0 0 1 0"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo: Cocina oscura -->
+  <rect width="720" height="1280" fill="url(#grad-kitchen)"/>
+  <rect x="0" y="0" width="720" height="1280" fill="#000" opacity="0.3"/>
+  
+  <!-- Niebla ambiental -->
+  <rect width="720" height="1280" fill="#2c3e50" filter="url(#blur-fog)" opacity="0.15"/>
+
+  <!-- Siluetas de cocina (Medio plano) -->
+  <path d="M0 1280 L0 800 L150 750 L300 800 L720 750 L720 1280 Z" fill="#0a0a0c" stroke="#1f242d" stroke-width="2"/>
+  <rect x="500" y="400" width="220" height="880" fill="#08080a" opacity="0.8"/>
+
+  <!-- Teléfono (Primer plano) -->
+  <g transform="translate(180, 450)">
+    <rect width="360" height="640" rx="20" fill="#111" stroke="#333" stroke-width="4"/>
+    <rect x="10" y="10" width="340" height="620" rx="15" fill="#222"/>
+    
+    <!-- Pantalla: Galería y Estática -->
+    <rect x="10" y="10" width="340" height="620" rx="15" fill="#000"/>
+    <rect x="10" y="10" width="340" height="620" rx="15" filter="url(#static-noise)" opacity="0.2"/>
+    
+    <!-- Foto en pantalla (Acento cálido) -->
+    <rect x="40" y="100" width="280" height="350" fill="#2a2a20" stroke="#f0e68c" stroke-width="2"/>
+    <circle cx="180" cy="275" r="40" fill="#f0e68c" opacity="0.6" filter="url(#blur-fog)"/>
+    
+    <!-- Texto 4:13 -->
+    <text x="330" y="600" font-family="monospace" font-size="30" fill="#ff0000" text-anchor="end" font-weight="bold">4:13</text>
+  </g>
+
+  <!-- Reflejo de luz en la mesa -->
+  <ellipse cx="360" cy="1100" rx="150" ry="30" fill="#3498db" opacity="0.05" filter="url(#blur-fog)"/>
+</svg>

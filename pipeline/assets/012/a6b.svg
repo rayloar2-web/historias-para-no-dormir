@@ -1,0 +1,51 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="bg-grad" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#1a1f26"/>
+      <stop offset="100%" stop-color="#0a0c0f"/>
+    </radialGradient>
+    <filter id="blur-fog">
+      <feGaussianBlur stdDeviation="15"/>
+    </filter>
+    <filter id="light-glow">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+    <linearGradient id="water-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e0f7fa" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#006064" stop-opacity="0.6"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Fondo: Cocina oscura -->
+  <rect width="720" height="1280" fill="url(#bg-grad)"/>
+  <rect x="0" y="400" width="720" height="880" fill="#0f1217"/>
+  <rect x="100" y="300" width="520" height="20" fill="#2c343a" rx="5"/>
+
+  <!-- Niebla -->
+  <rect width="720" height="1280" fill="#4a5568" opacity="0.15" filter="url(#blur-fog)"/>
+
+  <!-- Figura en el reflejo (silueta distorsionada) -->
+  <g id="reflection-entity" opacity="0.4">
+    <ellipse cx="360" cy="640" rx="40" ry="60" fill="#000"/>
+    <circle cx="350" cy="620" r="5" fill="#ff5252" filter="url(#light-glow)"/>
+    <circle cx="370" cy="620" r="5" fill="#ff5252" filter="url(#light-glow)"/>
+  </g>
+
+  <!-- Vaso de agua (Primer plano) -->
+  <g id="glass-container" transform="translate(180, 500)">
+    <path d="M50 0 L310 0 L280 400 L80 400 Z" fill="url(#water-grad)" stroke="#ffffff" stroke-width="2" opacity="0.8"/>
+    <ellipse cx="180" cy="0" rx="130" ry="30" fill="none" stroke="#ffffff" stroke-width="4" opacity="0.5"/>
+  </g>
+
+  <!-- Mano temblorosa -->
+  <g id="hand" transform="rotate(-5, 360, 700)">
+    <path d="M150 700 Q 200 650, 300 680 L 320 850 Q 200 880, 150 750 Z" fill="#2d3436"/>
+    <path d="M350 720 Q 400 700, 450 750 L 430 900 Q 350 920, 320 850 Z" fill="#2d3436"/>
+  </g>
+
+  <!-- Luz puntual lateral (acento cálido) -->
+  <circle cx="720" cy="200" r="200" fill="#ff9f43" opacity="0.05" filter="url(#light-glow)"/>
+  
+  <!-- Sombras profundas (Viñeteado) -->
+  <rect width="720" height="1280" fill="url(#bg-grad)" opacity="0.6"/>
+</svg>

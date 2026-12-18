@@ -1,0 +1,51 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="lamp-glow" cx="50%" cy="20%" r="40%">
+      <stop offset="0%" stop-color="#fff5e6" stop-opacity="0.8"/>
+      <stop offset="50%" stop-color="#ffcc80" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#0a0a12" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wall-gradient" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a1c24"/>
+      <stop offset="100%" stop-color="#050508"/>
+    </linearGradient>
+    <filter id="blur-fog">
+      <feGaussianBlur stdDeviation="15"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo: Techo y paredes -->
+  <rect width="720" height="1280" fill="url(#wall-gradient)"/>
+  
+  <!-- Niebla ambiental -->
+  <rect width="720" height="1280" fill="#2c3e50" opacity="0.15" filter="url(#blur-fog)"/>
+
+  <!-- Sombra tenue en esquina -->
+  <path d="M0,0 L300,0 L0,400 Z" fill="#000" opacity="0.6" filter="url(#blur-fog)"/>
+
+  <!-- Cable de la lámpara -->
+  <line x1="360" y1="0" x2="360" y2="250" stroke="#111" stroke-width="4"/>
+
+  <!-- Lámpara (Cuerpo) -->
+  <circle cx="360" cy="280" r="30" fill="#1a1a1a" stroke="#000" stroke-width="2"/>
+  <rect x="345" y="250" width="30" height="30" fill="#1a1a1a"/>
+
+  <!-- Luz de la lámpara -->
+  <circle cx="360" cy="280" r="250" fill="url(#lamp-glow)"/>
+
+  <!-- Detalles de textura en techo (ruido sutil) -->
+  <g opacity="0.05">
+    <rect width="720" height="1280" fill="url(#noise-pattern)"/>
+  </g>
+
+  <!-- Sombra proyectada en el suelo (fuera de foco) -->
+  <ellipse cx="360" cy="1100" rx="150" ry="40" fill="#000" opacity="0.3" filter="url(#blur-fog)"/>
+  
+  <!-- Definición de textura -->
+  <defs>
+    <pattern id="noise-pattern" width="20" height="20" patternUnits="userSpaceOnUse">
+      <rect width="20" height="20" fill="transparent"/>
+      <circle cx="10" cy="10" r="0.5" fill="#fff"/>
+    </pattern>
+  </defs>
+</svg>

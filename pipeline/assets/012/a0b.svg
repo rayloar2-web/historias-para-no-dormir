@@ -1,0 +1,54 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="grad-foco" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2a3f5f" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#05080a" stop-opacity="1"/>
+    </radialGradient>
+    <filter id="blur-niebla">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+    <filter id="glow-celular">
+      <feGaussianBlur stdDeviation="5" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <linearGradient id="grad-mesada" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a1c20"/>
+      <stop offset="100%" stop-color="#0a0a0c"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Fondo: Oscuridad profunda -->
+  <rect width="100%" height="100%" fill="url(#grad-foco)"/>
+
+  <!-- Capa: Niebla atmosférica -->
+  <rect width="720" height="1280" fill="#1e2a38" opacity="0.15" filter="url(#blur-niebla)"/>
+
+  <!-- Capa: Mesada de cocina (Primer plano) -->
+  <path d="M0 900 L720 850 L720 1280 L0 1280 Z" fill="url(#grad-mesada)"/>
+  
+  <!-- Sombra proyectada por el celular -->
+  <ellipse cx="360" cy="950" rx="100" ry="30" fill="#000" opacity="0.4" filter="url(#blur-niebla)"/>
+
+  <!-- Celular (Cuerpo) -->
+  <rect x="280" y="820" width="160" height="320" rx="15" fill="#0f0f12" stroke="#2a2a30" stroke-width="2"/>
+  
+  <!-- Pantalla del celular (Foco de luz) -->
+  <rect x="295" y="835" width="130" height="290" rx="8" fill="#0a1520" filter="url(#glow-celular)"/>
+  
+  <!-- Miniatura en pantalla (Analog horror) -->
+  <rect x="310" y="850" width="100" height="100" fill="#2c3e50"/>
+  <circle cx="360" cy="900" r="20" fill="#5d6d7e" opacity="0.6"/>
+  <path d="M330 920 L390 920 M330 935 L370 935" stroke="#7f8c8d" stroke-width="2"/>
+  
+  <!-- Reflejo de luz azul sobre la mesada -->
+  <path d="M295 1125 L425 1125 L450 1280 L270 1280 Z" fill="#1a3a5a" opacity="0.3" filter="url(#blur-niebla)"/>
+
+  <!-- Detalles de textura: Arañazos en la mesada -->
+  <path d="M50 950 L200 980 M600 920 L700 960" stroke="#333" stroke-width="1" opacity="0.5"/>
+
+  <!-- Acento cálido puntual: Pequeño LED de estado -->
+  <circle cx="360" cy="840" r="3" fill="#ff4d4d"/>
+</svg>

@@ -54,6 +54,7 @@ if KDIR and os.path.exists(os.path.join(KDIR, "k.onnx")):
 if not KOKORO and not STORY.get("allow_espeak"):
     sys.exit("Voz Kokoro no instalada: correr pipeline/setup.sh (no se publica con la voz robotica).")
 
+VIDIQ = STORY.get("engine") == "vidiq"
 PIPER = STORY.get("engine") == "piper"
 _PCACHE = {}
 def piper_batch(texts):
@@ -87,12 +88,19 @@ if PIPER:
     piper_batch(_all)
 durs, wtimes = [], []
 for i, t in enumerate(LINES):
-    d = synth(t, f"l{i}.wav"); durs.append(d)
     words = t.split()
-    ends = []
-    for k in range(len(words)):
-        ends.append(synth(" ".join(words[:k + 1]), "p.wav"))
-    ends = [e * d / ends[-1] for e in ends]
+    if VIDIQ:
+        src = os.path.join(REPO, STORY["voice_dir"], "l%d.mp3" % i)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-af", "atempo=%s,silenceremove=start_periods=1:start_threshold=-50dB:stop_periods=1:stop_threshold=-50dB:stop_silence=0.05" % STORY.get("voice_tempo", 0.9), "-ar", "24000", "-ac", "1", f"l{i}.wav"], check=True)
+        with wave.open(f"l{i}.wav") as _w: d = _w.getnframes() / _w.getframerate()
+        durs.append(d)
+        cum = np.cumsum([len(w) + 1 for w in words]); ends = list(d * cum / cum[-1])
+    else:
+        d = synth(t, f"l{i}.wav"); durs.append(d)
+        ends = []
+        for k in range(len(words)):
+            ends.append(synth(" ".join(words[:k + 1]), "p.wav"))
+        ends = [e * d / ends[-1] for e in ends]
     starts_w = [0.0] + ends[:-1]
     wtimes.append(list(zip(words, starts_w, ends)))
 starts, t = [], LEAD

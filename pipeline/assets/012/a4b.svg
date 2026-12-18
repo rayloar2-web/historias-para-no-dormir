@@ -1,0 +1,40 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="lamp-glow" cx="50%" cy="20%" r="50%">
+      <stop offset="0%" stop-color="#fff" stop-opacity="0.05" />
+      <stop offset="100%" stop-color="#000" stop-opacity="0" />
+    </radialGradient>
+    <filter id="blur-fog">
+      <feGaussianBlur stdDeviation="15" />
+    </filter>
+    <linearGradient id="corner-shadow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a0a0c" />
+      <stop offset="100%" stop-color="transparent" />
+    </linearGradient>
+  </defs>
+
+  <!-- Fondo: Techo -->
+  <rect width="720" height="1280" fill="#1a1c20" />
+  <rect width="720" height="1280" fill="url(#lamp-glow)" />
+
+  <!-- Mancha de humedad (Capas de ruido y degradado) -->
+  <path d="M200,300 Q350,250 500,350 T400,550 Q200,500 200,300" fill="#2d3436" opacity="0.6" filter="url(#blur-fog)" />
+  <path d="M250,350 Q350,300 450,400 T350,500 Q250,450 250,350" fill="#1e272e" opacity="0.8" />
+
+  <!-- Lampara apagada (Primer plano) -->
+  <g id="lamp-fixture">
+    <circle cx="360" cy="180" r="60" fill="#0f0f12" stroke="#000" stroke-width="5" />
+    <rect x="355" y="0" width="10" height="180" fill="#0f0f12" />
+    <!-- Acento calido puntual (filamento frio/apagado) -->
+    <circle cx="360" cy="180" r="5" fill="#3d3d3d" />
+  </g>
+
+  <!-- Sombras profundas en los bordes -->
+  <rect width="720" height="100" fill="url(#corner-shadow)" />
+  <rect x="0" y="1180" width="720" height="100" fill="url(#corner-shadow)" transform="rotate(180 360 1230)" />
+  <rect width="100" height="1280" fill="url(#corner-shadow)" transform="rotate(90 50 640)" />
+  <rect x="620" width="100" height="1280" fill="url(#corner-shadow)" transform="rotate(270 670 640)" />
+
+  <!-- Niebla Atmosferica -->
+  <rect width="720" height="1280" fill="url(#lamp-glow)" opacity="0.3" filter="url(#blur-fog)" />
+</svg>

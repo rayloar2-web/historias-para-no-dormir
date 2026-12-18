@@ -1,0 +1,54 @@
+{
+ "title": "Si a las 4:13 tu celular te muestra una foto tuya durmiendo, NO la abras | Historia de terror #shorts",
+ "hook": [
+  "NO",
+  "ABRAS"
+ ],
+ "style": "clean",
+ "pad": 0.35,
+ "lines": [
+  "Si a las 4:13 tu celular te muestra una foto tuya durmiendo, no la abras.",
+  "Me pasó la semana pasada. Estaba en la cocina, tomando agua.",
+  "El celular vibró. Una foto nueva en la galería.",
+  "Era yo, dormida en mi cama. Tomada desde el techo.",
+  "Regla uno. No mires el techo.",
+  "Yo miré. No había nada. Pero la foto cambió.",
+  "Ahora se me veía de pie, en la cocina, con el vaso en la mano.",
+  "Regla dos. No te muevas hasta que aparezca la siguiente foto.",
+  "Aparecieron cinco más. Cada una un poco más cerca de mi espalda.",
+  "Regla tres. Cuando la foto muestre tu cara, ya es tarde.",
+  "La última foto no tenía mi cara. Tenía la de alguien parado detrás.",
+  "Sonriendo. Con mi mismo pijama.",
+  "Si te llega una foto así, ¿la abrirías o apagarías el celular? Dale me gusta y comentame.",
+  "Y recordá la regla:"
+ ],
+ "scenes": [
+  "img_012_a0a+img_012_a0b",
+  "img_012_a1a+img_012_a1b",
+  "img_012_a2a+img_012_a2b",
+  "img_012_a3a+img_012_a3b",
+  "img_012_a4a+img_012_a4b",
+  "img_012_a5a+img_012_a5b",
+  "img_012_a6a+img_012_a6b",
+  "img_012_a7a+img_012_a7b",
+  "img_012_a8a+img_012_a8b",
+  "img_012_a9a+img_012_a9b",
+  "img_012_a10a+img_012_a10b",
+  "img_012_a11a+img_012_a11b",
+  "img_012_a12a+img_012_a12b",
+  "img_012_a13a+img_012_a13b"
+ ],
+ "scare_line": 10,
+ "sfx": {
+  "rain": false,
+  "knock": 9,
+  "subbass": 10
+ },
+ "bed_gain": 0.3,
+ "voice_gain": 1.7,
+ "sub_cy": 915,
+ "engine": "vidiq",
+ "voice_dir": "pipeline/voice/012",
+ "voice_tempo": 0.9,
+ "audio": "soft"
+}
