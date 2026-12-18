@@ -14,8 +14,8 @@ import cairosvg
 MODEL = os.environ.get('GEMINI_SVG_MODEL', 'gemini-3.8-flash')
 c = genai.Client(api_key=os.environ['GEMINI_API_KEY'])
 spec = json.load(open(sys.argv[1])); out = sys.argv[2]; os.makedirs(out, exist_ok=True)
-BASE = ("Escribe un SVG (viewBox 0 0 720 1280, vertical) de una ilustracion de terror cinematografica, estilo ilustracion digital pintada, muy detallada, "
-        "con degradados lineales/radiales, capas (fondo, medio, primer plano), siluetas, luces con feGaussianBlur, niebla, texturas y sombras profundas, composicion con un unico foco claro. "
+BASE = ("Escribe un SVG (viewBox 0 0 720 1280, vertical) de una ilustracion de terror cinematografica de calidad profesional. Objetos y personajes deben ser FACILMENTE RECONOCIBLES con anatomia y formas realistas (cara con ojos, nariz, boca, pelo; manos con dedos; muebles con perspectiva), nada de formas abstractas ni bloques. "
+        "Fondo completo con detalle (azulejos, sombras, pared, piso), profundidad en 3 capas, iluminacion dramatica con degradados radiales y feGaussianBlur, niebla. Un unico foco claro. "
         "Sin texto salvo el que se pida. Solo un SVG valido, sin markdown. IDs unicos. Escena: ")
 def one(item):
     name, desc = item
