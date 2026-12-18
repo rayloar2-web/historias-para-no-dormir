@@ -83,3 +83,8 @@ Título fórmula "Si a las H:MM <situación concreta>, NO <acción>" + serie de 
 ## Análisis 2026-12-17 (Windsor, 9 videos; sin cambios fuertes vs 12-16)
 - 008 1.455 vistas/28 likes/6 subs (ret 32%); 009 1.069 (ret 25%); 006 1.218 (ret 34%). 010 (publicado 2026-12-17 00:00Z) aún sin datos en Windsor; 011 sale 2026-12-18 00:00Z.
 - Pendiente medir si ilustraciones nuevas + voz calmada (011) mejoran retención frente a 25-34%. Pocos datos: sin conclusiones fuertes.
+
+## Análisis 2026-12-18 (datos Windsor, cache ~9 h; 010/011/012 aún sin datos)
+- Sin cambios relevantes: 008 sigue mejor (1.455v, 28 likes, ret 32%); 006 mejor en subs (8). 001 ret 44% y 002 ret 51% (más cortos) vs 009 25% (largo).
+- Aún no se puede medir el efecto de ilustraciones + voz Francisco (010-012). Esperar 24-48 h tras publicar.
+- Cambio para 013: escenas con 3 tomas/línea y personajes reconocibles (gen_svg con gemini-3.8/3.6-flash; ojo cuota diaria).
