@@ -15,3 +15,5 @@
 | 009 | Geriátrico y hotel (serie 62 s, Flat Glow sin grano) | hook NO CUENTES | SUBIDO por Windsor (privado, publica 2026-12-15 00:00Z = 21:00 ARG), id JEWuG7SJC2w; Gemini 7/10 (fallo menor: plano estático ~0:38 en la tele). Pendiente: subir calidad hasta 9+ en 010 |
 | 010 | Ratón Pérez + muñeco (serie 61,6 s, ilustraciones generadas, sin filtro) | hook NO AGARRES | SUBIDO por Windsor (privado, publica 2026-12-17 00:00Z = 21:00 ARG), id TWwrPRUWivs; Gemini 9.5/9/9 (3.5-flash-lite; con 3.5-flash daba 6-7.8 con escenas vectoriales) |
 | 011 | Cámara del pasillo (65 s, ilustraciones, voz calmada 0.92) | hook NO SUBAS | SUBIDO por Windsor (privado, publica 2026-12-18 00:00Z = 21:00 ARG), id TGorTHUSa8E; Gemini 9/10 (3.1-flash-lite; 8 con 3.5-flash-lite) |
+
+- 012 (foto celular, voz Francisco): video listo, Gemini 9.5; NO subido aun: Windsor 1 upload/dia (011 subido 2026-12-17). Subir tras 08:00Z 2026-12-18 con publish_at 2026-12-19T00:00Z (recordatorio programado).
