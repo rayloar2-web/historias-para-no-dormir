@@ -54,7 +54,23 @@ if KDIR and os.path.exists(os.path.join(KDIR, "k.onnx")):
 if not KOKORO and not STORY.get("allow_espeak"):
     sys.exit("Voz Kokoro no instalada: correr pipeline/setup.sh (no se publica con la voz robotica).")
 
+PIPER = STORY.get("engine") == "piper"
+_PCACHE = {}
+def piper_batch(texts):
+    import json as _j
+    mdl = os.path.join(CACHE, "piper", STORY.get("piper_model", "es_MX-claude-high") + ".onnx")
+    items = []
+    for i, t in enumerate(dict.fromkeys(texts)):
+        pth = os.path.abspath("pp_%d.wav" % i); items.append([t, pth]); _PCACHE[t] = pth
+    _j.dump(items, open("pp_batch.json", "w"))
+    env = dict(os.environ, PYTHONPATH=os.path.join(CACHE, "piperlib"))
+    subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "tts_piper_batch.py"), mdl, "pp_batch.json", str(STORY.get("length_scale", 1.25))], check=True, env=env)
 def synth(text, path):
+    if PIPER:
+        import shutil
+        shutil.copy(_PCACHE[text], path)
+        with wave.open(path) as w:
+            return w.getnframes() / w.getframerate()
     if KOKORO:
         s, sr_ = KOKORO.create(text, voice=KVOICE, speed=VSPEED, lang="es")
         sf.write(path, s, sr_, subtype="PCM_16")
@@ -64,6 +80,11 @@ def synth(text, path):
         return w.getnframes() / w.getframerate()
 
 # --- voice + exact-ish word timings (prefix synthesis) ---
+if PIPER:
+    _all = []
+    for t in LINES:
+        ws = t.split(); _all.append(t); _all += [" ".join(ws[:k + 1]) for k in range(len(ws))]
+    piper_batch(_all)
 durs, wtimes = [], []
 for i, t in enumerate(LINES):
     d = synth(t, f"l{i}.wav"); durs.append(d)
