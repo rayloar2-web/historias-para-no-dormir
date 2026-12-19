@@ -91,3 +91,6 @@ Título fórmula "Si a las H:MM <situación concreta>, NO <acción>" + serie de 
 
 ## Hito 2026-12-19: 010 llegó a 1.000 vistas
 - 010 (ilustraciones SVG Gemini + voz Kokoro, 'plata abajo de la almohada', NO LA AGARRES) alcanzó 1.190 vistas en ~1,5 días, ritmo similar a 006/008 (mejores). Tema cotidiano (objeto en tu cama) + regla clara parece atraer. Retención aún sin datos.
+
+## Hito 2026-12-19: 011 llegó a 1.000 vistas
+- 011 (cámara del pasillo, NO SUBAS, ilustraciones Gemini) 1.021 vistas en ~1,8 días; 010 y 011 (estilo ilustrado) superan 1.000 más rápido que 009. Tema: dispositivo cotidiano que muestra algo imposible. Retención aún sin datos.

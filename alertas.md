@@ -8,3 +8,4 @@
 - 008 "Te despertás en el pasillo / NO VUELVAS" (Flat Glow): 1.000 vistas AVISADO 2026-12-15 (1.222 vistas, 25 likes, 5 subs, ret 33%). Total subs ~21. Próximos hitos: 5.000 vistas, 100 subs.
 - 009 "13 abuelos en 12 camas" (NO CUENTES): 1.000 vistas AVISADO 2026-12-16 (1.022 vistas, 15 likes, 5 subs, ret 25%). Total subs ~27. Próximos hitos: 5.000 vistas, 100 subs.
 - 010 "Plata abajo de la almohada" (NO LA AGARRES, primer video con ilustraciones Gemini): 1.000 vistas AVISADO 2026-12-19 (1.190 vistas, 21 likes, 2 subs en ~1,5 dias). Total subs ~28. Próximos hitos: 5.000 vistas, 100 subs.
+- 011 "Cámara del pasillo" (NO SUBAS): 1.000 vistas AVISADO 2026-12-19 (1.021 vistas, 14 likes, 2 subs en ~1,8 dias). Ilustraciones Gemini + voz Kokoro. Total subs ~30. Próximos hitos: 5.000 vistas, 100 subs.
