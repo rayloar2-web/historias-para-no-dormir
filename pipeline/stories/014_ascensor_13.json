@@ -1,0 +1,54 @@
+{
+ "title": "Si a las 3:33 el ascensor para en un piso que no existe, NO bajes | Historia de terror #shorts",
+ "hook": [
+  "NO",
+  "BAJES"
+ ],
+ "style": "clean",
+ "pad": 0.35,
+ "lines": [
+  "Si a las 3:33 el ascensor para en un piso que no existe, no bajes.",
+  "Vivo en el piso doce. Anoche volvía tarde del trabajo.",
+  "Apreté el seis, pero el ascensor subió. Y subió. Y se detuvo.",
+  "El panel marcaba trece. Mi edificio no tiene piso trece.",
+  "Regla uno. No mires hacia afuera cuando se abran las puertas.",
+  "Se abrieron despacio. Había un pasillo larguísimo, con luces que parpadeaban.",
+  "Regla dos. Si alguien te llama por tu nombre, no respondas.",
+  "Una voz de mujer dijo mi nombre. Era la voz de mi mamá.",
+  "Regla tres. Aprieta planta baja hasta que se cierren las puertas.",
+  "Lo apreté diez veces. Las puertas no se movían. Algo se acercaba.",
+  "Se cerraron justo cuando una mano pálida tocó el borde.",
+  "Llegué a mi casa. Desde el pasillo, la voz de mamá volvió a llamarme. Ella murió hace tres años.",
+  "Si el ascensor para en un piso que no existe, ¿bajarías o te quedarías adentro? Dale me gusta y comentame.",
+  "Y recordá la regla:"
+ ],
+ "scenes": [
+  "img_014_a0a+img_014_a0b+img_014_a0c",
+  "img_014_a1a+img_014_a1b+img_014_a1c",
+  "img_014_a2a+img_014_a2b+img_014_a2c",
+  "img_014_a3a+img_014_a3b+img_014_a3c",
+  "img_014_a4a+img_014_a4b+img_014_a4c",
+  "img_014_a5a+img_014_a5b+img_014_a5c",
+  "img_014_a6a+img_014_a6b+img_014_a6c",
+  "img_014_a7a+img_014_a7b+img_014_a7c",
+  "img_014_a8a+img_014_a8b+img_014_a8c",
+  "img_014_a9a+img_014_a9b+img_014_a9c",
+  "img_014_a10a+img_014_a10b+img_014_a10c",
+  "img_014_a11a+img_014_a11b+img_014_a11c",
+  "img_014_a12a+img_014_a12b+img_014_a12c",
+  "img_014_a13a+img_014_a13b+img_014_a13c"
+ ],
+ "scare_line": 10,
+ "sfx": {
+  "rain": false,
+  "knock": 9,
+  "subbass": 10
+ },
+ "bed_gain": 0.3,
+ "voice_gain": 1.7,
+ "sub_cy": 915,
+ "engine": "vidiq",
+ "voice_dir": "pipeline/voice/014",
+ "voice_tempo": 0.9,
+ "audio": "soft"
+}
