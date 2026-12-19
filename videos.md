@@ -17,4 +17,4 @@
 | 011 | Cámara del pasillo (65 s, ilustraciones, voz calmada 0.92) | hook NO SUBAS | SUBIDO por Windsor (privado, publica 2026-12-18 00:00Z = 21:00 ARG), id TGorTHUSa8E; Gemini 9/10 (3.1-flash-lite; 8 con 3.5-flash-lite) |
 
 | 012 | Foto del celular (65 s, voz Francisco, ilustraciones) | NO ABRAS | SUBIDO por Windsor privado, publica 2026-12-19 00:00Z (21:00 ARG), id aTy8IrVYAyo; Gemini 9.5 (3.5-flash-lite) |
-| 013 | Reflejo en el espejo (73 s, voz Francisco, 42 escenas) | NO SONRÍAS | SUBIDO por Windsor privado, publica 2026-12-20 00:00Z (21:00 ARG Dec 19); Gemini 9 (3.1-flash-lite) / 8 (3.5-flash-lite) |
+| 013 | Reflejo en el espejo (73 s, voz Francisco, 42 escenas) | NO SONRÍAS | SUBIDO por Windsor privado, publica 2026-12-20 00:00Z (21:00 ARG Dec 19), id oJCB1nzWSV0; Gemini 9 (3.1-flash-lite) / 8 (3.5-flash-lite) |
