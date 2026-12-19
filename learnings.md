@@ -88,3 +88,6 @@ Título fórmula "Si a las H:MM <situación concreta>, NO <acción>" + serie de 
 - Sin cambios relevantes: 008 sigue mejor (1.455v, 28 likes, ret 32%); 006 mejor en subs (8). 001 ret 44% y 002 ret 51% (más cortos) vs 009 25% (largo).
 - Aún no se puede medir el efecto de ilustraciones + voz Francisco (010-012). Esperar 24-48 h tras publicar.
 - Cambio para 013: escenas con 3 tomas/línea y personajes reconocibles (gen_svg con gemini-3.8/3.6-flash; ojo cuota diaria).
+
+## Hito 2026-12-19: 010 llegó a 1.000 vistas
+- 010 (ilustraciones SVG Gemini + voz Kokoro, 'plata abajo de la almohada', NO LA AGARRES) alcanzó 1.190 vistas en ~1,5 días, ritmo similar a 006/008 (mejores). Tema cotidiano (objeto en tu cama) + regla clara parece atraer. Retención aún sin datos.
