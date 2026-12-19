@@ -94,3 +94,9 @@ Título fórmula "Si a las H:MM <situación concreta>, NO <acción>" + serie de 
 
 ## Hito 2026-12-19: 011 llegó a 1.000 vistas
 - 011 (cámara del pasillo, NO SUBAS, ilustraciones Gemini) 1.021 vistas en ~1,8 días; 010 y 011 (estilo ilustrado) superan 1.000 más rápido que 009. Tema: dispositivo cotidiano que muestra algo imposible. Retención aún sin datos.
+
+## Análisis 2026-12-19 (primeros datos de 010/011)
+- 010 "plata abajo de la almohada" (ilustraciones Gemini, Kokoro): 1.254 vistas, 22 likes (1,8%), 2 subs, **retención 50,4%** (438 min vistos): la mejor de los videos largos (001 44%, 002 51% son más cortos).
+- 011 "cámara del pasillo" (ilustraciones, voz Kokoro 0,92): 1.021 vistas, 14 likes, 2 subs, retención 33,7%.
+- Lectura: el estilo ilustrado funciona (010 duplica la retención de 009=25%); 011 cayó, posible mayor lentitud/escenas menos claras. Tema "objeto cotidiano + regla" sigue atrayendo.
+- Pendiente medir 012 (voz Francisco) y 013 (3 tomas/línea, personajes reconocibles). Likes aún < 3%: reforzar el pedido de "dale me gusta".
