@@ -1,0 +1,376 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="720" height="1280">
+  <defs>
+    <!-- Analog horror noise filter -->
+    <filter id="analog-grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4" result="noise" />
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.08 0" in="noise" result="coloredNoise" />
+      <feComposite operator="in" in2="SourceGraphic" />
+    </filter>
+
+    <!-- Volumetric and atmospheric blurs -->
+    <filter id="fog-blur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="28" />
+    </filter>
+    <filter id="light-bloom" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="16" result="blur1" />
+      <feGaussianBlur stdDeviation="40" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="door-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" />
+    </filter>
+
+    <!-- Scanline pattern -->
+    <pattern id="scanlines" width="100" height="6" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="100" y2="0" stroke="#000000" stroke-width="1.8" opacity="0.35" />
+    </pattern>
+
+    <!-- Wallpaper pattern -->
+    <pattern id="wallpaper-stripes" width="24" height="24" patternUnits="userSpaceOnUse">
+      <rect width="24" height="24" fill="#0d181a" />
+      <line x1="0" y1="0" x2="0" y2="24" stroke="#091113" stroke-width="2" />
+      <line x1="12" y1="0" x2="12" y2="24" stroke="#122022" stroke-width="1" opacity="0.4" />
+      <circle cx="12" cy="12" r="1.5" fill="#060c0d" opacity="0.6" />
+    </pattern>
+
+    <!-- Gradients -->
+    <!-- Primary harsh bathroom light -->
+    <linearGradient id="blinding-light" x1="0%" y1="0%" x2="100%" y2="80%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="15%" stop-color="#ebfffa" />
+      <stop offset="50%" stop-color="#9bf2dc" stop-opacity="0.85" />
+      <stop offset="85%" stop-color="#2a6660" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#051317" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Light spill on floor -->
+    <radialGradient id="floor-spill" cx="80%" cy="50%" r="75%">
+      <stop offset="0%" stop-color="#c8fff0" stop-opacity="0.9" />
+      <stop offset="25%" stop-color="#4aa496" stop-opacity="0.6" />
+      <stop offset="65%" stop-color="#113032" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#040b0e" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Vignette / Hallway Darkness -->
+    <radialGradient id="hallway-vignette" cx="45%" cy="50%" r="60%">
+      <stop offset="40%" stop-color="#000000" stop-opacity="0" />
+      <stop offset="80%" stop-color="#03080c" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#010305" stop-opacity="0.98" />
+    </radialGradient>
+
+    <!-- Skin Rim Lighting -->
+    <linearGradient id="skin-rim" x1="100%" y1="50%" x2="0%" y2="50%">
+      <stop offset="0%" stop-color="#f5fffa" />
+      <stop offset="25%" stop-color="#7fe0cc" />
+      <stop offset="60%" stop-color="#344848" />
+      <stop offset="100%" stop-color="#11181f" />
+    </linearGradient>
+
+    <!-- Floorboards gradient -->
+    <linearGradient id="plank-grad" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#0a1214" />
+      <stop offset="50%" stop-color="#060c0e" />
+      <stop offset="100%" stop-color="#020506" />
+    </linearGradient>
+  </defs>
+
+  <!-- ================= LAYER 1: BACKGROUND (Dark Hallway Perspective & Architecture) ================= -->
+  <!-- Base darkness -->
+  <rect width="720" height="1280" fill="#03070a" />
+
+  <!-- Hallway Far Wall (End of Corridor) -->
+  <path d="M 220 280 L 460 280 L 460 760 L 220 760 Z" fill="#071014" />
+  <!-- Far door at the end of hallway (exit/neighbor) -->
+  <rect x="290" y="380" width="105" height="375" fill="#04080b" stroke="#091418" stroke-width="2" />
+  <rect x="302" y="395" width="38" height="150" fill="#030608" stroke="#060d10" stroke-width="1.5" />
+  <rect x="347" y="395" width="38" height="150" fill="#030608" stroke="#060d10" stroke-width="1.5" />
+  <rect x="302" y="565" width="38" height="165" fill="#030608" stroke="#060d10" stroke-width="1.5" />
+  <rect x="347" y="565" width="38" height="165" fill="#030608" stroke="#060d10" stroke-width="1.5" />
+  <circle cx="300" cy="565" r="3" fill="#1b2e33" />
+  <circle cx="342" cy="450" r="2.5" fill="#152528" /><!-- peephole -->
+
+  <!-- Left Wall in Perspective -->
+  <path d="M 0 0 L 220 280 L 220 760 L 0 1080 Z" fill="url(#wallpaper-stripes)" />
+  <path d="M 0 0 L 220 280 L 220 760 L 0 1080 Z" fill="#081419" opacity="0.65" />
+  <!-- Left Wall Moldings & Baseboard -->
+  <path d="M 0 1080 L 220 760 L 220 780 L 0 1105 Z" fill="#0c181b" />
+  <path d="M 0 1075 L 220 758 L 220 761 L 0 1079 Z" fill="#162c30" opacity="0.4" />
+  <!-- Left Hallway Hanging Picture Frames (Slanted/Sinister) -->
+  <polygon points="50,420 120,450 118,570 48,530" fill="#040809" stroke="#0e1d21" stroke-width="2" />
+  <polygon points="145,465 190,480 188,555 143,535" fill="#030708" stroke="#0a1619" stroke-width="1.5" />
+
+  <!-- Ceiling with gloom -->
+  <polygon points="0,0 720,0 460,280 220,280" fill="#04090c" />
+  <line x1="220" y1="280" x2="0" y2="0" stroke="#09161a" stroke-width="2" />
+  <line x1="460" y1="280" x2="720" y2="0" stroke="#0a171c" stroke-width="2" />
+  <!-- Hallway Ceiling light fixture (burnt out / dead) -->
+  <ellipse cx="340" cy="275" rx="14" ry="4" fill="#0c181c" />
+  <path d="M 334 277 C 334 290 346 290 346 277 Z" fill="#132326" stroke="#081013" stroke-width="1" />
+
+  <!-- Hallway Floor (Perspective Planks) -->
+  <polygon points="0,1080 220,760 460,760 720,1020 720,1280 0,1280" fill="url(#plank-grad)" />
+  <!-- Individual Floorboard seams radiating from vanishing point (340, 480) -->
+  <path d="M 220 760 L 0 1160 M 260 760 L 60 1280 M 300 760 L 190 1280 M 340 760 L 320 1280 M 380 760 L 460 1280 M 420 760 L 610 1280 M 460 760 L 720 1140" stroke="#050a0d" stroke-width="2" opacity="0.8" />
+
+  <!-- Right Wall in Perspective -->
+  <polygon points="720,0 460,280 460,760 720,1020" fill="#081116" />
+  <polygon points="720,0 460,280 460,760 720,1020" fill="url(#wallpaper-stripes)" opacity="0.5" />
+  <!-- Baseboard right wall -->
+  <polygon points="460,760 720,1020 720,1045 460,780" fill="#0b171c" />
+
+  <!-- ================= LAYER 2: THE CRACKED BATHROOM DOOR & BLINDING HORROR LIGHT ================= -->
+  <!-- Bathroom Doorway Frame on the Right Wall -->
+  <!-- Outer Architrave -->
+  <polygon points="505,340 685,465 675,1160 495,840" fill="#0a171a" stroke="#030607" stroke-width="2" />
+  <!-- Door Jamb (Inner Frame, Angled) -->
+  <polygon points="518,370 545,390 535,885 508,855" fill="#050d0f" />
+
+  <!-- Bathroom Interior Glimpse through Crack (WALL OF TILES) -->
+  <!-- Exposed interior triangle/sliver -->
+  <polygon points="545,390 585,420 568,930 535,885" fill="#eafcf7" />
+  <!-- Distorted Greenish Bathroom Tiles inside the sliver -->
+  <g opacity="0.6">
+    <line x1="544" y1="430" x2="583" y2="455" stroke="#3fa994" stroke-width="1.5" />
+    <line x1="542" y1="480" x2="580" y2="505" stroke="#3fa994" stroke-width="1.5" />
+    <line x1="540" y1="540" x2="577" y2="565" stroke="#3fa994" stroke-width="1.5" />
+    <line x1="538" y1="610" x2="574" y2="635" stroke="#3fa994" stroke-width="1.5" />
+    <line x1="536" y1="690" x2="572" y2="715" stroke="#3fa994" stroke-width="1.5" />
+    <line x1="534" y1="780" x2="570" y2="805" stroke="#3fa994" stroke-width="1.5" />
+    <!-- Vertical tile lines -->
+    <line x1="560" y1="400" x2="550" y2="905" stroke="#3fa994" stroke-width="1.5" />
+  </g>
+
+  <!-- OMINOUS INSIDE OCCURRENCE (Silhouetted entity fingers curling from inside door gap) -->
+  <!-- Horrifying elongated pale/shadowy fingers gripping the door edge from inside -->
+  <g filter="url(#light-bloom)">
+    <!-- Creepy hand gripping inner edge -->
+    <path d="M 537 575 C 532 575, 526 578, 523 582 C 522 584, 524 587, 528 586 C 533 584, 536 582, 540 581 Z" fill="#081816" />
+    <path d="M 536 590 C 528 591, 521 595, 517 600 C 516 602, 518 605, 522 604 C 528 601, 533 598, 538 597 Z" fill="#081816" />
+    <path d="M 535 608 C 527 610, 519 614, 516 620 C 515 622, 517 625, 521 623 C 527 620, 532 617, 537 615 Z" fill="#081816" />
+    <path d="M 534 626 C 528 628, 522 633, 519 638 C 518 640, 521 642, 524 640 C 528 637, 532 634, 536 632 Z" fill="#081816" />
+  </g>
+
+  <!-- THE DOOR (Heavy wooden painted door being slammed shut towards left) -->
+  <!-- Perspective door slab swing angled inward -->
+  <polygon points="545,390 660,460 640,1110 535,885" fill="#152427" stroke="#0a1214" stroke-width="2" />
+  <!-- Door Panels detailing -->
+  <polygon points="560,425 640,475 635,620 557,555" fill="#0d1b1d" stroke="#1d3437" stroke-width="1.5" />
+  <polygon points="555,580 633,640 626,800 550,730" fill="#0d1b1d" stroke="#1d3437" stroke-width="1.5" />
+  <polygon points="548,755 623,825 615,1030 542,910" fill="#0d1b1d" stroke="#1d3437" stroke-width="1.5" />
+  <!-- Door handle / lock hardware (brass catching high contrast light) -->
+  <rect x="548" y="700" width="8" height="34" rx="2" fill="#5c6e68" stroke="#102020" stroke-width="1" />
+  <circle cx="552" cy="710" r="5" fill="#9de6d4" />
+  <line x1="552" y1="710" x2="543" y2="714" stroke="#e0fff7" stroke-width="3" stroke-linecap="round" />
+
+  <!-- INTENSE LIGHT VOLUME / BEAM ERUPTION (Single clear dramatic focus) -->
+  <!-- Core Volumetric polygon blasting into hallway -->
+  <polygon points="542,390 535,885 80,1280 0,1180 0,680" fill="url(#blinding-light)" opacity="0.85" style="mix-blend-mode: screen;" />
+  <polygon points="542,420 536,860 140,1280 20,1280" fill="url(#blinding-light)" opacity="0.6" filter="url(#light-bloom)" style="mix-blend-mode: screen;" />
+
+  <!-- Blinding slit emission line -->
+  <line x1="545" y1="390" x2="535" y2="885" stroke="#ffffff" stroke-width="8" filter="url(#door-glow)" />
+  <line x1="545" y1="390" x2="535" y2="885" stroke="#ecfff9" stroke-width="3" />
+
+  <!-- Floor reflection of the harsh beam -->
+  <polygon points="535,885 640,1110 320,1280 40,1280" fill="url(#floor-spill)" style="mix-blend-mode: screen;" />
+
+  <!-- Fog and vapor creeping along floor from under the door -->
+  <g filter="url(#fog-blur)" opacity="0.45">
+    <ellipse cx="440" cy="980" rx="160" ry="45" fill="#6fe0c5" />
+    <ellipse cx="280" cy="1100" rx="220" ry="70" fill="#4fa897" />
+    <ellipse cx="180" cy="1200" rx="190" ry="60" fill="#29695d" />
+  </g>
+
+  <!-- ================= LAYER 3: THE WOMAN (Anatomy, Extreme Emotion, Dynamic Motion) ================= -->
+  <!-- Cast shadow of the woman stretching across the hallway and left wall -->
+  <g opacity="0.85">
+    <!-- Huge distorted dark shadow cast by the bathroom slit light toward bottom-left wall/floor -->
+    <path d="M 440 940 C 350 950 200 980 120 1020 C 60 1050 0 980 0 940 L 0 740 C 20 720 90 730 140 760 C 210 800 320 840 400 870 Z" fill="#020508" />
+  </g>
+
+  <!-- WOMAN'S BODY -->
+  <!-- Left Leg (Trailing leg, driving forward from hallway floor) -->
+  <!-- Thigh / pants -->
+  <path d="M 370 850 L 395 860 L 415 970 L 385 975 Z" fill="#071217" stroke="#12252a" stroke-width="1" />
+  <!-- Calf stretching back, tensed muscles -->
+  <path d="M 415 970 C 425 1010 435 1040 445 1070 L 420 1078 C 405 1040 395 1010 385 975 Z" fill="#050e12" />
+  <!-- Rim highlight along back calf from door light -->
+  <path d="M 415 970 C 425 1010 435 1040 445 1070" stroke="#7be3ce" stroke-width="2.5" fill="none" opacity="0.85" filter="url(#door-glow)" />
+  <!-- Bare Foot / Ball of foot flexed on wooden floor -->
+  <path d="M 445 1070 C 452 1080 460 1095 465 1105 C 455 1110 435 1112 425 1105 C 422 1095 420 1085 420 1078 Z" fill="#141d22" />
+  <path d="M 465 1105 C 468 1108 468 1112 462 1114 C 450 1116 438 1115 425 1105" stroke="#a7f2e1" stroke-width="1.5" fill="none" />
+
+  <!-- Right Leg (Lunging Forward in Panic, knee bent high toward left foreground) -->
+  <!-- Thigh reaching forward -->
+  <path d="M 330 840 C 310 870 280 920 270 960 C 285 970 310 970 335 930 C 355 895 370 860 370 850 Z" fill="#081418" stroke="#13272d" stroke-width="1" />
+  <!-- Calf coming forward down -->
+  <path d="M 270 960 C 265 995 260 1040 250 1090 C 265 1095 280 1092 290 1075 C 300 1035 315 985 335 930 Z" fill="#050e12" />
+  <!-- Right foot planting hard on floor -->
+  <path d="M 250 1090 C 245 1110 235 1125 215 1130 C 210 1125 220 1110 235 1100 C 242 1095 248 1092 250 1090 Z" fill="#0a1518" />
+  <!-- Sharp sole rim specular highlight -->
+  <path d="M 270 960 L 250 1090 C 245 1110 235 1125 215 1130" stroke="#48877b" stroke-width="2" fill="none" opacity="0.6" />
+
+  <!-- Pelvis & Waist (Twisting violently: hips running left, torso twisting right toward door) -->
+  <path d="M 325 780 C 320 810 325 845 330 855 C 355 865 385 865 400 850 C 395 825 390 790 380 775 Z" fill="#0a151a" />
+  <!-- Sweatpants / fabric folds & tension lines -->
+  <path d="M 345 810 C 360 830 375 845 395 855" stroke="#183136" stroke-width="2" fill="none" />
+  <path d="M 330 845 C 345 855 365 862 385 860" stroke="#183136" stroke-width="1.5" fill="none" />
+
+  <!-- Torso & Chest (Stretched in desperate exertion, wearing a dark tank top/shirt) -->
+  <path d="M 340 680 C 330 710 325 750 325 780 C 345 788 375 785 385 775 C 395 745 400 710 405 675 C 385 668 360 668 340 680 Z" fill="#0e1b20" />
+  <!-- Ribcage / back muscular contour under clothing -->
+  <path d="M 385 680 C 395 715 395 745 385 775" stroke="#254247" stroke-width="2" fill="none" />
+  <!-- Rim-lit edge of back torso facing bathroom light -->
+  <path d="M 405 675 C 400 710 395 745 385 775 C 395 825 395 855 398 860" stroke="#c0ffef" stroke-width="3" fill="none" filter="url(#door-glow)" />
+
+  <!-- Left Arm (Pumping forward in sprint/balance towards foreground left) -->
+  <path d="M 345 680 C 325 700 300 730 280 765 C 290 775 305 775 315 755 C 330 730 345 705 355 690 Z" fill="#132025" />
+  <!-- Forearm reaching out towards safety -->
+  <path d="M 280 765 C 260 795 240 830 225 865 C 235 872 248 865 260 845 C 275 815 295 785 315 755 Z" fill="#17262c" />
+  <!-- Left Hand (Tense clawed fingers in kinetic sprint) -->
+  <path d="M 225 865 C 220 875 210 885 200 892 C 196 888 202 880 208 872 C 215 865 220 855 225 850" fill="#1a2b31" stroke="#2c4750" stroke-width="1" />
+  <path d="M 220 870 C 212 882 205 895 198 905 C 195 902 198 895 204 888" stroke="#2c4750" stroke-width="1.2" fill="none" />
+
+  <!-- Neck (Strained, cords showing, turned hard back to look behind in terror) -->
+  <path d="M 370 635 C 375 645 380 660 385 675 C 395 675 405 670 410 660 C 405 645 395 635 385 630 Z" fill="#202e33" />
+  <!-- Sternocleidomastoid muscle tensed -->
+  <path d="M 390 635 C 395 650 400 665 405 675" stroke="#7be3ce" stroke-width="2.5" fill="none" />
+
+  <!-- HEAD AND TERRIFIED FACE (Turned in 3/4 profile looking back at the cracked door) -->
+  <!-- Cranium base / jaw structure -->
+  <path d="M 405 570 C 395 565 375 575 370 595 C 365 615 370 635 385 645 C 405 655 425 648 435 635 C 445 618 440 590 425 575 Z" fill="#182428" />
+
+  <!-- Detailed Face Features (High emotion, realistic horror anatomy) -->
+  <!-- Ear -->
+  <path d="M 390 605 C 387 602 385 605 384 612 C 383 620 387 625 390 624 C 393 622 393 612 390 605 Z" fill="#213035" stroke="#3d5860" stroke-width="1" />
+  <!-- Jawline running down to chin -->
+  <path d="M 392 622 C 402 630 415 638 425 636 C 430 634 432 630 435 622" stroke="#6ce2cb" stroke-width="2" fill="none" />
+  <!-- Open mouth screaming/gasping in primal terror -->
+  <path d="M 425 612 C 428 614 435 615 438 612 C 439 618 436 625 430 626 C 425 626 423 618 425 612 Z" fill="#090d10" stroke="#507c77" stroke-width="1" />
+  <!-- Upper teeth caught in light -->
+  <path d="M 428 613 Q 433 614 436 613" stroke="#e8fff8" stroke-width="1.8" fill="none" />
+  <!-- Lower trembling lip -->
+  <path d="M 427 626 C 431 627 435 625 437 623" stroke="#83ebd4" stroke-width="1.5" fill="none" />
+
+  <!-- Nose (Sharp profile silhouette against the dark hallway) -->
+  <path d="M 432 588 L 442 602 L 434 605" fill="#25373c" stroke="#9ef0dd" stroke-width="2" stroke-linejoin="round" />
+  <circle cx="435" cy="604" r="1.5" fill="#070d0f" /><!-- Nostril -->
+
+  <!-- Eye (Wide open with sheer panic, pupil dilated, sclera vivid white-cyan) -->
+  <!-- Eye socket shadow -->
+  <path d="M 418 585 C 424 582 432 584 435 588 C 432 594 424 596 418 592 Z" fill="#0d181c" />
+  <!-- Eyeball (Sclera) -->
+  <path d="M 422 588 C 426 585 432 586 434 589 C 432 593 426 594 422 591 Z" fill="#d8faf1" />
+  <!-- Iris & Pupil (Dilated in shock, staring directly into the terrifying door crack) -->
+  <ellipse cx="429" cy="589" rx="3.2" ry="3.5" fill="#153634" />
+  <circle cx="430" cy="589" r="2" fill="#020708" />
+  <!-- Specular catchlight reflection in eye -->
+  <circle cx="431" cy="587" r="1" fill="#ffffff" />
+  <!-- Distressed, raised eyebrow -->
+  <path d="M 420 582 C 425 578 434 579 438 584" stroke="#75e2cd" stroke-width="2.5" stroke-linecap="round" fill="none" />
+  <!-- Terror crinkle lines under eye & forehead -->
+  <path d="M 423 595 C 427 597 432 596 435 593" stroke="#2f4f53" stroke-width="1" fill="none" />
+  <path d="M 424 580 C 427 577 433 577 436 579" stroke="#253e41" stroke-width="1" fill="none" />
+
+  <!-- Cheekbone & Temple Rim Highlights -->
+  <path d="M 435 588 C 440 595 440 605 437 614" stroke="#c4ffef" stroke-width="3" fill="none" filter="url(#door-glow)" />
+
+  <!-- Hair (Messy, flying dynamically across face and backwards in running motion) -->
+  <!-- Back mass of hair whipping into corridor air -->
+  <path d="M 375 580 C 350 565 330 575 305 560 C 330 585 345 615 365 630 C 368 615 370 595 375 580 Z" fill="#060c0e" />
+  <path d="M 380 570 C 360 550 335 550 310 540 C 330 565 350 575 370 585 Z" fill="#0a1518" />
+  <!-- Hair crown and strands blowing wildly -->
+  <path d="M 390 565 C 405 550 425 552 435 565 C 430 565 415 562 400 568 Z" fill="#0d181c" />
+  <path d="M 420 560 C 435 540 455 545 470 535 C 455 555 440 565 430 572 Z" fill="#070f12" />
+  <!-- Loose strands catching the searing cyan light -->
+  <path d="M 415 560 C 430 550 450 552 465 545" stroke="#7be3ce" stroke-width="1.8" fill="none" opacity="0.8" />
+  <path d="M 395 568 C 380 550 355 545 330 540" stroke="#36605d" stroke-width="1.5" fill="none" opacity="0.6" />
+  <path d="M 428 575 C 435 568 445 568 455 562" stroke="#c0ffef" stroke-width="1.5" fill="none" />
+
+  <!-- RIGHT ARM & HAND (THE CLIMACTIC INTERACTION: Desperately reaching back, slamming the door shut) -->
+  <!-- Upper Right Arm (Extending violently backward toward the door slab) -->
+  <path d="M 395 675 C 425 670 455 675 485 685 L 480 715 C 450 705 420 700 390 700 Z" fill="#1b2a30" />
+  <!-- Bicep/Tricep contour catching searing beam -->
+  <path d="M 395 675 C 425 670 455 675 485 685" stroke="#abfae7" stroke-width="3" fill="none" filter="url(#door-glow)" />
+
+  <!-- Right Forearm (Reaching to the door surface) -->
+  <path d="M 485 685 C 505 690 525 695 545 700 L 540 725 C 520 720 500 715 480 715 Z" fill="#22363c" />
+  <!-- Forearm extensor tendon tension highlight -->
+  <path d="M 485 685 C 505 690 525 695 545 700" stroke="#cafff2" stroke-width="3.5" fill="none" filter="url(#door-glow)" />
+
+  <!-- RIGHT HAND (Slammed hard against the door wood/edge to force it shut) -->
+  <!-- Palm and Heel of hand pressing against door -->
+  <path d="M 540 690 C 546 688 554 692 557 702 C 555 712 548 722 540 725 Z" fill="#2d454d" stroke="#79ebd3" stroke-width="1.5" />
+  <!-- Thumb bracing hard against the frame/panel -->
+  <path d="M 542 690 C 542 682 540 675 538 670 C 535 672 535 678 537 685 Z" fill="#273d44" stroke="#9ef5e1" stroke-width="1.8" />
+  <!-- Index finger fully extended, pressing door inward -->
+  <path d="M 552 692 C 558 684 564 676 570 670 C 572 673 568 680 562 688 C 558 693 555 695 552 692 Z" fill="#324f57" stroke="#bbfde9" stroke-width="2" />
+  <!-- Middle finger bracing with white knuckle -->
+  <path d="M 556 699 C 564 693 572 686 579 680 C 581 683 576 690 570 696 C 565 701 560 703 556 699 Z" fill="#324f57" stroke="#e0fff7" stroke-width="2.2" />
+  <!-- Ring finger -->
+  <path d="M 555 708 C 563 704 570 698 576 694 C 578 697 574 703 568 708 C 563 711 559 712 555 708 Z" fill="#2d454d" stroke="#a6f5e1" stroke-width="2" />
+  <!-- Little finger (Pinky) spread wide for maximum desperate leverage -->
+  <path d="M 550 717 C 558 716 565 713 571 710 C 572 713 568 718 562 721 C 556 723 552 721 550 717 Z" fill="#273c42" stroke="#80e8d1" stroke-width="1.8" />
+  <!-- Individual fingernails reflecting harsh cyan gleam -->
+  <circle cx="568" cy="672" r="1.2" fill="#ffffff" />
+  <circle cx="577" cy="682" r="1.4" fill="#ffffff" />
+  <circle cx="574" cy="695" r="1.2" fill="#ffffff" />
+
+  <!-- Sweat and panic droplets flying off her brow/neck caught in the beam -->
+  <g fill="#cafff2" opacity="0.9">
+    <circle cx="448" cy="595" r="1.5" />
+    <circle cx="455" cy="610" r="1.2" />
+    <circle cx="442" cy="625" r="1.8" />
+    <circle cx="415" cy="640" r="1.2" />
+    <circle cx="465" cy="650" r="1.5" />
+  </g>
+
+  <!-- ================= LAYER 4: FOREGROUND, ATMOSPHERE & ANALOG HORROR ARTIFACTS ================= -->
+  <!-- Dramatic Shadows cutting across foreground corners (Vignette frame) -->
+  <rect width="720" height="1280" fill="url(#hallway-vignette)" style="mix-blend-mode: multiply;" />
+
+  <!-- Suspended dust motes / spores dancing in the intense light cone -->
+  <g fill="#ffffff" opacity="0.75" filter="url(#door-glow)">
+    <circle cx="490" cy="520" r="2.2" />
+    <circle cx="460" cy="480" r="1.8" />
+    <circle cx="515" cy="610" r="2.5" />
+    <circle cx="480" cy="740" r="1.5" />
+    <circle cx="390" cy="730" r="2" />
+    <circle cx="310" cy="880" r="2.8" />
+    <circle cx="240" cy="950" r="2" />
+    <circle cx="180" cy="1040" r="3" />
+    <circle cx="120" cy="1120" r="2.2" />
+    <circle cx="360" cy="920" r="1.5" />
+    <circle cx="470" cy="830" r="2.4" />
+    <circle cx="530" cy="790" r="1.8" />
+    <circle cx="220" cy="820" r="1.6" />
+    <circle cx="150" cy="910" r="2.5" />
+  </g>
+
+  <!-- Deep Floor Mist Layer in Foreground -->
+  <path d="M 0 1180 Q 200 1140 400 1200 T 720 1170 L 720 1280 L 0 1280 Z" fill="#041214" opacity="0.7" />
+  <path d="M 0 1220 Q 320 1190 520 1230 T 720 1210 L 720 1280 L 0 1280 Z" fill="#02080a" opacity="0.9" />
+
+  <!-- Analog Horror CRT Tracking Lines & Scanlines Layer -->
+  <rect width="720" height="1280" fill="url(#scanlines)" pointer-events="none" />
+
+  <!-- Static noise texture -->
+  <rect width="720" height="1280" filter="url(#analog-grain)" pointer-events="none" opacity="0.6" style="mix-blend-mode: overlay;" />
+
+  <!-- Analog Tape Distortion Glitch Bars (Subtle chromatic aberration / tracking error at top and bottom) -->
+  <g opacity="0.25" style="mix-blend-mode: screen;">
+    <rect x="0" y="42" width="720" height="4" fill="#ff0055" />
+    <rect x="0" y="45" width="720" height="3" fill="#00ffcc" />
+    <rect x="0" y="1210" width="720" height="6" fill="#00ffea" />
+    <rect x="0" y="1214" width="720" height="5" fill="#ff0044" />
+    <rect x="0" y="1225" width="720" height="2" fill="#ffffff" />
+  </g>
+
+  <!-- Final Pitch-Black Cinematic Framing Borders (Letterbox accentuating vertical panic) -->
+  <rect x="0" y="0" width="720" height="16" fill="#000000" />
+  <rect x="0" y="1264" width="720" height="16" fill="#000000" />
+</svg>

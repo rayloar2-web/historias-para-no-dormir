@@ -1,0 +1,445 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="100%" height="100%">
+  <defs>
+    <!-- Filtros de atmósfera y resplandor -->
+    <filter id="f-blur-sm" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" />
+    </filter>
+    <filter id="f-blur-md" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" />
+    </filter>
+    <filter id="f-blur-lg" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="18" />
+    </filter>
+    <filter id="f-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blur1" />
+      <feGaussianBlur in="SourceGraphic" stdDeviation="15" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="f-shatter-glow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="2" result="sharp" />
+      <feGaussianBlur stdDeviation="10" result="wide" />
+      <feColorMatrix type="matrix" values="1 0 0 0 0.5   0 1 0 0 0.8   0 0 1 0 1  0 0 0 2 -0.1" result="bright" />
+      <feMerge>
+        <feMergeNode in="wide" />
+        <feMergeNode in="bright" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- Degradados de Entorno y Fondo -->
+    <linearGradient id="bg-wall-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050a0d" />
+      <stop offset="40%" stop-color="#0a151a" />
+      <stop offset="80%" stop-color="#060c0e" />
+      <stop offset="100%" stop-color="#020405" />
+    </linearGradient>
+
+    <radialGradient id="vignette" cx="50%" cy="50%" r="50%">
+      <stop offset="40%" stop-color="#000000" stop-opacity="0" />
+      <stop offset="80%" stop-color="#020709" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="#010304" stop-opacity="0.95" />
+    </radialGradient>
+
+    <radialGradient id="mirror-spotlight" cx="48%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#1c353d" stop-opacity="0.8" />
+      <stop offset="45%" stop-color="#0d1c22" stop-opacity="0.7" />
+      <stop offset="75%" stop-color="#050a0d" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#020405" stop-opacity="0.98" />
+    </radialGradient>
+
+    <!-- Resplandor del impacto en el cristal -->
+    <radialGradient id="fracture-flash" cx="375" cy="515" r="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#d4f6ff" stop-opacity="1" />
+      <stop offset="15%" stop-color="#79d8f0" stop-opacity="0.8" />
+      <stop offset="45%" stop-color="#216a7d" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#0a1d24" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Degradados del Martillo -->
+    <linearGradient id="steel-head" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9ab3be" />
+      <stop offset="25%" stop-color="#556e79" />
+      <stop offset="50%" stop-color="#233238" />
+      <stop offset="75%" stop-color="#405863" />
+      <stop offset="100%" stop-color="#10181b" />
+    </linearGradient>
+
+    <linearGradient id="steel-highlight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f0fbff" />
+      <stop offset="50%" stop-color="#7ba4b5" />
+      <stop offset="100%" stop-color="#1c272c" />
+    </linearGradient>
+
+    <linearGradient id="handle-wood" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1a110b" />
+      <stop offset="20%" stop-color="#3d2a1d" />
+      <stop offset="45%" stop-color="#5a3d28" />
+      <stop offset="70%" stop-color="#2a1b12" />
+      <stop offset="100%" stop-color="#0d0805" />
+    </linearGradient>
+
+    <linearGradient id="handle-rim" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#528396" stop-opacity="0.8" />
+      <stop offset="30%" stop-color="#1e343d" stop-opacity="0" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.9" />
+    </linearGradient>
+
+    <!-- Degradados del Brazo y Mano (Piel fría, iluminación claustrofóbica) -->
+    <linearGradient id="skin-base" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#73898f" />
+      <stop offset="30%" stop-color="#4a5d63" />
+      <stop offset="65%" stop-color="#283539" />
+      <stop offset="100%" stop-color="#101719" />
+    </linearGradient>
+
+    <linearGradient id="skin-edge" x1="0%" y1="0%" x2="100%" y2="30%">
+      <stop offset="0%" stop-color="#bfe5f0" />
+      <stop offset="20%" stop-color="#5b8694" />
+      <stop offset="60%" stop-color="#273d45" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#0b1012" stop-opacity="0.9" />
+    </linearGradient>
+
+    <!-- Patrón de Azulejos del Fondo Sucio -->
+    <pattern id="tile-pattern" width="80" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 0 0 L 80 0 L 80 48 L 0 48 Z" fill="none" stroke="#04080a" stroke-width="2.5" />
+      <path d="M 0 0 L 80 0" stroke="#0f2026" stroke-width="1" />
+      <path d="M 0 0 L 0 48" stroke="#0f2026" stroke-width="1" />
+      <rect x="2" y="2" width="76" height="44" fill="#081318" fill-opacity="0.4" />
+      <!-- Suciedad / Manchas de azulejo -->
+      <circle cx="20" cy="15" r="8" fill="#030607" fill-opacity="0.5" filter="url(#f-blur-sm)" />
+      <path d="M 60 5 Q 65 20 70 42" stroke="#04080a" stroke-width="3" fill="none" opacity="0.6" />
+    </pattern>
+  </defs>
+
+  <!-- ==================== CAPA 1: FONDO Y ESCENARIO ==================== -->
+  <g id="background-layer">
+    <!-- Pared base con gradiente profundo -->
+    <rect width="720" height="1280" fill="url(#bg-wall-grad)" />
+
+    <!-- Trama de azulejos lúgubres -->
+    <rect width="720" height="1280" fill="url(#tile-pattern)" opacity="0.65" />
+
+    <!-- Humedad, moho y sangre degradada seca -->
+    <path d="M-20,0 Q120,350 70,680 T150,1280 L-20,1280 Z" fill="#020507" opacity="0.8" filter="url(#f-blur-lg)" />
+    <path d="M450,0 Q580,240 510,600 T680,1280 L740,1280 L740,0 Z" fill="#03080a" opacity="0.75" filter="url(#f-blur-lg)" />
+    <path d="M 120 0 C 130 180, 190 260, 180 450 C 170 600, 210 700, 190 850" stroke="#020507" stroke-width="18" fill="none" filter="url(#f-blur-md)" opacity="0.6" />
+
+    <!-- Tubería oxidada izquierda -->
+    <rect x="24" y="0" width="22" height="1280" fill="#070d10" />
+    <rect x="26" y="0" width="6" height="1280" fill="#15242b" opacity="0.5" />
+    <!-- Abrazaderas tubería -->
+    <rect x="20" y="240" width="30" height="14" rx="2" fill="#030608" />
+    <rect x="20" y="780" width="30" height="14" rx="2" fill="#030608" />
+
+    <!-- Luz descendente enfermiza superior izquierda -->
+    <path d="M-50,-50 L350,-50 L180,700 L-50,550 Z" fill="#162e38" opacity="0.12" filter="url(#f-blur-lg)" />
+  </g>
+
+  <!-- ==================== CAPA 2: EL ESPEJO EMBRUJADO ==================== -->
+  <g id="mirror-layer">
+    <!-- Sombra proyectada del espejo -->
+    <rect x="100" y="140" width="520" height="740" rx="14" fill="#000000" filter="url(#f-blur-lg)" opacity="0.9" />
+
+    <!-- Marco de madera decrépita y metal húmedo -->
+    <rect x="108" y="148" width="504" height="724" rx="10" fill="#0a1215" stroke="#040708" stroke-width="4" />
+    <rect x="114" y="154" width="492" height="712" rx="6" fill="#121e24" stroke="#1b2e37" stroke-width="2" />
+    <!-- Remaches oxidados en el marco -->
+    <circle cx="122" cy="162" r="3" fill="#2d454f" />
+    <circle cx="598" cy="162" r="3" fill="#2d454f" />
+    <circle cx="122" cy="858" r="3" fill="#2d454f" />
+    <circle cx="598" cy="858" r="3" fill="#2d454f" />
+
+    <!-- Borde biselado interior -->
+    <rect x="124" y="164" width="472" height="692" fill="#050a0d" />
+
+    <!-- Superficie reflectante del espejo -->
+    <g>
+      <rect x="128" y="168" width="464" height="684" fill="url(#mirror-spotlight)" />
+
+      <!-- Manchas y degradación en el azogue del cristal (moho interno) -->
+      <path d="M128,168 Q250,220 210,380 T128,490 Z" fill="#060c0e" opacity="0.85" filter="url(#f-blur-md)" />
+      <path d="M420,168 Q540,290 592,410 L592,168 Z" fill="#04090b" opacity="0.9" filter="url(#f-blur-md)" />
+      <path d="M128,720 Q240,680 300,852 L128,852 Z" fill="#030708" opacity="0.8" filter="url(#f-blur-md)" />
+
+      <!-- ENTIDAD / REFLEJO SINIESTRO (Analog Horror Face) -->
+      <g id="mirror-entity" opacity="0.88">
+        <!-- Silueta de hombros y torso espectral que no coincide con el observador -->
+        <path d="M220,780 C230,640 280,590 320,570 C350,560 380,560 410,570 C450,590 500,640 510,780 Z" fill="#071114" />
+        
+        <!-- Cuello esquelético / alargado antinatural -->
+        <path d="M334,580 L330,470 L394,470 L390,580 Z" fill="#0a171c" />
+
+        <!-- Cabeza y Mandíbula cadavérica y ligeramente asimétrica -->
+        <path d="M304,390 C295,300 325,230 362,230 C402,230 432,300 422,390 C416,450 395,485 362,485 C328,485 309,448 304,390 Z" fill="#132329" />
+        
+        <!-- Iluminación enfermiza cenital del rostro (pomulos salientes) -->
+        <path d="M312,375 C310,340 330,325 362,325 C395,325 414,340 412,375 C400,395 385,400 362,400 C338,400 320,395 312,375 Z" fill="#1c333a" filter="url(#f-blur-sm)" opacity="0.6" />
+
+        <!-- Cabello lacio, grasiento y pegado a la cabeza -->
+        <path d="M302,340 C290,260 330,220 362,220 C400,220 436,255 426,340 C418,280 405,245 364,245 C325,245 310,285 302,340 Z" fill="#040708" />
+        <path d="M298,340 L308,460 L315,390 L322,480 L328,380" stroke="#05090a" stroke-width="3" fill="none" />
+        <path d="M428,340 L418,460 L412,390 L404,475 L398,380" stroke="#05090a" stroke-width="3" fill="none" />
+
+        <!-- Cuencas oculares desorbitadas (profundas y asimétricas) -->
+        <ellipse cx="338" cy="358" rx="19" ry="24" fill="#030607" />
+        <ellipse cx="386" cy="356" rx="18" ry="23" fill="#030607" />
+
+        <!-- Globos oculares pequeños, espasmódicos, mirando al frente fijamente -->
+        <ellipse cx="340" cy="360" rx="10" ry="12" fill="#3a565e" />
+        <ellipse cx="384" cy="358" rx="9" ry="11" fill="#3a565e" />
+        <circle cx="341" cy="360" r="5" fill="#020405" />
+        <circle cx="383" cy="358" r="5" fill="#020405" />
+        <!-- Puntos reflectores blancos minúsculos (brillo desalmado) -->
+        <circle cx="343" cy="357" r="1.5" fill="#e8ffff" filter="url(#f-blur-sm)" />
+        <circle cx="385" cy="355" r="1.5" fill="#e8ffff" filter="url(#f-blur-sm)" />
+
+        <!-- Nariz afilada cadavérica -->
+        <path d="M362,352 L356,402 L364,406 L368,402 Z" fill="#0c171c" />
+        <ellipse cx="357" cy="404" rx="2.5" ry="3.5" fill="#020405" />
+        <ellipse cx="366" cy="404" rx="2.5" ry="3.5" fill="#020405" />
+
+        <!-- Sonrisa perturbadora estirada antinaturalmente (Uncanny Valley) -->
+        <path d="M324,432 C338,455 386,455 402,430 C412,448 395,472 363,472 C330,472 315,448 324,432 Z" fill="#020405" />
+        <!-- Dientes humanos pálidos, separados y afilados -->
+        <path d="M332,438 Q362,448 394,437 L391,444 Q362,454 334,443 Z" fill="#2d4147" />
+        <line x1="344" y1="440" x2="344" y2="445" stroke="#050809" stroke-width="1.5" />
+        <line x1="353" y1="442" x2="353" y2="448" stroke="#050809" stroke-width="1.5" />
+        <line x1="363" y1="443" x2="363" y2="449" stroke="#050809" stroke-width="1.5" />
+        <line x1="373" y1="442" x2="373" y2="448" stroke="#050809" stroke-width="1.5" />
+        <line x1="382" y1="440" x2="382" y2="445" stroke="#050809" stroke-width="1.5" />
+
+        <!-- Manos espectrales aplastadas contra el cristal desde dentro -->
+        <!-- Mano interior izquierda -->
+        <g opacity="0.4" filter="url(#f-blur-sm)">
+          <path d="M190,520 Q170,440 185,420 Q195,440 200,470 Q205,420 215,410 Q225,430 225,465 Q235,415 245,415 Q255,435 245,475 Q258,445 268,445 Q272,465 258,495 C250,530 220,560 190,520 Z" fill="#314e57" />
+        </g>
+        <!-- Mano interior derecha -->
+        <g opacity="0.35" filter="url(#f-blur-sm)">
+          <path d="M520,540 Q540,460 525,440 Q515,460 510,490 Q505,440 495,430 Q485,450 485,485 Q475,435 465,435 Q455,455 465,495 Q452,465 442,465 Q438,485 452,515 C460,550 490,580 520,540 Z" fill="#314e57" />
+        </g>
+      </g>
+    </g>
+
+    <!-- FRACTURAS Y GRIETAS RADIALES A PUNTO DE ESTALLAR -->
+    <!-- Centro de impacto inminente: (375, 515) -->
+    <g id="glass-cracks" filter="url(#f-shatter-glow)">
+      <!-- Luz intensa escapando del punto cero -->
+      <circle cx="375" cy="515" r="90" fill="url(#fracture-flash)" />
+      <circle cx="375" cy="515" r="16" fill="#ffffff" />
+      <circle cx="375" cy="515" r="6" fill="#e8ffff" filter="url(#f-blur-sm)" />
+
+      <!-- Grietas primarias de alto impacto (Gruesas con reflejo vítreo) -->
+      <!-- Grieta 1: Noroeste hacia el ojo de la entidad -->
+      <path d="M375,515 L352,470 L360,442 L335,405 L340,360 L320,330 L328,270 L290,210 L285,168" stroke="#d5f6ff" stroke-width="3" fill="none" stroke-linejoin="bevel" />
+      <path d="M352,470 L320,480 L285,460 L240,485 L180,450 L128,470" stroke="#a2e7f8" stroke-width="2.5" fill="none" stroke-linejoin="bevel" />
+
+      <!-- Grieta 2: Noreste atravesando la mejilla del reflejo -->
+      <path d="M375,515 L405,480 L395,440 L430,410 L445,340 L480,310 L520,260 L592,230" stroke="#def8ff" stroke-width="3" fill="none" stroke-linejoin="bevel" />
+      <path d="M430,410 L470,430 L520,415 L592,440" stroke="#90def0" stroke-width="2" fill="none" stroke-linejoin="bevel" />
+
+      <!-- Grieta 3: Hacia la izquierda (horizontal/ondulada violenta) -->
+      <path d="M375,515 L320,525 L290,505 L230,540 L195,520 L155,560 L128,550" stroke="#cbf3fd" stroke-width="3.5" fill="none" stroke-linejoin="bevel" />
+      <path d="M290,505 L265,460 L210,430" stroke="#71c3d6" stroke-width="1.8" fill="none" stroke-linejoin="bevel" />
+
+      <!-- Grieta 4: Suroeste hacia la mano que golpea -->
+      <path d="M375,515 L360,560 L325,585 L310,640 L260,685 L220,760 L180,800 L160,852" stroke="#e6faff" stroke-width="3.5" fill="none" stroke-linejoin="bevel" />
+      <path d="M325,585 L280,610 L250,660 L180,670 L128,710" stroke="#8fd8ea" stroke-width="2" fill="none" stroke-linejoin="bevel" />
+
+      <!-- Grieta 5: Hacia abajo profunda -->
+      <path d="M375,515 L395,570 L380,625 L415,675 L390,740 L420,805 L395,852" stroke="#dcf7fe" stroke-width="3" fill="none" stroke-linejoin="bevel" />
+      <path d="M380,625 L340,660 L335,720 L300,770 L285,852" stroke="#68b4c7" stroke-width="2" fill="none" stroke-linejoin="bevel" />
+
+      <!-- Grieta 6: Hacia el este / sureste -->
+      <path d="M375,515 L430,530 L475,510 L520,550 L560,535 L592,570" stroke="#e8faff" stroke-width="2.8" fill="none" stroke-linejoin="bevel" />
+      <path d="M475,510 L505,475 L565,470 L592,450" stroke="#9de3f3" stroke-width="1.8" fill="none" stroke-linejoin="bevel" />
+      <path d="M430,530 L455,590 L510,620 L550,670 L592,690" stroke="#b2ebf7" stroke-width="2.2" fill="none" stroke-linejoin="bevel" />
+
+      <!-- Red de telaraña / microfisuras concéntricas (tensión extrema) -->
+      <path d="M340,490 Q370,470 410,485 Q425,515 410,545 Q370,560 345,540 Q330,515 340,490 Z" stroke="#eefcff" stroke-width="1.5" fill="none" opacity="0.9" />
+      <path d="M305,470 Q375,430 445,460 Q470,520 440,580 Q370,610 310,570 Q280,515 305,470 Z" stroke="#a7e6f5" stroke-width="1.2" fill="none" opacity="0.75" />
+      <path d="M255,440 Q370,380 490,430 Q530,530 480,630 Q370,680 260,610 Q215,520 255,440 Z" stroke="#6cbacf" stroke-width="1" fill="none" opacity="0.6" />
+
+      <!-- Astillas triangulares de vidrio saltando congeladas en el tiempo -->
+      <polygon points="360,500 372,485 368,505" fill="#f0fbff" opacity="0.95" />
+      <polygon points="390,505 405,498 395,515" fill="#d3f4fc" opacity="0.9" />
+      <polygon points="380,535 392,545 375,542" fill="#e2f8fd" opacity="0.95" />
+      <polygon points="355,525 345,540 360,535" fill="#c4effa" opacity="0.9" />
+      <polygon points="345,475 352,460 340,468" fill="#ffffff" opacity="0.85" />
+      <polygon points="410,530 428,542 418,520" fill="#b1e8f5" opacity="0.8" />
+      <polygon points="330,550 315,565 338,562" fill="#d8f6fc" opacity="0.85" />
+      <polygon points="395,465 412,455 400,480" fill="#eaf9fd" opacity="0.85" />
+
+      <!-- Desplazamiento cáustico y aberración en las grietas -->
+      <path d="M376,516 L353,471 L361,443" stroke="#ff3b30" stroke-width="1.2" fill="none" opacity="0.4" />
+      <path d="M374,514 L404,479 L394,439" stroke="#00ffff" stroke-width="1.2" fill="none" opacity="0.5" />
+    </g>
+  </g>
+
+  <!-- Niebla volumétrica frente al espejo y tras el brazo -->
+  <g id="midground-fog" opacity="0.35" filter="url(#f-blur-lg)">
+    <path d="M0,850 Q200,720 400,820 T720,780 L720,1100 L0,1100 Z" fill="#132730" />
+    <path d="M0,650 Q350,550 720,680 L720,890 L0,820 Z" fill="#0d1d24" opacity="0.5" />
+  </g>
+
+  <!-- ==================== CAPA 3: PRIMER PLANO (MARTILLO Y MANO ANATÓMICA) ==================== -->
+  <g id="foreground-action">
+    <!-- Sombra dramática proyectada por el brazo y el martillo sobre el espejo -->
+    <g opacity="0.7" filter="url(#f-blur-md)">
+      <!-- Sombra cabeza martillo -->
+      <path d="M370,490 L425,430 L455,455 L405,520 Z" fill="#010405" />
+      <!-- Sombra mango y mano -->
+      <path d="M410,515 L570,780 L660,940 L580,990 L490,820 L385,530 Z" fill="#010405" />
+    </g>
+
+    <!-- EL MARTILLO DE ACERO Y MADERA -->
+    <g id="hammer">
+      <!-- Mango de madera que surge desde la mano empuñada hacia la cabeza -->
+      <!-- Parte superior del mango visible sobre la mano -->
+      <path d="M428,528 L404,484 L422,474 L446,518 Z" fill="url(#handle-wood)" stroke="#090e10" stroke-width="1.5" />
+      <!-- Reflejo frío en la esquina del mango de madera -->
+      <path d="M406,484 L422,474 L426,482 L411,491 Z" fill="#4d727f" opacity="0.6" />
+
+      <!-- Cabeza del martillo de acero forjado -->
+      <!-- Ojo central donde encaja el mango con cuña metálica -->
+      <path d="M394,486 L432,464 L450,494 L412,516 Z" fill="#18252b" stroke="#090e10" stroke-width="2" />
+
+      <!-- Cuello delantero y cara de golpeo (a escasos milímetros del cristal agrietado en 375, 515) -->
+      <path d="M400,482 L368,498 L360,512 L364,528 L378,534 L412,516 Z" fill="url(#steel-head)" stroke="#080e11" stroke-width="2" />
+      
+      <!-- Borde frontal de impacto (Superficie redonda/octogonal de golpeo) -->
+      <!-- Está congelado a milímetros de romper el vidrio por completo -->
+      <ellipse cx="368" cy="516" rx="9" ry="17" transform="rotate(-28, 368, 516)" fill="#2a3f47" stroke="#6caec2" stroke-width="2.5" />
+      <!-- Resplandor violento reflejado en la cara frontal del martillo -->
+      <ellipse cx="367" cy="516" rx="5" ry="12" transform="rotate(-28, 367, 516)" fill="#ffffff" filter="url(#f-blur-sm)" />
+
+      <!-- Uña sacaclavos curvada trasera (Claw) -->
+      <path d="M428,466 C455,448 495,436 532,442 C515,462 485,482 446,494 Z" fill="url(#steel-head)" stroke="#060c0e" stroke-width="2" />
+      <!-- Punta afilada dividida de la uña con bisel iluminado -->
+      <path d="M495,442 C515,440 535,440 542,443 C525,455 505,468 480,478 L490,460 Z" fill="#678f9f" />
+      <path d="M432,465 C460,450 500,438 536,442" stroke="#d5f4fd" stroke-width="2.5" fill="none" filter="url(#f-blur-sm)" />
+
+      <!-- Parte inferior del mango que sale por debajo del puño cerrado -->
+      <path d="M578,812 L648,938 C658,956 662,975 650,985 C638,995 620,988 610,970 L542,848 Z" fill="url(#handle-wood)" stroke="#080d0f" stroke-width="2" />
+      <!-- Relieve del mango inferior y luz de borde -->
+      <path d="M578,812 L648,938 C658,956 662,975 650,985" stroke="#48788a" stroke-width="2.5" fill="none" opacity="0.75" />
+    </g>
+
+    <!-- BRAZO, ANTEBRAZO Y MANO REALISTA EN MÁXIMA TENSIÓN -->
+    <g id="arm-and-hand">
+      <!-- Antebrazo masivo entrando en diagonal desde la esquina inferior derecha -->
+      <!-- Base anatómica del antebrazo con musculatura tensa (braquiorradial y flexores) -->
+      <path d="M740,980 L620,860 L570,780 L520,740 L505,710 L540,680 L585,715 L665,750 L740,810 Z" fill="url(#skin-base)" />
+      
+      <!-- Iluminación de silueta en el borde exterior del antebrazo (Rim light gélida) -->
+      <path d="M740,810 L665,750 L585,715 L540,680" stroke="#90c8d8" stroke-width="3" fill="none" filter="url(#f-blur-sm)" opacity="0.85" />
+      
+      <!-- Tendones tensos y venas brotando en el antebrazo y muñeca -->
+      <path d="M680,840 Q620,790 565,755 Q535,735 525,715" stroke="#1e343b" stroke-width="6" fill="none" opacity="0.7" />
+      <path d="M640,865 Q595,815 550,775" stroke="#182c33" stroke-width="4.5" fill="none" opacity="0.6" />
+      <!-- Brillo tenue sobre el relieve de la vena -->
+      <path d="M678,838 Q618,788 563,753" stroke="#416875" stroke-width="1.8" fill="none" opacity="0.5" />
+
+      <!-- Manga de chaqueta/camisa oscura rasgada en el borde inferior -->
+      <path d="M670,1050 L610,870 L650,840 L740,920 L740,1080 Z" fill="#081014" stroke="#030507" stroke-width="3" />
+      <path d="M610,870 Q630,860 650,840" stroke="#223a45" stroke-width="3" fill="none" />
+
+      <!-- LA MANO (PUÑO CERRADO APRETANDO EL MANGO CON NUDILLOS MARCADOS) -->
+      <!-- Sombra interior de la palma sobre el mango -->
+      <path d="M450,560 L545,715 L525,750 L430,590 Z" fill="#060c0e" />
+
+      <!-- Dedo Meñique (Inferior, flexionado fuerte rodeando el mango) -->
+      <path d="M542,752 C548,740 568,742 575,755 C580,766 574,784 558,788 L525,794 C514,792 510,780 518,770 Z" fill="url(#skin-base)" stroke="#091114" stroke-width="2" />
+      <path d="M565,750 C573,758 572,772 560,778" stroke="#79b2c2" stroke-width="2" fill="none" opacity="0.7" />
+      <!-- Uña meñique visible con iluminación azulada -->
+      <path d="M524,786 C521,780 525,774 532,773" stroke="#9ed9e8" stroke-width="1.5" fill="none" />
+
+      <!-- Dedo Anular -->
+      <path d="M518,708 C528,695 552,698 560,712 C566,725 558,742 542,748 L500,755 C488,750 485,738 495,726 Z" fill="url(#skin-base)" stroke="#091114" stroke-width="2" />
+      <path d="M548,705 C558,716 556,732 544,738" stroke="#8ec5d4" stroke-width="2.5" fill="none" opacity="0.8" />
+      <path d="M502,745 C498,738 502,732 510,730" stroke="#9ed9e8" stroke-width="1.5" fill="none" />
+
+      <!-- Dedo Medio (Corazón - Nudillo más prominente y tenso) -->
+      <path d="M488,655 C500,642 528,645 538,660 C546,674 538,695 520,702 L472,710 C458,704 456,690 468,676 Z" fill="url(#skin-base)" stroke="#091114" stroke-width="2" />
+      <path d="M524,652 C536,664 534,684 520,692" stroke="#a2d6e4" stroke-width="3" fill="none" opacity="0.85" />
+      <path d="M472,700 C468,692 472,684 482,682" stroke="#bce7f2" stroke-width="1.8" fill="none" />
+
+      <!-- Dedo Índice (Superior, máxima fuerza de agarre junto al cabezal) -->
+      <path d="M455,598 C470,582 502,586 512,604 C522,620 514,642 494,650 L442,660 C428,652 425,635 438,620 Z" fill="url(#skin-base)" stroke="#091114" stroke-width="2" />
+      <!-- Relieve óseo del nudillo del índice directamente iluminado por el flash -->
+      <path d="M495,595 C512,610 508,632 492,642" stroke="#cbf3fc" stroke-width="3.5" fill="none" filter="url(#f-blur-sm)" />
+      <path d="M442,648 C436,638 440,630 452,626" stroke="#bce7f2" stroke-width="2" fill="none" />
+
+      <!-- Nudillos y dorso de la mano (Tensión muscular extrema, piel estirada sobre el hueso) -->
+      <path d="M540,680 C565,690 585,715 580,745 C565,720 545,700 520,695 Z" fill="#354950" />
+      
+      <!-- Pulgar envolviendo firmemente los dedos por el frente del mango -->
+      <path d="M440,575 C430,550 448,525 470,528 C488,530 495,550 488,575 L478,618 C472,635 450,638 442,622 Z" fill="url(#skin-base)" stroke="#080e11" stroke-width="2" />
+      <!-- Falange y articulación del pulgar fuertemente iluminada por el resplandor de las grietas -->
+      <path d="M452,532 C468,534 478,548 474,568 C470,585 464,610 455,622" stroke="#dcf7fe" stroke-width="3.5" fill="none" filter="url(#f-blur-sm)" />
+      <!-- Uña del pulgar enterrándose con fuerza -->
+      <path d="M468,542 C472,550 468,560 460,564" stroke="#ffffff" stroke-width="2" fill="none" />
+      
+      <!-- Pliegues de flexión y arrugas de la piel crispada -->
+      <path d="M470,582 C460,585 455,595 452,605" stroke="#101c20" stroke-width="2.5" fill="none" />
+      <path d="M495,650 C485,655 480,665 478,675" stroke="#101c20" stroke-width="2" fill="none" />
+      <path d="M520,702 C510,708 506,718 504,728" stroke="#101c20" stroke-width="2" fill="none" />
+    </g>
+  </g>
+
+  <!-- ==================== CAPA 4: EFECTOS ANALOG HORROR Y POST-PROCESADO ==================== -->
+  <g id="analog-crt-glitch">
+    <!-- Líneas de exploración horizontal (Scanlines sutiles estilo VHS/Tubo CRT) -->
+    <line x1="0" y1="80" x2="720" y2="80" stroke="#000000" stroke-width="1.2" opacity="0.3" />
+    <line x1="0" y1="160" x2="720" y2="160" stroke="#000000" stroke-width="1.2" opacity="0.3" />
+    <line x1="0" y1="240" x2="720" y2="240" stroke="#000000" stroke-width="1.2" opacity="0.3" />
+    <line x1="0" y1="320" x2="720" y2="320" stroke="#000000" stroke-width="1.2" opacity="0.3" />
+    <line x1="0" y1="400" x2="720" y2="400" stroke="#000000" stroke-width="1.2" opacity="0.3" />
+    <line x1="0" y1="480" x2="720" y2="480" stroke="#000000" stroke-width="1.2" opacity="0.3" />
+    <line x1="0" y1="560" x2="720" y2="560" stroke="#000000" stroke-width="1.2" opacity="0.3" />
+    <line x1="0" y1="640" x2="720" y2="640" stroke="#000000" stroke-width="1.2" opacity="0.3" />
+    <line x1="0" y1="720" x2="720" y2="720" stroke="#000000" stroke-width="1.2" opacity="0.3" />
+    <line x1="0" y1="800" x2="720" y2="800" stroke="#000000" stroke-width="1.2" opacity="0.3" />
+    <line x1="0" y1="880" x2="720" y2="880" stroke="#000000" stroke-width="1.2" opacity="0.3" />
+    <line x1="0" y1="960" x2="720" y2="960" stroke="#000000" stroke-width="1.2" opacity="0.3" />
+    <line x1="0" y1="1040" x2="720" y2="1040" stroke="#000000" stroke-width="1.2" opacity="0.3" />
+    <line x1="0" y1="1120" x2="720" y2="1120" stroke="#000000" stroke-width="1.2" opacity="0.3" />
+    <line x1="0" y1="1200" x2="720" y2="1200" stroke="#000000" stroke-width="1.2" opacity="0.3" />
+
+    <!-- Ruido / Interferencia de tracking VHS estática en bordes -->
+    <rect x="0" y="340" width="720" height="4" fill="#6fe3ff" opacity="0.08" />
+    <rect x="0" y="710" width="720" height="3" fill="#ff4a4a" opacity="0.06" />
+    <rect x="0" y="714" width="720" height="2" fill="#4aff6e" opacity="0.05" />
+
+    <!-- Rayos de luz volumétrica saliendo de la fractura del espejo -->
+    <polygon points="375,515 0,200 0,280" fill="#9de6f7" opacity="0.04" filter="url(#f-blur-md)" />
+    <polygon points="375,515 720,380 720,490" fill="#9de6f7" opacity="0.05" filter="url(#f-blur-md)" />
+    <polygon points="375,515 150,1280 320,1280" fill="#9de6f7" opacity="0.04" filter="url(#f-blur-md)" />
+
+    <!-- Polvo y partículas en suspensión iluminadas por el chispazo -->
+    <circle cx="350" cy="480" r="1.5" fill="#ffffff" opacity="0.8" />
+    <circle cx="390" cy="540" r="2" fill="#d9f6fd" opacity="0.7" />
+    <circle cx="420" cy="460" r="1" fill="#ffffff" opacity="0.9" />
+    <circle cx="310" cy="520" r="1.8" fill="#a4e7f7" opacity="0.6" />
+    <circle cx="360" cy="570" r="1.2" fill="#ffffff" opacity="0.8" />
+    <circle cx="280" cy="450" r="2.5" fill="#eafbff" opacity="0.5" filter="url(#f-blur-sm)" />
+    <circle cx="460" cy="530" r="3" fill="#c3f0fc" opacity="0.4" filter="url(#f-blur-sm)" />
+    <circle cx="380" cy="380" r="1.5" fill="#ffffff" opacity="0.7" />
+    <circle cx="440" cy="390" r="2.2" fill="#95dded" opacity="0.6" />
+
+    <!-- Aberración cromática periférica simulada en las esquinas -->
+    <rect x="0" y="0" width="720" height="1280" fill="none" stroke="#00ffff" stroke-width="1.5" opacity="0.15" />
+
+    <!-- VIÑETA CINEMATOGRÁFICA PESADA (Foco absoluto en la mano y la grieta) -->
+    <rect width="720" height="1280" fill="url(#vignette)" pointer-events="none" />
+
+    <!-- Oscurecimiento final en los cuatro vértices extremos -->
+    <path d="M0,0 L200,0 L0,200 Z" fill="#000000" opacity="0.8" />
+    <path d="M720,0 L520,0 L720,200 Z" fill="#000000" opacity="0.8" />
+    <path d="M0,1280 L220,1280 L0,1060 Z" fill="#000000" opacity="0.9" />
+    <path d="M720,1280 L500,1280 L720,1060 Z" fill="#000000" opacity="0.95" />
+  </g>
+</svg>

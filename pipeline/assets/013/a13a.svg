@@ -1,0 +1,408 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="100%" height="100%">
+  <defs>
+    <!-- Lighting & Atmospheric Gradients -->
+    <radialGradient id="spotlight" cx="30%" cy="20%" r="75%">
+      <stop offset="0%" stop-color="#4a6d7c" stop-opacity="0.45"/>
+      <stop offset="50%" stop-color="#192b35" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#03070a" stop-opacity="0.95"/>
+    </radialGradient>
+
+    <radialGradient id="mirror-void-grad" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#08141c"/>
+      <stop offset="55%" stop-color="#04090d"/>
+      <stop offset="100%" stop-color="#010304"/>
+    </radialGradient>
+
+    <radialGradient id="mist-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#648896" stop-opacity="0.35"/>
+      <stop offset="60%" stop-color="#223a45" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="wall-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0a1218"/>
+      <stop offset="50%" stop-color="#121d26"/>
+      <stop offset="100%" stop-color="#060b0e"/>
+    </linearGradient>
+
+    <linearGradient id="floor-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#080e13"/>
+      <stop offset="100%" stop-color="#020406"/>
+    </linearGradient>
+
+    <!-- Metallic Frame Gradients -->
+    <linearGradient id="bronze-frame" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5a4d3b"/>
+      <stop offset="25%" stop-color="#2a2218"/>
+      <stop offset="50%" stop-color="#8c7759"/>
+      <stop offset="75%" stop-color="#1a140e"/>
+      <stop offset="100%" stop-color="#3d3224"/>
+    </linearGradient>
+
+    <linearGradient id="frame-highlight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#a38f6c" stop-opacity="0.6"/>
+      <stop offset="50%" stop-color="#3b3123" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.8"/>
+    </linearGradient>
+
+    <!-- Skin & Character Gradients -->
+    <linearGradient id="skin-base" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8fa3a6"/>
+      <stop offset="40%" stop-color="#566873"/>
+      <stop offset="85%" stop-color="#212c33"/>
+      <stop offset="100%" stop-color="#0d1419"/>
+    </linearGradient>
+
+    <linearGradient id="skin-highlight" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#bacec9" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#566873" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="porcelain-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#697c85"/>
+      <stop offset="20%" stop-color="#3a4850"/>
+      <stop offset="70%" stop-color="#151c21"/>
+      <stop offset="100%" stop-color="#090d10"/>
+    </linearGradient>
+
+    <!-- Blur & Fog Filters -->
+    <filter id="fog-heavy" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+    
+    <filter id="fog-light" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+
+    <filter id="shadow-blur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+
+    <filter id="glow-soft">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+
+    <!-- Wall Tile Pattern -->
+    <pattern id="tile-pattern" width="60" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 60 0 L 0 0 0 40 60 40 Z" fill="none" stroke="#05090c" stroke-width="2"/>
+      <path d="M 0 20 L 60 20" fill="none" stroke="#070c10" stroke-width="1"/>
+      <path d="M 30 0 L 30 20 M 30 20 L 30 40" fill="none" stroke="#070c10" stroke-width="1"/>
+      <rect width="60" height="40" fill="#ffffff" fill-opacity="0.015"/>
+    </pattern>
+  </defs>
+
+  <!-- ==================== LAYER 1: BACKGROUND (Wall & Floor) ==================== -->
+  <g id="layer-background">
+    <!-- Base Wall -->
+    <rect x="0" y="0" width="720" height="960" fill="url(#wall-grad)"/>
+    
+    <!-- Tiled Wall Texture -->
+    <rect x="0" y="0" width="720" height="960" fill="url(#tile-pattern)"/>
+    
+    <!-- Grime & Water Stains on Wall -->
+    <path d="M 120 0 Q 140 300 110 600 T 130 960 L 80 960 L 70 0 Z" fill="#030608" opacity="0.6" filter="url(#fog-light)"/>
+    <path d="M 550 0 Q 530 250 580 550 T 540 960 L 620 960 L 600 0 Z" fill="#030608" opacity="0.5" filter="url(#fog-light)"/>
+    <path d="M 300 0 Q 380 180 320 400 L 280 400 Z" fill="#020406" opacity="0.4" filter="url(#fog-soft)"/>
+
+    <!-- Dado Rail / Baseboard Molding -->
+    <rect x="0" y="940" width="720" height="20" fill="#0d151c"/>
+    <line x1="0" y1="940" x2="720" y2="940" stroke="#1d2b36" stroke-width="3"/>
+    <line x1="0" y1="960" x2="720" y2="960" stroke="#040709" stroke-width="4"/>
+
+    <!-- Floor -->
+    <polygon points="0,960 720,960 720,1280 0,1280" fill="url(#floor-grad)"/>
+
+    <!-- Perspective Floor Tiles -->
+    <g stroke="#0e171f" stroke-width="2" opacity="0.7">
+      <!-- Perspective Lines vanishing to horizon (360, 960) -->
+      <line x1="360" y1="960" x2="-200" y2="1280"/>
+      <line x1="360" y1="960" x2="-40" y2="1280"/>
+      <line x1="360" y1="960" x2="120" y2="1280"/>
+      <line x1="360" y1="960" x2="280" y2="1280"/>
+      <line x1="360" y1="960" x2="440" y2="1280"/>
+      <line x1="360" y1="960" x2="600" y2="1280"/>
+      <line x1="360" y1="960" x2="760" y2="1280"/>
+      <line x1="360" y1="960" x2="920" y2="1280"/>
+
+      <!-- Horizontal floor lines with exponential spacing -->
+      <line x1="0" y1="980" x2="720" y2="980"/>
+      <line x1="0" y1="1005" x2="720" y2="1005"/>
+      <line x1="0" y1="1038" x2="720" y2="1038"/>
+      <line x1="0" y1="1080" x2="720" y2="1080"/>
+      <line x1="0" y1="1135" x2="720" y2="1135"/>
+      <line x1="0" y1="1205" x2="720" y2="1205"/>
+    </g>
+
+    <!-- Wall & Floor Ambient Shadow -->
+    <rect x="0" y="0" width="720" height="1280" fill="url(#spotlight)"/>
+  </g>
+
+  <!-- ==================== LAYER 2: MIDGROUND (Mirror, Sink, Plumbing) ==================== -->
+  <g id="layer-midground">
+    
+    <!-- Mirror Wall Shadow -->
+    <ellipse cx="365" cy="428" rx="205" ry="295" fill="#000000" opacity="0.85" filter="url(#shadow-blur)"/>
+
+    <!-- Antique Oval Mirror Outer Frame -->
+    <g id="mirror-frame">
+      <!-- Outer Bronze Ring -->
+      <ellipse cx="360" cy="420" rx="200" ry="290" fill="url(#bronze-frame)" stroke="#0a0806" stroke-width="4"/>
+      
+      <!-- Frame Carvings & Rococo Details (Top Crest) -->
+      <path d="M 360 110 C 330 110 310 80 330 60 C 350 40 370 40 390 60 C 410 80 390 110 360 110 Z" fill="url(#bronze-frame)" stroke="#1a140e" stroke-width="2"/>
+      <path d="M 360 120 C 320 120 280 90 260 140 C 290 140 320 130 340 125 Z" fill="url(#bronze-frame)"/>
+      <path d="M 360 120 C 400 120 440 90 460 140 C 430 140 400 130 380 125 Z" fill="url(#bronze-frame)"/>
+      <!-- Bottom Crest -->
+      <path d="M 360 720 C 330 720 310 750 330 770 C 350 790 370 790 390 770 C 410 750 390 720 360 720 Z" fill="url(#bronze-frame)" stroke="#1a140e" stroke-width="2"/>
+      <!-- Side Flourishes -->
+      <path d="M 150 420 C 140 380 110 370 120 420 C 110 470 140 460 150 420 Z" fill="url(#bronze-frame)"/>
+      <path d="M 570 420 C 580 380 610 370 600 420 C 610 470 580 460 570 420 Z" fill="url(#bronze-frame)"/>
+
+      <!-- Frame Inner Bevels -->
+      <ellipse cx="360" cy="420" rx="180" ry="270" fill="none" stroke="#120e0a" stroke-width="8"/>
+      <ellipse cx="360" cy="420" rx="172" ry="262" fill="none" stroke="url(#frame-highlight)" stroke-width="4"/>
+      <ellipse cx="360" cy="420" rx="166" ry="256" fill="none" stroke="#000000" stroke-width="3"/>
+    </g>
+
+    <!-- THE VOID REFLECTION (Empty, Distorted Darkness inside Mirror) -->
+    <g id="mirror-interior">
+      <ellipse id="mirror-glass" cx="360" cy="420" rx="164" ry="254" fill="url(#mirror-void-grad)"/>
+      
+      <!-- Deep Abyss Swirls (No Person Reflected) -->
+      <path d="M 230 300 Q 320 250 420 340 T 300 550" fill="none" stroke="#122530" stroke-width="40" opacity="0.3" filter="url(#fog-heavy)"/>
+      <path d="M 450 250 Q 300 380 250 500" fill="none" stroke="#0b1720" stroke-width="50" opacity="0.5" filter="url(#fog-heavy)"/>
+      
+      <!-- Ghostly Depth Ethereal Glow inside Mirror -->
+      <ellipse cx="340" cy="380" rx="90" ry="140" fill="url(#mist-glow)" filter="url(#fog-light)"/>
+      
+      <!-- Sinister Distorted Eye-like Orbs Deep in the Fog (Subtle Analog Horror element) -->
+      <circle cx="320" cy="360" r="3" fill="#89b4c4" opacity="0.3" filter="url(#fog-soft)"/>
+      <circle cx="380" cy="355" r="2.5" fill="#89b4c4" opacity="0.25" filter="url(#fog-soft)"/>
+
+      <!-- Mirror Surface Dirt, Age Spots & Cracks -->
+      <path d="M 220 220 L 240 250 L 235 280" fill="none" stroke="#2c3a42" stroke-width="1.5" opacity="0.6"/>
+      <path d="M 480 500 L 500 540 L 490 570" fill="none" stroke="#1e282e" stroke-width="1.5" opacity="0.5"/>
+      <!-- Age Desperation Smudges -->
+      <ellipse cx="260" cy="500" rx="35" ry="60" fill="#182730" opacity="0.25" filter="url(#fog-light)"/>
+      <ellipse cx="450" cy="300" rx="40" ry="80" fill="#182730" opacity="0.2" filter="url(#fog-light)"/>
+
+      <!-- Inner Glass Rim Shadow (Creates Depth Inside) -->
+      <ellipse cx="360" cy="420" rx="164" ry="254" fill="none" stroke="#000000" stroke-width="14" opacity="0.75"/>
+      <!-- Glass Specular Curved Highlight (Edge Reflections) -->
+      <path d="M 210 280 A 155 245 0 0 1 360 170" fill="none" stroke="#526d7a" stroke-width="3" opacity="0.3" filter="url(#fog-soft)"/>
+    </g>
+
+    <!-- Floating Ethereal Vapor / Mist Leaking from the Mirror -->
+    <g id="vapor-clouds" filter="url(#fog-heavy)" opacity="0.55">
+      <path d="M 300 480 Q 220 420 250 320 T 400 280 T 450 450 Z" fill="#3a5663"/>
+      <path d="M 240 550 Q 180 450 280 380 T 480 420 T 380 600 Z" fill="#243c47"/>
+      <path d="M 320 620 Q 420 520 480 600 T 300 700 Z" fill="#172930"/>
+    </g>
+    <g id="vapor-details" filter="url(#fog-light)" opacity="0.4">
+      <path d="M 280 500 C 200 460 220 340 330 360 C 440 380 460 520 360 540 Z" fill="#587987"/>
+      <path d="M 220 400 Q 160 300 300 250 T 420 380" fill="none" stroke="#6b92a1" stroke-width="25"/>
+    </g>
+
+    <!-- Vintage Ceramic Pedestal Sink -->
+    <g id="sink-basin">
+      <!-- Shadow Under Sink -->
+      <ellipse cx="360" cy="940" rx="190" ry="35" fill="#000000" opacity="0.8" filter="url(#shadow-blur)"/>
+
+      <!-- Wastewater Pipe Below Sink -->
+      <path d="M 345 920 L 345 1050 L 375 1050 L 375 920 Z" fill="#182026" stroke="#090d10" stroke-width="2"/>
+      <path d="M 345 1020 L 310 1020 L 310 1120 L 345 1120 Z" fill="#12191e" stroke="#06090c" stroke-width="2"/>
+
+      <!-- Main Basin Structure -->
+      <!-- Back Wall Connector -->
+      <rect x="220" y="810" width="280" height="40" fill="#253138" stroke="#0d1317" stroke-width="2"/>
+      <!-- Outer Basin Rim -->
+      <ellipse cx="360" cy="850" rx="230" ry="55" fill="url(#porcelain-grad)" stroke="#0c1114" stroke-width="4"/>
+      <!-- Inner Basin Bowl -->
+      <ellipse cx="360" cy="855" rx="190" ry="40" fill="#0a1014" stroke="#1d272e" stroke-width="3"/>
+      <ellipse cx="360" cy="860" rx="150" ry="28" fill="#040709"/>
+
+      <!-- Brass/Chrome Vintage Faucet -->
+      <path d="M 350 815 L 350 770 Q 350 740 360 740 Q 370 740 370 770 L 370 815 Z" fill="#4a555c" stroke="#12181c" stroke-width="2"/>
+      <!-- Faucet Spout Curve -->
+      <path d="M 355 750 Q 360 730 360 715 Q 360 700 355 695 Q 350 700 350 715 Q 350 730 355 750 Z" fill="#6c7c85"/>
+      <path d="M 353 695 L 367 695 L 363 702 L 357 702 Z" fill="#2d373d"/>
+      <!-- Hot / Cold Handles -->
+      <path d="M 295 805 L 315 805 L 310 780 L 300 780 Z" fill="#3a464d" stroke="#101518"/>
+      <path d="M 405 805 L 425 805 L 420 780 L 410 780 Z" fill="#3a464d" stroke="#101518"/>
+      <circle cx="305" cy="780" r="8" fill="#586770"/>
+      <circle cx="415" cy="780" r="8" fill="#586770"/>
+
+      <!-- Drain Hole & Water Stains -->
+      <ellipse cx="360" cy="872" rx="14" ry="5" fill="#11171b" stroke="#000000" stroke-width="2"/>
+      <path d="M 360 855 Q 362 865 360 872" stroke="#030507" stroke-width="4" fill="none"/>
+    </g>
+  </g>
+
+  <!-- ==================== LAYER 3: FOREGROUND (Terrified Character & Overlay Mist) ==================== -->
+  <g id="layer-foreground">
+
+    <!-- Character Cast Shadow onto Sink & Wall -->
+    <path d="M 160 1280 L 220 900 L 520 900 L 600 1280 Z" fill="#000000" opacity="0.7" filter="url(#fog-light)"/>
+
+    <!-- Person / Character (3/4 Back View turning in Horror toward Mirror) -->
+    <g id="character">
+      
+      <!-- Torso / Shoulders / Dark Clothes -->
+      <path d="M 140 1280 C 160 1020 220 940 270 910 C 320 890 410 890 460 910 C 510 940 560 1020 580 1280 Z" fill="#0e171d" stroke="#05080b" stroke-width="4"/>
+      
+      <!-- Jacket / Sweater Folds & Shading -->
+      <path d="M 270 910 C 290 980 300 1100 280 1280" fill="none" stroke="#070c0f" stroke-width="8"/>
+      <path d="M 460 910 C 440 980 430 1100 450 1280" fill="none" stroke="#070c0f" stroke-width="8"/>
+      <!-- Cold Rim Light on Left Shoulder -->
+      <path d="M 165 1240 C 180 1060 230 950 270 910" fill="none" stroke="#48606e" stroke-width="4" opacity="0.6" filter="url(#fog-soft)"/>
+
+      <!-- Neck & Tense Tendons -->
+      <path d="M 320 900 L 330 780 C 350 780 380 785 400 800 L 410 900 Z" fill="url(#skin-base)"/>
+      <!-- Tense Neck Muscles (Sternocleidomastoid) -->
+      <path d="M 345 890 Q 360 830 350 790" fill="none" stroke="#222d36" stroke-width="4"/>
+      <path d="M 385 895 Q 380 840 395 810" fill="none" stroke="#222d36" stroke-width="3"/>
+      <!-- Neck Highlight -->
+      <path d="M 330 790 L 332 870" fill="none" stroke="#a2b7bd" stroke-width="3" opacity="0.5"/>
+
+      <!-- Head & Terrified Profile (Facing Left/Upward towards Mirror) -->
+      <g id="head-and-face">
+        <!-- Base Head Shape -->
+        <path d="M 310 780 C 270 770 240 730 235 670 C 230 600 260 540 330 530 C 400 520 440 570 440 640 C 440 720 400 780 340 785 Z" fill="url(#skin-base)"/>
+
+        <!-- Anatomical Face Features (Profile/3-Quarter View facing Left-Up) -->
+        <!-- Jawline & Chin -->
+        <path d="M 330 785 C 295 780 270 750 260 705 C 250 660 265 630 265 630" fill="none" stroke="#131c24" stroke-width="4"/>
+        <path d="M 260 705 L 295 670" fill="none" stroke="#1b2630" stroke-width="3"/>
+
+        <!-- Ear -->
+        <g id="ear">
+          <path d="M 370 650 C 355 645 350 670 360 695 C 368 715 385 710 385 690 C 385 670 380 655 370 650 Z" fill="url(#skin-base)" stroke="#17222a" stroke-width="2"/>
+          <path d="M 365 660 C 360 668 365 685 372 690" fill="none" stroke="#263540" stroke-width="2"/>
+        </g>
+
+        <!-- Nose Profile -->
+        <path d="M 252 610 L 232 625 L 255 640 Z" fill="url(#skin-base)"/>
+        <!-- Nostril -->
+        <ellipse cx="247" cy="633" rx="3" ry="2" fill="#0d151c"/>
+
+        <!-- Eye (Wide open in terror, looking up at empty mirror) -->
+        <g id="eye-terrified">
+          <!-- Eye Socket Shadow -->
+          <ellipse cx="265" cy="595" rx="16" ry="14" fill="#141e26"/>
+          <!-- Sclera (White of Eye) -->
+          <path d="M 252 595 Q 265 583 278 595 Q 265 605 252 595 Z" fill="#dce5e7"/>
+          <!-- Iris (Dilated pupil / Terror look) -->
+          <circle cx="263" cy="594" r="6" fill="#2b4754"/>
+          <!-- Pupil -->
+          <circle cx="262" cy="594" r="3" fill="#050a0d"/>
+          <!-- Catchlight (Highlight in Eye) -->
+          <circle cx="260" cy="592" r="1" fill="#ffffff"/>
+          <!-- Eyelids & Brow Ridge -->
+          <path d="M 250 592 Q 265 580 280 590" fill="none" stroke="#0e171f" stroke-width="2.5"/>
+          <path d="M 253 600 Q 265 607 276 598" fill="none" stroke="#16222c" stroke-width="2"/>
+          <!-- Terrified Eyebrow (Raised/Furrowed) -->
+          <path d="M 248 578 Q 265 565 285 575" fill="none" stroke="#0a1015" stroke-width="4.5"/>
+        </g>
+
+        <!-- Mouth (Parted, Gasping in Horror) -->
+        <g id="mouth-gasp">
+          <path d="M 253 655 Q 265 658 275 657 Q 265 675 253 655 Z" fill="#080d12" stroke="#1a252f" stroke-width="2"/>
+          <!-- Upper Teeth Line -->
+          <path d="M 255 657 Q 263 660 271 658" fill="none" stroke="#9bb0b8" stroke-width="2"/>
+        </g>
+
+        <!-- Sweat Drop / Horror Shading on Face -->
+        <path d="M 255 580 Q 250 620 258 670" fill="none" stroke="url(#skin-highlight)" stroke-width="3" opacity="0.6"/>
+        <path d="M 240 625 L 241 635" stroke="#799bb0" stroke-width="1.5" opacity="0.8"/>
+
+        <!-- Hair (Realistic Strands, Dark Messy/Tangled Hair) -->
+        <g id="hair">
+          <path d="M 320 530 C 270 520 240 560 235 600 C 225 580 245 540 280 525 C 330 510 410 520 440 570 C 450 550 420 525 370 520 Z" fill="#080c0f"/>
+          <!-- Back Hair Layers -->
+          <path d="M 380 540 C 430 570 450 630 445 700 C 440 750 410 790 410 790 C 425 740 435 680 420 630 C 410 580 380 540 380 540 Z" fill="#05080a"/>
+          <!-- Hair Strands & Highlights -->
+          <path d="M 260 545 Q 310 530 360 540" fill="none" stroke="#253742" stroke-width="3"/>
+          <path d="M 245 570 Q 280 540 340 545" fill="none" stroke="#1d2c36" stroke-width="2"/>
+          <path d="M 270 535 Q 330 525 390 550" fill="none" stroke="#415966" stroke-width="2" opacity="0.5"/>
+          <path d="M 350 530 C 400 550 425 600 425 660" fill="none" stroke="#253742" stroke-width="2"/>
+          <!-- Stray Lock Over Forehead -->
+          <path d="M 270 540 Q 255 560 250 580" fill="none" stroke="#090d10" stroke-width="3"/>
+        </g>
+      </g> <!-- End Head -->
+
+      <!-- Hands Gripping the Sink Basin Edge (Realistic Anatomy) -->
+      <g id="hands-gripping">
+        <!-- LEFT HAND (Gripping Left Sink Rim around X=170, Y=840) -->
+        <g id="left-hand">
+          <!-- Wrist/Arm -->
+          <path d="M 175 920 L 195 850 L 225 860 L 205 930 Z" fill="url(#skin-base)"/>
+          <!-- Hand Back & Knuckles -->
+          <path d="M 195 850 C 190 840 200 825 215 828 C 230 830 240 845 235 860 Z" fill="url(#skin-base)"/>
+          
+          <!-- Clenched Fingers over the Rim -->
+          <!-- Index Finger -->
+          <path d="M 200 830 C 195 820 190 835 192 848 Z" fill="url(#skin-base)" stroke="#0e151b" stroke-width="1.5"/>
+          <rect x="190" y="830" width="8" height="18" rx="4" fill="#4d616c" stroke="#0b1014" stroke-width="1.5"/>
+          <!-- Middle Finger -->
+          <rect x="200" y="825" width="9" height="20" rx="4.5" fill="#586e7a" stroke="#0b1014" stroke-width="1.5"/>
+          <!-- Ring Finger -->
+          <rect x="211" y="827" width="8" height="19" rx="4" fill="#4d616c" stroke="#0b1014" stroke-width="1.5"/>
+          <!-- Pinky Finger -->
+          <rect x="221" y="833" width="7" height="16" rx="3.5" fill="#3b4d57" stroke="#0b1014" stroke-width="1.5"/>
+          <!-- Thumb Pressed Side -->
+          <path d="M 225 855 C 235 850 240 860 230 868 Z" fill="#31404a" stroke="#0b1014" stroke-width="1.5"/>
+
+          <!-- Knuckle Highlights (Tension) -->
+          <circle cx="194" cy="832" r="2" fill="#bce0fd" opacity="0.5"/>
+          <circle cx="204" cy="827" r="2" fill="#bce0fd" opacity="0.6"/>
+          <circle cx="215" cy="829" r="2" fill="#bce0fd" opacity="0.5"/>
+        </g>
+
+        <!-- RIGHT HAND (Gripping Right Sink Rim around X=510, Y=840) -->
+        <g id="right-hand">
+          <!-- Wrist/Arm -->
+          <path d="M 545 920 L 525 850 L 495 860 L 515 930 Z" fill="url(#skin-base)"/>
+          <!-- Hand Back & Knuckles -->
+          <path d="M 525 850 C 530 840 520 825 505 828 C 490 830 480 845 485 860 Z" fill="url(#skin-base)"/>
+          
+          <!-- Clenched Fingers over Rim -->
+          <!-- Index Finger -->
+          <rect x="522" y="830" width="8" height="18" rx="4" fill="#4d616c" stroke="#0b1014" stroke-width="1.5"/>
+          <!-- Middle Finger -->
+          <rect x="511" y="825" width="9" height="20" rx="4.5" fill="#586e7a" stroke="#0b1014" stroke-width="1.5"/>
+          <!-- Ring Finger -->
+          <rect x="501" y="827" width="8" height="19" rx="4" fill="#4d616c" stroke="#0b1014" stroke-width="1.5"/>
+          <!-- Pinky Finger -->
+          <rect x="492" y="833" width="7" height="16" rx="3.5" fill="#3b4d57" stroke="#0b1014" stroke-width="1.5"/>
+          <!-- Thumb Pressed Side -->
+          <path d="M 495 855 C 485 850 480 860 490 868 Z" fill="#31404a" stroke="#0b1014" stroke-width="1.5"/>
+
+          <!-- Knuckle Highlights (Tension) -->
+          <circle cx="526" cy="832" r="2" fill="#bce0fd" opacity="0.5"/>
+          <circle cx="515" cy="827" r="2" fill="#bce0fd" opacity="0.6"/>
+          <circle cx="505" cy="829" r="2" fill="#bce0fd" opacity="0.5"/>
+        </g>
+      </g> <!-- End Hands -->
+
+    </g> <!-- End Character -->
+
+    <!-- Foreground Floating Vapor Strands (Over the Character for Depth) -->
+    <g id="fg-vapor" filter="url(#fog-heavy)" opacity="0.4">
+      <path d="M 0 1100 Q 200 950 350 1050 T 720 980 L 720 1280 L 0 1280 Z" fill="#13222b"/>
+      <path d="M 150 850 Q 280 750 220 650 T 400 600" fill="none" stroke="#486a78" stroke-width="35"/>
+      <path d="M 400 900 Q 550 800 480 680 T 600 550" fill="none" stroke="#2d4854" stroke-width="45"/>
+    </g>
+
+    <g id="fg-vapor-sharp" filter="url(#fog-light)" opacity="0.25">
+      <path d="M 200 780 C 120 700 180 580 290 620 C 400 660 500 520 420 450" fill="none" stroke="#7da1b0" stroke-width="12"/>
+    </g>
+
+    <!-- Analog Horror Vignette & Color Grading Overlay -->
+    <rect x="0" y="0" width="720" height="1280" fill="none" stroke="#010304" stroke-width="40" opacity="0.8"/>
+    <rect x="0" y="0" width="720" height="1280" fill="none" stroke="#000000" stroke-width="90" opacity="0.5"/>
+
+    <!-- Subtle Scanline Effect for Analog Horror Atmosphere -->
+    <line x1="0" y1="0" x2="720" y2="1280" stroke="#000000" stroke-width="1" opacity="0.05"/>
+  </g>
+</svg>
