@@ -1,0 +1,413 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="100%" height="100%">
+  <defs>
+    <!-- Background & Metallic Gradients -->
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050a0f"/>
+      <stop offset="40%" stop-color="#0b131b"/>
+      <stop offset="100%" stop-color="#020406"/>
+    </linearGradient>
+    
+    <linearGradient id="metal-panel" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1c252e"/>
+      <stop offset="25%" stop-color="#2e3b47"/>
+      <stop offset="50%" stop-color="#182026"/>
+      <stop offset="75%" stop-color="#3a4957"/>
+      <stop offset="100%" stop-color="#0f151a"/>
+    </linearGradient>
+
+    <linearGradient id="door-metal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#12181f"/>
+      <stop offset="50%" stop-color="#1a232c"/>
+      <stop offset="100%" stop-color="#080c10"/>
+    </linearGradient>
+
+    <linearGradient id="button-bezel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4f6170"/>
+      <stop offset="50%" stop-color="#182026"/>
+      <stop offset="100%" stop-color="#080c0e"/>
+    </linearGradient>
+
+    <radialGradient id="button-face" cx="30%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#2a3642"/>
+      <stop offset="70%" stop-color="#12171d"/>
+      <stop offset="100%" stop-color="#090c0f"/>
+    </radialGradient>
+
+    <!-- Horror Red Glow Light Sources -->
+    <radialGradient id="red-display-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff0022" stop-opacity="1"/>
+      <stop offset="30%" stop-color="#b30015" stop-opacity="0.8"/>
+      <stop offset="70%" stop-color="#66000d" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#1a0003" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="red-light-cast" cx="60%" cy="30%" r="60%">
+      <stop offset="0%" stop-color="#ff001e" stop-opacity="0.45"/>
+      <stop offset="50%" stop-color="#80000f" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="top-down-shadow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.8"/>
+      <stop offset="30%" stop-color="#000000" stop-opacity="0.2"/>
+      <stop offset="80%" stop-color="#000000" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.95"/>
+    </linearGradient>
+
+    <!-- Cold Cyan Overhead Light Spot -->
+    <radialGradient id="cold-overhead" cx="30%" cy="10%" r="60%">
+      <stop offset="0%" stop-color="#193847" stop-opacity="0.4"/>
+      <stop offset="60%" stop-color="#09131a" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Skin Gradients -->
+    <linearGradient id="skin-base" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8a7369"/>
+      <stop offset="40%" stop-color="#5c4a43"/>
+      <stop offset="80%" stop-color="#2e2320"/>
+      <stop offset="100%" stop-color="#140d0c"/>
+    </linearGradient>
+
+    <linearGradient id="skin-red-highlight" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ff3344" stop-opacity="0.6"/>
+      <stop offset="40%" stop-color="#a81321" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Filters for Atmosphere & Glow -->
+    <filter id="glow-heavy" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="12" result="blur1"/>
+      <feGaussianBlur stdDeviation="25" result="blur2"/>
+      <feMerge>
+        <feMergeNode in="blur2"/>
+        <feMergeNode in="blur1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="glow-soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="fog-layer" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="4" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="35" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+
+    <filter id="drop-shadow">
+      <feDropShadow dx="4" dy="8" stdDeviation="6" flood-color="#000000" flood-opacity="0.9"/>
+    </filter>
+  </defs>
+
+  <!-- ================= LAYER 1: BACKGROUND & ELEVATOR CABIN ================= -->
+  <g id="layer-background">
+    <!-- Main Wall Frame -->
+    <rect x="0" y="0" width="720" height="1280" fill="url(#bg-grad)"/>
+
+    <!-- Elevator Floor (Perspective) -->
+    <path d="M 0,1050 L 720,1050 L 720,1280 L 0,1280 Z" fill="#070b0e"/>
+    <!-- Floor Tiles Grid -->
+    <path d="M -100,1280 L 250,1050 M 150,1280 L 350,1050 M 400,1280 L 470,1050 M 650,1280 L 580,1050 M 900,1280 L 700,1050" stroke="#131c24" stroke-width="3" stroke-opacity="0.7"/>
+    <path d="M 0,1110 L 720,1110 M 0,1180 L 720,1180 M 0,1250 L 720,1250" stroke="#0e151b" stroke-width="3" stroke-opacity="0.8"/>
+
+    <!-- Left Elevator Door Frame & Panel -->
+    <rect x="0" y="0" width="310" height="1050" fill="url(#door-metal)"/>
+    <!-- Door Seam / Gap -->
+    <rect x="306" y="0" width="8" height="1050" fill="#010304"/>
+    <line x1="307" y1="0" x2="307" y2="1050" stroke="#000000" stroke-width="2"/>
+    <line x1="312" y1="0" x2="312" y2="1050" stroke="#2c3845" stroke-opacity="0.3" stroke-width="1"/>
+
+    <!-- Door Texture & Vertical Brushed Lines -->
+    <path d="M 40,0 L 40,1050 M 120,0 L 120,1050 M 200,0 L 200,1050 M 280,0 L 280,1050" stroke="#ffffff" stroke-opacity="0.02" stroke-width="2"/>
+    
+    <!-- Dirt & Blood Stains on Door (Creepy Horror Atmosphere) -->
+    <path d="M 180,300 C 190,380 170,450 175,520 C 178,570 185,600 182,700" stroke="#2b0205" stroke-width="8" stroke-linecap="round" opacity="0.5" filter="url(#glow-soft)"/>
+    <path d="M 182,520 C 185,550 195,580 193,630" stroke="#1a0002" stroke-width="4" stroke-linecap="round" opacity="0.6"/>
+    <path d="M 80,150 Q 110,220 90,350" stroke="#081017" stroke-width="12" opacity="0.7" filter="url(#glow-soft)"/>
+
+    <!-- Ceiling Indicator & Wall Seams Right Side -->
+    <rect x="314" y="0" width="406" height="1050" fill="url(#metal-panel)"/>
+    <!-- Vertical Wall Segments -->
+    <line x1="380" y1="0" x2="380" y2="1050" stroke="#0a0f14" stroke-width="3"/>
+    <line x1="680" y1="0" x2="680" y2="1050" stroke="#0a0f14" stroke-width="4"/>
+    <line x1="682" y1="0" x2="682" y2="1050" stroke="#3a4854" stroke-opacity="0.2" stroke-width="1"/>
+  </g>
+
+  <!-- Ambient Shadows and Lighting Overlay -->
+  <g id="layer-ambient-lights">
+    <rect x="0" y="0" width="720" height="1280" fill="url(#cold-overhead)"/>
+    <rect x="0" y="0" width="720" height="1280" fill="url(#top-down-shadow)"/>
+  </g>
+
+  <!-- ================= LAYER 2: MIDGROUND (REFLECTED CHARACTER & MAIN PANEL) ================= -->
+  
+  <!-- Terrified Reflection of Person in the Dark Metallic Door (Left Side) -->
+  <g id="layer-reflection" opacity="0.55">
+    <!-- Shadowy Silhouette Base -->
+    <path d="M 60,750 C 60,600 100,520 110,480 C 120,440 125,310 175,310 C 225,310 235,430 245,480 C 255,520 290,600 300,750 Z" fill="#04070a"/>
+    
+    <!-- Face Anatomy (Reflected) -->
+    <!-- Head Contour -->
+    <path d="M 135,380 C 130,440 145,510 180,515 C 215,510 225,440 220,380 C 215,320 200,315 178,315 C 150,315 140,330 135,380 Z" fill="url(#skin-base)"/>
+    
+    <!-- Messy Hair -->
+    <path d="M 130,370 C 135,330 150,310 178,308 C 210,305 225,330 228,365 C 220,340 200,330 180,335 C 160,330 145,345 130,370 Z" fill="#080708"/>
+    <path d="M 145,330 C 155,350 165,335 175,360 C 170,340 185,330 195,355 C 205,335 220,350 225,375 C 220,350 205,320 178,320 C 158,320 148,330 145,330 Z" fill="#121013"/>
+
+    <!-- Eyes (Wide with Horror) -->
+    <!-- Left Eye Socket & Eye -->
+    <path d="M 150,415 Q 163,403 175,415 Q 163,423 150,415 Z" fill="#0c1014"/>
+    <ellipse cx="162.5" cy="414" rx="7.5" ry="6.5" fill="#d9e3eb"/>
+    <ellipse cx="162.5" cy="414" rx="4" ry="4" fill="#11222e"/>
+    <circle cx="162.5" cy="414" r="2" fill="#020405"/>
+    <circle cx="164" cy="412" r="1" fill="#ffffff"/> <!-- Highlight -->
+
+    <!-- Right Eye Socket & Eye -->
+    <path d="M 190,415 Q 202,403 214,415 Q 202,423 190,415 Z" fill="#0c1014"/>
+    <ellipse cx="202" cy="414" rx="7.5" ry="6.5" fill="#d9e3eb"/>
+    <ellipse cx="202" cy="414" rx="4" ry="4" fill="#11222e"/>
+    <circle cx="202" cy="414" r="2" fill="#020405"/>
+    <circle cx="203.5" cy="412" r="1" fill="#ffffff"/> <!-- Highlight -->
+
+    <!-- Horrified Eyebrows (Tilted up in middle) -->
+    <path d="M 148,404 Q 163,400 174,407" stroke="#120e0d" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+    <path d="M 216,404 Q 201,400 190,407" stroke="#120e0d" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+
+    <!-- Nose Nose-bridge & Nostrils -->
+    <path d="M 181,415 L 177,445 L 185,446" stroke="#241a17" stroke-width="2" fill="none"/>
+    <path d="M 174,449 C 178,446 184,446 188,449" stroke="#170f0d" stroke-width="2.5" fill="none"/>
+
+    <!-- Open Mouth (Gasping/Silent Scream) -->
+    <path d="M 167,472 Q 181,465 194,472 Q 181,490 167,472 Z" fill="#0d0707"/>
+    <path d="M 172,471 Q 181,468 189,471" stroke="#5c4540" stroke-width="1.5" fill="none"/> <!-- Upper teeth line shadow -->
+    
+    <!-- Red Light Highlights on Reflection (From the 13 Display) -->
+    <path d="M 135,380 C 130,440 145,510 180,515 C 215,510 225,440 220,380 Z" fill="url(#skin-red-highlight)"/>
+    <ellipse cx="202" cy="414" rx="8" ry="7" fill="#ff001e" opacity="0.25"/>
+  </g>
+
+  <!-- ELEVATOR CONTROL PANEL (THE FOCAL POINT) -->
+  <g id="layer-elevator-panel" filter="url(#drop-shadow)">
+    <!-- Main Outer Steel Plate -->
+    <rect x="410" y="160" width="260" height="920" rx="16" fill="url(#metal-panel)" stroke="#435463" stroke-width="2"/>
+    <rect x="416" y="166" width="248" height="908" rx="12" fill="none" stroke="#0d1318" stroke-width="3"/>
+
+    <!-- Panel Screws (Top-Left, Top-Right, Bottom-Left, Bottom-Right) -->
+    <circle cx="432" cy="182" r="6" fill="#182026" stroke="#485969" stroke-width="1.5"/>
+    <line x1="429" y1="182" x2="435" y2="182" stroke="#080b0e" stroke-width="1.5"/>
+    
+    <circle cx="648" cy="182" r="6" fill="#182026" stroke="#485969" stroke-width="1.5"/>
+    <line x1="645" y1="182" x2="651" y2="182" stroke="#080b0e" stroke-width="1.5"/>
+
+    <circle cx="432" cy="1058" r="6" fill="#182026" stroke="#485969" stroke-width="1.5"/>
+    <line x1="429" y1="1058" x2="435" y2="1058" stroke="#080b0e" stroke-width="1.5"/>
+
+    <circle cx="648" cy="1058" r="6" fill="#182026" stroke="#485969" stroke-width="1.5"/>
+    <line x1="645" y1="1058" x2="651" y2="1058" stroke="#080b0e" stroke-width="1.5"/>
+
+    <!-- ================= THE DIGITAL DISPLAY (SHOWING 13) ================= -->
+    <!-- Display Housing Frame -->
+    <rect x="435" y="210" width="210" height="130" rx="8" fill="#080a0c" stroke="#25313d" stroke-width="3"/>
+    <!-- Glass Inner Screen -->
+    <rect x="443" y="218" width="194" height="114" rx="4" fill="#050102"/>
+    <!-- Screen Grid Texture Overlay -->
+    <path d="M 443,245 L 637,245 M 443,272 L 637,272 M 443,300 L 637,300" stroke="#1f0306" stroke-width="1"/>
+
+    <!-- Sinister Red Glow Behind the Number 13 -->
+    <circle cx="540" cy="275" r="90" fill="url(#red-display-glow)"/>
+
+    <!-- DIGITAL "13" TEXT (GLOWING BLOOD RED) -->
+    <g filter="url(#glow-heavy)">
+      <!-- Down Arrow Indicator (Flickering / Horror Accent) -->
+      <path d="M 465,260 L 485,260 L 475,280 Z" fill="#ff0022"/>
+      <path d="M 465,290 L 485,290 L 475,310 Z" fill="#ff0022" opacity="0.4"/>
+
+      <!-- Number '1' -->
+      <path d="M 515,242 L 530,235 L 530,310 M 515,310 L 545,310" stroke="#ff1a35" stroke-width="9" stroke-linecap="square" stroke-linejoin="miter" fill="none"/>
+      
+      <!-- Number '3' -->
+      <path d="M 560,235 L 605,235 L 580,268 L 605,272 C 610,290 600,310 560,310" stroke="#ff1a35" stroke-width="9" stroke-linecap="square" stroke-linejoin="round" fill="none"/>
+    </g>
+
+    <!-- Crisp Core Light for '13' (Bright Center) -->
+    <g>
+      <!-- Down Arrow -->
+      <path d="M 465,260 L 485,260 L 475,280 Z" fill="#ffffff"/>
+      <!-- Number '1' -->
+      <path d="M 515,242 L 530,235 L 530,310 M 515,310 L 545,310" stroke="#ffffff" stroke-width="3" stroke-linecap="square" stroke-linejoin="miter" fill="none"/>
+      <!-- Number '3' -->
+      <path d="M 560,235 L 605,235 L 580,268 L 605,272 C 610,290 600,310 560,310" stroke="#ffffff" stroke-width="3" stroke-linecap="square" stroke-linejoin="round" fill="none"/>
+    </g>
+
+    <!-- Speaker Grille / Vent Holes Below Display -->
+    <g fill="#0a0f13" stroke="#18222b" stroke-width="1">
+      <rect x="455" y="360" width="170" height="4" rx="2"/>
+      <rect x="455" y="370" width="170" height="4" rx="2"/>
+      <rect x="455" y="380" width="170" height="4" rx="2"/>
+    </g>
+
+    <!-- ================= BUTTONS GRID (1 TO 12 ONLY!) ================= -->
+    <!-- Column 1: Left (Odd Buttons: 1, 3, 5, 7, 9, 11) -->
+    <!-- Column 2: Right (Even Buttons: 2, 4, 6, 8, 10, 12) -->
+    
+    <!-- ROW 6: Buttons 11 & 12 (Y: 430) -->
+    <!-- Button 11 -->
+    <g id="btn-11" transform="translate(480, 440)">
+      <circle cx="0" cy="0" r="28" fill="url(#button-bezel)" stroke="#090d10" stroke-width="2" filter="url(#drop-shadow)"/>
+      <circle cx="0" cy="0" r="22" fill="url(#button-face)" stroke="#3a4b59" stroke-width="1.5"/>
+      <text x="0" y="7" font-family="'Courier New', Courier, monospace" font-size="20" font-weight="bold" fill="#7a94a8" text-anchor="middle">11</text>
+    </g>
+    <!-- Button 12 (TOP FLOOR AVAILABLE - Flickering/Dim Light) -->
+    <g id="btn-12" transform="translate(600, 440)">
+      <circle cx="0" cy="0" r="28" fill="url(#button-bezel)" stroke="#090d10" stroke-width="2" filter="url(#drop-shadow)"/>
+      <circle cx="0" cy="0" r="22" fill="url(#button-face)" stroke="#801520" stroke-width="2"/>
+      <!-- Subtle ominous glow on 12 since it's the last button -->
+      <circle cx="0" cy="0" r="21" fill="#ff001e" opacity="0.15"/>
+      <text x="0" y="7" font-family="'Courier New', Courier, monospace" font-size="20" font-weight="bold" fill="#ff99a8" text-anchor="middle" filter="url(#glow-soft)">12</text>
+    </g>
+
+    <!-- ROW 5: Buttons 9 & 10 (Y: 520) -->
+    <g id="btn-9" transform="translate(480, 520)">
+      <circle cx="0" cy="0" r="28" fill="url(#button-bezel)" stroke="#090d10" stroke-width="2"/>
+      <circle cx="0" cy="0" r="22" fill="url(#button-face)" stroke="#3a4b59" stroke-width="1.5"/>
+      <text x="0" y="7" font-family="'Courier New', Courier, monospace" font-size="22" font-weight="bold" fill="#7a94a8" text-anchor="middle">9</text>
+    </g>
+    <g id="btn-10" transform="translate(600, 520)">
+      <circle cx="0" cy="0" r="28" fill="url(#button-bezel)" stroke="#090d10" stroke-width="2"/>
+      <circle cx="0" cy="0" r="22" fill="url(#button-face)" stroke="#3a4b59" stroke-width="1.5"/>
+      <text x="0" y="7" font-family="'Courier New', Courier, monospace" font-size="20" font-weight="bold" fill="#7a94a8" text-anchor="middle">10</text>
+    </g>
+
+    <!-- ROW 4: Buttons 7 & 8 (Y: 600) -->
+    <g id="btn-7" transform="translate(480, 600)">
+      <circle cx="0" cy="0" r="28" fill="url(#button-bezel)" stroke="#090d10" stroke-width="2"/>
+      <circle cx="0" cy="0" r="22" fill="url(#button-face)" stroke="#3a4b59" stroke-width="1.5"/>
+      <text x="0" y="7" font-family="'Courier New', Courier, monospace" font-size="22" font-weight="bold" fill="#7a94a8" text-anchor="middle">7</text>
+    </g>
+    <g id="btn-8" transform="translate(600, 600)">
+      <circle cx="0" cy="0" r="28" fill="url(#button-bezel)" stroke="#090d10" stroke-width="2"/>
+      <circle cx="0" cy="0" r="22" fill="url(#button-face)" stroke="#3a4b59" stroke-width="1.5"/>
+      <text x="0" y="7" font-family="'Courier New', Courier, monospace" font-size="22" font-weight="bold" fill="#7a94a8" text-anchor="middle">8</text>
+    </g>
+
+    <!-- ROW 3: Buttons 5 & 6 (Y: 680) -->
+    <g id="btn-5" transform="translate(480, 680)">
+      <circle cx="0" cy="0" r="28" fill="url(#button-bezel)" stroke="#090d10" stroke-width="2"/>
+      <circle cx="0" cy="0" r="22" fill="url(#button-face)" stroke="#3a4b59" stroke-width="1.5"/>
+      <text x="0" y="7" font-family="'Courier New', Courier, monospace" font-size="22" font-weight="bold" fill="#7a94a8" text-anchor="middle">5</text>
+    </g>
+    <g id="btn-6" transform="translate(600, 680)">
+      <circle cx="0" cy="0" r="28" fill="url(#button-bezel)" stroke="#090d10" stroke-width="2"/>
+      <circle cx="0" cy="0" r="22" fill="url(#button-face)" stroke="#3a4b59" stroke-width="1.5"/>
+      <text x="0" y="7" font-family="'Courier New', Courier, monospace" font-size="22" font-weight="bold" fill="#7a94a8" text-anchor="middle">6</text>
+    </g>
+
+    <!-- ROW 2: Buttons 3 & 4 (Y: 760) -->
+    <g id="btn-3" transform="translate(480, 760)">
+      <circle cx="0" cy="0" r="28" fill="url(#button-bezel)" stroke="#090d10" stroke-width="2"/>
+      <circle cx="0" cy="0" r="22" fill="url(#button-face)" stroke="#3a4b59" stroke-width="1.5"/>
+      <text x="0" y="7" font-family="'Courier New', Courier, monospace" font-size="22" font-weight="bold" fill="#7a94a8" text-anchor="middle">3</text>
+    </g>
+    <g id="btn-4" transform="translate(600, 760)">
+      <circle cx="0" cy="0" r="28" fill="url(#button-bezel)" stroke="#090d10" stroke-width="2"/>
+      <circle cx="0" cy="0" r="22" fill="url(#button-face)" stroke="#3a4b59" stroke-width="1.5"/>
+      <text x="0" y="7" font-family="'Courier New', Courier, monospace" font-size="22" font-weight="bold" fill="#7a94a8" text-anchor="middle">4</text>
+    </g>
+
+    <!-- ROW 1: Buttons 1 & 2 (Y: 840) -->
+    <g id="btn-1" transform="translate(480, 840)">
+      <circle cx="0" cy="0" r="28" fill="url(#button-bezel)" stroke="#090d10" stroke-width="2"/>
+      <circle cx="0" cy="0" r="22" fill="url(#button-face)" stroke="#3a4b59" stroke-width="1.5"/>
+      <text x="0" y="7" font-family="'Courier New', Courier, monospace" font-size="22" font-weight="bold" fill="#7a94a8" text-anchor="middle">1</text>
+    </g>
+    <g id="btn-2" transform="translate(600, 840)">
+      <circle cx="0" cy="0" r="28" fill="url(#button-bezel)" stroke="#090d10" stroke-width="2"/>
+      <circle cx="0" cy="0" r="22" fill="url(#button-face)" stroke="#3a4b59" stroke-width="1.5"/>
+      <text x="0" y="7" font-family="'Courier New', Courier, monospace" font-size="22" font-weight="bold" fill="#7a94a8" text-anchor="middle">2</text>
+    </g>
+
+    <!-- NOTICEABLE EMPTY SPACE / NO 13 BUTTON! HIGHLIGHTED BY A DISTURBING ETCHING/PLATE -->
+    <!-- Emergency Control Buttons Below 1 & 2 -->
+    <g id="btn-alarm" transform="translate(480, 930)">
+      <circle cx="0" cy="0" r="22" fill="#2b080a" stroke="#80151c" stroke-width="2"/>
+      <polygon points="-8,5 0,-10 8,5" fill="#ff2233"/>
+      <rect x="-2" y="7" width="4" height="4" fill="#ff2233"/>
+    </g>
+    <g id="btn-door-open" transform="translate(600, 930)">
+      <circle cx="0" cy="0" r="22" fill="#14201a" stroke="#1f5438" stroke-width="2"/>
+      <path d="M -10,-8 L -4,0 L -10,8 M 10,-8 L 4,0 L 10,8" stroke="#25e683" stroke-width="2.5" fill="none"/>
+    </g>
+
+    <!-- Keyhole & Maintenance Plate -->
+    <rect x="520" y="990" width="40" height="30" rx="4" fill="#12181f" stroke="#2c3947" stroke-width="1.5"/>
+    <circle cx="540" cy="1005" r="5" fill="#050709"/>
+    <rect x="538" y="1005" width="4" height="6" fill="#050709"/>
+  </g>
+
+  <!-- Key Projection Light Beam from Display -->
+  <g id="red-light-projection" style="mix-blend-mode: screen;">
+    <polygon points="440,230 720,280 720,1280 200,1280" fill="url(#red-light-cast)"/>
+  </g>
+
+  <!-- ================= LAYER 3: FOREGROUND (REALISTIC TREMBLING HAND & ATMOSPHERIC FOG) ================= -->
+  
+  <!-- Realistic Human Hand Hesitating / Reaching towards Panel -->
+  <g id="layer-foreground-hand" filter="url(#drop-shadow)">
+    <!-- Arm / Wrist Silhouette coming from bottom left -->
+    <!-- Base Arm -->
+    <path d="M 120,1280 C 180,1180 230,1060 300,970 C 330,930 360,915 410,910 C 440,905 470,860 480,830" stroke="#000000" stroke-width="90" stroke-linecap="round" fill="none"/>
+    
+    <!-- Arm Skin Layer -->
+    <path d="M 150,1280 C 210,1170 260,1050 320,970 C 345,938 375,920 420,915 C 445,910 460,885 475,850 C 485,825 475,815 450,825 C 410,840 375,865 340,900 C 270,970 200,1080 100,1280 Z" fill="url(#skin-base)"/>
+
+    <!-- Detailed Hand & Fingers (Anatomically Shaped) -->
+    <!-- Thumb (Curled inward under tension) -->
+    <path d="M 350,910 C 370,890 395,885 415,910 C 425,925 410,940 390,945 C 370,950 355,930 350,910 Z" fill="url(#skin-base)"/>
+    
+    <!-- Index Finger (Extended, pointing trembling towards panel/12) -->
+    <!-- Main Finger Structure -->
+    <path d="M 420,915 C 445,905 480,855 500,805 C 508,785 498,775 485,785 C 465,800 440,845 425,870 C 415,885 410,900 420,915 Z" fill="url(#skin-base)"/>
+    <!-- Index Finger Knuckles & Creases -->
+    <path d="M 470,840 Q 478,845 482,838" stroke="#1c1310" stroke-width="2" fill="none"/>
+    <path d="M 450,870 Q 458,875 462,868" stroke="#1c1310" stroke-width="2" fill="none"/>
+    <!-- Fingernail Index -->
+    <ellipse cx="494" cy="792" rx="4" ry="6" transform="rotate(-25 494 792)" fill="#423430" stroke="#69534c" stroke-width="1"/>
+
+    <!-- Middle Finger (Half Bent back in fear) -->
+    <path d="M 400,900 C 430,880 470,840 485,810 C 492,795 482,788 472,798 C 450,820 425,855 405,885 Z" fill="url(#skin-base)"/>
+    <ellipse cx="480" cy="802" rx="3.5" ry="5.5" transform="rotate(-30 480 802)" fill="#3b2d29"/>
+
+    <!-- Ring Finger (Further Bent) -->
+    <path d="M 380,910 C 410,890 445,860 458,835 C 465,822 455,815 445,825 C 425,845 400,875 380,900 Z" fill="url(#skin-base)"/>
+
+    <!-- Pinky Finger (Curled In) -->
+    <path d="M 360,925 C 385,910 415,885 425,865 C 430,855 422,848 412,856 C 395,872 375,895 355,915 Z" fill="url(#skin-base)"/>
+
+    <!-- Red Rim Lighting on Hand (High Dramatic Horror Contrast) -->
+    <!-- Highlight along the top edge of arm and index finger from the "13" display glow -->
+    <path d="M 210,1170 C 260,1050 320,970 345,938 C 375,920 420,915 C 445,910 460,885 475,850 C 485,825 495,800 500,805 C 508,785 498,775 485,785 C 465,800 440,845 425,870" stroke="#ff2236" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.85" filter="url(#glow-soft)"/>
+    
+    <path d="M 475,850 L 498,803" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.9"/>
+    
+    <!-- Shadow Side of Arm (Cold Blue/Black Bottom Rim) -->
+    <path d="M 150,1280 C 200,1180 270,1060 340,900" stroke="#04080c" stroke-width="8" stroke-linecap="round" fill="none" opacity="0.8"/>
+  </g>
+
+  <!-- Atmospheric Horror Fog & Vignette Overlay -->
+  <g id="layer-fog-vignette" pointer-events="none">
+    <!-- Creepy Low-lying Fog Particles -->
+    <ellipse cx="200" cy="1150" rx="350" ry="120" fill="#0d1c24" opacity="0.4" filter="url(#fog-layer)"/>
+    <ellipse cx="500" cy="1200" rx="400" ry="150" fill="#1a0306" opacity="0.35" filter="url(#fog-layer)"/>
+    <ellipse cx="360" cy="200" rx="450" ry="90" fill="#050a0e" opacity="0.5" filter="url(#fog-layer)"/>
+
+    <!-- Heavy Vignette Frame (Cinematic Darkness at Edges) -->
+    <rect x="0" y="0" width="720" height="1280" fill="none" stroke="#020405" stroke-width="80" opacity="0.4"/>
+    <rect x="0" y="0" width="720" height="1280" fill="none" stroke="#000000" stroke-width="40" opacity="0.8"/>
+  </g>
+</svg>

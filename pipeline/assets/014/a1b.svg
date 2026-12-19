@@ -1,0 +1,458 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="100%" height="100%">
+  <defs>
+    <!-- Filters for Cinematic Atmosphere -->
+    <filter id="horrorGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="12" result="blur1" />
+      <feGaussianBlur stdDeviation="35" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="intenseLight" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feComponentTransfer in="blur" result="boost">
+        <feFuncA type="linear" slope="1.5" />
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode in="boost" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="fogEffect" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="4" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="30" xChannelSelector="R" yChannelSelector="G" result="displaced" />
+      <feGaussianBlur stdDeviation="15" result="softFog" />
+      <feMerge>
+        <feMergeNode in="softFog" />
+      </feMerge>
+    </filter>
+
+    <filter id="shadowFilter" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="10" result="blur" />
+      <feColorMatrix type="matrix" values="0 0 0 0 0   0 0 0 0 0   0 0 0 0 0  0 0 0 0.8 0" />
+    </filter>
+
+    <!-- Gradients -->
+    <!-- Elevator Interior Light (Primary Focal Spot) -->
+    <radialGradient id="elevLightBeam" cx="50%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#fffde6" stop-opacity="1" />
+      <stop offset="25%" stop-color="#ccf2cf" stop-opacity="0.9" />
+      <stop offset="55%" stop-color="#3a6b5c" stop-opacity="0.6" />
+      <stop offset="85%" stop-color="#0e2226" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#050b11" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Red Accent Light (Sinister Emergency Indicator) -->
+    <radialGradient id="redAccent" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff1100" stop-opacity="1" />
+      <stop offset="40%" stop-color="#a30000" stop-opacity="0.8" />
+      <stop offset="75%" stop-color="#4a0002" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Volumetric Light Cone from Elevator -->
+    <linearGradient id="lightCone" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#d4ffe6" stop-opacity="0.45" />
+      <stop offset="30%" stop-color="#64a38e" stop-opacity="0.25" />
+      <stop offset="70%" stop-color="#183835" stop-opacity="0.1" />
+      <stop offset="100%" stop-color="#061217" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Ambient Shadow Wall Gradient -->
+    <linearGradient id="wallGradLeft" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#03070a" />
+      <stop offset="40%" stop-color="#0a151d" />
+      <stop offset="100%" stop-color="#162933" />
+    </linearGradient>
+
+    <linearGradient id="wallGradRight" x1="100%" y1="0%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#020406" />
+      <stop offset="50%" stop-color="#071118" />
+      <stop offset="100%" stop-color="#142630" />
+    </linearGradient>
+
+    <linearGradient id="brassMetal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6e5d3f" />
+      <stop offset="30%" stop-color="#b89d67" />
+      <stop offset="50%" stop-color="#423723" />
+      <stop offset="80%" stop-color="#8a7349" />
+      <stop offset="100%" stop-color="#1c160c" />
+    </linearGradient>
+
+    <!-- Checkerboard Pattern Definition -->
+    <linearGradient id="tileLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8ba3a6" />
+      <stop offset="50%" stop-color="#506368" />
+      <stop offset="100%" stop-color="#212e33" />
+    </linearGradient>
+
+    <linearGradient id="tileDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#172229" />
+      <stop offset="50%" stop-color="#0b1217" />
+      <stop offset="100%" stop-color="#030507" />
+    </linearGradient>
+
+    <!-- Glass Reflection Gradient -->
+    <linearGradient id="glassReflect" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.15" />
+      <stop offset="40%" stop-color="#6699b8" stop-opacity="0.05" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.4" />
+    </linearGradient>
+  </defs>
+
+  <!-- ==================== LAYER 1: BACKGROUND (Deep Depth & Walls) ==================== -->
+  <g id="Background_Layer">
+    <!-- Deep Canvas Base -->
+    <rect width="720" height="1280" fill="#030609" />
+
+    <!-- Back Corridor Wall -->
+    <path d="M 180,380 L 540,380 L 540,760 L 180,760 Z" fill="#0d1820" />
+
+    <!-- Left Receding Wall -->
+    <path d="M 0,0 L 180,380 L 180,760 L 0,1100 Z" fill="url(#wallGradLeft)" />
+
+    <!-- Right Receding Wall -->
+    <path d="M 720,0 L 540,380 L 540,760 L 720,1100 Z" fill="url(#wallGradRight)" />
+
+    <!-- Wall Tiles Texture (Left Wall Grid Lines) -->
+    <g stroke="#09131a" stroke-width="1.5" opacity="0.7">
+      <!-- Horizontal tile lines left wall -->
+      <line x1="0" y1="150" x2="180" y2="400" />
+      <line x1="0" y1="300" x2="180" y2="440" />
+      <line x1="0" y1="480" x2="180" y2="490" />
+      <line x1="0" y1="680" x2="180" y2="550" />
+      <line x1="0" y1="900" x2="180" y2="640" />
+      <!-- Vertical tile lines left wall -->
+      <line x1="30" y1="63" x2="30" y2="967" />
+      <line x1="70" y1="147" x2="70" y2="923" />
+      <line x1="120" y1="253" x2="120" y2="830" />
+    </g>
+
+    <!-- Dark Ceiling -->
+    <path d="M 0,0 L 720,0 L 540,380 L 180,380 Z" fill="#050a0e" />
+    <path d="M 220,380 L 500,380 L 460,200 L 260,200 Z" fill="#020406" />
+
+    <!-- Distant Staircase in Shadow (Left Back Corridor) -->
+    <g id="Staircase_Shadow" opacity="0.4">
+      <path d="M 180,550 L 230,550 L 230,760 L 180,760 Z" fill="#060d12" />
+      <path d="M 180,550 L 230,550 L 230,565 L 180,565 Z" fill="#12202b" />
+      <path d="M 180,580 L 230,580 L 230,595 L 180,595 Z" fill="#12202b" />
+      <path d="M 180,610 L 230,610 L 230,625 L 180,625 Z" fill="#12202b" />
+      <path d="M 180,640 L 230,640 L 230,655 L 180,655 Z" fill="#12202b" />
+      <path d="M 180,670 L 230,670 L 230,685 L 180,685 Z" fill="#12202b" />
+    </g>
+  </g>
+
+  <!-- ==================== LAYER 2: MIDGROUND (Elevator, Mailboxes, Floor, Character) ==================== -->
+  <g id="Midground_Layer">
+
+    <!-- ELEVATOR STRUCTURE (Center Focal Point) -->
+    <g id="Elevator_Structure">
+      <!-- Outer Elevator Frame Arch / Trim -->
+      <rect x="240" y="360" width="240" height="400" fill="#080f14" stroke="#1a2d38" stroke-width="4" />
+      <path d="M 230,360 L 490,360 L 480,340 L 240,340 Z" fill="#0d1720" />
+      
+      <!-- Vintage Floor Indicator Dial (Above Elevator) -->
+      <path d="M 310,340 A 50,50 0 0,1 410,340 Z" fill="#12181c" stroke="#3b3222" stroke-width="3" />
+      <!-- Glowing Red Indicator Light Arc -->
+      <path d="M 330,335 A 30,30 0 0,1 390,335" fill="none" stroke="#ff1100" stroke-width="4" filter="url(#horrorGlow)" />
+      <!-- Floor Indicator Needle pointing to 'B' / Red Zone -->
+      <line x1="360" y1="338" x2="380" y2="318" stroke="#ffcccc" stroke-width="2.5" filter="url(#intenseLight)" />
+      <circle cx="360" cy="338" r="4" fill="#ff2200" />
+
+      <!-- Inner Elevator Cabin Cavity -->
+      <rect x="255" y="375" width="210" height="385" fill="#050a07" />
+
+      <!-- LIGHT EMITTING FROM INSIDE ELEVATOR -->
+      <!-- Back Wall of Elevator (Lit) -->
+      <rect x="265" y="385" width="190" height="375" fill="url(#elevLightBeam)" />
+      
+      <!-- Elevator Interior Wall Panels & Vintage Mirror -->
+      <rect x="300" y="410" width="120" height="180" fill="#2d473d" opacity="0.6" stroke="#486e60" stroke-width="2" />
+      <!-- Mirror Reflection Creepy Blur -->
+      <rect x="310" y="420" width="100" height="160" fill="#172b25" opacity="0.8" />
+      <path d="M 310,420 L 370,420 L 330,580 L 310,580 Z" fill="#ffffff" opacity="0.15" />
+      
+      <!-- Interior Elevator Ceiling Light Fixture -->
+      <ellipse cx="360" cy="390" rx="35" ry="8" fill="#ffffff" filter="url(#intenseLight)" />
+      <ellipse cx="360" cy="390" rx="55" ry="15" fill="#a8ffc9" opacity="0.7" filter="url(#horrorGlow)" />
+
+      <!-- Elevator Open Sliding Doors (Metallic Grid / Accordion Gate) -->
+      <!-- Left Sliding Door Frame -->
+      <rect x="255" y="375" width="35" height="385" fill="#0b141a" stroke="#1d2e38" stroke-width="2" />
+      <line x1="272" y1="375" x2="272" y2="760" stroke="#04080b" stroke-width="3" />
+      
+      <!-- Right Partially Open Door -->
+      <rect x="425" y="375" width="40" height="385" fill="#0d1821" stroke="#223642" stroke-width="2" />
+      <!-- Accordion Gate Lines (Brass Wire Screen) -->
+      <g stroke="#73603e" stroke-width="1.5" opacity="0.6">
+        <line x1="435" y1="375" x2="435" y2="760" />
+        <line x1="445" y1="375" x2="445" y2="760" />
+        <line x1="455" y1="375" x2="455" y2="760" />
+        <path d="M 425,400 L 465,420 M 425,440 L 465,420 M 425,440 L 465,460" />
+        <path d="M 425,500 L 465,520 M 425,540 L 465,520 M 425,540 L 465,560" />
+        <path d="M 425,600 L 465,620 M 425,640 L 465,620 M 425,640 L 465,660" />
+      </g>
+    </g>
+
+    <!-- VINTAGE MAILBOXES ON RIGHT WALL -->
+    <g id="Mailboxes_Right_Wall">
+      <!-- Perspective transformed box container -->
+      <!-- Outer Brass Frame -->
+      <path d="M 570,510 L 670,490 L 670,750 L 570,800 Z" fill="url(#brassMetal)" stroke="#1a140b" stroke-width="3" />
+      
+      <!-- Grid of Mailbox Doors -->
+      <!-- Row 1 -->
+      <path d="M 580,525 L 610,519 L 610,575 L 580,582 Z" fill="#4a3e28" stroke="#1c160c" stroke-width="1.5" />
+      <path d="M 620,517 L 655,510 L 655,565 L 620,573 Z" fill="#3b311f" stroke="#1c160c" stroke-width="1.5" />
+      <!-- Row 2 -->
+      <path d="M 580,592 L 610,585 L 610,645 L 580,652 Z" fill="#3b311f" stroke="#1c160c" stroke-width="1.5" />
+      <path d="M 620,583 L 655,575 L 655,635 L 620,643 Z" fill="#5c4d32" stroke="#1c160c" stroke-width="1.5" />
+      <!-- Row 3 -->
+      <path d="M 580,662 L 610,655 L 610,715 L 580,722 Z" fill="#5c4d32" stroke="#1c160c" stroke-width="1.5" />
+      <path d="M 620,653 L 655,645 L 655,705 L 620,713 Z" fill="#2e2617" stroke="#1c160c" stroke-width="1.5" />
+
+      <!-- Mailbox Details (Keyholes & Name Slots) -->
+      <g fill="#0a0805">
+        <!-- Keyholes -->
+        <circle cx="600" cy="555" r="2" />
+        <circle cx="645" cy="545" r="2" />
+        <circle cx="600" cy="625" r="2" />
+        <circle cx="645" cy="613" r="2" />
+        <circle cx="600" cy="695" r="2" />
+        <circle cx="645" cy="683" r="2" />
+        <!-- Mail Slots -->
+        <path d="M 585,538 L 602,534" stroke="#000" stroke-width="2" />
+        <path d="M 625,530 L 647,525" stroke="#000" stroke-width="2" />
+        <path d="M 585,605 L 602,601" stroke="#000" stroke-width="2" />
+        <path d="M 625,596 L 647,591" stroke="#000" stroke-width="2" />
+      </g>
+      
+      <!-- Red Light Accent glint on brass edge -->
+      <path d="M 570,510 L 575,510 L 575,800 L 570,800 Z" fill="#ff2200" opacity="0.4" filter="url(#horrorGlow)" />
+    </g>
+
+    <!-- CHECKERBOARD FLOOR WITH PERSPECTIVE & REFLECTIONS -->
+    <g id="Perspective_Checkerboard_Floor">
+      <!-- Floor Base Cutout -->
+      <path d="M 0,1100 L 180,760 L 540,760 L 720,1100 L 720,1280 L 0,1280 Z" fill="#060c10" />
+
+      <!-- Polygons for Tiles (Row by Row from Back to Front) -->
+      <!-- Row 1 (Back near elevator threshold) -->
+      <polygon points="180,760 225,760 220,780 168,780" fill="url(#tileLight)" />
+      <polygon points="225,760 270,760 270,780 220,780" fill="url(#tileDark)" />
+      <polygon points="270,760 315,760 320,780 270,780" fill="url(#tileLight)" />
+      <polygon points="315,760 360,760 370,780 320,780" fill="url(#tileDark)" />
+      <polygon points="360,760 405,760 420,780 370,780" fill="url(#tileLight)" />
+      <polygon points="405,760 450,760 470,780 420,780" fill="url(#tileDark)" />
+      <polygon points="450,760 495,760 520,780 470,780" fill="url(#tileLight)" />
+      <polygon points="495,760 540,760 572,780 520,780" fill="url(#tileDark)" />
+
+      <!-- Row 2 -->
+      <polygon points="168,780 220,780 213,810 152,810" fill="url(#tileDark)" />
+      <polygon points="220,780 270,780 270,810 213,810" fill="url(#tileLight)" />
+      <polygon points="270,780 320,780 327,810 270,810" fill="url(#tileDark)" />
+      <polygon points="320,780 370,780 384,810 327,810" fill="url(#tileLight)" />
+      <polygon points="370,780 420,780 441,810 384,810" fill="url(#tileDark)" />
+      <polygon points="420,780 470,780 498,810 441,810" fill="url(#tileLight)" />
+      <polygon points="470,780 520,780 555,810 498,810" fill="url(#tileDark)" />
+      <polygon points="520,780 572,780 612,810 555,810" fill="url(#tileLight)" />
+
+      <!-- Row 3 -->
+      <polygon points="152,810 213,810 203,850 130,850" fill="url(#tileLight)" />
+      <polygon points="213,810 270,810 268,850 203,850" fill="url(#tileDark)" />
+      <polygon points="270,810 327,810 335,850 268,850" fill="url(#tileLight)" />
+      <polygon points="327,810 384,810 402,850 335,850" fill="url(#tileDark)" />
+      <polygon points="384,810 441,810 469,850 402,850" fill="url(#tileLight)" />
+      <polygon points="441,810 498,810 536,850 469,850" fill="url(#tileDark)" />
+      <polygon points="498,810 555,810 603,850 536,850" fill="url(#tileLight)" />
+      <polygon points="555,810 612,810 670,850 603,850" fill="url(#tileDark)" />
+
+      <!-- Row 4 -->
+      <polygon points="130,850 203,850 190,900 102,900" fill="url(#tileDark)" />
+      <polygon points="203,850 268,850 265,900 190,900" fill="url(#tileLight)" />
+      <polygon points="268,850 335,850 345,900 265,900" fill="url(#tileDark)" />
+      <polygon points="335,850 402,850 425,900 345,900" fill="url(#tileLight)" />
+      <polygon points="402,850 469,850 505,900 425,900" fill="url(#tileDark)" />
+      <polygon points="469,850 536,850 585,900 505,900" fill="url(#tileLight)" />
+      <polygon points="536,850 603,850 665,900 585,900" fill="url(#tileDark)" />
+
+      <!-- Row 5 (Foreground Large Tiles) -->
+      <polygon points="102,900 190,900 172,970 65,970" fill="url(#tileLight)" />
+      <polygon points="190,900 265,900 260,970 172,970" fill="url(#tileDark)" />
+      <polygon points="265,900 345,900 358,970 260,970" fill="url(#tileLight)" />
+      <polygon points="345,900 425,900 456,970 358,970" fill="url(#tileDark)" />
+      <polygon points="425,900 505,900 554,970 456,970" fill="url(#tileLight)" />
+      <polygon points="505,900 585,900 652,970 554,970" fill="url(#tileDark)" />
+
+      <!-- Row 6 (Extreme Foreground) -->
+      <polygon points="65,970 172,970 145,1060 10,1060" fill="url(#tileDark)" />
+      <polygon points="172,970 260,970 252,1060 145,1060" fill="url(#tileLight)" />
+      <polygon points="260,970 358,970 375,1060 252,1060" fill="url(#tileDark)" />
+      <polygon points="358,970 456,970 498,1060 375,1060" fill="url(#tileLight)" />
+      <polygon points="456,970 554,970 620,1060 498,1060" fill="url(#tileDark)" />
+      <polygon points="554,970 652,970 740,1060 620,1060" fill="url(#tileLight)" />
+
+      <!-- Floor Gloss & Light Spill Overlays -->
+      <!-- Cone of bright green-tinted light from elevator -->
+      <polygon points="270,760 450,760 620,1150 100,1150" fill="url(#lightCone)" />
+
+      <!-- Dramatic Shadow of Figure cast across the floor -->
+      <polygon points="350,750 410,750 530,1150 310,1150" fill="#020507" opacity="0.75" />
+
+      <!-- Wet floor sheen reflection lines -->
+      <path d="M 200,820 L 480,820" stroke="#a3e0c9" stroke-width="1" opacity="0.3" filter="url(#intenseLight)" />
+      <path d="M 150,910 L 550,910" stroke="#a3e0c9" stroke-width="1.5" opacity="0.25" filter="url(#intenseLight)" />
+      <path d="M 80,1020 L 620,1020" stroke="#71a394" stroke-width="2" opacity="0.2" filter="url(#intenseLight)" />
+    </g>
+
+    <!-- REALISTIC HORROR HUMAN CHARACTER (Standing in Elevator Doorway) -->
+    <!-- Positioned centrally, backlit by elevator with realistic anatomy: face, eyes, hair, fingers, coat -->
+    <g id="Horror_Character">
+
+      <!-- Shadow Cast behind/under character -->
+      <ellipse cx="370" cy="760" rx="45" ry="12" fill="#000000" opacity="0.9" />
+
+      <!-- Dark Trenchcoat Body Silhouette & Form -->
+      <!-- Main Coat / Body Structure -->
+      <path d="M 335,580 
+               C 320,600 305,640 295,740 
+               C 290,755 330,765 375,765 
+               C 420,765 445,755 440,740 
+               C 430,640 415,600 400,580 
+               Z" 
+            fill="#050a0d" stroke="#000000" stroke-width="2" />
+
+      <!-- Coat Details & Folds (Backlit Rim Highlights) -->
+      <!-- Left Shoulder & Sleeve (Lit by elevator interior beam) -->
+      <path d="M 335,580 C 315,610 305,670 300,740" stroke="#527d6d" stroke-width="2.5" fill="none" opacity="0.8" />
+      <!-- Right Rim Light (Sinister Red Accent Rim from indicator) -->
+      <path d="M 400,580 C 420,610 430,670 435,740" stroke="#ff2200" stroke-width="2" fill="none" opacity="0.7" filter="url(#horrorGlow)" />
+      <!-- Coat Collar & Buttons -->
+      <path d="M 350,580 L 360,640 L 370,580" fill="#0a131a" />
+      <circle cx="367" cy="650" r="2.5" fill="#1b2e38" />
+      <circle cx="366" cy="680" r="2.5" fill="#1b2e38" />
+      <circle cx="365" cy="710" r="2.5" fill="#1b2e38" />
+
+      <!-- Detailed Head & Face Anatomy -->
+      <g id="Character_Head">
+        <!-- Neck -->
+        <rect x="358" y="555" width="18" height="30" fill="#121e1a" />
+        <path d="M 358,560 L 358,580" stroke="#a3ffd0" stroke-width="1.5" opacity="0.6" /> <!-- Neck Rim Light -->
+
+        <!-- Head Base Shape -->
+        <!-- Tall, gaunt, sinister facial structure -->
+        <path d="M 348,510 
+                 C 342,530 348,555 358,565 
+                 C 368,573 372,573 378,565 
+                 C 388,555 394,530 388,510 
+                 C 382,490 354,490 348,510 Z" 
+              fill="#1a2b25" stroke="#050a08" stroke-width="2" />
+
+        <!-- Pale Skin Highlights (Creepy Eerie Flesh) -->
+        <path d="M 350,515 C 347,535 352,555 360,563 C 362,540 356,525 350,515 Z" fill="#6ba892" opacity="0.55" />
+
+        <!-- Sunken Creepy Eyes (Detailed Anatomy) -->
+        <!-- Left Eye Socket -->
+        <ellipse cx="357" cy="528" rx="5" ry="4" fill="#040806" />
+        <ellipse cx="357" cy="528" rx="2" ry="2" fill="#ffffff" filter="url(#intenseLight)" />
+        <circle cx="357" cy="528" r="0.8" fill="#000000" />
+        <!-- Right Eye Socket (In shadow / Red rim reflective) -->
+        <ellipse cx="377" cy="528" rx="5" ry="4" fill="#060202" />
+        <circle cx="377" cy="528" r="1.5" fill="#ff2200" filter="url(#intenseLight)" />
+
+        <!-- Gaunt Nose -->
+        <path d="M 366,523 L 363,540 L 368,542" fill="none" stroke="#0a1410" stroke-width="1.5" />
+        <path d="M 364,535 L 366,541" stroke="#9ee6cc" stroke-width="1" opacity="0.7" />
+
+        <!-- Sinister Parted Mouth & Teeth -->
+        <path d="M 358,552 Q 366,557 374,552 Q 366,550 358,552 Z" fill="#050807" />
+        <!-- Micro Detail: Small Pale Teeth Line -->
+        <path d="M 360,552 L 372,552" stroke="#d9f2e6" stroke-width="0.8" stroke-dasharray="1.5,1" opacity="0.9" />
+
+        <!-- Stringy Wet Dark Hair (Realistic Strands Over Face) -->
+        <path d="M 345,510 C 340,490 380,485 390,505 C 392,520 388,535 385,545" fill="none" stroke="#04080a" stroke-width="4" />
+        <!-- Individual Hair Strands -->
+        <path d="M 348,500 C 345,520 350,535 352,548" fill="none" stroke="#091412" stroke-width="1.5" />
+        <path d="M 355,492 C 358,510 357,530 360,550" fill="none" stroke="#0d1f1b" stroke-width="1.2" />
+        <path d="M 370,492 C 372,510 380,525 382,540" fill="none" stroke="#070d0b" stroke-width="1.5" />
+        <!-- Hair Light Rim -->
+        <path d="M 345,505 C 342,518 347,530 350,540" fill="none" stroke="#63a38c" stroke-width="1" opacity="0.6" />
+      </g>
+
+      <!-- DETAILED HUMAN HAND (Gripping Elevator Frame at Left) -->
+      <!-- Anatomy: 5 slender elongated creepy fingers, realistic joints and knuckles -->
+      <g id="Creepy_Hand_Gripping_Doorframe">
+        <!-- Hand Wrist extending from coat sleeve -->
+        <path d="M 285,630 L 268,622 L 265,635 L 282,645 Z" fill="#121f1a" />
+        <path d="M 268,622 L 265,635" stroke="#8ae6c3" stroke-width="1" opacity="0.8" />
+
+        <!-- Palm/Base of Hand wrapped around door frame edge (x=255) -->
+        <path d="M 260,620 C 254,622 250,628 252,636 C 254,644 260,648 264,646 Z" fill="#2c453c" />
+
+        <!-- Finger 1: Index Finger (Top) -->
+        <path d="M 256,621 C 248,620 244,623 245,627 C 246,630 252,631 257,626" fill="#3d5e52" stroke="#07120e" stroke-width="0.8" />
+        <!-- Finger 2: Middle Finger (Longest) -->
+        <path d="M 254,628 C 244,627 240,631 241,635 C 242,638 250,638 255,633" fill="#3d5e52" stroke="#07120e" stroke-width="0.8" />
+        <!-- Finger 3: Ring Finger -->
+        <path d="M 255,634 C 246,634 242,638 243,642 C 244,645 251,644 256,639" fill="#2c453c" stroke="#07120e" stroke-width="0.8" />
+        <!-- Finger 4: Pinky Finger (Smallest, curled) -->
+        <path d="M 257,640 C 250,641 246,645 247,648 C 249,650 254,649 258,644" fill="#22362f" stroke="#07120e" stroke-width="0.8" />
+        <!-- Finger 5: Thumb (Opposing, pressed against front frame face) -->
+        <path d="M 264,622 C 263,615 267,610 270,612 C 272,614 269,620 265,624 Z" fill="#4a7063" stroke="#07120e" stroke-width="0.8" />
+
+        <!-- Sharp Fingernail Highlights -->
+        <path d="M 245,625 C 244,623 246,622 247,624" stroke="#d9fff0" stroke-width="1.2" fill="none" filter="url(#intenseLight)" />
+        <path d="M 241,633 C 240,631 242,630 243,632" stroke="#d9fff0" stroke-width="1.2" fill="none" filter="url(#intenseLight)" />
+      </g>
+
+    </g>
+  </g>
+
+  <!-- ==================== LAYER 3: FOREGROUND (Framing, Glass Door, Fog & Atmosphere) ==================== -->
+  <g id="Foreground_Layer">
+
+    <!-- ATMOSPHERIC FOG & MIST LAYERS -->
+    <!-- Low Floor Fog (Greenish Cold Mist) -->
+    <path d="M -50,1000 Q 180,920 360,980 T 770,930 L 770,1280 L -50,1280 Z" fill="#132b27" opacity="0.35" filter="url(#fogEffect)" />
+    <path d="M -50,1100 Q 250,1020 500,1080 T 800,1050 L 800,1280 L -50,1280 Z" fill="#22423a" opacity="0.25" filter="url(#fogEffect)" />
+    <!-- Floating Volumetric Dust Particles in Elevator Light -->
+    <g fill="#c2ffd9" opacity="0.5" filter="url(#intenseLight)">
+      <circle cx="340" cy="450" r="1.5" />
+      <circle cx="380" cy="480" r="2" />
+      <circle cx="310" cy="530" r="1" />
+      <circle cx="410" cy="580" r="1.8" />
+      <circle cx="350" cy="640" r="2.2" />
+      <circle cx="290" cy="700" r="1.2" />
+      <circle cx="430" cy="730" r="1.5" />
+      <circle cx="370" cy="820" r="2.5" />
+    </g>
+
+    <!-- OLD GLASS ENTRANCE DOOR FRAME (Foreground Framing Left) -->
+    <g id="Foreground_Glass_Door">
+      <!-- Dark Wooden / Steel Door Frame Archway at immediate camera view -->
+      <path d="M 0,0 L 120,0 L 70,1280 L 0,1280 Z" fill="#020406" />
+      <path d="M 600,0 L 720,0 L 720,1280 L 650,1280 Z" fill="#010203" />
+
+      <!-- Glass Pane Paneling with Subtle Reflection & Grime (Left Foreground) -->
+      <path d="M 70,150 L 180,220 L 130,1100 L 40,1050 Z" fill="url(#glassReflect)" />
+      <path d="M 70,150 L 180,220 L 130,1100 L 40,1050 Z" stroke="#314e5c" stroke-width="2" opacity="0.3" fill="none" />
+      
+      <!-- Dirt / Blood Smear on Glass (Creepy Visual Detail) -->
+      <path d="M 90,450 Q 110,480 100,520 T 115,580" stroke="#3b0000" stroke-width="8" opacity="0.5" fill="none" filter="url(#shadowFilter)" />
+      <path d="M 90,450 Q 110,480 100,520 T 115,580" stroke="#800000" stroke-width="4" opacity="0.7" fill="none" />
+    </g>
+
+    <!-- CINEMATIC VIGNETTE (Dark Edge Border Overlay) -->
+    <path d="M 0,0 L 720,0 L 720,1280 L 0,1280 Z" fill="none" stroke="#010305" stroke-width="40" opacity="0.8" />
+    
+    <!-- Top & Bottom Deep Shadow Gradient -->
+    <rect x="0" y="0" width="720" height="180" fill="url(#wallGradRight)" opacity="0.7" />
+    <rect x="0" y="1100" width="720" height="180" fill="#010305" opacity="0.9" />
+
+  </g>
+</svg>
