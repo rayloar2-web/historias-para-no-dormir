@@ -1,0 +1,381 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="100%" height="100%">
+  <defs>
+    <!-- Master Lighting Gradients -->
+    <radialGradient id="bg-glow" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#0a1d24" stop-opacity="0.8"/>
+      <stop offset="60%" stop-color="#03080c" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#010305" stop-opacity="1"/>
+    </radialGradient>
+
+    <radialGradient id="button-red-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff3333" stop-opacity="1"/>
+      <stop offset="25%" stop-color="#d60b0b" stop-opacity="0.9"/>
+      <stop offset="55%" stop-color="#8a0000" stop-opacity="0.6"/>
+      <stop offset="85%" stop-color="#3a0000" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="button-light-core" cx="45%" cy="45%" r="45%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="30%" stop-color="#ff8888"/>
+      <stop offset="70%" stop-color="#dd1111"/>
+      <stop offset="100%" stop-color="#550000"/>
+    </radialGradient>
+
+    <linearGradient id="metal-panel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1f2933"/>
+      <stop offset="30%" stop-color="#111820"/>
+      <stop offset="50%" stop-color="#0b1015"/>
+      <stop offset="70%" stop-color="#18222d"/>
+      <stop offset="100%" stop-color="#070a0e"/>
+    </linearGradient>
+
+    <linearGradient id="panel-bevel" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3a4b5c" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.8"/>
+    </linearGradient>
+
+    <!-- Hand Skin Gradients -->
+    <linearGradient id="skin-cold-1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2a3b47"/>
+      <stop offset="40%" stop-color="#1c2830"/>
+      <stop offset="75%" stop-color="#0f171e"/>
+      <stop offset="100%" stop-color="#060a0d"/>
+    </linearGradient>
+
+    <linearGradient id="skin-cold-2" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#344856"/>
+      <stop offset="50%" stop-color="#1e2c36"/>
+      <stop offset="100%" stop-color="#0b1218"/>
+    </linearGradient>
+
+    <linearGradient id="skin-highlight-red" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ff2a2a" stop-opacity="0.8"/>
+      <stop offset="40%" stop-color="#aa0000" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="shadow-cast" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="fog-slice" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0d232a" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#17353d" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#0d232a" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Filters for Atmosphere and Depth -->
+    <filter id="blur-heavy" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="25"/>
+    </filter>
+    
+    <filter id="blur-medium" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+
+    <filter id="blur-soft" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+
+    <filter id="red-glow-filter" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="18" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="intense-flare" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="35" result="blur1"/>
+      <feGaussianBlur stdDeviation="10" result="blur2"/>
+      <feMerge>
+        <feMergeNode in="blur1"/>
+        <feMergeNode in="blur2"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Pattern for Elevator Wall Tiles -->
+    <pattern id="dirty-tiles" width="120" height="80" patternUnits="userSpaceOnUse">
+      <path d="M 120 0 L 0 0 0 80" fill="none" stroke="#050a0e" stroke-width="3"/>
+      <path d="M 0 40 L 120 40 M 60 0 L 60 40 M 180 40 L 180 80" fill="none" stroke="#070d12" stroke-width="1.5"/>
+      <rect width="120" height="80" fill="#000000" opacity="0.15"/>
+      <circle cx="30" cy="20" r="15" fill="#04070a" opacity="0.4" filter="url(#blur-soft)"/>
+      <circle cx="90" cy="60" r="25" fill="#020406" opacity="0.6" filter="url(#blur-soft)"/>
+    </pattern>
+  </defs>
+
+  <!-- ==================== LAYER 1: BACKGROUND ==================== -->
+  <g id="background-layer">
+    <!-- Deep Dark Base -->
+    <rect width="720" height="1280" fill="#020406"/>
+    
+    <!-- Tiled Elevator/Corridor Wall -->
+    <rect width="720" height="1280" fill="url(#dirty-tiles)" opacity="0.7"/>
+    <rect width="720" height="1280" fill="url(#bg-glow)"/>
+
+    <!-- Distant Background Corridor Perspective Lines -->
+    <path d="M-100 -100 L 250 450 L 250 1000 L -100 1380" fill="none" stroke="#0a151d" stroke-width="4"/>
+    <path d="M820 -100 L 470 450 L 470 1000 L 820 1380" fill="none" stroke="#0a151d" stroke-width="4"/>
+    <line x1="250" y1="450" x2="470" y2="450" stroke="#0a151d" stroke-width="3"/>
+    
+    <!-- Creepy Background Silhouette / Entity in Darkness -->
+    <g id="background-shadow-entity" opacity="0.4" filter="url(#blur-medium)">
+      <!-- Elongated figure standing in background gap -->
+      <path d="M 340 420 C 340 390 350 370 360 370 C 370 370 380 390 380 420 C 385 460 395 500 400 560 L 320 560 C 325 500 335 460 340 420 Z" fill="#010304"/>
+      <ellipse cx="360" cy="365" rx="14" ry="18" fill="#010304"/>
+      <!-- Glowing faint white eyes in background -->
+      <ellipse cx="354" cy="365" rx="1.5" ry="1" fill="#a8d8ea" opacity="0.7"/>
+      <ellipse cx="365" cy="365" rx="1.5" ry="1" fill="#a8d8ea" opacity="0.7"/>
+    </g>
+
+    <!-- Deep Background Fog Layers -->
+    <ellipse cx="360" cy="500" rx="400" ry="250" fill="url(#fog-slice)" filter="url(#blur-heavy)"/>
+    <ellipse cx="200" cy="800" rx="300" ry="180" fill="url(#fog-slice)" filter="url(#blur-heavy)"/>
+  </g>
+
+  <!-- ==================== LAYER 2: MIDGROUND (Elevator Frame & Doors) ==================== -->
+  <g id="midground-layer">
+    <!-- Elevator Door Frames / Steel Walls -->
+    <!-- Left Wall Panel -->
+    <path d="M 0 0 L 180 0 L 130 1280 L 0 1280 Z" fill="#080e14"/>
+    <path d="M 180 0 L 190 0 L 140 1280 L 130 1280 Z" fill="#15202b" opacity="0.6"/>
+    
+    <!-- Right Wall Panel -->
+    <path d="M 720 0 L 540 0 L 590 1280 L 720 1280 Z" fill="#05090d"/>
+    <path d="M 540 0 L 530 0 L 580 1280 L 590 1280 Z" fill="#0d151d" opacity="0.4"/>
+
+    <!-- Top Frame Structure -->
+    <path d="M 0 0 L 720 0 L 720 140 L 0 190 Z" fill="#060a0e"/>
+    <line x1="0" y1="190" x2="720" y2="140" stroke="#101921" stroke-width="3"/>
+
+    <!-- Floor with Dark Tiles & Shadows -->
+    <path d="M 130 1100 L 590 1100 L 720 1280 L 0 1280 Z" fill="#040608"/>
+    <!-- Floor perspective tile lines -->
+    <path d="M 200 1100 L 120 1280 M 280 1100 L 260 1280 M 360 1100 L 400 1280 M 440 1100 L 540 1280 M 520 1100 L 670 1280" stroke="#0a1118" stroke-width="2"/>
+    <path d="M 100 1160 L 620 1160 M 60 1220 L 670 1220" stroke="#0a1118" stroke-width="2"/>
+
+    <!-- Grime and Blood Stains in Midground -->
+    <path d="M 540 300 Q 535 380 545 420 Q 550 450 542 500" fill="none" stroke="#2a0000" stroke-width="6" opacity="0.7" filter="url(#blur-soft)"/>
+    <path d="M 160 700 Q 170 750 165 800" fill="none" stroke="#1a0303" stroke-width="12" opacity="0.6" filter="url(#blur-medium)"/>
+
+    <!-- Midground Fog -->
+    <ellipse cx="450" cy="950" rx="280" ry="120" fill="#0c1a20" opacity="0.5" filter="url(#blur-heavy)"/>
+  </g>
+
+  <!-- ==================== LAYER 3: FOREGROUND (Control Panel & Hands) ==================== -->
+  <g id="foreground-layer">
+    
+    <!-- Large Brushed Metal Elevator Button Panel (Close-up Macro Perspective) -->
+    <g id="control-panel">
+      <!-- Panel Base Shadow -->
+      <path d="M 120 180 L 660 100 L 700 1280 L 80 1280 Z" fill="#000000" opacity="0.8"/>
+      
+      <!-- Panel Surface -->
+      <path d="M 140 160 L 640 80 L 680 1280 L 100 1280 Z" fill="url(#metal-panel)"/>
+      <path d="M 140 160 L 640 80 L 645 95 L 145 175 Z" fill="url(#panel-bevel)"/>
+      <path d="M 140 160 L 145 175 L 105 1280 L 100 1280 Z" fill="#080c10"/>
+
+      <!-- Panel Screws -->
+      <!-- Top Left Screw -->
+      <circle cx="180" cy="200" r="10" fill="#151c24" stroke="#090d12" stroke-width="2"/>
+      <line x1="174" y1="196" x2="186" y2="204" stroke="#05070a" stroke-width="2"/>
+      <!-- Top Right Screw -->
+      <circle cx="600" cy="130" r="10" fill="#151c24" stroke="#090d12" stroke-width="2"/>
+      <line x1="594" y1="128" x2="606" y2="132" stroke="#05070a" stroke-width="2"/>
+      <!-- Bottom Left Screw -->
+      <circle cx="140" cy="1200" r="10" fill="#151c24" stroke="#090d12" stroke-width="2"/>
+      <line x1="135" y1="1195" x2="145" y2="1205" stroke="#05070a" stroke-width="2"/>
+
+      <!-- Inactive Dark / Unlit Elevator Buttons -->
+      <!-- Button "4" -->
+      <circle cx="430" cy="260" r="42" fill="#0d131a" stroke="#1e2936" stroke-width="4"/>
+      <circle cx="430" cy="260" r="36" fill="#080b0e"/>
+      <text x="430" y="272" font-family="Arial, sans-serif" font-weight="bold" font-size="32" fill="#1c2733" text-anchor="middle">4</text>
+
+      <!-- Button "3" -->
+      <circle cx="410" cy="400" r="42" fill="#0d131a" stroke="#1e2936" stroke-width="4"/>
+      <circle cx="410" cy="400" r="36" fill="#080b0e"/>
+      <text x="410" y="412" font-family="Arial, sans-serif" font-weight="bold" font-size="32" fill="#1c2733" text-anchor="middle">3</text>
+
+      <!-- Button "2" -->
+      <circle cx="390" cy="540" r="42" fill="#0d131a" stroke="#1e2936" stroke-width="4"/>
+      <circle cx="390" cy="540" r="36" fill="#080b0e"/>
+      <text x="390" y="552" font-family="Arial, sans-serif" font-weight="bold" font-size="32" fill="#1c2733" text-anchor="middle">2</text>
+
+      <!-- Button "1" -->
+      <circle cx="370" cy="680" r="42" fill="#0d131a" stroke="#1e2936" stroke-width="4"/>
+      <circle cx="370" cy="680" r="36" fill="#080b0e"/>
+      <text x="370" y="692" font-family="Arial, sans-serif" font-weight="bold" font-size="32" fill="#1c2733" text-anchor="middle">1</text>
+    </g>
+
+    <!-- ==================== THE FOCAL POINT: GLOWING "PB" BUTTON ==================== -->
+    <g id="illuminated-pb-button">
+      <!-- Huge Ambient Light Cast from Button onto Panel -->
+      <circle cx="340" cy="860" r="350" fill="url(#button-red-glow)" opacity="0.85"/>
+      <circle cx="340" cy="860" r="180" fill="url(#button-red-glow)" filter="url(#intense-flare)"/>
+
+      <!-- Button Metallic Housing (Pushed Down / Recessed) -->
+      <circle cx="340" cy="860" r="55" fill="#080000" stroke="#ff2222" stroke-width="3" filter="url(#red-glow-filter)"/>
+      <circle cx="340" cy="860" r="48" fill="#2b0000"/>
+
+      <!-- Core Glowing Translucent Acrylic Button -->
+      <circle cx="340" cy="860" r="44" fill="url(#button-light-core)" filter="url(#red-glow-filter)"/>
+      <circle cx="337" cy="856" r="38" fill="#ff4d4d" opacity="0.6" filter="url(#blur-soft)"/>
+
+      <!-- Button Label: PB (Planta Baja) -->
+      <text x="340" y="873" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="38" fill="#ffffff" text-anchor="middle" letter-spacing="1" filter="url(#blur-soft)">PB</text>
+      <text x="340" y="873" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="38" fill="#ffffff" text-anchor="middle" letter-spacing="1">PB</text>
+    </g>
+
+    <!-- ==================== LONG DIRECTIONAL CAST SHADOWS ==================== -->
+    <!-- Shadows radiating OUTWARD from the glowing button center (340, 860) -->
+    <g id="cast-shadows" opacity="0.85">
+      <!-- Shadow cast by hand coming from top-left -->
+      <polygon points="260,780 100,500 20,580 200,820" fill="url(#shadow-cast)"/>
+      <!-- Shadow cast by hand coming from right -->
+      <polygon points="420,840 720,780 720,920 440,890" fill="url(#shadow-cast)"/>
+      <!-- Shadow cast by bottom hand -->
+      <polygon points="320,930 180,1280 450,1280 370,930" fill="url(#shadow-cast)"/>
+      <!-- Shadow cast by top right fingers -->
+      <polygon points="380,790 650,450 720,520 410,820" fill="url(#shadow-cast)"/>
+    </g>
+
+    <!-- ==================== MULTIPLE DESPERATE CROWDED HANDS ==================== -->
+    <!-- All hands reaching for, clutching, and jamming onto the single glowing PB button -->
+
+    <!-- HAND 1: Pale, Veiny Hand from Bottom-Left (Main Index Finger Pressing Hard) -->
+    <g id="hand-primary-left">
+      <!-- Arm/Wrist -->
+      <path d="M -20 1150 C 50 1100 120 1020 190 960 L 250 1010 C 180 1080 80 1200 20 1280 Z" fill="url(#skin-cold-1)"/>
+      <path d="M -20 1150 C 50 1100 120 1020 190 960 L 250 1010 C 180 1080 80 1200 20 1280 Z" fill="url(#skin-highlight-red)"/>
+
+      <!-- Palm / Knuckles -->
+      <path d="M 180 960 C 210 930 250 910 280 930 C 300 945 290 980 250 1010 C 220 1020 190 990 180 960 Z" fill="url(#skin-cold-2)"/>
+
+      <!-- Index Finger (Extending directly onto PB button) -->
+      <path d="M 260 925 C 275 900 300 870 325 865 C 335 863 340 870 330 880 C 310 895 285 930 270 945 Z" fill="url(#skin-cold-1)"/>
+      <!-- Finger Rim Light from Button -->
+      <path d="M 310 867 C 325 863 338 865 332 878 C 318 888 300 905 300 905 Z" fill="#ff4d4d" opacity="0.85"/>
+      <!-- Fingernail -->
+      <path d="M 322 865 C 328 863 334 866 331 872 C 325 874 320 870 322 865 Z" fill="#121c24" stroke="#ff4d4d" stroke-width="0.8"/>
+
+      <!-- Middle Finger (Bent, jamming next to index) -->
+      <path d="M 285 915 C 305 890 330 875 345 875 C 352 878 348 888 335 898 C 315 915 295 935 285 930 Z" fill="url(#skin-cold-2)"/>
+      <path d="M 330 876 C 343 875 347 884 337 894 Z" fill="#ff3333" opacity="0.7"/>
+
+      <!-- Ring Finger -->
+      <path d="M 275 945 C 295 935 325 910 338 915 C 342 922 332 930 310 945 C 290 960 275 960 275 945 Z" fill="url(#skin-cold-1)"/>
+
+      <!-- Thumb (Clutching from below) -->
+      <path d="M 190 965 C 210 970 240 960 270 955 C 285 952 290 960 275 968 C 245 985 210 995 190 965 Z" fill="url(#skin-cold-2)"/>
+      <path d="M 255 956 C 275 953 282 958 272 965 Z" fill="#aa0000" opacity="0.6"/>
+    </g>
+
+    <!-- HAND 2: Desperate Creepy Hand from Top-Right (Fingers Claws Over Button) -->
+    <g id="hand-top-right">
+      <!-- Wrist/Arm coming from top right edge -->
+      <path d="M 740 600 L 580 740 C 540 760 510 750 480 770 L 520 820 C 580 780 640 730 740 680 Z" fill="url(#skin-cold-2)"/>
+      <path d="M 740 600 L 580 740 C 540 760 510 750 480 770 L 520 820 Z" fill="url(#skin-highlight-red)" opacity="0.7"/>
+
+      <!-- Index Finger (Curved claw pressing top of button) -->
+      <path d="M 480 765 C 430 775 375 810 355 835 C 348 843 355 848 365 842 C 390 825 440 795 490 785 Z" fill="url(#skin-cold-1)"/>
+      <!-- Highlight on fingertip pressing button -->
+      <path d="M 355 835 C 350 841 355 847 363 843 C 372 837 380 830 380 830 Z" fill="#ff6666"/>
+
+      <!-- Middle Finger (Long, thin, pressing center-left of button) -->
+      <path d="M 470 785 C 420 800 360 830 338 845 C 330 850 335 858 345 855 C 370 845 425 815 480 805 Z" fill="url(#skin-cold-2)"/>
+      <path d="M 338 845 C 331 850 336 857 344 854 C 355 850 365 842 365 842 Z" fill="#ff1a1a" opacity="0.9"/>
+
+      <!-- Ring Finger -->
+      <path d="M 475 810 C 435 825 385 855 365 870 C 358 875 365 882 375 875 C 400 860 445 835 485 825 Z" fill="url(#skin-cold-1)"/>
+      <path d="M 365 870 C 359 874 365 881 373 876 Z" fill="#ff4d4d"/>
+
+      <!-- Pinky Finger -->
+      <path d="M 490 825 C 455 845 415 875 395 890 C 390 894 396 900 405 893 C 425 880 465 850 500 835 Z" fill="url(#skin-cold-2)"/>
+    </g>
+
+    <!-- HAND 3: Pale Decayed Hand Reaching from Bottom Right -->
+    <g id="hand-bottom-right">
+      <!-- Forearm -->
+      <path d="M 620 1280 L 480 1020 C 450 970 410 960 385 930 L 350 955 C 380 985 410 1010 500 1280 Z" fill="url(#skin-cold-1)"/>
+      <path d="M 620 1280 L 480 1020 C 450 970 410 960 385 930 L 350 955 Z" fill="url(#skin-highlight-red)" opacity="0.5"/>
+
+      <!-- Index Finger reaching up to bottom edge of button -->
+      <path d="M 385 930 C 370 910 355 885 352 878 C 350 872 342 875 345 885 C 350 900 365 925 375 945 Z" fill="url(#skin-cold-2)"/>
+      <!-- Fingertip glow highlight -->
+      <path d="M 352 878 C 350 873 343 876 346 884 C 350 890 354 895 354 895 Z" fill="#ffffff" opacity="0.9"/>
+
+      <!-- Middle Finger overlapping index -->
+      <path d="M 400 935 C 380 910 362 890 360 882 C 357 876 350 880 352 890 C 358 905 375 930 385 950 Z" fill="url(#skin-cold-1)"/>
+      <path d="M 360 882 C 357 877 351 880 353 888 Z" fill="#ff3333"/>
+    </g>
+
+    <!-- HAND 4: Shadowy Gnarled Hand Reaching from Top Left -->
+    <g id="hand-top-left">
+      <!-- Arm -->
+      <path d="M 80 480 L 220 720 L 260 700 L 140 450 Z" fill="url(#skin-cold-1)"/>
+      <path d="M 80 480 L 220 720 L 260 700 L 140 450 Z" fill="url(#skin-highlight-red)" opacity="0.6"/>
+
+      <!-- Long Creepy Index Finger -->
+      <path d="M 230 710 C 265 745 305 790 325 830 C 330 838 338 832 332 825 C 310 785 270 740 245 700 Z" fill="url(#skin-cold-2)"/>
+      <path d="M 325 830 C 330 838 337 833 333 826 Z" fill="#ff4d4d"/>
+
+      <!-- Middle Finger pressing top-left quadrant of button -->
+      <path d="M 245 705 C 275 745 315 805 330 838 C 334 845 342 840 336 832 C 320 798 280 740 255 695 Z" fill="url(#skin-cold-1)"/>
+      <path d="M 330 838 C 334 845 341 841 337 833 Z" fill="#ffffff" opacity="0.9"/>
+
+      <!-- Ring Finger -->
+      <path d="M 255 695 C 280 735 315 785 338 825 C 342 830 347 824 342 818 C 320 780 285 730 265 685 Z" fill="url(#skin-cold-2)"/>
+    </g>
+
+    <!-- HAND 5: Extra Superimposed Desperate Fingers directly on the PB Button -->
+    <g id="overlapping-finger-cluster">
+      <!-- A finger coming straight from the left side pressing center -->
+      <path d="M 180 840 C 230 845 280 855 320 860 C 328 861 328 868 320 870 C 280 870 230 865 180 860 Z" fill="url(#skin-cold-1)"/>
+      <path d="M 305 858 C 318 860 326 861 320 869 C 310 869 300 866 305 858 Z" fill="#ff6666"/>
+      <!-- Nail -->
+      <path d="M 314 860 C 320 861 321 866 316 867 C 312 867 311 862 314 860 Z" fill="#090d12"/>
+
+      <!-- A dramatic thumb pressing down from upper center -->
+      <path d="M 310 740 C 320 770 330 810 335 845 C 336 852 344 852 343 844 C 338 810 330 770 325 740 Z" fill="url(#skin-cold-2)"/>
+      <path d="M 332 835 C 336 852 344 851 342 842 C 338 830 334 832 332 835 Z" fill="#ff1a1a"/>
+
+      <!-- Tendons / Skin wrinkles highlights under intense red light -->
+      <path d="M 260 920 Q 275 910 290 925" fill="none" stroke="#ff4d4d" stroke-width="1.5" opacity="0.7"/>
+      <path d="M 270 935 Q 285 925 300 940" fill="none" stroke="#ff4d4d" stroke-width="1.5" opacity="0.5"/>
+      <path d="M 440 790 Q 420 805 435 815" fill="none" stroke="#ff4d4d" stroke-width="1.5" opacity="0.6"/>
+      <path d="M 420 810 Q 400 825 415 835" fill="none" stroke="#ff4d4d" stroke-width="1.5" opacity="0.6"/>
+    </g>
+
+    <!-- Bloody Smears & Handprints on the Panel Surface -->
+    <g id="panel-grime-details" opacity="0.5">
+      <!-- Blood drag mark across button -->
+      <path d="M 360 840 Q 420 830 480 810 Q 520 800 560 780" fill="none" stroke="#660000" stroke-width="14" filter="url(#blur-soft)"/>
+      <path d="M 320 880 Q 260 900 200 930" fill="none" stroke="#550000" stroke-width="18" filter="url(#blur-soft)"/>
+      <!-- Fingerprints / Smudges -->
+      <ellipse cx="380" cy="760" rx="15" ry="25" fill="#440000" filter="url(#blur-soft)" transform="rotate(30 380 760)"/>
+      <ellipse cx="290" cy="800" rx="12" ry="20" fill="#440000" filter="url(#blur-soft)" transform="rotate(-20 290 800)"/>
+    </g>
+
+    <!-- ==================== ATMOSPHERIC FOREGROUND FOG & LIGHTING VIGNETTE ==================== -->
+    <g id="atmospheric-overlay" pointer-events="none">
+      <!-- Volumetric Light Rays radiating from PB Button -->
+      <path d="M 340 860 L -100 0 L 200 -100 Z" fill="url(#button-red-glow)" opacity="0.3" filter="url(#blur-medium)"/>
+      <path d="M 340 860 L 820 200 L 820 500 Z" fill="url(#button-red-glow)" opacity="0.25" filter="url(#blur-medium)"/>
+      <path d="M 340 860 L 100 1380 L -100 1100 Z" fill="url(#button-red-glow)" opacity="0.35" filter="url(#blur-medium)"/>
+
+      <!-- Low Floating Creepy Fog/Mist across Foreground -->
+      <ellipse cx="360" cy="1150" rx="450" ry="180" fill="#0a1d24" opacity="0.6" filter="url(#blur-heavy)"/>
+      <ellipse cx="360" cy="1200" rx="380" ry="100" fill="#16353e" opacity="0.35" filter="url(#blur-heavy)"/>
+      <ellipse cx="200" cy="300" rx="350" ry="150" fill="#071318" opacity="0.7" filter="url(#blur-heavy)"/>
+
+      <!-- Cinematic Dark Vignette (Darkening Frame Edges) -->
+      <path d="M 0 0 L 720 0 L 720 1280 L 0 1280 Z" fill="none" stroke="#010304" stroke-width="80" opacity="0.9" filter="url(#blur-heavy)"/>
+      <path d="M 0 0 L 720 0 L 720 1280 L 0 1280 Z" fill="none" stroke="#000000" stroke-width="40" opacity="0.95"/>
+    </g>
+
+  </g>
+</svg>

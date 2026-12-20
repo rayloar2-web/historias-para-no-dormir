@@ -1,0 +1,429 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="100%" height="100%">
+  <defs>
+    <!-- Filtros de atmósfera y desenfoque -->
+    <filter id="horrorGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="12" result="blur1"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="30" result="blur2"/>
+      <feMerge>
+        <feMergeNode in="blur2"/>
+        <feMergeNode in="blur1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="subtleGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+
+    <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="10"/>
+      <feOffset dx="15" dy="25" result="offsetblur"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.8"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="fogFilter" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="4" result="noise"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0.05  0 1 0 0 0.1  0 0 1 0 0.12  0 0 0 0.25 0" in="noise" result="coloredNoise"/>
+      <feComposite operator="in" in="coloredNoise" in2="SourceGraphic"/>
+    </filter>
+
+    <!-- Gradientes de Fondo y Metal del Ascensor -->
+    <linearGradient id="wallSteel" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0a1014"/>
+      <stop offset="25%" stop-color="#141f24"/>
+      <stop offset="50%" stop-color="#0d151a"/>
+      <stop offset="75%" stop-color="#18262c"/>
+      <stop offset="100%" stop-color="#05080a"/>
+    </linearGradient>
+
+    <linearGradient id="metalPanel" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#2a3b42"/>
+      <stop offset="30%" stop-color="#182429"/>
+      <stop offset="70%" stop-color="#0e171b"/>
+      <stop offset="100%" stop-color="#060b0d"/>
+    </linearGradient>
+
+    <linearGradient id="panelBevel" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#48636e"/>
+      <stop offset="3%" stop-color="#1d2b30"/>
+      <stop offset="97%" stop-color="#0b1114"/>
+      <stop offset="100%" stop-color="#020405"/>
+    </linearGradient>
+
+    <radialGradient id="vignetteGlow" cx="50%" cy="50%" r="65%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="60%" stop-color="#03080a" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#010304" stop-opacity="0.95"/>
+    </radialGradient>
+
+    <!-- Gradientes de Botones -->
+    <radialGradient id="buttonRim" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#607d8b"/>
+      <stop offset="40%" stop-color="#263238"/>
+      <stop offset="85%" stop-color="#0d1317"/>
+      <stop offset="100%" stop-color="#05080a"/>
+    </radialGradient>
+
+    <radialGradient id="buttonOff" cx="45%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#222f36"/>
+      <stop offset="70%" stop-color="#10171a"/>
+      <stop offset="100%" stop-color="#080c0e"/>
+    </radialGradient>
+
+    <radialGradient id="buttonActiveSix" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff9e80"/>
+      <stop offset="25%" stop-color="#ff3d00"/>
+      <stop offset="65%" stop-color="#b71c1c"/>
+      <stop offset="90%" stop-color="#5f0909"/>
+      <stop offset="100%" stop-color="#2c0303"/>
+    </radialGradient>
+
+    <!-- Gradientes de Luz Roja y Sombras Dramáticas -->
+    <radialGradient id="redLightBeam" cx="48%" cy="55%" r="50%">
+      <stop offset="0%" stop-color="#ff1744" stop-opacity="0.75"/>
+      <stop offset="25%" stop-color="#d50000" stop-opacity="0.45"/>
+      <stop offset="60%" stop-color="#8a0000" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#1a0000" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="displayLightBeam" cx="50%" cy="20%" r="60%">
+      <stop offset="0%" stop-color="#ff1744" stop-opacity="0.5"/>
+      <stop offset="40%" stop-color="#b71c1c" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#0a0101" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Gradiente de la Piel con Sombra Cadavérica e Iluminación Roja -->
+    <linearGradient id="fingerSkin" x1="0.2" y1="0.1" x2="0.8" y2="0.9">
+      <stop offset="0%" stop-color="#c9b8ab"/>
+      <stop offset="20%" stop-color="#9e8a7c"/>
+      <stop offset="50%" stop-color="#5c5756"/>
+      <stop offset="75%" stop-color="#2d3336"/>
+      <stop offset="100%" stop-color="#141a1d"/>
+    </linearGradient>
+
+    <linearGradient id="fingerRedReflection" x1="0" y1="0.5" x2="1" y2="0.5">
+      <stop offset="0%" stop-color="#ff3d00" stop-opacity="0.9"/>
+      <stop offset="40%" stop-color="#d50000" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#3e0707" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="nailGradient" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e8dcd5"/>
+      <stop offset="40%" stop-color="#bfaaa0"/>
+      <stop offset="75%" stop-color="#735c55"/>
+      <stop offset="100%" stop-color="#382121"/>
+    </linearGradient>
+  </defs>
+
+  <!-- ================= CAPA 1: FONDO GENERAL (Pared del ascensor, arañazos, sombra siniestra) ================= -->
+  <g id="layer-background">
+    <!-- Pared Trasera de Metal Industrial -->
+    <rect x="0" y="0" width="720" height="1280" fill="url(#wallSteel)"/>
+
+    <!-- Separaciones entre láminas de acero y uniones de paneles -->
+    <line x1="220" y1="0" x2="220" y2="1280" stroke="#040607" stroke-width="6"/>
+    <line x1="223" y1="0" x2="223" y2="1280" stroke="#25353d" stroke-width="1.5"/>
+
+    <!-- Textura de Arañazos Desesperados en la pared de metal (marcas de uñas angustiosas) -->
+    <g stroke="#1a272e" stroke-width="1.2" opacity="0.4" stroke-linecap="round">
+      <!-- Grupo de marcas 1 -->
+      <path d="M70,320 Q95,460 80,590"/>
+      <path d="M85,310 Q110,470 100,610"/>
+      <path d="M102,325 Q125,450 115,580"/>
+      <path d="M120,340 Q140,480 135,620"/>
+      <!-- Grupo de marcas violentas 2 -->
+      <path d="M160,780 Q130,900 150,1050"/>
+      <path d="M178,790 Q150,910 165,1030"/>
+      <path d="M195,775 Q170,925 185,1060"/>
+    </g>
+
+    <!-- Presencia o Reflejo Distorsionado Aterrador en el metal pulido -->
+    <g opacity="0.22" filter="url(#subtleGlow)">
+      <!-- Silueta alta humanoide detrás, reflejada en el acero frío -->
+      <path d="M60,-50 C110,-50 140,-10 145,50 C150,110 125,160 80,165 C30,165 15,115 15,50 C15,-10 30,-50 60,-50 Z" fill="#020405"/>
+      <!-- Hombros descarnados cayendo -->
+      <path d="M80,165 C120,180 180,220 205,320 L0,320 L0,220 C25,190 50,175 80,165 Z" fill="#020405"/>
+      <!-- Ojos reflectantes vacíos, casi imperceptibles en la penumbra -->
+      <ellipse cx="65" cy="55" rx="3.5" ry="5" fill="#a7f3d0" opacity="0.35"/>
+      <ellipse cx="95" cy="53" rx="3.5" ry="5" fill="#a7f3d0" opacity="0.35"/>
+    </g>
+
+    <!-- Manchas de óxido o suciedad goteada seca -->
+    <path d="M150,0 Q155,140 148,220 Q143,260 146,290" stroke="#0e1312" stroke-width="8" fill="none" opacity="0.7"/>
+    <path d="M150,0 Q155,140 148,220 Q143,260 146,290" stroke="#26120e" stroke-width="3" fill="none" opacity="0.4"/>
+  </g>
+
+  <!-- ================= CAPA 2: PANEL DE CONTROL Y DISPLAY DIGITAL ================= -->
+  <g id="layer-elevator-panel">
+    <!-- Marco y Placa del Panel Principal de Control (Perspectiva dramática angulada) -->
+    <polygon points="260,0 720,0 720,1280 230,1280" fill="url(#metalPanel)" filter="url(#softShadow)"/>
+    <polygon points="255,0 263,0 233,1280 225,1280" fill="url(#panelBevel)"/>
+
+    <!-- Tornillos de fijación del panel industrial -->
+    <g fill="#182327" stroke="#0a0f12" stroke-width="1.5">
+      <circle cx="280" cy="40" r="8"/>
+      <circle cx="680" cy="40" r="8"/>
+      <circle cx="260" cy="1240" r="8"/>
+      <circle cx="680" cy="1240" r="8"/>
+      <!-- Ranuras de tornillo -->
+      <line x1="275" y1="40" x2="285" y2="40" stroke="#374d57" stroke-width="2"/>
+      <line x1="675" y1="40" x2="685" y2="40" stroke="#374d57" stroke-width="2"/>
+      <line x1="255" y1="1240" x2="265" y2="1240" stroke="#374d57" stroke-width="2"/>
+      <line x1="675" y1="1240" x2="685" y2="1240" stroke="#374d57" stroke-width="2"/>
+    </g>
+
+    <!-- DISPLAY DIGITAL SUPERIOR -->
+    <!-- Caja empotrada de la pantalla indicadora -->
+    <rect x="330" y="90" width="310" height="150" rx="12" fill="#030507" stroke="#3b4d54" stroke-width="3.5"/>
+    <rect x="335" y="95" width="300" height="140" rx="8" fill="#080002"/>
+
+    <!-- Rejilla/Malla protectora del display ahumado -->
+    <path d="M335,130 L635,130 M335,165 L635,165 M335,200 L635,200" stroke="#1f0507" stroke-width="1" opacity="0.6"/>
+
+    <!-- Resplandor ambiental emitido por el display rojo sangriento -->
+    <ellipse cx="485" cy="165" rx="160" ry="90" fill="url(#displayLightBeam)"/>
+
+    <!-- Indicador Digital: FLECHA SUBIENDO (▲) Y PISO ACTUAL -->
+    <g filter="url(#horrorGlow)">
+      <!-- Flecha 'SUBE' Segmentada/Neón Sangriento -->
+      <path d="M410,185 L410,150 L430,150 L395,115 L360,150 L380,150 L380,185 Z" fill="#ff1744"/>
+      <!-- Símbolo o Número de piso "6" en el indicador display -->
+      <!-- Segmentos LED del 6 digital -->
+      <g fill="#ff1744">
+        <!-- Barra horizontal superior -->
+        <polygon points="495,120 545,120 540,129 500,129"/>
+        <!-- Barra vertical superior izquierda -->
+        <polygon points="493,125 501,130 497,155 489,152"/>
+        <!-- Barra central horizontal -->
+        <polygon points="495,155 545,155 540,164 500,164"/>
+        <!-- Barra vertical inferior izquierda -->
+        <polygon points="489,166 498,168 493,197 485,193"/>
+        <!-- Barra vertical inferior derecha -->
+        <polygon points="545,166 547,192 539,197 537,168"/>
+        <!-- Barra horizontal inferior -->
+        <polygon points="493,195 539,195 535,204 497,204"/>
+      </g>
+    </g>
+
+    <!-- Núcleo de alta luminosidad casi blanco en el display digital -->
+    <g fill="#ffebee" opacity="0.85">
+      <path d="M407,180 L407,152 L423,152 L395,123 L367,152 L383,152 L383,180 Z"/>
+      <!-- Centro del 6 -->
+      <rect x="500" y="123" width="37" height="4" rx="2"/>
+      <rect x="494" y="127" width="4" height="25" rx="2"/>
+      <rect x="498" y="158" width="38" height="4" rx="2"/>
+      <rect x="491" y="167" width="4" height="27" rx="2"/>
+      <rect x="539" y="167" width="4" height="27" rx="2"/>
+      <rect x="498" y="197" width="36" height="4" rx="2"/>
+    </g>
+
+    <!-- Reflexión diagonal de cristal en la pantalla -->
+    <path d="M335,95 L470,95 L370,235 L335,235 Z" fill="#ffffff" opacity="0.04"/>
+
+    <!-- BOTONES DEL ASCENSOR EN COLUMNA VERTICAL -->
+
+    <!-- Botón 8 (Superior inactivo) -->
+    <g id="btn-8" transform="translate(485, 360)">
+      <circle cx="0" cy="0" r="62" fill="url(#buttonRim)"/>
+      <circle cx="0" cy="0" r="54" fill="#070a0c" stroke="#1e2d33" stroke-width="2"/>
+      <circle cx="0" cy="0" r="48" fill="url(#buttonOff)"/>
+      <!-- Símbolo "8" en bajo relieve gastado -->
+      <path d="M-1,-22 C10,-22 17,-15 17,-7 C17,0 10,4 0,6 C11,8 19,15 19,23 C19,33 9,39 -1,39 C-11,39 -21,33 -21,23 C-21,15 -13,8 -2,6 C-12,4 -19,0 -19,-7 C-19,-15 -12,-22 -1,-22 Z M-1,-12 C-7,-12 -10,-8 -10,-3 C-10,2 -6,5 -1,5 C4,5 8,2 8,-3 C8,-8 5,-12 -1,-12 Z M-1,14 C-7,14 -11,18 -11,24 C-11,30 -6,33 -1,33 C4,33 9,30 9,24 C9,18 5,14 -1,14 Z" fill="#2d3f47"/>
+    </g>
+
+    <!-- Botón 7 (Inactivo contiguo) -->
+    <g id="btn-7" transform="translate(485, 510)">
+      <circle cx="0" cy="0" r="62" fill="url(#buttonRim)"/>
+      <circle cx="0" cy="0" r="54" fill="#070a0c" stroke="#1e2d33" stroke-width="2"/>
+      <circle cx="0" cy="0" r="48" fill="url(#buttonOff)"/>
+      <path d="M-15,-20 L16,-20 L16,-12 L-1,38 L-13,38 L4,-10 L-15,-10 Z" fill="#2d3f47"/>
+    </g>
+
+    <!-- BOTÓN 6: OBJETO CENTRAL (Presionado y emitiendo luz radiante roja) -->
+    <!-- Proyección de Luz y Resplandor del Botón 6 -->
+    <circle cx="485" cy="690" r="180" fill="url(#redLightBeam)"/>
+    <circle cx="485" cy="690" r="85" fill="#ff1744" opacity="0.35" filter="url(#horrorGlow)"/>
+
+    <g id="btn-6" transform="translate(485, 690)">
+      <!-- Bisel exterior metálico ancho con reflejos tensos -->
+      <circle cx="0" cy="0" r="70" fill="url(#buttonRim)"/>
+      <circle cx="0" cy="0" r="62" fill="#150204" stroke="#ff3d00" stroke-width="1.5" opacity="0.8"/>
+      
+      <!-- Fondo del botón hundido por la fuerza de la pulsación -->
+      <circle cx="2" cy="4" r="56" fill="url(#buttonActiveSix)"/>
+
+      <!-- Gráfico del número 6 grabado y encendido intensamente en fuego carmesí -->
+      <g filter="url(#subtleGlow)">
+        <path d="M12,-25 L-2,-25 C-18,-25 -26,-10 -26,9 C-26,26 -14,37 4,37 C21,37 30,25 30,10 C30,-5 19,-14 4,-14 C-9,-14 -16,-7 -18,-1 C-17,-13 -10,-17 7,-17 L12,-17 Z M4,-3 C12,-3 17,2 17,11 C17,20 11,26 3,26 C-5,26 -13,21 -13,11 C-13,2 -6,-3 4,-3 Z" fill="#ffffff"/>
+      </g>
+      <!-- Halo brillante interior del contorno del 6 -->
+      <path d="M12,-25 L-2,-25 C-18,-25 -26,-10 -26,9 C-26,26 -14,37 4,37 C21,37 30,25 30,10 C30,-5 19,-14 4,-14 C-9,-14 -16,-7 -18,-1" stroke="#ffeb3b" stroke-width="2" fill="none" opacity="0.8"/>
+    </g>
+
+    <!-- Botón 5 (Inferior inactivo) -->
+    <g id="btn-5" transform="translate(485, 870)">
+      <circle cx="0" cy="0" r="62" fill="url(#buttonRim)"/>
+      <circle cx="0" cy="0" r="54" fill="#070a0c" stroke="#1e2d33" stroke-width="2"/>
+      <circle cx="0" cy="0" r="48" fill="url(#buttonOff)"/>
+      <path d="M15,-20 L-12,-20 L-15,3 L-2,3 C9,3 17,8 17,19 C17,30 8,37 -4,37 C-15,37 -20,30 -22,23 L-11,20 C-9,25 -6,27 -2,27 C3,27 7,24 7,19 C7,13 2,11 -5,11 L-19,11 L-14,-30 L15,-30 Z" fill="#2d3f47"/>
+    </g>
+
+    <!-- Botón Alarma/Emergencia (Más abajo, con marcas de golpes desesperados) -->
+    <g id="btn-alarm" transform="translate(485, 1050)">
+      <circle cx="0" cy="0" r="55" fill="url(#buttonRim)"/>
+      <circle cx="0" cy="0" r="47" fill="#141008" stroke="#544018" stroke-width="2"/>
+      <!-- Campana amarilla sucia y apagada -->
+      <path d="M-12,12 C-12,12 12,12 12,12 C12,12 10,6 9,1 C8,-5 5,-15 0,-15 C-5,-15 -8,-5 -9,1 C-10,6 -12,12 -12,12 Z M-4,15 C-4,17 -2,19 0,19 C2,19 4,17 4,15 Z" fill="#6d581f"/>
+    </g>
+  </g>
+
+  <!-- ================= CAPA 3: SOMBRA PROYECTADA POR LA MANO Y EL BRAZO ================= -->
+  <g id="layer-hand-shadow">
+    <!-- Sombra espesa y opaca sobre el panel metálico, arrojada por la luz roja del botón y la luz de arriba -->
+    <path d="M515,705 C545,715 580,745 615,790 C665,850 710,935 735,1020 L760,1280 L520,1280 C505,1220 480,1130 465,1030 C450,940 435,845 440,780 C445,725 470,695 515,705 Z" fill="#020405" opacity="0.75" filter="url(#subtleGlow)"/>
+  </g>
+
+  <!-- ================= CAPA 4: PRIMER PLANO DETALLADO - DEDO Y MANO ANATÓMICA ================= -->
+  <!-- Mano humana realista en escorzo, crispada por la tensión, presionando firmemente el botón '6' -->
+  <g id="layer-hand-foregorund">
+    
+    <!-- Brazo y masa tenar/hipotenar (base de la mano que entra desde la derecha inferior) -->
+    <!-- Masa muscular posterior de la mano -->
+    <path d="M720,1180 C680,1050 635,930 580,850 C545,798 510,755 490,735 C482,727 470,724 463,730 C450,740 458,765 468,790 C490,845 520,935 550,1050 C575,1150 610,1235 635,1280 L720,1280 Z" fill="url(#fingerSkin)"/>
+
+    <!-- Dedos replegados en tensión (Medio, Anular y Meñique doblados bajo la palma) -->
+    <!-- Dedo Medio plegado -->
+    <g id="folded-fingers">
+      <!-- Nudillo y falange del dedo medio en tensión -->
+      <path d="M580,850 C565,865 540,885 530,915 C520,945 530,970 550,980 C570,988 595,960 605,930 C615,898 600,865 580,850 Z" fill="#2d3336" stroke="#161b1d" stroke-width="2"/>
+      <path d="M545,910 C540,930 545,950 560,960" stroke="#ff3d00" stroke-width="2.5" fill="none" opacity="0.4"/>
+      <!-- Sombra entre dedos doblados -->
+      <path d="M555,950 C570,970 590,985 620,970 C635,960 635,930 625,900" fill="#1c2124" stroke="#0e1214" stroke-width="2"/>
+      <!-- Dedo anular insinuado -->
+      <path d="M585,975 C600,1005 630,1020 655,995 C670,980 665,950 645,920" fill="#151b1e" stroke="#090d0e" stroke-width="2"/>
+    </g>
+
+    <!-- DEDO ÍNDICE (El protagonista: extendido con fuerza, nudillo marcado, arrugas y uña presionando) -->
+    <g id="index-finger">
+      <!-- Falange Proximal y Media: Forma sólida anatómica -->
+      <path d="M605,865 
+               C575,815 545,775 510,740 
+               C488,718 472,705 455,700 
+               C437,695 422,704 425,720 
+               C428,735 440,750 455,768 
+               C480,800 515,855 550,925 
+               C570,965 595,925 605,865 Z" 
+            fill="url(#fingerSkin)"/>
+
+      <!-- Falange Distal (La yema aplastándose contra el botón circular 6) -->
+      <!-- Curva de la carne achatada bajo la presión desesperada -->
+      <path d="M465,688 
+               C452,682 435,684 425,694 
+               C412,707 410,723 422,735 
+               C435,748 456,750 472,745 
+               C482,742 485,730 482,718 
+               C478,702 474,692 465,688 Z" 
+            fill="#806e63" stroke="#2c0809" stroke-width="2"/>
+
+      <!-- Uña del dedo índice (Vista en perspectiva de tres cuartos oblicua) -->
+      <!-- La uña muestra palidez cadavérica por la fuerza ejercida sobre el botón -->
+      <path d="M448,688 
+               C438,688 430,693 426,702 
+               C423,710 424,716 430,720 
+               C436,723 445,720 453,713 
+               C458,708 458,698 455,692 
+               C453,689 451,688 448,688 Z" 
+            fill="url(#nailGradient)" stroke="#382121" stroke-width="1.2"/>
+      
+      <!-- Lúnula de la uña y cutícula definida -->
+      <path d="M451,692 C447,694 443,698 444,704 C448,706 453,703 454,697 Z" fill="#69534d" opacity="0.7"/>
+      <!-- Brillo espectral en el borde de la uña húmeda/tensa -->
+      <path d="M428,704 C426,708 427,714 432,717" stroke="#ffffff" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.8"/>
+
+      <!-- Pliegues y arrugas de la articulación interfalángica distal (DIP) -->
+      <g stroke="#261a18" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="0.75">
+        <path d="M463,723 C468,728 472,737 470,744"/>
+        <path d="M468,720 C473,726 478,733 476,740"/>
+        <path d="M474,723 C478,728 482,733 481,738"/>
+      </g>
+
+      <!-- Pliegues de la articulación interfalángica proximal (PIP) - Nudillo medio prominente -->
+      <g stroke="#1a1c1d" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.8">
+        <path d="M505,745 C518,760 525,778 522,795"/>
+        <path d="M513,742 C527,758 535,778 531,795"/>
+        <path d="M523,747 C533,760 540,775 538,790"/>
+        <!-- Arrugas secundarias por tensión extrema -->
+        <path d="M500,755 C508,765 512,778 510,788" stroke-width="1.5"/>
+      </g>
+
+      <!-- Tendón extensor visible tensado como una cuerda bajo la piel pálida -->
+      <path d="M590,870 C558,820 525,775 495,735" stroke="#ded2c8" stroke-width="3" fill="none" opacity="0.25" filter="url(#subtleGlow)"/>
+
+      <!-- RESPLANDOR ROJO INTENSO FILTRÁNDOSE EN LA CARNE (Transiluminación dérmica) -->
+      <!-- La luz carmesí del botón número 6 atraviesa el borde de la yema y la carne del dedo -->
+      <path d="M425,694 
+               C415,705 413,720 423,733 
+               C432,743 450,748 468,745 
+               C475,744 480,737 478,728 
+               C465,737 448,738 436,730 
+               C427,722 425,712 433,702 Z" 
+            fill="url(#fingerRedReflection)" filter="url(#subtleGlow)"/>
+      
+      <!-- Borde inferior del dedo bañado por el sangriento haz de luz LED -->
+      <path d="M428,735 C445,758 475,810 505,860 C535,910 565,960 585,995" stroke="#ff1744" stroke-width="5" fill="none" filter="url(#subtleGlow)" opacity="0.85"/>
+      <path d="M428,735 C445,758 475,810 505,860 C535,910 565,960 585,995" stroke="#ffeb3b" stroke-width="1.5" fill="none" opacity="0.6"/>
+
+      <!-- Gotas frías de sudor en la piel crispada por el pánico -->
+      <g fill="#ffffff" opacity="0.6">
+        <ellipse cx="485" cy="722" rx="2" ry="1.2" transform="rotate(-20, 485, 722)"/>
+        <ellipse cx="518" cy="762" rx="2.5" ry="1.5" transform="rotate(-30, 518, 762)"/>
+        <ellipse cx="538" cy="805" rx="3" ry="1.8" transform="rotate(-40, 538, 805)"/>
+        <ellipse cx="458" cy="755" rx="1.8" ry="2.5"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- ================= CAPA 5: NIEBLA FRÍA, POLVO EN SUSPENSIÓN Y GRADIENTE CINEMATOGRÁFICO ================= -->
+  <g id="layer-cinematic-overlay" pointer-events="none">
+    <!-- Niebla espectral y baja temperatura en la cabina (Sensación gélida y opresiva) -->
+    <rect x="0" y="0" width="720" height="1280" fill="#09181a" filter="url(#fogFilter)" opacity="0.3"/>
+
+    <!-- Haz de luz fría descendente que corta la escena desde el techo sucio del ascensor -->
+    <polygon points="120,0 350,0 280,1280 0,1280" fill="#264852" opacity="0.08"/>
+
+    <!-- Motas de polvo o caspa flotando iluminadas cerca de la lente -->
+    <g fill="#a7c4cf" opacity="0.3">
+      <circle cx="310" cy="420" r="2.5" filter="url(#subtleGlow)"/>
+      <circle cx="280" cy="650" r="1.8"/>
+      <circle cx="430" cy="580" r="3" filter="url(#subtleGlow)"/>
+      <circle cx="390" cy="810" r="2"/>
+      <circle cx="210" cy="310" r="3.5" filter="url(#subtleGlow)"/>
+      <circle cx="610" cy="720" r="2"/>
+    </g>
+
+    <!-- Partículas rojas flotando cerca de la luz del botón pulsado -->
+    <g fill="#ff5252" opacity="0.5">
+      <circle cx="430" cy="650" r="2" filter="url(#subtleGlow)"/>
+      <circle cx="510" cy="620" r="1.5"/>
+      <circle cx="460" cy="760" r="2"/>
+    </g>
+
+    <!-- Viñeta Periférica Profunda (Cierra el encuadre vertical obligando a centrarse en el botón y el display) -->
+    <rect x="0" y="0" width="720" height="1280" fill="url(#vignetteGlow)"/>
+
+    <!-- Tinte general complementario: Frío arriba e izquierda, Rojo peligro en el foco central -->
+    <radialGradient id="ambienceTint" cx="65%" cy="60%" r="60%">
+      <stop offset="0%" stop-color="#3d0303" stop-opacity="0.35"/>
+      <stop offset="50%" stop-color="#021317" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#010507" stop-opacity="0.85"/>
+    </radialGradient>
+    <rect x="0" y="0" width="720" height="1280" fill="url(#ambienceTint)" style="mix-blend-mode: multiply;"/>
+  </g>
+</svg>

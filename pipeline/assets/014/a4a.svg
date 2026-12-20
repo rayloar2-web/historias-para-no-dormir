@@ -1,0 +1,387 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="100%" height="100%">
+  <defs>
+    <!-- Filtros de atmósfera y desenfoque -->
+    <filter id="f-fog" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="4" result="noise"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0.4  0 1 0 0 0.6  0 0 1 0 0.7  0 0 0 0.25 0" in="noise" result="coloredNoise"/>
+      <feGaussianBlur stdDeviation="18" result="blurredNoise"/>
+      <feComposite operator="in" in2="SourceGraphic"/>
+    </filter>
+
+    <filter id="f-light-bleed" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="35" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="f-door-shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="22" result="blur"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0.02  0 0 0 0 0.05  0 0 0 0.85 0"/>
+    </filter>
+
+    <filter id="f-subtle-blur">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+
+    <!-- Gradientes de Iluminación y Paredes -->
+    <radialGradient id="g-hallway-light" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#cbe9f7" stop-opacity="0.95"/>
+      <stop offset="30%" stop-color="#8bb7cd" stop-opacity="0.7"/>
+      <stop offset="65%" stop-color="#2a4e61" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#08141d" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="g-shaft-light" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#d6f0fc" stop-opacity="0.85"/>
+      <stop offset="25%" stop-color="#80afc7" stop-opacity="0.5"/>
+      <stop offset="70%" stop-color="#214252" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#07131b" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="g-wall-back" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#182329"/>
+      <stop offset="40%" stop-color="#23343a"/>
+      <stop offset="75%" stop-color="#141d21"/>
+      <stop offset="100%" stop-color="#0a0f12"/>
+    </linearGradient>
+
+    <linearGradient id="g-metal-door" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#091014"/>
+      <stop offset="15%" stop-color="#182730"/>
+      <stop offset="50%" stop-color="#2a3f4c"/>
+      <stop offset="85%" stop-color="#121e25"/>
+      <stop offset="100%" stop-color="#050a0d"/>
+    </linearGradient>
+
+    <linearGradient id="g-metal-door-right" x1="100%" y1="0%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#091014"/>
+      <stop offset="15%" stop-color="#182730"/>
+      <stop offset="50%" stop-color="#2a3f4c"/>
+      <stop offset="85%" stop-color="#121e25"/>
+      <stop offset="100%" stop-color="#050a0d"/>
+    </linearGradient>
+
+    <linearGradient id="g-floor-interior" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#0d171c"/>
+      <stop offset="40%" stop-color="#132027"/>
+      <stop offset="100%" stop-color="#05090b"/>
+    </linearGradient>
+
+    <linearGradient id="g-ceiling-lamp" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0d1b22"/>
+      <stop offset="35%" stop-color="#3d5866"/>
+      <stop offset="50%" stop-color="#7298ab"/>
+      <stop offset="65%" stop-color="#3d5866"/>
+      <stop offset="100%" stop-color="#0d1b22"/>
+    </linearGradient>
+
+    <!-- Gradientes de Ropa y Personaje -->
+    <linearGradient id="g-coat" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#091216"/>
+      <stop offset="30%" stop-color="#1a2d36"/>
+      <stop offset="70%" stop-color="#13232a"/>
+      <stop offset="100%" stop-color="#070d10"/>
+    </linearGradient>
+
+    <linearGradient id="g-coat-shading" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#223945"/>
+      <stop offset="40%" stop-color="#16262e"/>
+      <stop offset="100%" stop-color="#070e12"/>
+    </linearGradient>
+
+    <linearGradient id="g-hair" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0b0808"/>
+      <stop offset="35%" stop-color="#1f1816"/>
+      <stop offset="65%" stop-color="#130e0d"/>
+      <stop offset="100%" stop-color="#050404"/>
+    </linearGradient>
+
+    <linearGradient id="g-flesh" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#545f63"/>
+      <stop offset="50%" stop-color="#8ca0a6"/>
+      <stop offset="100%" stop-color="#3e484a"/>
+    </linearGradient>
+
+    <radialGradient id="g-red-indicator" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff3b30"/>
+      <stop offset="40%" stop-color="#b8140a"/>
+      <stop offset="85%" stop-color="#4d0502"/>
+      <stop offset="100%" stop-color="#1a0201"/>
+    </radialGradient>
+  </defs>
+
+  <!-- ================= CAPA 1: ESTRUCTURA DE FONDO (INTERIOR DEL ASCENSOR) ================= -->
+  <!-- Pared de Fondo del Ascensor -->
+  <rect x="0" y="0" width="720" height="1280" fill="#060b0e"/>
+  <rect x="130" y="140" width="460" height="780" fill="url(#g-wall-back)"/>
+
+  <!-- Paneles de Acero Inoxidable y Ranuras en la Pared Trasera -->
+  <line x1="280" y1="140" x2="280" y2="920" stroke="#0e171b" stroke-width="2"/>
+  <line x1="440" y1="140" x2="440" y2="920" stroke="#0e171b" stroke-width="2"/>
+  <line x1="130" y1="480" x2="590" y2="480" stroke="#10191e" stroke-width="2"/>
+  <line x1="130" y1="780" x2="590" y2="780" stroke="#0d1418" stroke-width="2"/>
+
+  <!-- Espejo o Panel Sucio/Deslustrado en Fondo -->
+  <rect x="160" y="220" width="400" height="230" fill="#1e2c33" opacity="0.45"/>
+  <line x1="160" y1="220" x2="560" y2="220" stroke="#334752" stroke-width="1.5" opacity="0.6"/>
+  <line x1="160" y1="450" x2="560" y2="450" stroke="#0d161a" stroke-width="2"/>
+  <!-- Manchas y Rayones en el Espejo de Acero -->
+  <path d="M 240 260 C 255 280, 248 310, 252 340 S 265 410, 260 430" stroke="#131e23" stroke-width="3" fill="none" opacity="0.5" filter="url(#f-subtle-blur)"/>
+  <path d="M 430 240 Q 425 290 410 330 T 422 410" stroke="#11191d" stroke-width="4" fill="none" opacity="0.6" filter="url(#f-subtle-blur)"/>
+  <path d="M 330 230 Q 320 300 350 380" stroke="#283a42" stroke-width="1" fill="none" opacity="0.4"/>
+  <line x1="480" y1="250" x2="510" y2="390" stroke="#0c1317" stroke-width="2.5" opacity="0.7"/>
+
+  <!-- Pasamanos de Tubo de Metal Horizontal -->
+  <rect x="130" y="680" width="460" height="14" rx="7" fill="#2d3f47"/>
+  <rect x="130" y="682" width="460" height="4" fill="#526e7a" opacity="0.8"/>
+  <rect x="130" y="688" width="460" height="6" fill="#0d1518"/>
+  <!-- Soportes del pasamanos -->
+  <rect x="190" y="686" width="16" height="28" fill="#1a262c"/>
+  <rect x="514" y="686" width="16" height="28" fill="#1a262c"/>
+
+  <!-- Indicador Digital y Lámpara de Techo Interior Fuera de Servicio -->
+  <rect x="310" y="165" width="100" height="32" rx="4" fill="#0a0808" stroke="#1d262b" stroke-width="2"/>
+  <!-- Display rojo sangre que marca un piso anómalo "-4" parpadeando -->
+  <text x="360" y="188" font-family="monospace" font-size="20" font-weight="bold" fill="#ff1a10" text-anchor="middle" letter-spacing="3" opacity="0.85" filter="url(#f-subtle-blur)">- 4</text>
+  <circle cx="395" cy="175" r="3" fill="#ff2217" filter="url(#f-subtle-blur)"/>
+  
+  <!-- Lámpara cenital del ascensor, apagada y parpadeando apenas en los bordes -->
+  <polygon points="210,140 510,140 470,165 250,165" fill="url(#g-ceiling-lamp)" opacity="0.4"/>
+
+  <!-- Paredes Laterales en Perspectiva -->
+  <!-- Pared Izquierda -->
+  <polygon points="0,0 130,140 130,920 0,1280" fill="#10191f"/>
+  <polygon points="15,60 130,170 130,900 15,1150" fill="#131e24" opacity="0.85"/>
+  <line x1="130" y1="140" x2="130" y2="920" stroke="#080c0e" stroke-width="4"/>
+  <!-- Botonera lateral interna con botón de alarma rojo brillante -->
+  <polygon points="120,520 95,530 95,780 120,760" fill="#1d2b33"/>
+  <circle cx="107" cy="580" r="5" fill="#4d5f66"/>
+  <circle cx="107" cy="610" r="5" fill="#4d5f66"/>
+  <circle cx="107" cy="640" r="5" fill="#4d5f66"/>
+  <circle cx="107" cy="680" r="7" fill="url(#g-red-indicator)" filter="url(#f-subtle-blur)"/> <!-- Botón ALARMA / STOP -->
+  <circle cx="107" cy="680" r="14" fill="#ff2217" opacity="0.25" filter="url(#f-light-bleed)"/>
+
+  <!-- Pared Derecha -->
+  <polygon points="720,0 590,140 590,920 720,1280" fill="#0d151a"/>
+  <polygon points="705,60 590,170 590,900 705,1150" fill="#0f191e" opacity="0.85"/>
+  <line x1="590" y1="140" x2="590" y2="920" stroke="#080c0e" stroke-width="4"/>
+
+  <!-- Suelo Interior del Ascensor -->
+  <polygon points="0,1280 130,920 590,920 720,1280" fill="url(#g-floor-interior)"/>
+  <!-- Líneas de baldosas de linóleo sucio en fuga hacia el centro -->
+  <line x1="240" y1="920" x2="170" y2="1280" stroke="#0a0f12" stroke-width="2.5"/>
+  <line x1="360" y1="920" x2="360" y2="1280" stroke="#090e11" stroke-width="2.5"/>
+  <line x1="480" y1="920" x2="550" y2="1280" stroke="#0a0f12" stroke-width="2.5"/>
+  <!-- Juntas horizontales en el piso -->
+  <path d="M 90 1020 L 630 1020" stroke="#090e11" stroke-width="2"/>
+  <path d="M 45 1140 L 675 1140" stroke="#070c0e" stroke-width="2.5"/>
+
+  <!-- Rieles de las puertas en el suelo -->
+  <rect x="0" y="1255" width="720" height="25" fill="#080d10"/>
+  <line x1="0" y1="1260" x2="720" y2="1260" stroke="#1d2c33" stroke-width="2"/>
+  <line x1="0" y1="1267" x2="720" y2="1267" stroke="#0e161a" stroke-width="3"/>
+  <line x1="0" y1="1274" x2="720" y2="1274" stroke="#1a272e" stroke-width="2"/>
+
+  <!-- ================= CAPA 2: PERSONAJE CENTRAL (MUJER DE ESPALDAS) ================= -->
+  <!-- Sombra proyectada por la mujer en el suelo hacia el frente (pared) por la luz del pasillo -->
+  <ellipse cx="360" cy="940" rx="95" ry="30" fill="#020406" opacity="0.9" filter="url(#f-subtle-blur)"/>
+  <polygon points="310,935 410,935 440,780 280,780" fill="#030608" opacity="0.7" filter="url(#f-subtle-blur)"/>
+
+  <!-- GRUPO PERSONAJE: Mujer petrificada de terror mirando la pared del ascensor -->
+  <g id="character-woman">
+    
+    <!-- PIERNAS Y CALZADO (De espaldas, talones hacia nosotros, puntas pegadas a la pared) -->
+    <!-- Zapato Izquierdo -->
+    <ellipse cx="320" cy="932" rx="14" ry="7" fill="#080c0e"/>
+    <path d="M 308 930 L 315 910 L 329 910 L 333 930 Z" fill="#0e1317"/>
+    <rect x="313" y="926" width="15" height="5" rx="2" fill="#050708"/> <!-- Suela/Tacón -->
+
+    <!-- Zapato Derecho -->
+    <ellipse cx="396" cy="932" rx="14" ry="7" fill="#080c0e"/>
+    <path d="M 384 930 L 391 910 L 405 910 L 409 930 Z" fill="#0e1317"/>
+    <rect x="389" y="926" width="15" height="5" rx="2" fill="#050708"/>
+
+    <!-- Piernas / Pantalones ajustados oscuros -->
+    <path d="M 308 720 L 313 830 L 314 918 L 330 918 L 333 830 L 340 720 Z" fill="#0e161a"/>
+    <path d="M 376 720 L 383 830 L 387 918 L 403 918 L 404 830 L 408 720 Z" fill="#0b1215"/>
+    <!-- Sombras entre las piernas -->
+    <polygon points="333,720 376,720 360,820" fill="#05080a"/>
+    <!-- Resalte frío en las costuras exteriores de las piernas -->
+    <line x1="309" y1="730" x2="314" y2="915" stroke="#2c424d" stroke-width="1" opacity="0.7"/>
+    <line x1="407" y1="730" x2="403" y2="915" stroke="#20313a" stroke-width="1" opacity="0.5"/>
+
+    <!-- ABRIGO / GABARDINA GRUESA (Cuerpo torácico y cadera en tensión rígida) -->
+    <!-- Base del abrigo cayendo por encima de las rodillas -->
+    <path d="M 285 540 Q 265 670 280 735 Q 355 755 435 735 Q 450 670 430 540 Z" fill="url(#g-coat)"/>
+    <path d="M 285 540 Q 265 670 280 735 Q 355 755 435 735 Q 450 670 430 540 Z" fill="url(#g-coat-shading)" opacity="0.8"/>
+
+    <!-- Pliegues profundos en la tela de la espalda provocados por postura defensiva encorvada -->
+    <path d="M 315 570 C 335 605, 340 660, 335 735" stroke="#080e12" stroke-width="5" fill="none"/>
+    <path d="M 395 565 C 385 610, 380 665, 385 735" stroke="#080e12" stroke-width="5" fill="none"/>
+    <path d="M 358 535 L 358 740" stroke="#060a0d" stroke-width="3" fill="none"/>
+    
+    <!-- Cinturón o pretina del abrigo apretada fuertemente -->
+    <path d="M 288 645 Q 360 662 426 645 L 428 668 Q 360 686 286 668 Z" fill="#0c161b"/>
+    <rect x="348" y="650" width="22" height="18" fill="#1a272e" stroke="#2d424d" stroke-width="1.5"/>
+
+    <!-- BRAZO IZQUIERDO Y MANO: Estirado y apoyado crispado contra la pared metálica -->
+    <!-- Brazo izquierdo -->
+    <path d="M 285 540 C 265 575, 240 600, 218 630 C 205 645, 195 655, 185 660 L 200 675 C 215 668, 228 650, 246 625 C 265 600, 280 575, 298 555 Z" fill="#142127"/>
+    <!-- Pliegues manga izquierda -->
+    <path d="M 245 615 Q 235 635 218 645" stroke="#090e12" stroke-width="3" fill="none"/>
+    <!-- Muñeca y Mano Izquierda (5 dedos detallados en tensión sobre la pared vertical) -->
+    <path d="M 188 658 L 175 666 L 168 676 L 180 682 Z" fill="url(#g-flesh)"/>
+    <!-- Dedos huesudos con nudillos marcados y uñas presionando el metal -->
+    <!-- Pulgar -->
+    <path d="M 180 663 Q 174 656 166 657" stroke="url(#g-flesh)" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+    <!-- Índice -->
+    <path d="M 174 668 Q 163 664 154 668" stroke="url(#g-flesh)" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+    <!-- Medio -->
+    <path d="M 172 673 Q 158 671 150 677" stroke="url(#g-flesh)" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+    <!-- Anular -->
+    <path d="M 174 677 Q 162 679 155 686" stroke="url(#g-flesh)" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <!-- Meñique crispado -->
+    <path d="M 178 681 Q 168 688 163 695" stroke="url(#g-flesh)" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+    <!-- Sombra de la mano en la pared -->
+    <ellipse cx="160" cy="680" rx="16" ry="22" fill="#020507" opacity="0.75" filter="url(#f-subtle-blur)"/>
+
+    <!-- BRAZO DERECHO: Pegado rígidamente al costado con puño apretado de terror -->
+    <path d="M 430 540 C 445 580, 448 625, 440 670 L 420 668 C 426 630, 424 590, 412 550 Z" fill="#101a20"/>
+    <!-- Puño derecho apretado con nudillos blancos por la fuerza -->
+    <ellipse cx="430" cy="682" rx="10" ry="12" fill="url(#g-flesh)"/>
+    <path d="M 423 676 C 427 673, 435 674, 438 677" stroke="#222c30" stroke-width="1.5" fill="none"/>
+    <path d="M 422 682 C 427 679, 436 680, 439 683" stroke="#222c30" stroke-width="1.5" fill="none"/>
+    <path d="M 423 688 C 427 685, 435 686, 438 689" stroke="#222c30" stroke-width="1.5" fill="none"/>
+    <path d="M 426 693 C 430 691, 435 692, 437 694" stroke="#222c30" stroke-width="1.2" fill="none"/>
+
+    <!-- CUELLO Y NUCA TENSOS (Visible levemente bajo el pelo alzado por el terror) -->
+    <path d="M 345 490 L 372 490 L 370 525 L 347 525 Z" fill="#75878d"/>
+    <!-- Tendones del cuello tensos -->
+    <line x1="352" y1="500" x2="350" y2="522" stroke="#48565a" stroke-width="2"/>
+    <line x1="367" y1="500" x2="368" y2="522" stroke="#48565a" stroke-width="2"/>
+
+    <!-- CABEZA Y CABELLO (Inclinada contra la pared frontal, negándose a mirar atrás) -->
+    <!-- Base craneal -->
+    <ellipse cx="358" cy="482" rx="36" ry="42" fill="#090707"/>
+    
+    <!-- Masa de cabello oscuro y revuelto con mechones sueltos cayendo por la espalda -->
+    <path d="M 320 480 C 315 440, 335 425, 360 425 C 390 425, 405 445, 400 485 C 395 520, 385 545, 385 565 C 375 560, 372 540, 365 542 C 358 545, 355 565, 345 565 C 335 550, 325 525, 320 480 Z" fill="url(#g-hair)"/>
+    
+    <!-- Mechones individuales de pelo en silueta realista -->
+    <path d="M 332 440 Q 320 475 328 535" stroke="#1d1615" stroke-width="2" fill="none"/>
+    <path d="M 344 430 Q 336 470 340 550" stroke="#2b201d" stroke-width="2.5" fill="none"/>
+    <path d="M 360 426 Q 362 465 363 555" stroke="#1c1514" stroke-width="3" fill="none"/>
+    <path d="M 375 432 Q 380 470 376 545" stroke="#2e2220" stroke-width="2" fill="none"/>
+    <path d="M 390 445 Q 402 485 390 535" stroke="#191211" stroke-width="2" fill="none"/>
+    <!-- Pelos sueltos y erizados por el miedo (electrizados) -->
+    <path d="M 322 460 Q 308 472 312 495" stroke="#151010" stroke-width="1.5" fill="none"/>
+    <path d="M 396 465 Q 412 475 406 505" stroke="#151010" stroke-width="1.5" fill="none"/>
+    <path d="M 340 545 Q 330 565 332 585" stroke="#100d0d" stroke-width="1.5" fill="none"/>
+    <path d="M 378 545 Q 388 568 385 588" stroke="#100d0d" stroke-width="1.5" fill="none"/>
+
+    <!-- CONTRALUZ FRÍO (RIM LIGHTING) EN LA MUJER -->
+    <!-- Luz que baña los contornos exteriores del cuerpo de la mujer viniendo desde el pasillo abierto -->
+    <path d="M 185 660 L 200 675 C 215 668, 228 650, 246 625 C 265 600, 280 575, 298 555 L 285 540 C 265 575, 240 600, 218 630 Z" fill="#9cd3eb" opacity="0.25" filter="url(#f-subtle-blur)"/>
+    <path d="M 285 540 Q 265 670 280 735 L 290 735 Q 275 670 295 540 Z" fill="#aee2f8" opacity="0.35" filter="url(#f-subtle-blur)"/>
+    <path d="M 430 540 Q 450 670 435 735 L 425 735 Q 440 670 420 540 Z" fill="#9cd3eb" opacity="0.3" filter="url(#f-subtle-blur)"/>
+    <path d="M 400 450 Q 408 490 395 535" stroke="#c0ebfc" stroke-width="2" fill="none" opacity="0.6"/>
+    <path d="M 320 450 Q 312 490 325 535" stroke="#c0ebfc" stroke-width="2" fill="none" opacity="0.6"/>
+
+    <!-- Oreja izquierda apenas visible girada levemente hacia la pared en terror -->
+    <path d="M 322 485 C 319 478, 319 470, 323 465 C 325 470, 326 480, 324 485 Z" fill="#697a80"/>
+  </g>
+
+  <!-- ================= CAPA 3: PRIMER PLANO (PUERTAS DEL ASCENSOR QUE SE ABREN) ================= -->
+  
+  <!-- RAYOS DE LUZ FRÍA Y BRUMA ENTRANDO POR LA ABERTURA -->
+  <!-- Haz de luz volumétrico vertical saliendo del pasillo hacia la cabina -->
+  <polygon points="120,0 240,0 380,1280 0,1280" fill="url(#g-hallway-light)" opacity="0.5" style="mix-blend-mode: screen;"/>
+  <polygon points="600,0 480,0 340,1280 720,1280" fill="url(#g-hallway-light)" opacity="0.5" style="mix-blend-mode: screen;"/>
+  <rect x="180" y="0" width="360" height="1280" fill="url(#g-shaft-light)" opacity="0.6" style="mix-blend-mode: screen;"/>
+
+  <!-- Niebla/Bruma gélida flotando en la abertura -->
+  <rect x="140" y="200" width="440" height="1080" fill="#a4d1e6" filter="url(#f-fog)" opacity="0.22" style="mix-blend-mode: screen;"/>
+
+  <!-- SOMBRA PROYECTADA EN EL SUELO DEL ASCENSOR: La silueta amenazante de quien está afuera en el pasillo -->
+  <!-- Silueta alta y distorsionada que se alarga desde el umbral hacia los pies de la mujer -->
+  <path d="M 360 1280 L 325 1080 C 322 1020, 335 980, 345 950 L 375 950 C 385 980, 398 1020, 395 1080 Z" fill="#010305" opacity="0.88" filter="url(#f-subtle-blur)"/>
+  <!-- Cabeza de la sombra projected acechando -->
+  <circle cx="360" cy="940" r="24" fill="#010305" opacity="0.88" filter="url(#f-subtle-blur)"/>
+  <!-- Hombros huesudos y largos de la sombra del exterior -->
+  <path d="M 315 975 Q 360 955 405 975 L 395 1020 Q 360 990 325 1020 Z" fill="#010305" opacity="0.88" filter="url(#f-subtle-blur)"/>
+
+  <!-- PUERTA IZQUIERDA DEL ASCENSOR (Pesada hoja corrediza de metal industrial) -->
+  <g id="door-left">
+    <!-- Sombra suave proyectada por el borde de la puerta hacia el interior -->
+    <rect x="120" y="0" width="60" height="1280" fill="#000000" opacity="0.85" filter="url(#f-door-shadow)"/>
+    
+    <!-- Placa principal de la puerta izquierda -->
+    <rect x="-10" y="0" width="170" height="1280" fill="url(#g-metal-door)"/>
+    
+    <!-- Textura y paneles troquelados en la puerta de metal -->
+    <rect x="15" y="80" width="105" height="480" fill="#111c22" stroke="#090f13" stroke-width="4"/>
+    <rect x="15" y="600" width="105" height="600" fill="#111c22" stroke="#090f13" stroke-width="4"/>
+    
+    <!-- Bisel / Borde vertical de goma gruesa negra de impacto en el canto de la puerta -->
+    <rect x="150" y="0" width="10" height="1280" fill="#0a0f12"/>
+    <line x1="160" y1="0" x2="160" y2="1280" stroke="#3b535e" stroke-width="1.5"/> <!-- Brillo gélido en la arista de acero -->
+    
+    <!-- Ranura mecánica del mecanismo de la puerta -->
+    <line x1="145" y1="0" x2="145" y2="1280" stroke="#06090c" stroke-width="3"/>
+  </g>
+
+  <!-- PUERTA DERECHA DEL ASCENSOR (Hoja corredera simétrica abriéndose) -->
+  <g id="door-right">
+    <!-- Sombra suave proyectada por el borde de la puerta hacia el interior -->
+    <rect x="540" y="0" width="60" height="1280" fill="#000000" opacity="0.85" filter="url(#f-door-shadow)"/>
+    
+    <!-- Placa principal de la puerta derecha -->
+    <rect x="560" y="0" width="170" height="1280" fill="url(#g-metal-door-right)"/>
+    
+    <!-- Textura y paneles troquelados en la puerta derecha -->
+    <rect x="600" y="80" width="105" height="480" fill="#111c22" stroke="#090f13" stroke-width="4"/>
+    <rect x="600" y="600" width="105" height="600" fill="#111c22" stroke="#090f13" stroke-width="4"/>
+
+    <!-- Bisel / Borde vertical de goma de impacto en el canto interior -->
+    <rect x="560" y="0" width="10" height="1280" fill="#0a0f12"/>
+    <line x1="560" y1="0" x2="560" y2="1280" stroke="#3b535e" stroke-width="1.5"/> <!-- Brillo gélido en la arista opuesta -->
+
+    <!-- Ranura mecánica -->
+    <line x1="575" y1="0" x2="575" y2="1280" stroke="#06090c" stroke-width="3"/>
+  </g>
+
+  <!-- MARCO SUPERIOR DEL HUECO DEL ASCENSOR (Dintel) -->
+  <polygon points="0,0 720,0 720,70 560,95 160,95 0,70" fill="#0b1318"/>
+  <line x1="160" y1="95" x2="560" y2="95" stroke="#1d2c33" stroke-width="3"/>
+  <!-- Mecanismo de suspensión superior visible en el dintel -->
+  <rect x="180" y="65" width="360" height="15" fill="#060a0d"/>
+  <line x1="180" y1="72" x2="540" y2="72" stroke="#374f5c" stroke-width="1.5"/>
+
+  <!-- ================= CAPA DE POLVO, PARTICULAS EN SUSPENSIÓN Y GRANO CINEMATOGRÁFICO ================= -->
+  <!-- Gotas y partículas de polvo flotando iluminadas en el haz frío -->
+  <circle cx="280" cy="380" r="1.5" fill="#eaf7fc" opacity="0.6"/>
+  <circle cx="340" cy="310" r="2.2" fill="#d8f1fc" opacity="0.8" filter="url(#f-subtle-blur)"/>
+  <circle cx="410" cy="420" r="1.2" fill="#eaf7fc" opacity="0.5"/>
+  <circle cx="260" cy="620" r="1.8" fill="#d8f1fc" opacity="0.7"/>
+  <circle cx="450" cy="580" r="1.5" fill="#eaf7fc" opacity="0.6"/>
+  <circle cx="320" cy="740" r="2.5" fill="#ffffff" opacity="0.4" filter="url(#f-subtle-blur)"/>
+  <circle cx="390" cy="810" r="1.5" fill="#d8f1fc" opacity="0.7"/>
+  <circle cx="290" cy="890" r="2" fill="#d8f1fc" opacity="0.5"/>
+  <circle cx="440" cy="850" r="1.8" fill="#eaf7fc" opacity="0.6"/>
+  <circle cx="360" cy="620" r="1.2" fill="#ffffff" opacity="0.5"/>
+  <circle cx="220" cy="490" r="2" fill="#cbe9f7" opacity="0.5"/>
+  <circle cx="490" cy="460" r="1.5" fill="#cbe9f7" opacity="0.4"/>
+
+  <!-- Resplandor frío cegador arriba en la rendija que genera silueteado dramático -->
+  <ellipse cx="360" cy="80" rx="140" ry="12" fill="#def2fa" opacity="0.3" filter="url(#f-light-bleed)"/>
+
+  <!-- ACENTO ROJO MACABRO FINAL: Un hilo de líquido o condensación roja oscura escurriendo por la pared del ascensor -->
+  <path d="M 220 140 Q 222 280 220 340 T 223 460" stroke="#7a0808" stroke-width="1.8" fill="none" opacity="0.7"/>
+  <circle cx="223" cy="462" r="2" fill="#a80d0d" opacity="0.8"/>
+
+  <!-- VIÑETEADO CINEMATOGRÁFICO GENERAL (Encuadre claustrofóbico envolvente) -->
+  <rect x="0" y="0" width="720" height="1280" fill="none" stroke="#020406" stroke-width="40" opacity="0.95"/>
+</svg>

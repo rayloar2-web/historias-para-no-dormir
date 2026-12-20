@@ -1,0 +1,473 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="100%" height="100%">
+  <defs>
+    <!-- Filters for Atmosphere & Lighting -->
+    <filter id="greenGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="12" result="blur1" />
+      <feGaussianBlur in="SourceGraphic" stdDeviation="35" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="intenseGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blur1" />
+      <feGaussianBlur in="SourceGraphic" stdDeviation="25" result="blur2" />
+      <feGaussianBlur in="SourceGraphic" stdDeviation="60" result="blur3" />
+      <feMerge>
+        <feMergeNode in="blur3" />
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="8" />
+      <feOffset dx="-5" dy="10" result="offsetblur" />
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.6" />
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="doorShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="15" />
+      <feOffset dx="-10" dy="5" />
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.8" />
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- Fog & Texture Turbulence -->
+    <filter id="fogNoise" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="4" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="35" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    <!-- Gradients -->
+    <!-- Background Vignette & Ambient -->
+    <radialGradient id="bgVignette" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#0c181c" />
+      <stop offset="50%" stop-color="#060d12" />
+      <stop offset="100%" stop-color="#010305" />
+    </radialGradient>
+
+    <!-- Toxic Eerie Light from Gap -->
+    <radialGradient id="gapLightGlow" cx="48%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#6ee7b7" stop-opacity="1" />
+      <stop offset="15%" stop-color="#10b981" stop-opacity="0.9" />
+      <stop offset="40%" stop-color="#047857" stop-opacity="0.6" />
+      <stop offset="70%" stop-color="#022c22" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#011711" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="lightBeamHoriz" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#059669" stop-opacity="0" />
+      <stop offset="35%" stop-color="#10b981" stop-opacity="0.3" />
+      <stop offset="48%" stop-color="#a7f3d0" stop-opacity="0.95" />
+      <stop offset="52%" stop-color="#a7f3d0" stop-opacity="0.95" />
+      <stop offset="65%" stop-color="#10b981" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#059669" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Metallic Elevator Doors Gradient -->
+    <linearGradient id="metalDoorLeft" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0b1015" />
+      <stop offset="30%" stop-color="#18222a" />
+      <stop offset="70%" stop-color="#0f171e" />
+      <stop offset="90%" stop-color="#1b2832" />
+      <stop offset="97%" stop-color="#2c3e4c" />
+      <stop offset="100%" stop-color="#080d11" />
+    </linearGradient>
+
+    <linearGradient id="metalDoorRight" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#05090c" />
+      <stop offset="3%" stop-color="#2a3c4a" />
+      <stop offset="10%" stop-color="#141e26" />
+      <stop offset="50%" stop-color="#0d141a" />
+      <stop offset="80%" stop-color="#162029" />
+      <stop offset="100%" stop-color="#060a0d" />
+    </linearGradient>
+
+    <!-- Metallic Door Edge Highlight -->
+    <linearGradient id="doorEdgeHighlight" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#34d399" />
+      <stop offset="40%" stop-color="#a7f3d0" />
+      <stop offset="100%" stop-color="#064e3b" opacity="0.2" />
+    </linearGradient>
+
+    <!-- Floor Gradient & Reflections -->
+    <linearGradient id="floorGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#071116" />
+      <stop offset="30%" stop-color="#0a181d" />
+      <stop offset="100%" stop-color="#020507" />
+    </linearGradient>
+
+    <linearGradient id="floorLightSpill" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.7" />
+      <stop offset="20%" stop-color="#10b981" stop-opacity="0.4" />
+      <stop offset="60%" stop-color="#047857" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#011711" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Wall & Ceiling Shading -->
+    <linearGradient id="wallGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d151c" />
+      <stop offset="50%" stop-color="#070c10" />
+      <stop offset="100%" stop-color="#020406" />
+    </linearGradient>
+
+    <!-- Pale Skin Gradients for Creepy Hand -->
+    <linearGradient id="skinBase" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e2e8f0" />
+      <stop offset="25%" stop-color="#cbd5e1" />
+      <stop offset="55%" stop-color="#94a3b8" />
+      <stop offset="80%" stop-color="#475569" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+
+    <linearGradient id="skinGreenTint" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6ee7b7" stop-opacity="0.6" />
+      <stop offset="40%" stop-color="#34d399" stop-opacity="0.2" />
+      <stop offset="80%" stop-color="#059669" stop-opacity="0" />
+    </linearGradient>
+
+    <linearGradient id="skinShadow" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#022c22" stop-opacity="0.8" />
+      <stop offset="50%" stop-color="#0f172a" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#020617" stop-opacity="0.95" />
+    </linearGradient>
+
+    <!-- Red Accent - Emergency Light / Blood Hint -->
+    <radialGradient id="redAccentGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff1e40" stop-opacity="1" />
+      <stop offset="30%" stop-color="#990012" stop-opacity="0.7" />
+      <stop offset="70%" stop-color="#4a0006" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+    
+    <linearGradient id="redIndicator" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ff4d4d" />
+      <stop offset="50%" stop-color="#b91c1c" />
+      <stop offset="100%" stop-color="#450a0a" />
+    </linearGradient>
+
+    <!-- Door Texture Pattern (Vertical Brushed Metal) -->
+    <pattern id="brushedMetal" width="4" height="20" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="20" stroke="#ffffff" stroke-opacity="0.02" stroke-width="1" />
+      <line x1="2" y1="0" x2="2" y2="20" stroke="#000000" stroke-opacity="0.15" stroke-width="1" />
+    </pattern>
+    
+    <!-- Wall Tile Pattern -->
+    <pattern id="wallTiles" width="60" height="120" patternUnits="userSpaceOnUse">
+      <path d="M 60 0 L 0 0 0 120 60 120 Z" fill="none" stroke="#04080c" stroke-width="3" />
+      <path d="M 0 60 L 60 60" fill="none" stroke="#04080c" stroke-width="2" />
+      <rect width="60" height="120" fill="#ffffff" fill-opacity="0.01" />
+    </pattern>
+  </defs>
+
+  <!-- ================= LAYER 1: BACKGROUND & ENVIRONMENT ================= -->
+  <!-- Deep Background Envelope -->
+  <rect x="0" y="0" width="720" height="1280" fill="url(#bgVignette)" />
+
+  <!-- Hallway Walls (Left & Right Perspective Sides) -->
+  <!-- Left Wall -->
+  <path d="M 0 0 L 140 180 L 140 1060 L 0 1280 Z" fill="url(#wallGradient)" />
+  <path d="M 0 0 L 140 180 L 140 1060 L 0 1280 Z" fill="url(#wallTiles)" opacity="0.7" />
+  <path d="M 140 180 L 140 1060" stroke="#1e293b" stroke-width="3" />
+
+  <!-- Right Wall -->
+  <path d="M 720 0 L 580 180 L 580 1060 L 720 1280 Z" fill="url(#wallGradient)" />
+  <path d="M 720 0 L 580 180 L 580 1060 L 720 1280 Z" fill="url(#wallTiles)" opacity="0.7" />
+  <path d="M 580 180 L 580 1060" stroke="#1e293b" stroke-width="3" />
+
+  <!-- Outer Elevator Frame Wall (Front Facing) -->
+  <path d="M 140 0 L 580 0 L 580 180 L 140 180 Z" fill="#090e13" />
+  <path d="M 140 180 L 180 210 L 540 210 L 580 180 Z" fill="#111822" />
+
+  <!-- Floor (Polished Hallway Tiles with Perspective) -->
+  <path d="M 0 1280 L 140 1060 L 580 1060 L 720 1280 Z" fill="url(#floorGrad)" />
+  
+  <!-- Floor Grid Lines -->
+  <g stroke="#1a2936" stroke-width="1.5" opacity="0.6">
+    <!-- Perspective lines -->
+    <line x1="270" y1="1060" x2="180" y2="1280" />
+    <line x1="360" y1="1060" x2="360" y2="1280" />
+    <line x1="450" y1="1060" x2="540" y2="1280" />
+    <!-- Horizontal tile joints -->
+    <line x1="112" y1="1104" x2="608" y2="1104" />
+    <line x1="77" y1="1158" x2="643" y2="1158" />
+    <line x1="35" y1="1224" x2="685" y2="1224" />
+  </g>
+
+  <!-- Elevator Frame / Architrave (Outer Metallic Border) -->
+  <rect x="165" y="195" width="390" height="870" fill="#05080b" stroke="#1e293b" stroke-width="2" />
+  <!-- Frame Bevels -->
+  <path d="M 165 195 L 190 220 L 190 1060 L 165 1065 Z" fill="#16202c" />
+  <path d="M 555 195 L 530 220 L 530 1060 L 555 1065 Z" fill="#0b1017" />
+  <path d="M 165 195 L 555 195 L 530 220 L 190 220 Z" fill="#212e3d" />
+
+  <!-- Top Floor Display / Indicator Panel (Elevator Overhead) -->
+  <rect x="310" y="115" width="100" height="45" rx="4" fill="#030507" stroke="#1e2d3d" stroke-width="2" />
+  <rect x="316" y="121" width="88" height="33" rx="2" fill="#0a0002" />
+  
+  <!-- Crimson Red Glow from Display Panel (Accent Light 1) -->
+  <circle cx="360" cy="137" r="40" fill="url(#redAccentGlow)" />
+  <!-- Floor Arrow/Digital Signal (Abstract Ominous Symbol) -->
+  <path d="M 348 143 L 360 127 L 372 143 L 366 143 L 366 149 L 354 149 L 354 143 Z" fill="url(#redIndicator)" filter="url(#intenseGlow)" />
+  <circle cx="330" cy="137" r="3" fill="#ff1e40" filter="url(#intenseGlow)" />
+  <circle cx="390" cy="137" r="3" fill="#ff1e40" filter="url(#intenseGlow)" />
+
+  <!-- Shadow under Top Frame Overlay -->
+  <rect x="190" y="220" width="340" height="15" fill="black" opacity="0.7" />
+
+  <!-- ================= LAYER 2: MIDGROUND (ELEVATOR INTERIOR & DOORS) ================= -->
+
+  <!-- 2A. ELEVATOR INNER VOID (Visible through narrow gap) -->
+  <!-- Gap bounds: X = 330 to X = 410 (80px gap) -->
+  <g id="elevatorInterior">
+    <!-- Deep Pitch Black Interior Base -->
+    <rect x="325" y="220" width="90" height="840" fill="#010403" />
+    
+    <!-- Creepy Background Details inside Elevator -->
+    <!-- Distorted Back Wall Corner -->
+    <path d="M 380 220 L 380 1060" stroke="#051a14" stroke-width="3" />
+    
+    <!-- Horrifying Silhouette inside Gap (Eerie subtle face/shadow in mist) -->
+    <path d="M 360 420 Q 375 400 390 425 Q 400 460 385 500 C 370 540 365 580 370 630 L 340 630 Z" fill="#020d09" opacity="0.85" />
+    <!-- Glowing Eye Specular inside Darkness -->
+    <circle cx="372" cy="445" r="2" fill="#a7f3d0" filter="url(#intenseGlow)" opacity="0.7" />
+
+    <!-- INTENSE GREEN VOLUMETRIC LIGHT RAYS spilling out -->
+    <!-- Main Backlight Core -->
+    <rect x="330" y="220" width="75" height="840" fill="url(#gapLightGlow)" />
+    
+    <!-- Volumetric Beam Shapes -->
+    <polygon points="345,220 395,220 430,1060 310,1060" fill="url(#lightBeamHoriz)" opacity="0.6" />
+    <polygon points="360,220 375,220 490,1060 270,1060" fill="url(#lightBeamHoriz)" filter="url(#greenGlow)" opacity="0.8" />
+    
+    <!-- Fog Particles / Volumetric Noise inside the gap -->
+    <g filter="url(#fogNoise)" opacity="0.35">
+      <rect x="310" y="220" width="120" height="840" fill="#10b981" />
+    </g>
+  </g>
+
+  <!-- Floor Light Reflection Spill (From Elevator Gap onto Hallway Floor) -->
+  <g id="floorReflection">
+    <polygon points="330,1060 410,1060 550,1280 170,1280" fill="url(#floorLightSpill)" />
+    <polygon points="355,1060 385,1060 420,1280 300,1280" fill="#a7f3d0" opacity="0.3" filter="url(#greenGlow)" />
+    <!-- Red Accent reflection on wet floor -->
+    <ellipse cx="360" cy="1120" rx="90" ry="15" fill="url(#redAccentGlow)" opacity="0.4" />
+  </g>
+
+
+  <!-- 2B. THE CLOSING ELEVATOR DOORS -->
+  
+  <!-- LEFT ELEVATOR DOOR -->
+  <g id="leftDoor">
+    <!-- Door Panel Base -->
+    <rect x="190" y="220" width="145" height="840" fill="url(#metalDoorLeft)" />
+    <rect x="190" y="220" width="145" height="840" fill="url(#brushedMetal)" opacity="0.7" />
+    
+    <!-- Door Panel Vertical Shading & Bevels -->
+    <line x1="191" y1="220" x2="191" y2="1060" stroke="#3a4d5c" stroke-width="2" opacity="0.8" />
+    <line x1="333" y1="220" x2="333" y2="1060" stroke="#000000" stroke-width="3" />
+    
+    <!-- Metallic Edge Highlight (Facing the gap & catching green light) -->
+    <rect x="331" y="220" width="4" height="840" fill="url(#doorEdgeHighlight)" filter="url(#greenGlow)" opacity="0.9" />
+    <rect x="334" y="220" width="1" height="840" fill="#ffffff" opacity="0.6" />
+
+    <!-- Left Door Inner Shadow (Depth) -->
+    <rect x="190" y="220" width="20" height="840" fill="black" opacity="0.4" />
+    
+    <!-- Green Light Cast on Left Door Face -->
+    <path d="M 270 220 L 335 220 L 335 1060 L 240 1060 Z" fill="url(#gapLightGlow)" opacity="0.25" style="mix-blend-mode: screen;" />
+  </g>
+
+  <!-- RIGHT ELEVATOR DOOR -->
+  <g id="rightDoor">
+    <!-- Door Shadow Cast to the Right -->
+    <rect x="405" y="220" width="125" height="840" fill="url(#metalDoorRight)" />
+    <rect x="405" y="220" width="125" height="840" fill="url(#brushedMetal)" opacity="0.7" />
+
+    <!-- Door Panel Vertical Lines & Bevels -->
+    <line x1="406" y1="220" x2="406" y2="1060" stroke="#000000" stroke-width="4" />
+    <line x1="408" y1="220" x2="408" y2="1060" stroke="#52687a" stroke-width="1.5" opacity="0.8" />
+    <line x1="529" y1="220" x2="529" y2="1060" stroke="#090d12" stroke-width="2" />
+
+    <!-- Metallic Edge Highlight on Right Door Rim -->
+    <rect x="405" y="220" width="2" height="840" fill="#a7f3d0" filter="url(#greenGlow)" opacity="0.8" />
+
+    <!-- Green Light Cast on Right Door Face -->
+    <path d="M 405 220 L 450 220 L 490 1060 L 405 1060 Z" fill="url(#gapLightGlow)" opacity="0.2" style="mix-blend-mode: screen;" />
+    
+    <!-- Dark Shadow Overlay on Right Door -->
+    <rect x="420" y="220" width="110" height="840" fill="#020406" opacity="0.6" />
+  </g>
+
+  <!-- Dark Gap Edge Rubber/Seals -->
+  <rect x="330" y="220" width="5" height="840" fill="#0a0f0d" />
+  <rect x="400" y="220" width="5" height="840" fill="#0a0f0d" />
+
+
+  <!-- ================= LAYER 3: FOREGROUND (CREEPY PALE HAND & FOG) ================= -->
+
+  <!-- Atmospheric Creeping Fog (Mid-to-Foreground) -->
+  <g filter="url(#fogNoise)" opacity="0.28">
+    <ellipse cx="360" cy="980" rx="280" ry="90" fill="#34d399" />
+    <ellipse cx="330" cy="600" rx="150" ry="180" fill="#059669" />
+    <ellipse cx="400" cy="1050" rx="220" ry="70" fill="#a7f3d0" />
+  </g>
+
+  <!-- THE PALE CREEPY HAND GRIPPING THE LEFT DOOR EDGE -->
+  <!-- Hand Positioned around X: 270 - 350, Y: 520 - 780 -->
+  <g id="creepyHand" filter="url(#doorShadow)">
+    
+    <!-- Shadow Cast by Hand onto the Left Door Body -->
+    <g opacity="0.65">
+      <path d="M 235 565 C 230 550 250 530 280 535 C 300 540 320 530 330 525 L 330 760 C 310 770 280 770 260 740 C 240 710 245 680 235 665 C 225 650 230 610 235 565 Z" fill="#010507" filter="url(#softShadow)" />
+    </g>
+
+    <!-- WRIST & ARM (Extending from pitch black interior around door edge) -->
+    <!-- Inner Arm Structure -->
+    <path d="M 350 615 C 345 610 338 605 330 608 C 320 612 315 625 315 640 L 330 655 C 340 650 350 640 350 615 Z" fill="url(#skinShadow)" />
+    
+    <!-- MAIN HAND & PALM EDGE (Grouting over the 3D metal door rim) -->
+    <!-- Base Palm / Dorsal side of hand wrapped from inside gap to outer door -->
+    <path d="M 335 550 
+             C 325 545 305 540 290 555 
+             C 278 567 275 590 272 610 
+             C 270 630 268 655 265 675 
+             C 260 695 255 715 270 735 
+             C 282 750 305 755 335 740 
+             L 340 700 C 330 680 325 640 335 590 Z" 
+          fill="url(#skinBase)" />
+
+    <!-- Greenish Toxic Highlight Overlay on Skin Base -->
+    <path d="M 335 550 
+             C 325 545 305 540 290 555 
+             C 278 567 275 590 272 610 
+             C 270 630 268 655 265 675 
+             C 260 695 255 715 270 735 
+             C 282 750 305 755 335 740 
+             L 340 700 C 330 680 325 640 335 590 Z" 
+          fill="url(#skinGreenTint)" style="mix-blend-mode: color-dodge;" />
+
+    <!-- Tendons & Veins on Back of Hand (Realistic Creepy Detail) -->
+    <g opacity="0.4" stroke="#1e3a3a" stroke-width="1.5" fill="none">
+      <!-- Blue/Green Veins -->
+      <path d="M 330 570 Q 305 595 295 640 T 280 710" stroke="#0f4c3a" stroke-width="2" />
+      <path d="M 325 580 Q 310 620 300 660" stroke="#1d4ed8" opacity="0.3" />
+      <!-- Extensor Tendons (Stretched tight) -->
+      <path d="M 330 555 L 295 570" stroke="#e2e8f0" stroke-width="1" opacity="0.6" />
+      <path d="M 330 565 L 285 615" stroke="#e2e8f0" stroke-width="1.2" opacity="0.6" />
+      <path d="M 330 575 L 280 660" stroke="#e2e8f0" stroke-width="1.2" opacity="0.6" />
+      <path d="M 325 585 L 278 705" stroke="#e2e8f0" stroke-width="1" opacity="0.5" />
+    </g>
+
+    <!-- FINGERS WRAPPING AROUND THE EDGE (Detailed Realistic Anatomy) -->
+
+    <!-- 1. INDEX FINGER (Top Finger) -->
+    <!-- Finger Shadow -->
+    <path d="M 335 530 C 310 530 280 540 270 555 C 265 563 275 570 285 565 C 300 558 320 552 335 550 Z" fill="#030a07" opacity="0.5" />
+    <!-- Finger Main Body -->
+    <path d="M 340 532 
+             C 320 530 295 538 275 550 
+             C 260 559 255 573 268 578 
+             C 282 582 300 568 322 562 
+             C 332 559 338 555 342 546 Z" 
+          fill="url(#skinBase)" />
+    <path d="M 340 532 C 320 530 295 538 275 550 C 260 559 255 573 268 578 C 282 582 300 568 322 562 Z" fill="url(#skinGreenTint)" />
+    <!-- Knuckle Wrinkles (Index) -->
+    <path d="M 300 546 Q 302 555 298 563 M 315 541 Q 317 549 313 558" stroke="#334155" stroke-width="1.2" opacity="0.7" fill="none" />
+    <!-- Fingernail (Dirty, Long, Sharp) -->
+    <path d="M 264 562 C 258 565 256 573 265 576 C 269 574 270 567 264 562 Z" fill="#2d2325" stroke="#090506" stroke-width="0.8" />
+    <path d="M 263 564 C 260 567 260 572 265 574 Z" fill="#84635c" opacity="0.6" />
+
+    <!-- 2. MIDDLE FINGER (Longest, Gripping tightly) -->
+    <!-- Finger Shadow -->
+    <path d="M 340 580 C 310 580 270 595 255 615 C 250 625 265 632 280 625 C 300 615 325 605 342 600 Z" fill="#030a07" opacity="0.5" />
+    <!-- Finger Main Body -->
+    <path d="M 342 582 
+             C 315 580 282 590 260 605 
+             C 245 615 240 630 256 636 
+             C 272 642 295 624 322 614 
+             C 335 609 342 602 345 592 Z" 
+          fill="url(#skinBase)" />
+    <path d="M 342 582 C 315 580 282 590 260 605 C 245 615 240 630 256 636 C 272 642 295 624 322 614 Z" fill="url(#skinGreenTint)" />
+    <!-- Knuckle Joints & Creases (Middle) -->
+    <path d="M 285 597 Q 288 610 282 620 M 305 590 Q 308 602 302 612" stroke="#1e293b" stroke-width="1.5" opacity="0.75" fill="none" />
+    <path d="M 252 619 C 248 622 245 628 251 633 C 255 632 258 625 252 619 Z" fill="#231a1c" stroke="#090506" stroke-width="0.8" />
+    <path d="M 251 621 C 249 624 249 628 253 631 Z" fill="#6e524b" opacity="0.6" />
+
+    <!-- 3. RING FINGER -->
+    <!-- Finger Shadow -->
+    <path d="M 338 645 C 310 650 275 665 260 682 C 258 690 270 695 282 688 C 300 678 325 668 340 660 Z" fill="#030a07" opacity="0.5" />
+    <!-- Finger Main Body -->
+    <path d="M 340 646 
+             C 315 648 285 660 265 675 
+             C 252 685 248 697 262 703 
+             C 276 708 298 692 322 678 
+             C 334 671 340 664 342 654 Z" 
+          fill="url(#skinBase)" />
+    <path d="M 340 646 C 315 648 285 660 265 675 C 252 685 248 697 262 703 C 276 708 298 692 322 678 Z" fill="url(#skinGreenTint)" />
+    <!-- Knuckle Creases (Ring) -->
+    <path d="M 288 670 Q 290 682 284 692 M 310 662 Q 312 672 306 682" stroke="#1e293b" stroke-width="1.4" opacity="0.75" fill="none" />
+    <!-- Fingernail -->
+    <path d="M 256 689 C 251 692 250 698 257 702 C 261 700 262 694 256 689 Z" fill="#2b1c1f" stroke="#090506" stroke-width="0.8" />
+
+    <!-- 4. PINKY FINGER (Smallest, curled tightly around edge) -->
+    <!-- Finger Body -->
+    <path d="M 335 700 
+             C 315 708 292 722 276 735 
+             C 265 744 262 755 273 760 
+             C 285 764 304 748 324 732 
+             C 333 724 337 716 338 708 Z" 
+          fill="url(#skinBase)" />
+    <path d="M 335 700 C 315 708 292 722 276 735 C 265 744 262 755 273 760 C 285 764 304 748 324 732 Z" fill="url(#skinGreenTint)" />
+    <!-- Knuckle Creases (Pinky) -->
+    <path d="M 292 728 Q 294 738 288 746" stroke="#1e293b" stroke-width="1.2" opacity="0.7" fill="none" />
+    <!-- Fingernail -->
+    <path d="M 268 748 C 264 750 263 756 269 759 C 273 758 273 752 268 748 Z" fill="#211517" stroke="#090506" stroke-width="0.8" />
+
+    <!-- 5. THUMB (Peeking from behind door rim inside the gap) -->
+    <path d="M 338 522 C 342 510 350 500 355 495 C 360 505 355 520 346 530 Z" fill="url(#skinShadow)" />
+    <path d="M 340 518 C 343 510 348 504 353 500 C 355 506 352 516 345 524 Z" fill="url(#skinGreenTint)" />
+
+    <!-- Skin Highlights (Specular Light from Green Backlight catching edge of hand) -->
+    <path d="M 338 534 C 322 531 298 539 278 551 C 270 556 268 563 274 565 C 284 560 304 548 326 544 Z" fill="#a7f3d0" opacity="0.4" />
+    <path d="M 340 583 C 316 582 285 591 264 606 C 256 612 254 620 262 622 C 274 615 297 601 324 596 Z" fill="#a7f3d0" opacity="0.45" />
+    <path d="M 338 647 C 316 649 288 661 268 676 C 260 682 258 690 265 691 C 276 684 299 670 322 663 Z" fill="#a7f3d0" opacity="0.4" />
+
+    <!-- Blood / Grime Accents on Door & Fingertips (Red Accent 2) -->
+    <g opacity="0.75">
+      <!-- Smear on metal edge near middle finger -->
+      <path d="M 331 610 Q 328 625 331 645 Q 333 630 331 610 Z" fill="#990012" />
+      <path d="M 332 615 Q 325 620 328 626 Z" fill="#66000c" />
+      <!-- Small droplet dripping down metal -->
+      <path d="M 332 645 C 332 652 329 655 329 658 C 331 658 333 654 333 645 Z" fill="#ff1e40" />
+      <circle cx="329.5" cy="659" r="1.2" fill="#ff1e40" />
+    </g>
+
+  </g> filter overlay end
+
+  <!-- Foreground Dynamic Shadow / Dark Vignette Frame (Depth Layer 3 Top) -->
+  <rect x="0" y="0" width="720" height="1280" fill="none" stroke="#010406" stroke-width="40" opacity="0.8" />
+  
+  <!-- Subtle Lens Flare / Light Bleed Streak across center -->
+  <path d="M 0 520 L 720 570 L 720 590 L 0 540 Z" fill="url(#lightBeamHoriz)" opacity="0.15" style="mix-blend-mode: screen;" />
+
+  <!-- Heavy Fog Layer at the very bottom -->
+  <path d="M 0 1100 Q 360 1020 720 1100 L 720 1280 L 0 1280 Z" fill="#020d09" opacity="0.7" />
+  <path d="M 0 1160 Q 360 1100 720 1160 L 720 1280 L 0 1280 Z" fill="url(#gapLightGlow)" opacity="0.2" />
+
+</svg>

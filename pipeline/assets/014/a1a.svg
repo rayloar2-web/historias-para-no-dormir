@@ -1,0 +1,627 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="100%" height="100%">
+  <defs>
+    <!-- Background Sky and Building Gradients -->
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#020509"/>
+      <stop offset="40%" stop-color="#060c14"/>
+      <stop offset="80%" stop-color="#0b1622"/>
+      <stop offset="100%" stop-color="#080f18"/>
+    </linearGradient>
+
+    <linearGradient id="buildingFacade" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#050a10"/>
+      <stop offset="45%" stop-color="#0a131c"/>
+      <stop offset="75%" stop-color="#101c27"/>
+      <stop offset="100%" stop-color="#141f28"/>
+    </linearGradient>
+
+    <!-- Lobby Dramatic Illumination -->
+    <radialGradient id="lobbyGlow" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#fff4d0" stop-opacity="1"/>
+      <stop offset="25%" stop-color="#e8b857" stop-opacity="0.9"/>
+      <stop offset="55%" stop-color="#935c1e" stop-opacity="0.6"/>
+      <stop offset="80%" stop-color="#3d210b" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#0a0a0f" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="lobbyLightCone" cx="50%" cy="10%" r="90%">
+      <stop offset="0%" stop-color="#ffe8a3" stop-opacity="0.85"/>
+      <stop offset="40%" stop-color="#d4933b" stop-opacity="0.5"/>
+      <stop offset="80%" stop-color="#3d1d06" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#070d14" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Horror Accent: Sinister Crimson Gradients -->
+    <radialGradient id="redRoomGlow" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#ff2a3b" stop-opacity="1"/>
+      <stop offset="40%" stop-color="#aa0815" stop-opacity="0.8"/>
+      <stop offset="80%" stop-color="#470005" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#100002" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="neonRedSign" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff5967"/>
+      <stop offset="60%" stop-color="#c90c1a"/>
+      <stop offset="100%" stop-color="#590007"/>
+    </radialGradient>
+
+    <!-- Wet Ground and Reflection Gradients -->
+    <linearGradient id="groundGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0b131a"/>
+      <stop offset="25%" stop-color="#080e14"/>
+      <stop offset="60%" stop-color="#05080c"/>
+      <stop offset="100%" stop-color="#020305"/>
+    </linearGradient>
+
+    <linearGradient id="lobbyPuddleReflection" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#d99838" stop-opacity="0.7"/>
+      <stop offset="30%" stop-color="#8a5316" stop-opacity="0.4"/>
+      <stop offset="70%" stop-color="#3d2105" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#080d12" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="redPuddleReflection" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#d41121" stop-opacity="0.55"/>
+      <stop offset="40%" stop-color="#69020a" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#080d12" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Shadows and Fog Gradients -->
+    <linearGradient id="fogVertical" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#071018" stop-opacity="0.95"/>
+      <stop offset="30%" stop-color="#0e1b26" stop-opacity="0.6"/>
+      <stop offset="65%" stop-color="#0a131c" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#04080d" stop-opacity="0.85"/>
+    </linearGradient>
+
+    <linearGradient id="womanShadow" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.95"/>
+      <stop offset="60%" stop-color="#000000" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Cinematic Filters -->
+    <filter id="softMist" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+
+    <filter id="lightGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="subtleBlur" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+
+    <filter id="rainBlur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="0.8"/>
+    </filter>
+  </defs>
+
+  <!-- ================= LAYER 1: SKY & DEEP BACKGROUND ================= -->
+  <rect x="0" y="0" width="720" height="1280" fill="url(#skyGrad)"/>
+
+  <!-- Distant storm clouds / fog in the upper sky -->
+  <path d="M-50,0 Q120,60 300,30 T780,20 L780,240 Q550,180 320,230 T-50,160 Z" fill="#040a12" opacity="0.7" filter="url(#softMist)"/>
+  <path d="M-30,80 Q200,160 450,120 T760,150 L760,320 Q480,280 200,330 T-30,260 Z" fill="#060f18" opacity="0.5" filter="url(#softMist)"/>
+
+  <!-- ================= LAYER 2: THE 12-STORY TOWERING APARTMENT BUILDING ================= -->
+  <!-- Building Body with subtle upward perspective taper -->
+  <polygon points="54,1280 82,60 638,60 666,1280" fill="url(#buildingFacade)"/>
+
+  <!-- Brutalist / Deco architectural vertical piers (creating depth and height) -->
+  <line x1="102" y1="60" x2="76" y2="1280" stroke="#050a0f" stroke-width="8"/>
+  <line x1="222" y1="60" x2="204" y2="1280" stroke="#081017" stroke-width="6"/>
+  <line x1="334" y1="60" x2="326" y2="720" stroke="#060c13" stroke-width="5"/>
+  <line x1="386" y1="60" x2="394" y2="720" stroke="#060c13" stroke-width="5"/>
+  <line x1="498" y1="60" x2="516" y2="1280" stroke="#081017" stroke-width="6"/>
+  <line x1="618" y1="60" x2="644" y2="1280" stroke="#050a0f" stroke-width="8"/>
+
+  <!-- Cornice and roof-line silhouettes -->
+  <rect x="74" y="52" width="572" height="14" fill="#03060a"/>
+  <rect x="90" y="40" width="540" height="12" fill="#020406"/>
+  <!-- Elevator motor housing / Water tower on roof -->
+  <polygon points="120,40 120,-10 210,-10 210,40" fill="#03060a"/>
+  <polygon points="460,40 470,2 530,2 540,40" fill="#020508"/>
+
+  <!-- Horizontal Floor Separators (Floors 12 down to 2) -->
+  <!-- Perspective spacing widens toward bottom -->
+  <line x1="83" y1="105" x2="637" y2="105" stroke="#050b12" stroke-width="3"/>  <!-- F12 -->
+  <line x1="85" y1="152" x2="635" y2="152" stroke="#060c13" stroke-width="3"/>  <!-- F11 -->
+  <line x1="87" y1="202" x2="633" y2="202" stroke="#060d15" stroke-width="3.5"/>  <!-- F10 -->
+  <line x1="89" y1="255" x2="631" y2="255" stroke="#070f17" stroke-width="4"/>  <!-- F9 -->
+  <line x1="91" y1="312" x2="629" y2="312" stroke="#081119" stroke-width="4"/>  <!-- F8 -->
+  <line x1="94" y1="373" x2="626" y2="373" stroke="#09131d" stroke-width="4.5"/>  <!-- F7 -->
+  <line x1="97" y1="438" x2="623" y2="438" stroke="#0a1520" stroke-width="4.5"/>  <!-- F6 -->
+  <line x1="100" y1="507" x2="620" y2="507" stroke="#0b1723" stroke-width="5"/>  <!-- F5 -->
+  <line x1="103" y1="580" x2="617" y2="580" stroke="#0d1926" stroke-width="5"/>  <!-- F4 -->
+  <line x1="107" y1="657" x2="613" y2="657" stroke="#0e1b29" stroke-width="5.5"/>  <!-- F3 -->
+  <line x1="110" y1="738" x2="610" y2="738" stroke="#101e2c" stroke-width="6"/>  <!-- F2 Cornice -->
+
+  <!-- ================= WINDOWS GRID (12 FLOORS) ================= -->
+  <!-- 4 bays of windows across the facade -->
+  <!-- Subdued, dark cold interior hues, with a few sick yellowish lights, and ONE terrifying blood red window -->
+
+  <!-- Standard dark window group macro-representation for realism and scale -->
+  <!-- Floor 12 (Top) -->
+  <rect x="135" y="68" width="55" height="28" fill="#04080e" rx="1"/>
+  <rect x="245" y="68" width="60" height="28" fill="#07111b" rx="1"/>
+  <rect x="415" y="68" width="60" height="28" fill="#050a10" rx="1"/>
+  <rect x="530" y="68" width="55" height="28" fill="#03070c" rx="1"/>
+
+  <!-- Floor 11 -->
+  <rect x="134" y="114" width="56" height="30" fill="#060c14" rx="1"/>
+  <rect x="244" y="114" width="61" height="30" fill="#04080e" rx="1"/>
+  <rect x="415" y="114" width="61" height="30" fill="#13241b" opacity="0.6" rx="1"/> <!-- faint green tv light -->
+  <rect x="529" y="114" width="56" height="30" fill="#050a10" rx="1"/>
+
+  <!-- Floor 10 -->
+  <rect x="133" y="162" width="58" height="32" fill="#081018" rx="1"/>
+  <rect x="243" y="162" width="63" height="32" fill="#060b12" rx="1"/>
+  <rect x="414" y="162" width="63" height="32" fill="#050a10" rx="1"/>
+  <rect x="528" y="162" width="58" height="32" fill="#071018" rx="1"/>
+
+  <!-- Floor 9 -->
+  <rect x="132" y="213" width="60" height="34" fill="#060c14" rx="1"/>
+  <rect x="242" y="213" width="65" height="34" fill="#2d2511" opacity="0.75" rx="1"/> <!-- sickly pale yellow lamp -->
+  <line x1="242" y1="230" x2="307" y2="230" stroke="#120e06" stroke-width="2"/>
+  <rect x="413" y="213" width="65" height="34" fill="#081018" rx="1"/>
+  <rect x="527" y="213" width="60" height="34" fill="#060c14" rx="1"/>
+
+  <!-- Floor 8 (THE HORROR ROOM: Crimson lit, silhouette pressed on glass) -->
+  <rect x="130" y="267" width="62" height="37" fill="#070e17" rx="1"/>
+  <!-- The Red Window -->
+  <g>
+    <rect x="241" y="267" width="68" height="37" fill="url(#redRoomGlow)" filter="url(#lightGlow)"/>
+    <!-- Window frame mullions -->
+    <line x1="275" y1="267" x2="275" y2="304" stroke="#1f0204" stroke-width="2"/>
+    <line x1="241" y1="285" x2="309" y2="285" stroke="#1f0204" stroke-width="2"/>
+    <!-- Unsettling distorted silhouette pressed against pane -->
+    <path d="M266,276 C266,271 270,269 275,269 C280,269 284,271 284,276 C284,281 281,284 275,284 C269,284 266,281 266,276 Z" fill="#140002"/>
+    <!-- Hands clawed on window glass -->
+    <path d="M261,281 C261,277 263,275 264,277 C265,279 265,283 262,284 Z" fill="#140002"/>
+    <path d="M288,280 C289,276 291,277 291,279 C291,282 288,284 287,283 Z" fill="#140002"/>
+    <!-- Drooping body shape below -->
+    <path d="M256,304 C256,293 264,286 275,286 C286,286 294,293 294,304 Z" fill="#140002"/>
+    <!-- Spilling crimson drip down the stone sill -->
+    <path d="M272,304 L272,314 L275,316 L277,314 L277,304 Z" fill="#80030a"/>
+  </g>
+  <rect x="412" y="267" width="68" height="37" fill="#081019" rx="1"/>
+  <rect x="526" y="267" width="62" height="37" fill="#050a11" rx="1"/>
+
+  <!-- Floor 7 -->
+  <rect x="129" y="325" width="65" height="40" fill="#09121c" rx="1"/>
+  <rect x="239" y="325" width="71" height="40" fill="#060c14" rx="1"/>
+  <rect x="411" y="325" width="71" height="40" fill="#0a1420" rx="1"/>
+  <rect x="525" y="325" width="65" height="40" fill="#1c2017" opacity="0.6" rx="1"/>
+
+  <!-- Floor 6 -->
+  <rect x="127" y="386" width="68" height="44" fill="#070f17" rx="1"/>
+  <rect x="237" y="386" width="75" height="44" fill="#0a1420" rx="1"/>
+  <rect x="409" y="386" width="75" height="44" fill="#060c14" rx="1"/>
+  <rect x="523" y="386" width="68" height="44" fill="#09121a" rx="1"/>
+
+  <!-- Floor 5 -->
+  <rect x="125" y="451" width="72" height="48" fill="#1b2518" opacity="0.5" rx="1.5"/> <!-- pale sick tint -->
+  <rect x="235" y="451" width="79" height="48" fill="#081018" rx="1.5"/>
+  <rect x="407" y="451" width="79" height="48" fill="#2c2211" opacity="0.65" rx="1.5"/> <!-- yellow curtain -->
+  <!-- Silhouetted blinds -->
+  <line x1="407" y1="460" x2="486" y2="460" stroke="#120e06" stroke-width="1.5"/>
+  <line x1="407" y1="468" x2="486" y2="468" stroke="#120e06" stroke-width="1.5"/>
+  <line x1="407" y1="476" x2="486" y2="476" stroke="#120e06" stroke-width="1.5"/>
+  <rect x="521" y="451" width="72" height="48" fill="#060d15" rx="1.5"/>
+
+  <!-- Floor 4 -->
+  <rect x="123" y="520" width="76" height="52" fill="#081019" rx="2"/>
+  <rect x="233" y="520" width="83" height="52" fill="#070d15" rx="2"/>
+  <rect x="404" y="520" width="83" height="52" fill="#09131e" rx="2"/>
+  <rect x="519" y="520" width="76" height="52" fill="#081019" rx="2"/>
+
+  <!-- Floor 3 -->
+  <rect x="121" y="594" width="80" height="56" fill="#070c13" rx="2"/>
+  <rect x="231" y="594" width="88" height="56" fill="#1c2c38" opacity="0.4" rx="2"/> <!-- cool dim bluish -->
+  <rect x="402" y="594" width="88" height="56" fill="#070d16" rx="2"/>
+  <rect x="517" y="594" width="80" height="56" fill="#09121a" rx="2"/>
+
+  <!-- Floor 2 (Above Lobby) -->
+  <rect x="118" y="673" width="85" height="58" fill="#09121b" rx="2"/>
+  <rect x="228" y="673" width="93" height="58" fill="#060b11" rx="2"/>
+  <!-- Balcony railing for Floor 2 center -->
+  <rect x="398" y="673" width="95" height="58" fill="#080f17" rx="2"/>
+  <rect x="514" y="673" width="86" height="58" fill="#070d15" rx="2"/>
+
+  <!-- Vintage Fire Escape along the left-center facade -->
+  <g stroke="#03060a" stroke-width="2" fill="none">
+    <!-- F8 to F4 ladders and platforms -->
+    <path d="M225,295 L320,295 M230,305 L315,305 M230,295 L230,305 M315,295 L315,305"/>
+    <line x1="280" y1="305" x2="250" y2="355"/>
+    <path d="M222,355 L318,355 M226,365 L314,365 M226,355 L226,365 M314,355 L314,365"/>
+    <line x1="250" y1="365" x2="285" y2="420"/>
+    <path d="M218,420 L318,420 M222,430 L314,430"/>
+    <line x1="285" y1="430" x2="245" y2="490"/>
+    <path d="M215,490 L320,490 M219,500 L316,500"/>
+    <line x1="245" y1="500" x2="280" y2="560"/>
+    <path d="M212,560 L322,560 M216,570 L318,570"/>
+  </g>
+
+  <!-- Exterior Hanging Cables & Details dangling in wind -->
+  <path d="M102,150 Q75,340 85,600 T72,980" fill="none" stroke="#030508" stroke-width="1.8" opacity="0.8"/>
+  <path d="M624,90 Q650,280 640,550 T650,850" fill="none" stroke="#030508" stroke-width="1.5" opacity="0.8"/>
+
+  <!-- ================= LAYER 3: GROUND FLOOR & ENTRANCE PORTICO ================= -->
+  <!-- Portico / Heavy Art-Deco Canopy over Lobby -->
+  <polygon points="170,746 550,746 590,782 130,782" fill="#091118"/>
+  <polygon points="130,782 590,782 584,800 136,800" fill="#050a0f"/>
+  <!-- Underside of canopy lit by the lobby light -->
+  <polygon points="144,798 576,798 560,808 160,808" fill="#4d3516" opacity="0.5"/>
+
+  <!-- Ominous Red Neon Edge on the entrance canopy -->
+  <line x1="140" y1="784" x2="580" y2="784" stroke="url(#neonRedSign)" stroke-width="4.5" filter="url(#lightGlow)"/>
+  <line x1="140" y1="784" x2="580" y2="784" stroke="#ffffff" stroke-width="1" opacity="0.8"/>
+
+  <!-- Entrance Portal Frame (Heavy polished dark granite/stone piers) -->
+  <rect x="156" y="802" width="56" height="268" fill="#080e14"/>
+  <rect x="508" y="802" width="56" height="268" fill="#080e14"/>
+  <!-- Portico Header -->
+  <rect x="156" y="802" width="408" height="28" fill="#0a121a"/>
+  <!-- Brass engraved plaque on granite: obscured building number -->
+  <rect x="176" y="870" width="18" height="32" fill="#2d2212" stroke="#4a3b22" stroke-width="1.5"/>
+  <rect x="180" y="876" width="10" height="4" fill="#a17b38"/>
+
+  <!-- ================= LAYER 4: THE GLAZED LOBBY (THE PRIMARY FOCAL POINT) ================= -->
+  <!-- Lobby Interior Recess (Perspective view into the building's stomach) -->
+  <g id="lobby-interior">
+    <!-- Back wall of the hall -->
+    <polygon points="212,830 508,830 508,1030 212,1030" fill="#18130c"/>
+    <!-- Ceiling of lobby -->
+    <polygon points="196,826 524,826 508,830 212,830" fill="#2e1f0e"/>
+    <!-- Left wall of hall (with mailboxes) -->
+    <polygon points="196,826 212,830 212,1030 196,1048" fill="#241b12"/>
+    <!-- Right wall of hall -->
+    <polygon points="524,826 508,830 508,1030 524,1048" fill="#1d150d"/>
+    <!-- Lobby Floor (Perspective vanishing inward) -->
+    <polygon points="212,1030 508,1030 550,1070 170,1070" fill="#2b2014"/>
+
+    <!-- Intense Hallway Light Core -->
+    <ellipse cx="360" cy="890" rx="140" ry="90" fill="url(#lobbyGlow)"/>
+    <polygon points="250,830 470,830 540,1070 180,1070" fill="url(#lobbyLightCone)"/>
+
+    <!-- Lobby Interior Details: Perspective Floor Tiles -->
+    <!-- Transverse tile joints -->
+    <line x1="208" y1="1036" x2="512" y2="1036" stroke="#47321a" stroke-width="1.5"/>
+    <line x1="202" y1="1044" x2="518" y2="1044" stroke="#543c20" stroke-width="2"/>
+    <line x1="194" y1="1054" x2="526" y2="1054" stroke="#634726" stroke-width="2.5"/>
+    <line x1="184" y1="1066" x2="536" y2="1066" stroke="#75542e" stroke-width="3"/>
+    <!-- Longitudinal tile joints vanishing to hall center (360, 850) -->
+    <line x1="212" y1="1030" x2="170" y2="1070" stroke="#3b2713" stroke-width="2"/>
+    <line x1="260" y1="1030" x2="235" y2="1070" stroke="#47321a" stroke-width="2"/>
+    <line x1="310" y1="1030" x2="300" y2="1070" stroke="#5c4021" stroke-width="2"/>
+    <line x1="360" y1="1030" x2="360" y2="1070" stroke="#6e4d28" stroke-width="2.5"/>
+    <line x1="410" y1="1030" x2="420" y2="1070" stroke="#5c4021" stroke-width="2"/>
+    <line x1="460" y1="1030" x2="485" y2="1070" stroke="#47321a" stroke-width="2"/>
+    <line x1="508" y1="1030" x2="550" y2="1070" stroke="#3b2713" stroke-width="2"/>
+
+    <!-- Left Wall Brass Mailboxes Grid -->
+    <g fill="#423018" stroke="#1c1307" stroke-width="1">
+      <rect x="200" y="880" width="9" height="70"/>
+      <line x1="200" y1="895" x2="209" y2="897"/>
+      <line x1="200" y1="910" x2="209" y2="912"/>
+      <line x1="200" y1="925" x2="209" y2="927"/>
+      <line x1="200" y1="940" x2="209" y2="942"/>
+    </g>
+
+    <!-- Deep Hall: The Vintage Elevator Cage at Back Center -->
+    <rect x="330" y="855" width="60" height="115" fill="#100b06" stroke="#3d2913" stroke-width="2"/>
+    <!-- Glowing red elevator floor indicator lamp ("Down" / floor dial) -->
+    <circle cx="360" cy="868" r="4.5" fill="#ff1f2d" filter="url(#lightGlow)"/>
+    <circle cx="360" cy="868" r="2" fill="#ffffff"/>
+    <!-- Scissor-gate metal lattice on elevator -->
+    <path d="M336,878 L384,970 M384,878 L336,970 M348,878 L384,946 M372,878 L336,946" stroke="#422e17" stroke-width="1.2" opacity="0.8"/>
+
+    <!-- OMINOUS RESIDENT WAITING INSIDE: Tall, Gaunt Silhouette standing near elevator -->
+    <g id="lurking-silhouette">
+      <!-- Slender elongated head -->
+      <ellipse cx="376" cy="894" rx="4.5" ry="6" fill="#070402"/>
+      <!-- Neck and narrow unnaturally sloping shoulders -->
+      <path d="M372,900 L380,900 L386,914 L384,960 L368,960 L366,914 Z" fill="#070402"/>
+      <!-- Shadow cast forward into the lobby -->
+      <polygon points="368,960 384,960 395,1030 355,1030" fill="#120c05" opacity="0.9"/>
+    </g>
+
+    <!-- Hanging Deco Chandelier in Lobby Ceiling -->
+    <line x1="360" y1="826" x2="360" y2="846" stroke="#1f1508" stroke-width="2"/>
+    <polygon points="345,846 375,846 368,858 352,858" fill="#ffe294" filter="url(#lightGlow)"/>
+  </g>
+
+  <!-- Large Glass Lobby Double Doors & Framing (Street Threshold) -->
+  <!-- Outer steel door jambs -->
+  <rect x="210" y="828" width="8" height="240" fill="#0b1117" stroke="#1c252e" stroke-width="1"/>
+  <rect x="502" y="828" width="8" height="240" fill="#0b1117" stroke="#1c252e" stroke-width="1"/>
+  <rect x="210" y="828" width="300" height="8" fill="#0e1720"/>
+
+  <!-- Left Glass Door (Closed) -->
+  <rect x="218" y="836" width="138" height="232" fill="none" stroke="#1a2530" stroke-width="4"/>
+  <!-- Glass diagonal reflections / rain smudges -->
+  <line x1="225" y1="850" x2="340" y2="1020" stroke="#ffffff" stroke-width="1.5" opacity="0.12"/>
+  <line x1="240" y1="850" x2="350" y2="1000" stroke="#ffffff" stroke-width="0.8" opacity="0.08"/>
+  <!-- Vertical Brass Pull Bar on Left Door -->
+  <rect x="342" y="930" width="4" height="65" fill="#9e7938" stroke="#3d2a0d" stroke-width="1"/>
+
+  <!-- Right Glass Door (AJAR - Pushed inward ~25 degrees into the warm lobby) -->
+  <!-- Open door top and bottom perspective edges -->
+  <polygon points="356,836 480,842 478,1062 356,1068" fill="#ffe79e" fill-opacity="0.08" stroke="#2a3947" stroke-width="3"/>
+  <line x1="375" y1="850" x2="470" y2="1010" stroke="#ffffff" stroke-width="1.2" opacity="0.18"/>
+  <!-- Brass push bar on the open right door -->
+  <line x1="370" y1="946" x2="370" y2="1004" stroke="#ffcb6b" stroke-width="3.5"/>
+
+  <!-- Dramatic warm light spilling outwards through the open door onto porch steps -->
+  <polygon points="356,1068 478,1062 580,1130 310,1130" fill="url(#lobbyLightCone)" opacity="0.75"/>
+
+  <!-- Entrance Steps (3 wet stone steps leading up from pavement) -->
+  <!-- Step 1 (Top / Sill) -->
+  <polygon points="150,1068 570,1068 576,1082 144,1082" fill="#131b22"/>
+  <line x1="144" y1="1082" x2="576" y2="1082" stroke="#2c3a47" stroke-width="1.5"/>
+  <!-- Step 2 -->
+  <polygon points="144,1082 576,1082 584,1098 136,1098" fill="#0f171e"/>
+  <line x1="136" y1="1098" x2="584" y2="1098" stroke="#25323d" stroke-width="1.5"/>
+  <!-- Step 3 (Curb level) -->
+  <polygon points="136,1098 584,1098 594,1118 126,1118" fill="#0a1017"/>
+  <line x1="126" y1="1118" x2="594" y2="1118" stroke="#1e2a34" stroke-width="2"/>
+
+  <!-- ================= LAYER 5: STREET, SIDEWALK & REFLECTIONS ================= -->
+  <!-- Sidewalk and Street Pavement -->
+  <rect x="0" y="1118" width="720" height="162" fill="url(#groundGrad)"/>
+
+  <!-- Sidewalk curb edge angling across street level -->
+  <line x1="0" y1="1140" x2="720" y2="1140" stroke="#1b2834" stroke-width="4"/>
+  <line x1="0" y1="1144" x2="720" y2="1144" stroke="#05080c" stroke-width="3"/>
+
+  <!-- Pavement slab joins with dark moss/grime in wet crevices -->
+  <line x1="120" y1="1118" x2="70" y2="1140" stroke="#070c12" stroke-width="2"/>
+  <line x1="310" y1="1118" x2="280" y2="1140" stroke="#070c12" stroke-width="2"/>
+  <line x1="510" y1="1118" x2="520" y2="1140" stroke="#070c12" stroke-width="2"/>
+
+  <!-- Wet asphalt street reflections (Vertical distorted smears of lobby light) -->
+  <ellipse cx="380" cy="1190" rx="140" ry="26" fill="url(#lobbyPuddleReflection)" filter="url(#subtleBlur)"/>
+  <ellipse cx="390" cy="1235" rx="190" ry="32" fill="url(#lobbyPuddleReflection)" opacity="0.6" filter="url(#subtleBlur)"/>
+
+  <!-- Sinister reflection of red sign & 8th floor horror in street puddle -->
+  <ellipse cx="270" cy="1205" rx="45" ry="14" fill="url(#redPuddleReflection)" filter="url(#subtleBlur)"/>
+  <ellipse cx="280" cy="1245" rx="70" ry="18" fill="url(#redPuddleReflection)" opacity="0.5" filter="url(#subtleBlur)"/>
+
+  <!-- Puddle water ripples & edges -->
+  <path d="M230,1190 Q360,1176 490,1192 T620,1210" fill="none" stroke="#253545" stroke-width="1.2" opacity="0.5"/>
+  <path d="M190,1225 Q350,1210 520,1228 T650,1248" fill="none" stroke="#202d3a" stroke-width="1.5" opacity="0.4"/>
+  <path d="M260,1250 Q380,1238 480,1252" fill="none" stroke="#1a2530" stroke-width="1" opacity="0.4"/>
+
+  <!-- ================= LAYER 6: THE WOMAN ENTERING THE BUILDING ================= -->
+  <!-- Back/Three-Quarter View, realistic anatomy, poised in dread at the threshold -->
+  <g id="protagonist-woman">
+
+    <!-- Her Elongated Looming Shadow cast backward into the wet street -->
+    <path d="M352,1075 L280,1280 L420,1280 L388,1075 Z" fill="url(#womanShadow)" filter="url(#subtleBlur)"/>
+
+    <!-- Left Foot / Boot (Ground on bottom step, heel raised in mid-stride) -->
+    <g id="left-foot">
+      <!-- Black leather ankle boot with wet shine -->
+      <path d="M336,1080 L346,1050 L355,1052 L350,1084 L340,1086 Z" fill="#05080c"/>
+      <path d="M344,1086 L334,1086 L335,1080 L344,1081 Z" fill="#020305"/> <!-- heel -->
+      <!-- Rim highlight from lobby -->
+      <path d="M346,1050 L355,1052 L351,1074" fill="none" stroke="#94703b" stroke-width="1"/>
+    </g>
+
+    <!-- Right Foot / Boot (Stepping up onto top marble step into the doorway) -->
+    <g id="right-foot">
+      <path d="M374,1046 L384,1022 L394,1024 L391,1050 L378,1050 Z" fill="#080c10"/>
+      <path d="M378,1050 L391,1050 L388,1054 L375,1054 Z" fill="#030406"/>
+      <!-- Bright amber highlight on top leather curve -->
+      <path d="M384,1022 L394,1024 L392,1044" fill="none" stroke="#e0a853" stroke-width="1.2"/>
+    </g>
+
+    <!-- Slender Legs in Dark Wet Tights -->
+    <!-- Left Leg -->
+    <path d="M342,985 L354,985 L353,1054 L343,1052 Z" fill="#080c12"/>
+    <!-- Right Leg (bent forward knee taking weight) -->
+    <path d="M366,980 L380,980 L388,1026 L376,1025 Z" fill="#0d141d"/>
+    <!-- Rim light on right calf -->
+    <path d="M380,984 L388,1026" stroke="#c99244" stroke-width="1.2" fill="none"/>
+
+    <!-- Dark Trench Coat (Belted at waist, tailored realistic drape, dynamic folds) -->
+    <!-- Coat Lower Skirt / Hem (Swinging slightly with movement) -->
+    <path d="M334,914 Q326,950 324,996 Q358,990 398,992 Q396,950 388,914 Z" fill="#0a1017"/>
+    <!-- Coat folds and shadow core -->
+    <path d="M348,914 Q346,955 348,993 L360,992 Q358,950 354,914 Z" fill="#060a0f"/>
+    <path d="M372,914 Q374,952 380,992 L392,992 Q388,950 380,914 Z" fill="#080e14"/>
+    <!-- Wet specular sheen along coat flanks -->
+    <path d="M325,975 Q324,988 326,996" stroke="#476278" stroke-width="1.5" fill="none" opacity="0.6"/>
+    <!-- Strong Amber Edge Lighting from lobby interior hitting her right front flank -->
+    <path d="M398,992 Q397,955 388,914" stroke="#f0b65d" stroke-width="2.2" fill="none"/>
+    <path d="M388,992 L398,992" stroke="#ffe29e" stroke-width="1.5" fill="none"/>
+
+    <!-- Trench Coat Belt & Buckle -->
+    <path d="M338,908 L384,908 L383,918 L339,918 Z" fill="#05080c"/>
+    <rect x="354" y="906" width="10" height="14" fill="none" stroke="#755a2f" stroke-width="1.5"/>
+
+    <!-- Torso / Upper Trench Coat (Realistic back anatomy) -->
+    <path d="M332,842 Q328,875 338,910 L384,910 Q392,875 386,842 Z" fill="#0c131b"/>
+    <!-- Back Storm Flap on Trench Coat (Classic horizontal rain flap) -->
+    <polygon points="334,846 384,846 362,874" fill="#070c12" stroke="#040609" stroke-width="1"/>
+    <!-- Spine fold -->
+    <line x1="360" y1="874" x2="360" y2="908" stroke="#05080c" stroke-width="2"/>
+
+    <!-- Left Arm & Hand (Holding dripping black umbrella down at her side) -->
+    <!-- Left Shoulder and Sleeve -->
+    <path d="M332,842 Q316,864 314,900 L326,904 Q328,870 338,850 Z" fill="#090f16"/>
+    <!-- Left Forearm -->
+    <path d="M314,900 L308,944 L318,946 L326,904 Z" fill="#080d14"/>
+    <!-- Left Hand (Realistic fingers grasping curved umbrella handle) -->
+    <g id="left-hand">
+      <!-- Pale skin tone with chilled blue shadow -->
+      <path d="M308,944 Q305,952 308,958 Q313,960 316,954 L318,946 Z" fill="#999ea3"/>
+      <!-- Detailed curled fingers -->
+      <path d="M307,949 Q304,952 308,954" fill="none" stroke="#6b7278" stroke-width="1"/>
+      <path d="M307,953 Q305,955 309,957" fill="none" stroke="#6b7278" stroke-width="1"/>
+    </g>
+
+    <!-- Dripping Black Umbrella held angled down toward sidewalk -->
+    <g id="umbrella">
+      <!-- Curved wooden/acrylic handle -->
+      <path d="M310,948 Q312,966 304,964" fill="none" stroke="#2e1d0c" stroke-width="3" stroke-linecap="round"/>
+      <!-- Umbrella Shaft -->
+      <line x1="312" y1="946" x2="288,1030" stroke="#12181f" stroke-width="3"/>
+      <!-- Folded Wet Canopy -->
+      <polygon points="310,958 290,1022 284,1020 304,956" fill="#05070a"/>
+      <!-- Ferrule / Metal tip -->
+      <line x1="288" y1="1030" x2="285" y2="1040" stroke="#697987" stroke-width="2"/>
+      <!-- Droplets falling from the umbrella tip -->
+      <circle cx="284" cy="1046" r="1.2" fill="#88a5bc" opacity="0.8"/>
+      <circle cx="283" cy="1056" r="1" fill="#88a5bc" opacity="0.6"/>
+      <circle cx="282" cy="1070" r="0.8" fill="#88a5bc" opacity="0.4"/>
+    </g>
+
+    <!-- Right Arm & Hand (Raised, reaching hesitantly toward the heavy door handle) -->
+    <!-- Right Upper Arm -->
+    <path d="M386,842 Q398,866 404,896 L394,902 Q388,874 378,848 Z" fill="#0d141c"/>
+    <!-- Right Forearm extending forward into the lobby light beam -->
+    <path d="M404,896 L424,932 L434,928 L412,894 Z" fill="#121a24"/>
+    <!-- Intense Amber Edge Highlight along arm reaching into illumination -->
+    <path d="M404,896 L424,932 L434,928" stroke="#ffc366" stroke-width="2" fill="none"/>
+
+    <!-- Right Hand (Anatomy: realistic wrist, thumb, and curved, trembling fingers) -->
+    <g id="right-hand">
+      <!-- Wrist -->
+      <path d="M424,932 L433,927 L436,933 L427,938 Z" fill="#caa472"/>
+      <!-- Back of hand and knuckles -->
+      <path d="M427,938 Q435,934 440,940 Q437,945 429,944 Z" fill="#dfb580"/>
+      <!-- Thumb extended upward -->
+      <path d="M432,932 Q437,931 438,935 Q435,938 433,936" fill="#dfb580" stroke="#734f26" stroke-width="0.5"/>
+      <!-- Index Finger almost touching the brass door handle -->
+      <path d="M439,938 Q447,940 449,944 Q446,947 441,944" fill="#edd0a4" stroke="#61411d" stroke-width="0.5"/>
+      <!-- Middle finger curved inward -->
+      <path d="M438,941 Q446,943 447,947 Q443,950 439,946" fill="#dfb580" stroke="#61411d" stroke-width="0.5"/>
+      <!-- Ring finger -->
+      <path d="M435,944 Q443,946 443,950 Q439,951 436,948" fill="#caa472"/>
+      <!-- Little finger -->
+      <path d="M432,945 Q438,948 438,952 Q434,953 431,948" fill="#ab8352"/>
+    </g>
+
+    <!-- Realistic Neck, Hair and Head Profile -->
+    <!-- Neck -->
+    <path d="M352,832 L364,832 L365,818 L354,818 Z" fill="#a48d79"/>
+    <!-- Left Jawline and Ear turned 3/4 away, catching eerie lobby bounce light -->
+    <path d="M362,812 Q367,816 366,824 L361,826 Z" fill="#d6b490"/>
+    <ellipse cx="366" cy="820" rx="2" ry="3.5" fill="#caa17b"/> <!-- ear -->
+    <!-- Dark, Rain-Dampened Hair (Clumped in wet locks, falling over shoulders) -->
+    <!-- Base hair mass -->
+    <path d="M344,822 C342,800 355,790 368,790 C380,790 388,802 384,826 C380,840 376,854 374,858 C370,854 366,846 366,838 C362,844 354,846 348,844 Z" fill="#040608"/>
+    <!-- Wet hair strands & tendrils clinging to neck -->
+    <path d="M348,804 Q344,824 346,846" stroke="#090e13" stroke-width="1.8" fill="none"/>
+    <path d="M374,800 Q384,816 382,838 T378,858" stroke="#080c10" stroke-width="2" fill="none"/>
+    <path d="M366,792 Q372,810 373,830" stroke="#18232d" stroke-width="1" fill="none" opacity="0.7"/> <!-- rain wet shine -->
+    <!-- Silhouette of face profile edge (nose tip and lips barely discernible in stark contrast) -->
+    <path d="M372,810 Q375,813 373,815 Q375,817 372,819" stroke="#ffde9e" stroke-width="0.8" fill="none"/>
+
+  </g>
+
+  <!-- ================= LAYER 7: RAIN, FOG & CINEMATIC ATMOSPHERE ================= -->
+  <!-- Low ground fog rolling past the sidewalk -->
+  <path d="M0,1130 Q180,1080 380,1110 T720,1090 L720,1170 Q540,1190 320,1160 T0,1180 Z" fill="#09141f" opacity="0.45" filter="url(#softMist)"/>
+  <path d="M0,1190 Q220,1160 480,1185 T720,1170 L720,1260 Q500,1270 240,1250 T0,1270 Z" fill="#060c14" opacity="0.5" filter="url(#softMist)"/>
+
+  <!-- Swirling Fog over the upper stories (swallowing floors 9 to 12) -->
+  <rect x="0" y="0" width="720" height="380" fill="url(#fogVertical)"/>
+  <ellipse cx="360" cy="180" rx="380" ry="90" fill="#071018" opacity="0.6" filter="url(#softMist)"/>
+
+  <!-- Fine Diagonal Rain (Precise, realistic streaks across the entire frame) -->
+  <g stroke="#7d9db8" stroke-width="0.8" opacity="0.45" filter="url(#rainBlur)">
+    <!-- High Altitude Rain -->
+    <line x1="80" y1="40" x2="60" y2="90"/>
+    <line x1="180" y1="20" x2="160" y2="70"/>
+    <line x1="290" y1="60" x2="270" y2="110"/>
+    <line x1="410" y1="30" x2="390" y2="80"/>
+    <line x1="530" y1="50" x2="510" y2="100"/>
+    <line x1="640" y1="20" x2="620" y2="70"/>
+
+    <line x1="120" y1="140" x2="100" y2="190"/>
+    <line x1="240" y1="160" x2="220" y2="210"/>
+    <line x1="360" y1="130" x2="340" y2="180"/>
+    <line x1="480" y1="150" x2="460" y2="200"/>
+    <line x1="600" y1="170" x2="580" y2="220"/>
+
+    <!-- Mid Altitude Rain (Floors 8 to 4) -->
+    <line x1="70" y1="260" x2="50" y2="310"/>
+    <line x1="170" y1="290" x2="150" y2="340"/>
+    <line x1="270" y1="250" x2="250" y2="300"/>
+    <line x1="370" y1="280" x2="350" y2="330"/>
+    <line x1="490" y1="270" x2="470" y2="320"/>
+    <line x1="610" y1="290" x2="590" y2="340"/>
+
+    <line x1="110" y1="400" x2="90" y2="450"/>
+    <line x1="210" y1="420" x2="190" y2="470"/>
+    <line x1="320" y1="390" x2="300" y2="440"/>
+    <line x1="440" y1="410" x2="420" y2="460"/>
+    <line x1="560" y1="430" x2="540" y2="480"/>
+    <line x1="660" y1="400" x2="640" y2="450"/>
+
+    <line x1="60" y1="540" x2="40" y2="590"/>
+    <line x1="160" y1="560" x2="140" y2="610"/>
+    <line x1="280" y1="530" x2="260" y2="580"/>
+    <line x1="390" y1="570" x2="370" y2="620"/>
+    <line x1="500" y1="540" x2="480" y2="590"/>
+    <line x1="620" y1="560" x2="600" y2="610"/>
+
+    <!-- Near Ground Rain (Through Lobby Light Beams - Highly Visible & Bright) -->
+    <line x1="130" y1="690" x2="110" y2="740"/>
+    <line x1="250" y1="710" x2="230" y2="760"/>
+    <line x1="360" y1="680" x2="340" y2="730"/>
+    <line x1="470" y1="700" x2="450" y2="750"/>
+    <line x1="580" y1="720" x2="560" y2="770"/>
+
+    <line x1="90" y1="840" x2="70" y2="890"/>
+    <line x1="190" y1="860" x2="170" y2="910"/>
+    <line x1="530" y1="850" x2="510" y2="900"/>
+    <line x1="630" y1="870" x2="610" y2="920"/>
+
+    <line x1="120" y1="980" x2="100" y2="1030"/>
+    <line x1="220" y1="1010" x2="200" y2="1060"/>
+    <line x1="550" y1="990" x2="530" y2="1040"/>
+    <line x1="650" y1="1020" x2="630" y2="1070"/>
+
+    <!-- Foreground street rain splashes -->
+    <line x1="80" y1="1140" x2="60" y2="1190"/>
+    <line x1="180" y1="1160" x2="160" y2="1210"/>
+    <line x1="480" y1="1150" x2="460" y2="1200"/>
+    <line x1="590" y1="1170" x2="570" y2="1220"/>
+    <line x1="680" y1="1150" x2="660" y2="1200"/>
+  </g>
+
+  <!-- Golden illuminated rain streaks specifically slicing through the lobby doorway -->
+  <g stroke="#ffe59e" stroke-width="1.1" opacity="0.75" filter="url(#rainBlur)">
+    <line x1="320" y1="860" x2="305" y2="905"/>
+    <line x1="410" y1="870" x2="395" y2="915"/>
+    <line x1="350" y1="920" x2="335" y2="965"/>
+    <line x1="440" y1="930" x2="425" y2="975"/>
+    <line x1="380" y1="980" x2="365" y2="1025"/>
+    <line x1="460" y1="990" x2="445" y2="1035"/>
+    <line x1="330" y1="1040" x2="315" y2="1085"/>
+    <line x1="420" y1="1050" x2="405" y2="1095"/>
+    <line x1="490" y1="1060" x2="475" y2="1105"/>
+  </g>
+
+  <!-- Rain Splatters on pavement (Tiny micro-rings) -->
+  <g stroke="#617a8f" stroke-width="0.8" fill="none" opacity="0.5">
+    <ellipse cx="140" cy="1160" rx="3" ry="1"/>
+    <ellipse cx="230" cy="1220" rx="4" ry="1.2"/>
+    <ellipse cx="460" cy="1240" rx="3.5" ry="1.1"/>
+    <ellipse cx="610" cy="1190" rx="4" ry="1.2"/>
+    <ellipse cx="330" cy="1112" rx="2.5" ry="0.8" stroke="#ffe29e" opacity="0.7"/> <!-- illuminated splash on step -->
+    <ellipse cx="430" cy="1114" rx="2.8" ry="0.9" stroke="#ffe29e" opacity="0.7"/>
+  </g>
+
+  <!-- Vignette / Edge Shadowing (Enhancing claustrophobic terror mood) -->
+  <rect x="0" y="0" width="720" height="1280" fill="none" stroke="#010204" stroke-width="40" opacity="0.85"/>
+</svg>

@@ -1,0 +1,542 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="100%" height="100%">
+  <defs>
+    <!-- Filtros de Iluminación y Efectos Cinematográficos -->
+    <filter id="horrorGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="12" result="blur1"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="40" result="blur2"/>
+      <feMerge>
+        <feMergeNode in="blur2"/>
+        <feMergeNode in="blur1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="fogFilter" x="-30%" y="-30%" width="160%" height="160%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="4" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="45" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+
+    <filter id="softBlur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+
+    <filter id="dripBlur">
+      <feGaussianBlur stdDeviation="1.5"/>
+    </filter>
+
+    <!-- Degradados de Fondo y Entorno -->
+    <radialGradient id="flickerLight" cx="45%" cy="15%" r="65%">
+      <stop offset="0%" stop-color="#3bf0a5" stop-opacity="0.35"/>
+      <stop offset="35%" stop-color="#184a3e" stop-opacity="0.25"/>
+      <stop offset="70%" stop-color="#0b1e1d" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#020708" stop-opacity="0.98"/>
+    </radialGradient>
+
+    <linearGradient id="neonBeam" x1="0%" y1="0%" x2="40%" y2="100%">
+      <stop offset="0%" stop-color="#6affbe" stop-opacity="0.4"/>
+      <stop offset="40%" stop-color="#1d7353" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#030d0a" stop-opacity="0"/>
+    </linearGradient>
+
+    <radialGradient id="redRimAtmosphere" cx="85%" cy="65%" r="50%">
+      <stop offset="0%" stop-color="#ff1a2d" stop-opacity="0.22"/>
+      <stop offset="50%" stop-color="#66000c" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Degradados del Rostro y Anatomía Humana -->
+    <radialGradient id="skinBase" cx="38%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#96b8a8"/>
+      <stop offset="35%" stop-color="#648879"/>
+      <stop offset="70%" stop-color="#344d47"/>
+      <stop offset="95%" stop-color="#132422"/>
+    </radialGradient>
+
+    <linearGradient id="skinShadowLeft" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0d1b1a" stop-opacity="0.85"/>
+      <stop offset="60%" stop-color="#1d3630" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#2a453f" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="skinShadowRight" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2a453f" stop-opacity="0"/>
+      <stop offset="65%" stop-color="#12181b" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#06090a" stop-opacity="0.95"/>
+    </linearGradient>
+
+    <radialGradient id="foreheadHighlight" cx="42%" cy="28%" r="35%">
+      <stop offset="0%" stop-color="#d4fae6" stop-opacity="0.75"/>
+      <stop offset="40%" stop-color="#80caa8" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#497566" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="noseBridgeLight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d9ffea" stop-opacity="0.8"/>
+      <stop offset="50%" stop-color="#7fc4a5" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#274239" stop-opacity="0.1"/>
+    </linearGradient>
+
+    <!-- Textura de Lágrimas -->
+    <linearGradient id="tearGlass" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="40%" stop-color="#9ee0ca" stop-opacity="0.6"/>
+      <stop offset="80%" stop-color="#356658" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.8"/>
+    </linearGradient>
+
+    <!-- Degradados Sangre y Acentos Rojos -->
+    <linearGradient id="bloodStream" x1="0%" y1="0%" x2="30%" y2="100%">
+      <stop offset="0%" stop-color="#99000a"/>
+      <stop offset="40%" stop-color="#590005"/>
+      <stop offset="100%" stop-color="#260002"/>
+    </linearGradient>
+
+    <linearGradient id="hairGlow" x1="0%" y1="0%" x2="60%" y2="100%">
+      <stop offset="0%" stop-color="#385b4f"/>
+      <stop offset="30%" stop-color="#182622"/>
+      <stop offset="80%" stop-color="#0b1011"/>
+      <stop offset="100%" stop-color="#030506"/>
+    </linearGradient>
+
+    <!-- Patrón de Azulejos del Fondo de Terror -->
+    <pattern id="dirtyTiles" width="90" height="60" patternUnits="userSpaceOnUse">
+      <path d="M 0 0 L 90 0 L 90 60 L 0 60 Z" fill="#0d1c1a" stroke="#040807" stroke-width="2.5"/>
+      <path d="M 0 0 L 90 0" stroke="#1d3b36" stroke-width="0.8" opacity="0.6"/>
+      <path d="M 0 0 L 0 60" stroke="#1d3b36" stroke-width="0.8" opacity="0.6"/>
+      <path d="M 25 15 C 35 20 40 38 55 42" stroke="#060e0d" stroke-width="1.2" fill="none" opacity="0.7"/>
+      <circle cx="70" cy="45" r="4" fill="#050a09" opacity="0.6"/>
+      <path d="M 68 47 C 70 52 69 58 68 60" stroke="#1c0406" stroke-width="1.5" fill="none" opacity="0.8"/>
+    </pattern>
+
+    <!-- Viñeta General Oscura -->
+    <radialGradient id="vignette" cx="50%" cy="50%" r="50%">
+      <stop offset="50%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="80%" stop-color="#020506" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#000101" stop-opacity="0.95"/>
+    </radialGradient>
+  </defs>
+
+  <!-- ==================== CAPA 1: FONDO CON PROFUNDIDAD ==================== -->
+  <g id="Background-Layer">
+    <!-- Base de la pared fría institucional/asilo -->
+    <rect width="720" height="1280" fill="#081010"/>
+    
+    <!-- Azulejos sucios y en sombra -->
+    <rect width="720" height="1280" fill="url(#dirtyTiles)" opacity="0.85"/>
+
+    <!-- Haz de luz verdosa cinematográfica desde arriba a la izquierda -->
+    <polygon points="-50,-50 380,0 520,1280 -100,1280" fill="url(#neonBeam)"/>
+    <rect width="720" height="1280" fill="url(#flickerLight)"/>
+
+    <!-- Tubería oxidada de fondo con perspectiva -->
+    <path d="M 650 -20 L 650 1300" stroke="#07100e" stroke-width="48"/>
+    <path d="M 640 -20 L 640 1300" stroke="#122521" stroke-width="12"/>
+    <path d="M 658 -20 L 658 1300" stroke="#040606" stroke-width="16"/>
+    <!-- Bridas de la tubería -->
+    <rect x="622" y="220" width="56" height="16" fill="#0b1715" rx="3" stroke="#000" stroke-width="2"/>
+    <rect x="622" y="780" width="56" height="16" fill="#0b1715" rx="3" stroke="#000" stroke-width="2"/>
+
+    <!-- Escurrimiento de sangre/óxido oscuro sobre azulejos del fondo -->
+    <path d="M 645 236 Q 642 310 644 380 Q 646 410 643 490 Q 641 530 644 570" fill="none" stroke="#330004" stroke-width="4" opacity="0.8"/>
+    <path d="M 280 0 C 285 80 270 140 278 210 Q 282 240 280 320" fill="none" stroke="#2b0307" stroke-width="6" opacity="0.7"/>
+
+    <!-- Silueta fantasmal/inquietante en la penumbra del fondo (fuera de foco) -->
+    <g id="Background-Specter" opacity="0.3" filter="url(#softBlur)">
+      <path d="M 120 280 C 145 230 195 220 230 250 C 265 280 270 340 260 410 C 250 490 280 620 310 750 C 240 760 170 760 110 740 C 130 620 100 480 95 390 C 90 320 95 310 120 280 Z" fill="#040909"/>
+      <!-- Ojos sombríos y vacíos -->
+      <ellipse cx="185" cy="315" rx="8" ry="12" fill="#020404"/>
+      <ellipse cx="225" cy="320" rx="7" ry="11" fill="#020404"/>
+    </g>
+
+    <!-- Niebla volumétrica de fondo -->
+    <path d="M -50 400 Q 150 300 400 450 T 780 400 L 780 1100 Q 500 1250 250 1050 T -50 1100 Z" fill="#132c25" opacity="0.25" filter="url(#fogFilter)"/>
+  </g>
+
+  <!-- ==================== CAPA 2: PLANO MEDIO (AMENAZA Y ENTORNO) ==================== -->
+  <g id="Midground-Layer">
+    <!-- Vapor denso acechante -->
+    <ellipse cx="460" cy="720" rx="280" ry="160" fill="#18362d" opacity="0.3" filter="url(#fogFilter)"/>
+
+    <!-- Mano cadavérica / demoníaca que se asoma cerca del hombro derecho en sombras -->
+    <g id="Creeping-Hand" opacity="0.85">
+      <!-- Sombra proyectada por la mano -->
+      <path d="M 520 730 C 530 690 560 660 610 650 C 650 645 680 660 705 690 L 710 820 C 660 810 580 815 520 730 Z" fill="#030807" opacity="0.7" filter="url(#softBlur)"/>
+      <!-- Brazo/Muñeca cadavérica -->
+      <path d="M 720 750 C 670 730 630 670 615 620 C 605 580 610 520 600 470" fill="none" stroke="#223630" stroke-width="36" stroke-linecap="round"/>
+      <path d="M 720 750 C 670 730 630 670 615 620 C 605 580 610 520 600 470" fill="none" stroke="#0e1a17" stroke-width="36" stroke-linecap="round" opacity="0.6"/>
+      <!-- Dedos huesudos y retorcidos acariciando el aire hacia la mujer -->
+      <!-- Dedo Índice -->
+      <path d="M 600 470 Q 585 410 535 390 Q 505 380 475 395" fill="none" stroke="#2c423b" stroke-width="13" stroke-linecap="round"/>
+      <path d="M 475 395 L 460 405" fill="none" stroke="#121e1a" stroke-width="11" stroke-linecap="round"/>
+      <!-- Uña larga y rota -->
+      <path d="M 462 404 Q 448 412 444 425 Q 455 422 466 409 Z" fill="#090506"/>
+
+      <!-- Dedo Mayor -->
+      <path d="M 605 480 Q 585 400 520 365 Q 480 345 440 365" fill="none" stroke="#233832" stroke-width="14" stroke-linecap="round"/>
+      <!-- Uña Mayor -->
+      <path d="M 440 365 Q 424 372 418 385 Q 430 380 442 369 Z" fill="#090506"/>
+
+      <!-- Dedo Anular -->
+      <path d="M 612 505 Q 580 440 530 420 Q 485 410 460 435" fill="none" stroke="#1a2b26" stroke-width="13" stroke-linecap="round"/>
+      <!-- Meñique -->
+      <path d="M 618 535 Q 590 480 545 470 Q 510 465 485 490" fill="none" stroke="#14211e" stroke-width="11" stroke-linecap="round"/>
+
+      <!-- Iluminación verdosa fría sobre nudillos -->
+      <circle cx="535" cy="390" r="7" fill="#69a890" opacity="0.4" filter="url(#softBlur)"/>
+      <circle cx="520" cy="365" r="8" fill="#69a890" opacity="0.4" filter="url(#softBlur)"/>
+      <circle cx="530" cy="420" r="7" fill="#69a890" opacity="0.3" filter="url(#softBlur)"/>
+    </g>
+
+    <!-- Reflejo ambiental rojo de advertencia/sangre en la derecha trasera -->
+    <rect x="360" y="300" width="360" height="980" fill="url(#redRimAtmosphere)" opacity="0.7"/>
+  </g>
+
+  <!-- ==================== CAPA 3: PRIMER PLANO DETALLADO (LA MUJER) ==================== -->
+  <g id="Hero-Foreground-Woman">
+    <!-- Hombros y Clavícula / Torso tenso -->
+    <g id="Torso-and-Neck">
+      <!-- Base Hombros con ropa empapada desgarrada -->
+      <path d="M -20 1280 L -20 1020 C 40 980 120 950 200 930 C 260 915 310 930 340 970 C 370 930 430 915 500 930 C 580 950 670 980 740 1030 L 740 1280 Z" fill="#081110"/>
+      
+      <!-- Cuello con músculos hiper-tensos por el pánico -->
+      <path d="M 235 780 C 235 860 220 930 190 990 C 250 1020 470 1020 525 990 C 495 930 480 860 480 780 Z" fill="#253a35"/>
+      <path d="M 235 780 C 235 860 220 930 190 990 C 250 1020 470 1020 525 990 C 495 930 480 860 480 780 Z" fill="url(#skinShadowRight)" opacity="0.7"/>
+
+      <!-- Músculos Esternocleidomastoideos contraídos en tensión extrema -->
+      <path d="M 275 800 C 285 860 325 940 345 985" fill="none" stroke="#527c6f" stroke-width="14" stroke-linecap="round" opacity="0.6"/>
+      <path d="M 265 810 C 275 870 305 935 320 975" fill="none" stroke="#7dbca7" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+      <!-- Tendón derecho -->
+      <path d="M 440 800 C 430 860 385 940 370 985" fill="none" stroke="#1d2e2b" stroke-width="16" stroke-linecap="round" opacity="0.7"/>
+      <!-- Hueco supraesternal (fosa del cuello) con sombra profunda -->
+      <path d="M 340 970 Q 360 995 375 970 Q 360 960 340 970 Z" fill="#070e0d"/>
+      <ellipse cx="358" cy="978" rx="14" ry="7" fill="#030606"/>
+
+      <!-- Clavículas marcadas -->
+      <path d="M 345 985 C 290 985 220 1015 150 1035" fill="none" stroke="#52796e" stroke-width="6" opacity="0.5"/>
+      <path d="M 345 993 C 290 993 220 1023 150 1043" fill="none" stroke="#0a1513" stroke-width="8" opacity="0.8"/>
+      <path d="M 370 985 C 420 985 490 1015 565 1035" fill="none" stroke="#192a27" stroke-width="6" opacity="0.6"/>
+    </g>
+
+    <!-- CABEZA Y MANDÍBULA BASE -->
+    <g id="Head-Base">
+      <!-- Sombra proyectada detrás de la cabeza -->
+      <ellipse cx="360" cy="570" rx="195" ry="255" fill="#040707" filter="url(#softBlur)" opacity="0.9"/>
+
+      <!-- Masa principal del cráneo y rostro con forma anatómica realista -->
+      <path d="M 195 490 C 180 340 240 210 365 205 C 490 210 545 340 535 490 C 530 580 520 660 480 735 C 435 815 400 840 360 842 C 320 840 285 815 245 735 C 210 665 200 580 195 490 Z" fill="url(#skinBase)"/>
+
+      <!-- Modelado volumétrico del rostro: Sombras de los pómulos y sienes -->
+      <!-- Sombra sien y mandíbula izquierda -->
+      <path d="M 195 490 C 190 380 230 250 330 215 C 240 270 210 390 215 500 C 220 580 235 660 260 725 C 235 660 200 580 195 490 Z" fill="url(#skinShadowLeft)"/>
+      <!-- Sombra derecha profunda (lado en penumbra) -->
+      <path d="M 365 205 C 465 210 535 320 535 490 C 530 580 520 660 480 735 C 455 780 430 815 395 835 C 450 780 510 680 500 490 C 495 360 440 240 365 205 Z" fill="url(#skinShadowRight)"/>
+
+      <!-- Pómulos pronunciados por la tensión y delgadez -->
+      <!-- Pómulo iluminado (Izquierdo de ella / Espectador izquierda) -->
+      <path d="M 225 560 C 245 520 285 500 330 510 C 295 535 255 570 240 625 C 230 595 225 575 225 560 Z" fill="#6ba590" opacity="0.5" filter="url(#softBlur)"/>
+      <!-- Hundimiento de la mejilla por terror/grito contenido -->
+      <path d="M 240 635 C 255 595 285 570 315 575 C 285 615 270 670 280 730 C 255 690 245 660 240 635 Z" fill="#182e28" opacity="0.65"/>
+
+      <!-- Pómulo en sombra (Derecho) con sutil luz de rebote roja cinematográfica -->
+      <path d="M 495 560 C 480 520 445 500 405 510 C 435 535 465 570 475 625 C 488 595 492 575 495 560 Z" fill="#420b12" opacity="0.4" filter="url(#softBlur)"/>
+      <path d="M 480 635 C 465 595 435 570 410 575 C 435 615 445 670 435 730 C 460 690 472 660 480 635 Z" fill="#081010" opacity="0.8"/>
+
+      <!-- Luz clave verdosa en la frente -->
+      <ellipse cx="345" cy="320" rx="115" ry="75" fill="url(#foreheadHighlight)"/>
+    </g>
+
+    <!-- DETALLES DE LA FRENTE: ARRUGAS Y ESTRÉS -->
+    <g id="Forehead-Details">
+      <!-- Ceño hiper-fruncido de dolor y desesperación -->
+      <path d="M 320 440 C 340 425 365 425 385 440" fill="none" stroke="#162924" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M 330 450 C 345 440 360 440 375 450" fill="none" stroke="#162924" stroke-width="3" stroke-linecap="round"/>
+
+      <!-- Arrugas verticales de angustia ("Glabela") -->
+      <path d="M 342 425 C 340 400 338 375 342 355" fill="none" stroke="#1c332d" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M 344 425 C 342 400 340 375 344 355" fill="none" stroke="#689f8b" stroke-width="1.2" stroke-linecap="round" opacity="0.6"/>
+
+      <path d="M 363 425 C 365 400 367 375 362 355" fill="none" stroke="#152420" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M 361 425 C 363 400 365 375 360 355" fill="none" stroke="#689f8b" stroke-width="1.2" stroke-linecap="round" opacity="0.5"/>
+
+      <!-- Arrugas horizontales de tensión en la frente -->
+      <path d="M 275 335 C 320 318 385 318 430 338" fill="none" stroke="#25423a" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+      <path d="M 285 310 C 325 295 380 295 420 312" fill="none" stroke="#25423a" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+
+      <!-- Gotas de sudor frío en la frente -->
+      <circle cx="328" cy="325" r="2.5" fill="#a8ebd1" opacity="0.7"/>
+      <circle cx="385" cy="305" r="2" fill="#a8ebd1" opacity="0.6"/>
+      <path d="M 328 327 Q 329 335 327 342" fill="none" stroke="#a8ebd1" stroke-width="1.2" opacity="0.5"/>
+    </g>
+
+    <!-- CEJAS: DISTORSIONADAS POR EL TERROR -->
+    <g id="Eyebrows">
+      <!-- Ceja izquierda (hacia el centro, ángulo agudo de sufrimiento) -->
+      <!-- Sombra base -->
+      <path d="M 240 455 C 270 425 315 420 348 445 C 320 435 275 435 240 455 Z" fill="#0d1715"/>
+      <!-- Pelos individuales detallados -->
+      <path d="M 245 452 C 275 428 310 424 345 442" fill="none" stroke="#13241f" stroke-width="6" stroke-linecap="round"/>
+      <path d="M 255 445 C 280 430 315 426 345 440" fill="none" stroke="#0a1210" stroke-width="3" stroke-linecap="round"/>
+      <path d="M 330 432 L 340 424 M 338 436 L 347 430 M 320 430 L 328 422" stroke="#1b302a" stroke-width="1.5"/>
+
+      <!-- Ceja derecha (en sombra profunda, arqueada de dolor) -->
+      <path d="M 470 458 C 445 428 405 422 372 445 C 395 435 438 435 470 458 Z" fill="#050a09"/>
+      <path d="M 465 455 C 440 430 410 425 375 442" fill="none" stroke="#0a1210" stroke-width="6" stroke-linecap="round"/>
+      <path d="M 378 438 L 370 428 M 388 434 L 380 426 M 400 430 L 395 422" stroke="#111c19" stroke-width="1.5"/>
+    </g>
+
+    <!-- OJOS CERRADOS CON FUERZA (FOCAL POINT DE TERROR) -->
+    <g id="Eyes-Closed-Tight">
+      <!-- ============ OJO IZQUIERDO ============ -->
+      <!-- Hendidura orbital y cuenca amoratada -->
+      <ellipse cx="295" cy="485" rx="42" ry="26" fill="#1b312b" opacity="0.6"/>
+      <ellipse cx="295" cy="488" rx="35" ry="16" fill="#101f1b" opacity="0.8"/>
+
+      <!-- Párpados fuertemente apretados: línea de contacto sinuosa -->
+      <path d="M 252 485 C 268 495 285 498 305 494 C 322 490 335 482 342 478" fill="none" stroke="#050a09" stroke-width="5" stroke-linecap="round"/>
+      <path d="M 252 485 C 268 495 285 498 305 494 C 322 490 335 482 342 478" fill="none" stroke="#25473d" stroke-width="2" stroke-linecap="round"/>
+
+      <!-- Pliegue del párpado superior comprimido -->
+      <path d="M 258 472 C 275 465 305 466 332 472" fill="none" stroke="#162b25" stroke-width="3" stroke-linecap="round"/>
+      <!-- Pliegue del párpado inferior abultado -->
+      <path d="M 262 502 C 285 508 312 506 335 496" fill="none" stroke="#19332a" stroke-width="2.5" stroke-linecap="round"/>
+
+      <!-- Arrugas de compresión en las comisuras ("Patas de gallo" por apretar con dolor) -->
+      <path d="M 252 485 C 240 480 230 472 222 468" fill="none" stroke="#1c362e" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M 250 488 C 238 492 228 496 218 502" fill="none" stroke="#1c362e" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M 248 485 L 232 484" fill="none" stroke="#1c362e" stroke-width="2" stroke-linecap="round"/>
+
+      <!-- Pestañas entrelazadas y humedecidas por lágrimas -->
+      <g stroke="#030605" stroke-width="2" stroke-linecap="round">
+        <line x1="265" y1="490" x2="262" y2="499"/>
+        <line x1="275" y1="495" x2="273" y2="505"/>
+        <line x1="285" y1="497" x2="286" y2="508"/>
+        <line x1="295" y1="496" x2="298" y2="507"/>
+        <line x1="308" y1="493" x2="312" y2="504"/>
+        <line x1="322" y1="488" x2="328" y2="497"/>
+        <!-- Pestañas superiores aplastadas -->
+        <line x1="268" y1="488" x2="265" y2="480"/>
+        <line x1="282" y1="493" x2="280" y2="482"/>
+        <line x1="300" y1="492" x2="302" y2="481"/>
+        <line x1="318" y1="485" x2="322" y2="476"/>
+      </g>
+
+      <!-- ============ OJO DERECHO (EN SOMBRA TENEBROSA) ============ -->
+      <ellipse cx="420" cy="488" rx="42" ry="26" fill="#0a1413" opacity="0.9"/>
+      <ellipse cx="420" cy="489" rx="35" ry="16" fill="#040807" opacity="0.9"/>
+
+      <!-- Contacto de párpados derecho -->
+      <path d="M 378 480 C 388 485 408 494 425 495 C 445 496 462 488 475 484" fill="none" stroke="#000000" stroke-width="5" stroke-linecap="round"/>
+      <path d="M 378 480 C 388 485 408 494 425 495 C 445 496 462 488 475 484" fill="none" stroke="#1a080a" stroke-width="2" stroke-linecap="round"/>
+
+      <!-- Pliegues derecho -->
+      <path d="M 388 472 C 412 466 438 466 458 473" fill="none" stroke="#0d1816" stroke-width="3" stroke-linecap="round"/>
+      <path d="M 388 498 C 410 507 435 507 455 502" fill="none" stroke="#0d1816" stroke-width="2.5" stroke-linecap="round"/>
+
+      <!-- Pestañas ojo derecho -->
+      <g stroke="#020404" stroke-width="2.2" stroke-linecap="round">
+        <line x1="395" y1="490" x2="392" y2="500"/>
+        <line x1="410" y1="494" x2="408" y2="505"/>
+        <line x1="428" y1="496" x2="427" y2="507"/>
+        <line x1="445" y1="492" x2="448" y2="502"/>
+        <line x1="460" y1="487" x2="465" y2="495"/>
+      </g>
+    </g>
+
+    <!-- NARIZ REALISTA CON ILUMINACIÓN VERDOSA Y ANATOMÍA COMPLETA -->
+    <g id="Nose">
+      <!-- Sombra lateral derecha proyectada por la nariz -->
+      <path d="M 364 445 L 368 575 C 368 620 405 635 410 655 C 412 670 380 685 355 685 C 348 685 348 670 348 665 L 350 560 L 353 445 Z" fill="#091412" opacity="0.8"/>
+      
+      <!-- Puente de la nariz (Tabique) con luz verdosa dramática -->
+      <path d="M 345 440 L 338 580 L 332 645 C 330 660 340 675 355 675 C 368 675 378 662 372 645 L 360 580 L 356 440 Z" fill="url(#noseBridgeLight)"/>
+
+      <!-- Brillo especular en la punta de la nariz empapada -->
+      <ellipse cx="350" cy="650" rx="9" ry="7" fill="#c9fce5" opacity="0.75"/>
+      <ellipse cx="348" cy="648" rx="4" ry="3" fill="#ffffff" opacity="0.9"/>
+
+      <!-- Aletas nasales realistas dilatadas por respiración jadeante -->
+      <!-- Aleta izquierda (iluminada) -->
+      <path d="M 328 635 C 315 640 308 652 312 665 C 316 675 328 678 338 672" fill="none" stroke="#487566" stroke-width="4" stroke-linecap="round"/>
+      <path d="M 322 668 C 316 662 315 650 326 642" fill="#5c8f7d" opacity="0.6"/>
+
+      <!-- Aleta derecha (en sombra) -->
+      <path d="M 374 640 C 385 645 394 655 390 668 C 386 678 375 678 365 674" fill="none" stroke="#122420" stroke-width="4" stroke-linecap="round"/>
+
+      <!-- Fosas nasales (Narinas) en perspectiva inferior angustiosa -->
+      <ellipse cx="334" cy="672" rx="6" ry="4" fill="#040908" transform="rotate(-15 334 672)"/>
+      <ellipse cx="366" cy="673" rx="7" ry="4.5" fill="#020505" transform="rotate(15 366 673)"/>
+
+      <!-- Tabique inferior (Columela) -->
+      <path d="M 344 672 C 350 678 354 678 358 672" fill="none" stroke="#2a453d" stroke-width="4"/>
+
+      <!-- Pequeño hilillo de sangre brotando de la fosa nasal derecha -->
+      <path d="M 368 676 C 370 695 374 710 372 730 C 371 740 373 755 372 768" fill="none" stroke="url(#bloodStream)" stroke-width="2.5" stroke-linecap="round" opacity="0.85"/>
+      <circle cx="372" cy="769" r="2" fill="#800008"/>
+    </g>
+
+    <!-- FILTRUM Y BOCA: TEMBLOROSA, ENTREABIERTA DE TERROR -->
+    <g id="Mouth-and-Lips">
+      <!-- Filtrum (surco bajo la nariz) -->
+      <path d="M 345 680 L 343 720" stroke="#1e3630" stroke-width="2" opacity="0.7"/>
+      <path d="M 356 680 L 357 720" stroke="#10211d" stroke-width="2.5" opacity="0.9"/>
+      <path d="M 350 682 L 351 718" stroke="#7abda7" stroke-width="2" opacity="0.4"/>
+
+      <!-- Sombra general del área de la boca -->
+      <ellipse cx="355" cy="750" rx="65" ry="35" fill="#0d1c19" opacity="0.4" filter="url(#softBlur)"/>
+
+      <!-- Labio Superior tenso, reseco, arqueado (Arco de Cupido) -->
+      <path d="M 302 735 C 325 722 342 723 351 729 C 360 723 378 722 405 738 C 385 744 366 742 352 745 C 336 742 318 745 302 735 Z" fill="#2d423c"/>
+      <path d="M 302 735 C 325 722 342 723 351 729 C 360 723 378 722 405 738" fill="none" stroke="#52786d" stroke-width="2"/>
+      <path d="M 360 724 C 378 723 400 735 405 738" fill="none" stroke="#4d0f17" stroke-width="1.8" opacity="0.7"/>
+
+      <!-- Cavidad bucal abierta en un gemido sofocado (Oscuridad total adentro) -->
+      <path d="M 310 742 C 328 745 348 746 353 747 C 365 746 385 744 398 744 C 400 755 385 765 354 766 C 325 765 310 755 310 742 Z" fill="#040606"/>
+
+      <!-- Dientes frontales superiores apenas visibles entre las sombras -->
+      <path d="M 334 745 L 334 751 C 335 753 344 754 345 751 L 345 746 Z" fill="#88ada0" opacity="0.7"/>
+      <path d="M 346 746 L 346 752 C 347 754 356 754 357 752 L 357 746 Z" fill="#9ac4b5" opacity="0.8"/>
+      <path d="M 358 746 L 358 751 C 359 753 366 753 367 751 L 367 745 Z" fill="#698f82" opacity="0.6"/>
+      <!-- Sombra entre los dientes -->
+      <line x1="345.5" y1="746" x2="345.5" y2="752" stroke="#050807" stroke-width="1"/>
+      <line x1="357.5" y1="746" x2="357.5" y2="752" stroke="#050807" stroke-width="1"/>
+
+      <!-- Labio Inferior hinchado, cortado y tembloroso -->
+      <path d="M 312 755 C 330 766 352 768 358 768 C 375 768 390 763 398 753 C 395 772 375 786 355 786 C 332 786 315 772 312 755 Z" fill="#243b35"/>
+      <!-- Textura y grietas de labios secos -->
+      <path d="M 342 768 L 340 782" stroke="#12211d" stroke-width="1.5"/>
+      <path d="M 355 769 L 356 785" stroke="#12211d" stroke-width="2"/>
+      <path d="M 368 767 L 372 782" stroke="#12211d" stroke-width="1.5"/>
+      <!-- Brillo húmedo de saliva/pánico en labio inferior -->
+      <path d="M 335 773 C 345 778 360 778 370 773" fill="none" stroke="#9de3ca" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+
+      <!-- Pequeña herida sangrante en la comisura izquierda del labio -->
+      <path d="M 305 740 Q 300 752 304 765" fill="none" stroke="#8f000c" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="304" cy="766" r="2" fill="#520006"/>
+
+      <!-- Sombra profunda bajo el labio inferior (Surco mentolabial) -->
+      <path d="M 330 790 C 345 796 362 796 376 790" fill="none" stroke="#0b1715" stroke-width="6" stroke-linecap="round"/>
+      <!-- Barbilla temblorosa (mentón con hoyuelo de tensión muscular) -->
+      <ellipse cx="355" cy="818" rx="28" ry="18" fill="#4d7568" opacity="0.3" filter="url(#softBlur)"/>
+      <path d="M 352 815 C 354 820 357 820 358 815" fill="none" stroke="#152622" stroke-width="3" stroke-linecap="round"/>
+    </g>
+
+    <!-- ==================== LÁGRIMAS REALISTAS Y DESESPERACIÓN ==================== -->
+    <g id="Tears-System">
+      <!-- OJO IZQUIERDO: Lágrima principal copiosa bajando por la mejilla -->
+      <!-- Acúmulo de lágrima en el borde del párpado cerrado -->
+      <ellipse cx="320" cy="492" rx="10" ry="3.5" fill="#c4ffea" opacity="0.8"/>
+      <ellipse cx="322" cy="491" rx="4" ry="1.5" fill="#ffffff"/>
+
+      <!-- Surco de la lágrima 1 (bajada principal hacia el mentón) -->
+      <path d="M 322 494 Q 315 530 310 560 Q 304 600 292 635 Q 284 665 285 700 Q 287 730 295 760 L 297 780" fill="none" stroke="#0f2922" stroke-width="5" opacity="0.5" filter="url(#dripBlur)"/>
+      <path d="M 322 494 Q 315 530 310 560 Q 304 600 292 635 Q 284 665 285 700 Q 287 730 295 760 L 297 780" fill="none" stroke="url(#tearGlass)" stroke-width="2.8" stroke-linecap="round"/>
+      <!-- Destellos de luz en la lágrima cristalina -->
+      <circle cx="316" cy="535" r="2.2" fill="#ffffff" opacity="0.9"/>
+      <circle cx="304" cy="590" r="2.5" fill="#e0fff4" opacity="0.85"/>
+      <circle cx="288" cy="655" r="2.8" fill="#ffffff" opacity="0.95"/>
+      <circle cx="286" cy="710" r="3" fill="#d0faea" opacity="0.8"/>
+      <!-- Gota condensada a punto de caer en la mandíbula -->
+      <path d="M 294 775 C 291 785 293 795 298 798 C 303 798 305 788 300 778 Z" fill="#d9ffef" opacity="0.9"/>
+      <circle cx="297" cy="795" r="1.5" fill="#ffffff"/>
+
+      <!-- OJO IZQUIERDO: Segunda lágrima lateral (hacia la oreja/sien) -->
+      <path d="M 254 488 Q 242 510 236 535 Q 230 560 228 590" fill="none" stroke="url(#tearGlass)" stroke-width="2" opacity="0.75"/>
+      <circle cx="238" cy="530" r="1.8" fill="#ffffff" opacity="0.8"/>
+      <circle cx="230" cy="580" r="2" fill="#d4faea" opacity="0.7"/>
+
+      <!-- OJO DERECHO: Lágrima bajando por la zona en penumbra -->
+      <ellipse cx="388" cy="493" rx="8" ry="3" fill="#88c7b2" opacity="0.6"/>
+      <path d="M 390 496 Q 398 535 408 570 Q 416 610 422 660 Q 426 710 422 755" fill="none" stroke="#050e0c" stroke-width="4" opacity="0.7"/>
+      <path d="M 390 496 Q 398 535 408 570 Q 416 610 422 660 Q 426 710 422 755" fill="none" stroke="url(#tearGlass)" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>
+      <!-- Destellos en la látrima derecha reflejando el frío y la luz roja lateral -->
+      <circle cx="403" cy="550" r="2" fill="#a1eed4" opacity="0.8"/>
+      <circle cx="414" cy="620" r="2.2" fill="#ffffff" opacity="0.9"/>
+      <circle cx="423" cy="685" r="2.5" fill="#ffb8be" opacity="0.85"/> <!-- Reflejo rojo -->
+      <circle cx="423" cy="745" r="3" fill="#ffa1a8" opacity="0.9"/> <!-- Gota roja/borde -->
+    </g>
+
+    <!-- CABELLO: EMPAPADO, DESORDENADO, PEGADO A LA PIEL POR EL SUDOR/AGUA -->
+    <g id="Hair-Strands">
+      <!-- Masa de pelo trasera profunda -->
+      <path d="M 160 520 C 130 680 150 850 180 980 C 120 900 110 750 120 600 C 125 500 150 380 200 300 Z" fill="#040908"/>
+      <path d="M 525 450 C 560 600 580 780 560 960 C 600 860 620 720 600 560 C 585 450 560 360 515 280 Z" fill="#030606"/>
+
+      <!-- Volumen general superior del cráneo -->
+      <path d="M 180 370 C 170 230 260 140 370 140 C 490 140 560 230 550 390 C 530 240 460 170 365 170 C 265 170 195 250 180 370 Z" fill="url(#hairGlow)"/>
+
+      <!-- Mechones mojados y sucios cruzando la frente y mejillas (Claustrofóbico) -->
+      <!-- Mechón 1: Izquierda exterior -->
+      <path d="M 220 280 Q 185 360 195 480 Q 200 550 185 620" fill="none" stroke="#081210" stroke-width="12" stroke-linecap="round"/>
+      <path d="M 220 280 Q 185 360 195 480 Q 200 550 185 620" fill="none" stroke="#223831" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+
+      <!-- Mechón 2: Cruzando la sien y ojo izquierdo -->
+      <path d="M 270 240 Q 230 330 235 430 Q 240 480 225 540" fill="none" stroke="#060c0b" stroke-width="9" stroke-linecap="round"/>
+      <path d="M 270 240 Q 230 330 235 430 Q 240 480 225 540" fill="none" stroke="#3d6657" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+
+      <!-- Mechón 3: Fino, pegado a la frente sudorosa cerca del ceño -->
+      <path d="M 330 210 Q 315 270 325 330 Q 330 360 315 390" fill="none" stroke="#07100e" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M 330 210 Q 315 270 325 330 Q 330 360 315 390" fill="none" stroke="#528573" stroke-width="1.2" stroke-linecap="round" opacity="0.6"/>
+
+      <!-- Mechón 4: Centro de la frente dividiéndose hacia la nariz -->
+      <path d="M 375 190 Q 385 260 370 310 Q 355 350 360 395" fill="none" stroke="#060c0a" stroke-width="5" stroke-linecap="round"/>
+      <path d="M 375 190 Q 385 260 370 310 Q 355 350 360 395" fill="none" stroke="#416b5c" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+
+      <!-- Mechón 5: Lado derecho cubriendo la mejilla en penumbra -->
+      <path d="M 450 230 Q 490 320 480 440 Q 475 510 495 600 Q 505 650 490 730" fill="none" stroke="#040807" stroke-width="14" stroke-linecap="round"/>
+      <path d="M 450 230 Q 490 320 480 440 Q 475 510 495 600 Q 505 650 490 730" fill="none" stroke="#162622" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+
+      <!-- Pelo pegado a lo largo del cuello tenso -->
+      <path d="M 230 760 Q 215 820 180 880 L 175 940" fill="none" stroke="#060c0b" stroke-width="8" stroke-linecap="round"/>
+      <path d="M 490 760 Q 510 830 535 910" fill="none" stroke="#050a09" stroke-width="10" stroke-linecap="round"/>
+      <!-- Mechón suelto cruzando la garganta -->
+      <path d="M 260 820 Q 310 860 355 850 Q 390 840 430 870" fill="none" stroke="#0a1413" stroke-width="3" stroke-linecap="round" opacity="0.75"/>
+    </g>
+  </g>
+
+  <!-- ==================== CAPA 4: EFECTOS CINEMATOGRÁFICOS SUPERPUESTOS ==================== -->
+  <g id="Cinematic-Overlays">
+    <!-- Luz de borde Carmesí (Rim Light) en el lado derecho de la cara y cuello (Horror Accent) -->
+    <path d="M 535 380 C 532 460 520 540 490 620 C 475 660 460 700 445 730 C 470 780 485 840 495 910" fill="none" stroke="#ff1f35" stroke-width="4.5" stroke-linecap="round" opacity="0.5" filter="url(#softBlur)"/>
+    <path d="M 535 380 C 532 460 520 540 490 620 C 475 660 460 700 445 730" fill="none" stroke="#ff8591" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+
+    <!-- Salpicaduras tenues de sangre seca en la lente/primer plano (Grime cinematográfico) -->
+    <g id="Lens-Dirt" opacity="0.45">
+      <circle cx="85" cy="180" r="4" fill="#4a0006" filter="url(#softBlur)"/>
+      <circle cx="92" cy="195" r="2" fill="#300004" filter="url(#softBlur)"/>
+      <path d="M 85 180 Q 90 220 86 250" stroke="#3d0005" stroke-width="1.8" fill="none" filter="url(#softBlur)"/>
+
+      <circle cx="630" cy="980" r="6" fill="#3d0005" filter="url(#softBlur)"/>
+      <circle cx="645" cy="1010" r="3.5" fill="#2b0003" filter="url(#softBlur)"/>
+
+      <ellipse cx="610" cy="140" rx="35" ry="8" fill="#183d31" opacity="0.3" filter="url(#softBlur)"/>
+    </g>
+
+    <!-- Partículas suspendidas en el haz de luz (Polvo/Esporas) -->
+    <g id="Dust-Motes" fill="#a8ffd6" opacity="0.55">
+      <circle cx="280" cy="190" r="1.5"/>
+      <circle cx="210" cy="260" r="2.2" filter="url(#softBlur)"/>
+      <circle cx="340" cy="150" r="1"/>
+      <circle cx="160" cy="380" r="2.8" filter="url(#softBlur)"/>
+      <circle cx="250" cy="420" r="1.2"/>
+      <circle cx="190" cy="540" r="1.8"/>
+      <circle cx="310" cy="620" r="1"/>
+      <circle cx="270" cy="710" r="1.5"/>
+      <circle cx="380" cy="830" r="2.2" filter="url(#softBlur)"/>
+      <circle cx="220" cy="890" r="1.5"/>
+      <circle cx="150" cy="780" r="3" filter="url(#softBlur)"/>
+      <circle cx="480" cy="260" r="1.5" fill="#ff7380"/> <!-- Mota roja en sombra -->
+      <circle cx="560" cy="680" r="2" fill="#ff7380" opacity="0.4"/>
+    </g>
+
+    <!-- Halo y brillo general verdoso en la zona de luz intensa (Glow) -->
+    <ellipse cx="280" cy="280" rx="180" ry="140" fill="#42f5a7" opacity="0.08" filter="url(#horrorGlow)"/>
+
+    <!-- Viñeta Final: Oscurecimiento profundo en bordes para foco absoluto -->
+    <rect width="720" height="1280" fill="url(#vignette)"/>
+
+    <!-- Marco tenebroso extra superior e inferior para formato ultra cinemático -->
+    <rect width="720" height="90" fill="#000202" opacity="0.85"/>
+    <rect y="1190" width="720" height="90" fill="#000202" opacity="0.85"/>
+  </g>
+</svg>

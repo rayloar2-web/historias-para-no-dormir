@@ -1,0 +1,456 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="720" height="1280">
+  <defs>
+    <!-- Filtros de atmósfera y desenfoque cinematográfico -->
+    <filter id="f-bloom" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="16" result="blur1" />
+      <feGaussianBlur stdDeviation="32" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="f-deep-blur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="22" />
+    </filter>
+
+    <filter id="f-motion" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8 2" />
+    </filter>
+
+    <filter id="f-drop-shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="-12" dy="16" stdDeviation="14" flood-color="#020406" flood-opacity="0.95" />
+    </filter>
+
+    <!-- Gradientes de iluminación ambiental y texturas -->
+    <linearGradient id="bg-wall" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a1215" />
+      <stop offset="40%" stop-color="#0f191c" />
+      <stop offset="75%" stop-color="#070c0e" />
+      <stop offset="100%" stop-color="#030507" />
+    </linearGradient>
+
+    <linearGradient id="metal-panel" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#182326" />
+      <stop offset="25%" stop-color="#2a393d" />
+      <stop offset="50%" stop-color="#1e2c2f" />
+      <stop offset="75%" stop-color="#34464a" />
+      <stop offset="100%" stop-color="#121b1d" />
+    </linearGradient>
+
+    <linearGradient id="door-crevice" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#020305" />
+      <stop offset="30%" stop-color="#000000" />
+      <stop offset="70%" stop-color="#030708" />
+      <stop offset="100%" stop-color="#0d1417" />
+    </linearGradient>
+
+    <!-- Resplandor Rojo Alarma / Pánico -->
+    <radialGradient id="red-glow-core" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff3b47" stop-opacity="1" />
+      <stop offset="25%" stop-color="#e60012" stop-opacity="0.9" />
+      <stop offset="55%" stop-color="#800008" stop-opacity="0.6" />
+      <stop offset="85%" stop-color="#400004" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#2b0003" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="red-light-room" cx="62%" cy="66%" r="55%">
+      <stop offset="0%" stop-color="#ff1a27" stop-opacity="0.45" />
+      <stop offset="35%" stop-color="#c40511" stop-opacity="0.25" />
+      <stop offset="70%" stop-color="#4d0308" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#050a0d" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Piel: gradientes dramáticos y sombríos -->
+    <linearGradient id="skin-base" x1="100%" y1="80%" x2="20%" y2="20%">
+      <stop offset="0%" stop-color="#543734" />
+      <stop offset="40%" stop-color="#734944" />
+      <stop offset="70%" stop-color="#8c5850" />
+      <stop offset="90%" stop-color="#a66e63" />
+      <stop offset="100%" stop-color="#ba7f74" />
+    </linearGradient>
+
+    <linearGradient id="skin-cold-rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3c5961" stop-opacity="0.8" />
+      <stop offset="40%" stop-color="#1e2c30" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Gradientes de Botones -->
+    <radialGradient id="btn-metal-bezel" cx="40%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#839799" />
+      <stop offset="50%" stop-color="#39484a" />
+      <stop offset="85%" stop-color="#182324" />
+      <stop offset="100%" stop-color="#0a1011" />
+    </radialGradient>
+
+    <radialGradient id="btn-active-pb" cx="45%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="20%" stop-color="#ff858d" />
+      <stop offset="50%" stop-color="#ff0d1e" />
+      <stop offset="80%" stop-color="#b0000c" />
+      <stop offset="100%" stop-color="#540005" />
+    </radialGradient>
+  </defs>
+
+  <!-- ================= CAPA 1: FONDO ESTRUCTURAL DEL ASCENSOR (Profundidad) ================= -->
+  <!-- Pared de hormigón/azulejo lúgubre -->
+  <rect x="0" y="0" width="720" height="1280" fill="url(#bg-wall)" />
+
+  <!-- Patrón de azulejos lúgubres y húmedos en la pared izquierda -->
+  <g opacity="0.08" stroke="#52787d" stroke-width="2">
+    <path d="M 0 100 L 400 100 M 0 200 L 400 200 M 0 300 L 400 300 M 0 400 L 400 400 M 0 500 L 400 500 M 0 600 L 400 600 M 0 700 L 400 700 M 0 800 L 400 800 M 0 900 L 400 900 M 0 1000 L 400 1000 M 0 1100 L 400 1100 M 0 1200 L 400 1200" />
+    <path d="M 80 0 L 80 1280 M 160 0 L 160 1280 M 240 0 L 240 1280 M 320 0 L 320 1280" />
+  </g>
+
+  <!-- Manchas de humedad y óxido en el fondo -->
+  <path d="M 120 0 C 140 120 90 240 110 380 C 130 500 80 620 95 800 C 100 870 70 940 85 1050 L 50 1050 C 40 800 60 500 40 250 C 30 120 70 40 60 0 Z" fill="#000000" opacity="0.4" />
+  <path d="M 280 0 C 290 80 270 160 300 290 C 320 370 290 480 280 600 L 260 600 C 270 450 290 320 270 200 C 250 100 265 30 255 0 Z" fill="#020708" opacity="0.5" />
+
+  <!-- Espacio entre la pared y las puertas del ascensor -->
+  <!-- Marco de la puerta del ascensor de acero pesado y sucio -->
+  <rect x="0" y="0" width="360" height="1280" fill="#070c0e" />
+  <rect x="348" y="0" width="16" height="1280" fill="#020405" />
+
+  <!-- Puertas del ascensor (cerradas imperfectamente, rayadas con hendidura) -->
+  <g id="elevator-doors">
+    <linearGradient id="door-panel-left" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0a1214" />
+      <stop offset="70%" stop-color="#141f22" />
+      <stop offset="95%" stop-color="#1b282c" />
+      <stop offset="100%" stop-color="#090d0e" />
+    </linearGradient>
+    <rect x="0" y="0" width="348" height="1280" fill="url(#door-panel-left)" />
+
+    <!-- Arañazos desesperados y siniestros en la puerta de acero -->
+    <path d="M 220 380 L 140 520 M 240 370 L 170 540 M 260 390 L 190 560 M 275 420 L 230 550" stroke="#2c3e42" stroke-width="1.5" stroke-linecap="round" opacity="0.4" />
+    <path d="M 330 650 L 260 780 M 340 680 L 290 810 M 325 640 L 240 760" stroke="#000000" stroke-width="2.5" stroke-linecap="round" opacity="0.7" />
+    
+    <!-- Rayaduras profundas metálicas -->
+    <path d="M 218 384 L 142 522 M 238 373 L 172 543" stroke="#486066" stroke-width="0.8" opacity="0.3" />
+
+    <!-- Goteo oscuro sospechoso bajando por la puerta -->
+    <path d="M 180 220 Q 185 340 182 460 Q 180 520 186 640 Q 188 710 184 820" fill="none" stroke="#040203" stroke-width="4" opacity="0.8" />
+    <path d="M 186 640 Q 192 730 190 850" fill="none" stroke="#260205" stroke-width="2" opacity="0.6" />
+
+    <!-- La grieta siniestra entre las puertas (o marco) -->
+    <rect x="340" y="0" width="12" height="1280" fill="url(#door-crevice)" />
+    <!-- Algo acecha en la rendija: oscuridad y un levísimo brillo turbio a la altura de los ojos -->
+    <ellipse cx="346" cy="420" rx="2" ry="4" fill="#a8e6cf" opacity="0.15" filter="url(#f-bloom)" />
+  </g>
+
+  <!-- Esquina del suelo (perspectiva baja lúgubre) -->
+  <polygon points="0,1200 720,1130 720,1280 0,1280" fill="#030507" />
+  <line x1="0" y1="1200" x2="720" y2="1130" stroke="#0e171a" stroke-width="3" />
+  <!-- Charco oscuro con reflejo rojo tenue -->
+  <ellipse cx="280" cy="1220" rx="160" ry="25" fill="#000000" opacity="0.8" />
+  <ellipse cx="290" cy="1220" rx="110" ry="15" fill="#360206" opacity="0.3" filter="url(#f-bloom)" />
+
+  <!-- Niebla y condensación flotando en el fondo -->
+  <g filter="url(#f-deep-blur)" opacity="0.25">
+    <circle cx="150" cy="350" r="130" fill="#1c3338" />
+    <circle cx="280" cy="750" r="180" fill="#0a1b1f" />
+    <ellipse cx="400" cy="980" rx="250" ry="80" fill="#2d0508" />
+  </g>
+
+
+  <!-- ================= CAPA 2: PLANO MEDIO - PANEL DE CONTROL INDUSTRIAL ================= -->
+  <!-- Columna de pared que sostiene el panel -->
+  <rect x="360" y="0" width="360" height="1280" fill="#0b1316" />
+  <!-- Sombra arrojada por el marco sobre la pared del panel -->
+  <rect x="360" y="0" width="35" height="1280" fill="url(#door-crevice)" opacity="0.7" />
+
+  <!-- Placa de montaje vertical de acero inoxidable cepillado y desgastado -->
+  <g id="elevator-panel-assembly" filter="url(#f-drop-shadow)">
+    <!-- Borde exterior de la placa / bisel oscuro -->
+    <polygon points="430,160 670,140 670,1120 430,1160" fill="#060a0c" />
+    <!-- Placa frontal con relieve metálico -->
+    <polygon points="435,165 665,145 665,1115 435,1153" fill="url(#metal-panel)" stroke="#3f5459" stroke-width="1.5" />
+    
+    <!-- Tornillos industriales en las esquinas -->
+    <!-- Superior Izquierda -->
+    <circle cx="452" cy="185" r="7" fill="#151f21" stroke="#3d5054" stroke-width="1.5" />
+    <line x1="448" y1="185" x2="456" y2="185" stroke="#090d0e" stroke-width="2" />
+    <!-- Superior Derecha -->
+    <circle cx="648" cy="165" r="7" fill="#151f21" stroke="#3d5054" stroke-width="1.5" />
+    <line x1="645" y1="162" x2="651" y2="168" stroke="#090d0e" stroke-width="2" />
+    <!-- Inferior Izquierda -->
+    <circle cx="452" cy="1135" r="7" fill="#151f21" stroke="#3d5054" stroke-width="1.5" />
+    <line x1="449" y1="1132" x2="455" y2="1138" stroke="#090d0e" stroke-width="2" />
+    <!-- Inferior Derecha -->
+    <circle cx="648" cy="1098" r="7" fill="#151f21" stroke="#3d5054" stroke-width="1.5" />
+    <line x1="644" y1="1098" x2="652" y2="1098" stroke="#090d0e" stroke-width="2" />
+
+    <!-- DISPLAY DIGITAL SUPERIOR: Piso actual o fallo -->
+    <rect x="470" y="210" width="160" height="95" rx="8" fill="#040607" stroke="#253538" stroke-width="3" />
+    <!-- Rejilla tenue dentro de la pantalla -->
+    <rect x="475" y="215" width="150" height="85" fill="#0a0304" />
+    <!-- Indicador de alarma/flecha parpadeante rota en rojo -->
+    <g filter="url(#f-bloom)">
+      <!-- Flecha abajo distorsionada -->
+      <path d="M 505 240 L 525 240 L 525 260 L 538 260 L 515 285 L 492 260 L 505 260 Z" fill="#ff1a24" opacity="0.85" />
+      <!-- Número '1' o símbolo de advertencia desconfigurado -->
+      <text x="560" y="278" font-family="monospace" font-size="58" font-weight="900" fill="#ff2430" letter-spacing="2">--</text>
+    </g>
+
+    <!-- HILERAS DE BOTONES SUPERIORES (Apagados o con tenue luz macilenta) -->
+    <!-- Botón Piso 3 -->
+    <g id="btn-3" transform="translate(500, 370)">
+      <circle cx="0" cy="0" r="32" fill="url(#btn-metal-bezel)" stroke="#0d1416" stroke-width="3" />
+      <circle cx="0" cy="0" r="24" fill="#182528" stroke="#2e4145" stroke-width="2" />
+      <text x="0" y="9" font-family="sans-serif" font-size="24" font-weight="bold" fill="#4d6569" text-anchor="middle">3</text>
+    </g>
+
+    <!-- Botón Piso 2 -->
+    <g id="btn-2" transform="translate(600, 362)">
+      <circle cx="0" cy="0" r="32" fill="url(#btn-metal-bezel)" stroke="#0d1416" stroke-width="3" />
+      <circle cx="0" cy="0" r="24" fill="#182528" stroke="#2e4145" stroke-width="2" />
+      <text x="0" y="9" font-family="sans-serif" font-size="24" font-weight="bold" fill="#4d6569" text-anchor="middle">2</text>
+    </g>
+
+    <!-- Botón Piso 1 -->
+    <g id="btn-1" transform="translate(500, 480)">
+      <circle cx="0" cy="0" r="32" fill="url(#btn-metal-bezel)" stroke="#0d1416" stroke-width="3" />
+      <circle cx="0" cy="0" r="24" fill="#182528" stroke="#2e4145" stroke-width="2" />
+      <text x="0" y="9" font-family="sans-serif" font-size="24" font-weight="bold" fill="#4d6569" text-anchor="middle">1</text>
+    </g>
+
+    <!-- Botón Alarma (Campana pequeña) -->
+    <g id="btn-bell" transform="translate(600, 472)">
+      <circle cx="0" cy="0" r="32" fill="url(#btn-metal-bezel)" stroke="#0d1416" stroke-width="3" />
+      <circle cx="0" cy="0" r="24" fill="#22201d" stroke="#524637" stroke-width="2" />
+      <!-- Campana grabada -->
+      <path d="M -7 5 L 7 5 Q 7 -3 5 -7 Q 3 -10 0 -10 Q -3 -10 -5 -7 Q -7 -3 -7 5 Z M -2 7 L 2 7" fill="none" stroke="#87745d" stroke-width="2" stroke-linecap="round" />
+    </g>
+
+
+    <!-- ================= FOCO PRINCIPAL: BOTÓN "PB" (PLANTA BAJA) ================= -->
+    <!-- Zona de desesperación: golpeada, rayada, manchada de huellas frenéticas -->
+    <g id="target-button-pb" transform="translate(535, 630)">
+      <!-- Sombra de impacto y bisel externo robusto y deformado por golpes -->
+      <circle cx="0" cy="0" r="54" fill="#05080a" />
+      <circle cx="0" cy="0" r="50" fill="url(#btn-metal-bezel)" stroke="#080c0d" stroke-width="4" />
+      
+      <!-- Rebaje cóncavo del panel para el botón pulsador -->
+      <circle cx="0" cy="0" r="41" fill="#080102" />
+
+      <!-- EL BOTÓN PB: Iluminado incandescente en rojo sangre, presionado hasta el fondo -->
+      <circle id="pb-lens" cx="-2" cy="2" r="36" fill="url(#btn-active-pb)" />
+
+      <!-- Grieta dramática en la cubierta plástica del botón por impactos brutales -->
+      <path d="M -16 -18 L -4 -2 L -10 14 M -4 -2 L 18 -6 L 28 8" fill="none" stroke="#ffffff" stroke-width="1.8" opacity="0.85" filter="url(#f-bloom)" />
+      <path d="M -16 -18 L -4 -2 L -10 14" fill="none" stroke="#6b0006" stroke-width="3" opacity="0.6" />
+
+      <!-- TEXTO "PB": Grabado en relieve sobre el plástico retroiluminado -->
+      <!-- Sombra interior del texto quemado por la luz -->
+      <text x="-1" y="14" font-family="'Impact', 'Arial Black', sans-serif" font-size="38" font-weight="900" fill="#400004" text-anchor="middle" letter-spacing="1.5">PB</text>
+      <!-- Texto vibrante frontal -->
+      <text x="-2" y="12" font-family="'Impact', 'Arial Black', sans-serif" font-size="38" font-weight="900" fill="#ffffff" text-anchor="middle" letter-spacing="1.5" opacity="0.95">PB</text>
+
+      <!-- Salpicaduras/mancha angustiosa de sangre o roce violento de nudillos sobre el botón -->
+      <path d="M 12 6 C 18 12 26 5 22 18 C 20 22 14 26 8 22 C 12 18 10 12 12 6 Z" fill="#4d0006" opacity="0.85" />
+      <circle cx="26" cy="24" r="2.5" fill="#5e0007" opacity="0.8" />
+      <circle cx="21" cy="32" r="1.5" fill="#400004" opacity="0.7" />
+    </g>
+
+    <!-- Botón inferior auxiliar (Abrir puertas <> averiado) -->
+    <g id="btn-door-open" transform="translate(535, 760)">
+      <circle cx="0" cy="0" r="30" fill="url(#btn-metal-bezel)" stroke="#0d1416" stroke-width="2.5" />
+      <circle cx="0" cy="0" r="22" fill="#152123" stroke="#253538" stroke-width="1.5" />
+      <!-- Símbolo desmoronado |< >| -->
+      <path d="M -10 -7 L -5 0 L -10 7 M 10 -7 L 5 0 L 10 7 M -1 -8 L -1 8 M 1 -8 L 1 8" stroke="#3d5256" stroke-width="2" stroke-linecap="round" fill="none" />
+    </g>
+  </g>
+
+  <!-- HAZ VOLUMÉTRICO Y RESPLANDOR ROJO (Emanando del botón PB sobre toda la escena) -->
+  <circle cx="533" cy="632" r="140" fill="url(#red-glow-core)" filter="url(#f-bloom)" opacity="0.85" />
+  <circle cx="533" cy="632" r="380" fill="url(#red-light-room)" />
+  <ellipse cx="440" cy="740" rx="450" ry="380" fill="url(#red-light-room)" opacity="0.7" />
+
+  <!-- Huellas ensangrentadas de manos previas deslizándose hacia abajo por la pared metálica -->
+  <g opacity="0.4" filter="url(#f-motion)">
+    <path d="M 458 640 Q 452 700 450 780" stroke="#3b0004" stroke-width="9" stroke-linecap="round" />
+    <path d="M 470 635 Q 465 720 464 810" stroke="#380004" stroke-width="8" stroke-linecap="round" />
+    <path d="M 484 645 Q 480 710 478 770" stroke="#400005" stroke-width="7" stroke-linecap="round" />
+  </g>
+
+
+  <!-- ================= CAPA 3: PRIMER PLANO - MANO HUMANA GOLPEANDO DESESPERADA ================= -->
+  <!-- Sombra arrojada por la propia mano y brazo contra la pared/panel por la luz roja del botón -->
+  <g filter="url(#f-deep-blur)" opacity="0.85">
+    <!-- Silueta deformada proyectada hacia la izquierda/abajo -->
+    <path d="M 490 620 C 420 590 320 630 260 720 C 200 810 180 940 190 1100 L 390 1280 L 590 1280 C 580 1120 540 960 520 850 C 500 750 490 640 490 620 Z" fill="#000000" />
+  </g>
+
+  <!-- BRAZO, MANGA Y MUÑECA (Entrando en plano desde la esquina inferior derecha) -->
+  <g id="forearm-and-sleeve">
+    <!-- Manga de gabardina o sudadera oscura rasgada por un forcejeo -->
+    <path d="M 520 1280 L 460 1100 C 455 1060 470 1020 490 980 C 515 930 535 910 565 890 L 720 1020 L 720 1280 Z" fill="#080e12" stroke="#030608" stroke-width="2" />
+    <!-- Pliegues de la ropa tensos hacia la mano -->
+    <path d="M 465 1090 C 490 1050 540 1020 580 1010" stroke="#131c21" stroke-width="7" fill="none" />
+    <path d="M 495 1140 C 530 1110 590 1075 645 1065" stroke="#040608" stroke-width="9" fill="none" />
+    <path d="M 470 1025 C 500 975 550 940 590 930" stroke="#18252a" stroke-width="4" fill="none" />
+    <!-- Desgarro en la tela con hilo suelto -->
+    <path d="M 500 970 Q 485 960 480 945 Q 500 950 515 955 Z" fill="#020304" />
+    <line x1="482" y1="945" x2="475" y2="935" stroke="#33464d" stroke-width="1.5" />
+
+    <!-- Iluminación roja violenta en el borde exterior de la manga -->
+    <path d="M 460 1100 C 455 1060 470 1020 490 980 C 515 930 535 910 565 890" stroke="#a80713" stroke-width="3.5" fill="none" opacity="0.75" filter="url(#f-bloom)" />
+    <!-- Luz fría ambiental lateral en la manga -->
+    <path d="M 718 1020 L 718 1280" stroke="#253c42" stroke-width="5" fill="none" opacity="0.4" />
+  </g>
+
+  <!-- LA MANO DESESPERADA (Anatomía realista, crispada, dedos aporreando el metal) -->
+  <g id="human-hand" filter="url(#f-drop-shadow)">
+    <!-- Base carnosa del dorso de la mano y muñeca desnuda -->
+    <path d="M 550 900 C 535 870 515 845 490 825 C 465 805 440 780 435 750 C 430 715 445 680 475 660 C 505 640 540 645 565 670 C 585 690 605 735 625 790 C 640 830 655 860 670 885 L 550 900 Z" fill="url(#skin-base)" />
+
+    <!-- Tendones tensores del dorso de la mano (extensor digitorum marcados por la fuerza extrema) -->
+    <!-- Tendón hacia el dedo índice -->
+    <path d="M 535 870 C 515 830 485 780 475 730 L 485 725 C 495 770 525 820 545 860 Z" fill="#381c19" opacity="0.6" />
+    <path d="M 530 865 C 512 825 482 778 474 732" stroke="#ba7d74" stroke-width="2.5" fill="none" opacity="0.5" />
+
+    <!-- Tendón hacia el dedo medio -->
+    <path d="M 555 860 C 542 815 528 765 520 705 L 530 702 C 538 760 552 810 565 850 Z" fill="#381c19" opacity="0.6" />
+    <path d="M 553 855 C 540 812 527 762 522 704" stroke="#ba7d74" stroke-width="2" fill="none" opacity="0.5" />
+
+    <!-- Venas abultadas de terror y adrenalina en el dorso -->
+    <path d="M 570 860 Q 560 830 545 815 T 538 780 Q 532 765 538 745" fill="none" stroke="#253d40" stroke-width="4.5" stroke-linecap="round" opacity="0.75" />
+    <path d="M 545 815 Q 525 805 510 785" fill="none" stroke="#253d40" stroke-width="3" stroke-linecap="round" opacity="0.6" />
+    <path d="M 570 860 Q 560 830 545 815" fill="none" stroke="#e04853" stroke-width="1.2" opacity="0.4" />
+
+    <!-- DEDO MEÑIQUE (Completamente crispado y doblado en garra contra el metal frío) -->
+    <!-- Falange proximal, medial y distal -->
+    <path d="M 605 765 C 635 760 660 785 660 815 C 660 835 640 855 615 850 C 595 845 585 815 595 785 Z" fill="#593430" stroke="#26100e" stroke-width="2" />
+    <!-- Pliegues del nudillo del meñique -->
+    <path d="M 618 780 C 630 785 642 795 645 810" stroke="#1f0d0c" stroke-width="2.5" fill="none" />
+    <path d="M 622 785 C 632 790 640 800 642 812" stroke="#874f46" stroke-width="1" fill="none" opacity="0.7" />
+
+    <!-- DEDO ANULAR (Hundido con fuerza crispada en el panel, casi en espasmo) -->
+    <g id="finger-ring">
+      <!-- Nudillo mayor -->
+      <ellipse cx="575" cy="715" rx="18" ry="15" fill="#7a4740" stroke="#331512" stroke-width="1.5" />
+      <!-- Falanges flexionadas con perspectiva -->
+      <path d="M 580 710 C 610 710 630 735 625 765 C 620 785 590 790 575 770 C 565 750 560 725 580 710 Z" fill="#693b35" />
+      <path d="M 585 730 C 600 735 612 745 615 760" stroke="#260f0d" stroke-width="2.5" fill="none" />
+      <!-- Uña del anular presionada lateralmente -->
+      <path d="M 605 775 C 615 772 622 778 618 786 C 612 790 605 785 605 775 Z" fill="#9c6d66" stroke="#401815" stroke-width="1" />
+    </g>
+
+    <!-- DEDO MEDIO (GOLPEANDO DIRECTAMENTE EL BORDE DEL BOTÓN PB CON FRENESÍ) -->
+    <g id="finger-middle">
+      <!-- Nudillo mayor prominente y blanquecino por la extrema tensión del impacto -->
+      <ellipse cx="528" cy="675" rx="22" ry="18" fill="#8f574e" stroke="#361512" stroke-width="2" />
+      <ellipse cx="525" cy="673" rx="12" ry="9" fill="#b07971" opacity="0.6" /> <!-- Tensión isquémica/blanco del nudillo -->
+
+      <!-- Falange que desciende hacia el botón PB -->
+      <path d="M 515 670 C 510 635 505 605 505 575 C 505 550 535 540 545 565 C 555 595 550 635 545 670 Z" fill="#78443e" stroke="#240a08" stroke-width="2" />
+      
+      <!-- Nudillo interfalángico medio con arrugas detalladas -->
+      <path d="M 512 610 C 525 612 538 610 548 605" stroke="#2b0e0c" stroke-width="3" fill="none" />
+      <path d="M 514 615 C 526 618 536 615 546 610" stroke="#a36358" stroke-width="1.5" fill="none" opacity="0.8" />
+      <path d="M 513 595 C 525 598 535 595 545 590" stroke="#2b0e0c" stroke-width="2" fill="none" />
+
+      <!-- Yema del dedo aplastada violentamente contra la superficie -->
+      <path d="M 505 575 C 502 555 515 545 532 546 C 545 548 552 560 548 575 C 540 585 512 585 505 575 Z" fill="#69332e" />
+      
+      <!-- Uña del dedo corazón: agrietada y rota por los aporreos continuos -->
+      <path d="M 512 565 C 515 552 525 550 535 552 C 538 562 535 570 528 572 C 518 574 513 570 512 565 Z" fill="#ad7d76" stroke="#4a1a16" stroke-width="1.2" />
+      <!-- Fisura en la uña con sangre acumulada -->
+      <path d="M 522 551 L 526 565 L 530 568" stroke="#3b0004" stroke-width="1.8" fill="none" />
+      <circle cx="530" cy="570" r="2" fill="#570006" />
+    </g>
+
+    <!-- DEDO ÍNDICE (EL PRINCIPAL IMPACTOR: HUNDIÉNDOSE CON FUERZA EN EL BOTÓN PB) -->
+    <g id="finger-index">
+      <!-- Gran nudillo en tensión crítica -->
+      <ellipse cx="468" cy="690" rx="24" ry="20" fill="#8a524a" stroke="#290e0c" stroke-width="2" />
+      <ellipse cx="465" cy="687" rx="14" ry="10" fill="#b57e75" opacity="0.65" /> <!-- Zona pálida por compresión -->
+
+      <!-- Falanges en violento escorzo lanzadas hacia el centro del botón -->
+      <path d="M 452 680 C 445 645 450 610 468 580 C 480 560 512 560 518 585 C 522 610 500 655 485 690 Z" fill="#7d443d" stroke="#2b0d0a" stroke-width="2" />
+
+      <!-- Arrugas de la articulación flexionada al límite -->
+      <path d="M 456 630 C 472 632 490 625 506 612" stroke="#290c0a" stroke-width="3" fill="none" />
+      <path d="M 458 636 C 474 638 488 632 502 620" stroke="#ab685c" stroke-width="1.5" fill="none" opacity="0.85" />
+      <path d="M 462 645 C 475 648 488 642 498 632" stroke="#290c0a" stroke-width="2" fill="none" />
+
+      <!-- Yema del índice deformada por el choque brutal directo contra el borde y la lente del botón PB -->
+      <path d="M 470 580 C 475 560 500 555 515 572 C 525 588 518 605 500 608 C 482 610 468 595 470 580 Z" fill="#5e2621" />
+      
+      <!-- Borde de uña desgarrada astillando el plástico rojo -->
+      <path d="M 480 572 C 485 560 498 560 506 568 C 508 578 500 588 492 588 C 482 586 478 580 480 572 Z" fill="#a8746d" stroke="#3b110e" stroke-width="1.2" />
+      <line x1="490" y1="562" x2="496" y2="578" stroke="#ff2e3b" stroke-width="1.5" /> <!-- Reflejo puro del botón en la uña -->
+      <!-- Pequeño hilo de sangre brotando de la cutícula lastimada -->
+      <path d="M 482 580 Q 476 595 478 610" stroke="#7a0009" stroke-width="2.5" fill="none" stroke-linecap="round" />
+    </g>
+
+    <!-- PULGAR (Abducido, en tensión espasmódica hacia abajo/izquierda) -->
+    <g id="thumb">
+      <!-- Eminencia tenar (músculo masivo de la base del pulgar) -->
+      <path d="M 480 820 C 455 810 430 780 420 740 C 410 700 425 675 440 680 C 460 690 475 730 495 770 C 510 800 505 825 480 820 Z" fill="#804a42" stroke="#290b09" stroke-width="2" />
+      
+      <!-- Falange distal del pulgar proyectándose hacia el marco metálico -->
+      <path d="M 425 735 C 400 730 380 740 365 765 C 350 790 365 815 390 812 C 415 810 430 770 425 735 Z" fill="#693730" stroke="#260b09" stroke-width="2" />
+      
+      <!-- Uña del pulgar casi clavándose en la placa de acero -->
+      <path d="M 368 775 C 362 785 368 798 378 800 C 385 802 390 795 388 785 C 385 775 375 770 368 775 Z" fill="#9e6962" stroke="#3d1410" stroke-width="1.2" />
+      <!-- Sombra propia bajo el pulgar -->
+      <path d="M 372 808 C 390 812 410 805 425 780" stroke="#170605" stroke-width="3" fill="none" />
+    </g>
+
+    <!-- GOTAS DE SUDOR FRÍO Y CONDENSACIÓN EN LA PIEL TENSA -->
+    <g fill="#ffffff" opacity="0.6">
+      <ellipse cx="490" cy="740" rx="1.5" ry="3" />
+      <ellipse cx="512" cy="790" rx="2" ry="3.5" />
+      <ellipse cx="550" cy="735" rx="1.5" ry="2.5" />
+      <ellipse cx="445" cy="710" rx="2" ry="3" />
+      <circle cx="535" cy="830" r="1.5" />
+    </g>
+
+    <!-- ILUMINACIÓN DRAMÁTICA SOBRE LA MANO (Chiaroscuro Extremo) -->
+    <!-- 1. Borde de Luz Roja Sangrienta (Borde inferior/izquierdo bañado por el botón PB) -->
+    <path d="M 435 750 C 430 715 445 680 475 660 C 505 640 540 645 565 670" stroke="#ff1f2d" stroke-width="5" fill="none" opacity="0.9" filter="url(#f-bloom)" />
+    <path d="M 470 580 C 465 610 455 645 452 680" stroke="#ff2634" stroke-width="4.5" fill="none" opacity="0.85" filter="url(#f-bloom)" />
+    <path d="M 505 575 C 508 610 515 640 520 675" stroke="#ff1a27" stroke-width="4" fill="none" opacity="0.8" />
+    <path d="M 365 765 C 380 760 405 745 425 735" stroke="#ff3844" stroke-width="3.5" fill="none" opacity="0.75" />
+
+    <!-- 2. Luz de Borde Fría y Espectral (Cian/Azul verdoso en la parte superior del brazo y dorso) -->
+    <path d="M 670 885 C 655 860 640 830 625 790 C 605 735 585 690 565 670" stroke="#52838c" stroke-width="3" fill="none" opacity="0.55" />
+    <path d="M 545 565 C 555 595 550 635 545 670" stroke="#3b656e" stroke-width="2.5" fill="none" opacity="0.45" />
+
+    <!-- Salpicaduras diminutas de saliva/sudor/impacto suspendidas en el aire cerca del botón -->
+    <g fill="#ff8088" opacity="0.7" filter="url(#f-bloom)">
+      <circle cx="495" cy="540" r="1.5" />
+      <circle cx="482" cy="530" r="2" />
+      <circle cx="510" cy="520" r="1" />
+      <circle cx="538" cy="530" r="1.8" />
+      <circle cx="460" cy="565" r="1.2" />
+    </g>
+  </g>
+
+  <!-- ================= CAPA FINAL: EFECTOS CINEMATOGRÁFICOS Y NIEBLA FOREGROUND ================= -->
+  <!-- Destello anamórfico horizontal sutil provocado por la luz del botón PB -->
+  <ellipse cx="535" cy="630" rx="340" ry="6" fill="#ff1a27" opacity="0.35" filter="url(#f-deep-blur)" />
+  <ellipse cx="535" cy="630" rx="180" ry="2" fill="#ffffff" opacity="0.6" filter="url(#f-bloom)" />
+
+  <!-- Niebla espesa y fría arrastrándose desde abajo (Ambiente claustrofóbico de pesadilla) -->
+  <path d="M 0 1100 Q 180 1020 360 1080 T 720 1040 L 720 1280 L 0 1280 Z" fill="#04090b" opacity="0.6" filter="url(#f-deep-blur)" />
+  <path d="M 0 1180 Q 240 1120 480 1160 T 720 1130 L 720 1280 L 0 1280 Z" fill="#140204" opacity="0.4" filter="url(#f-deep-blur)" />
+
+  <!-- Viñeteado cinematográfico envolvente extremo (Enfoca la mirada desesperada en PB y la mano) -->
+  <radialGradient id="vignette" cx="60%" cy="55%" r="65%">
+    <stop offset="0%" stop-color="#000000" stop-opacity="0" />
+    <stop offset="55%" stop-color="#000000" stop-opacity="0.3" />
+    <stop offset="80%" stop-color="#010304" stop-opacity="0.8" />
+    <stop offset="100%" stop-color="#000000" stop-opacity="0.97" />
+  </radialGradient>
+  <rect x="0" y="0" width="720" height="1280" fill="url(#vignette)" pointer-events="none" />
+
+  <!-- Grano / Ruido cinematográfico orgánico sutil en toda la escena -->
+  <g opacity="0.04" stroke="#ffffff" stroke-width="1">
+    <path d="M 12 45 L 14 45 M 95 120 L 97 120 M 340 85 L 342 85 M 540 210 L 542 210 M 680 95 L 682 95 M 45 420 L 47 420 M 230 510 L 232 510 M 610 620 L 612 620 M 110 890 L 112 890 M 390 940 L 392 940 M 670 1180 L 672 1180 M 50 1240 L 52 1240" />
+    <path d="M 120 450 L 122 450 M 310 320 L 312 320 M 450 180 L 452 180 M 630 410 L 632 410 M 180 780 L 182 780 M 340 670 L 342 670 M 590 850 L 592 850 M 220 1020 L 222 1020 M 480 1190 L 482 1190" />
+  </g>
+</svg>

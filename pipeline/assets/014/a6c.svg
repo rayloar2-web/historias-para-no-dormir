@@ -1,0 +1,370 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="100%" height="100%">
+  <defs>
+    <!-- Color Gradients -->
+    <radialGradient id="bg-glow" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#142c33" />
+      <stop offset="40%" stop-color="#0a151a" />
+      <stop offset="100%" stop-color="#020508" />
+    </radialGradient>
+
+    <radialGradient id="door-light" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#c2f3ff" stop-opacity="0.9" />
+      <stop offset="30%" stop-color="#4db8d0" stop-opacity="0.6" />
+      <stop offset="70%" stop-color="#184e5e" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#0a151a" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="red-alarm" cx="50%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ff1a25" stop-opacity="0.35" />
+      <stop offset="50%" stop-color="#7a0006" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="skin-base" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2a3844" />
+      <stop offset="40%" stop-color="#1d262e" />
+      <stop offset="80%" stop-color="#12181f" />
+      <stop offset="100%" stop-color="#090d12" />
+    </linearGradient>
+
+    <linearGradient id="skin-rim-cyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8ee5ff" stop-opacity="0.8" />
+      <stop offset="30%" stop-color="#3ba4c4" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#1d262e" stop-opacity="0" />
+    </linearGradient>
+
+    <linearGradient id="skin-rim-red" x1="100%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#ff2a3b" stop-opacity="0.6" />
+      <stop offset="40%" stop-color="#8a000d" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </linearGradient>
+
+    <linearGradient id="pipe-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1a262c" />
+      <stop offset="50%" stop-color="#3a4e57" />
+      <stop offset="75%" stop-color="#11191d" />
+      <stop offset="100%" stop-color="#080d0f" />
+    </linearGradient>
+
+    <linearGradient id="floor-ref" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1d353d" stop-opacity="0.6" />
+      <stop offset="50%" stop-color="#0d181c" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#020508" />
+    </linearGradient>
+
+    <!-- Blur Filters for Depth of Field -->
+    <filter id="blur-background" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="7" />
+    </filter>
+
+    <filter id="blur-silhouette" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4.5" />
+    </filter>
+
+    <filter id="blur-mist" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="18" />
+    </filter>
+
+    <filter id="glow-light" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="12" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+
+    <filter id="sweat-drop-shadow">
+      <feDropShadow dx="-1" dy="2" stdDeviation="1" flood-color="#000" flood-opacity="0.8" />
+    </filter>
+
+    <!-- Tile Pattern for Background Wall -->
+    <pattern id="tiles" width="40" height="25" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 25 40 25 Z" fill="none" stroke="#081014" stroke-width="1.5" />
+      <path d="M 0 0 L 40 0" fill="none" stroke="#16252c" stroke-width="0.8" opacity="0.4" />
+    </pattern>
+  </defs>
+
+  <!-- ==================== LAYER 1: BACKGROUND (Corridor, Walls, Atmosphere) ==================== -->
+  <g id="bg-layer">
+    <!-- Base dark background -->
+    <rect width="720" height="1280" fill="url(#bg-glow)" />
+
+    <!-- Distant Wall End -->
+    <rect x="250" y="380" width="220" height="270" fill="#091317" />
+    <rect x="250" y="380" width="220" height="270" fill="url(#tiles)" opacity="0.7" />
+
+    <!-- Doorway Frame (Vanishing Point Focus) -->
+    <g id="distant-doorway">
+      <!-- Outer Frame -->
+      <path d="M 290 650 L 290 420 Q 360 410 430 420 L 430 650 Z" fill="#04080a" stroke="#1c2d35" stroke-width="2" />
+      <!-- Inner Glowing Light Source -->
+      <path d="M 298 650 L 298 428 Q 360 420 422 428 L 422 650 Z" fill="#7be1ff" filter="url(#glow-light)" />
+      <!-- Light Volumetric Cone -->
+      <polygon points="298,428 422,428 680,1100 40,1100" fill="url(#door-light)" opacity="0.6" />
+    </g>
+
+    <!-- Perspective Walls & Corridor Structure -->
+    <!-- Left Wall -->
+    <polygon points="0,0 250,380 250,650 0,1050" fill="#0b171c" />
+    <!-- Left Wall Tiles with Perspective Illusion -->
+    <g opacity="0.35" filter="url(#blur-background)">
+      <line x1="0" y1="200" x2="250" y2="410" stroke="#1c333d" stroke-width="2" />
+      <line x1="0" y1="450" x2="250" y2="470" stroke="#1c333d" stroke-width="2" />
+      <line x1="0" y1="700" x2="250" y2="530" stroke="#1c333d" stroke-width="2" />
+      <line x1="0" y1="950" x2="250" y2="600" stroke="#1c333d" stroke-width="2" />
+      <!-- Vertical tile seams on left wall -->
+      <line x1="60" y1="0" x2="60" y2="950" stroke="#050a0d" stroke-width="3" />
+      <line x1="140" y1="0" x2="140" y2="800" stroke="#050a0d" stroke-width="3" />
+      <line x1="200" y1="0" x2="200" y2="700" stroke="#050a0d" stroke-width="2" />
+    </g>
+
+    <!-- Right Wall -->
+    <polygon points="720,0 470,380 470,650 720,1050" fill="#071014" />
+    <g opacity="0.25" filter="url(#blur-background)">
+      <line x1="720" y1="200" x2="470" y2="410" stroke="#1c333d" stroke-width="2" />
+      <line x1="720" y1="450" x2="470" y2="470" stroke="#1c333d" stroke-width="2" />
+      <line x1="720" y1="700" x2="470" y2="530" stroke="#1c333d" stroke-width="2" />
+      <line x1="560" y1="0" x2="560" y2="850" stroke="#040709" stroke-width="3" />
+    </g>
+
+    <!-- Corridor Ceiling -->
+    <polygon points="0,0 720,0 470,380 250,380" fill="#04070a" />
+    <line x1="360" y1="0" x2="360" y2="380" stroke="#0e1a20" stroke-width="3" />
+
+    <!-- Corridor Floor with Wet Reflections -->
+    <polygon points="0,1050 250,650 470,650 720,1050" fill="#050a0e" />
+    <polygon points="40,1100 250,650 470,650 680,1100" fill="url(#floor-ref)" />
+
+    <!-- Floor Perspective Lines -->
+    <g stroke="#0e1d24" stroke-width="1.5" opacity="0.6">
+      <line x1="310" y1="650" x2="120" y2="1050" />
+      <line x1="360" y1="650" x2="360" y2="1050" />
+      <line x1="410" y1="650" x2="600" y2="1050" />
+      <!-- Wet floor horizontal highlights -->
+      <line x1="200" y1="750" x2="520" y2="750" stroke="#254a54" stroke-width="1" opacity="0.4" />
+      <line x1="150" y1="850" x2="570" y2="850" stroke="#1a353d" stroke-width="1.5" opacity="0.3" />
+      <line x1="80" y1="980" x2="640" y2="980" stroke="#316270" stroke-width="1" opacity="0.5" filter="url(#blur-background)" />
+    </g>
+
+    <!-- Red Emergency Light Overlay from Side -->
+    <rect width="720" height="1280" fill="url(#red-alarm)" style="mix-blend-mode: screen;" />
+  </g>
+
+  <!-- ==================== LAYER 2: MIDGROUND (Threat Silhouette, Pipes, Fog) ==================== -->
+  <g id="midground-layer">
+    <!-- Creepy Overhead Pipes (Right Side) -->
+    <path d="M 470 410 C 520 415, 600 400, 720 390" fill="none" stroke="url(#pipe-grad)" stroke-width="14" />
+    <path d="M 470 425 C 540 430, 620 420, 720 410" fill="none" stroke="url(#pipe-grad)" stroke-width="8" />
+    <!-- Pipe Valves/Joints -->
+    <rect x="550" y="402" width="10" height="22" fill="#0a1114" stroke="#2c3e47" stroke-width="1" />
+    <rect x="640" y="394" width="12" height="26" fill="#0a1114" stroke="#2c3e47" stroke-width="1" />
+
+    <!-- BLURRY SILHOUETTE (Distant Threat in Doorway) -->
+    <g id="monster-silhouette" filter="url(#blur-silhouette)">
+      <!-- Distant Shadow Body standing in light -->
+      <!-- Floor Shadow Reflection -->
+      <ellipse cx="360" cy="655" rx="35" ry="8" fill="#020405" opacity="0.9" />
+      
+      <!-- Main Shadow Figure -->
+      <!-- Leg Left -->
+      <path d="M 348 650 L 352 560 L 355 520" stroke="#050b0e" stroke-width="7" stroke-linecap="round" />
+      <!-- Leg Right -->
+      <path d="M 372 650 L 367 560 L 364 520" stroke="#050b0e" stroke-width="6" stroke-linecap="round" />
+      <!-- Torso (Unnaturally elongated and thin) -->
+      <path d="M 360 525 L 358 455 Q 360 440 360 435" stroke="#050b0e" stroke-width="18" stroke-linecap="round" />
+      <!-- Left Arm (Long, hanging low, slightly bent) -->
+      <path d="M 352 445 C 335 470, 330 510, 332 545 C 333 555, 330 565, 328 575" fill="none" stroke="#050b0e" stroke-width="4.5" stroke-linecap="round" />
+      <!-- Right Arm (Twisted angle) -->
+      <path d="M 368 445 C 385 465, 388 505, 385 540 C 384 555, 389 570, 392 580" fill="none" stroke="#050b0e" stroke-width="4" stroke-linecap="round" />
+      <!-- Head (Tilted unnaturally) -->
+      <ellipse cx="357" cy="426" rx="9" ry="12" fill="#050b0e" transform="rotate(12, 357, 426)" />
+      <!-- Glowing Red Eyes (Tiny, terrifying contrast) -->
+      <circle cx="354" cy="425" r="1.5" fill="#ff2a2a" filter="url(#glow-light)" />
+      <circle cx="359" cy="426" r="1.5" fill="#ff2a2a" filter="url(#glow-light)" />
+      
+      <!-- Subtle Silhouette Aura / Dark mist surrounding figure -->
+      <ellipse cx="360" cy="530" rx="45" ry="80" fill="#04090c" opacity="0.6" filter="url(#blur-silhouette)" />
+    </g>
+
+    <!-- Midground Atmospheric Fog Layers -->
+    <path d="M 100 700 Q 300 640 550 690 Q 650 710 720 680 L 720 780 Q 450 730 200 790 Z" fill="#12242b" opacity="0.35" filter="url(#blur-mist)" />
+    <path d="M 0 850 Q 250 800 480 840 Q 620 860 720 820 L 720 950 Q 380 900 0 960 Z" fill="#0a171d" opacity="0.5" filter="url(#blur-mist)" />
+    <path d="M 150 600 Q 360 570 500 610 Z" fill="#7be1ff" opacity="0.12" filter="url(#blur-mist)" />
+  </g>
+
+  <!-- ==================== LAYER 3: FOREGROUND (Extreme Close-Up Terrified Person) ==================== -->
+  <!-- Crisp, highly detailed focus area: Left/Bottom side featuring ear, temple, hair, neck, sweat -->
+  <g id="foreground-layer">
+
+    <!-- Character Base Silhouette & Neck Structure -->
+    <g id="head-and-neck">
+      <!-- Shadow behind ear/neck connection -->
+      <path d="M 0,450 C 120,480 220,550 280,660 C 330,750 350,850 360,950 C 375,1080 390,1180 400,1280 L 0,1280 Z" fill="#04070a" />
+
+      <!-- Main Neck & Jaw Muscle Mass -->
+      <path d="M 0,520 C 100,540 190,600 245,700 C 290,780 315,870 325,970 C 338,1100 350,1200 360,1280 L 0,1280 Z" fill="url(#skin-base)" />
+      
+      <!-- Cyan Rim Light (Backlight from Corridor) on Back of Neck/Head -->
+      <path d="M 0,520 C 100,540 190,600 245,700 C 290,780 315,870 325,970 C 338,1100 350,1200 360,1280 L 348,1280 C 338,1200 325,1090 312,965 C 302,868 278,780 234,705 C 182,608 96,550 0,532 Z" fill="url(#skin-rim-cyan)" />
+
+      <!-- Red Rim Light (Underneath Accent) on Jaw and Front Neck -->
+      <path d="M 245,700 C 290,780 315,870 325,970 C 338,1100 350,1200 360,1280 L 375,1280 C 365,1190 350,1080 336,960 C 324,855 298,768 250,688 Z" fill="url(#skin-rim-red)" style="mix-blend-mode: color-dodge;" />
+
+      <!-- Sternocleidomastoid Muscle & Neck Shading (Tension lines) -->
+      <path d="M 180,820 Q 230,940 270,1120" fill="none" stroke="#0d141a" stroke-width="12" filter="url(#blur-background)" opacity="0.8" />
+      <path d="M 185,825 Q 233,942 272,1118" fill="none" stroke="#1c2833" stroke-width="4" opacity="0.6" />
+      <path d="M 210,870 Q 270,1000 310,1200" fill="none" stroke="#080d12" stroke-width="18" filter="url(#blur-background)" opacity="0.9" />
+
+      <!-- Cheekbone & Jaw Contour (Facing Right into darkness) -->
+      <!-- Jawline curve extending toward chin (off-screen right) -->
+      <path d="M 215,670 C 240,710 275,745 320,765 C 350,778 390,785 430,785" fill="none" stroke="#121a24" stroke-width="16" filter="url(#blur-background)" />
+      <path d="M 215,670 C 240,710 275,745 320,765 C 350,778 390,785 430,785" fill="none" stroke="url(#skin-rim-red)" stroke-width="3" opacity="0.7" />
+    </g>
+
+    <!-- Terrified Eye Profile (Visible at Right Edge of Temple) -->
+    <g id="terrified-eye" transform="translate(110, -30)">
+      <!-- Eye Socket Shadow -->
+      <path d="M 250,560 C 275,545 305,550 320,575 C 305,600 275,610 250,590 Z" fill="#070c10" opacity="0.9" />
+      <!-- Eyeball Sclera (Pale, Cold Blue-Grey in Terror) -->
+      <path d="M 265,565 C 285,555 305,562 315,578 C 305,592 285,595 265,585 C 260,578 260,570 265,565 Z" fill="#c5d8e0" />
+      <!-- Bloodshot Capillaries in Eye -->
+      <path d="M 267,572 L 280,574 M 270,580 L 282,577 M 266,567 L 276,571" stroke="#a31c24" stroke-width="0.8" opacity="0.7" />
+      <!-- Dilated Iris (Wide with fear, reflecting cyan doorway light) -->
+      <ellipse cx="298" cy="576" rx="8" ry="11" fill="#120503" stroke="#4a150b" stroke-width="1.5" />
+      <ellipse cx="299" cy="576" rx="4" ry="6" fill="#000000" />
+      <!-- Iris Highlight / Distant Reflection of Creature Light -->
+      <path d="M 296,571 Q 301,570 302,575" stroke="#7be1ff" stroke-width="1.5" fill="none" filter="url(#glow-light)" />
+      <!-- Eyelids / Tension Wrinkles -->
+      <path d="M 252,555 Q 285,545 322,568" fill="none" stroke="#0a1117" stroke-width="3" />
+      <path d="M 258,597 Q 288,605 318,588" fill="none" stroke="#0a1117" stroke-width="3" />
+      <path d="M 260,548 Q 285,540 315,558" fill="none" stroke="#1d2a36" stroke-width="1.5" opacity="0.7" />
+    </g>
+
+    <!-- DETAILED EAR (PRIMARY FOREGROUND FOCUS ELEMENT) -->
+    <!-- Positioned centrally in foreground to create realistic over-the-shoulder horror perspective -->
+    <g id="detailed-ear" transform="translate(10, 10)">
+      <!-- Outer Ear Shadow / Base Attachment -->
+      <path d="M 165,600 C 140,650 145,770 185,830 C 210,870 240,885 260,865 C 275,850 265,810 265,780 C 265,720 255,650 220,605 C 195,575 175,580 165,600 Z" fill="#090f14" filter="url(#blur-background)" opacity="0.9" />
+
+      <!-- Ear Base Structure -->
+      <path d="M 175,608 C 150,655 155,765 190,825 C 212,862 242,875 258,855 C 270,840 262,805 260,775 C 258,720 248,655 218,612 C 198,585 183,590 175,608 Z" fill="url(#skin-base)" stroke="#0d151c" stroke-width="2" />
+
+      <!-- Helix (Outer Fold Rim) -->
+      <path d="M 180,610 C 220,570 270,610 275,670 C 280,720 270,780 265,815 C 260,850 245,875 225,865 C 215,860 215,842 228,840 C 242,835 250,810 253,775 C 258,725 262,680 248,640 C 235,605 200,600 185,622 Z" fill="#222e38" stroke="#121a22" stroke-width="1.5" />
+      
+      <!-- Helix Rim Cyan Highlight (Light catching top edge of ear) -->
+      <path d="M 188,612 C 222,578 268,615 273,672 C 276,705 271,750 267,785" fill="none" stroke="url(#skin-rim-cyan)" stroke-width="3.5" />
+      
+      <!-- Helix Rim Red Shadow (Bottom edge reflection) -->
+      <path d="M 267,785 C 262,830 250,868 228,862 C 218,858 218,844 228,840" fill="none" stroke="url(#skin-rim-red)" stroke-width="2.5" />
+
+      <!-- Antihelix (Inner Curved Ridge) -->
+      <path d="M 200,645 C 225,640 240,660 242,690 C 245,730 232,765 235,795 C 237,812 245,820 238,832 C 230,842 215,835 212,815 C 210,790 225,765 223,730 C 220,695 200,670 190,660 Z" fill="#172129" stroke="#0a1015" stroke-width="1" />
+      <path d="M 205,648 C 225,645 236,662 238,690 C 240,725 228,760 230,795" fill="none" stroke="#374a57" stroke-width="2" opacity="0.6" />
+
+      <!-- Superior & Inferior Crura (Top Y-Fork of Inner Ear) -->
+      <path d="M 198,646 C 190,635 185,630 178,632" fill="none" stroke="#0d151b" stroke-width="3" />
+      <path d="M 202,656 C 215,665 225,675 228,692" fill="none" stroke="#0d151b" stroke-width="2.5" />
+
+      <!-- Concha (Deep Ear Cavity / Hole - Pitch Black Interior Depth) -->
+      <path d="M 192,675 C 215,675 225,700 220,735 C 215,765 195,770 185,750 C 178,735 180,690 192,675 Z" fill="#040709" />
+      <path d="M 195,680 C 210,682 218,702 214,730 C 210,755 196,760 188,745 C 183,733 185,695 195,680 Z" fill="#0a1117" />
+
+      <!-- Tragus (Flap Over Ear Canal, Facing Right) -->
+      <path d="M 172,695 C 188,692 196,710 188,728 C 180,742 170,732 168,715 Z" fill="#222d36" stroke="#0d141b" stroke-width="1.5" />
+      <path d="M 170,697 C 184,695 190,710 184,724" fill="none" stroke="url(#skin-rim-cyan)" stroke-width="2" />
+
+      <!-- Antitragus (Notch Opposite Tragus) -->
+      <path d="M 212,770 C 225,765 232,780 222,795 C 212,808 200,795 205,778 Z" fill="#1c2630" stroke="#0a1014" stroke-width="1" />
+
+      <!-- Lobule (Ear Lobe - Soft Hanging Bottom) -->
+      <path d="M 190,825 C 205,835 220,858 232,842 C 242,828 238,802 235,795 C 220,790 200,800 190,825 Z" fill="#25323e" stroke="#10171f" stroke-width="1" />
+      <path d="M 200,828 C 212,838 224,852 234,838" fill="none" stroke="url(#skin-rim-red)" stroke-width="2" opacity="0.8" />
+
+      <!-- Skin Pores / Goosebumps Texture on Ear Lobe and Temple (Fear reaction) -->
+      <g id="goosebumps" opacity="0.4" fill="#526978">
+        <circle cx="210" cy="835" r="1" />
+        <circle cx="216" cy="842" r="0.8" />
+        <circle cx="222" cy="838" r="1.1" />
+        <circle cx="204" cy="828" r="0.9" />
+        <circle cx="226" cy="846" r="0.8" />
+        <!-- Goosebumps on Neck behind ear -->
+        <circle cx="160" cy="780" r="1.2" />
+        <circle cx="152" cy="795" r="1.0" />
+        <circle cx="165" cy="810" r="1.4" />
+        <circle cx="145" cy="825" r="1.1" />
+        <circle cx="158" cy="838" r="1.3" />
+        <circle cx="172" cy="850" r="1.0" />
+      </g>
+    </g>
+
+    <!-- REALISTIC COLD SWEAT DROPLETS (Signifying Intense Terror) -->
+    <g id="sweat-drops" filter="url(#sweat-drop-shadow)">
+      <!-- Drop 1: Running down temple in front of ear -->
+      <path d="M 255,590 Q 258,605 254,615 Q 250,622 255,625 Q 260,622 258,612 Q 261,600 257,590 Z" fill="#7be1ff" opacity="0.7" />
+      <circle cx="254.5" cy="621" r="1.5" fill="#ffffff" opacity="0.9" />
+
+      <!-- Drop 2: Hanging from Ear Lobe -->
+      <path d="M 235,860 C 233,872 227,880 231,887 C 235,892 241,888 239,878 C 240,870 238,862 235,860 Z" fill="#7be1ff" opacity="0.75" />
+      <circle cx="233.5" cy="885.5" r="2" fill="#ffffff" opacity="0.95" />
+
+      <!-- Drop 3: Tracing down back of neck muscle -->
+      <path d="M 195,910 Q 198,935 193,955 Q 189,968 194,973 Q 199,967 197,952 Q 202,930 197,910 Z" fill="#3ba4c4" opacity="0.6" />
+      <circle cx="193" cy="969" r="1.8" fill="#ffffff" opacity="0.85" />
+
+      <!-- Small sweat beads on neck -->
+      <circle cx="280" cy="890" r="1.5" fill="#8ee5ff" opacity="0.7" />
+      <circle cx="310" cy="960" r="2" fill="#8ee5ff" opacity="0.6" />
+    </g>
+
+    <!-- STRANDS OF WET DISHEVELED HAIR -->
+    <g id="hair-strands">
+      <!-- Dark hair mass behind ear and top head -->
+      <path d="M 0,400 C 60,380 140,410 190,460 C 230,500 240,550 210,600 C 180,550 140,510 0,490 Z" fill="#040608" />
+      
+      <!-- Individual Wet Strands overlapping temple and ear -->
+      <!-- Strand 1 across top of ear -->
+      <path d="M 120,440 Q 170,490 195,570 Q 210,620 185,635" fill="none" stroke="#080d12" stroke-width="5" stroke-linecap="round" />
+      <path d="M 120,440 Q 170,490 195,570 Q 210,620 185,635" fill="none" stroke="#1c2c38" stroke-width="1.8" stroke-linecap="round" opacity="0.8" />
+
+      <!-- Strand 2 clinging to cheek/temple near eye -->
+      <path d="M 160,450 Q 220,510 245,580 Q 260,620 270,650" fill="none" stroke="#040608" stroke-width="4" stroke-linecap="round" />
+      <path d="M 160,450 Q 220,510 245,580 Q 260,620 270,650" fill="none" stroke="#2c4252" stroke-width="1.2" stroke-linecap="round" opacity="0.7" />
+
+      <!-- Strand 3 hanging in front of ear tragus -->
+      <path d="M 210,540 Q 240,590 230,645 Q 220,680 195,710" fill="none" stroke="#060a0d" stroke-width="3.5" stroke-linecap="round" />
+      <path d="M 210,540 Q 240,590 230,645 Q 220,680 195,710" fill="none" stroke="#48687d" stroke-width="1" stroke-linecap="round" opacity="0.6" />
+
+      <!-- Strand 4 sticking to wet neck behind earlobe -->
+      <path d="M 175,770 Q 165,820 175,870 Q 185,910 170,960" fill="none" stroke="#05080b" stroke-width="4" stroke-linecap="round" />
+      <path d="M 175,770 Q 165,820 175,870 Q 185,910 170,960" fill="none" stroke="#192834" stroke-width="1.5" stroke-linecap="round" opacity="0.7" />
+      
+      <!-- Fine cyan rim highlights on wet hair curves -->
+      <path d="M 135,460 Q 180,505 202,575" fill="none" stroke="#7be1ff" stroke-width="0.8" opacity="0.6" />
+      <path d="M 225,560 Q 248,600 238,640" fill="none" stroke="#7be1ff" stroke-width="0.7" opacity="0.5" />
+    </g>
+  </g>
+
+  <!-- ==================== LAYER 4: CINEMATIC POST-PROCESSING & VIGNETTE ==================== -->
+  <g id="vignette-and-lighting">
+    <!-- Dark Vignette Overlay -->
+    <radialGradient id="vignette" cx="50%" cy="50%" r="70%">
+      <stop offset="40%" stop-color="#000000" stop-opacity="0" />
+      <stop offset="80%" stop-color="#020507" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.95" />
+    </radialGradient>
+    <rect width="720" height="1280" fill="url(#vignette)" style="mix-blend-mode: multiply;" />
+
+    <!-- Cold Dust / Atmospheric Noise Particles in Air -->
+    <g id="dust-particles" opacity="0.4" fill="#a6f0ff">
+      <circle cx="340" cy="450" r="1.2" filter="url(#blur-background)" />
+      <circle cx="380" cy="490" r="0.8" />
+      <circle cx="310" cy="530" r="1.5" filter="url(#blur-background)" />
+      <circle cx="420" cy="510" r="1" />
+      <circle cx="350" cy="580" r="2" filter="url(#blur-silhouette)" />
+      <circle cx="280" cy="480" r="0.9" />
+      <circle cx="450" cy="460" r="1.3" />
+      <circle cx="330" cy="620" r="1.1" />
+    </g>
+
+    <!-- Cinematic Depth Contrast Line (Separating Sharp Foreground Ear from Soft Background) -->
+    <path d="M 270,610 C 285,670 275,760 268,815" fill="none" stroke="#000000" stroke-width="2" opacity="0.5" />
+  </g>
+</svg>

@@ -1,0 +1,567 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="100%" height="100%">
+  <defs>
+    <!-- Filters for Atmosphere and Lighting -->
+    <filter id="fog-blur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="18" />
+    </filter>
+    <filter id="soft-blur" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="6" />
+    </filter>
+    <filter id="red-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="12" result="blur1" />
+      <feGaussianBlur stdDeviation="25" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="cyan-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="shadow-drop">
+      <feDropShadow dx="0" dy="15" stdDeviation="10" flood-color="#000000" flood-opacity="0.85" />
+    </filter>
+
+    <!-- Gradients: Environment & Background -->
+    <radialGradient id="bg-hall-light" cx="50%" cy="38%" r="65%">
+      <stop offset="0%" stop-color="#1a3d47" stop-opacity="1" />
+      <stop offset="30%" stop-color="#0e232e" stop-opacity="1" />
+      <stop offset="70%" stop-color="#050d14" stop-opacity="1" />
+      <stop offset="100%" stop-color="#020407" stop-opacity="1" />
+    </radialGradient>
+
+    <linearGradient id="wall-left-grad" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0%" stop-color="#091720" />
+      <stop offset="50%" stop-color="#050e14" />
+      <stop offset="100%" stop-color="#020508" />
+    </linearGradient>
+
+    <linearGradient id="wall-right-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0d212c" />
+      <stop offset="60%" stop-color="#061117" />
+      <stop offset="100%" stop-color="#020508" />
+    </linearGradient>
+
+    <linearGradient id="floor-hall-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#09151c" />
+      <stop offset="40%" stop-color="#0d212b" />
+      <stop offset="100%" stop-color="#03070a" />
+    </linearGradient>
+
+    <linearGradient id="ceiling-grad" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#08141c" />
+      <stop offset="100%" stop-color="#010305" />
+    </linearGradient>
+
+    <!-- Gradients: Elevator & Metal -->
+    <linearGradient id="metal-door-left" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#152026" />
+      <stop offset="30%" stop-color="#2c3e47" />
+      <stop offset="50%" stop-color="#1a272e" />
+      <stop offset="85%" stop-color="#3a4f59" />
+      <stop offset="98%" stop-color="#0f171c" />
+      <stop offset="100%" stop-color="#000000" />
+    </linearGradient>
+
+    <linearGradient id="metal-door-right" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#000000" />
+      <stop offset="3%" stop-color="#121b21" />
+      <stop offset="20%" stop-color="#374b54" />
+      <stop offset="45%" stop-color="#1c272e" />
+      <stop offset="75%" stop-color="#2a3a42" />
+      <stop offset="100%" stop-color="#0c1317" />
+    </linearGradient>
+
+    <linearGradient id="inner-wall-right" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10181e" />
+      <stop offset="40%" stop-color="#1b2830" />
+      <stop offset="100%" stop-color="#080c0f" />
+    </linearGradient>
+
+    <linearGradient id="cop-panel-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#455861" />
+      <stop offset="50%" stop-color="#222e34" />
+      <stop offset="100%" stop-color="#0d1317" />
+    </linearGradient>
+
+    <!-- Gradients: Red Emergency Lighting -->
+    <radialGradient id="red-strobe-light" cx="90%" cy="15%" r="85%">
+      <stop offset="0%" stop-color="#ff1a3c" stop-opacity="0.9" />
+      <stop offset="25%" stop-color="#b3001b" stop-opacity="0.6" />
+      <stop offset="60%" stop-color="#55000c" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="red-highlight-left" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0%" stop-color="#ff1a3c" stop-opacity="0.6" />
+      <stop offset="10%" stop-color="#990014" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </linearGradient>
+
+    <linearGradient id="red-highlight-right" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ff2e4c" stop-opacity="0.7" />
+      <stop offset="15%" stop-color="#a80018" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Gradients: Creature & Shadows -->
+    <radialGradient id="creature-rim" cx="50%" cy="30%" r="60%">
+      <stop offset="0%" stop-color="#2d5766" stop-opacity="0.8" />
+      <stop offset="50%" stop-color="#0a1821" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#020508" stop-opacity="1" />
+    </radialGradient>
+
+    <linearGradient id="shadow-cast" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.95" />
+      <stop offset="70%" stop-color="#000000" stop-opacity="0.5" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Patterns -->
+    <pattern id="floor-tiles" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#000000" stroke-width="2" stroke-opacity="0.4" />
+      <path d="M 0 40 L 40 40 40 0" fill="none" stroke="#162d38" stroke-width="0.8" stroke-opacity="0.3" />
+    </pattern>
+  </defs>
+
+  <!-- ========================================== -->
+  <!-- LAYER 1: DEEP BACKGROUND (BACKGROUND HALLWAY) -->
+  <!-- ========================================== -->
+  <g id="layer-deep-background">
+    <!-- Canvas Base -->
+    <rect width="720" height="1280" fill="#020407" />
+
+    <!-- Hallway Back Wall & Perspective Cone -->
+    <rect x="250" y="370" width="220" height="230" fill="url(#bg-hall-light)" />
+
+    <!-- Hallway Ceiling -->
+    <polygon points="0,0 720,0 470,370 250,370" fill="url(#ceiling-grad)" />
+    <!-- Ceiling Grid Lines (Perspective) -->
+    <g stroke="#122530" stroke-width="1" opacity="0.4">
+      <line x1="100" y1="0" x2="280" y2="370" />
+      <line x1="250" y1="0" x2="330" y2="370" />
+      <line x1="470" y1="0" x2="390" y2="370" />
+      <line x1="620" y1="0" x2="440" y2="370" />
+      <!-- Transverse ceiling beams -->
+      <line x1="180" y1="100" x2="540" y2="100" />
+      <line x1="210" y1="200" x2="510" y2="200" />
+      <line x1="235" y1="300" x2="485" y2="300" />
+    </g>
+
+    <!-- Hallway Left Wall -->
+    <polygon points="0,0 250,370 250,600 0,980" fill="url(#wall-left-grad)" />
+    <!-- Left Wall Doors & Recesses in perspective -->
+    <g opacity="0.5">
+      <polygon points="40,920 40,810 100,740 100,830" fill="#03080c" stroke="#0d1e28" stroke-width="1" />
+      <polygon points="120,805 120,715 170,660 170,735" fill="#03080c" stroke="#0d1e28" stroke-width="1" />
+      <polygon points="185,715 185,640 220,600 220,665" fill="#03080c" stroke="#0d1e28" stroke-width="1" />
+    </g>
+
+    <!-- Hallway Right Wall -->
+    <polygon points="720,0 470,370 470,600 720,980" fill="url(#wall-right-grad)" />
+    <!-- Right Wall Recessed Lights (Flickering Cold Lamps) -->
+    <g opacity="0.7">
+      <!-- Lamp 1 (Distant) -->
+      <ellipse cx="490" cy="450" rx="3" ry="12" fill="#4cf0ff" filter="url(#cyan-glow)" />
+      <polygon points="470,430 490,445 490,455 470,440" fill="#0a1921" />
+      <!-- Lamp 2 (Mid) -->
+      <ellipse cx="550" cy="510" rx="5" ry="22" fill="#36c2d1" filter="url(#cyan-glow)" />
+      <!-- Lamp 3 (Near) -->
+      <ellipse cx="640" cy="610" rx="8" ry="35" fill="#1f717a" filter="url(#cyan-glow)" opacity="0.4" />
+    </g>
+    <!-- Right Wall Doors -->
+    <g opacity="0.4">
+      <polygon points="680,920 680,810 620,740 620,830" fill="#03080c" stroke="#0d1e28" stroke-width="1" />
+      <polygon points="580,795 580,710 530,655 530,730" fill="#03080c" stroke="#0d1e28" stroke-width="1" />
+    </g>
+
+    <!-- Far End Hallway Door / Window Rim -->
+    <rect x="315" y="410" width="90" height="190" fill="#020508" stroke="#0c1a24" stroke-width="2" />
+    <rect x="330" y="430" width="60" height="80" fill="#0a1c24" opacity="0.6" />
+    <line x1="360" y1="430" x2="360" y2="510" stroke="#020508" stroke-width="2" />
+    <!-- Distal Overhead Emergency Sign -->
+    <rect x="335" y="385" width="50" height="14" fill="#051a14" rx="2" />
+    <rect x="345" y="388" width="30" height="8" fill="#00ffaa" filter="url(#soft-blur)" opacity="0.7" />
+
+    <!-- Hallway Floor -->
+    <polygon points="0,980 250,600 470,600 720,980" fill="url(#floor-hall-grad)" />
+    <!-- Floor Tile Pattern overlay with perspective simulation -->
+    <g opacity="0.35">
+      <!-- Perspective Lines -->
+      <line x1="360" y1="600" x2="360" y2="980" stroke="#1c3747" stroke-width="1.5" />
+      <line x1="330" y1="600" x2="200" y2="980" stroke="#1c3747" stroke-width="1.5" />
+      <line x1="300" y1="600" x2="40" y2="980" stroke="#1c3747" stroke-width="1" />
+      <line x1="390" y1="600" x2="520" y2="980" stroke="#1c3747" stroke-width="1.5" />
+      <line x1="420" y1="600" x2="680" y2="980" stroke="#1c3747" stroke-width="1" />
+      <!-- Horizontal Tile Lines (Exponential spacing for depth) -->
+      <line x1="240" y1="610" x2="480" y2="610" stroke="#1c3747" stroke-width="1" />
+      <line x1="225" y1="625" x2="495" y2="625" stroke="#1c3747" stroke-width="1" />
+      <line x1="205" y1="645" x2="515" y2="645" stroke="#1c3747" stroke-width="1" />
+      <line x1="180" y1="670" x2="540" y2="670" stroke="#1c3747" stroke-width="1.2" />
+      <line x1="150" y1="705" x2="570" y2="705" stroke="#1c3747" stroke-width="1.5" />
+      <line x1="110" y1="750" x2="610" y2="750" stroke="#1c3747" stroke-width="1.8" />
+      <line x1="60" y1="810" x2="660" y2="810" stroke="#1c3747" stroke-width="2" />
+      <line x1="0" y1="890" x2="720" y2="890" stroke="#1c3747" stroke-width="2" />
+    </g>
+
+    <!-- Wet Floor Reflections (Cold Teal Sheen) -->
+    <ellipse cx="360" cy="720" rx="120" ry="40" fill="#1e4e5e" opacity="0.15" filter="url(#fog-blur)" />
+    <ellipse cx="480" cy="780" rx="90" ry="25" fill="#163c4a" opacity="0.2" filter="url(#fog-blur)" />
+  </g>
+
+  <!-- ========================================== -->
+  <!-- LAYER 2: THE THREAT (CREATURE SILHOUETTE)  -->
+  <!-- ========================================== -->
+  <g id="layer-creature">
+    <!-- Cast Shadow stretching forward toward elevator -->
+    <polygon points="345,660 375,660 410,870 310,870" fill="url(#shadow-cast)" filter="url(#soft-blur)" />
+    <polygon points="348,660 372,660 440,960 280,960" fill="#000000" opacity="0.6" filter="url(#fog-blur)" />
+
+    <!-- Creature Group -->
+    <g id="tall-figure" filter="url(#shadow-drop)">
+      <!-- Distorted Rim Lighting overlaying creature back -->
+      <path d="M 342,475 
+               C 340,460 348,445 360,445 
+               C 372,445 380,460 378,475 
+               C 378,490 384,505 387,520
+               C 392,545 395,570 398,600
+               L 375,660 L 366,660 L 364,590 L 356,590 L 354,660 L 345,660
+               L 342,600 C 345,570 348,545 353,520
+               C 356,505 342,490 342,475 Z" fill="url(#creature-rim)" opacity="0.3" />
+
+      <!-- Main Dark Body Silhouette -->
+      <!-- Head: Anatomical yet slightly elongated and unnaturally tilted -->
+      <path d="M 353,446 
+               C 349,452 348,462 351,472 
+               C 354,480 360,484 366,482 
+               C 373,480 377,472 376,462 
+               C 375,450 367,444 359,444 
+               C 356,444 354,445 353,446 Z" fill="#040a0f" />
+
+      <!-- Neck: Unnaturally long & thin -->
+      <path d="M 356,478 L 364,477 L 367,494 L 355,495 Z" fill="#03070b" />
+
+      <!-- Torso & Slouched Broad Shoulders -->
+      <path d="M 334,500 
+               C 345,492 375,490 386,502 
+               C 391,515 388,540 385,565 
+               C 382,590 379,600 377,610 
+               L 343,610 
+               C 341,600 338,590 335,565 
+               C 332,540 329,515 334,500 Z" fill="#03070a" />
+
+      <!-- Overcoat/Shroud Texture & Creases -->
+      <path d="M 334,500 Q 360,520 386,502 L 383,570 Q 360,580 337,570 Z" fill="#060d14" opacity="0.7" />
+      <path d="M 360,505 L 358,608" stroke="#010305" stroke-width="2" />
+      <path d="M 348,515 L 343,585" stroke="#020508" stroke-width="1.5" />
+      <path d="M 372,515 L 376,585" stroke="#020508" stroke-width="1.5" />
+
+      <!-- Left Arm: Elongated, hanging down past knees -->
+      <path d="M 336,502 
+               C 330,515 324,535 321,555 
+               C 318,575 315,595 313,615 
+               C 312,625 310,635 308,642" stroke="#040a0f" stroke-width="7" stroke-linecap="round" fill="none" />
+      <!-- Left Hand & Spindly Fingers -->
+      <path d="M 308,642 
+               C 307,647 304,653 303,658 
+               M 308,642 C 308,649 306,655 305,661
+               M 308,642 C 310,648 309,654 308,660
+               M 308,642 C 311,646 312,652 312,656" stroke="#03070a" stroke-width="1.8" stroke-linecap="round" fill="none" />
+
+      <!-- Right Arm: Elongated, twitching outward slightly -->
+      <path d="M 384,504 
+               C 391,520 396,540 400,560 
+               C 404,580 407,600 410,620 
+               C 411,630 413,638 415,645" stroke="#040a0f" stroke-width="7.5" stroke-linecap="round" fill="none" />
+      <!-- Right Hand & Spindly Fingers -->
+      <path d="M 415,645 
+               C 414,651 412,657 410,662 
+               M 415,645 C 416,652 415,658 414,664
+               M 415,645 C 418,651 418,657 418,663
+               M 415,645 C 420,649 421,654 422,658" stroke="#03070a" stroke-width="1.8" stroke-linecap="round" fill="none" />
+
+      <!-- Legs & Lower Body -->
+      <!-- Left Leg -->
+      <path d="M 345,610 L 341,640 L 338,665 L 344,666 L 348,640 L 353,610 Z" fill="#020508" />
+      <!-- Right Leg (Stepping Forward) -->
+      <path d="M 367,610 L 372,642 L 377,667 L 383,666 L 377,640 L 375,610 Z" fill="#010305" />
+
+      <!-- Horrifying Subtle Details: Sunken Face Structure & Glowing Pinpoint Red Eyes -->
+      <ellipse cx="357" cy="460" rx="1.5" ry="2" fill="#ff3333" filter="url(#cyan-glow)" />
+      <ellipse cx="366" cy="459" rx="1.5" ry="2" fill="#ff3333" filter="url(#cyan-glow)" />
+      <!-- Faint outline of gaunt jaw -->
+      <path d="M 353,466 C 356,474 364,475 368,468" stroke="#0a1820" stroke-width="0.8" fill="none" opacity="0.6" />
+    </g>
+  </g>
+
+  <!-- ========================================== -->
+  <!-- LAYER 3: MIDGROUND ATMOSPHERE (FOG & DUST) -->
+  <!-- ========================================== -->
+  <g id="layer-midground-fog">
+    <!-- Dense Low-lying Fog on Hallway Floor -->
+    <ellipse cx="360" cy="730" rx="220" ry="60" fill="#142c38" opacity="0.35" filter="url(#fog-blur)" />
+    <path d="M 150,780 Q 300,700 550,760 Q 400,850 150,780 Z" fill="#0d202a" opacity="0.4" filter="url(#fog-blur)" />
+    <!-- Creeping Fog entering the Elevator threshold -->
+    <ellipse cx="340" cy="920" rx="180" ry="45" fill="#1a3542" opacity="0.3" filter="url(#fog-blur)" />
+    <ellipse cx="380" cy="950" rx="130" ry="30" fill="#0b171f" opacity="0.5" filter="url(#fog-blur)" />
+  </g>
+
+  <!-- ========================================== -->
+  <!-- LAYER 4: FOREGROUND (JAMMED ELEVATOR DOORS)-->
+  <!-- ========================================== -->
+  <g id="layer-elevator-doors">
+
+    <!-- ELEVATOR DOOR TRACKS (Top & Bottom Frame) -->
+    <!-- Top Header Frame -->
+    <rect x="0" y="0" width="720" height="120" fill="#0a1014" />
+    <rect x="0" y="105" width="720" height="15" fill="#18232a" stroke="#05080a" stroke-width="2" />
+    <line x1="0" y1="112" x2="720" y2="112" stroke="#334752" stroke-width="2" />
+    <!-- Bottom Floor Threshold Sill -->
+    <polygon points="0,960 720,960 720,1000 0,1000" fill="#0d1418" />
+    <rect x="0" y="960" width="720" height="8" fill="#22313a" />
+    <!-- Deep Gap between Elevator and Hallway Floor -->
+    <rect x="0" y="952" width="720" height="10" fill="#000000" />
+    <line x1="0" y1="968" x2="720" y2="968" stroke="#3d5361" stroke-width="1.5" />
+    <!-- Threshold Grooves -->
+    <line x1="0" y1="976" x2="720" y2="976" stroke="#05080a" stroke-width="2" />
+    <line x1="0" y1="984" x2="720" y2="984" stroke="#05080a" stroke-width="2" />
+
+    <!-- LEFT ELEVATOR DOOR (JAMMED OPEN AT X=230) -->
+    <g id="door-left">
+      <!-- Main Door Panel -->
+      <polygon points="-40,115 230,115 230,960 -40,960" fill="url(#metal-door-left)" />
+      <!-- Brushed Metal Vertical Texture Lines -->
+      <g stroke="#ffffff" stroke-width="0.5" opacity="0.08">
+        <line x1="20" y1="115" x2="20" y2="960" />
+        <line x1="60" y1="115" x2="60" y2="960" />
+        <line x1="110" y1="115" x2="110" y2="960" />
+        <line x1="150" y1="115" x2="150" y2="960" />
+        <line x1="190" y1="115" x2="190" y2="960" />
+        <line x1="215" y1="115" x2="215" y2="960" />
+      </g>
+      <!-- Door Bevel Edge (Right Side Inner Edge) -->
+      <polygon points="230,115 242,125 242,950 230,960" fill="#455b66" />
+      <polygon points="242,125 246,125 246,950 242,950" fill="#0f171c" />
+      <!-- Heavy Black Rubber Bumper Guard on Edge -->
+      <rect x="226" y="115" width="5" height="845" fill="#050709" />
+
+      <!-- Terrifying Detail: Bloody Hand Smudge on Left Door Edge -->
+      <g opacity="0.55">
+        <path d="M 225,520 C 220,515 210,518 205,510 C 200,525 215,535 225,540 Z" fill="#66000a" filter="url(#soft-blur)" />
+        <path d="M 225,525 L 195,520 M 225,532 L 190,530 M 225,538 L 198,542 M 225,545 L 205,550" stroke="#550008" stroke-width="3" stroke-linecap="round" />
+        <path d="M 224,540 Q 220,600 218,650" stroke="#440006" stroke-width="2" opacity="0.7" />
+        <path d="M 210,535 Q 208,570 207,595" stroke="#440006" stroke-width="1.2" opacity="0.5" />
+      </g>
+
+      <!-- Danger/Caution Sticker (Weathered) -->
+      <g transform="translate(140, 620) rotate(-2)">
+        <rect x="0" y="0" width="65" height="85" fill="#c2a638" opacity="0.6" stroke="#221e06" stroke-width="1" />
+        <rect x="5" y="5" width="55" height="75" fill="none" stroke="#1a1502" stroke-width="1.5" stroke-dasharray="6,3" opacity="0.7" />
+        <polygon points="32,15 12,50 52,50" fill="#1a1502" opacity="0.8" />
+        <circle cx="32" cy="40" r="3" fill="#c2a638" />
+        <rect x="30" y="25" width="4" height="12" fill="#c2a638" />
+        <line x1="12" y1="62" x2="52" y2="62" stroke="#1a1502" stroke-width="3" opacity="0.8" />
+        <line x1="15" y1="70" x2="48" y2="70" stroke="#1a1502" stroke-width="2" opacity="0.8" />
+      </g>
+
+      <!-- Red Emergency Light Reflection on Left Door Edge -->
+      <polygon points="200,115 246,125 246,950 200,960" fill="url(#red-highlight-left)" style="mix-blend-mode: color-dodge;" />
+    </g>
+
+    <!-- RIGHT ELEVATOR DOOR (JAMMED AT X=470 - SLIGHTLY TILTED/MECHANICAL FAILURE) -->
+    <g id="door-right">
+      <!-- Main Door Panel -->
+      <polygon points="470,115 760,115 760,960 470,960" fill="url(#metal-door-right)" />
+      <!-- Brushed Metal Vertical Lines -->
+      <g stroke="#ffffff" stroke-width="0.5" opacity="0.08">
+        <line x1="490" y1="115" x2="490" y2="960" />
+        <line x1="530" y1="115" x2="530" y2="960" />
+        <line x1="580" y1="115" x2="580" y2="960" />
+        <line x1="630" y1="115" x2="630" y2="960" />
+        <line x1="690" y1="115" x2="690" y2="960" />
+      </g>
+      <!-- Door Inner Bevel Edge (Left Side Edge) -->
+      <polygon points="470,115 458,125 458,950 470,960" fill="#1a262c" />
+      <polygon points="458,125 454,125 454,950 458,950" fill="#3a4e57" />
+      <!-- Black Rubber Bumper Guard -->
+      <rect x="469" y="115" width="5" height="845" fill="#050709" />
+
+      <!-- Deep Mechanical Scratches across Right Door -->
+      <g stroke="#7e9bb0" stroke-width="1" opacity="0.4">
+        <path d="M 470,310 L 530,360 M 470,320 L 510,355" />
+        <path d="M 470,710 L 560,650 M 470,725 L 540,675 M 480,740 L 510,720" stroke="#000000" stroke-width="2" />
+        <path d="M 470,710 L 560,650 M 470,725 L 540,675" stroke="#9bb3c4" stroke-width="0.8" />
+      </g>
+
+      <!-- Mechanical Jam Debris at Base of Right Door -->
+      <g id="jam-mechanism">
+        <!-- Stuck shoe / object or broken door mechanism block -->
+        <polygon points="455,942 485,938 490,962 450,962" fill="#080808" stroke="#000000" stroke-width="2" />
+        <rect x="460" y="945" width="12" height="12" fill="#330000" />
+        <!-- Mechanical Sparks (Flickering Warning) -->
+        <path d="M 465,940 L 460,930 M 467,938 L 472,925 M 463,942 L 452,938" stroke="#ffcc00" stroke-width="1.5" filter="url(#cyan-glow)" />
+        <circle cx="460" cy="930" r="2" fill="#ffffff" filter="url(#cyan-glow)" />
+        <circle cx="472" cy="925" r="1.5" fill="#ff9900" />
+      </g>
+
+      <!-- Intense Red Emergency Light Highlight on Right Door Edge -->
+      <polygon points="454,115 540,115 510,960 454,960" fill="url(#red-highlight-right)" style="mix-blend-mode: color-dodge;" />
+    </g>
+
+  </g>
+
+  <!-- ========================================== -->
+  <!-- LAYER 5: FOREGROUND (ELEVATOR INTERIOR & COP) -->
+  <!-- ========================================== -->
+  <g id="layer-elevator-interior">
+
+    <!-- Left Interior Foreground Wall Framing -->
+    <polygon points="0,0 120,0 0,1280" fill="#060a0d" />
+    <polygon points="120,0 125,0 5,1280 0,1280" fill="#1b272e" />
+
+    <!-- Right Interior Wall & Control Operating Panel (COP) -->
+    <!-- Right Wall Outer Frame Overlay -->
+    <polygon points="560,0 720,0 720,1280 500,1280" fill="url(#inner-wall-right)" />
+    <!-- Wall Panel Seam / Shadow -->
+    <line x1="560" y1="0" x2="500" y2="1280" stroke="#040608" stroke-width="4" />
+    <line x1="562" y1="0" x2="502" y2="1280" stroke="#2c3e47" stroke-width="1.5" opacity="0.5" />
+
+    <!-- ELEVATOR HANDRAIL (Metallic Tube in Foreground Right) -->
+    <g id="handrail" filter="url(#shadow-drop)">
+      <!-- Rail Shadow -->
+      <path d="M 520,880 L 720,860" stroke="#000000" stroke-width="18" opacity="0.7" />
+      <!-- Rail Metallic Pipe -->
+      <path d="M 515,870 L 720,850" stroke="#25343d" stroke-width="14" stroke-linecap="round" />
+      <path d="M 515,868 L 720,848" stroke="#607985" stroke-width="4" stroke-linecap="round" opacity="0.8" />
+      <path d="M 515,872 L 720,852" stroke="#0c1317" stroke-width="4" stroke-linecap="round" />
+      <!-- Stand/Bracket attached to wall -->
+      <rect x="540" y="865" width="12" height="25" fill="#152026" stroke="#080d10" stroke-width="1" />
+    </g>
+
+    <!-- CONTROL PANEL PLATE (COP) -->
+    <g id="control-panel" transform="translate(570, 340)">
+      <!-- Beveled Panel Base -->
+      <rect x="-5" y="-5" width="130" height="470" rx="8" fill="#080d10" />
+      <rect x="0" y="0" width="120" height="460" rx="6" fill="url(#cop-panel-grad)" stroke="#4f6570" stroke-width="1.5" />
+      <rect x="3" y="3" width="114" height="454" rx="4" fill="none" stroke="#0f171c" stroke-width="1" />
+
+      <!-- Panel Screws -->
+      <circle cx="10" cy="10" r="3" fill="#1a252b" stroke="#080d10" stroke-width="0.8" />
+      <line x1="8" y1="10" x2="12" y2="10" stroke="#455861" />
+      <circle cx="110" cy="10" r="3" fill="#1a252b" stroke="#080d10" stroke-width="0.8" />
+      <circle cx="10" cy="450" r="3" fill="#1a252b" stroke="#080d10" stroke-width="0.8" />
+      <circle cx="110" cy="450" r="3" fill="#1a252b" stroke="#080d10" stroke-width="0.8" />
+
+      <!-- DIGITAL FLOOR INDICATOR DISPLAY -->
+      <rect x="15" y="25" width="90" height="55" rx="4" fill="#0a0002" stroke="#220508" stroke-width="2" />
+      <rect x="18" y="28" width="84" height="49" fill="#170004" />
+      <!-- LED Matrix Glass Grid overlay -->
+      <path d="M 18 38 H 102 M 18 48 H 102 M 18 58 H 102" stroke="#000000" stroke-width="1" opacity="0.4" />
+
+      <!-- Digital Text "66" or Horror "ERR" Glowing Red Segment -->
+      <g filter="url(#red-glow)">
+        <!-- Letter E / 6 Segment 1 -->
+        <text x="30" y="66" font-family="monospace" font-weight="990" font-size="42" fill="#ff0033" letter-spacing="2">66</text>
+      </g>
+      <!-- Malfunction Indicator Symbol (Flickering Warning Triangle) -->
+      <polygon points="88,36 94,47 82,47" fill="#ffcc00" filter="url(#soft-blur)" opacity="0.8" />
+
+      <!-- ELEVATOR BUTTONS GRID -->
+      <!-- Row 1: Floor 7 / Floor 8 -->
+      <circle cx="35" cy="115" r="14" fill="#1b262c" stroke="#3a4e57" stroke-width="2" />
+      <circle cx="35" cy="115" r="11" fill="#0d1418" />
+      <text x="31" y="120" font-family="sans-serif" font-size="12" font-weight="bold" fill="#607885">8</text>
+
+      <circle cx="85" cy="115" r="14" fill="#1b262c" stroke="#3a4e57" stroke-width="2" />
+      <circle cx="85" cy="115" r="11" fill="#0d1418" />
+      <text x="81" y="120" font-family="sans-serif" font-size="12" font-weight="bold" fill="#607885">7</text>
+
+      <!-- Row 2: Floor 5 / Floor 6 (ACTIVE / PRESSED - GLOWING) -->
+      <circle cx="35" cy="165" r="14" fill="#2c3e47" stroke="#607985" stroke-width="2" />
+      <circle cx="35" cy="165" r="11" fill="#0f1920" />
+      <text x="31" y="170" font-family="sans-serif" font-size="12" font-weight="bold" fill="#9bb3c4">6</text>
+
+      <!-- Floor 5 (Pushed & Glowing Red Error) -->
+      <circle cx="85" cy="165" r="15" fill="#66000d" stroke="#ff1a3c" stroke-width="2.5" filter="url(#red-glow)" />
+      <circle cx="85" cy="165" r="11" fill="#990014" />
+      <text x="81" y="170" font-family="sans-serif" font-size="12" font-weight="bold" fill="#ffffff">5</text>
+
+      <!-- Row 3: Floor 3 / Floor 4 -->
+      <circle cx="35" cy="215" r="14" fill="#1b262c" stroke="#3a4e57" stroke-width="2" />
+      <circle cx="35" cy="215" r="11" fill="#0d1418" />
+      <text x="31" y="220" font-family="sans-serif" font-size="12" font-weight="bold" fill="#607885">4</text>
+
+      <circle cx="85" cy="215" r="14" fill="#1b262c" stroke="#3a4e57" stroke-width="2" />
+      <circle cx="85" cy="215" r="11" fill="#0d1418" />
+      <text x="81" y="220" font-family="sans-serif" font-size="12" font-weight="bold" fill="#607885">3</text>
+
+      <!-- Row 4: Floor 1 / Floor 2 -->
+      <circle cx="35" cy="265" r="14" fill="#1b262c" stroke="#3a4e57" stroke-width="2" />
+      <circle cx="35" cy="265" r="11" fill="#0d1418" />
+      <text x="31" y="270" font-family="sans-serif" font-size="12" font-weight="bold" fill="#607885">2</text>
+
+      <circle cx="85" cy="265" r="14" fill="#1b262c" stroke="#3a4e57" stroke-width="2" />
+      <circle cx="85" cy="265" r="11" fill="#0d1418" />
+      <text x="81" y="270" font-family="sans-serif" font-size="12" font-weight="bold" fill="#607885">1</text>
+
+      <!-- LOWER FUNCTION BUTTONS (Door Open, Door Close, Alarm) -->
+      <line x1="20" y1="305" x2="100" y2="305" stroke="#1c2b33" stroke-width="2" />
+
+      <!-- Door Open / Close -->
+      <circle cx="35" cy="335" r="12" fill="#162228" stroke="#2c3e47" stroke-width="1.5" />
+      <path d="M 29,335 L 34,330 L 34,340 Z M 41,335 L 36,330 L 36,340 Z" fill="#607885" />
+
+      <circle cx="85" cy="335" r="12" fill="#162228" stroke="#2c3e47" stroke-width="1.5" />
+      <path d="M 32,330 L 37,335 L 32,340 Z M 38,330 L 43,335 L 38,340 Z" fill="#607885" />
+
+      <!-- EMERGENCY ALARM BUTTON (INTENSE GLOWING RED - MAIN LIGHT ACCENT SOURCE) -->
+      <g id="alarm-button" filter="url(#red-glow)">
+        <circle cx="60" cy="395" r="22" fill="#330006" stroke="#ff0022" stroke-width="3" />
+        <circle cx="60" cy="395" r="17" fill="#cc001b" />
+        <circle cx="60" cy="395" r="13" fill="#ff1a36" />
+        <!-- Bell Icon -->
+        <path d="M 60,387 C 56,387 54,391 54,396 L 66,396 C 66,391 64,387 60,387 Z M 58,398 C 58,400 59,401 60,401 C 61,401 62,400 62,398 Z" fill="#ffffff" />
+      </g>
+      <!-- Yellow Warning Border around Alarm -->
+      <circle cx="60" cy="395" r="25" fill="none" stroke="#cca300" stroke-width="1.5" stroke-dasharray="6,4" opacity="0.8" />
+    </g>
+
+    <!-- KEY FOREGROUND LIGHTING OVERLAY: OVERHEAD EMERGENCY STROBE & SHADOW VIGNETTE -->
+    <!-- Massive Red Emergency Strobe Flare in Upper Right Interior -->
+    <ellipse cx="650" cy="100" rx="450" ry="400" fill="url(#red-strobe-light)" style="mix-blend-mode: screen;" />
+
+    <!-- Interior Cabin Floor Reflection (Red Tinted Steel Threshold in Foreground) -->
+    <polygon points="0,990 720,990 720,1280 0,1280" fill="#05080b" />
+    <!-- Floor Metal Diamond Pattern Highlight -->
+    <polygon points="0,990 720,990 720,1030 0,1030" fill="url(#red-highlight-right)" opacity="0.25" />
+
+    <!-- Claustrophobic Darkness Vignette Overlay (Framing the Entire Composition) -->
+    <radialGradient id="vignette" cx="50%" cy="45%" r="60%">
+      <stop offset="60%" stop-color="#000000" stop-opacity="0" />
+      <stop offset="85%" stop-color="#020508" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.95" />
+    </radialGradient>
+    <rect width="720" height="1280" fill="url(#vignette)" pointer-events="none" />
+
+    <!-- Top & Bottom Cinematic Aspect Bars/Shadow Gradient -->
+    <rect x="0" y="0" width="720" height="180" fill="url(#shadow-cast)" opacity="0.6" />
+    <rect x="0" y="1100" width="720" height="180" fill="url(#shadow-cast)" transform="rotate(180 360 1190)" opacity="0.8" />
+
+    <!-- Fine Airborne Dust/Spore Particles in Light Beam -->
+    <g fill="#ffffff" opacity="0.3" filter="url(#soft-blur)">
+      <circle cx="580" cy="220" r="2" />
+      <circle cx="520" cy="180" r="1.5" />
+      <circle cx="610" cy="300" r="2.5" />
+      <circle cx="490" cy="280" r="1" />
+      <circle cx="550" cy="390" r="2" />
+      <circle cx="300" cy="500" r="1.5" fill="#4cf0ff" opacity="0.5" />
+      <circle cx="380" cy="470" r="1" fill="#4cf0ff" opacity="0.6" />
+      <circle cx="340" cy="550" r="2" fill="#ff1a3c" opacity="0.5" />
+    </g>
+  </g>
+</svg>

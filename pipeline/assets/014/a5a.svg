@@ -1,0 +1,536 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="100%" height="100%">
+  <defs>
+    <!-- Filtros de Iluminación y Atmósfera -->
+    <filter id="f-bloom" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="12" result="blur1"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="28" result="blur2"/>
+      <feMerge>
+        <feMergeNode in="blur2"/>
+        <feMergeNode in="blur1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="f-softglow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="glow"/>
+      <feComposite in="SourceGraphic" in2="glow" operator="over"/>
+    </filter>
+
+    <filter id="f-fog" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.008" numOctaves="4" seed="666" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="35" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+
+    <filter id="f-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" result="grain"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.08 0"/>
+      <feComposite in="SourceGraphic" in2="grain" operator="over"/>
+    </filter>
+
+    <filter id="f-shadow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="14"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0   0 0 0 0 0   0 0 0 0 0  0 0 0 0.85 0"/>
+      <feBlend in="SourceGraphic" in2="blurOut" mode="normal"/>
+    </filter>
+
+    <!-- Degradados de Iluminación Principal -->
+    <radialGradient id="g-fluor-beam" cx="50%" cy="18%" r="65%" fx="50%" fy="18%">
+      <stop offset="0%" stop-color="#abfbe9" stop-opacity="0.95"/>
+      <stop offset="15%" stop-color="#4aa896" stop-opacity="0.6"/>
+      <stop offset="40%" stop-color="#184e44" stop-opacity="0.3"/>
+      <stop offset="75%" stop-color="#0a221f" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#050a0d" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="g-red-alarm" cx="50%" cy="46%" r="35%">
+      <stop offset="0%" stop-color="#ff1a2a" stop-opacity="0.9"/>
+      <stop offset="25%" stop-color="#9e0a15" stop-opacity="0.5"/>
+      <stop offset="60%" stop-color="#400207" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#050a0d" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="g-fog-ground" x1="50%" y1="100%" x2="50%" y2="50%">
+      <stop offset="0%" stop-color="#2d5e53" stop-opacity="0.45"/>
+      <stop offset="40%" stop-color="#14312b" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#020709" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Degradados Arquitectura: Paredes y Techo -->
+    <linearGradient id="g-wall-left" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#060f12"/>
+      <stop offset="50%" stop-color="#102523"/>
+      <stop offset="85%" stop-color="#081414"/>
+      <stop offset="100%" stop-color="#020607"/>
+    </linearGradient>
+
+    <linearGradient id="g-wall-right" x1="100%" y1="50%" x2="0%" y2="50%">
+      <stop offset="0%" stop-color="#060f12"/>
+      <stop offset="50%" stop-color="#0e2321"/>
+      <stop offset="85%" stop-color="#071515"/>
+      <stop offset="100%" stop-color="#020607"/>
+    </linearGradient>
+
+    <linearGradient id="g-ceiling" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#081318"/>
+      <stop offset="60%" stop-color="#0e2021"/>
+      <stop offset="100%" stop-color="#020607"/>
+    </linearGradient>
+
+    <linearGradient id="g-floor" x1="50%" y1="100%" x2="50%" y2="40%">
+      <stop offset="0%" stop-color="#040b0e"/>
+      <stop offset="40%" stop-color="#0a1a19"/>
+      <stop offset="80%" stop-color="#061214"/>
+      <stop offset="100%" stop-color="#020507"/>
+    </linearGradient>
+
+    <!-- Degradado Alfombra Pasillo -->
+    <linearGradient id="g-carpet" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0b1315"/>
+      <stop offset="12%" stop-color="#3d1419"/>
+      <stop offset="25%" stop-color="#5a1820"/>
+      <stop offset="50%" stop-color="#2c0c11"/>
+      <stop offset="75%" stop-color="#5a1820"/>
+      <stop offset="88%" stop-color="#3d1419"/>
+      <stop offset="100%" stop-color="#0b1315"/>
+    </linearGradient>
+
+    <!-- Shading del Espectro -->
+    <radialGradient id="g-ghost-skin" cx="45%" cy="30%" r="60%">
+      <stop offset="0%" stop-color="#c6ded7"/>
+      <stop offset="45%" stop-color="#7ea89d"/>
+      <stop offset="80%" stop-color="#36544d"/>
+      <stop offset="100%" stop-color="#10211d"/>
+    </radialGradient>
+
+    <linearGradient id="g-dress" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#9ec4b9"/>
+      <stop offset="25%" stop-color="#548277"/>
+      <stop offset="65%" stop-color="#24453e"/>
+      <stop offset="90%" stop-color="#0c1d1a"/>
+      <stop offset="100%" stop-color="#050a0a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- FONDO TOTAL -->
+  <rect x="0" y="0" width="720" height="1280" fill="#020406"/>
+
+  <!-- ================= CAPA 1: FONDO PROFUNDO & PERSPECTIVA (PASILLO) ================= -->
+  <g id="capa-fondo">
+    <!-- Techo hacia Punto de Fuga (360, 560) -->
+    <polygon points="0,0 720,0 360,560" fill="url(#g-ceiling)"/>
+    
+    <!-- Vigas y rieles en el techo -->
+    <line x1="120" y1="0" x2="360" y2="560" stroke="#050d11" stroke-width="3"/>
+    <line x1="240" y1="0" x2="360" y2="560" stroke="#132729" stroke-width="2"/>
+    <line x1="480" y1="0" x2="360" y2="560" stroke="#132729" stroke-width="2"/>
+    <line x1="600" y1="0" x2="360" y2="560" stroke="#050d11" stroke-width="3"/>
+
+    <!-- Tuberías y cables colgantes en techo -->
+    <path d="M 0,60 Q 180,90 360,560" fill="none" stroke="#081518" stroke-width="4"/>
+    <path d="M 720,40 Q 520,110 360,560" fill="none" stroke="#09181a" stroke-width="3"/>
+    <path d="M 280,180 Q 290,260 285,340" fill="none" stroke="#050e10" stroke-width="1.5"/>
+    <path d="M 450,220 Q 440,290 442,370" fill="none" stroke="#071214" stroke-width="1.5"/>
+
+    <!-- Suelo general -->
+    <polygon points="0,1280 720,1280 360,560" fill="url(#g-floor)"/>
+
+    <!-- Zócalos / Rodapiés -->
+    <polygon points="0,1050 0,1065 360,560" fill="#04090c"/>
+    <polygon points="720,1050 720,1065 360,560" fill="#04090c"/>
+
+    <!-- Pared Izquierda -->
+    <polygon points="0,0 360,560 0,1050" fill="url(#g-wall-left)"/>
+    <!-- Moldura central pared izquierda (pasamanos/guardaescoba) -->
+    <polygon points="0,750 360,560 0,762" fill="#071316"/>
+    <line x1="0" y1="750" x2="360" y2="560" stroke="#163833" stroke-width="1.5"/>
+
+    <!-- Pared Derecha -->
+    <polygon points="720,0 360,560 720,1050" fill="url(#g-wall-right)"/>
+    <!-- Moldura central pared derecha -->
+    <polygon points="720,750 360,560 720,762" fill="#071316"/>
+    <line x1="720" y1="750" x2="360" y2="560" stroke="#163833" stroke-width="1.5"/>
+
+    <!-- Alfombra Central Gastada con perspectiva -->
+    <polygon points="110,1280 610,1280 376,560 344,560" fill="url(#g-carpet)"/>
+    <!-- Bordes deshilachados de alfombra -->
+    <line x1="110" y1="1280" x2="344" y2="560" stroke="#1c0709" stroke-width="4"/>
+    <line x1="610" y1="1280" x2="376" y2="560" stroke="#1c0709" stroke-width="4"/>
+    <!-- Patrón geométrico gastado alfombra (líneas de desgaste) -->
+    <path d="M 160,1240 L 560,1240 M 200,1160 L 520,1160 M 236,1080 L 484,1080 M 268,1000 L 452,1000 M 294,920 L 426,920 M 314,840 L 406,840 M 328,770 L 392,770 M 338,710 L 382,710 M 344,660 L 376,660 M 348,620 L 372,620 M 352,580 L 368,580" 
+          stroke="#52151d" stroke-width="2.5" stroke-opacity="0.45" stroke-dasharray="14 10 28 8"/>
+
+    <!-- Manchas de humedad y suciedad en alfombra -->
+    <ellipse cx="380" cy="980" rx="35" ry="12" fill="#030607" opacity="0.6"/>
+    <ellipse cx="320" cy="850" rx="22" ry="7" fill="#030607" opacity="0.5"/>
+    <path d="M 330,1120 Q 360,1110 390,1130 Q 370,1150 340,1140 Z" fill="#200407" opacity="0.5"/>
+
+    <!-- ================= PUERTAS IDÉNTICAS EN PERSPECTIVA ================= -->
+    <!-- PARED IZQUIERDA -->
+    <!-- Puerta Izquierda 4 (Fondo lejana) -->
+    <polygon points="334,557 344,559 344,592 334,587" fill="#071012" stroke="#0b1c20" stroke-width="1"/>
+    <!-- Puerta Izquierda 3 (Media fondo) -->
+    <polygon points="305,553 322,556 322,630 305,618" fill="#091518" stroke="#112b30" stroke-width="1.2"/>
+    <line x1="320" y1="592" x2="322" y2="593" stroke="#9ee2d0" stroke-width="1.5"/> <!-- Manija metálica -->
+
+    <!-- Puerta Izquierda 2 (Media delantera) -->
+    <polygon points="230,545 268,550 268,715 230,685" fill="#0d1f23" stroke="#183d44" stroke-width="1.8"/>
+    <!-- Marco interior y relieve de paneles -->
+    <polygon points="236,558 262,562 262,625 236,616" fill="#081417"/>
+    <polygon points="236,634 262,640 262,702 236,678" fill="#081417"/>
+    <circle cx="260" cy="635" r="2.5" fill="#58ab99"/> <!-- Pomo brillante -->
+    <!-- Placa de número -->
+    <rect x="245" y="565" width="8" height="5" fill="#1d3d38" transform="skewY(14)"/>
+
+    <!-- Puerta Izquierda 1 (Primer plano, semi abierta, sombras inquietantes) -->
+    <polygon points="40,518 135,532 135,930 40,860" fill="#050e10" stroke="#25554e" stroke-width="2.5"/>
+    <polygon points="55,545 120,555 120,705 55,680" fill="#040b0d"/>
+    <polygon points="55,725 120,735 120,890 55,835" fill="#040b0d"/>
+    <!-- Luz filtrándose rendija puerta L1 -->
+    <line x1="135" y1="532" x2="135" y2="930" stroke="#000000" stroke-width="6"/>
+    <circle cx="123" cy="735" r="4.5" fill="#8ae0cb"/>
+    <path d="M 124,738 L 132,740" stroke="#5cb9a5" stroke-width="3"/>
+
+    <!-- PARED DERECHA -->
+    <!-- Puerta Derecha 4 (Fondo lejana) -->
+    <polygon points="386,557 376,559 376,592 386,587" fill="#071012" stroke="#0b1c20" stroke-width="1"/>
+    <!-- Puerta Derecha 3 (Media fondo) -->
+    <polygon points="415,553 398,556 398,630 415,618" fill="#091518" stroke="#112b30" stroke-width="1.2"/>
+    <line x1="400" y1="592" x2="398" y2="593" stroke="#9ee2d0" stroke-width="1.5"/>
+
+    <!-- Puerta Derecha 2 (Media delantera) -->
+    <polygon points="490,545 452,550 452,715 490,685" fill="#0b1b1e" stroke="#183d44" stroke-width="1.8"/>
+    <polygon points="484,558 458,562 458,625 484,616" fill="#071214"/>
+    <polygon points="484,634 458,640 458,702 484,678" fill="#071214"/>
+    <circle cx="460" cy="635" r="2.5" fill="#58ab99"/>
+    <!-- Número "308" sugerido -->
+    <rect x="467" y="565" width="8" height="5" fill="#1d3d38" transform="skewY(-14)"/>
+
+    <!-- Puerta Derecha 1 (Primer plano - Entreabierta con oscuridad absoluta y cadena) -->
+    <!-- Hueco negro de la puerta entreabierta -->
+    <polygon points="680,518 585,532 585,930 680,860" fill="#000000"/>
+    <!-- Hoja de la puerta empujada hacia adentro -->
+    <polygon points="680,518 605,535 605,910 680,860" fill="#09171a" stroke="#1b453e" stroke-width="2"/>
+    <polygon points="665,548 618,558 618,705 665,685" fill="#050d0f"/>
+    <polygon points="665,725 618,735 618,875 665,835" fill="#050d0f"/>
+    <!-- Manija y pestillo con cerrojo de cadena -->
+    <circle cx="616" cy="735" r="4.5" fill="#366e62"/>
+    <line x1="585" y1="710" x2="605" y2="714" stroke="#8ae0cb" stroke-width="1.5"/> <!-- Cadena tensa -->
+
+    <!-- ================= FONDO DEL PASILLO (ABISMO & LUZ DE EMERGENCIA) ================= -->
+    <!-- Umbral del fondo / Puerta cortafuegos lejana -->
+    <rect x="345" y="525" width="30" height="36" fill="#000203"/>
+    
+    <!-- Cartel "SALIDA / EXIT" Luminiscente Rojo Sangre (Acento de color) -->
+    <rect x="349" y="515" width="22" height="7" rx="1" fill="#ff1a2a" filter="url(#f-bloom)"/>
+    <rect x="351" y="517" width="18" height="3" fill="#ffffff" opacity="0.8"/>
+    <!-- Resplandor rojo proyectado en el fondo -->
+    <circle cx="360" cy="530" r="75" fill="url(#g-red-alarm)"/>
+  </g>
+
+  <!-- ================= CAPA 2: LÁMPARAS FLUORESCENTES Y SUS HACES ================= -->
+  <!-- Tubo Fluorescente 3 (Fondo) -->
+  <line x1="352" y1="480" x2="368" y2="480" stroke="#7ef0d5" stroke-width="2" opacity="0.7"/>
+
+  <!-- Tubo Fluorescente 2 (Medio) -->
+  <rect x="340" y="380" width="40" height="4" fill="#132f2b"/>
+  <line x1="342" y1="384" x2="378" y2="384" stroke="#a2ffe9" stroke-width="3" filter="url(#f-softglow)" opacity="0.85"/>
+
+  <!-- Tubo Fluorescente 1 (Principal - Cenital sobre la Criatura) -->
+  <!-- Carcasa del fluorescente con cables colgando -->
+  <g id="lampara-focal">
+    <rect x="300" y="160" width="120" height="14" rx="2" fill="#081518" stroke="#163833" stroke-width="2"/>
+    <!-- Un tubo roto/parpadeante a la izquierda y uno encendido a la derecha -->
+    <line x1="308" y1="174" x2="355" y2="174" stroke="#2c5e53" stroke-width="3.5"/> <!-- Tubo quemado/agónico -->
+    <line x1="345" y1="174" x2="412" y2="174" stroke="#eafff9" stroke-width="5" filter="url(#f-bloom)"/> <!-- Tubo brillante -->
+    <!-- Cable negro suelto colgante oscilando -->
+    <path d="M 312,174 Q 305,210 318,245 Q 325,270 322,290" fill="none" stroke="#050a0d" stroke-width="2.5"/>
+    <circle cx="322" cy="292" r="1.5" fill="#4aa896"/> <!-- Chispazo estático -->
+
+    <!-- Gran Haz de Luz Cónico volumétrico descendente -->
+    <polygon points="300,174 420,174 580,1050 140,1050" fill="url(#g-fluor-beam)" opacity="0.85" style="mix-blend-mode: screen;"/>
+  </g>
+
+  <!-- ================= CAPA 3: LA APARICIÓN / PERSONAJE DE TERROR (ANATOMÍA REALISTA) ================= -->
+  <!-- Sombra Proyectada Elongada en el Suelo hacia el espectador -->
+  <g id="espectro-sombra">
+    <ellipse cx="365" cy="980" rx="42" ry="14" fill="#000000" filter="url(#f-shadow)" opacity="0.95"/>
+    <polygon points="330,978 400,978 440,1220 280,1220" fill="#010507" filter="url(#f-shadow)" opacity="0.85"/>
+  </g>
+
+  <g id="personaje-terror">
+    <!-- PIES DESCALZOS REALISTAS ASOMANDO DEL VESTIDO -->
+    <!-- Pie Izquierdo: Dedos detallados, empeine, manchas cadavéricas -->
+    <g id="pie-izq">
+      <path d="M 342,955 Q 340,968 337,975 Q 334,980 325,980 Q 322,977 325,972 Q 330,968 333,960 Z" fill="#93b8ad"/>
+      <!-- Dedos individuales reconocibles -->
+      <circle cx="323" cy="978" r="2.2" fill="#b0d4c9"/> <!-- Hallux/Dedo gordo -->
+      <circle cx="327" cy="979" r="1.8" fill="#a0c5ba"/>
+      <circle cx="331" cy="979" r="1.6" fill="#a0c5ba"/>
+      <circle cx="334" cy="978" r="1.5" fill="#88aea3"/>
+      <circle cx="337" cy="977" r="1.3" fill="#75998f"/>
+      <!-- Sombra debajo de los dedos -->
+      <ellipse cx="328" cy="981" rx="8" ry="2" fill="#020706"/>
+    </g>
+
+    <!-- Pie Derecho: Ligeramente rotado hacia adentro (antinatural) -->
+    <g id="pie-der">
+      <path d="M 382,952 Q 385,965 388,973 Q 391,978 399,977 Q 401,973 397,969 Q 392,965 388,958 Z" fill="#93b8ad"/>
+      <!-- Dedos reconocibles -->
+      <circle cx="400" cy="975" r="2.2" fill="#b0d4c9"/>
+      <circle cx="396" cy="977" r="1.8" fill="#a0c5ba"/>
+      <circle cx="392" cy="977" r="1.6" fill="#a0c5ba"/>
+      <circle cx="389" cy="976" r="1.5" fill="#88aea3"/>
+      <circle cx="386" cy="975" r="1.3" fill="#75998f"/>
+      <ellipse cx="394" cy="979" rx="8" ry="2" fill="#020706"/>
+    </g>
+
+    <!-- VESTIDO / CAMISÓN DE HOSPITAL / MORTAJA RAÍDA -->
+    <g id="vestido">
+      <!-- Pliegues y cuerpo de la tela con caída y caída gravitatoria -->
+      <path d="M 345,670 
+               Q 335,710 325,770 
+               Q 310,840 295,955 
+               Q 340,968 365,960 
+               Q 395,965 435,950 
+               Q 415,840 400,770 
+               Q 390,710 380,670 Z" 
+            fill="url(#g-dress)"/>
+      
+      <!-- Pliegues oscuros profundos y sombras de tela -->
+      <path d="M 338,710 Q 328,810 310,958" stroke="#081716" stroke-width="4" fill="none" opacity="0.8"/>
+      <path d="M 358,690 Q 355,800 348,960" stroke="#081716" stroke-width="5" fill="none" opacity="0.7"/>
+      <path d="M 372,695 Q 375,790 385,955" stroke="#061211" stroke-width="6" fill="none" opacity="0.8"/>
+      <path d="M 388,720 Q 398,820 415,950" stroke="#081716" stroke-width="4" fill="none" opacity="0.8"/>
+
+      <!-- Brillo cenital del fluorescente en los hombros y pliegues prominentes -->
+      <path d="M 348,675 Q 338,750 325,850" stroke="#bdfbe9" stroke-width="2" fill="none" opacity="0.6"/>
+      <path d="M 364,680 Q 366,780 365,890" stroke="#8ae5ce" stroke-width="1.8" fill="none" opacity="0.5"/>
+      <path d="M 378,675 Q 388,770 398,870" stroke="#bdfbe9" stroke-width="1.5" fill="none" opacity="0.5"/>
+
+      <!-- Manchas y borde andrajoso/sucio con sangre seca -->
+      <path d="M 295,955 Q 315,950 330,958 Q 350,948 370,956 Q 395,946 415,954 Q 425,948 435,950 L 436,962 L 293,964 Z" fill="#040909"/>
+      <path d="M 340,920 Q 355,935 348,955 Q 335,948 340,920 Z" fill="#260408" opacity="0.7"/>
+      <path d="M 380,890 Q 395,910 390,945 Q 375,930 380,890 Z" fill="#1e0306" opacity="0.6"/>
+    </g>
+
+    <!-- BRAZO Y MANO IZQUIERDA (ANATOMÍA COMPLETA Y DEDOS DEFINIDOS) -->
+    <g id="brazo-izq">
+      <!-- Brazo delgado y huesudo -->
+      <path d="M 342,670 Q 328,715 318,765 Q 312,800 306,835" stroke="url(#g-ghost-skin)" stroke-width="10" stroke-linecap="round" fill="none"/>
+      <!-- Codo cadavérico perceptible -->
+      <circle cx="318" cy="765" r="5" fill="#699488"/>
+      <!-- Antebrazo afinándose a la muñeca -->
+      <path d="M 318,765 L 305,842" stroke="url(#g-ghost-skin)" stroke-width="7" stroke-linecap="round"/>
+
+      <!-- Mano Izquierda con 5 dedos hiper-reconocibles y crispados -->
+      <g id="mano-izq-dedos">
+        <!-- Palma -->
+        <ellipse cx="304" cy="848" rx="5.5" ry="7" fill="#88b5a7"/>
+        <!-- Pulgar extendido hacia afuera -->
+        <path d="M 307,844 Q 312,850 311,858" stroke="#a2d5c5" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+        <path d="M 311,858 L 311,861" stroke="#37554d" stroke-width="1.8"/> <!-- Uña oscura -->
+        <!-- Dedo Índice -->
+        <path d="M 304,852 Q 305,865 304,874" stroke="#b2e2d3" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+        <circle cx="304" cy="875" r="1.1" fill="#1b2a26"/>
+        <!-- Dedo Medio (el más largo, nudillo visible) -->
+        <path d="M 301,853 Q 301,868 299,878" stroke="#a2d5c5" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+        <circle cx="299" cy="879" r="1.1" fill="#1b2a26"/>
+        <!-- Dedo Anular -->
+        <path d="M 298,851 Q 296,864 294,872" stroke="#88b5a7" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <circle cx="294" cy="873" r="1" fill="#1b2a26"/>
+        <!-- Dedo Meñique torcido -->
+        <path d="M 295,847 Q 290,857 289,865" stroke="#759e92" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+        <circle cx="289" cy="866" r="0.9" fill="#1b2a26"/>
+      </g>
+    </g>
+
+    <!-- BRAZO Y MANO DERECHA (LIGERAMENTE SEPARADA DEL CUERPO, AMENAZANTE) -->
+    <g id="brazo-der">
+      <!-- Hombro y Brazo -->
+      <path d="M 382,670 Q 396,715 406,765 Q 414,800 420,838" stroke="url(#g-ghost-skin)" stroke-width="10" stroke-linecap="round" fill="none"/>
+      <!-- Contorno de codo y tendones -->
+      <circle cx="406" cy="765" r="5" fill="#699488"/>
+      <path d="M 406,765 L 421,844" stroke="url(#g-ghost-skin)" stroke-width="7" stroke-linecap="round"/>
+
+      <!-- Mano Derecha rígida -->
+      <g id="mano-der-dedos">
+        <!-- Palma -->
+        <ellipse cx="422" cy="850" rx="5.5" ry="7" fill="#88b5a7"/>
+        <!-- Pulgar -->
+        <path d="M 419,845 Q 414,851 415,860" stroke="#a2d5c5" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+        <path d="M 415,860 L 415,862" stroke="#37554d" stroke-width="1.8"/>
+        <!-- Índice -->
+        <path d="M 422,853 Q 422,866 423,875" stroke="#b2e2d3" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+        <circle cx="423" cy="876" r="1.1" fill="#1b2a26"/>
+        <!-- Medio -->
+        <path d="M 425,853 Q 427,868 429,879" stroke="#a2d5c5" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+        <circle cx="429" cy="880" r="1.1" fill="#1b2a26"/>
+        <!-- Anular -->
+        <path d="M 428,851 Q 431,864 434,873" stroke="#88b5a7" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <circle cx="434" cy="874" r="1" fill="#1b2a26"/>
+        <!-- Meñique en garra -->
+        <path d="M 430,847 Q 436,857 439,866" stroke="#759e92" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+        <circle cx="439" cy="867" r="0.9" fill="#1b2a26"/>
+      </g>
+    </g>
+
+    <!-- CUELLO Y TÓRAX SUPERIOR VISIBLE -->
+    <path d="M 353,660 L 353,630 Q 362,633 372,630 L 372,660 Z" fill="#7ba69a"/>
+    <!-- Clavículas pronunciadas y esqueléticas -->
+    <path d="M 346,664 Q 358,669 363,665 Q 368,669 380,664" stroke="#416b60" stroke-width="2.5" fill="none"/>
+    <path d="M 347,663 Q 358,668 363,664 Q 368,668 379,663" stroke="#b9f1e2" stroke-width="1.2" fill="none"/>
+
+    <!-- CABEZA Y ROSTRO HIPER-RECONOCIBLE Y ESCALOFRIANTE -->
+    <!-- Contorno Cabeza y Mandíbula cadavérica ligeramente ladeada -->
+    <g id="cabeza-rostro">
+      <!-- Base del cráneo y mandíbula angulosa -->
+      <path d="M 344,570 
+               C 342,540 382,540 382,570 
+               C 382,592 378,610 373,624 
+               C 368,634 358,634 353,624 
+               C 348,610 344,592 344,570 Z" 
+            fill="url(#g-ghost-skin)"/>
+
+      <!-- Pómulos hundidos / sombras faciales anatómicamente correctas -->
+      <path d="M 346,585 Q 352,592 349,606" stroke="#25423b" stroke-width="3" fill="none" opacity="0.6"/>
+      <path d="M 379,585 Q 373,592 376,606" stroke="#25423b" stroke-width="3" fill="none" opacity="0.6"/>
+
+      <!-- OJOS: Cuencas hundidas y mirada fija y desorbitada hacia el espectador -->
+      <!-- Cuenca Izquierda -->
+      <ellipse cx="353" cy="576" rx="6.5" ry="5.5" fill="#122521"/>
+      <ellipse cx="353" cy="576" rx="4.8" ry="3.8" fill="#d8eee7"/> <!-- Globo ocular esclerótica -->
+      <circle cx="354" cy="576" r="2.4" fill="#081816"/> <!-- Iris dilatado anormalmente -->
+      <circle cx="354" cy="576" r="1.1" fill="#020807"/> <!-- Pupila -->
+      <circle cx="355" cy="574.5" r="0.8" fill="#ffffff" filter="url(#f-bloom)"/> <!-- Reflejo de luz blanca fría en córnea -->
+      <!-- Párpado inferior y ojera violácea profunda -->
+      <path d="M 346,582 Q 353,586 360,582" stroke="#231015" stroke-width="1.8" fill="none" opacity="0.7"/>
+
+      <!-- Cuenca Derecha -->
+      <ellipse cx="372" cy="576" rx="6.5" ry="5.5" fill="#122521"/>
+      <ellipse cx="372" cy="576" rx="4.8" ry="3.8" fill="#d8eee7"/>
+      <circle cx="371" cy="576" r="2.4" fill="#081816"/>
+      <circle cx="371" cy="576" r="1.1" fill="#020807"/>
+      <circle cx="372" cy="574.5" r="0.8" fill="#ffffff" filter="url(#f-bloom)"/>
+      <path d="M 365,582 Q 372,586 379,582" stroke="#231015" stroke-width="1.8" fill="none" opacity="0.7"/>
+
+      <!-- NARIZ: Tabique óseo definido, aletas y orificios nasales sombreados -->
+      <path d="M 362,568 L 361,586 L 358,591 L 366,591 L 364,586 Z" fill="#699689"/>
+      <path d="M 362,572 L 361,588" stroke="#aeeade" stroke-width="1.2" fill="none"/> <!-- Brillo tabique -->
+      <!-- Fosas nasales -->
+      <ellipse cx="360" cy="591" rx="1.2" ry="0.8" fill="#0d1f1b"/>
+      <ellipse cx="364" cy="591" rx="1.2" ry="0.8" fill="#0d1f1b"/>
+
+      <!-- BOCA: Entreabierta en un rictus silencioso y espeluznante -->
+      <path d="M 353,605 Q 362,602 371,605 Q 362,618 353,605 Z" fill="#050e0c"/> <!-- Hueco interior de la boca -->
+      <!-- Dientes superiores apenas discernibles en la penumbra -->
+      <path d="M 356,605 Q 362,604 368,605 L 368,607 Q 362,606 356,607 Z" fill="#b9d6cd" opacity="0.85"/>
+      <!-- Labios finos, pálidos y secos -->
+      <path d="M 352,604 Q 362,601 372,604" stroke="#486960" stroke-width="1.3" fill="none"/>
+      <path d="M 354,613 Q 362,616 370,613" stroke="#2d4a42" stroke-width="1.5" fill="none"/>
+      <!-- Pequeño hilillo oscuro escurriendo desde la comisura -->
+      <path d="M 370,608 Q 372,618 371,625" stroke="#2a0509" stroke-width="1.2" fill="none"/>
+
+      <!-- CABELLO LARGO NEGRO EMPAPADO, CON MECHAS INDIVIDUALES REALISTAS -->
+      <!-- Masa de pelo posterior -->
+      <path d="M 344,555 C 330,520 395,520 382,555 C 395,600 405,680 400,750 C 375,745 370,650 365,650 C 355,650 350,745 325,750 C 320,680 330,600 344,555 Z" fill="#030809"/>
+      
+      <!-- Mechones frontales cayendo sobre la frente y enmarcando los ojos -->
+      <path d="M 346,540 Q 340,580 345,640" stroke="#040b0d" stroke-width="3" fill="none"/>
+      <path d="M 350,535 Q 346,560 348,590" stroke="#0a1a1c" stroke-width="2.2" fill="none"/>
+      <!-- Mechón que cruza el ojo izquierdo de forma inquietante -->
+      <path d="M 354,535 Q 350,560 349,615 Q 347,650 342,695" stroke="#04090b" stroke-width="2.5" fill="none"/>
+      <!-- Mechón central frente -->
+      <path d="M 363,534 Q 365,550 363,565" stroke="#091719" stroke-width="1.8" fill="none"/>
+      <!-- Mechones lado derecho cayendo sobre hombro -->
+      <path d="M 374,536 Q 377,565 378,615 Q 380,660 388,710" stroke="#050d0f" stroke-width="2.8" fill="none"/>
+      <path d="M 380,542 Q 387,590 392,655 Q 395,700 402,745" stroke="#08181a" stroke-width="3.5" fill="none"/>
+      <path d="M 384,555 Q 395,620 404,690" stroke="#020607" stroke-width="2.5" fill="none"/>
+
+      <!-- Pelos sueltos finos / frizz húmedo iluminado por la luz cenital -->
+      <path d="M 352,536 Q 342,525 336,545" stroke="#529b8b" stroke-width="0.8" fill="none" opacity="0.7"/>
+      <path d="M 368,533 Q 375,520 386,535" stroke="#529b8b" stroke-width="0.8" fill="none" opacity="0.7"/>
+      <path d="M 346,550 Q 338,580 339,620" stroke="#326358" stroke-width="1" fill="none" opacity="0.6"/>
+      <path d="M 381,555 Q 388,585 387,625" stroke="#326358" stroke-width="1" fill="none" opacity="0.6"/>
+
+      <!-- Luz de recorte roja siniestra proveniente del fondo en el contorno derecho -->
+      <path d="M 382,558 Q 383,590 378,620 L 383,670" stroke="#ff2a3b" stroke-width="1.4" fill="none" opacity="0.75" filter="url(#f-bloom)"/>
+      <path d="M 406,765 L 420,840" stroke="#ff1a2a" stroke-width="1.2" fill="none" opacity="0.5"/>
+    </g>
+  </g>
+
+  <!-- ================= CAPA 4: ELEMENTOS DE PRIMER PLANO & DETALLES DEL ENTORNO ================= -->
+  <!-- Esquinas y marcos frontales de las paredes (Efecto túnel cinematográfico) -->
+  <polygon points="0,0 70,0 0,1280" fill="#010405"/>
+  <polygon points="720,0 650,0 720,1280" fill="#010405"/>
+
+  <!-- Un objeto reconocible abandonado en primer plano: Teléfono de pared antiguo descolgado -->
+  <g id="telefono-primer-plano" transform="translate(68, 680)">
+    <!-- Caja del teléfono de baquelita en la pared izquierda -->
+    <rect x="-35" y="0" width="30" height="55" rx="3" fill="#0a1618" stroke="#1b3734" stroke-width="1.5"/>
+    <circle cx="-20" cy="20" r="9" fill="#04090a" stroke="#254e48" stroke-width="1"/> <!-- Disco de marcar -->
+    <circle cx="-20" cy="20" r="3" fill="#4ea593"/>
+    <!-- Horquilla vacía -->
+    <path d="M -32,2 L -26,8 L -26,14" stroke="#4ea593" stroke-width="2" fill="none"/>
+    <!-- Cable helicoidal / en espiral colgando hacia el suelo -->
+    <path d="M -26,45 
+             Q -32,65 -24,80 
+             Q -15,95 -28,115 
+             Q -38,135 -24,155 
+             Q -10,175 -27,200 
+             Q -38,225 -22,250
+             L -20,290" 
+          stroke="#071314" stroke-width="3.5" fill="none"/>
+    <!-- Auricular colgando al final del cable balanceándose -->
+    <g transform="translate(-25, 290) rotate(18)">
+      <rect x="-6" y="0" width="12" height="34" rx="4" fill="#071214" stroke="#1d413b" stroke-width="1.2"/>
+      <ellipse cx="0" cy="0" rx="9" ry="5" fill="#050c0d" stroke="#1d413b" stroke-width="1"/>
+      <ellipse cx="0" cy="34" rx="9" ry="5" fill="#050c0d" stroke="#1d413b" stroke-width="1"/>
+      <!-- Reflejo húmedo en el auricular -->
+      <line x1="-3" y1="6" x2="-3" y2="28" stroke="#7ef0d5" stroke-width="1" opacity="0.6"/>
+    </g>
+  </g>
+
+  <!-- Papel de pared desgarrado colgando en la pared izquierda -->
+  <path d="M 68,420 Q 85,460 70,510 L 68,490 Z" fill="#0c1d1e" stroke="#163833" stroke-width="1"/>
+  <path d="M 68,440 Q 95,475 75,520" stroke="#04090a" stroke-width="1.5" fill="none"/>
+
+  <!-- ================= CAPA 5: NIEBLA VOLUMÉTRICA A RAS DE SUELO Y POLVO ================= -->
+  <!-- Capas de niebla fría baja sobre la alfombra -->
+  <g id="niebla-piso">
+    <path d="M 0,1280 L 0,1100 Q 180,1040 360,1120 Q 540,1060 720,1110 L 720,1280 Z" fill="url(#g-fog-ground)"/>
+    <path d="M 60,1200 Q 240,1130 420,1180 Q 600,1110 720,1160 L 720,1280 L 60,1280 Z" fill="#1b453e" opacity="0.25" filter="url(#f-fog)"/>
+    <ellipse cx="360" cy="1080" rx="220" ry="40" fill="#2d675b" opacity="0.2" filter="url(#f-bloom)"/>
+    <ellipse cx="370" cy="990" rx="140" ry="25" fill="#13362f" opacity="0.3" filter="url(#f-bloom)"/>
+  </g>
+
+  <!-- Partículas de polvo en suspensión iluminadas en el haz (Motes) -->
+  <g id="motas-polvo" fill="#ffffff" opacity="0.6">
+    <circle cx="340" cy="320" r="1.5" filter="url(#f-softglow)"/>
+    <circle cx="380" cy="280" r="1" opacity="0.4"/>
+    <circle cx="320" cy="410" r="1.8" filter="url(#f-softglow)"/>
+    <circle cx="395" cy="390" r="1.2"/>
+    <circle cx="350" cy="460" r="1" opacity="0.5"/>
+    <circle cx="410" cy="480" r="1.5" filter="url(#f-softglow)"/>
+    <circle cx="330" cy="620" r="1.3"/>
+    <circle cx="430" cy="670" r="1.6" filter="url(#f-softglow)"/>
+    <circle cx="310" cy="740" r="1.2"/>
+    <circle cx="375" cy="790" r="1.4"/>
+    <circle cx="415" cy="840" r="1.8" filter="url(#f-softglow)"/>
+    <circle cx="335" cy="890" r="1.2"/>
+    <circle cx="390" cy="930" r="1.5"/>
+    <!-- Mota flotando siniestramente cerca de su rostro -->
+    <circle cx="378" cy="565" r="1.2" fill="#d4fff6" filter="url(#f-bloom)"/>
+  </g>
+
+  <!-- Viñeta Periférica Oscura Cinematográfica (Enfoque en el centro) -->
+  <radialGradient id="g-vignette" cx="50%" cy="52%" r="62%">
+    <stop offset="50%" stop-color="#000000" stop-opacity="0"/>
+    <stop offset="80%" stop-color="#010406" stop-opacity="0.65"/>
+    <stop offset="100%" stop-color="#000203" stop-opacity="0.96"/>
+  </radialGradient>
+  <rect x="0" y="0" width="720" height="1280" fill="url(#g-vignette)" pointer-events="none"/>
+
+  <!-- Filtro de grano / textura analógica fílmica final -->
+  <rect x="0" y="0" width="720" height="1280" fill="transparent" filter="url(#f-grain)" pointer-events="none"/>
+</svg>

@@ -1,0 +1,460 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="100%" height="100%">
+  <defs>
+    <!-- Filtros de Iluminación y Niebla -->
+    <filter id="hazeBlur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="12" />
+    </filter>
+    <filter id="glowFlicker" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="25" />
+    </filter>
+    <filter id="slightBlur" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="3" />
+    </filter>
+    <filter id="deepShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="15" stdDeviation="12" flood-color="#010606" flood-opacity="0.9" />
+    </filter>
+
+    <!-- Gradientes de Entorno y Atmósfera -->
+    <linearGradient id="hallwayFloor" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#0a1a16" />
+      <stop offset="50%" stop-color="#0e231e" />
+      <stop offset="100%" stop-color="#030807" />
+    </linearGradient>
+
+    <linearGradient id="corridorWallL" x1="100%" y1="50%" x2="0%" y2="50%">
+      <stop offset="0%" stop-color="#081512" />
+      <stop offset="60%" stop-color="#0d211d" />
+      <stop offset="100%" stop-color="#030908" />
+    </linearGradient>
+
+    <linearGradient id="corridorWallR" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#081512" />
+      <stop offset="60%" stop-color="#0d211d" />
+      <stop offset="100%" stop-color="#030908" />
+    </linearGradient>
+
+    <radialGradient id="greenLightBeam" cx="50%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#4ef2bb" stop-opacity="0.75" />
+      <stop offset="25%" stop-color="#239471" stop-opacity="0.5" />
+      <stop offset="60%" stop-color="#0b382c" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#020d0a" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="lightVolumetric" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#7bfad1" stop-opacity="0.3" />
+      <stop offset="40%" stop-color="#2ca882" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#072b21" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Puertas de Acero Inoxidable Sucio / Desgastado -->
+    <linearGradient id="steelDoorLeft" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0a0f12" />
+      <stop offset="35%" stop-color="#161f24" />
+      <stop offset="70%" stop-color="#222f37" />
+      <stop offset="92%" stop-color="#131b20" />
+      <stop offset="97%" stop-color="#34464e" />
+      <stop offset="100%" stop-color="#0b1013" />
+    </linearGradient>
+
+    <linearGradient id="steelDoorRight" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0b1013" />
+      <stop offset="3%" stop-color="#34464e" />
+      <stop offset="8%" stop-color="#131b20" />
+      <stop offset="30%" stop-color="#222f37" />
+      <stop offset="65%" stop-color="#161f24" />
+      <stop offset="100%" stop-color="#0a0f12" />
+    </linearGradient>
+
+    <linearGradient id="edgeGleamL" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0e171b" />
+      <stop offset="70%" stop-color="#2e4249" />
+      <stop offset="100%" stop-color="#78ab9f" />
+    </linearGradient>
+
+    <linearGradient id="edgeGleamR" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#78ab9f" />
+      <stop offset="30%" stop-color="#2e4249" />
+      <stop offset="100%" stop-color="#0e171b" />
+    </linearGradient>
+
+    <!-- Detalles Anatómicos y Monstruo -->
+    <radialGradient id="skinBase" cx="45%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#b8cbbf" />
+      <stop offset="45%" stop-color="#7a9689" />
+      <stop offset="75%" stop-color="#3d5249" />
+      <stop offset="100%" stop-color="#131e1a" />
+    </radialGradient>
+
+    <linearGradient id="rimLightingSkin" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#a8ffdf" />
+      <stop offset="30%" stop-color="#46a888" stop-opacity="0.8" />
+      <stop offset="70%" stop-color="#143b2f" stop-opacity="0.1" />
+      <stop offset="100%" stop-color="#081713" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Acentos Rojos -->
+    <radialGradient id="redAlarmGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff1a24" />
+      <stop offset="35%" stop-color="#b80911" stop-opacity="0.8" />
+      <stop offset="70%" stop-color="#540005" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="bloodDrip" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#4a0004" />
+      <stop offset="40%" stop-color="#80040a" />
+      <stop offset="85%" stop-color="#380104" />
+      <stop offset="100%" stop-color="#150002" />
+    </linearGradient>
+  </defs>
+
+  <!-- ==================== FONDO: EL PASILLO DISTANTE (CAPA 1) ==================== -->
+  <rect id="bgVoid" x="0" y="0" width="720" height="1280" fill="#020706" />
+
+  <!-- Pared de Fondo del Pasillo -->
+  <path id="backWallFar" d="M300 360 L420 360 L420 620 L300 620 Z" fill="#071512" />
+
+  <!-- Techo en Perspectiva -->
+  <path id="corridorCeiling" d="M300 360 L420 360 L460 200 L260 200 Z" fill="#040c0a" />
+
+  <!-- Paredes Laterales del Pasillo Lejano -->
+  <path id="corridorWallLeft" d="M260 200 L300 360 L300 750 L260 880 Z" fill="url(#corridorWallL)" />
+  <path id="corridorWallRight" d="M460 200 L420 360 L420 750 L460 880 Z" fill="url(#corridorWallR)" />
+
+  <!-- Suelo de Baldosas en Perspectiva -->
+  <path id="corridorFloor" d="M260 880 L300 750 L420 750 L460 880 Z" fill="url(#hallwayFloor)" />
+
+  <!-- Juntas de Baldosas del Pasillo (Profundidad) -->
+  <g id="floorTilesLines" stroke="#16382f" stroke-width="1.2" opacity="0.65">
+    <!-- Líneas de Fuga Longitudinales -->
+    <line x1="360" y1="750" x2="360" y2="880" />
+    <line x1="335" y1="750" x2="310" y2="880" />
+    <line x1="385" y1="750" x2="410" y2="880" />
+    <line x1="318" y1="750" x2="280" y2="880" />
+    <line x1="402" y1="750" x2="440" y2="880" />
+    <!-- Líneas Transversales -->
+    <line x1="295" y1="765" x2="425" y2="765" />
+    <line x1="288" y1="785" x2="432" y2="785" />
+    <line x1="278" y1="812" x2="442" y2="812" />
+    <line x1="267" y1="847" x2="453" y2="847" />
+  </g>
+
+  <!-- Lámpara Fluorescente Parpadeante en el Pasillo -->
+  <g id="ceilingFixtureFar" filter="url(#glowFlicker)">
+    <rect x="342" y="375" width="36" height="4" rx="2" fill="#d2fff0" />
+    <ellipse cx="360" cy="385" rx="55" ry="18" fill="url(#greenLightBeam)" />
+  </g>
+
+  <!-- Puertas de Habitaciones en el Pasillo Oscuro -->
+  <path d="M285 460 L285 640 L297 625 L297 475 Z" fill="#020907" stroke="#0a1a15" stroke-width="0.8" />
+  <path d="M435 460 L435 640 L423 625 L423 475 Z" fill="#020907" stroke="#0a1a15" stroke-width="0.8" />
+
+  <!-- Cartel Tenue de Salida (Rojo de Emergencia al fondo) -->
+  <rect x="350" y="420" width="20" height="7" rx="1" fill="#400204" />
+  <rect x="352" y="422" width="16" height="3" fill="#ff1f2d" filter="url(#slightBlur)" opacity="0.8" />
+
+  <!-- Niebla y Resplandor del Pasillo Lejano -->
+  <ellipse cx="360" cy="620" rx="90" ry="180" fill="url(#greenLightBeam)" opacity="0.6" />
+  <ellipse cx="360" cy="740" rx="75" ry="30" fill="#1cf2a8" opacity="0.15" filter="url(#hazeBlur)" />
+
+
+  <!-- ==================== PLANO MEDIO: LA CRIATURA EN EL UMBRAL (CAPA 2) ==================== -->
+
+  <!-- Haz de Luz Volumétrico que emerge de la apertura -->
+  <polygon id="fogShaft" points="330,375 390,375 520,1280 200,1280" fill="url(#lightVolumetric)" style="mix-blend-mode: screen;" />
+
+  <!-- Sombra Silueta Inferior del Personaje -->
+  <ellipse cx="358" cy="915" rx="65" ry="16" fill="#000000" opacity="0.85" filter="url(#slightBlur)" />
+
+  <!-- CUERPO DE LA CRIATURA / ENTIDAD -->
+  <g id="humanoidEntity" filter="url(#deepShadow)">
+    
+    <!-- Torso y Bata Médica Andrajosa -->
+    <path id="torsoBase" d="M322 620 C330 600 385 600 398 620 C408 670 412 750 418 890 C395 905 325 905 302 890 C308 760 314 670 322 620 Z" fill="#101916" />
+    <!-- Textura y Luces de Pliegues de Ropa Manchada -->
+    <path d="M338 625 C345 690 332 770 320 880 C335 885 355 885 365 870 C360 780 368 690 365 625 Z" fill="#162420" opacity="0.7" />
+    <path d="M375 630 C382 700 392 780 405 875 C395 880 375 882 365 870 C372 790 372 700 375 630 Z" fill="#0c1412" />
+    <!-- Manchas de Fluido Seco / Sangre en la Ropa -->
+    <path d="M342 670 Q350 710 346 760 Q355 770 350 785 Q342 750 340 700 Z" fill="#240507" opacity="0.85" />
+    <path d="M378 720 Q382 770 380 810 Q375 800 374 760 Z" fill="#1f0305" opacity="0.9" />
+
+    <!-- Clavículas y Cuello Emaciado -->
+    <path id="neck" d="M346 545 C345 570 343 590 336 615 C350 622 370 622 384 615 C377 590 375 570 374 545 Z" fill="#32453c" />
+    <!-- Músculos del Cuello (Esternocleidomastoideo Ténso) -->
+    <path d="M349 555 C351 580 357 605 360 618" stroke="#172620" stroke-width="2.5" fill="none" />
+    <path d="M371 555 C369 580 363 605 360 618" stroke="#5a7a6c" stroke-width="1.8" fill="none" opacity="0.8" />
+    <path d="M346 614 C355 617 365 617 374 614" stroke="#13211b" stroke-width="3" fill="none" />
+
+    <!-- Hombro Izquierdo y Brazo Extendido hacia la Puerta -->
+    <!-- Brazo izquierdo extendiéndose hacia el marco izquierdo -->
+    <path id="armLeft" d="M325 618 C305 630 280 660 258 705 C252 715 245 725 240 735 C244 740 252 740 258 730 C274 690 300 660 330 638 Z" fill="#283a32" />
+    <!-- Brazo Derecho extendiéndose hacia el marco derecho -->
+    <path id="armRight" d="M395 618 C415 630 435 665 458 710 C465 722 472 735 480 748 C476 752 468 750 462 740 C442 698 420 665 390 638 Z" fill="#1c2b24" />
+
+    <!-- CABEZA ANATÓMICA Y ATERRADORA -->
+    <!-- Cabeza Ligeramente Inclinada de Forma Desnaturalizada -->
+    <g id="headGroup" transform="rotate(-6 360 515)">
+      <!-- Base Cráneo y Mandíbula Afilada -->
+      <path id="skullBase" d="M334 490 C330 440 350 415 372 418 C394 420 408 445 404 495 C401 525 390 558 375 566 C358 574 340 550 334 490 Z" fill="url(#skinBase)" />
+
+      <!-- Sombra de Cuencas Oculares Hundidas -->
+      <path d="M343 472 C342 460 358 460 360 474 C359 486 344 486 343 472 Z" fill="#0c1613" />
+      <path d="M378 474 C378 462 394 463 393 476 C391 488 377 487 378 474 Z" fill="#09120f" />
+
+      <!-- Ojos Hiperrealistas Enfermos -->
+      <!-- Globo Ocular Izquierdo -->
+      <ellipse cx="352" cy="473" rx="6" ry="4.5" fill="#c3ded3" />
+      <ellipse cx="353" cy="473" rx="3" ry="3" fill="#3f6154" />
+      <circle cx="353.5" cy="473" r="1.5" fill="#020806" />
+      <!-- Punto Reflejo e Infección Ojo Izquierdo -->
+      <circle cx="354.5" cy="472" r="0.7" fill="#ffffff" />
+      <path d="M347 472 Q351 474 353 473" stroke="#800c12" stroke-width="0.5" fill="none" opacity="0.7" />
+
+      <!-- Globo Ocular Derecho (En Sombra Parcial, Pupila Dilatada Fija) -->
+      <ellipse cx="385" cy="475" rx="5.5" ry="4.5" fill="#7d9c90" />
+      <ellipse cx="384.5" cy="475" rx="2.8" ry="2.8" fill="#1b2e27" />
+      <circle cx="384.5" cy="475" r="1.6" fill="#000000" />
+      <circle cx="385.5" cy="474" r="0.6" fill="#baffea" opacity="0.8" />
+      <!-- Vena Roja Ojo Derecho -->
+      <path d="M388 476 Q386 475 385 477" stroke="#690308" stroke-width="0.5" fill="none" />
+
+      <!-- Nariz Estrecha, Tabique Marcado y Fosas Nasales -->
+      <path d="M367 465 L364 505 L369 512 L373 505 L370 465 Z" fill="#587367" opacity="0.6" />
+      <path d="M364 505 C364 513 374 513 374 505 C372 516 365 516 364 505 Z" fill="#1c2b25" />
+      <!-- Fosas Nasales -->
+      <ellipse cx="366" cy="511" rx="1.5" ry="1" fill="#070d0a" />
+      <ellipse cx="371" cy="511" rx="1.5" ry="1" fill="#070d0a" />
+
+      <!-- Pómulos Salientes y Sombras de Desnutrición -->
+      <path d="M336 495 C345 502 355 510 356 525" stroke="#1e2d26" stroke-width="2" fill="none" />
+      <path d="M398 498 C390 505 382 512 380 528" stroke="#16221c" stroke-width="2" fill="none" />
+
+      <!-- Boca Entreabierta con Dientes Irregulares -->
+      <path d="M354 532 C362 529 375 530 384 534 C386 544 380 551 370 551 C358 551 353 542 354 532 Z" fill="#060c0a" />
+      <!-- Labios Secos Agrietados -->
+      <path d="M353 532 C363 528 375 529 385 534" stroke="#483335" stroke-width="1.5" fill="none" />
+      <path d="M355 545 C365 552 376 550 382 543" stroke="#362224" stroke-width="1.2" fill="none" />
+      <!-- Dientes Superiores Visibles -->
+      <path d="M360 534 L361 538 L363 534 L365 539 L368 534 L371 539 L374 535 L377 538 L379 535" stroke="#e0e8dc" stroke-width="1.1" fill="none" />
+      <!-- Saliva / Secreción Oscura -->
+      <line x1="371" y1="539" x2="370" y2="547" stroke="#1b3d32" stroke-width="0.8" opacity="0.8" />
+
+      <!-- Iluminación Lateral Verdosa en el Rostro (Rim Light) -->
+      <path d="M336 440 C333 465 334 505 345 545 C355 560 366 567 372 567 C360 562 346 545 340 520 C335 480 338 450 340 435 Z" fill="url(#rimLightingSkin)" />
+
+      <!-- Pelo Sucio, Largo y Enmarañado Cayendo en Mechones -->
+      <g id="hairStrands" fill="none" stroke="#060b09" stroke-linecap="round">
+        <path d="M345 425 C330 445 320 480 318 530 C317 560 324 600 326 630" stroke-width="3.5" />
+        <path d="M355 418 C338 440 330 480 328 540 C326 575 332 620 330 650" stroke-width="2.5" />
+        <path d="M375 418 C390 435 405 470 410 520 C414 565 412 610 416 645" stroke-width="3" />
+        <path d="M388 426 C402 445 416 480 422 535 C426 580 425 620 428 655" stroke-width="2.5" />
+        <!-- Mechones Delgados sobre la Cara -->
+        <path d="M350 425 C345 450 344 485 347 515" stroke-width="1.2" stroke="#0a1310" />
+        <path d="M362 420 C358 450 357 480 354 505" stroke-width="1.4" stroke="#0a1310" />
+        <path d="M372 420 C374 445 376 475 372 498" stroke-width="1.1" stroke="#0a1310" />
+        <!-- Brillo Verde en Pelo Húmedo -->
+        <path d="M332 445 C326 480 324 520 323 560" stroke="url(#rimLightingSkin)" stroke-width="1.2" opacity="0.7" />
+      </g>
+    </g>
+
+    <!-- MANOS DETALLADAS AFERRADAS A LAS PUERTAS METÁLICAS -->
+    
+    <!-- MANO IZQUIERDA: Dedos huesudos curvados alrededor del borde de la puerta izquierda -->
+    <!-- Borde de puerta izquierda está en X=275 -->
+    <g id="leftHandClawing">
+      <!-- Antebrazo/Muñeca que se conecta -->
+      <path d="M258 705 C255 714 262 725 272 724 L274 712 Z" fill="#465e53" />
+      
+      <!-- Nudillos y Palma Asomando sobre el borde -->
+      <!-- Dedo Índice -->
+      <path d="M276 685 C271 684 260 686 261 694 C262 700 270 700 276 698 Z" fill="#698577" stroke="#182b23" stroke-width="1.2" />
+      <!-- Uña Dedo Índice (Larga, Quebradiza, Sucia) -->
+      <path d="M260 691 C259 694 261 697 263 697 C262 694 261 692 260 691 Z" fill="#140203" />
+
+      <!-- Dedo Corazón (El más largo, sobresale más hacia la puerta interior) -->
+      <path d="M276 701 C268 700 254 702 256 712 C257 719 268 718 276 715 Z" fill="#7d9d8d" stroke="#182b23" stroke-width="1.2" />
+      <!-- Uña Corazón -->
+      <path d="M254 708 C253 712 256 715 258 715 C256 711 255 709 254 708 Z" fill="#140203" />
+      <!-- Resplandor verde en nudillo corazón -->
+      <ellipse cx="266" cy="707" rx="3" ry="2" fill="#abffd8" opacity="0.6" />
+
+      <!-- Dedo Anular -->
+      <path d="M276 718 C270 718 258 720 260 729 C261 735 271 734 276 731 Z" fill="#648072" stroke="#182b23" stroke-width="1.2" />
+      <!-- Uña Anular -->
+      <path d="M258 726 C257 729 260 732 262 732 C260 729 259 727 258 726 Z" fill="#290508" />
+
+      <!-- Dedo Meñique (Curvado apretadamente contra el acero) -->
+      <path d="M276 734 C272 734 264 737 265 744 C266 749 273 748 276 746 Z" fill="#4f695d" stroke="#182b23" stroke-width="1.2" />
+      <!-- Uña Meñique -->
+      <path d="M264 742 C263 745 266 747 267 746 Z" fill="#120304" />
+
+      <!-- Tendones Tensos del Dorso de la Mano -->
+      <line x1="275" y1="693" x2="284" y2="702" stroke="#8cb8a3" stroke-width="1.5" opacity="0.7" />
+      <line x1="275" y1="710" x2="285" y2="714" stroke="#8cb8a3" stroke-width="1.5" opacity="0.7" />
+    </g>
+
+    <!-- MANO DERECHA: Dedos largos que se deslizan por el borde derecho (X=445) -->
+    <g id="rightHandClawing">
+      <!-- Muñeca en la penumbra -->
+      <path d="M462 730 C455 738 450 748 444 756 L447 764 C456 754 463 742 468 734 Z" fill="#2d4237" />
+
+      <!-- Dedo Índice Derecho -->
+      <path d="M444 742 C450 740 460 742 459 750 C457 756 448 756 444 753 Z" fill="#4d695c" stroke="#0e1d17" stroke-width="1.2" />
+      <!-- Uña Índice Derecho -->
+      <path d="M460 747 C462 750 459 753 457 753 Z" fill="#210305" />
+
+      <!-- Dedo Corazón Derecho -->
+      <path d="M444 756 C452 755 466 757 464 766 C462 773 451 772 444 768 Z" fill="#587869" stroke="#0e1d17" stroke-width="1.2" />
+      <path d="M465 762 C467 766 464 769 462 769 Z" fill="#1b0305" />
+
+      <!-- Dedo Anular Derecho -->
+      <path d="M444 771 C451 771 462 773 460 781 C458 787 449 786 444 783 Z" fill="#3d564a" stroke="#0e1d17" stroke-width="1.2" />
+      <path d="M461 778 C463 781 460 784 458 784 Z" fill="#160204" />
+
+      <!-- Dedo Meñique Derecho -->
+      <path d="M444 786 C449 786 456 789 455 795 C453 800 447 799 444 797 Z" fill="#2e4238" stroke="#0e1d17" stroke-width="1.2" />
+    </g>
+
+  </g>
+
+
+  <!-- ==================== PRIMER PLANO: CABINA DEL ASCENSOR Y PUERTAS (CAPA 3) ==================== -->
+
+  <!-- Rieles Inferiores del Suelo del Ascensor (Umbral Mecánico) -->
+  <g id="elevatorThreshold" fill="#0c1214" stroke="#040607">
+    <!-- Foso y ranuras de deslizamiento de puertas -->
+    <rect x="0" y="990" width="720" height="40" fill="#080d0f" />
+    <!-- Ranura Central Profunda -->
+    <rect x="0" y="1005" width="720" height="7" fill="#020304" />
+    <line x1="0" y1="1005" x2="720" y2="1005" stroke="#1d2a30" stroke-width="1.5" />
+    <line x1="0" y1="1012" x2="720" y2="1012" stroke="#334752" stroke-width="1" />
+    <!-- Guías de Metal Brillante Desgastado por Fricción -->
+    <line x1="0" y1="1022" x2="720" y2="1022" stroke="#182328" stroke-width="2.5" />
+    <line x1="0" y1="995" x2="720" y2="995" stroke="#25353d" stroke-width="1.5" />
+  </g>
+
+  <!-- PUERTA IZQUIERDA DEL ASCENSOR (Pesada, Acero Cepillado, Parcialmente Abierta) -->
+  <g id="doorLeftGroup">
+    <!-- Panel Principal de la Puerta -->
+    <rect x="-10" y="120" width="285" height="880" fill="url(#steelDoorLeft)" />
+    
+    <!-- Rayones y Textura de Desgaste Mecánico (Izquierda) -->
+    <path d="M40 200 L45 800 M95 150 L90 950 M160 300 L158 880 M210 220 L212 920 M245 140 L244 980" stroke="#2c3b42" stroke-width="1" opacity="0.4" />
+    <path d="M120 400 L118 700 M180 500 L179 850 M70 600 L72 900" stroke="#080e11" stroke-width="1.5" opacity="0.6" />
+
+    <!-- Arañazos Violentos Recientes a la Altura del Pecho -->
+    <path d="M220 540 C240 560 260 575 272 580" stroke="#48616b" stroke-width="1.5" fill="none" opacity="0.7" />
+    <path d="M218 552 C238 572 258 587 273 591" stroke="#3b4f57" stroke-width="1.8" fill="none" opacity="0.6" />
+    <path d="M225 565 C242 582 263 596 274 602" stroke="#5a7985" stroke-width="1.2" fill="none" opacity="0.8" />
+
+    <!-- Borde Biselado Vertical Metálico con Rebote Verde de la Luz Exterior -->
+    <rect x="270" y="120" width="5" height="880" fill="url(#edgeGleamL)" />
+    <!-- Banda de Goma de Sellado de la Puerta Izquierda -->
+    <rect x="274" y="120" width="4" height="880" fill="#04080a" />
+
+    <!-- Chorretones de Sangre Vieja en la Puerta Izquierda -->
+    <path d="M185 310 Q188 380 186 450 Q184 490 187 560 Q189 570 187 590 Q185 570 184 520 Q186 430 183 310 Z" fill="url(#bloodDrip)" opacity="0.8" />
+    <path d="M186 588 Q187 605 186 618" stroke="#380104" stroke-width="2.5" stroke-linecap="round" fill="none" />
+    <circle cx="186" cy="624" r="2" fill="#5e0307" />
+    <circle cx="187" cy="638" r="1.5" fill="#3d0104" />
+  </g>
+
+  <!-- PUERTA DERECHA DEL ASCENSOR -->
+  <g id="doorRightGroup">
+    <!-- Panel Principal de la Puerta -->
+    <rect x="445" y="120" width="285" height="880" fill="url(#steelDoorRight)" />
+
+    <!-- Banda de Goma de Sellado de la Puerta Derecha -->
+    <rect x="442" y="120" width="4" height="880" fill="#04080a" />
+    <!-- Borde Biselado Vertical Metálico Derecha -->
+    <rect x="445" y="120" width="5" height="880" fill="url(#edgeGleamR)" />
+
+    <!-- Rayones Verticales y Desgaste (Derecha) -->
+    <path d="M480 180 L478 940 M525 130 L527 890 M590 260 L588 950 M640 150 L642 970 M680 320 L678 880" stroke="#2c3b42" stroke-width="1" opacity="0.4" />
+    <path d="M505 450 L507 750 M560 300 L558 680 M615 520 L617 840" stroke="#080e11" stroke-width="1.5" opacity="0.6" />
+
+    <!-- Manotazo Ensangrentado Arrastrado hacia Abajo (Derecha) -->
+    <g id="bloodyHandprintRight" opacity="0.75">
+      <!-- Palma Resbalada -->
+      <path d="M472 580 C482 575 496 580 498 598 C495 640 488 710 485 760 C478 760 472 710 470 650 Z" fill="url(#bloodDrip)" filter="url(#slightBlur)" />
+      <!-- Dedos de la Mancha Resbalando -->
+      <path d="M474 575 Q472 530 470 495" stroke="#420205" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.7" />
+      <path d="M481 570 Q482 515 481 480" stroke="#5e050a" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.8" />
+      <path d="M489 572 Q493 520 493 488" stroke="#4d0307" stroke-width="5.5" stroke-linecap="round" fill="none" opacity="0.75" />
+      <path d="M497 580 Q504 535 506 508" stroke="#360103" stroke-width="4.5" stroke-linecap="round" fill="none" opacity="0.7" />
+      <!-- Gotas Finales que Cayeron -->
+      <path d="M485 760 L484 815" stroke="#4a0206" stroke-width="2" stroke-linecap="round" fill="none" />
+      <circle cx="484" cy="823" r="2.2" fill="#380104" />
+      <circle cx="484" cy="840" r="1.5" fill="#240002" />
+    </g>
+  </g>
+
+  <!-- MARCO SUPERIOR DEL ASCENSOR (DINTEL) E INDICADOR DE PISO -->
+  <g id="elevatorHeaderFrame">
+    <!-- Viga Superior Oscura -->
+    <rect x="0" y="0" width="720" height="135" fill="#080c0e" />
+    <!-- Placa de Acero del Dintel -->
+    <rect x="0" y="115" width="720" height="15" fill="#141c20" stroke="#040607" stroke-width="1.5" />
+    <line x1="0" y1="130" x2="720" y2="130" stroke="#25353d" stroke-width="1" />
+
+    <!-- CAJA DEL INDICADOR DIGITAL DE PISO (Acento Rojo de Terror) -->
+    <rect x="305" y="30" width="110" height="55" rx="5" fill="#040505" stroke="#1d2629" stroke-width="2" />
+    <!-- Pantalla de Vidrio Ahumado -->
+    <rect x="312" y="37" width="96" height="41" rx="3" fill="#120203" />
+
+    <!-- Resplandor Rojo Sinestro del Display Digital -->
+    <!-- Flecha hacia Abajo (Descendiendo a las profundidades) -->
+    <g filter="url(#glowFlicker)">
+      <!-- Símbolo Flecha Abajo -->
+      <path d="M332 50 L342 50 L342 63 L348 63 L337 73 L326 63 L332 63 Z" fill="#ff1e27" />
+      <!-- Glifo "B" (Sótano / Basement) -->
+      <path d="M358 45 L372 45 C377 45 380 47 380 51 C380 53 378 55 375 56 C379 57 381 60 381 64 C381 69 377 71 371 71 L358 71 Z M364 50 L364 55 L370 55 C372 55 374 54 374 52.5 C374 51 372 50 370 50 Z M364 60 L364 66 L371 66 C373 66 375 65 375 63 C375 61 373 60 371 60 Z" fill="#ff1e27" />
+      <!-- Número "4" (Subsuelo Maldito B4) -->
+      <path d="M394 62 L402 62 L402 45 L407 45 L407 62 L411 62 L411 66 L407 66 L407 71 L402 71 L402 66 L394 66 Z M402 57 L402 51 L397 57 Z" fill="#ff1e27" />
+    </g>
+
+    <!-- Resplandor y Niebla Roja Emitida por el Indicador de Piso -->
+    <circle cx="360" cy="55" r="70" fill="url(#redAlarmGlow)" />
+  </g>
+
+  <!-- SUELO EN PRIMER PLANO (Interior Inmediato de la Cabina) -->
+  <g id="elevatorInteriorFloor">
+    <path d="M0 1030 L720 1030 L720 1280 L0 1280 Z" fill="#05080a" />
+    
+    <!-- Reflexión Verde Enfermo en el Suelo Metálico Pulido del Ascensor -->
+    <ellipse cx="360" cy="1130" rx="130" ry="80" fill="url(#greenLightBeam)" opacity="0.3" filter="url(#hazeBlur)" />
+
+    <!-- Placa de Piso Estriada y Sucia -->
+    <path d="M0 1080 L720 1080 M0 1140 L720 1140 M0 1210 L720 1210" stroke="#0a1215" stroke-width="2" />
+    
+    <!-- Charco Oscuro y Reflejante en el Suelo del Ascensor -->
+    <!-- Sangre o Líquido Extraño que Gotea hacia el Interior -->
+    <ellipse cx="340" cy="1160" rx="45" ry="18" fill="#100102" />
+    <path d="M310 1158 C325 1150 360 1152 375 1162 C385 1170 360 1176 335 1172 C315 1170 300 1164 310 1158 Z" fill="#300306" opacity="0.8" />
+    <!-- Reflejo Verde en el Líquido del Suelo -->
+    <ellipse cx="345" cy="1162" rx="18" ry="4" fill="#2ef7b2" opacity="0.25" filter="url(#slightBlur)" />
+  </g>
+
+  <!-- NIEBLA Y POLVO AMBIENTAL FLOTANTE (Atmósfera Cinematográfica) -->
+  <g id="atmosphericFog" filter="url(#hazeBlur)" opacity="0.45" style="mix-blend-mode: screen;">
+    <ellipse cx="360" cy="850" rx="140" ry="60" fill="#16614b" />
+    <ellipse cx="300" cy="980" rx="180" ry="45" fill="#0d3d2f" />
+    <ellipse cx="420" cy="720" rx="80" ry="120" fill="#207a5f" />
+  </g>
+
+  <!-- VIÑETEADO CINEMATOGRÁFICO DE BORDES (Intensifica la claustrofobia y el foco central) -->
+  <radialGradient id="vignetteDark" cx="50%" cy="50%" r="50%">
+    <stop offset="60%" stop-color="#000000" stop-opacity="0" />
+    <stop offset="85%" stop-color="#010404" stop-opacity="0.6" />
+    <stop offset="100%" stop-color="#000000" stop-opacity="0.95" />
+  </radialGradient>
+  <rect id="vignetteOverlay" x="0" y="0" width="720" height="1280" fill="url(#vignetteDark)" pointer-events="none" />
+
+</svg>

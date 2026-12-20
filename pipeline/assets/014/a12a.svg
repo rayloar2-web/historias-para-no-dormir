@@ -1,0 +1,460 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="100%" height="100%">
+  <defs>
+    <!-- Color Gradients -->
+    <linearGradient id="bg-base" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#020408"/>
+      <stop offset="50%" stop-color="#060d18"/>
+      <stop offset="100%" stop-color="#03060a"/>
+    </linearGradient>
+
+    <linearGradient id="wall-left" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1320"/>
+      <stop offset="50%" stop-color="#070c16"/>
+      <stop offset="100%" stop-color="#030509"/>
+    </linearGradient>
+
+    <linearGradient id="wall-back" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#070d17"/>
+      <stop offset="50%" stop-color="#0d1829"/>
+      <stop offset="100%" stop-color="#050a12"/>
+    </linearGradient>
+
+    <linearGradient id="floor-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0a121d"/>
+      <stop offset="40%" stop-color="#060a12"/>
+      <stop offset="100%" stop-color="#020305"/>
+    </linearGradient>
+
+    <!-- Light Shaft (Cool Blue Moonlight/Window) -->
+    <linearGradient id="blue-beam" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35"/>
+      <stop offset="40%" stop-color="#1e40af" stop-opacity="0.18"/>
+      <stop offset="80%" stop-color="#0369a1" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#020408" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="blue-beam-core" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.6"/>
+      <stop offset="30%" stop-color="#7dd3fc" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Ominous Red Light under Door -->
+    <linearGradient id="red-bleed" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ff1111" stop-opacity="0.95"/>
+      <stop offset="15%" stop-color="#dc2626" stop-opacity="0.7"/>
+      <stop offset="50%" stop-color="#991b1b" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#450a0a" stop-opacity="0"/>
+    </linearGradient>
+
+    <radialGradient id="red-door-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ef4444" stop-opacity="0.6"/>
+      <stop offset="40%" stop-color="#991b1b" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Character Shading Gradients -->
+    <linearGradient id="skin-base" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#64748b"/>
+      <stop offset="40%" stop-color="#334155"/>
+      <stop offset="85%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+
+    <linearGradient id="skin-highlight" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.7"/>
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="skin-red-rim" x1="100%" y1="0%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#ef4444" stop-opacity="0.65"/>
+      <stop offset="60%" stop-color="#7f1d1d" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="sweater-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="35%" stop-color="#0f172a"/>
+      <stop offset="70%" stop-color="#090d16"/>
+      <stop offset="100%" stop-color="#04060a"/>
+    </linearGradient>
+
+    <linearGradient id="pants-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="50%" stop-color="#090d16"/>
+      <stop offset="100%" stop-color="#020408"/>
+    </linearGradient>
+
+    <radialGradient id="vignette" cx="50%" cy="50%" r="70%">
+      <stop offset="50%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="85%" stop-color="#020408" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.95"/>
+    </radialGradient>
+
+    <!-- Filters -->
+    <filter id="blur-fog" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+
+    <filter id="blur-soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+
+    <filter id="glow-red" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="glow-intense" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="15" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="shadow-drop">
+      <feGaussianBlur stdDeviation="5"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0   0 0 0 0 0   0 0 0 0 0  0 0 0 0.8 0"/>
+    </filter>
+  </defs>
+
+  <!-- ==================== LAYER 1: BACKGROUND & ROOM ARCHITECTURE ==================== -->
+  <g id="layer-background">
+    <!-- Base Dark Void -->
+    <rect width="720" height="1280" fill="url(#bg-base)"/>
+
+    <!-- Ceiling Perspective -->
+    <polygon points="0,0 720,0 720,180 340,210 0,160" fill="#04070d"/>
+
+    <!-- Left Wall (Angled Perspective) -->
+    <polygon points="0,0 340,210 340,840 0,1160" fill="url(#wall-left)"/>
+    
+    <!-- Left Wall Baseboard & Moldings -->
+    <polygon points="0,1160 340,840 340,855 0,1175" fill="#020407"/>
+    <polygon points="0,1145 340,830 340,833 0,1148" fill="#1e293b" opacity="0.3"/>
+
+    <!-- Back Wall -->
+    <polygon points="340,210 720,180 720,810 340,840" fill="url(#wall-back)"/>
+    <!-- Back Wall Horizontal Datum Line / Frame -->
+    <line x1="340" y1="450" x2="720" y2="400" stroke="#050a12" stroke-width="3"/>
+
+    <!-- Floor (Hardwood/Tile Perspective) -->
+    <polygon points="0,1160 340,840 720,810 720,1280 0,1280" fill="url(#floor-grad)"/>
+
+    <!-- Perspective Floor Tile Lines -->
+    <g stroke="#1e293b" stroke-width="1" opacity="0.15">
+      <!-- Perspective rays from VP (340, 840 approx) -->
+      <line x1="340" y1="840" x2="-100" y2="1280"/>
+      <line x1="340" y1="840" x2="100" y2="1280"/>
+      <line x1="340" y1="840" x2="300" y2="1280"/>
+      <line x1="340" y1="840" x2="500" y2="1280"/>
+      <line x1="340" y1="840" x2="700" y2="1280"/>
+      <line x1="340" y1="840" x2="900" y2="1280"/>
+
+      <!-- Transverse tile lines -->
+      <line x1="280" y1="865" x2="720" y2="835"/>
+      <line x1="220" y1="895" x2="720" y2="855"/>
+      <line x1="150" y1="935" x2="720" y2="880"/>
+      <line x1="70" y1="985" x2="720" y2="915"/>
+      <line x1="0" y1="1050" x2="720" y2="960"/>
+      <line x1="0" y1="1140" x2="720" y2="1020"/>
+      <line x1="0" y1="1250" x2="720" y2="1100"/>
+    </g>
+
+    <!-- Tilted Creepy Picture Frame on Back Wall -->
+    <g id="picture-frame" transform="rotate(-4 430 320)">
+      <rect x="400" y="280" width="75" height="105" fill="#020305" stroke="#0e1726" stroke-width="4"/>
+      <rect x="408" y="288" width="59" height="89" fill="#060910"/>
+      <path d="M 415,360 L 435,320 L 450,345 L 460,335 L 467,360 Z" fill="#0a101d"/>
+      <!-- Shattered Glass Line -->
+      <polyline points="408,288 435,330 467,310" stroke="#38bdf8" stroke-width="0.7" opacity="0.3" fill="none"/>
+    </g>
+
+    <!-- Old Radiator on Left Wall -->
+    <g id="radiator" opacity="0.4">
+      <path d="M 50,900 L 120,865 L 120,1000 L 50,1050 Z" fill="#040810" stroke="#0d1522" stroke-width="2"/>
+      <line x1="65" y1="892" x2="65" y2="1038" stroke="#0d1829" stroke-width="3"/>
+      <line x1="80" y1="885" x2="80" y2="1025" stroke="#0d1829" stroke-width="3"/>
+      <line x1="95" y1="877" x2="95" y2="1012" stroke="#0d1829" stroke-width="3"/>
+      <line x1="110" y1="870" x2="110" y2="1000" stroke="#0d1829" stroke-width="3"/>
+    </g>
+  </g>
+
+  <!-- ==================== LAYER 2: THE DOOR & THREAT (Focal Point Right) ==================== -->
+  <g id="layer-door">
+    <!-- Door Frame Depth/Recess -->
+    <polygon points="490,270 690,250 690,815 490,830" fill="#010204"/>
+    <!-- Outer Door Trim -->
+    <path d="M 482,831 L 482,263 L 698,242 L 698,814" fill="none" stroke="#0f1927" stroke-width="8"/>
+    <path d="M 486,830 L 486,266 L 694,245 L 694,814" fill="none" stroke="#050910" stroke-width="3"/>
+
+    <!-- The Door Itself (Slightly Ajar Pitch Black Crack) -->
+    <polygon points="492,272 686,253 686,812 492,827" fill="#080e17"/>
+
+    <!-- Recessed Door Panels -->
+    <!-- Top Left Panel -->
+    <polygon points="510,300 575,294 575,500 510,505" fill="#04070d" stroke="#0e1724" stroke-width="2"/>
+    <!-- Top Right Panel -->
+    <polygon points="595,292 665,285 665,492 595,498" fill="#04070d" stroke="#0e1724" stroke-width="2"/>
+    <!-- Bottom Left Panel -->
+    <polygon points="510,530 575,525 575,775 510,782" fill="#04070d" stroke="#0e1724" stroke-width="2"/>
+    <!-- Bottom Right Panel -->
+    <polygon points="595,523 665,518 665,767 595,773" fill="#04070d" stroke="#0e1724" stroke-width="2"/>
+
+    <!-- Door Handle & Keyhole Assembly -->
+    <g id="door-hardware" transform="translate(502, 540)">
+      <!-- Backplate -->
+      <rect x="0" y="0" width="12" height="40" rx="2" fill="#1e293b" stroke="#090d16" stroke-width="1"/>
+      <!-- Keyhole -->
+      <circle cx="6" cy="28" r="2" fill="#000000"/>
+      <polygon points="5,28 7,28 8,34 4,34" fill="#000000"/>
+      <!-- Lever Handle -->
+      <path d="M 6,10 L 24,8 C 27,8 28,11 26,13 L 6,15 Z" fill="#475569" stroke="#0f172a" stroke-width="1"/>
+      <!-- Metallic Highlight -->
+      <line x1="8" y1="10" x2="23" y2="9" stroke="#94a3b8" stroke-width="1" opacity="0.6"/>
+    </g>
+
+    <!-- OMINOUS RED LIGHT LEAKING FROM UNDER THE DOOR -->
+    <!-- Ambient Red Glow Overlay on Wall/Door Base -->
+    <ellipse cx="585" cy="820" rx="140" ry="40" fill="url(#red-door-glow)"/>
+
+    <!-- Intense Red Light Gap Line -->
+    <polygon points="490,826 688,811 688,817 490,832" fill="#ffffff" filter="url(#glow-red)"/>
+    <polygon points="488,825 690,810 690,818 488,833" fill="#ff1a1a" filter="url(#glow-intense)"/>
+
+    <!-- Light Spill Casting Across the Floor towards the Woman -->
+    <polygon points="490,828 688,813 720,990 410,1060" fill="url(#red-bleed)"/>
+    <polygon points="510,827 660,815 690,940 460,980" fill="url(#red-bleed)" opacity="0.7"/>
+
+    <!-- Creepy Shadow Silhouette Stretching Out From Under Door -->
+    <path d="M 570,820 C 560,860 510,900 480,940 C 460,967 430,980 390,1010 C 430,970 480,940 510,890 C 540,840 580,820 570,820 Z" fill="#020305" opacity="0.85"/>
+    <path d="M 610,816 C 620,850 600,900 630,960 C 620,920 580,870 595,818 Z" fill="#020305" opacity="0.75"/>
+  </g>
+
+  <!-- ==================== LAYER 3: VOLUMETRIC LIGHT & ATMOSPHERE ==================== -->
+  <g id="layer-lighting">
+    <!-- Main Cold Light Shaft from High Window (Top Left to Bottom Right) -->
+    <polygon points="0,0 220,0 650,1100 320,1280 0,1280" fill="url(#blue-beam)" style="mix-blend-mode: screen;"/>
+    <polygon points="0,0 120,0 520,1050 220,1280 0,1100" fill="url(#blue-beam-core)" style="mix-blend-mode: screen;"/>
+    
+    <!-- Volumetric Light Dust Motes -->
+    <g fill="#bae6fd" opacity="0.4">
+      <circle cx="180" cy="350" r="2" filter="url(#blur-soft)"/>
+      <circle cx="240" cy="480" r="1.5"/>
+      <circle cx="120" cy="600" r="2.5" filter="url(#blur-soft)"/>
+      <circle cx="310" cy="720" r="1.2"/>
+      <circle cx="280" cy="850" r="2"/>
+      <circle cx="400" cy="960" r="1.8" filter="url(#blur-soft)"/>
+      <circle cx="150" cy="220" r="3" opacity="0.2"/>
+      <circle cx="350" cy="530" r="2.2" opacity="0.3"/>
+    </g>
+  </g>
+
+  <!-- ==================== LAYER 4: THE WOMAN (MAIN CHARACTER) ==================== -->
+  <!-- Seated on floor, knees to chest, staring in terror at the door -->
+  <g id="layer-character" transform="translate(140, 580)">
+
+    <!-- Cast Shadow of Woman on Floor -->
+    <ellipse cx="130" cy="410" rx="140" ry="35" fill="#010204" opacity="0.9" filter="url(#blur-soft)"/>
+    <path d="M 40,400 C 90,420 220,430 310,405 C 260,380 180,375 40,400 Z" fill="#03060a" opacity="0.95"/>
+
+    <!-- BACK HAIR (Background Layer of Hair) -->
+    <path d="M 75,100 C 40,130 20,200 15,270 C 10,310 25,350 40,370 C 50,340 55,280 65,220 Z" fill="#04070c"/>
+
+    <!-- BARE FEET (Tucked on floor) -->
+    <!-- Left Foot (Flat/Curled) -->
+    <g id="feet">
+      <path d="M 195,395 C 195,380 220,375 240,385 C 250,390 255,405 245,410 C 230,415 200,415 195,395 Z" fill="url(#skin-base)"/>
+      <!-- Toes -->
+      <circle cx="246" cy="396" r="3.5" fill="#334155"/>
+      <circle cx="248" cy="402" r="3" fill="#334155"/>
+      <circle cx="245" cy="407" r="2.5" fill="#334155"/>
+      <!-- Blue highlight on foot -->
+      <path d="M 200,390 Q 225,380 240,387" stroke="#7dd3fc" stroke-width="1.5" fill="none" opacity="0.5"/>
+    </g>
+
+    <!-- LEGS & LOWER BODY (Jeans/Pants) -->
+    <!-- Thighs & Shins pulled up tight -->
+    <g id="legs">
+      <!-- Left Leg (Underneath) -->
+      <path d="M 80,320 C 80,260 130,210 180,210 C 210,210 230,240 220,300 C 210,350 190,390 170,395 C 130,395 80,370 80,320 Z" fill="url(#pants-grad)"/>
+      
+      <!-- Right Leg (Foreground/Exposed) -->
+      <path d="M 90,340 C 90,240 145,190 195,195 C 235,200 245,240 235,290 C 220,350 195,400 150,400 C 110,400 90,380 90,340 Z" fill="url(#pants-grad)"/>
+
+      <!-- Knee Caps Curves & Tension Folds -->
+      <path d="M 160,195 C 185,190 220,205 225,235 C 230,265 210,310 195,340" fill="none" stroke="#1e293b" stroke-width="3"/>
+      <path d="M 175,195 C 190,200 205,215 200,235" fill="none" stroke="#38bdf8" stroke-width="1.5" opacity="0.4"/>
+      
+      <!-- Red Rim Reflection on Right Knee from Door -->
+      <path d="M 215,210 C 230,230 230,260 220,290" fill="none" stroke="#ef4444" stroke-width="2" opacity="0.5" filter="url(#blur-soft)"/>
+    </g>
+
+    <!-- TORSO (Oversized Dark Sweater) -->
+    <g id="torso">
+      <!-- Main Sweater Body - Hunched Forward Angle -->
+      <path d="M 50,160 C 40,190 45,260 65,330 C 85,380 130,380 160,360 C 140,300 135,240 130,190 C 110,170 75,150 50,160 Z" fill="url(#sweater-grad)"/>
+
+      <!-- Sweater Fabric Folds & Wrinkles -->
+      <path d="M 60,190 C 80,220 110,240 135,240" fill="none" stroke="#090d16" stroke-width="4"/>
+      <path d="M 65,240 C 85,270 115,280 140,275" fill="none" stroke="#090d16" stroke-width="4"/>
+      <path d="M 70,285 C 90,310 120,320 150,310" fill="none" stroke="#090d16" stroke-width="3"/>
+
+      <!-- Cold Highlight on Hunched Back -->
+      <path d="M 52,165 C 45,195 50,250 68,315" fill="none" stroke="#38bdf8" stroke-width="2" opacity="0.45"/>
+    </g>
+
+    <!-- ARMS & HANDS (Clasping Legs in Fear) -->
+    <g id="arms">
+      <!-- Left Arm (Wrapped around Shins) -->
+      <path d="M 70,165 C 90,180 140,240 185,250 C 215,255 240,240 235,275 C 225,300 170,305 130,280 C 90,255 70,205 70,165 Z" fill="url(#sweater-grad)"/>
+
+      <!-- Right Forearm & Hand (Clutching Knee) -->
+      <!-- Forearm -->
+      <path d="M 80,180 C 110,210 160,255 210,260 C 225,260 230,245 215,240 C 175,235 125,195 90,170 Z" fill="#0f172a"/>
+      
+      <!-- Detailed Hand gripping the leg -->
+      <!-- Wrist -->
+      <path d="M 205,250 L 225,245 L 235,265 L 215,270 Z" fill="url(#skin-base)"/>
+      <!-- Fingers Curled (Anatomy: Thumb, Index, Middle, Ring, Pinky) -->
+      <g id="fingers" stroke="#090d16" stroke-width="1">
+        <!-- Thumb -->
+        <path d="M 210,242 C 215,235 225,235 228,242 C 225,248 215,248 210,242 Z" fill="url(#skin-base)"/>
+        <!-- Index Finger -->
+        <path d="M 224,246 C 235,244 242,252 240,258 C 235,262 225,258 222,252 Z" fill="url(#skin-base)"/>
+        <!-- Middle Finger -->
+        <path d="M 223,253 C 236,252 244,260 241,266 C 235,270 224,266 221,259 Z" fill="url(#skin-base)"/>
+        <!-- Ring Finger -->
+        <path d="M 220,260 C 232,259 240,266 237,272 C 230,275 220,271 218,265 Z" fill="url(#skin-base)"/>
+        <!-- Pinky Finger -->
+        <path d="M 216,266 C 226,266 233,272 230,277 C 224,280 216,276 214,270 Z" fill="url(#skin-base)"/>
+      </g>
+      <!-- Highlights on Knuckles -->
+      <path d="M 225,247 Q 235,250 238,257" fill="none" stroke="#7dd3fc" stroke-width="1" opacity="0.6"/>
+      <path d="M 225,255 Q 235,258 238,264" fill="none" stroke="#7dd3fc" stroke-width="1" opacity="0.5"/>
+      <!-- Red Rim Light on Hand Edge -->
+      <path d="M 241,255 C 245,265 235,276 225,278" fill="none" stroke="#ef4444" stroke-width="1.5" opacity="0.7" filter="url(#blur-soft)"/>
+    </g>
+
+    <!-- HEAD & NECK (Tense Angle, Facing Right Towards Door) -->
+    <g id="head-and-face">
+      <!-- Neck -->
+      <path d="M 85,145 L 105,160 L 120,140 L 100,125 Z" fill="url(#skin-base)"/>
+      <path d="M 85,145 L 105,160" stroke="#090d16" stroke-width="2"/>
+
+      <!-- Head Base Structure -->
+      <!-- Skull/Cheek/Jaw Shape in 3/4 Profile facing Right -->
+      <path d="M 80,100 C 75,60 100,20 140,25 C 175,30 190,60 185,90 C 180,115 165,135 140,140 C 115,145 85,130 80,100 Z" fill="url(#skin-base)"/>
+
+      <!-- Face Contour (Forehead -> Nose -> Lips -> Chin -> Jaw) -->
+      <path d="M 145,35 
+               C 155,42 165,48 168,55 
+               C 172,62 184,68 188,70 
+               C 182,74 175,75 172,78 
+               C 170,82 178,86 176,92 
+               C 173,96 166,97 165,102 
+               C 162,112 148,135 130,137
+               C 110,139 95,125 90,115 Z" fill="url(#skin-base)"/>
+
+      <!-- Dual Light Shading on Face -->
+      <!-- Cool Blue Highlight (Left side of head/brow) -->
+      <path d="M 125,27 C 145,29 160,42 162,55 C 150,50 135,45 120,48 Z" fill="url(#skin-highlight)"/>
+      <path d="M 95,45 C 88,65 85,90 92,110" fill="none" stroke="#7dd3fc" stroke-width="2" opacity="0.7"/>
+
+      <!-- Ominous Red Rim Light (Right edge of Nose, Lips, Chin facing Door) -->
+      <path d="M 168,55 C 175,64 189,70 188,71 C 178,76 177,88 176,92 C 172,102 160,125 135,136" fill="none" stroke="#ef4444" stroke-width="2.5" opacity="0.85" filter="url(#blur-soft)"/>
+      <path d="M 188,70 L 175,76" stroke="#fca5a5" stroke-width="1.5" opacity="0.9"/>
+
+      <!-- EAR -->
+      <path d="M 112,75 C 108,70 115,60 122,65 C 126,68 124,80 118,82 C 114,83 112,79 112,75 Z" fill="#273549" stroke="#0d1520" stroke-width="1"/>
+
+      <!-- EYE (Wide Open with Dread & Terror) -->
+      <g id="eye" transform="translate(142, 58)">
+        <!-- Eye Socket Shadow -->
+        <ellipse cx="10" cy="5" rx="11" ry="9" fill="#0c131d"/>
+        <!-- Sclera (White of eye, dimmed by shadow) -->
+        <path d="M 1,6 Q 10,-2 19,4 Q 10,11 1,6 Z" fill="#94a3b8"/>
+        <!-- Iris (Looking right toward door) -->
+        <ellipse cx="13" cy="4.5" rx="5" ry="5.5" fill="#0f172a" stroke="#1e293b" stroke-width="1"/>
+        <!-- Pupil (Dilated in Fear) -->
+        <circle cx="14" cy="4.5" r="3" fill="#000000"/>
+        <!-- Specular Intense Glint (Reflection of distant light) -->
+        <circle cx="15.5" cy="3" r="1.2" fill="#ffffff"/>
+        <circle cx="12.5" cy="6" r="0.7" fill="#7dd3fc"/>
+        <!-- Eyelids & Eyebrow -->
+        <!-- Upper Eyelid -->
+        <path d="M 0,5 Q 10,-4 20,3" fill="none" stroke="#05080e" stroke-width="2"/>
+        <!-- Lower Eyelid -->
+        <path d="M 2,7 Q 10,12 18,5" fill="none" stroke="#05080e" stroke-width="1.5"/>
+        <!-- Tense, Raised Eyebrow (Expression of extreme dilemma/fear) -->
+        <path d="M -2,-4 Q 8,-14 20,-6" fill="none" stroke="#090d14" stroke-width="3.5"/>
+        <path d="M -1,-4 Q 8,-13 19,-7" fill="none" stroke="#334155" stroke-width="1.5"/>
+      </g>
+
+      <!-- NOSE DETAILED SHADOW -->
+      <path d="M 160,58 L 168,70 L 158,72 Z" fill="#16202e" opacity="0.6"/>
+
+      <!-- MOUTH (Parted, Gasping/Trembling) -->
+      <g id="mouth" transform="translate(155, 88)">
+        <!-- Upper Lip -->
+        <path d="M 0,2 Q 6,-2 14,3 Q 6,1 0,2 Z" fill="#1e293b" stroke="#090d14" stroke-width="0.8"/>
+        <!-- Inner Mouth Cavity (Darkness) -->
+        <path d="M 2,3 Q 7,2 12,4 Q 7,8 2,3 Z" fill="#000000"/>
+        <!-- Teeth Highlight (Subtle) -->
+        <path d="M 3,3 Q 7,2 11,4" stroke="#cbd5e1" stroke-width="0.8" fill="none" opacity="0.6"/>
+        <!-- Lower Lip -->
+        <path d="M 2,4 Q 7,9 13,4 Q 7,6 2,4 Z" fill="#334155" stroke="#090d14" stroke-width="0.8"/>
+        <!-- Trembling/Anxiety Line under lip -->
+        <path d="M 4,11 Q 8,9 11,11" stroke="#090d14" stroke-width="1" fill="none" opacity="0.5"/>
+      </g>
+
+      <!-- TEAR DROP ON CHEEK (Horror Detail) -->
+      <path d="M 152,70 Q 154,78 151,84" fill="none" stroke="#e0f2fe" stroke-width="1" opacity="0.7"/>
+      <circle cx="151" cy="85" r="1" fill="#ffffff" opacity="0.9"/>
+    </g>
+
+    <!-- FOREGROUND HAIR (Layered over Face & Shoulder) -->
+    <g id="hair-foreground">
+      <!-- Main Hair Mass -->
+      <path d="M 120,25 C 80,20 60,60 55,100 C 50,140 40,180 30,220 C 25,240 40,280 50,250 C 60,210 70,160 75,130 C 80,100 85,55 120,25 Z" fill="#04070d"/>
+      
+      <!-- Messy Strands Over Forehead and Face -->
+      <path d="M 115,25 C 130,30 145,45 140,65 C 135,80 120,95 115,110" fill="none" stroke="#060911" stroke-width="4"/>
+      <path d="M 125,23 C 140,35 150,50 148,70" fill="none" stroke="#090d16" stroke-width="2"/>
+      <path d="M 100,30 C 80,60 70,110 80,160 C 85,185 75,230 65,270" fill="none" stroke="#04070d" stroke-width="5"/>
+      
+      <!-- Wild Stray Hair Threads -->
+      <path d="M 135,32 Q 120,55 128,80" fill="none" stroke="#0f172a" stroke-width="1.5"/>
+      <path d="M 145,40 Q 158,55 152,75" fill="none" stroke="#0f172a" stroke-width="1"/>
+      <path d="M 70,80 Q 50,130 35,190" fill="none" stroke="#060911" stroke-width="2"/>
+
+      <!-- Hair Specular Highlights (Moonlight Rim) -->
+      <path d="M 105,26 C 85,35 70,65 65,95" fill="none" stroke="#38bdf8" stroke-width="1.5" opacity="0.5"/>
+      <path d="M 60,110 C 52,145 42,185 35,215" fill="none" stroke="#1e40af" stroke-width="1.2" opacity="0.4"/>
+    </g>
+  </g>
+
+  <!-- ==================== LAYER 5: FOREGROUND ATMOSPHERIC FOG & VIGNETTE ==================== -->
+  <g id="layer-foreground">
+    <!-- Creepy Ground Fog (Layer 1 - Deep) -->
+    <path d="M 0,1100 Q 180,1040 360,1090 T 720,1050 L 720,1280 L 0,1280 Z" fill="#0c1a2e" opacity="0.3" filter="url(#blur-fog)"/>
+
+    <!-- Creepy Ground Fog (Layer 2 - Rolling Red/Blue Mix near floor) -->
+    <path d="M 0,1180 Q 250,1120 450,1190 T 720,1140 L 720,1280 L 0,1280 Z" fill="#040812" opacity="0.5"/>
+    <path d="M 300,1200 Q 500,1130 720,1170 L 720,1280 L 300,1280 Z" fill="#450a0a" opacity="0.15" filter="url(#blur-fog)"/>
+
+    <!-- Foreground Shadow Framing (Left Edge Overlay) -->
+    <polygon points="0,0 90,0 40,1280 0,1280" fill="#010204" opacity="0.6"/>
+
+    <!-- Cinematic Vignette Overlay -->
+    <rect width="720" height="1280" fill="url(#vignette)" style="mix-blend-mode: multiply;"/>
+
+    <!-- Final Color Grade / Cold Mood Overlay -->
+    <rect width="720" height="1280" fill="#0284c7" opacity="0.03" style="mix-blend-mode: color-dodge;"/>
+  </g>
+</svg>

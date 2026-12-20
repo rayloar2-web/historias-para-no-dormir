@@ -1,0 +1,449 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="100%" height="100%">
+  <defs>
+    <!-- Filters for Horror Lighting & Fog -->
+    <filter id="fog-blur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="25" />
+    </filter>
+
+    <filter id="light-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="12" result="blur1" />
+      <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur1" />
+        <feMergeNode in="blur2" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="shadow-soft">
+      <feGaussianBlur stdDeviation="8" />
+    </filter>
+
+    <filter id="subtle-blur">
+      <feGaussianBlur stdDeviation="3" />
+    </filter>
+
+    <!-- Gradients -->
+    <!-- Base Background Gradient -->
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#04070d" />
+      <stop offset="50%" stop-color="#080e18" />
+      <stop offset="100%" stop-color="#020407" />
+    </linearGradient>
+
+    <!-- Floor Perspective Gradient -->
+    <linearGradient id="floor-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0a121d" />
+      <stop offset="40%" stop-color="#0d1824" />
+      <stop offset="100%" stop-color="#03060a" />
+    </linearGradient>
+
+    <!-- Left Wall Gradient -->
+    <linearGradient id="wall-left-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#050a12" />
+      <stop offset="70%" stop-color="#0b1524" />
+      <stop offset="100%" stop-color="#111f33" />
+    </linearGradient>
+
+    <!-- Right Wall Gradient -->
+    <linearGradient id="wall-right-grad" x1="100%" y1="0%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#04070e" />
+      <stop offset="70%" stop-color="#0a1320" />
+      <stop offset="100%" stop-color="#101d2f" />
+    </linearGradient>
+
+    <!-- Crimson Eerie Light Beam from Open Door -->
+    <linearGradient id="red-beam-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ff1a3c" stop-opacity="0.95" />
+      <stop offset="30%" stop-color="#d60b28" stop-opacity="0.7" />
+      <stop offset="70%" stop-color="#800014" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#330007" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Light Shaft Polygons Gradient -->
+    <linearGradient id="light-shaft" x1="360" y1="420" x2="360" y2="1280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ff3b56" stop-opacity="0.85" />
+      <stop offset="25%" stop-color="#e60021" stop-opacity="0.5" />
+      <stop offset="60%" stop-color="#990016" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#1a0004" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Silhouette Rim Light (Red/Cold Cyan dual edge) -->
+    <linearGradient id="rim-light" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ff4d66" />
+      <stop offset="50%" stop-color="#110204" />
+      <stop offset="100%" stop-color="#4de6ff" stop-opacity="0.6" />
+    </linearGradient>
+
+    <!-- Door Interior Glow -->
+    <radialGradient id="door-backglow" cx="45%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="20%" stop-color="#ff6b81" />
+      <stop offset="50%" stop-color="#cc001b" />
+      <stop offset="85%" stop-color="#59000b" />
+      <stop offset="100%" stop-color="#1a0003" />
+    </radialGradient>
+
+    <!-- Vignette Mask -->
+    <radialGradient id="vignette" cx="50%" cy="50%" r="50%">
+      <stop offset="40%" stop-color="#000000" stop-opacity="0" />
+      <stop offset="80%" stop-color="#000000" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.95" />
+    </radialGradient>
+
+    <!-- Wallpaper Stripe Pattern (Perspective feel) -->
+    <pattern id="wallpaper-pattern" width="20" height="40" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="40" stroke="#060c14" stroke-width="6" />
+      <line x1="10" y1="0" x2="10" y2="40" stroke="#0e1a2b" stroke-width="2" />
+      <path d="M 5,10 Q 10,5 15,10 Q 10,15 5,10 Z" fill="#07101c" opacity="0.5" />
+    </pattern>
+
+    <!-- Tile Texture Pattern -->
+    <pattern id="tile-texture" width="40" height="40" patternUnits="userSpaceOnUse">
+      <rect width="40" height="40" fill="none" stroke="#060b12" stroke-width="1.5" />
+      <path d="M 0,0 L 40,40 M 40,0 L 0,40" stroke="#04070d" stroke-width="0.5" opacity="0.4" />
+    </pattern>
+  </defs>
+
+  <!-- ==================== LAYER 1: BACKGROUND & ARCHITECTURE ==================== -->
+  <!-- Deep Background Wall Canvas -->
+  <rect id="base-canvas" width="720" height="1280" fill="url(#bg-grad)" />
+
+  <!-- Ceiling -->
+  <polygon id="ceiling" points="0,0 720,0 490,380 230,380" fill="#04070c" />
+  <polygon id="ceiling-shadow" points="0,0 720,0 490,380 230,380" fill="url(#bg-grad)" opacity="0.7" />
+
+  <!-- Back Wall (End of Hallway) -->
+  <rect id="back-wall" x="230" y="380" width="260" height="310" fill="#080f19" stroke="#030508" stroke-width="2" />
+
+  <!-- Back Wall Baseboard -->
+  <rect id="back-baseboard" x="230" y="675" width="260" height="15" fill="#04070a" />
+  <line x1="230" y1="675" x2="490" y2="675" stroke="#0f1b2b" stroke-width="2" />
+
+  <!-- Left Wall -->
+  <polygon id="left-wall" points="0,0 230,380 230,690 0,1150" fill="url(#wall-left-grad)" />
+  <!-- Left Wall Wallpaper Overlay -->
+  <polygon id="left-wall-pattern" points="0,0 230,380 230,690 0,1150" fill="url(#wallpaper-pattern)" opacity="0.35" />
+
+  <!-- Right Wall -->
+  <polygon id="right-wall" points="720,0 490,380 490,690 720,1150" fill="url(#wall-right-grad)" />
+  <!-- Right Wall Wallpaper Overlay -->
+  <polygon id="right-wall-pattern" points="720,0 490,380 490,690 720,1150" fill="url(#wallpaper-pattern)" opacity="0.25" />
+
+  <!-- Floor Base -->
+  <polygon id="floor" points="0,1150 230,690 490,690 720,1150 720,1280 0,1280" fill="url(#floor-grad)" />
+
+  <!-- Floor Perspective Grid Lines (Tiles) -->
+  <g id="floor-grid" opacity="0.4">
+    <!-- Perspective longitudinal lines converging to VP (360, 500) -->
+    <line x1="360" y1="690" x2="360" y2="1280" stroke="#0a1524" stroke-width="2" />
+    <line x1="315" y1="690" x2="-50" y2="1280" stroke="#0a1524" stroke-width="2" />
+    <line x1="270" y1="690" x2="-300" y2="1280" stroke="#0a1524" stroke-width="1.5" />
+    <line x1="405" y1="690" x2="770" y2="1280" stroke="#0a1524" stroke-width="2" />
+    <line x1="450" y1="690" x2="1020" y2="1280" stroke="#0a1524" stroke-width="1.5" />
+
+    <!-- Horizontal Tile Lines with exponential spacing -->
+    <line x1="225" y1="700" x2="495" y2="700" stroke="#0e1d30" stroke-width="1" />
+    <line x1="210" y1="715" x2="510" y2="715" stroke="#0e1d30" stroke-width="1" />
+    <line x1="190" y1="735" x2="530" y2="735" stroke="#0e1d30" stroke-width="1.5" />
+    <line x1="165" y1="765" x2="555" y2="765" stroke="#0e1d30" stroke-width="1.5" />
+    <line x1="130" y1="805" x2="590" y2="805" stroke="#0e1d30" stroke-width="2" />
+    <line x1="85" y1="860" x2="635" y2="860" stroke="#0e1d30" stroke-width="2" />
+    <line x1="30" y1="935" x2="690" y2="935" stroke="#0e1d30" stroke-width="2.5" />
+    <line x1="-40" y1="1035" x2="760" y2="1035" stroke="#0e1d30" stroke-width="3" />
+    <line x1="-120" y1="1170" x2="840" y2="1170" stroke="#0e1d30" stroke-width="3.5" />
+  </g>
+
+  <!-- Baseboard Trim along walls -->
+  <polygon id="left-baseboard" points="0,1135 230,682 230,690 0,1150" fill="#060a12" stroke="#122033" stroke-width="1" />
+  <polygon id="right-baseboard" points="720,1135 490,682 490,690 720,1150" fill="#04070d" stroke="#0e1a2b" stroke-width="1" />
+
+  <!-- Crown Molding along ceiling -->
+  <polygon id="left-molding" points="0,0 230,380 230,386 0,10" fill="#0a121c" />
+  <polygon id="right-molding" points="720,0 490,380 490,386 720,10" fill="#080e17" />
+
+  <!-- ==================== LAYER 2: MIDGROUND (THE OPEN DOOR & LIGHTING) ==================== -->
+
+  <!-- Door Frame Outer Trim (Back Wall) -->
+  <rect id="door-frame-outer" x="300" y="420" width="130" height="255" fill="#030508" stroke="#0a121e" stroke-width="2" />
+
+  <!-- Dark Interior Beyond Door -->
+  <rect id="door-inside-darkness" x="310" y="428" width="110" height="247" fill="#010204" />
+
+  <!-- Intense Glowing Room Light Behind Door -->
+  <rect id="door-light-source" x="345" y="428" width="75" height="247" fill="url(#door-backglow)" />
+
+  <!-- Light Beam Radiating onto Floor & Hallway -->
+  <!-- Primary Sharp Floor Reflection -->
+  <polygon id="floor-light-beam" points="345,675 420,675 660,1280 180,1280" fill="url(#red-beam-grad)" style="mix-blend-mode: screen;" />
+
+  <!-- Atmospheric Light Cone (Volumetric Shaft) -->
+  <polygon id="light-shaft-cone" points="345,428 420,428 720,1180 0,1180" fill="url(#light-shaft)" opacity="0.65" style="mix-blend-mode: screen;" />
+  <polygon id="light-shaft-core" points="370,428 415,428 580,1280 290,1280" fill="#ff8093" opacity="0.25" filter="url(#light-glow)" style="mix-blend-mode: screen;" />
+
+  <!-- The Door Panel (Slightly Entornada / Ajar inward-outward angle) -->
+  <!-- Door shadow casting left -->
+  <polygon id="door-panel-shadow" points="305,424 346,436 346,678 305,675" fill="#000000" opacity="0.7" />
+  <!-- Physical Wooden Door Panel -->
+  <polygon id="door-panel" points="308,425 345,435 345,677 308,674" fill="#0b111a" stroke="#1c2b3d" stroke-width="1.5" />
+  <!-- Door Details: Panels on Door -->
+  <polygon id="door-inset-1" points="314,440 337,446 337,530 314,526" fill="#06090e" stroke="#121d2b" stroke-width="1" />
+  <polygon id="door-inset-2" points="314,545 337,551 337,655 314,650" fill="#06090e" stroke="#121d2b" stroke-width="1" />
+  <!-- Brass Metallic Doorknob catching sinister red light -->
+  <circle id="doorknob-base" cx="339" cy="542" r="3.5" fill="#521319" stroke="#ff4d66" stroke-width="0.8" />
+  <circle id="doorknob-glint" cx="338.5" cy="541.5" r="1" fill="#ffffff" filter="url(#subtle-blur)" />
+
+  <!-- Floor Tile Red Sheen Overlay (Perspective reflections) -->
+  <ellipse cx="420" cy="740" rx="90" ry="15" fill="#ff1a3c" opacity="0.35" filter="url(#light-glow)" style="mix-blend-mode: screen;" />
+  <ellipse cx="450" cy="880" rx="170" ry="35" fill="#d60b28" opacity="0.25" filter="url(#fog-blur)" style="mix-blend-mode: screen;" />
+  <ellipse cx="480" cy="1100" rx="260" ry="60" fill="#800014" opacity="0.2" filter="url(#fog-blur)" />
+
+  <!-- ==================== LAYER 3: MIDGROUND DETAILS (WALL ART, LAMPS, FOG) ==================== -->
+
+  <!-- Left Wall Hanging Picture Frame (In Perspective) -->
+  <g id="left-frame">
+    <!-- Frame Shadow -->
+    <polygon points="78,490 152,502 152,612 78,595" fill="#000000" opacity="0.6" filter="url(#subtle-blur)" />
+    <!-- Frame Outer Wooden Rim -->
+    <polygon points="80,488 150,500 150,610 80,593" fill="#090d14" stroke="#172436" stroke-width="2" />
+    <!-- Canvas Inner -->
+    <polygon points="87,494 143,504 143,603 87,587" fill="#04060a" />
+    <!-- Creepy Distorted Portrait Outline inside Frame -->
+    <ellipse cx="115" cy="540" rx="14" ry="20" fill="#0c1624" opacity="0.8" />
+    <circle cx="115" cy="530" r="8" fill="#132238" />
+    <!-- Highlight on Glass Frame from Door Light -->
+    <polygon points="87,494 110,498 95,589 87,587" fill="#ff3b56" opacity="0.15" style="mix-blend-mode: screen;" />
+  </g>
+
+  <!-- Right Wall Vintage Wall Sconce / Light Fixture (Extinguished/Broken) -->
+  <g id="right-sconce">
+    <!-- Backplate -->
+    <polygon points="545,510 555,508 555,540 545,543" fill="#080b10" stroke="#1c2838" stroke-width="1" />
+    <!-- Metal Arm -->
+    <path d="M 548,525 Q 535,523 532,512" fill="none" stroke="#121b26" stroke-width="3" stroke-linecap="round" />
+    <!-- Glass Shade -->
+    <polygon points="524,505 540,502 536,520 528,522" fill="#101924" fill-opacity="0.7" stroke="#25374d" stroke-width="1" />
+    <!-- Faint Creepy Red Reflection inside glass -->
+    <ellipse cx="532" cy="512" rx="3" ry="5" fill="#ff1a3c" opacity="0.4" filter="url(#subtle-blur)" />
+  </g>
+
+  <!-- Peeling Wallpaper Details (Creepy Atmosphere) -->
+  <path d="M 490,450 Q 475,470 482,495 Q 490,480 490,450 Z" fill="#04070a" stroke="#0a1017" stroke-width="1" />
+  <path d="M 230,520 Q 245,540 240,565 Q 230,550 230,520 Z" fill="#05080d" stroke="#0e1724" stroke-width="1" />
+
+  <!-- Wall Mold / Water Stains (Top Corners) -->
+  <path d="M 230,380 Q 270,410 290,390 Q 320,430 350,380 Z" fill="#020305" opacity="0.7" filter="url(#subtle-blur)" />
+  <path d="M 490,380 Q 460,420 430,395 Q 400,415 380,380 Z" fill="#020305" opacity="0.8" filter="url(#subtle-blur)" />
+
+  <!-- Midground Atmospheric Creepy Fog Layers -->
+  <g id="midground-fog">
+    <ellipse cx="360" cy="650" rx="200" ry="40" fill="#0d1b2a" opacity="0.35" filter="url(#fog-blur)" />
+    <ellipse cx="380" cy="720" rx="240" ry="55" fill="#ff1a3c" opacity="0.12" filter="url(#fog-blur)" style="mix-blend-mode: screen;" />
+    <ellipse cx="310" cy="830" rx="280" ry="70" fill="#08101d" opacity="0.4" filter="url(#fog-blur)" />
+    <ellipse cx="400" cy="950" rx="320" ry="80" fill="#ff2a4b" opacity="0.09" filter="url(#fog-blur)" style="mix-blend-mode: screen;" />
+  </g>
+
+  <!-- Floating Dust Motes / Suspended Particles in Light Shaft -->
+  <g id="particles" opacity="0.6">
+    <circle cx="360" cy="500" r="1.5" fill="#ffccd3" filter="url(#subtle-blur)" />
+    <circle cx="385" cy="470" r="1" fill="#ffffff" />
+    <circle cx="340" cy="540" r="2" fill="#ff8093" filter="url(#subtle-blur)" />
+    <circle cx="410" cy="560" r="1.2" fill="#ffccd3" />
+    <circle cx="375" cy="610" r="1.8" fill="#ff4d66" filter="url(#subtle-blur)" />
+    <circle cx="430" cy="640" r="1" fill="#ffffff" />
+    <circle cx="350" cy="670" r="2.2" fill="#ff8093" filter="url(#subtle-blur)" />
+    <circle cx="450" cy="730" r="1.5" fill="#ffccd3" />
+    <circle cx="320" cy="760" r="1.2" fill="#ff4d66" />
+    <circle cx="390" cy="820" r="2.5" fill="#ff8093" filter="url(#subtle-blur)" />
+    <circle cx="480" cy="890" r="1.8" fill="#ffccd3" />
+    <circle cx="300" cy="920" r="1.5" fill="#ffccd3" filter="url(#subtle-blur)" />
+  </g>
+
+  <!-- ==================== LAYER 4: THE FEMALE ENTITY (SILHOUETTE) ==================== -->
+  <!-- Positioned right at the doorway threshold, backlit by the crimson room light -->
+  <g id="female-entity">
+
+    <!-- Cast Shadow of the Woman extending forward down the hallway floor -->
+    <polygon id="woman-cast-shadow" points="375,670 410,670 510,1280 340,1280" fill="#000000" opacity="0.88" filter="url(#shadow-soft)" />
+
+    <!-- Distorted / Elongated Shadow Aura -->
+    <path d="M 390,665 C 410,750 480,950 540,1280 C 440,1280 360,900 365,665 Z" fill="#1a0005" opacity="0.5" filter="url(#fog-blur)" />
+
+    <!-- MAIN SILHOUETTE BODY PATH -->
+    <!-- Detailed realistic anatomy: tilted head, long messy hair strands, sunken posture, ragged dress -->
+    <path id="woman-body-main" d="
+      M 382,468 
+      C 378,462 380,452 387,447 
+      C 394,442 404,443 408,450 
+      C 412,456 411,465 406,470 
+      C 415,473 421,480 424,490 
+      C 428,505 427,525 423,545 
+      L 426,580 
+      C 429,600 432,630 436,668 
+      L 410,670 
+      C 405,640 401,610 398,585 
+      C 395,610 392,640 385,670 
+      L 366,667 
+      C 372,625 376,590 379,550 
+      C 374,535 372,515 373,495 
+      C 375,483 378,475 382,468 Z" 
+      fill="#040204" />
+
+    <!-- Messy Stringy Hair Strands dangling over shoulders and face -->
+    <g id="woman-hair" fill="#030103">
+      <!-- Left dangling locks -->
+      <path d="M 385,448 C 378,455 373,470 370,490 C 368,505 372,520 370,535 C 369,520 372,495 377,475 C 381,460 385,450 385,448 Z" />
+      <path d="M 388,446 C 382,458 379,480 377,505 C 376,525 378,540 376,555 C 379,535 381,510 382,485 C 384,468 388,452 388,446 Z" />
+      <!-- Right dangling locks -->
+      <path d="M 405,449 C 411,460 415,475 418,495 C 420,510 417,530 421,550 C 419,530 421,505 417,485 C 413,468 407,454 405,449 Z" />
+      <!-- Hair covering face in middle -->
+      <path d="M 392,444 C 390,455 388,470 391,488 C 393,500 390,515 389,525 C 393,510 395,490 394,475 C 393,462 395,450 392,444 Z" />
+    </g>
+
+    <!-- Tattered Ragged Dress Hem Details -->
+    <path id="dress-tatters" d="
+      M 366,667 
+      Q 372,655 378,668 
+      Q 385,650 390,669 
+      Q 398,652 405,670 
+      Q 415,655 423,669 
+      Q 430,658 436,668 
+      L 434,650 
+      C 426,605 422,560 420,530 
+      C 380,530 375,560 368,650 Z" 
+      fill="#060305" />
+
+    <!-- Creepy Elongated Left Arm & Hand gripping the Door Frame -->
+    <!-- Arm reaching out to door frame (x ~ 345) -->
+    <path id="left-arm" d="
+      M 376,490 
+      C 362,498 350,510 344,525 
+      L 343,538 
+      C 347,535 352,525 360,515 
+      C 368,508 375,502 378,498 Z" 
+      fill="#040204" />
+    
+    <!-- Slender Rigid Fingers clutching edge of wood door frame (Recognizable Hands/Fingers) -->
+    <g id="fingers-clutching" fill="#030103" stroke="#ff4d66" stroke-width="0.4">
+      <!-- Index Finger -->
+      <path d="M 345,523 C 341,521 338,520 336,522 C 335,524 337,526 341,526 Z" />
+      <!-- Middle Finger (longer) -->
+      <path d="M 344,527 C 339,526 335,525 333,528 C 332,530 336,531 341,530 Z" />
+      <!-- Ring Finger -->
+      <path d="M 343,532 C 338,532 335,531 334,534 C 334,536 338,536 342,534 Z" />
+      <!-- Pinky Finger -->
+      <path d="M 343,536 C 340,537 337,537 336,539 C 336,540 339,540 342,538 Z" />
+      <!-- Thumb hooked behind -->
+      <path d="M 346,519 C 344,516 343,514 345,513 C 347,513 347,516 346,519 Z" />
+    </g>
+
+    <!-- Right Arm hanging unnaturally still by her side -->
+    <path id="right-arm" d="
+      M 423,492 
+      C 429,505 433,520 435,538 
+      C 436,550 434,562 436,572 
+      C 438,562 439,548 438,535 
+      C 436,518 431,502 425,490 Z" 
+      fill="#030103" />
+    <!-- Slender Right Hand Fingers dangling -->
+    <path d="M 436,570 L 435,582 M 436.5,571 L 437,584 M 437.5,571 L 439,583 M 438,570 L 440,580" stroke="#040204" stroke-width="1" stroke-linecap="round" />
+
+    <!-- Intense Crimson & Pale Rim Light outlining Silhouette Contour -->
+    <path id="silhouette-rim-left" d="
+      M 387,447 
+      C 378,460 374,480 373,495 
+      C 372,515 374,535 379,550 
+      C 376,590 372,625 366,667" 
+      fill="none" stroke="#ff3b56" stroke-width="1.8" filter="url(#subtle-blur)" opacity="0.85" />
+      
+    <path id="silhouette-rim-head" d="
+      M 382,449 
+      C 388,442 400,441 407,447 
+      C 413,454 414,463 410,470" 
+      fill="none" stroke="#ff99a8" stroke-width="1.2" opacity="0.9" />
+
+    <path id="silhouette-rim-arm" d="
+      M 376,490 
+      C 362,498 350,510 344,525" 
+      fill="none" stroke="#ff4d66" stroke-width="1.2" opacity="0.8" />
+
+    <!-- Eerie Face Detail: Single Ghostly Eye Glow peeking through dark hair -->
+    <circle cx="395" cy="465" r="1.5" fill="#ffffff" filter="url(#light-glow)" />
+    <circle cx="395" cy="465" r="3" fill="#ff1a3c" opacity="0.6" filter="url(#subtle-blur)" />
+    <circle cx="403" cy="466" r="1.2" fill="#ffffff" filter="url(#light-glow)" opacity="0.7" />
+    <circle cx="403" cy="466" r="2.5" fill="#ff1a3c" opacity="0.4" filter="url(#subtle-blur)" />
+
+  </g>
+
+  <!-- ==================== LAYER 5: FOREGROUND OBJECTS (DEPTH LAYER 3) ==================== -->
+
+  <!-- Foreground Left: Creepy Vintage Wooden Console Table in Shadow -->
+  <g id="foreground-console-table">
+    <!-- Table Shadow on Floor -->
+    <polygon points="-20,1100 210,1120 180,1280 -50,1280" fill="#000000" opacity="0.8" filter="url(#shadow-soft)" />
+    
+    <!-- Table Surface Top -->
+    <polygon points="-40,940 180,920 210,935 -30,960" fill="#090d14" stroke="#172233" stroke-width="1" />
+    <polygon points="-40,940 180,920 180,925 -40,946" fill="#131c2b" /> <!-- Edge highlight -->
+
+    <!-- Table Front Side Panel -->
+    <polygon points="-30,960 210,935 210,965 -30,995" fill="#05070c" stroke="#0d1521" stroke-width="1" />
+    <!-- Drawer Knobs -->
+    <circle cx="30" cy="972" r="3" fill="#182536" stroke="#000000" stroke-width="1" />
+    <circle cx="130" cy="957" r="3" fill="#182536" stroke="#000000" stroke-width="1" />
+
+    <!-- Table Legs (Perspective Anatomically Correct Furniture) -->
+    <!-- Front Left Leg -->
+    <polygon points="-20,990 0,987 10,1220 -10,1225" fill="#04060a" stroke="#0e1724" stroke-width="1" />
+    <!-- Front Right Leg -->
+    <polygon points="185,940 205,936 215,1160 195,1165" fill="#06090f" stroke="#121d2d" stroke-width="1" />
+    <!-- Back Left Leg -->
+    <polygon points="-35,955 -20,953 -12,1140 -27,1143" fill="#020305" />
+
+    <!-- Still Life Objects on Table (Wilted Flowers in Dusty Vase) -->
+    <!-- Vase Shadow -->
+    <ellipse cx="85" cy="928" rx="18" ry="5" fill="#000000" opacity="0.7" />
+    <!-- Ceramic Vase -->
+    <path d="M 75,928 C 70,910 65,880 78,850 C 85,845 90,845 97,850 C 110,880 105,910 100,928 Z" fill="#0b121c" stroke="#1d2c3f" stroke-width="1" />
+    <!-- Red Light Highlight rim on Vase -->
+    <path d="M 97,850 C 110,880 105,910 100,928" fill="none" stroke="#ff1a3c" stroke-width="1" opacity="0.4" />
+    <!-- Dead Spiky Branches / Wilted Flora -->
+    <path d="M 87,848 Q 70,810 50,790 M 50,790 Q 40,785 35,795" fill="none" stroke="#05080c" stroke-width="2" stroke-linecap="round" />
+    <path d="M 87,848 Q 95,800 115,775 M 115,775 Q 125,765 120,755" fill="none" stroke="#05080c" stroke-width="2" stroke-linecap="round" />
+    <path d="M 87,848 Q 85,795 80,760 M 80,760 Q 75,745 85,740" fill="none" stroke="#070a0f" stroke-width="1.5" stroke-linecap="round" />
+    <!-- Dead Leaves hanging -->
+    <circle cx="50" cy="790" r="3" fill="#0a0e14" />
+    <circle cx="115" cy="775" r="4" fill="#080b10" />
+    <circle cx="80" cy="760" r="3.5" fill="#07090e" />
+  </g>
+
+  <!-- Foreground Right: Dark Door Frame Corner (Framing the shot cinematic style) -->
+  <g id="foreground-right-frame">
+    <!-- Huge Silhouetted Wall Wall/Door jamb in extreme foreground -->
+    <polygon points="610,0 720,0 720,1280 570,1280" fill="#020305" />
+    <polygon points="610,0 622,0 582,1280 570,1280" fill="#06090e" stroke="#0f1826" stroke-width="1" />
+    <!-- Soft edge shadow casting inward -->
+    <polygon points="570,0 610,0 570,1280 510,1280" fill="#000000" opacity="0.6" filter="url(#shadow-soft)" />
+  </g>
+
+  <!-- Foreground Fog & Atmospheric Heavy Smoke at Bottom -->
+  <g id="foreground-fog">
+    <ellipse cx="200" cy="1220" rx="350" ry="90" fill="#060c14" opacity="0.75" filter="url(#fog-blur)" />
+    <ellipse cx="550" cy="1250" rx="300" ry="80" fill="#1f0307" opacity="0.4" filter="url(#fog-blur)" style="mix-blend-mode: screen;" />
+    <ellipse cx="360" cy="1180" rx="400" ry="60" fill="#020407" opacity="0.8" filter="url(#fog-blur)" />
+    <!-- Stray Crimson Fog wisps right at bottom camera lens -->
+    <path d="M -50,1280 Q 200,1150 450,1240 Q 650,1180 770,1280 Z" fill="#800014" opacity="0.15" filter="url(#fog-blur)" style="mix-blend-mode: screen;" />
+  </g>
+
+  <!-- ==================== LAYER 6: CINEMATIC POST-PROCESSING & VIGNETTE ==================== -->
+
+  <!-- Full Frame Lens Vignette Overlay -->
+  <rect id="vignette-overlay" width="720" height="1280" fill="url(#vignette)" style="mix-blend-mode: multiply;" />
+
+  <!-- Subtle Cold Color Grading Overlay (Cold Teal/Blue shadows contrast with Red center) -->
+  <rect id="color-grade" width="720" height="1280" fill="#030a14" opacity="0.12" style="mix-blend-mode: color-burn;" />
+
+  <!-- Lens Flare Horizontal Glint across doorway focus -->
+  <ellipse cx="375" cy="470" rx="180" ry="1.5" fill="#ff8093" opacity="0.4" filter="url(#light-glow)" style="mix-blend-mode: screen;" />
+
+</svg>

@@ -1,0 +1,424 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="100%" height="100%">
+  <defs>
+    <!-- Filters for Horror & Lighting Effects -->
+    <filter id="light-blur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="15" />
+    </filter>
+    <filter id="heavy-blur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="40" />
+    </filter>
+    <filter id="glow-red" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="blur1" />
+      <feGaussianBlur stdDeviation="20" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="glow-soft-white" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="shadow-soft">
+      <feDropShadow dx="3" dy="10" stdDeviation="8" flood-color="#020508" flood-opacity="0.85" />
+    </filter>
+    
+    <!-- Gradients -->
+    <!-- Background & Wall Metals -->
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070c12" />
+      <stop offset="40%" stop-color="#0b151f" />
+      <stop offset="100%" stop-color="#030508" />
+    </linearGradient>
+
+    <linearGradient id="metal-panel-left" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#14202b" />
+      <stop offset="50%" stop-color="#0d161e" />
+      <stop offset="100%" stop-color="#060a0e" />
+    </linearGradient>
+
+    <linearGradient id="metal-panel-back" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1a2936" />
+      <stop offset="30%" stop-color="#101a24" />
+      <stop offset="70%" stop-color="#080d12" />
+      <stop offset="100%" stop-color="#030507" />
+    </linearGradient>
+
+    <linearGradient id="floor-grad" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#0f171e" />
+      <stop offset="30%" stop-color="#090d12" />
+      <stop offset="100%" stop-color="#010203" />
+    </linearGradient>
+
+    <!-- Overhead Spotlight -->
+    <radialGradient id="flicker-spotlight" cx="50%" cy="15%" r="65%">
+      <stop offset="0%" stop-color="#d1f0ff" stop-opacity="0.55" />
+      <stop offset="25%" stop-color="#70a3c4" stop-opacity="0.25" />
+      <stop offset="60%" stop-color="#182e3c" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#050a0e" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="light-beam" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ebf8ff" stop-opacity="0.3" />
+      <stop offset="30%" stop-color="#8bc2e3" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#081017" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Red Alarm Glow -->
+    <radialGradient id="red-alarm-glow" cx="82%" cy="58%" r="40%">
+      <stop offset="0%" stop-color="#ff1133" stop-opacity="0.8" />
+      <stop offset="20%" stop-color="#cc0022" stop-opacity="0.4" />
+      <stop offset="50%" stop-color="#660011" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="red-button-light" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff99a8" />
+      <stop offset="40%" stop-color="#ff002b" />
+      <stop offset="85%" stop-color="#880015" />
+      <stop offset="100%" stop-color="#330008" />
+    </radialGradient>
+
+    <!-- Character Gradients -->
+    <linearGradient id="skin-base" x1="30%" y1="0%" x2="70%" y2="100%">
+      <stop offset="0%" stop-color="#dcbcb0" />
+      <stop offset="40%" stop-color="#b89488" />
+      <stop offset="75%" stop-color="#7c5c54" />
+      <stop offset="100%" stop-color="#422e2b" />
+    </linearGradient>
+
+    <linearGradient id="skin-red-highlight" x1="100%" y1="50%" x2="0%" y2="50%">
+      <stop offset="0%" stop-color="#ff4455" stop-opacity="0.6" />
+      <stop offset="40%" stop-color="#aa1122" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </linearGradient>
+
+    <linearGradient id="jacket-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2a3844" />
+      <stop offset="40%" stop-color="#18232c" />
+      <stop offset="80%" stop-color="#0d1318" />
+      <stop offset="100%" stop-color="#05080a" />
+    </linearGradient>
+
+    <linearGradient id="hair-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2b1d19" />
+      <stop offset="50%" stop-color="#150d0b" />
+      <stop offset="100%" stop-color="#050303" />
+    </linearGradient>
+
+    <!-- Fog Patterns -->
+    <linearGradient id="fog-grad" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#1a2d3d" stop-opacity="0.4" />
+      <stop offset="40%" stop-color="#0d1721" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#050a0e" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <!-- ==================== LAYER 1: BACKGROUND & ELEVATOR STRUCTURE ==================== -->
+  <!-- Base Dark Canvas -->
+  <rect width="720" height="1280" fill="#030507" />
+
+  <!-- Back Wall Panels -->
+  <rect x="100" y="80" width="520" height="870" fill="url(#metal-panel-back)" />
+  
+  <!-- Elevator Wall Seams & Vertical Grooves (Perspective) -->
+  <path d="M 100 80 L 100 950 M 230 80 L 210 950 M 360 80 L 360 950 M 490 80 L 510 950 M 620 80 L 620 950" stroke="#05090d" stroke-width="4" />
+  <path d="M 230 80 L 210 950 M 360 80 L 360 950 M 490 80 L 510 950" stroke="#253746" stroke-width="1" opacity="0.4" />
+
+  <!-- Dirty Mirror / Reflective Side Panel Left -->
+  <polygon points="0,0 100,80 100,950 0,1150" fill="url(#metal-panel-left)" />
+  <polygon points="0,0 100,80 100,950 0,1150" fill="#08131f" opacity="0.3" />
+  <!-- Mirror Scratches & Grime -->
+  <path d="M 10 200 L 80 350 M 30 150 L 90 230 M 15 600 L 75 520" stroke="#3a5468" stroke-width="0.5" opacity="0.3" />
+  <path d="M 0 400 Q 50 450 100 420 L 100 650 Q 40 600 0 700 Z" fill="#04070a" opacity="0.6" filter="url(#light-blur)" />
+
+  <!-- Side Wall Right (Control Panel Wall) -->
+  <polygon points="720,0 620,80 620,950 720,1150" fill="#0a1117" />
+  <path d="M 620 80 L 720 0 M 620 950 L 720 1150" stroke="#000000" stroke-width="3" />
+
+  <!-- Elevator Floor with Grid/Tiles -->
+  <polygon points="0,1150 100,950 620,950 720,1150 720,1280 0,1280" fill="url(#floor-grad)" />
+  <!-- Perspective Floor Lines -->
+  <path d="M 100 950 L 0 1150 M 180 950 L 120 1280 M 270 950 L 250 1280 M 360 950 L 360 1280 M 450 950 L 470 1280 M 540 950 L 600 1280 M 620 950 L 720 1150" stroke="#16232e" stroke-width="2" opacity="0.4" />
+  <path d="M 60 1030 L 660 1030 M 30 1100 L 690 1100 M 0 1200 L 720 1200" stroke="#101921" stroke-width="2" opacity="0.5" />
+  
+  <!-- Elevator Handrail Back Wall -->
+  <rect x="90" y="620" width="540" height="18" rx="5" fill="#15222d" stroke="#080d12" stroke-width="2" filter="url(#shadow-soft)" />
+  <rect x="90" y="622" width="540" height="4" fill="#3a5266" opacity="0.5" />
+  <!-- Handrail Brackets -->
+  <rect x="140" y="638" width="16" height="25" fill="#0d151c" />
+  <rect x="564" y="638" width="16" height="25" fill="#0d151c" />
+
+  <!-- Elevator Ceiling Frame & Light Fixture -->
+  <polygon points="0,0 720,0 620,80 100,80" fill="#090f14" stroke="#040608" stroke-width="3" />
+  <!-- Recessed Light Panel -->
+  <polygon points="220,15 500,15 460,65 260,65" fill="#14202b" stroke="#253746" stroke-width="2" />
+  <polygon points="230,20 490,20 455,60 265,60" fill="#cbe5f5" filter="url(#glow-soft-white)" opacity="0.7" />
+
+  <!-- Dynamic Ceiling Light Rays (Top-down Light Cone) -->
+  <polygon points="230,60 490,60 670,1150 50,1150" fill="url(#light-beam)" opacity="0.8" />
+  <polygon points="265,60 455,60 560,950 160,950" fill="url(#flicker-spotlight)" />
+
+  <!-- Atmospheric Dust / Grime in Air -->
+  <ellipse cx="340" cy="300" rx="180" ry="120" fill="#a4d7f5" opacity="0.06" filter="url(#heavy-blur)" />
+
+  <!-- Digital Floor Indicator (Display at Top) -->
+  <rect x="310" y="25" width="100" height="35" rx="4" fill="#050505" stroke="#1a2630" stroke-width="2" />
+  <!-- Glitchy / Spooky Red "13" or "B4" Display -->
+  <text x="360" y="50" fill="#ff0022" font-family="monospace" font-weight="bold" font-size="26" text-anchor="middle" filter="url(#glow-red)" letter-spacing="2">B13</text>
+
+  <!-- ==================== LAYER 2: ELEVATOR CONTROL PANEL (RIGHT WALL) ==================== -->
+  <!-- Panel Plate (In Perspective) -->
+  <polygon points="635,420 695,390 695,1020 635,970" fill="#121b24" stroke="#253544" stroke-width="2" />
+  <polygon points="638,425 692,396 692,1013 638,965" fill="#0a1017" />
+
+  <!-- Unlit Floor Buttons -->
+  <ellipse cx="665" cy="460" rx="14" ry="10" fill="#1a2836" stroke="#354a5e" stroke-width="1.5" />
+  <ellipse cx="665" cy="500" rx="14" ry="10" fill="#1a2836" stroke="#354a5e" stroke-width="1.5" />
+  <ellipse cx="665" cy="540" rx="14" ry="10" fill="#1a2836" stroke="#354a5e" stroke-width="1.5" />
+  <ellipse cx="665" cy="580" rx="14" ry="10" fill="#1a2836" stroke="#354a5e" stroke-width="1.5" />
+  <ellipse cx="665" cy="620" rx="14" ry="10" fill="#1a2836" stroke="#354a5e" stroke-width="1.5" />
+  <ellipse cx="665" cy="660" rx="14" ry="10" fill="#1a2836" stroke="#354a5e" stroke-width="1.5" />
+
+  <!-- Glowing Emergency / Door Open Button (Target of Her Hand) -->
+  <!-- Ambient Red Cast behind button -->
+  <ellipse cx="665" cy="730" rx="90" ry="70" fill="url(#red-alarm-glow)" />
+  
+  <!-- The Main Glowing Button -->
+  <ellipse cx="665" cy="730" rx="22" ry="16" fill="#4a000a" stroke="#ff3344" stroke-width="2" />
+  <ellipse cx="665" cy="730" rx="18" ry="13" fill="url(#red-button-light)" filter="url(#glow-red)" />
+  <ellipse cx="663" cy="727" rx="10" ry="6" fill="#ffc2cb" opacity="0.7" filter="url(#glow-soft-white)" />
+  <!-- Alarm Icon / Symbol on Button -->
+  <path d="M 661 725 L 669 725 M 665 722 L 665 733" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.9" />
+
+  <!-- Lower Panel Details -->
+  <rect x="650" y="800" width="30" height="40" fill="#05080c" stroke="#1c2a38" stroke-width="1" />
+  <!-- Keyhole -->
+  <circle cx="665" cy="815" r="3" fill="#111" />
+  <rect x="664" y="815" width="2" height="6" fill="#111" />
+
+
+  <!-- ==================== BACKGROUND HORROR SHADOWS & CREATING THREAT ==================== -->
+  <!-- Creeping Shadow / Ominous Silhouette on Left Wall Mirror & Floor -->
+  <path d="M 0 500 Q 80 520 60 700 T 100 950 T 0 1100 Z" fill="#020305" opacity="0.85" filter="url(#light-blur)" />
+  <!-- Claw-like Shadow overlay stretching across back wall -->
+  <path d="M 80 400 Q 180 350 220 420 T 150 600 Z" fill="#010204" opacity="0.7" filter="url(#heavy-blur)" />
+
+
+  <!-- ==================== LAYER 3: MAIN CHARACTER (TERRIFIED WOMAN) ==================== -->
+  <!-- Character Group with Shadow -->
+  <g id="terrified-woman" filter="url(#shadow-soft)">
+    
+    <!-- Shadow Cast on Back Wall & Floor by Woman -->
+    <path d="M 220 960 C 200 800 210 600 270 500 C 350 480 450 550 490 680 C 510 800 540 960 540 960 Z" fill="#030609" opacity="0.8" filter="url(#light-blur)" />
+
+    <!-- REAR HAIR (Behind shoulders/head) -->
+    <path d="M 290 440 C 250 480 230 580 240 680 C 245 720 270 750 280 770 C 295 720 300 600 300 500 Z" fill="url(#hair-grad)" />
+    <path d="M 410 440 C 450 500 480 620 470 730 C 460 780 430 820 410 840 C 430 770 430 650 420 520 Z" fill="url(#hair-grad)" />
+
+    <!-- TORSO / CLOTHING -->
+    <!-- Back against the wall, hunched shoulders in panic -->
+    <!-- Outer Dark Jacket / Coat -->
+    <path d="M 270 560 C 250 590 235 680 230 780 C 225 850 210 930 200 970 L 330 970 L 340 780 C 340 720 330 630 320 570 Z" fill="url(#jacket-grad)" />
+    <path d="M 430 560 C 450 600 460 670 475 750 C 490 830 510 920 525 970 L 380 970 L 380 780 C 390 700 410 620 430 560 Z" fill="url(#jacket-grad)" />
+
+    <!-- Jacket Folds & Shading (Left & Right Sides) -->
+    <path d="M 270 560 C 290 620 300 700 295 820 C 290 890 270 970 270 970 L 350 970 C 350 970 360 850 350 750 C 345 680 330 600 320 570 Z" fill="#121a21" />
+    <path d="M 430 560 C 420 620 400 710 405 820 C 410 890 425 970 425 970 L 350 970 C 350 970 350 870 355 770 C 360 670 400 600 430 560 Z" fill="#192530" />
+
+    <!-- Inner T-Shirt / Blouse (Tense chest/neck area) -->
+    <path d="M 320 570 C 330 550 370 550 380 570 C 390 630 395 720 390 820 L 310 820 C 305 720 310 630 320 570 Z" fill="#7a8a96" />
+    <path d="M 320 570 C 340 580 360 580 380 570 L 385 640 C 355 660 340 640 315 640 Z" fill="#485763" />
+    <!-- Collarbones & Neck Base -->
+    <path d="M 335 535 C 345 545 355 548 360 548 C 365 548 375 545 385 535 L 380 570 C 360 575 340 575 320 570 Z" fill="url(#skin-base)" />
+    <!-- Collarbone Shadows -->
+    <path d="M 338 542 Q 350 550 358 546" stroke="#422e2b" stroke-width="2" fill="none" opacity="0.6" />
+    <path d="M 382 542 Q 370 550 362 546" stroke="#422e2b" stroke-width="2" fill="none" opacity="0.6" />
+
+    <!-- LEFT ARM & HAND (Pressed against back wall in terror) -->
+    <!-- Upper Arm -->
+    <path d="M 270 560 C 240 590 210 650 195 720 C 185 760 180 800 180 830 L 225 830 C 230 790 240 730 255 670 C 270 630 290 580 290 580 Z" fill="url(#jacket-grad)" />
+    <!-- Forearm & Hand Pressed Flat to Wall -->
+    <path d="M 180 830 C 175 870 170 910 165 940 L 205 940 C 210 910 215 870 225 830 Z" fill="#121a21" />
+    <!-- Left Hand Fingers Spreading on Wall -->
+    <path d="M 165 940 C 160 955 150 970 145 985 C 143 990 148 995 152 990 C 158 978 168 962 172 950 Z" fill="url(#skin-base)" /> <!-- Pinky -->
+    <path d="M 172 945 C 170 965 162 985 158 1005 C 156 1010 162 1012 165 1006 C 172 990 180 970 182 950 Z" fill="url(#skin-base)" /> <!-- Ring -->
+    <path d="M 182 948 C 182 970 178 995 176 1015 C 175 1022 181 1022 183 1015 C 188 995 192 970 192 950 Z" fill="url(#skin-base)" /> <!-- Middle -->
+    <path d="M 192 948 C 196 968 198 990 200 1008 C 201 1014 206 1013 205 1006 C 201 988 198 966 198 945 Z" fill="url(#skin-base)" /> <!-- Index -->
+    <path d="M 198 940 C 205 950 215 960 222 968 C 226 972 230 967 226 962 C 218 954 208 944 204 938 Z" fill="url(#skin-base)" /> <!-- Thumb -->
+
+    <!-- NECK AND HEAD (Turned slightly, tilted in fright) -->
+    <!-- Neck -->
+    <path d="M 335 470 L 385 470 L 387 545 C 370 552 350 552 333 545 Z" fill="url(#skin-base)" />
+    <!-- Neck Shadow under chin -->
+    <path d="M 335 470 C 350 495 370 495 385 470 C 387 500 375 525 333 525 Z" fill="#4a302c" opacity="0.7" />
+
+    <!-- Head Base Structure -->
+    <!-- Jaw & Face Outline -->
+    <path d="M 310 370 C 305 430 325 480 360 495 C 395 480 415 430 410 370 C 405 310 315 310 310 370 Z" fill="url(#skin-base)" />
+
+    <!-- Ears -->
+    <ellipse cx="308" cy="405" rx="7" ry="14" fill="url(#skin-base)" />
+    <ellipse cx="412" cy="405" rx="7" ry="14" fill="url(#skin-base)" />
+
+    <!-- FACIAL FEATURES (PANIC / TERROR EXPRESSION) -->
+    
+    <!-- Eyes Wide With Terror -->
+    <!-- Left Eye Socket Shadow -->
+    <ellipse cx="338" cy="390" rx="16" ry="14" fill="#5c3f38" opacity="0.4" />
+    <!-- Right Eye Socket Shadow -->
+    <ellipse cx="382" cy="390" rx="16" ry="14" fill="#5c3f38" opacity="0.4" />
+
+    <!-- Left Eyeball (Sclera) - Wide Open -->
+    <path d="M 324 390 Q 338 376 352 390 Q 338 402 324 390 Z" fill="#f0f5f8" />
+    <path d="M 324 390 Q 338 376 352 390 Z" fill="#ffffff" />
+    <!-- Right Eyeball (Sclera) - Wide Open -->
+    <path d="M 368 390 Q 382 376 396 390 Q 382 402 368 390 Z" fill="#f0f5f8" />
+    <path d="M 368 390 Q 382 376 396 390 Z" fill="#ffffff" />
+
+    <!-- Irises (Dilated in Fear, looking towards right foreground/button/threat) -->
+    <circle cx="340" cy="389" r="6" fill="#2b4353" />
+    <circle cx="384" cy="389" r="6" fill="#2b4353" />
+    <!-- Dilated Pupils -->
+    <circle cx="341" cy="389" r="4" fill="#05080a" />
+    <circle cx="385" cy="389" r="4" fill="#05080a" />
+    <!-- Eye Catchlights (Highlights showing light from ceiling) -->
+    <circle cx="339" cy="386" r="1.5" fill="#ffffff" />
+    <circle cx="383" cy="386" r="1.5" fill="#ffffff" />
+    <circle cx="343" cy="391" r="0.8" fill="#ffffff" opacity="0.7" />
+    <circle cx="387" cy="391" r="0.8" fill="#ffffff" opacity="0.7" />
+
+    <!-- Eyelids & Eyelashes -->
+    <path d="M 322 388 Q 338 372 354 388" stroke="#1c1210" stroke-width="2.5" fill="none" />
+    <path d="M 366 388 Q 382 372 398 388" stroke="#1c1210" stroke-width="2.5" fill="none" />
+    <!-- Lower Eyelids / Tense Bags under eyes -->
+    <path d="M 326 394 Q 338 403 350 394" stroke="#523630" stroke-width="1" fill="none" />
+    <path d="M 370 394 Q 382 403 394 394" stroke="#523630" stroke-width="1" fill="none" />
+
+    <!-- Eyebrows (Distressed, Raised High in Center, Slanted) -->
+    <path d="M 320 375 Q 338 360 354 368" stroke="#1a0f0d" stroke-width="3.5" stroke-linecap="round" fill="none" />
+    <path d="M 398 375 Q 380 360 364 368" stroke="#1a0f0d" stroke-width="3.5" stroke-linecap="round" fill="none" />
+    <!-- Forehead Stress Wrinkles -->
+    <path d="M 340 352 Q 360 347 380 352" stroke="#6e4a42" stroke-width="1" fill="none" opacity="0.6" />
+    <path d="M 345 345 Q 360 342 375 345" stroke="#6e4a42" stroke-width="1" fill="none" opacity="0.5" />
+
+    <!-- Nose (Realistic anatomy with shadows & highlights) -->
+    <path d="M 360 380 L 357 415 L 350 422 Q 360 427 370 422 L 363 415 Z" fill="url(#skin-base)" />
+    <!-- Nose Shadow Left -->
+    <path d="M 357 390 L 354 420 L 360 424 L 360 390 Z" fill="#543731" opacity="0.4" />
+    <!-- Nostrils -->
+    <ellipse cx="353" cy="422" rx="2.5" ry="1.5" fill="#1c0d0b" />
+    <ellipse cx="367" cy="422" rx="2.5" ry="1.5" fill="#1c0d0b" />
+    <path d="M 348 420 Q 360 414 372 420" stroke="#3d231e" stroke-width="1" fill="none" />
+
+    <!-- Mouth (Open in Silent Gasp / Horror) -->
+    <!-- Mouth Cavity Outer -->
+    <path d="M 336 445 Q 360 435 384 445 Q 388 470 360 475 Q 332 470 336 445 Z" fill="#1a0507" />
+    <!-- Inside Mouth / Dark Cavity & Tongue -->
+    <path d="M 342 460 Q 360 452 378 460 Q 370 472 360 472 Q 350 472 342 460 Z" fill="#5e141d" />
+    <!-- Upper Teeth -->
+    <path d="M 340 446 Q 360 440 380 446 L 378 451 Q 360 446 342 451 Z" fill="#e8edf0" />
+    <!-- Upper Lip -->
+    <path d="M 334 444 Q 348 438 360 442 Q 372 438 386 444 Q 372 441 360 445 Q 348 441 334 444 Z" fill="#80534c" />
+    <!-- Lower Lip (Tense, pulled down) -->
+    <path d="M 336 445 Q 360 478 384 445 Q 375 478 360 480 Q 345 478 336 445 Z" fill="#6e423b" />
+    <!-- Chin Shadow/Dimple -->
+    <path d="M 350 487 Q 360 491 370 487" stroke="#4a2e28" stroke-width="1.5" fill="none" opacity="0.7" />
+
+    <!-- Tears / Sweat Droplets of Panic -->
+    <path d="M 330 400 Q 328 415 326 425" stroke="#dcf0fa" stroke-width="1.5" fill="none" opacity="0.7" />
+    <circle cx="326" cy="426" r="1.5" fill="#ffffff" opacity="0.9" />
+    <path d="M 388 398 Q 390 410 391 420" stroke="#dcf0fa" stroke-width="1.2" fill="none" opacity="0.6" />
+
+    <!-- Red Light Highlight Cast on Right Side of Her Face -->
+    <path d="M 360 340 C 390 355 410 400 410 440 C 405 470 385 490 360 495 C 390 480 415 430 410 370 Z" fill="url(#skin-red-highlight)" />
+
+    <!-- FOREGROUND HAIR (Framing Face dynamically) -->
+    <!-- Strands on Left -->
+    <path d="M 330 325 C 310 340 295 380 290 430 C 285 480 295 530 310 560 C 300 510 295 450 305 400 C 312 365 325 340 330 325 Z" fill="url(#hair-grad)" />
+    <!-- Strands on Right -->
+    <path d="M 380 325 C 410 335 425 370 430 420 C 435 470 425 530 405 575 C 420 520 428 450 418 395 C 410 355 390 335 380 325 Z" fill="url(#hair-grad)" />
+    <!-- Disheveled Front Bangs / Loose Strands -->
+    <path d="M 345 330 Q 330 365 322 410" stroke="#1c100d" stroke-width="2.5" fill="none" />
+    <path d="M 365 328 Q 355 360 348 395" stroke="#2b1a16" stroke-width="2" fill="none" />
+    <path d="M 375 330 Q 385 370 395 405" stroke="#1c100d" stroke-width="2" fill="none" />
+
+    <!-- RIGHT ARM & OUTSTRETCHED HAND (DESPERATELY REACHING TO BUTTON) -->
+    <!-- Right Shoulder & Upper Arm (Extending Forward/Right) -->
+    <path d="M 430 560 C 470 580 510 610 540 650 L 510 700 C 470 660 440 620 410 590 Z" fill="url(#jacket-grad)" />
+    <!-- Forearm extending diagonally towards control panel -->
+    <path d="M 540 650 C 575 670 610 695 640 710 L 625 745 C 590 730 550 700 510 700 Z" fill="#121a21" />
+    <!-- Sleeve Cuff -->
+    <ellipse cx="632" cy="727" rx="10" ry="18" fill="#090d12" stroke="#253544" stroke-width="1.5" />
+
+    <!-- Outstretched Hand & Anatomically Accurate Fingers Reaching to Glowing Red Button -->
+    <g id="reaching-hand">
+      <!-- Hand Palm / Back Shadow -->
+      <path d="M 635 715 C 645 710 655 708 662 712 C 665 718 662 728 658 735 C 650 742 640 740 632 735 Z" fill="url(#skin-base)" />
+      
+      <!-- Red Glow Intense on Reaching Hand -->
+      <path d="M 635 710 C 650 705 670 710 675 725 C 670 740 650 745 632 738 Z" fill="url(#skin-red-highlight)" />
+
+      <!-- Thumb (Tense, curled slightly upward) -->
+      <path d="M 636 714 C 640 702 646 693 652 688 C 655 686 658 689 656 693 C 650 700 644 708 642 717 Z" fill="url(#skin-base)" stroke="#3a221d" stroke-width="0.5" />
+      <!-- Thumb Nail -->
+      <path d="M 651 689 C 653 687 656 688 655 691 C 653 693 651 692 651 689 Z" fill="#e8d0cb" />
+
+      <!-- Index Finger (Extends closest to the button, nearly touching!) -->
+      <path d="M 654 713 C 663 709 674 707 682 708 C 686 709 686 713 681 715 C 673 716 663 717 655 721 Z" fill="url(#skin-base)" stroke="#3a221d" stroke-width="0.5" />
+      <!-- Fingernail Index -->
+      <path d="M 679 708 C 683 709 684 712 680 714 C 678 713 678 710 679 708 Z" fill="#f0dcd8" />
+      <circle cx="683" cy="711" r="3" fill="#ff4455" opacity="0.8" filter="url(#glow-red)" /> <!-- Finger tip red catchlight -->
+
+      <!-- Middle Finger (Tense, slightly bent) -->
+      <path d="M 658 720 C 668 718 678 718 685 721 C 688 723 687 726 682 727 C 674 726 665 726 657 728 Z" fill="url(#skin-base)" stroke="#3a221d" stroke-width="0.5" />
+      <!-- Fingernail Middle -->
+      <path d="M 681 721 C 685 722 685 725 681 726 Z" fill="#e8d0cb" />
+
+      <!-- Ring Finger -->
+      <path d="M 656 727 C 665 727 674 729 680 733 C 683 735 680 738 676 737 C 668 735 660 733 653 733 Z" fill="url(#skin-base)" stroke="#3a221d" stroke-width="0.5" />
+
+      <!-- Pinky Finger (Curled back in strain) -->
+      <path d="M 650 734 C 658 737 665 742 670 747 C 672 749 669 751 666 749 C 660 744 654 740 647 737 Z" fill="url(#skin-base)" stroke="#3a221d" stroke-width="0.5" />
+
+      <!-- Knuckle Highlights & Strain Lines -->
+      <path d="M 645 715 Q 650 722 648 732" stroke="#4a2e28" stroke-width="1" fill="none" opacity="0.8" />
+      <path d="M 655 715 L 658 720 M 660 720 L 663 726" stroke="#3a201a" stroke-width="0.8" />
+    </g>
+  </g>
+
+  <!-- ==================== LAYER 4: FOREGROUNDAtmospheric EFFECTS & VIGNETTE ==================== -->
+  
+  <!-- Creeping Horror Shadow in Immediate Foreground (Bottom/Sides) -->
+  <!-- Dark Vignette Envelope -->
+  <path d="M 0 0 L 720 0 L 720 1280 L 0 1280 Z" fill="none" stroke="#010203" stroke-width="80" opacity="0.4" />
+  <path d="M 0 0 L 720 0 L 720 1280 L 0 1280 Z" fill="none" stroke="#000000" stroke-width="140" opacity="0.3" filter="url(#heavy-blur)" />
+
+  <!-- Dense Fog / Smoke Rolling on the Floor (feGaussianBlur) -->
+  <path d="M -50 1100 Q 150 1020 350 1080 T 770 1040 L 770 1300 L -50 1300 Z" fill="url(#fog-grad)" filter="url(#light-blur)" opacity="0.9" />
+  <path d="M -50 1180 Q 200 1120 450 1160 T 770 1100 L 770 1300 L -50 1300 Z" fill="#0a1520" filter="url(#heavy-blur)" opacity="0.7" />
+  <path d="M 100 1200 Q 350 1140 600 1220 L 720 1280 L 0 1280 Z" fill="#04080c" filter="url(#light-blur)" opacity="0.9" />
+
+  <!-- Mysterious Shadowy Claws / Tentacle Vignette encroaching from Left Foreground -->
+  <g id="foreground-threat-shadow" opacity="0.92" filter="url(#light-blur)">
+    <!-- Ominous Silhouette framing the viewer's perspective -->
+    <path d="M -20 300 Q 80 420 40 600 T 120 900 T -20 1200 Z" fill="#010203" />
+    <path d="M 0 750 Q 140 720 180 760 T 60 880 Z" fill="#010203" />
+    <path d="M 0 450 Q 160 480 200 440 T 40 350 Z" fill="#010203" />
+  </g>
+
+  <!-- Final Lighting Polish: Cold Top Light Overlay & Warm Red Accent Blend -->
+  <!-- Top Cold Highlight Cone Overlay -->
+  <polygon points="340,60 380,60 550,1280 170,1280" fill="#a6e1ff" opacity="0.04" style="mix-blend-mode: overlay;" />
+
+  <!-- Subtle Red Dust Particles Near Button -->
+  <circle cx="640" cy="700" r="1.5" fill="#ff4455" opacity="0.6" filter="url(#glow-soft-white)" />
+  <circle cx="610" cy="740" r="2.5" fill="#ff1133" opacity="0.4" filter="url(#glow-soft-white)" />
+  <circle cx="670" cy="670" r="1.0" fill="#ff8899" opacity="0.5" />
+  <circle cx="590" cy="780" r="2.0" fill="#aa0011" opacity="0.5" filter="url(#light-blur)" />
+
+</svg>

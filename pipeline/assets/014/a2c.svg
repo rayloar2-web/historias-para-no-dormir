@@ -1,0 +1,506 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="720" height="1280">
+  <defs>
+    <!-- Background Gradients -->
+    <linearGradient id="wall-grad-left" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#05080b" />
+      <stop offset="70%" stop-color="#0c151a" />
+      <stop offset="100%" stop-color="#141f24" />
+    </linearGradient>
+
+    <linearGradient id="wall-grad-right" x1="100%" y1="0%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#05080b" />
+      <stop offset="70%" stop-color="#0c151a" />
+      <stop offset="100%" stop-color="#141f24" />
+    </linearGradient>
+
+    <linearGradient id="ceiling-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#020305" />
+      <stop offset="80%" stop-color="#0a1014" />
+      <stop offset="100%" stop-color="#10191f" />
+    </linearGradient>
+
+    <linearGradient id="floor-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#080c0f" />
+      <stop offset="25%" stop-color="#0f1619" />
+      <stop offset="100%" stop-color="#040608" />
+    </linearGradient>
+
+    <!-- Elevator Metal Gradients -->
+    <linearGradient id="metal-frame" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1a2327" />
+      <stop offset="30%" stop-color="#2a373d" />
+      <stop offset="50%" stop-color="#182226" />
+      <stop offset="70%" stop-color="#2d3b41" />
+      <stop offset="100%" stop-color="#0e1417" />
+    </linearGradient>
+
+    <linearGradient id="door-panel-left" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#182024" />
+      <stop offset="20%" stop-color="#253238" />
+      <stop offset="85%" stop-color="#1b2429" />
+      <stop offset="96%" stop-color="#3d4e57" />
+      <stop offset="100%" stop-color="#0d1316" />
+    </linearGradient>
+
+    <linearGradient id="door-panel-right" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0d1316" />
+      <stop offset="4%" stop-color="#384952" />
+      <stop offset="15%" stop-color="#1b2429" />
+      <stop offset="80%" stop-color="#232e33" />
+      <stop offset="100%" stop-color="#13191c" />
+    </linearGradient>
+
+    <!-- Indicator Light Glows -->
+    <radialGradient id="red-glow-strong" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff2a2a" stop-opacity="1" />
+      <stop offset="25%" stop-color="#e60000" stop-opacity="0.8" />
+      <stop offset="60%" stop-color="#8a0000" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#500000" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="red-ambient" cx="50%" cy="25%" r="60%">
+      <stop offset="0%" stop-color="#ff0a1e" stop-opacity="0.35" />
+      <stop offset="40%" stop-color="#99000d" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="cold-light-overhead" cx="50%" cy="0%" r="70%">
+      <stop offset="0%" stop-color="#79a8a9" stop-opacity="0.25" />
+      <stop offset="45%" stop-color="#2d494d" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#03080a" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Character Shading -->
+    <linearGradient id="skin-lit" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#090d0e" />
+      <stop offset="40%" stop-color="#3b4d4f" />
+      <stop offset="70%" stop-color="#758e8f" />
+      <stop offset="90%" stop-color="#a2babb" />
+      <stop offset="100%" stop-color="#3d5254" />
+    </linearGradient>
+
+    <linearGradient id="blood-drip" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4a0004" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#1f0002" stop-opacity="0.2" />
+    </linearGradient>
+
+    <!-- Filters for Atmosphere -->
+    <filter id="blur-fog" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="16" />
+    </filter>
+
+    <filter id="soft-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="6" />
+    </filter>
+
+    <filter id="heavy-glow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="22" />
+    </filter>
+
+    <!-- Tile Texture Pattern for Floor -->
+    <pattern id="floor-tile" width="80" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(0)">
+      <path d="M 0 0 L 80 0 L 80 40 L 0 40 Z" fill="none" stroke="#080e12" stroke-width="1.5" />
+    </pattern>
+
+    <style>
+      /* Floor indicator lights sequence animation */
+      @keyframes seq9 {
+        0%, 15% { fill: #ff2222; opacity: 1; filter: drop-shadow(0 0 5px #ff0000); }
+        20%, 100% { fill: #2b0505; opacity: 0.25; filter: none; }
+      }
+      @keyframes seq10 {
+        0%, 18% { fill: #2b0505; opacity: 0.25; filter: none; }
+        25%, 40% { fill: #ff2222; opacity: 1; filter: drop-shadow(0 0 5px #ff0000); }
+        45%, 100% { fill: #2b0505; opacity: 0.25; filter: none; }
+      }
+      @keyframes seq11 {
+        0%, 43% { fill: #2b0505; opacity: 0.25; filter: none; }
+        50%, 65% { fill: #ff2222; opacity: 1; filter: drop-shadow(0 0 5px #ff0000); }
+        70%, 100% { fill: #2b0505; opacity: 0.25; filter: none; }
+      }
+      @keyframes seq12 {
+        0%, 68% { fill: #2b0505; opacity: 0.25; filter: none; }
+        75%, 96% { fill: #ff1a1a; opacity: 1; filter: drop-shadow(0 0 8px #ff0000); }
+        98%, 100% { fill: #2b0505; opacity: 0.3; filter: none; }
+      }
+
+      /* Indicator glow pulse */
+      @keyframes indicatorAmbientPulse {
+        0%, 68% { opacity: 0.25; transform: scale(0.95); }
+        75%, 96% { opacity: 0.85; transform: scale(1.08); }
+        100% { opacity: 0.25; transform: scale(0.95); }
+      }
+
+      /* Flickering cold overhead bulb */
+      @keyframes flicker {
+        0%, 100% { opacity: 0.85; }
+        3% { opacity: 0.4; }
+        6% { opacity: 0.8; }
+        7% { opacity: 0.2; }
+        9% { opacity: 0.9; }
+        45% { opacity: 0.85; }
+        46% { opacity: 0.6; }
+        47% { opacity: 0.85; }
+        82% { opacity: 0.85; }
+        83% { opacity: 0.3; }
+        84% { opacity: 0.75; }
+      }
+
+      /* Unsettling eye twitch */
+      @keyframes twitch {
+        0%, 92%, 100% { transform: translate(0, 0); }
+        93% { transform: translate(-1.5px, 0.5px); }
+        95% { transform: translate(1px, -1px); }
+      }
+
+      /* Low volumetric fog breathing */
+      @keyframes fogFloat {
+        0% { transform: translateX(-30px); opacity: 0.3; }
+        50% { transform: translateX(25px); opacity: 0.45; }
+        100% { transform: translateX(-30px); opacity: 0.3; }
+      }
+
+      .flicker-light { animation: flicker 7s infinite; }
+      .light-9 { animation: seq9 8s infinite ease-in-out; }
+      .light-10 { animation: seq10 8s infinite ease-in-out; }
+      .light-11 { animation: seq11 8s infinite ease-in-out; }
+      .light-12 { animation: seq12 8s infinite ease-in-out; }
+      .red-pulse-bg { animation: indicatorAmbientPulse 8s infinite ease-in-out; transform-origin: 360px 195px; }
+      .creature-pupil { animation: twitch 10s infinite; transform-origin: 345px 580px; }
+      .mist { animation: fogFloat 14s infinite ease-in-out; }
+    </style>
+  </defs>
+
+  <!-- ================= LAYER 1: DEEP BACKGROUND (Walls, Ceiling, Floor) ================= -->
+  <g id="hallway-architecture">
+    <!-- Ceiling -->
+    <polygon points="0,0 720,0 590,210 130,210" fill="url(#ceiling-grad)" />
+    <!-- Overhead dirty lamp fixture -->
+    <rect x="310" y="60" width="100" height="12" rx="2" fill="#0d1417" stroke="#05080a" stroke-width="2" />
+    <rect x="320" y="72" width="80" height="4" fill="#a6d5d6" opacity="0.8" class="flicker-light" />
+    <ellipse cx="360" cy="74" rx="140" ry="40" fill="#6ba7a8" opacity="0.08" class="flicker-light" filter="url(#soft-glow)" />
+
+    <!-- Left Wall (with perspective receding into elevator) -->
+    <polygon points="0,0 130,210 130,970 0,1280" fill="url(#wall-grad-left)" />
+    <!-- Left Wall Moldings & Tile Perspective Lines -->
+    <line x1="0" y1="260" x2="130" y2="330" stroke="#060c0e" stroke-width="3" />
+    <line x1="0" y1="520" x2="130" y2="520" stroke="#060c0e" stroke-width="3" />
+    <line x1="0" y1="780" x2="130" y2="710" stroke="#060c0e" stroke-width="3" />
+    <line x1="0" y1="1040" x2="130" y2="900" stroke="#050a0c" stroke-width="4" />
+    <!-- Left Wall Grunge & Stains -->
+    <path d="M 60,300 Q 80,420 50,560 Q 30,620 40,730" fill="none" stroke="#030507" stroke-width="18" opacity="0.6" filter="url(#soft-glow)" />
+    <path d="M 90,340 Q 105,440 95,500" fill="none" stroke="#120102" stroke-width="6" opacity="0.4" />
+
+    <!-- Right Wall -->
+    <polygon points="720,0 590,210 590,970 720,1280" fill="url(#wall-grad-right)" />
+    <!-- Right Wall Perspective Lines -->
+    <line x1="720" y1="260" x2="590" y2="330" stroke="#060c0e" stroke-width="3" />
+    <line x1="720" y1="520" x2="590" y2="520" stroke="#060c0e" stroke-width="3" />
+    <line x1="720" y1="780" x2="590" y2="710" stroke="#060c0e" stroke-width="3" />
+    <line x1="720" y1="1040" x2="590" y2="900" stroke="#050a0c" stroke-width="4" />
+    <!-- Peeling Wallpaper / Cracks on Right Wall -->
+    <path d="M 630,280 L 650,340 L 640,410 L 670,490" fill="none" stroke="#030608" stroke-width="3" opacity="0.8" />
+    <path d="M 645,350 Q 680,380 665,460" fill="none" stroke="#020405" stroke-width="12" opacity="0.5" filter="url(#soft-glow)" />
+
+    <!-- Floor with Perspective -->
+    <polygon points="0,1280 130,970 590,970 720,1280" fill="url(#floor-grad)" />
+    
+    <!-- Floor Tiles Perspective Lines -->
+    <g opacity="0.35">
+      <!-- Transverse Lines -->
+      <line x1="108" y1="1020" x2="612" y2="1020" stroke="#030507" stroke-width="2" />
+      <line x1="82" y1="1080" x2="638" y2="1080" stroke="#030507" stroke-width="3" />
+      <line x1="50" y1="1155" x2="670" y2="1155" stroke="#030507" stroke-width="3.5" />
+      <line x1="15" y1="1245" x2="705" y2="1245" stroke="#020406" stroke-width="4" />
+      <!-- Vanishing Perspective Lines -->
+      <line x1="130" y1="970" x2="-60" y2="1280" stroke="#04070a" stroke-width="2" />
+      <line x1="205" y1="970" x2="90" y2="1280" stroke="#04070a" stroke-width="2.5" />
+      <line x1="285" y1="970" x2="235" y2="1280" stroke="#04070a" stroke-width="2.5" />
+      <line x1="360" y1="970" x2="360" y2="1280" stroke="#04070a" stroke-width="3" />
+      <line x1="435" y1="970" x2="485" y2="1280" stroke="#04070a" stroke-width="2.5" />
+      <line x1="515" y1="970" x2="630" y2="1280" stroke="#04070a" stroke-width="2.5" />
+      <line x1="590" y1="970" x2="780" y2="1280" stroke="#04070a" stroke-width="2" />
+    </g>
+
+    <!-- Dirty Floor Puddle / Reflections -->
+    <ellipse cx="370" cy="1115" rx="160" ry="38" fill="#020304" />
+    <path d="M 230,1110 C 260,1090 320,1095 380,1102 C 450,1110 510,1098 525,1120 C 535,1135 480,1145 410,1148 C 310,1152 220,1135 230,1110 Z" fill="#070c0e" opacity="0.8" />
+    <!-- Distorted Reflection of Indicator Light in Puddle -->
+    <ellipse cx="365" cy="1120" rx="28" ry="7" fill="#80030a" opacity="0.4" filter="url(#soft-glow)" />
+    <ellipse cx="366" cy="1120" rx="12" ry="3" fill="#ff2222" opacity="0.3" filter="url(#soft-glow)" />
+  </g>
+
+  <!-- ================= LAYER 2: ELEVATOR SHAFT & INNER ENTITY (Midground Depth) ================= -->
+  
+  <!-- Outer Elevator Portal Architrave / Frame -->
+  <g id="elevator-frame">
+    <!-- Outer Heavy Steel Architrave -->
+    <rect x="130" y="210" width="460" height="760" fill="url(#metal-frame)" stroke="#090d0f" stroke-width="4" />
+    <rect x="155" y="295" width="410" height="675" fill="#040607" />
+    <!-- Beveled inner trim -->
+    <polygon points="130,210 155,240 155,970 130,970" fill="#0f1518" />
+    <polygon points="590,210 565,240 565,970 590,970" fill="#243036" />
+    <polygon points="130,210 590,210 565,240 155,240" fill="#1b252a" />
+  </g>
+
+  <!-- Deep Elevator Interior (Pitch Black Darkness) -->
+  <g id="elevator-interior-slit">
+    <!-- The void behind the slightly open doors -->
+    <rect x="305" y="295" width="95" height="675" fill="#010203" />
+
+    <!-- ================= THE HORROR ENTITY (Anatomical, Recognizable, Peering from Gap) ================= -->
+    <g id="horror-character" transform="translate(10, 0)">
+      <!-- Back of Head / Shadow Body Mass -->
+      <path d="M 300,500 C 300,440 335,435 360,445 C 385,455 395,500 395,570 C 395,640 380,720 370,780 L 310,780 Z" fill="#030505" />
+
+      <!-- Pale, Emaciated Neck & Jawline -->
+      <path d="M 335,590 Q 338,655 348,705 Q 330,710 320,725" stroke="#162022" stroke-width="1.5" fill="#080c0d" />
+
+      <!-- Gaunt Face Silhouette emerging from darkness -->
+      <!-- Left side of face bathed in faint cyan/red edge light -->
+      <path d="M 335,475 
+               C 342,472 355,475 362,485 
+               C 368,493 372,508 368,522 
+               C 365,532 358,538 365,548 
+               C 372,558 375,572 368,588 
+               C 362,602 352,612 340,618 
+               C 334,612 330,600 330,585
+               Z" 
+            fill="#121a1d" />
+
+      <!-- Anatomical Shading of the Face (Cheekbone, Brow, Jaw) -->
+      <!-- Sunken Eye Socket -->
+      <ellipse cx="350" cy="518" rx="11" ry="8" fill="#050809" />
+      <path d="M 340,511 Q 352,508 361,514" fill="none" stroke="#2a393d" stroke-width="2" /> <!-- Brow Ridge -->
+      
+      <!-- Unnerving, Detailed Eye -->
+      <ellipse cx="350" cy="518" rx="7" ry="5.5" fill="#5a6e6f" opacity="0.8" />
+      <ellipse cx="351" cy="518" rx="5" ry="4.5" fill="#9ab4b5" />
+      <!-- Pupil with Twitch Animation -->
+      <g class="creature-pupil">
+        <circle cx="351" cy="518" r="2.2" fill="#050708" />
+        <circle cx="352" cy="516.8" r="0.8" fill="#ffffff" /> <!-- Glint / Specular Light -->
+      </g>
+      <!-- Bloodshot Eye Veins -->
+      <path d="M 345,518 Q 348,519 350,518 M 355,517 Q 357,519 356,521" stroke="#570909" stroke-width="0.6" fill="none" />
+
+      <!-- Emaciated Nose Structure -->
+      <path d="M 360,518 L 366,546 L 358,552" fill="none" stroke="#2e3f42" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+      <ellipse cx="360" cy="552" rx="3" ry="1.8" fill="#06090a" />
+
+      <!-- Sunken Zygomatic Arch (Cheek Hollow) -->
+      <path d="M 362,538 C 352,545 345,562 346,575" fill="none" stroke="#080e10" stroke-width="4" filter="url(#soft-glow)" />
+
+      <!-- Sickly, Parted Mouth with Visible Teeth -->
+      <path d="M 345,578 Q 358,575 368,582" stroke="#090c0d" stroke-width="3" fill="none" /> <!-- Mouth slit -->
+      <path d="M 348,580 Q 358,578 366,584 Q 357,589 348,580 Z" fill="#020303" /> <!-- Cavity -->
+      <!-- Teeth -->
+      <rect x="352" y="579" width="2" height="3" fill="#8d9ea0" rx="0.5" />
+      <rect x="355" y="579.5" width="2.2" height="3.2" fill="#9db0b2" rx="0.5" />
+      <rect x="358" y="580.2" width="1.9" height="2.8" fill="#75888a" rx="0.5" />
+      <rect x="361" y="581" width="1.8" height="2.5" fill="#607274" rx="0.5" />
+      <!-- Lower Chapped Lip Shadow -->
+      <path d="M 349,585 Q 358,589 365,586" stroke="#1c2527" stroke-width="1.5" fill="none" />
+
+      <!-- Greasy, Matted Wet Strands of Hair -->
+      <g stroke="#090d0f" stroke-width="1.8" fill="none" stroke-linecap="round">
+        <path d="M 340,465 Q 345,505 341,535 Q 338,560 334,580" />
+        <path d="M 348,460 Q 358,485 360,505" />
+        <path d="M 355,462 Q 368,480 373,515 Q 375,540 371,570" />
+        <path d="M 363,466 Q 380,500 384,545 Q 386,590 380,630" />
+        <path d="M 335,475 Q 344,520 348,550" stroke="#162024" stroke-width="1" />
+        <path d="M 352,468 Q 364,510 367,538" stroke="#1c272a" stroke-width="1" />
+      </g>
+    </g>
+
+    <!-- Crimson Environmental Cast Shadow Over Face -->
+    <rect x="305" y="440" width="95" height="260" fill="url(#red-ambient)" opacity="0.5" mix-blend-mode="multiply" />
+  </g>
+
+  <!-- ================= LAYER 3: FOREGROUND (Sliding Doors, Indicator, Hands, Frame) ================= -->
+
+  <!-- Left Elevator Door (Ajar to the right) -->
+  <g id="left-door">
+    <rect x="155" y="295" width="165" height="675" fill="url(#door-panel-left)" stroke="#090d0f" stroke-width="1.5" />
+    <!-- Vertical door grooves and grime -->
+    <line x1="310" y1="295" x2="310" y2="970" stroke="#2a373d" stroke-width="1.5" />
+    <line x1="317" y1="295" x2="317" y2="970" stroke="#0a0f12" stroke-width="3" />
+    <line x1="319" y1="295" x2="319" y2="970" stroke="#3b4d54" stroke-width="1" /> <!-- Metallic Edge Highlight -->
+    <!-- Scratches & Drips on Left Door -->
+    <path d="M 240,450 L 245,490 M 270,620 L 273,645 M 200,710 L 208,760" stroke="#0a0e10" stroke-width="1.5" opacity="0.7" />
+    <path d="M 285,410 Q 288,480 286,530" stroke="#1a0406" stroke-width="2" opacity="0.5" />
+  </g>
+
+  <!-- Right Elevator Door (Slightly overlapping frame, leaving gap) -->
+  <g id="right-door">
+    <rect x="390" y="295" width="175" height="675" fill="url(#door-panel-right)" stroke="#090d0f" stroke-width="1.5" />
+    <!-- Inner edge bevel and rim -->
+    <line x1="391" y1="295" x2="391" y2="970" stroke="#3e5057" stroke-width="1.5" />
+    <line x1="394" y1="295" x2="394" y2="970" stroke="#090e11" stroke-width="3" />
+    <!-- Center Rubber Bumper -->
+    <rect x="389" y="295" width="3" height="675" fill="#040607" />
+    <!-- Dirt and Blood Smear on Right Door -->
+    <path d="M 405,520 Q 420,530 415,580 Q 410,610 425,650" fill="none" stroke="#2b0205" stroke-width="8" opacity="0.4" filter="url(#soft-glow)" />
+    <path d="M 412,540 L 414,600 M 420,565 L 422,620" stroke="#190204" stroke-width="1.5" opacity="0.6" />
+  </g>
+
+  <!-- Anatomical Pale Hand Gripping Edge of Left Door -->
+  <!-- Four fingers curled tightly around the steel door lip (x = 319) -->
+  <g id="creature-hand" transform="translate(1, -20)">
+    <!-- Finger 1: Index Finger (Top) -->
+    <!-- Proximal & Intermediate phalanx gripping metal border -->
+    <path d="M 312,610 
+             C 317,609 324,611 327,615 
+             C 329,619 328,626 323,628 
+             C 318,630 312,627 312,624 Z" 
+          fill="#526769" stroke="#1b2527" stroke-width="1.2" />
+    <!-- Distal knuckle highlight -->
+    <path d="M 324,614 Q 328,618 325,624" fill="none" stroke="#90a8a9" stroke-width="1.4" />
+    <!-- Dirty Cyanotic Fingernail -->
+    <path d="M 322,615 Q 325,618 323,622" fill="#1b2829" stroke="#0d1416" stroke-width="0.8" />
+
+    <!-- Finger 2: Middle Finger (Longer, heavy pressure) -->
+    <path d="M 310,634 
+             C 317,633 327,635 330,640 
+             C 332,645 330,652 324,655 
+             C 318,657 310,654 309,650 Z" 
+          fill="#4a5e60" stroke="#162022" stroke-width="1.2" />
+    <path d="M 326,638 Q 330,643 326,650" fill="none" stroke="#879fa1" stroke-width="1.5" />
+    <path d="M 324,639 Q 327,643 325,648" fill="#172324" stroke="#0a1012" stroke-width="0.8" />
+    <!-- Blood under nail -->
+    <circle cx="325" cy="647" r="1.2" fill="#3b0307" />
+
+    <!-- Finger 3: Ring Finger -->
+    <path d="M 311,661 
+             C 317,660 325,663 328,667 
+             C 330,672 327,678 322,680 
+             C 316,682 310,678 309,674 Z" 
+          fill="#445759" stroke="#141d1f" stroke-width="1.2" />
+    <path d="M 324,665 Q 328,670 324,676" fill="none" stroke="#799294" stroke-width="1.4" />
+    <path d="M 322,666 Q 325,670 323,674" fill="#131d1e" stroke="#080c0d" stroke-width="0.8" />
+
+    <!-- Finger 4: Little Finger (Pinky, tight curl) -->
+    <path d="M 313,687 
+             C 318,686 323,689 325,693 
+             C 327,697 325,703 320,705 
+             C 316,707 312,704 311,701 Z" 
+          fill="#394b4d" stroke="#10181a" stroke-width="1.2" />
+    <path d="M 322,691 Q 325,695 322,700" fill="none" stroke="#688082" stroke-width="1.2" />
+    <path d="M 320,692 Q 323,695 321,699" fill="#0d1416" stroke="#050809" stroke-width="0.7" />
+
+    <!-- Back of Hand / Tendons visible in door gap -->
+    <path d="M 312,612 C 298,620 292,650 295,700 C 297,710 305,712 312,703 Z" fill="#2b393b" opacity="0.85" />
+    <!-- Stretched Extensor Tendons -->
+    <line x1="300" y1="640" x2="315" y2="625" stroke="#485c5e" stroke-width="1.5" opacity="0.6" />
+    <line x1="301" y1="655" x2="316" y2="647" stroke="#485c5e" stroke-width="1.5" opacity="0.6" />
+    <line x1="299" y1="672" x2="315" y2="671" stroke="#405355" stroke-width="1.2" opacity="0.5" />
+    <!-- Dark Veins on Hand -->
+    <path d="M 298,660 Q 306,658 310,650" fill="none" stroke="#162528" stroke-width="1.2" />
+  </g>
+
+  <!-- ================= ELEVATOR FLOOR INDICATOR (KEY CINEMATIC ELEMENT) ================= -->
+  <g id="floor-indicator" transform="translate(0, 0)">
+    <!-- Heavy Cast Bronze / Iron Bezel Housing above door -->
+    <rect x="230" y="165" width="260" height="60" rx="8" fill="#0b1013" stroke="#1e292e" stroke-width="3" />
+    <rect x="236" y="171" width="248" height="48" rx="5" fill="#040608" stroke="#000000" stroke-width="2" />
+    <!-- Screws/Rivets on panel -->
+    <circle cx="242" cy="177" r="2" fill="#2d3b40" />
+    <circle cx="478" cy="177" r="2" fill="#2d3b40" />
+    <circle cx="242" cy="213" r="2" fill="#2d3b40" />
+    <circle cx="478" cy="213" r="2" fill="#2d3b40" />
+
+    <!-- Amber/Red Dim Diffusers Behind Cutouts -->
+    <rect x="252" y="177" width="40" height="36" rx="3" fill="#120202" />
+    <rect x="306" y="177" width="40" height="36" rx="3" fill="#120202" />
+    <rect x="360" y="177" width="40" height="36" rx="3" fill="#120202" />
+    <rect x="414" y="177" width="48" height="36" rx="3" fill="#120202" />
+
+    <!-- Pulsing Ambient Aura centered at indicator (Intensifies when 12 lights) -->
+    <circle cx="438" cy="195" r="160" fill="url(#red-glow-strong)" opacity="0.5" class="red-pulse-bg" pointer-events="none" />
+    <ellipse cx="360" cy="220" rx="280" ry="90" fill="url(#red-ambient)" opacity="0.7" pointer-events="none" />
+
+    <!-- Indicator Numbers (9, 10, 11, 12) with Sequenced Glow Animations -->
+    <!-- Number 9 -->
+    <g class="light-9">
+      <text x="272" y="204" font-family="'Courier New', Courier, monospace" font-size="24" font-weight="900" text-anchor="middle" letter-spacing="1">9</text>
+    </g>
+
+    <!-- Number 10 -->
+    <g class="light-10">
+      <text x="326" y="204" font-family="'Courier New', Courier, monospace" font-size="23" font-weight="900" text-anchor="middle" letter-spacing="-1">10</text>
+    </g>
+
+    <!-- Number 11 -->
+    <g class="light-11">
+      <text x="380" y="204" font-family="'Courier New', Courier, monospace" font-size="23" font-weight="900" text-anchor="middle" letter-spacing="-1">11</text>
+    </g>
+
+    <!-- Number 12 (Destination/Arrival floor - Ominous Blood Red) -->
+    <g class="light-12">
+      <text x="438" y="204" font-family="'Courier New', Courier, monospace" font-size="24" font-weight="900" text-anchor="middle" letter-spacing="-1">12</text>
+      <!-- Intense center filament flare on 12 -->
+      <circle cx="438" cy="195" r="14" fill="#ff0000" filter="url(#soft-glow)" opacity="0.6" />
+      <circle cx="438" cy="195" r="4" fill="#ffffff" opacity="0.7" />
+    </g>
+
+    <!-- Direction Arrow Down (Inactive/Dead) -->
+    <polygon points="468,190 474,198 462,198" fill="#1a0404" />
+    <polygon points="468,206 474,200 462,200" fill="#ff1a1a" opacity="0.6" class="light-12" />
+  </g>
+
+  <!-- Spill of Red Warning Light onto Elevator Lintel and Doors -->
+  <g id="red-light-cast" pointer-events="none">
+    <!-- Highlight on upper frame molding -->
+    <path d="M 230,225 L 490,225 L 530,240 L 190,240 Z" fill="#ff1111" opacity="0.12" mix-blend-mode="screen" />
+    <line x1="200" y1="240" x2="520" y2="240" stroke="#ff3b3b" stroke-width="2" opacity="0.3" filter="url(#soft-glow)" />
+
+    <!-- Glancing red highlight down the steel door edge -->
+    <line x1="319" y1="295" x2="319" y2="600" stroke="#ff2222" stroke-width="1.8" opacity="0.4" class="light-12" />
+    <line x1="391" y1="295" x2="391" y2="580" stroke="#ff2222" stroke-width="1.8" opacity="0.4" class="light-12" />
+
+    <!-- Red sheen on fingers knuckles -->
+    <ellipse cx="325" cy="620" rx="3" ry="5" fill="#ff1a1a" opacity="0.35" class="light-12" />
+    <ellipse cx="327" cy="645" rx="3.5" ry="6" fill="#ff1a1a" opacity="0.35" class="light-12" />
+    <ellipse cx="325" cy="672" rx="3" ry="5" fill="#ff1a1a" opacity="0.3" class="light-12" />
+  </g>
+
+  <!-- ================= LAYER 4: ATMOSPHERIC FOG, DUST PARTICLES & VIGNETTE ================= -->
+
+  <!-- Dramatic Cold Volumetric Light Cone from Ceiling -->
+  <polygon points="280,72 440,72 630,1200 90,1200" fill="url(#cold-light-overhead)" pointer-events="none" />
+
+  <!-- Low Creeping Floor Fog / Mist -->
+  <g id="atmospheric-fog" class="mist" pointer-events="none">
+    <ellipse cx="360" cy="1160" rx="340" ry="70" fill="#1c2e33" opacity="0.35" filter="url(#blur-fog)" />
+    <path d="M 80,1220 Q 220,1130 380,1170 Q 540,1210 680,1150 Q 510,1250 340,1230 Q 180,1260 80,1220 Z" fill="#253e42" opacity="0.25" filter="url(#blur-fog)" />
+    <ellipse cx="280" cy="1040" rx="190" ry="40" fill="#132326" opacity="0.4" filter="url(#blur-fog)" />
+    <ellipse cx="450" cy="1060" rx="180" ry="45" fill="#260a0d" opacity="0.2" filter="url(#blur-fog)" /> <!-- Faint Red-lit smoke on right -->
+  </g>
+
+  <!-- Floating Dust Motes in Light Beam -->
+  <g id="dust-motes" opacity="0.4" fill="#a4c7c9">
+    <circle cx="340" cy="380" r="1.5" />
+    <circle cx="375" cy="420" r="1" />
+    <circle cx="320" cy="490" r="1.2" />
+    <circle cx="385" cy="530" r="2" opacity="0.6" />
+    <circle cx="350" cy="640" r="1" />
+    <circle cx="365" cy="720" r="1.5" />
+    <circle cx="330" cy="790" r="1.8" />
+    <circle cx="390" cy="850" r="1.2" />
+    <circle cx="310" cy="910" r="1" />
+    <circle cx="420" cy="360" r="1.4" fill="#ff6b6b" opacity="0.5" /> <!-- Red illuminated motes -->
+    <circle cx="435" cy="410" r="1" fill="#ff6b6b" opacity="0.5" />
+  </g>
+
+  <!-- Cinema Vignette (Darkening Corners Heavily) -->
+  <radialGradient id="vignette" cx="50%" cy="50%" r="50%">
+    <stop offset="50%" stop-color="#000000" stop-opacity="0" />
+    <stop offset="80%" stop-color="#020406" stop-opacity="0.6" />
+    <stop offset="100%" stop-color="#000102" stop-opacity="0.95" />
+  </radialGradient>
+  <rect x="0" y="0" width="720" height="1280" fill="url(#vignette)" pointer-events="none" />
+
+  <!-- Top and Bottom Letterbox Shadows for Cinematic Framing -->
+  <rect x="0" y="0" width="720" height="90" fill="url(#ceiling-grad)" opacity="0.7" pointer-events="none" />
+  <rect x="0" y="1190" width="720" height="90" fill="#010203" opacity="0.8" pointer-events="none" />
+</svg>

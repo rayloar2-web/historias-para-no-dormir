@@ -1,0 +1,366 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="100%" height="100%">
+  <defs>
+    <!-- Filtros de Desenfoque y Atmósfera -->
+    <filter id="terror-blur-soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" />
+    </filter>
+    <filter id="terror-blur-fog" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="18" />
+    </filter>
+    <filter id="terror-blur-heavy" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="35" />
+    </filter>
+    <filter id="terror-grain" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" result="noise" />
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.07 0" />
+      <feComposite in2="SourceGraphic" in="glitch" operator="in" />
+    </filter>
+
+    <!-- Gradientes de Fondo y Paredes -->
+    <linearGradient id="terror-wall-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050a0f" />
+      <stop offset="45%" stop-color="#09141c" />
+      <stop offset="80%" stop-color="#050a0e" />
+      <stop offset="100%" stop-color="#020406" />
+    </linearGradient>
+
+    <linearGradient id="terror-hallway-bg" x1="0%" y1="0%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#010304" />
+      <stop offset="40%" stop-color="#061316" />
+      <stop offset="70%" stop-color="#0c2323" />
+      <stop offset="100%" stop-color="#020507" />
+    </linearGradient>
+
+    <linearGradient id="terror-floor-grad" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#070f14" />
+      <stop offset="30%" stop-color="#081014" />
+      <stop offset="70%" stop-color="#040608" />
+      <stop offset="100%" stop-color="#010203" />
+    </linearGradient>
+
+    <!-- Iluminación Volumétrica y Rendija -->
+    <linearGradient id="terror-light-beam" x1="0%" y1="30%" x2="100%" y2="85%">
+      <stop offset="0%" stop-color="#4ea3a1" stop-opacity="0.45" />
+      <stop offset="25%" stop-color="#2a5f63" stop-opacity="0.25" />
+      <stop offset="60%" stop-color="#122a2e" stop-opacity="0.1" />
+      <stop offset="100%" stop-color="#050a0f" stop-opacity="0" />
+    </linearGradient>
+
+    <radialGradient id="terror-red-glow" cx="36%" cy="43%" r="35%">
+      <stop offset="0%" stop-color="#660a0a" stop-opacity="0.55" />
+      <stop offset="40%" stop-color="#3d0303" stop-opacity="0.25" />
+      <stop offset="80%" stop-color="#1a0202" stop-opacity="0.05" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="terror-eye-iris" cx="45%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#a3c9a8" />
+      <stop offset="50%" stop-color="#3b6e5c" />
+      <stop offset="80%" stop-color="#142b24" />
+      <stop offset="100%" stop-color="#030806" />
+    </radialGradient>
+
+    <radialGradient id="terror-eye-sclera" cx="40%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#d4ded9" />
+      <stop offset="65%" stop-color="#8a9992" />
+      <stop offset="85%" stop-color="#542323" />
+      <stop offset="100%" stop-color="#210b0b" />
+    </radialGradient>
+
+    <!-- Gradientes de la Puerta y Molduras -->
+    <linearGradient id="terror-door-face" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0d1b22" />
+      <stop offset="8%" stop-color="#162b34" />
+      <stop offset="40%" stop-color="#0f1f26" />
+      <stop offset="85%" stop-color="#091318" />
+      <stop offset="100%" stop-color="#04080a" />
+    </linearGradient>
+
+    <linearGradient id="terror-door-edge" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#020507" />
+      <stop offset="30%" stop-color="#0d1a20" />
+      <stop offset="70%" stop-color="#1c3540" />
+      <stop offset="100%" stop-color="#091216" />
+    </linearGradient>
+
+    <linearGradient id="terror-vignette" x1="50%" y1="50%" x2="50%" y2="100%">
+      <stop offset="40%" stop-color="#000" stop-opacity="0" />
+      <stop offset="80%" stop-color="#000" stop-opacity="0.65" />
+      <stop offset="100%" stop-color="#000" stop-opacity="0.95" />
+    </linearGradient>
+
+    <!-- Papel Mural Tenue (Textura Rayada Victoriana) -->
+    <pattern id="terror-wallpaper-pat" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 0 0 L 40 40 M 40 0 L 0 40" stroke="#0e1a22" stroke-width="0.7" opacity="0.4" />
+      <path d="M 20 0 L 20 40 M 0 20 L 40 20" stroke="#0a131a" stroke-width="0.5" opacity="0.3" />
+      <circle cx="20" cy="20" r="2" fill="#09141c" opacity="0.5" />
+    </pattern>
+  </defs>
+
+  <!-- ================= CAPA 1: ESTRUCTURA DE HABITACIÓN Y FONDO ================= -->
+  <!-- Pared de Fondo Habitación -->
+  <rect x="0" y="0" width="720" height="960" fill="url(#terror-wall-grad)" />
+  <rect x="0" y="0" width="720" height="960" fill="url(#terror-wallpaper-pat)" />
+
+  <!-- Manchas de Humedad / Decadencia en Pared -->
+  <path d="M0,0 Q180,80 260,0 Z" fill="#020508" opacity="0.8" />
+  <path d="M520,0 Q580,220 720,180 L720,0 Z" fill="#03060a" opacity="0.7" filter="url(#terror-blur-soft)" />
+  <path d="M40,300 Q90,450 30,620 L0,580 L0,320 Z" fill="#030709" opacity="0.6" filter="url(#terror-blur-soft)" />
+
+  <!-- Suelo de Madera en Perspectiva -->
+  <rect x="0" y="960" width="720" height="320" fill="url(#terror-floor-grad)" />
+
+  <!-- Tablones de Madera (Líneas de perspectiva) -->
+  <g stroke="#030608" stroke-width="2.5" opacity="0.85">
+    <!-- Líneas de fuga convergiendo hacia el pasillo (X: 300, Y: 550 aprox) -->
+    <line x1="-100" y1="1280" x2="260" y2="960" />
+    <line x1="60" y1="1280" x2="278" y2="960" />
+    <line x1="220" y1="1280" x2="295" y2="960" />
+    <line x1="390" y1="1280" x2="315" y2="960" />
+    <line x1="560" y1="1280" x2="335" y2="960" />
+    <line x1="740" y1="1280" x2="355" y2="960" />
+    <line x1="910" y1="1280" x2="380" y2="960" />
+  </g>
+  <!-- Uniones horizontales tenues de tablas -->
+  <path d="M0,1020 L720,1020 M0,1090 L720,1090 M0,1175 L720,1175" stroke="#000305" stroke-width="1.2" opacity="0.6" />
+
+  <!-- Zócalo de la pared -->
+  <polygon points="0,935 240,948 240,965 0,965" fill="#081016" stroke="#020406" stroke-width="1" />
+  <polygon points="580,948 720,935 720,965 580,965" fill="#060c12" stroke="#020406" stroke-width="1" />
+  <line x1="0" y1="935" x2="240" y2="948" stroke="#13242e" stroke-width="1.5" />
+  <line x1="580" y1="948" x2="720" y2="935" stroke="#0f1d24" stroke-width="1.5" />
+
+  <!-- ================= CAPA 2: VANO DE LA PUERTA Y PASILLO EXTERIOR ================= -->
+  <!-- Marco Exterior de la Puerta (Hundido en la pared) -->
+  <polygon points="230,130 590,130 590,965 230,965" fill="#04080b" />
+  <!-- Moldura Superior y Lateral del Marco -->
+  <polygon points="220,118 600,118 590,132 230,132" fill="#14232b" stroke="#060c10" />
+  <polygon points="220,118 232,132 232,965 220,965" fill="#0a1318" />
+  <polygon points="588,132 600,118 600,965 588,965" fill="#0e1b22" />
+
+  <!-- Fondo Profundo del Pasillo Tenebroso (Tras la rendija) -->
+  <rect x="242" y="142" width="336" height="813" fill="url(#terror-hallway-bg)" />
+
+  <!-- Pared lejana del pasillo con azulejos siniestros muy tenues -->
+  <g opacity="0.12" stroke="#4da89f" stroke-width="0.5">
+    <line x1="242" y1="200" x2="380" y2="200" />
+    <line x1="242" y1="250" x2="380" y2="250" />
+    <line x1="242" y1="300" x2="380" y2="300" />
+    <line x1="242" y1="350" x2="380" y2="350" />
+    <line x1="242" y1="400" x2="380" y2="400" />
+    <line x1="242" y1="450" x2="380" y2="450" />
+    <line x1="242" y1="500" x2="380" y2="500" />
+    <line x1="242" y1="550" x2="380" y2="550" />
+    <line x1="242" y1="600" x2="380" y2="600" />
+    <line x1="270" y1="142" x2="270" y2="700" />
+    <line x1="310" y1="142" x2="310" y2="700" />
+    <line x1="350" y1="142" x2="350" y2="700" />
+  </g>
+
+  <!-- Resplandor Carmesí Siniestro en el Fondo del Pasillo -->
+  <ellipse cx="270" cy="540" rx="90" ry="240" fill="url(#terror-red-glow)" filter="url(#terror-blur-soft)" />
+
+  <!-- Silueta Imponente y Macabra en la Oscuridad del Pasillo -->
+  <path d="M242,320 Q270,305 285,325 Q295,340 300,380 Q315,440 318,540 Q320,670 312,850 Q290,890 270,955 L242,955 Z" fill="#010304" />
+  <!-- Cabeza de la Criatura en la Penumbra -->
+  <path d="M262,410 C250,425 248,460 252,490 C255,515 268,545 282,550 C292,548 298,530 299,505 C302,465 295,420 278,410 C272,406 266,406 262,410 Z" fill="#081014" />
+  <!-- Cuello tenso y tendones fantasmagóricos -->
+  <path d="M265,525 C262,555 258,600 255,640 C268,645 280,642 288,630 C290,595 292,550 286,525 Z" fill="#050b0e" />
+
+  <!-- ================= CAPA 3: EL OJO ACECHANTE Y LA CARA ================= -->
+  <!-- Cuenca del Ojo Hundida y Sombría -->
+  <path d="M264,472 Q282,460 300,470 Q305,492 288,506 Q268,504 264,472 Z" fill="#020305" />
+
+  <!-- Esclerótica del Ojo (Globo Ocular Irregular y Tenso) -->
+  <path d="M268,476 Q284,466 297,475 Q301,489 288,498 Q273,497 268,476 Z" fill="url(#terror-eye-sclera)" />
+
+  <!-- Venas Rojas Sangrientas en el Ojo -->
+  <path d="M270,478 Q276,481 279,484 M271,486 Q276,485 280,486 M296,478 Q291,482 288,485 M295,490 Q290,488 287,486" stroke="#8a1414" stroke-width="0.8" fill="none" opacity="0.85" />
+
+  <!-- Iris Dilatado, Enfermo y Perturbador -->
+  <ellipse cx="283" cy="483" rx="7.5" ry="8.5" fill="url(#terror-eye-iris)" />
+
+  <!-- Anillo exterior del iris -->
+  <ellipse cx="283" cy="483" rx="7.5" ry="8.5" stroke="#05110d" stroke-width="1.2" fill="none" />
+
+  <!-- Pupila Abisal Fija en el Espectador -->
+  <ellipse cx="282.5" cy="483" rx="4.2" ry="4.8" fill="#000000" />
+
+  <!-- Brillo Húmedo / Reflejo Especular Macabro en la Córnea -->
+  <circle cx="280.5" cy="480" r="1.5" fill="#ffffff" opacity="0.95" />
+  <circle cx="284.5" cy="485.5" r="0.7" fill="#c2ede4" opacity="0.7" />
+
+  <!-- Párpado Cadavérico Superior con Pestañas Ralas y Arrugas -->
+  <path d="M265,474 C273,463 292,462 301,472" stroke="#121e21" stroke-width="2.5" fill="none" />
+  <path d="M267,472 C275,465 288,464 298,470" stroke="#030607" stroke-width="1.2" fill="none" />
+  <path d="M267,495 C277,502 291,500 299,492" stroke="#162224" stroke-width="1.8" fill="none" opacity="0.8" />
+
+  <!-- Puente Nasal y Pómulo Esquelético Visible en la Rendija -->
+  <path d="M263,478 Q258,505 256,525 Q262,530 265,528 Q267,508 271,496 Z" fill="#132024" opacity="0.65" />
+  <path d="M272,504 Q286,515 296,528 L293,535 Q280,522 268,510 Z" fill="#091316" opacity="0.7" />
+
+  <!-- ================= CAPA 4: LA PUERTA ENTREABIERTA ================= -->
+  <!-- Estructura de la Puerta en Perspectiva (Gris azulado oscuro con vetas) -->
+  <!-- Canto / Grosor de la Puerta (Directamente frente a la rendija) -->
+  <polygon points="298,142 322,154 322,960 298,945" fill="url(#terror-door-edge)" stroke="#050a0d" stroke-width="0.8" />
+  <!-- Borde Iluminado por la luz que se escapa -->
+  <line x1="298" y1="142" x2="298" y2="945" stroke="#4fa89f" stroke-width="1.2" opacity="0.6" />
+
+  <!-- Hoja Principal de la Puerta (Se extiende hacia la derecha abriéndose) -->
+  <polygon points="322,154 584,134 584,950 322,960" fill="url(#terror-door-face)" stroke="#030709" stroke-width="1.5" />
+
+  <!-- Molduras Hundidas de la Puerta Victoriana -->
+  <!-- Panel Superior de la Puerta -->
+  <polygon points="345,190 560,175 560,490 345,498" fill="#09141a" stroke="#050a0d" stroke-width="2" />
+  <polygon points="352,198 552,184 552,482 352,490" fill="#0d1b22" />
+  <line x1="345" y1="498" x2="560" y2="490" stroke="#182c35" stroke-width="1.5" />
+  <line x1="560" y1="175" x2="560" y2="490" stroke="#182c35" stroke-width="1" />
+
+  <!-- Panel Inferior de la Puerta -->
+  <polygon points="345,535 560,525 560,910 345,918" fill="#081217" stroke="#04080b" stroke-width="2" />
+  <polygon points="352,543 552,533 552,902 352,910" fill="#0b171e" />
+  <line x1="345" y1="918" x2="560" y2="910" stroke="#162730" stroke-width="1.5" />
+  <line x1="560" y1="525" x2="560" y2="910" stroke="#14242c" stroke-width="1" />
+
+  <!-- Pomo y Mecanismo Antiguo de Latón Desgastado -->
+  <!-- Placa Trasera del Cerrojo -->
+  <polygon points="334,550 344,549 344,635 334,636" fill="#171e1a" stroke="#090d0b" stroke-width="1" />
+  <circle cx="339" cy="565" r="2" fill="#050807" />
+  <!-- Ojo de la Cerradura Antiguo -->
+  <ellipse cx="339" cy="610" rx="1.8" ry="3" fill="#020302" />
+  <polygon points="337.5,610 340.5,610 341.5,622 336.5,622" fill="#020302" />
+  <!-- Pomo Redondo Manchado -->
+  <ellipse cx="338" cy="580" rx="7" ry="8" fill="#2d3a32" stroke="#0a0f0d" stroke-width="1.5" />
+  <ellipse cx="336" cy="578" rx="4" ry="5.5" fill="#43594c" />
+  <circle cx="334" cy="576" r="1.5" fill="#8ca895" opacity="0.7" />
+
+  <!-- ================= CAPA 5: MANO CADAVÉRICA AFERRADA AL BORDE ================= -->
+  <!-- Sombra proyectada por la mano en la puerta -->
+  <path d="M320,530 Q335,535 345,550 Q350,580 340,620 Q330,660 322,680 Z" fill="#020406" opacity="0.8" filter="url(#terror-blur-soft)" />
+
+  <!-- Dedos Largos, Huesudos y Esqueléticos Aferrando el Canto (X: 298 a 325) -->
+  <g id="terror-creature-hand">
+    <!-- Dedo 1: Índice (Arriba) -->
+    <!-- Falange que dobla desde atrás del canto -->
+    <path d="M294,528 C298,525 306,524 316,527 C324,530 327,536 324,541 C320,545 308,542 296,539 Z" fill="#4a5f63" stroke="#081012" stroke-width="1.2" />
+    <!-- Articulación / Nudillo hinchado -->
+    <ellipse cx="316" cy="532" rx="4" ry="5" fill="#587075" />
+    <path d="M314,529 C317,530 318,534 315,536" stroke="#253538" stroke-width="0.8" fill="none" />
+    <!-- Uña larga, rota, purulenta -->
+    <path d="M323,532 C327,533 332,536 331,540 C328,541 323,539 322,537 Z" fill="#1c1313" stroke="#4a1818" stroke-width="0.7" />
+
+    <!-- Dedo 2: Medio (Largo y nudoso) -->
+    <path d="M293,552 C299,548 312,547 325,550 C334,553 336,561 330,566 C322,570 307,565 294,562 Z" fill="#455a5e" stroke="#081012" stroke-width="1.2" />
+    <!-- Nudillos huesudos con piel tensa -->
+    <ellipse cx="323" cy="556" rx="4.5" ry="5.5" fill="#546d73" />
+    <path d="M320,553 Q324,554 322,560" stroke="#223235" stroke-width="0.9" fill="none" />
+    <path d="M307,550 Q310,551 308,557" stroke="#223235" stroke-width="0.8" fill="none" />
+    <!-- Uña larga en garra -->
+    <path d="M330,555 C336,557 341,561 340,565 C336,567 330,564 328,561 Z" fill="#181010" stroke="#421313" stroke-width="0.8" />
+
+    <!-- Dedo 3: Anular -->
+    <path d="M293,576 C300,572 310,571 322,575 C329,578 331,585 326,590 C319,594 306,589 294,586 Z" fill="#3f5357" stroke="#070e10" stroke-width="1.2" />
+    <ellipse cx="319" cy="581" rx="4.2" ry="5" fill="#4c6368" />
+    <path d="M317,578 Q320,580 318,585" stroke="#1f2c2e" stroke-width="0.8" fill="none" />
+    <!-- Uña rota / astillada -->
+    <path d="M326,580 C331,582 335,586 334,589 C331,591 326,588 324,586 Z" fill="#1a1111" stroke="#3b1212" stroke-width="0.7" />
+
+    <!-- Dedo 4: Meñique (Torcido y siniestro) -->
+    <path d="M294,600 C299,597 307,596 316,600 C322,603 323,610 318,614 C312,618 303,613 294,610 Z" fill="#384a4d" stroke="#060c0e" stroke-width="1.2" />
+    <ellipse cx="314" cy="605" rx="3.8" ry="4.5" fill="#44585c" />
+    <!-- Uña -->
+    <path d="M318,604 C323,606 326,610 325,613 C322,615 318,612 316,609 Z" fill="#160e0e" stroke="#330e0e" stroke-width="0.7" />
+
+    <!-- Tendones lívidos extendiéndose hacia la oscuridad tras la puerta -->
+    <path d="M295,532 C280,535 270,545 258,550" stroke="#334548" stroke-width="3" opacity="0.7" fill="none" />
+    <path d="M294,558 C282,562 272,570 258,575" stroke="#304144" stroke-width="3.5" opacity="0.6" fill="none" />
+    <path d="M294,584 C283,588 275,595 260,600" stroke="#28373a" stroke-width="3" opacity="0.6" fill="none" />
+  </g>
+
+  <!-- Cadena de Seguridad Antigua (Rota / Colgando Inútilmente) -->
+  <g stroke="#182326" stroke-width="2.5" fill="none">
+    <!-- Soporte en el marco -->
+    <rect x="226" y="440" width="8" height="28" fill="#0d1417" stroke="#05080a" stroke-width="1" />
+    <!-- Eslabones que cuelgan del marco hacia abajo -->
+    <ellipse cx="230" cy="475" rx="3.5" ry="6" />
+    <ellipse cx="231" cy="488" rx="3.5" ry="6" />
+    <ellipse cx="233" cy="502" rx="3.2" ry="5.5" />
+    <ellipse cx="235" cy="514" rx="3" ry="5" stroke="#34484d" />
+  </g>
+
+  <!-- ================= CAPA 6: ILUMINACIÓN DRAMÁTICA Y HAZ DE LUZ ================= -->
+  <!-- Haz Volumétrico de Luz Espectral que Sale de la Hendidura al Suelo -->
+  <polygon points="298,142 300,945 0,1240 0,980 242,945" fill="url(#terror-light-beam)" opacity="0.75" style="mix-blend-mode: screen;" />
+  <polygon points="298,400 300,945 420,1280 0,1280 0,1100" fill="url(#terror-light-beam)" opacity="0.4" style="mix-blend-mode: screen;" />
+
+  <!-- Sombra Arrojada por el Borde de la Puerta y los Dedos en el Suelo -->
+  <polygon points="298,945 322,960 520,1280 430,1280" fill="#000000" opacity="0.7" filter="url(#terror-blur-soft)" />
+
+  <!-- Niebla Rastrera en el Suelo (Tres capas superpuestas con blur) -->
+  <path d="M-50,1180 Q120,1130 320,1190 Q520,1250 780,1160 L780,1280 L-50,1280 Z" fill="#122a2e" opacity="0.3" filter="url(#terror-blur-heavy)" />
+  <path d="M0,1210 Q200,1160 450,1230 Q620,1200 750,1240 L750,1280 L0,1280 Z" fill="#193b3e" opacity="0.25" filter="url(#terror-blur-fog)" />
+  <ellipse cx="280" cy="1220" rx="260" ry="45" fill="#2b595c" opacity="0.18" filter="url(#terror-blur-fog)" />
+
+  <!-- Partículas de Polvo Suspendidas Iluminadas Flotando en el Haz -->
+  <g fill="#a6e3db">
+    <circle cx="285" cy="460" r="1.2" opacity="0.75" />
+    <circle cx="270" cy="510" r="0.8" opacity="0.5" />
+    <circle cx="295" cy="535" r="1.5" opacity="0.85" filter="url(#terror-blur-soft)" />
+    <circle cx="260" cy="620" r="1.1" opacity="0.6" />
+    <circle cx="240" cy="700" r="1.6" opacity="0.7" />
+    <circle cx="210" cy="780" r="0.9" opacity="0.4" />
+    <circle cx="275" cy="740" r="1.3" opacity="0.65" />
+    <circle cx="180" cy="880" r="2.0" opacity="0.55" filter="url(#terror-blur-soft)" />
+    <circle cx="230" cy="850" r="1.0" opacity="0.6" />
+    <circle cx="140" cy="980" r="1.7" opacity="0.5" />
+    <circle cx="190" cy="950" r="1.2" opacity="0.7" />
+    <circle cx="110" cy="1060" r="1.4" opacity="0.45" />
+    <circle cx="80" cy="1150" r="1.8" opacity="0.4" filter="url(#terror-blur-soft)" />
+    <circle cx="160" cy="1120" r="1.2" opacity="0.5" />
+  </g>
+
+  <!-- ================= CAPA 7: PRIMER PLANO (SILUETAS Y MARCO CERCANO) ================= -->
+  <!-- Esquina Izquierda: Respaldo de Silla Antigua en Penumbra Total (Perspectiva cercana) -->
+  <g fill="#020406" stroke="#010203" stroke-width="1.5">
+    <!-- Patas y travesaño desenfocados en primer plano -->
+    <path d="M-20,820 L45,840 L35,1280 L-30,1280 Z" />
+    <path d="M40,840 Q80,820 95,780 L110,1280 L60,1280 Z" opacity="0.95" />
+    <!-- Respaldo tallado con silueta gótica ominosa -->
+    <path d="M-40,550 Q30,530 65,580 Q85,630 80,850 L10,840 Q-5,680 -40,550 Z" />
+    <ellipse cx="65" cy="580" rx="8" ry="12" />
+    <!-- Remate superior de la silla con un brillo de borde sutil (Rim Light frío) -->
+    <path d="M25,540 Q55,535 75,565" stroke="#1d3b40" stroke-width="1.2" fill="none" opacity="0.5" />
+  </g>
+
+  <!-- Esquina Derecha Superior: Techo y Araña de Luces / Telarañas en Silueta -->
+  <path d="M540,0 L720,0 L720,180 Q620,120 540,0 Z" fill="#010304" />
+  <!-- Hilos de telaraña finos -->
+  <g stroke="#122026" stroke-width="0.6" opacity="0.4" fill="none">
+    <path d="M610,0 Q640,70 720,90" />
+    <path d="M640,0 Q670,90 720,130" />
+    <path d="M650,45 L700,55 M665,70 L715,85" />
+  </g>
+
+  <!-- Salpicadura / Mancha Siniestra Oscura Cerca del Umbral -->
+  <path d="M260,980 Q275,975 285,985 Q290,1000 280,1005 Q265,1010 255,995 Z" fill="#1c0505" opacity="0.75" />
+  <circle cx="292" cy="992" r="2.5" fill="#140303" opacity="0.6" />
+  <circle cx="250" cy="1002" r="1.8" fill="#140303" opacity="0.7" />
+  <path d="M282,1005 Q288,1025 292,1040" stroke="#1a0404" stroke-width="1.2" fill="none" opacity="0.6" />
+
+  <!-- ================= CAPA 8: POST-PROCESADO CINEMATOGRÁFICO ================= -->
+  <!-- Viñeta Periférica Profunda y Opresiva -->
+  <rect x="0" y="0" width="720" height="1280" fill="url(#terror-vignette)" style="mix-blend-mode: multiply;" />
+
+  <!-- Viñeta Radial Global para Enfocar la Mirada en la Rendija y el Ojo -->
+  <radialGradient id="terror-screen-vignette" cx="39%" cy="46%" r="58%">
+    <stop offset="0%" stop-color="#000" stop-opacity="0" />
+    <stop offset="55%" stop-color="#000" stop-opacity="0.2" />
+    <stop offset="85%" stop-color="#020508" stop-opacity="0.75" />
+    <stop offset="100%" stop-color="#000102" stop-opacity="0.95" />
+  </radialGradient>
+  <rect x="0" y="0" width="720" height="1280" fill="url(#terror-screen-vignette)" />
+
+  <!-- Franjas Cinematográficas Superior e Inferior Sutiles -->
+  <rect x="0" y="0" width="720" height="40" fill="#000000" />
+  <rect x="0" y="1240" width="720" height="40" fill="#000000" />
+</svg>

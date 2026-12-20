@@ -44,7 +44,7 @@
   "knock": 9,
   "subbass": 10
  },
- "bed_gain": 0.3,
+ "bed_gain": 0.18,
  "voice_gain": 1.7,
  "sub_cy": 915,
  "engine": "vidiq",
