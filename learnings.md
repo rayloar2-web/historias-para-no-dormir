@@ -100,3 +100,4 @@ Título fórmula "Si a las H:MM <situación concreta>, NO <acción>" + serie de 
 - 011 "cámara del pasillo" (ilustraciones, voz Kokoro 0,92): 1.021 vistas, 14 likes, 2 subs, retención 33,7%.
 - Lectura: el estilo ilustrado funciona (010 duplica la retención de 009=25%); 011 cayó, posible mayor lentitud/escenas menos claras. Tema "objeto cotidiano + regla" sigue atrayendo.
 - Pendiente medir 012 (voz Francisco) y 013 (3 tomas/línea, personajes reconocibles). Likes aún < 3%: reforzar el pedido de "dale me gusta".
+- 2026-12-20: 012 "Foto tuya durmiendo" (hook foto del celular, ilustraciones Gemini, voz Francisco): mejor engagement del canal (likes 2,6%, 10 subs en ~1,5 días). Tema íntimo/tecnológico (celular) + regla simple. Repetir formato; evitar repetir tema foto/celular y cámara del pasillo.
