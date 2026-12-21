@@ -1,5 +1,5 @@
 # Registro de videos
-**Próximo episodio: 015** (014 subido 2026-12-20; slot siguiente: 2026-12-22T00:00Z; voz Francisco; escenas gemini 3.8/3.6-flash, cuota ~30 imágenes/día por modelo)
+**Próximo episodio: 016** (015 subido 2026-12-21; slot siguiente: 2026-12-23T00:00Z; voz local CosyVoice3 gratis (VOICESTUDIO.md), NO vidIQ; probar flujo híbrido Colab LTX en 1-2 escenas clave del 016)
 
 | # | Título | Gancho | YouTube | Estado |
 |---|--------|--------|---------|--------|
@@ -19,3 +19,4 @@
 | 012 | Foto del celular (65 s, voz Francisco, ilustraciones) | NO ABRAS | SUBIDO por Windsor privado, publica 2026-12-19 00:00Z (21:00 ARG), id aTy8IrVYAyo; Gemini 9.5 (3.5-flash-lite) |
 | 013 | Reflejo en el espejo (73 s, voz Francisco, 42 escenas) | NO SONRÍAS | SUBIDO por Windsor privado, publica 2026-12-20 00:00Z (21:00 ARG Dec 19), id oJCB1nzWSV0; Gemini 9 (3.1-flash-lite) / 8 (3.5-flash-lite) |
 | 014 | Ascensor piso 13 (63 s, voz Francisco, 42 escenas) | NO BAJES | SUBIDO por Windsor privado, publica 2026-12-21 00:00Z (21:00 ARG Dec 20), id 6m8LFWdrKMQ; Gemini 9 (3.1-flash-lite) / 6 (3.5-flash-lite) |
+| 015 | Voz desde afuera / casa de campo (57 s, voz local CosyVoice3 gratis, 36 escenas Gemini 3.1-flash-lite) | NO RESPONDAS | SUBIDO por Windsor privado, publica 2026-12-22 00:00Z (21:00 ARG Dec 21), id Rh5PN6WZpok; Gemini 7 (3.1-flash-lite) / 8 (3.5-flash-lite), subido igual por decisión del usuario |
