@@ -1,0 +1,57 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="moonlight" cx="0.2" cy="0.2" r="0.8">
+      <stop offset="0%" stop-color="#a0b0c0" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#1a202c" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blurFog">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+    <filter id="shadow">
+      <feDropShadow dx="2" dy="4" stdDeviation="3" flood-color="black" flood-opacity="0.8"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo: Pared y Suelo -->
+  <rect width="720" height="1280" fill="#1a202c"/>
+  <rect x="0" y="800" width="720" height="480" fill="#2d3748"/>
+  <path d="M0 800 L300 600 L720 600 L720 1280 Z" fill="#252c38"/>
+  
+  <!-- Ventana y Luz -->
+  <rect x="100" y="100" width="200" height="300" fill="#000" stroke="#4a5568" stroke-width="10"/>
+  <rect x="110" y="110" width="180" height="280" fill="url(#moonlight)"/>
+  <path d="M200 100 L200 400 M100 250 L300 250" stroke="#4a5568" stroke-width="8"/>
+  
+  <!-- Niebla -->
+  <rect width="720" height="1280" fill="#4a5568" filter="url(#blurFog)" opacity="0.2"/>
+
+  <!-- Capa Media: Cajas de mudanza -->
+  <g filter="url(#shadow)">
+    <rect x="400" y="900" width="150" height="120" fill="#4a4440"/>
+    <path d="M400 900 L430 870 L580 870 L550 900 Z" fill="#5a544f"/>
+    <rect x="450" y="850" width="100" height="100" fill="#5a544f"/>
+  </g>
+
+  <!-- Personaje: Mujer Joven -->
+  <g id="woman" transform="translate(250, 650)">
+    <!-- Cuerpo -->
+    <ellipse cx="60" cy="200" rx="40" ry="80" fill="#2d3748"/>
+    <!-- Cabeza -->
+    <circle cx="60" cy="80" r="45" fill="#a0aec0"/>
+    <!-- Pelo -->
+    <path d="M25 60 Q 60 20 95 60 L 95 120 Q 60 140 25 120 Z" fill="#1a202c"/>
+    <!-- Cara -->
+    <circle cx="45" cy="75" r="5" fill="#000"/>
+    <circle cx="75" cy="75" r="5" fill="#000"/>
+    <path d="M50 95 Q60 100 70 95" stroke="#000" stroke-width="2" fill="none"/>
+    <!-- Manos -->
+    <rect x="20" y="180" width="20" height="40" fill="#a0aec0"/>
+    <rect x="80" y="180" width="20" height="40" fill="#a0aec0"/>
+  </g>
+
+  <!-- Acento Rojo -->
+  <circle cx="500" cy="950" r="10" fill="#c53030"/>
+  
+  <!-- Detalles de Suelo (Azulejos) -->
+  <line x1="0" y1="1280" x2="720" y2="800" stroke="#1a202c" stroke-width="2"/>
+</svg>

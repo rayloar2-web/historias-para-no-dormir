@@ -1,0 +1,49 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="foco" cx="0.3" cy="0.3" r="0.7">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="niebla">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <linearGradient id="paredGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a2a3a"/>
+      <stop offset="100%" stop-color="#0a0e14"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Fondo: Pared y Azulejos -->
+  <rect width="720" height="1280" fill="url(#paredGrad)"/>
+  <pattern id="azulejos" x="0" y="0" width="80" height="80" patternUnits="userSpaceOnUse">
+    <rect width="78" height="78" fill="none" stroke="#2c3e50" stroke-width="2"/>
+  </pattern>
+  <rect width="720" height="1280" fill="url(#azulejos)" opacity="0.3"/>
+
+  <!-- Capa 1: Cama y Mobiliario -->
+  <rect x="100" y="800" width="520" height="300" rx="20" fill="#1c2833" stroke="#34495e" stroke-width="5"/>
+  <ellipse cx="360" cy="820" rx="150" ry="40" fill="#2c3e50"/> <!-- Almohada -->
+
+  <!-- Capa 2: Personaje (Figura humana sentada) -->
+  <g id="personaje">
+    <circle cx="360" cy="750" r="50" fill="#7f8c8d"/> <!-- Cabeza -->
+    <path d="M320 780 L280 950 M400 780 L440 950" stroke="#7f8c8d" stroke-width="30" stroke-linecap="round"/> <!-- Brazos -->
+    <rect x="310" y="780" width="100" height="150" fill="#34495e"/> <!-- Torso -->
+  </g>
+
+  <!-- Capa 3: Sombra en el techo -->
+  <g id="sombra-pies" filter="blur(8px)">
+    <path d="M280 100 L320 100 L310 250 L290 250 Z" fill="#000000" opacity="0.8"/>
+    <path d="M350 100 L390 100 L380 250 L360 250 Z" fill="#000000" opacity="0.8"/>
+    <circle cx="300" cy="260" r="20" fill="#000000"/>
+    <circle cx="370" cy="260" r="20" fill="#000000"/>
+  </g>
+
+  <!-- Iluminación y Niebla -->
+  <rect width="720" height="1280" fill="url(#foco)"/>
+  <rect width="720" height="1280" fill="#bdc3c7" opacity="0.1" filter="url(#niebla)"/>
+
+  <!-- Acento Rojo (Ojos) -->
+  <circle cx="340" cy="740" r="5" fill="#e74c3c"/>
+  <circle cx="380" cy="740" r="5" fill="#e74c3c"/>
+</svg>

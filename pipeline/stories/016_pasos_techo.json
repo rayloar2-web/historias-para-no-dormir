@@ -43,6 +43,6 @@
  "sub_cy": 915,
  "engine": "vidiq",
  "voice_dir": "pipeline/voice/016",
- "voice_tempo": 1.12,
+ "voice_tempo": 1.2,
  "audio": "soft"
 }

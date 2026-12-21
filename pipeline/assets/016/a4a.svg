@@ -1,0 +1,49 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="blurShadow">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <filter id="fog">
+      <feTurbulence type="fractalNoise" baseFrequency="0.01" numOctaves="3" result="noise"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 0.5 0"/>
+    </filter>
+    <radialGradient id="lampLight" cx="0.3" cy="0.4" r="0.6">
+      <stop offset="0%" stop-color="#fff5cc" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#1a2a3a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Fondo: Pared con azulejos -->
+  <rect width="720" height="1280" fill="#121820"/>
+  <g id="background-tiles">
+    <rect x="0" y="0" width="720" height="1280" fill="url(#tilesPattern)" fill-opacity="0.2"/>
+    <pattern id="tilesPattern" width="80" height="80" patternUnits="userSpaceOnUse">
+      <rect width="78" height="78" fill="#2c3e50" stroke="#1a252f" stroke-width="2"/>
+    </pattern>
+  </g>
+
+  <!-- Profundidad Capa 1: Cabina y Muebles -->
+  <g id="cabin-structure">
+    <rect x="50" y="400" width="620" height="700" fill="#0f171e" stroke="#000" stroke-width="5"/>
+    <path d="M50 400 L200 300 L720 300 L670 400 Z" fill="#0a0f14"/>
+  </g>
+
+  <!-- Profundidad Capa 2: Anciano -->
+  <g id="elderly-porter">
+    <path id="body" d="M300 900 C280 700, 440 700, 420 900 L400 1280 L320 1280 Z" fill="#2c3e50"/>
+    <circle id="head" cx="360" cy="650" r="80" fill="#7f8c8d"/>
+    <path id="face-details" d="M330 630 A10 10 0 0 1 350 630 M370 630 A10 10 0 0 1 390 630 M360 680 L360 690 M340 710 Q360 720 380 710" stroke="#000" stroke-width="3" fill="none"/>
+    <path id="hair" d="M300 630 Q360 550 420 630" stroke="#95a5a6" stroke-width="10" fill="none"/>
+    <path id="hand" d="M420 750 L460 800" stroke="#7f8c8d" stroke-width="15" stroke-linecap="round"/>
+  </g>
+
+  <!-- Profundidad Capa 3: Iluminacion y Niebla -->
+  <circle id="lamp-glow" cx="250" cy="500" r="300" fill="url(#lampLight)"/>
+  <rect id="fog-overlay" width="720" height="1280" fill="url(#fog)" opacity="0.3"/>
+  
+  <!-- Acento Rojo -->
+  <circle cx="250" cy="500" r="10" fill="#c0392b" filter="url(#blurShadow)"/>
+  
+  <!-- Lampara -->
+  <path id="lamp-fixture" d="M240 500 L260 500 L270 550 L230 550 Z" fill="#34495e"/>
+</svg>

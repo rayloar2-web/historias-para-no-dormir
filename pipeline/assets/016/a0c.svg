@@ -1,0 +1,48 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="focoLuz" cx="0.5" cy="0.3" r="0.6">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="niebla">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <linearGradient id="degradadoPared" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c3e50"/>
+      <stop offset="100%" stop-color="#1a252f"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Capa 1: Fondo (Pared y Techo) -->
+  <rect width="720" height="1280" fill="url(#degradadoPared)"/>
+  <rect x="0" y="0" width="720" height="640" fill="#dcdde1"/>
+  
+  <!-- Grieta en el techo -->
+  <path d="M100 100 Q 300 150 400 120 T 700 200" stroke="#7f8c8d" stroke-width="2" fill="none"/>
+  <path d="M400 120 L 410 160" stroke="#7f8c8d" stroke-width="1" fill="none"/>
+
+  <!-- Capa 2: Muebles y detalles (Armario/Puerta) -->
+  <rect x="500" y="300" width="150" height="600" fill="#1b2631" stroke="#000" stroke-width="2"/>
+  <rect x="520" y="350" width="110" height="500" fill="#2c3e50"/>
+  <circle cx="540" cy="600" r="10" fill="#c0392b"/> <!-- Acento rojo -->
+
+  <!-- Capa 3: Personaje y Primer Plano (Silueta desde la cama) -->
+  <path d="M0 1280 L 200 900 L 500 900 L 720 1280 Z" fill="#0b0e11"/>
+  
+  <!-- Cara del personaje asomando -->
+  <g transform="translate(150, 850)">
+    <ellipse cx="50" cy="50" rx="40" ry="50" fill="#34495e"/>
+    <circle cx="35" cy="40" r="5" fill="#c0392b"/>
+    <circle cx="65" cy="40" r="5" fill="#c0392b"/>
+    <path d="M35 70 Q 50 80 65 70" stroke="#2c3e50" stroke-width="2" fill="none"/>
+  </g>
+
+  <!-- Iluminación y Niebla -->
+  <rect width="720" height="1280" fill="url(#focoLuz)"/>
+  <rect width="720" height="1280" fill="white" filter="url(#niebla)" opacity="0.05"/>
+  
+  <!-- Detalles de textura (azulejos pared) -->
+  <line x1="0" y1="640" x2="720" y2="640" stroke="#7f8c8d" stroke-width="1" opacity="0.3"/>
+  <line x1="200" y1="0" x2="200" y2="640" stroke="#7f8c8d" stroke-width="1" opacity="0.3"/>
+  <line x1="500" y1="0" x2="500" y2="640" stroke="#7f8c8d" stroke-width="1" opacity="0.3"/>
+</svg>

@@ -1,0 +1,49 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="focoLuz" cx="0.5" cy="0.3" r="0.5">
+      <stop offset="0%" stop-color="#aaccff" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="niebla">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <filter id="sombraSuave">
+      <feDropShadow dx="0" dy="10" stdDeviation="15" flood-color="#000"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo: Pared y Azulejos -->
+  <rect width="720" height="1280" fill="#1a1f24"/>
+  <pattern id="azulejos" x="0" y="0" width="80" height="80" patternUnits="userSpaceOnUse">
+    <rect width="78" height="78" fill="#252c33" stroke="#161a1f" stroke-width="2"/>
+  </pattern>
+  <rect width="720" height="1280" fill="url(#azulejos)"/>
+
+  <!-- Capa 1: Cama y Muebles -->
+  <path d="M50 900 L670 900 L720 1280 L0 1280 Z" fill="#2a3038" filter="url(#sombraSuave)"/>
+  <rect x="100" y="850" width="520" height="100" rx="20" fill="#3d4650"/>
+
+  <!-- Capa 2: Personaje (Mujer) -->
+  <g id="mujer">
+    <!-- Almohada -->
+    <ellipse cx="360" cy="820" rx="200" ry="80" fill="#cbd5e0"/>
+    <!-- Cara -->
+    <path d="M280 750 Q280 850 360 850 Q440 850 440 750 Q440 650 360 650 Q280 650 280 750" fill="#a0aec0"/>
+    <!-- Ojos abiertos -->
+    <ellipse cx="320" cy="740" rx="15" ry="8" fill="#fff"/>
+    <circle cx="320" cy="740" r="5" fill="#000"/>
+    <ellipse cx="400" cy="740" rx="15" ry="8" fill="#fff"/>
+    <circle cx="400" cy="740" r="5" fill="#000"/>
+    <!-- Pelo -->
+    <path d="M280 720 Q260 600 360 600 Q460 600 440 720" fill="#1a202c"/>
+    <!-- Boca -->
+    <path d="M330 800 Q360 810 390 800" stroke="#718096" stroke-width="2" fill="none"/>
+  </g>
+
+  <!-- Capa 3: Iluminación y Niebla -->
+  <rect width="720" height="1280" fill="url(#focoLuz)"/>
+  <rect width="720" height="1280" fill="#4a5568" opacity="0.15" filter="url(#niebla)"/>
+
+  <!-- Acento Rojo (Detalle en el borde de la manta) -->
+  <path d="M100 950 L620 950" stroke="#9b2c2c" stroke-width="5" stroke-dasharray="10 5"/>
+</svg>

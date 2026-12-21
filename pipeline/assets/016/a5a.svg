@@ -1,0 +1,47 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="coldSpotlight" cx="0.3" cy="0.2" r="0.5">
+      <stop offset="0%" stop-color="#e0f7fa" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blurShadow">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <filter id="mist">
+      <feTurbulence type="fractalNoise" baseFrequency="0.01" numOctaves="2"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 0.2 0"/>
+    </filter>
+  </defs>
+
+  <!-- Capa 1: Fondo (Paredes y azulejos) -->
+  <rect width="720" height="1280" fill="#1a1f24"/>
+  <pattern id="tiles" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse">
+    <rect width="98" height="98" fill="#2c343a"/>
+  </pattern>
+  <rect width="720" height="1280" fill="url(#tiles)"/>
+
+  <!-- Capa 2: Cama y Mobiliario -->
+  <path id="bed" d="M100 800 L620 800 L650 1280 L70 1280 Z" fill="#14181d"/>
+  <rect id="mattress" x="120" y="750" width="480" height="100" rx="20" fill="#252d35"/>
+  
+  <!-- Capa 3: Personaje -->
+  <g id="woman">
+    <ellipse id="head" cx="360" cy="550" rx="70" ry="90" fill="#b0bec5"/>
+    <path id="hair" d="M290 550 C290 450, 430 450, 430 550 L430 600 L290 600 Z" fill="#000"/>
+    <circle cx="330" cy="530" r="8" fill="#000"/>
+    <circle cx="390" cy="530" r="8" fill="#000"/>
+    <path id="mouth" d="M340 580 Q360 575 380 580" stroke="#78909c" stroke-width="2" fill="none"/>
+    
+    <!-- Manos apretando la manta -->
+    <path id="handLeft" d="M200 780 C180 750, 220 730, 240 760 L230 790 Z" fill="#cfd8dc"/>
+    <path id="handRight" d="M480 780 C500 750, 460 730, 440 760 L450 790 Z" fill="#cfd8dc"/>
+  </g>
+
+  <!-- Iluminación y Efectos -->
+  <rect width="720" height="1280" fill="url(#coldSpotlight)"/>
+  <rect width="720" height="1280" fill="url(#mist)" opacity="0.3"/>
+  
+  <!-- Acentos Rojos -->
+  <circle cx="360" cy="530" r="2" fill="#b71c1c" filter="url(#blurShadow)"/>
+  <path d="M350 850 L370 850" stroke="#b71c1c" stroke-width="4" stroke-linecap="round"/>
+</svg>

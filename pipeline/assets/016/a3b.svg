@@ -1,0 +1,44 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="foco" cx="0.5" cy="0.3" r="0.4">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="niebla">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <linearGradient id="paredGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a202c"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Capa 1: Fondo (Pared y Azulejos) -->
+  <rect width="720" height="1280" fill="url(#paredGrad)"/>
+  <g id="azulejos" stroke="#2d3748" stroke-width="2" fill="none">
+    <path d="M0 200h720M0 400h720M0 600h720M0 800h720M0 1000h720M120 0v1280M360 0v1280M600 0v1280"/>
+  </g>
+
+  <!-- Capa 2: Profundidad y Niebla -->
+  <rect width="720" height="1280" fill="#000" fill-opacity="0.4" filter="url(#niebla)"/>
+
+  <!-- Capa 3: Sujeto (Mano temblorosa) -->
+  <g id="mano-escena" transform="translate(100, 300)">
+    <!-- Brazo/Manga -->
+    <path d="M100 0 C 80 200, 150 400, 200 600 L 300 600 C 250 400, 200 200, 220 0 Z" fill="#2d3748"/>
+    <!-- Mano realista -->
+    <g id="mano-detallada" transform="translate(150, 600) rotate(-10)">
+      <path d="M0 0 C -20 50, -20 100, 0 150 C 50 160, 100 160, 150 150 C 170 100, 170 50, 150 0 Z" fill="#a0aec0"/>
+      <!-- Dedos -->
+      <path d="M10 0 C 5 -50, 20 -100, 30 -120 M50 0 C 45 -70, 60 -130, 70 -150 M90 0 C 85 -60, 100 -120, 110 -140 M130 0 C 125 -40, 140 -80, 150 -90" stroke="#a0aec0" stroke-width="20" stroke-linecap="round"/>
+      <!-- Acento rojo (uña/herida) -->
+      <circle cx="70" cy="-145" r="8" fill="#7f1d1d"/>
+    </g>
+  </g>
+
+  <!-- Iluminación Dramática -->
+  <ellipse cx="360" cy="400" rx="400" ry="600" fill="url(#foco)" style="mix-blend-mode: overlay;"/>
+  
+  <!-- Sombra proyectada en piso -->
+  <ellipse cx="250" cy="1100" rx="150" ry="50" fill="#000" fill-opacity="0.6" filter="url(#niebla)"/>
+</svg>

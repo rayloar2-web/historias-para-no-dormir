@@ -1,0 +1,55 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="focoLuz" cx="0.3" cy="0.3" r="0.7">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#0a0a12" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="niebla">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <filter id="sombraSuave">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+  </defs>
+
+  <!-- Capa 1: Fondo (Paredes y Azulejos) -->
+  <rect x="0" y="0" width="720" height="1280" fill="#0f1216"/>
+  <rect x="0" y="800" width="720" height="480" fill="#1a1d22"/>
+  <path d="M0 800 L720 800 L720 1280 L0 1280 Z" fill="url(#gradPiso)"/>
+  <defs>
+    <linearGradient id="gradPiso" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a1d22"/>
+      <stop offset="100%" stop-color="#050508"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Azulejos detallados -->
+  <g stroke="#2a2e35" stroke-width="1" fill="none">
+    <line x1="0" y1="800" x2="720" y2="800"/>
+    <line x1="180" y1="800" x2="180" y2="1280"/>
+    <line x1="360" y1="800" x2="360" y2="1280"/>
+    <line x1="540" y1="800" x2="540" y2="1280"/>
+  </g>
+
+  <!-- Capa 2: Personaje (Mujer sentada, realista) -->
+  <g id="personaje">
+    <ellipse cx="360" cy="500" rx="60" ry="80" fill="#2c3e50"/>
+    <path d="M300 500 Q360 450 420 500 L400 700 L320 700 Z" fill="#1e272e"/>
+    <circle cx="360" cy="450" r="40" fill="#dcdde1"/>
+    <path d="M340 440 Q350 430 360 440" stroke="#2f3640" stroke-width="2"/>
+    <path d="M370 440 Q380 430 390 440" stroke="#2f3640" stroke-width="2"/>
+    <path d="M350 470 Q360 480 370 470" stroke="#c23616" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Sombra de la silla en el techo -->
+  <path id="sombraSilla" d="M100 100 L250 100 L220 250 L70 250 Z" fill="#000000" filter="url(#sombraSuave)" opacity="0.6"/>
+
+  <!-- Capa 3: Atmósfera y Foco -->
+  <rect x="0" y="0" width="720" height="1280" fill="url(#focoLuz)"/>
+  <rect x="0" y="0" width="720" height="1280" fill="#2c3e50" opacity="0.2" filter="url(#niebla)"/>
+  
+  <!-- Acento Rojo -->
+  <circle cx="360" cy="500" r="5" fill="#e84118">
+    <animate attributeName="opacity" values="0;1;0" dur="3s" repeatCount="indefinite"/>
+  </circle>
+</svg>

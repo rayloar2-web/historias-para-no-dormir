@@ -1,0 +1,54 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="focoLuz" cx="0.5" cy="0.3" r="0.4">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#0a0a12" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="niebla">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <filter id="sombraMovil">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo: Paredes y Techo -->
+  <rect width="720" height="1280" fill="#05080a"/>
+  <rect x="0" y="0" width="720" height="400" fill="#12161a"/>
+  
+  <!-- Azulejos/Detalle Pared -->
+  <g opacity="0.1">
+    <line x1="0" y1="0" x2="720" y2="400" stroke="#444" stroke-width="2"/>
+    <line x1="720" y1="0" x2="0" y2="400" stroke="#444" stroke-width="2"/>
+  </g>
+
+  <!-- Capa 3: Sombras en el techo (Formas reconocibles de manos) -->
+  <path d="M200 100 Q 250 50 300 100 T 400 100" fill="#000" filter="url(#sombraMovil)" opacity="0.6"/>
+  <path d="M500 150 Q 550 100 600 150 T 700 150" fill="#000" filter="url(#sombraMovil)" opacity="0.4"/>
+
+  <!-- Capa 2: Personaje (Figura en la penumbra) -->
+  <g id="figuraHorror">
+    <ellipse cx="360" cy="600" rx="60" ry="80" fill="#1a1f24"/>
+    <!-- Cara -->
+    <circle cx="360" cy="550" r="30" fill="#2c343a"/>
+    <circle cx="350" cy="545" r="3" fill="#800"/>
+    <circle cx="370" cy="545" r="3" fill="#800"/>
+    <path d="M350 565 Q 360 570 370 565" stroke="#500" stroke-width="2" fill="none"/>
+    <!-- Manos -->
+    <rect x="300" y="620" width="20" height="60" rx="5" fill="#1a1f24"/>
+    <rect x="400" y="620" width="20" height="60" rx="5" fill="#1a1f24"/>
+  </g>
+
+  <!-- Capa 1: Primer plano (Borde de cama) -->
+  <path d="M0 1280 L0 1000 L720 1000 L720 1280 Z" fill="#0a0c0f"/>
+  <rect x="0" y="980" width="720" height="20" fill="#151a1e"/>
+
+  <!-- Iluminación Dramática -->
+  <rect width="720" height="1280" fill="url(#focoLuz)"/>
+  
+  <!-- Niebla Atmosférica -->
+  <rect width="720" height="1280" fill="#ffffff" opacity="0.03" filter="url(#niebla)"/>
+
+  <!-- Acentos Rojos (Detalles de terror) -->
+  <circle cx="360" cy="550" r="1" fill="#ff0000" opacity="0.8"/>
+</svg>

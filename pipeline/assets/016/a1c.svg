@@ -1,0 +1,58 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="moonlight" cx="0.3" cy="0.2" r="0.8">
+      <stop offset="0%" stop-color="#a0b4c8" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#0a0f1a" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blurLayer">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+    <linearGradient id="wallGradient" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a202c"/>
+      <stop offset="100%" stop-color="#0f141a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Fondo: Pared y Suelo -->
+  <rect width="720" height="1280" fill="url(#wallGradient)"/>
+  <rect x="0" y="800" width="720" height="480" fill="#12161d"/>
+  
+  <!-- Azulejos (Detalle profundidad) -->
+  <g id="tiles" opacity="0.1">
+    <path d="M0 800h720v40H0zM0 900h720v40H0zM0 1000h720v40H0z" fill="#333"/>
+  </g>
+
+  <!-- Cama (Mueble en perspectiva) -->
+  <g id="bed">
+    <rect x="50" y="600" width="620" height="400" rx="20" fill="#2d3436"/>
+    <path d="M80 620h560v350H80z" fill="#1e272e"/>
+  </g>
+
+  <!-- Mujer (Anatomia realista) -->
+  <g id="woman">
+    <!-- Cuerpo bajo sabana -->
+    <ellipse cx="360" cy="750" rx="200" ry="80" fill="#4a5568"/>
+    <!-- Cabeza -->
+    <circle cx="360" cy="650" r="60" fill="#cbd5e0"/>
+    <!-- Pelo -->
+    <path d="M300 650c0-60 120-60 120 0v50h-120z" fill="#2d3748"/>
+    <!-- Rasgos faciales -->
+    <g stroke="#2d3748" stroke-width="2" fill="none">
+      <path d="M330 640q15-10 30 0M390 640q15-10 30 0" /> <!-- Ojos cerrados -->
+      <path d="M350 670q10 5 20 0" /> <!-- Boca -->
+    </g>
+    <!-- Manos sobre el pecho -->
+    <path d="M320 720l-30 30 M400 720l30 30" stroke="#cbd5e0" stroke-width="15" stroke-linecap="round"/>
+  </g>
+
+  <!-- Niebla y Profundidad -->
+  <rect width="720" height="1280" fill="url(#moonlight)" filter="url(#blurLayer)"/>
+
+  <!-- Acento Rojo (Sutil en la mesita) -->
+  <circle cx="100" cy="700" r="10" fill="#c0392b">
+    <animate attributeName="opacity" values="0.2;0.6;0.2" dur="4s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Foco de luz lunar -->
+  <circle cx="200" cy="200" r="150" fill="white" opacity="0.05" filter="url(#blurLayer)"/>
+</svg>

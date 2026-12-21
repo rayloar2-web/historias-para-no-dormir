@@ -1,0 +1,54 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="focoLuz" cx="0.5" cy="0.3" r="0.5">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="niebla">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <filter id="sombraSuave">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#000"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo: Paredes y Techo -->
+  <rect width="720" height="1280" fill="#1a1f24"/>
+  <rect x="0" y="0" width="720" height="400" fill="#2c343a"/>
+  
+  <!-- Techo con humedad -->
+  <path d="M0 0h720v150H0z" fill="#252a2f"/>
+  <ellipse cx="360" cy="80" rx="120" ry="50" fill="#15181a" opacity="0.6"/>
+  <path d="M280 60 q40-20 80 0 t80 0" stroke="#3d444a" stroke-width="2" fill="none" opacity="0.4"/>
+
+  <!-- Capa 2: Mueble (Cómoda con perspectiva) -->
+  <g transform="translate(100, 700)" filter="url(#sombraSuave)">
+    <rect x="0" y="0" width="520" height="200" fill="#2a2e33"/>
+    <rect x="20" y="20" width="480" height="60" fill="#202428"/>
+    <rect x="20" y="100" width="480" height="60" fill="#202428"/>
+    <circle cx="260" cy="50" r="8" fill="#444"/>
+    <circle cx="460" cy="130" r="8" fill="#444"/>
+  </g>
+
+  <!-- Capa 1: Personaje (Figura humana sentada borde cama) -->
+  <g transform="translate(200, 850)">
+    <!-- Cuerpo -->
+    <ellipse cx="160" cy="150" rx="60" ry="100" fill="#1c2228"/>
+    <!-- Cabeza -->
+    <circle cx="160" cy="50" r="45" fill="#2e353b"/>
+    <!-- Pelo -->
+    <path d="M120 40 q-10-30 40-40 t40 40" fill="#0a0a0a"/>
+    <!-- Ojos (Acento rojo) -->
+    <circle cx="145" cy="50" r="5" fill="#8b0000"/>
+    <circle cx="175" cy="50" r="5" fill="#8b0000"/>
+    <!-- Manos -->
+    <path d="M100 150 L60 200 M220 150 L260 200" stroke="#2e353b" stroke-width="15" stroke-linecap="round"/>
+  </g>
+
+  <!-- Iluminación y Niebla -->
+  <rect width="720" height="1280" fill="url(#focoLuz)"/>
+  <rect width="720" height="1280" fill="#4a5568" opacity="0.1" filter="url(#niebla)"/>
+  
+  <!-- Detalles finales: Mancha humedad -->
+  <path d="M300 30 c20-10 50-10 70 0 s30 20 20 40 s-50 30-70 10 z" fill="#101214" opacity="0.8"/>
+</svg>

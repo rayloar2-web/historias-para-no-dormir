@@ -1,0 +1,53 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="lightSource" cx="0.4" cy="0.3" r="0.6">
+      <stop offset="0%" stop-color="#fff5cc" stop-opacity="0.8"/>
+      <stop offset="50%" stop-color="#4a4a30" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#0a0f14" stop-opacity="1"/>
+    </radialGradient>
+    <filter id="blurShadow">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="2"/>
+    </filter>
+    <linearGradient id="wallGradient" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a2026"/>
+      <stop offset="100%" stop-color="#0a0c0f"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Capa 1: Fondo (Paredes y Azulejos) -->
+  <rect width="720" height="1280" fill="#05070a"/>
+  <rect x="0" y="0" width="720" height="1280" fill="url(#wallGradient)"/>
+  <g id="tiles" opacity="0.3">
+    <path d="M0 0h720v1280H0z" fill="url(#wallGradient)"/>
+    <path d="M0 0v1280M100 0v1280M200 0v1280M300 0v1280M400 0v1280M500 0v1280M600 0v1280M720 0v1280" stroke="#2c3e50" stroke-width="2"/>
+    <path d="M0 100h720M0 300h720M0 500h720M0 700h720M0 900h720M0 1100h720" stroke="#2c3e50" stroke-width="2"/>
+  </g>
+
+  <!-- Capa 2: Escalera de mármol -->
+  <g id="stairs" transform="translate(0, 600)">
+    <path d="M0 680 L720 500 L720 680 L0 680 Z" fill="#2c3e50"/>
+    <path d="M0 680 L720 500 L720 520 L0 700 Z" fill="#34495e" stroke="#1a252f" stroke-width="2"/>
+  </g>
+
+  <!-- Capa 3: Personaje (Mujer con vestido andrajoso) -->
+  <g id="character" transform="translate(360, 700)">
+    <!-- Cuerpo -->
+    <ellipse cx="0" cy="0" rx="60" ry="120" fill="#20252b"/>
+    <!-- Cara -->
+    <circle cx="0" cy="-150" r="50" fill="#a0aab0"/>
+    <!-- Ojos (Acento Rojo) -->
+    <circle cx="-15" cy="-160" r="5" fill="#800000"/>
+    <circle cx="15" cy="-160" r="5" fill="#800000"/>
+    <!-- Pelo -->
+    <path d="M-50 -180 C-50 -250 50 -250 50 -180 L30 -150 L-30 -150 Z" fill="#000"/>
+    <!-- Manos -->
+    <path d="M-70 0 L-100 50 M70 0 L100 50" stroke="#a0aab0" stroke-width="10" stroke-linecap="round"/>
+  </g>
+
+  <!-- Iluminación y Niebla -->
+  <rect width="720" height="1280" fill="url(#lightSource)" style="mix-blend-mode: overlay;"/>
+  <rect width="720" height="1280" fill="#ffffff" opacity="0.05" filter="url(#blurShadow)"/>
+  
+  <!-- Acento final de profundidad -->
+  <rect x="0" y="1000" width="720" height="280" fill="url(#wallGradient)" opacity="0.8"/>
+</svg>

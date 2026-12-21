@@ -1,0 +1,53 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="grad-luz-ventana" cx="0.2" cy="0.3" r="0.6">
+      <stop offset="0%" stop-color="#4a90e2" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="niebla">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <filter id="sombra-suave">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo: Pared y Azulejos -->
+  <rect width="720" height="1280" fill="#1a1f25"/>
+  <g id="paredes-fondo" fill="#2c3e50" stroke="#1b2631" stroke-width="2">
+    <rect x="0" y="0" width="720" height="1280" />
+    <path d="M0 0h720v1280H0z" fill="url(#grad-luz-ventana)"/>
+    <pattern id="azulejos" x="0" y="0" width="80" height="80" patternUnits="userSpaceOnUse">
+      <rect width="78" height="78" fill="none" stroke="#34495e" stroke-width="1"/>
+    </pattern>
+    <rect width="720" height="1280" fill="url(#azulejos)" opacity="0.3"/>
+  </g>
+
+  <!-- Capa Media: Mueble -->
+  <g id="mueble" transform="translate(100, 800)" filter="url(#sombra-suave)">
+    <rect x="0" y="0" width="520" height="300" rx="10" fill="#162128"/>
+    <rect x="20" y="20" width="480" height="50" fill="#0f171c"/>
+    <circle cx="100" cy="150" r="15" fill="#c0392b"/>
+  </g>
+
+  <!-- Personaje: Mujer -->
+  <g id="mujer" transform="translate(180, 300)">
+    <!-- Pelo -->
+    <path d="M50 50 Q180 -50 310 50 L350 300 L10 300 Z" fill="#050505"/>
+    <!-- Cara -->
+    <ellipse cx="180" cy="150" rx="120" ry="140" fill="#95a5a6"/>
+    <!-- Ojos cerrados (tensión) -->
+    <path d="M110 140 Q140 120 170 140" stroke="#2c3e50" stroke-width="4" fill="none"/>
+    <path d="M190 140 Q220 120 250 140" stroke="#2c3e50" stroke-width="4" fill="none"/>
+    <!-- Nariz -->
+    <path d="M180 160 L170 200 L190 200 Z" fill="#7f8c8d"/>
+    <!-- Boca apretada -->
+    <line x1="130" y1="230" x2="230" y2="230" stroke="#c0392b" stroke-width="3"/>
+  </g>
+
+  <!-- Capa Delantera: Niebla y atmósfera -->
+  <rect width="720" height="1280" fill="#000" opacity="0.2" filter="url(#niebla)"/>
+  
+  <!-- Foco de luz de ventana -->
+  <circle cx="200" cy="300" r="250" fill="url(#grad-luz-ventana)" style="mix-blend-mode: screen;"/>
+</svg>

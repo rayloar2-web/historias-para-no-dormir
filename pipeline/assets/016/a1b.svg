@@ -1,0 +1,49 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="blurShadow"><feGaussianBlur stdDeviation="4"/></filter>
+    <filter id="mist"><feGaussianBlur stdDeviation="8"/></filter>
+    <radialGradient id="moonlight" cx="0.3" cy="0.3" r="0.8">
+      <stop offset="0%" stop-color="#aaccff" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#0a0f1a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a202c"/><stop offset="100%" stop-color="#0f141a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Capa 1: Fondo y Paredes -->
+  <rect width="720" height="1280" fill="url(#wallGrad)"/>
+  <rect x="0" y="800" width="720" height="480" fill="#12161f"/>
+  <path d="M0 800 L720 800 L720 1280 L0 1280 Z" fill="#050505" opacity="0.5"/>
+  
+  <!-- Ventana -->
+  <rect x="200" y="150" width="320" height="400" fill="#080a10" stroke="#2d3748" stroke-width="10"/>
+  <path d="M360 150 L360 550 M200 350 L520 350" stroke="#2d3748" stroke-width="8"/>
+  <rect x="200" y="150" width="160" height="400" fill="#1a202c" opacity="0.6"/>
+  
+  <!-- Cortinas -->
+  <path d="M200 150 Q200 550 250 550 L250 150 Z" fill="#2d3748"/>
+  <path d="M520 150 Q520 550 470 550 L470 150 Z" fill="#2d3748"/>
+
+  <!-- Capa 2: Muebles -->
+  <rect x="100" y="700" width="520" height="300" rx="20" fill="#1e2530"/>
+  <rect x="120" y="720" width="480" height="260" rx="10" fill="#2d3748"/>
+  <rect x="130" y="730" width="460" height="50" fill="#4a5568"/>
+
+  <!-- Capa 3: Personaje (Niño sentado al borde) -->
+  <g id="character">
+    <ellipse cx="360" cy="650" rx="50" ry="60" fill="#2d3748"/>
+    <circle cx="360" cy="630" r="35" fill="#a0aec0"/>
+    <rect x="345" cy="620" width="10" height="20" fill="#718096"/>
+    <rect x="375" cy="620" width="10" height="20" fill="#718096"/>
+    <path d="M340 660 Q360 680 380 660" stroke="#718096" stroke-width="5" fill="none"/>
+  </g>
+
+  <!-- Detalles y Atmosfera -->
+  <rect x="0" y="0" width="720" height="1280" fill="url(#moonlight)"/>
+  <rect x="0" y="0" width="720" height="1280" fill="#000" opacity="0.2" filter="url(#mist)"/>
+  
+  <!-- Acento Rojo (Juguete abandonado) -->
+  <circle cx="200" cy="950" r="20" fill="#9b2c2c"/>
+  <circle cx="200" cy="950" r="10" fill="#fc8181" filter="url(#blurShadow)"/>
+</svg>

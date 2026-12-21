@@ -1,0 +1,47 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="foco" cx="0.3" cy="0.3" r="0.7">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="niebla">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <filter id="brillo">
+      <feGaussianBlur stdDeviation="2"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo: Pared y Azulejos -->
+  <rect width="720" height="1280" fill="#1a1c20"/>
+  <g id="pared" fill="#2c3e50" stroke="#1e272e" stroke-width="2">
+    <rect x="0" y="0" width="720" height="1280"/>
+    <path d="M0,200 H720 M0,400 H720 M0,600 H720 M0,800 H720 M0,1000 H720" stroke="#34495e"/>
+  </g>
+
+  <!-- Capa 2: Mesa de noche y Reloj -->
+  <g id="mesa_noche">
+    <rect x="400" y="700" width="250" height="300" rx="10" fill="#121416" stroke="#000"/>
+    <rect x="410" y="710" width="230" height="50" fill="#2c3e50"/>
+  </g>
+
+  <g id="reloj_digital">
+    <rect x="435" y="720" width="180" height="60" rx="5" fill="#000" stroke="#330000" stroke-width="2"/>
+    <text x="450" y="765" font-family="Arial" font-size="45" fill="#ff0000" filter="url(#brillo)">3:00</text>
+  </g>
+
+  <!-- Capa 1: Personaje (Sombra acechante) -->
+  <g id="personaje">
+    <path d="M100,600 Q150,400 250,450 T400,600 L400,1280 L100,1280 Z" fill="#0a0a0a"/>
+    <circle cx="200" cy="500" r="15" fill="#4a0000"/>
+    <circle cx="240" cy="500" r="15" fill="#4a0000"/>
+    <path d="M180,550 Q220,580 260,550" stroke="#8b0000" stroke-width="3" fill="none"/>
+  </g>
+
+  <!-- Iluminación y Niebla -->
+  <rect width="720" height="1280" fill="url(#foco)"/>
+  <rect width="720" height="1280" fill="#bdc3c7" opacity="0.1" filter="url(#niebla)"/>
+
+  <!-- Detalles de suelo -->
+  <rect x="0" y="1000" width="720" height="280" fill="#161a1d"/>
+</svg>
