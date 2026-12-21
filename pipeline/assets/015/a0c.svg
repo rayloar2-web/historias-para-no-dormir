@@ -1,0 +1,510 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="100%" height="100%">
+  <defs>
+    <!-- Filtros de atmósfera y niebla -->
+    <filter id="horror-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+
+    <filter id="soft-blur" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="4" />
+    </filter>
+
+    <filter id="heavy-fog" x="-30%" y="-30%" width="160%" height="160%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="4" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="25" xChannelSelector="R" yChannelSelector="G" result="displaced" />
+      <feGaussianBlur in="displaced" stdDeviation="6" />
+    </filter>
+
+    <filter id="shadow-depth">
+      <feDropShadow dx="-8" dy="12" stdDeviation="10" flood-color="#010408" flood-opacity="0.9" />
+    </filter>
+
+    <!-- Iluminación y degradados del entorno -->
+    <radialGradient id="vignette" cx="45%" cy="45%" r="65%">
+      <stop offset="35%" stop-color="#000000" stop-opacity="0" />
+      <stop offset="70%" stop-color="#02070d" stop-opacity="0.65" />
+      <stop offset="100%" stop-color="#010305" stop-opacity="0.98" />
+    </radialGradient>
+
+    <!-- Foco de luz fría que entra por la rendija de la puerta -->
+    <linearGradient id="door-crack-light" x1="0%" y1="0%" x2="100%" y2="80%">
+      <stop offset="0%" stop-color="#a4cde3" stop-opacity="0.85" />
+      <stop offset="20%" stop-color="#4d7285" stop-opacity="0.4" />
+      <stop offset="60%" stop-color="#182e38" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#091319" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Luz espectral sobre la madera -->
+    <linearGradient id="wood-base" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0a1214" />
+      <stop offset="35%" stop-color="#142124" />
+      <stop offset="70%" stop-color="#0f191c" />
+      <stop offset="100%" stop-color="#060b0d" />
+    </linearGradient>
+
+    <linearGradient id="wood-plank-lit" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e2f33" />
+      <stop offset="50%" stop-color="#121d20" />
+      <stop offset="100%" stop-color="#080e10" />
+    </linearGradient>
+
+    <!-- Latón envejecido para pomo y cerrojos -->
+    <linearGradient id="antique-brass" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#695938" />
+      <stop offset="25%" stop-color="#948154" />
+      <stop offset="50%" stop-color="#3d331e" />
+      <stop offset="75%" stop-color="#b09d6d" />
+      <stop offset="100%" stop-color="#1c170d" />
+    </linearGradient>
+
+    <radialGradient id="brass-knob-sphere" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#d6c698" />
+      <stop offset="30%" stop-color="#8a7647" />
+      <stop offset="70%" stop-color="#3b311b" />
+      <stop offset="95%" stop-color="#141109" />
+      <stop offset="100%" stop-color="#0a0805" />
+    </radialGradient>
+
+    <!-- Sangre espesa (acento rojo) -->
+    <linearGradient id="blood-red" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7a0707" />
+      <stop offset="40%" stop-color="#4a0000" />
+      <stop offset="100%" stop-color="#1f0000" />
+    </linearGradient>
+
+    <radialGradient id="blood-sheen" cx="40%" cy="30%" r="50%">
+      <stop offset="0%" stop-color="#d93b3b" stop-opacity="0.8" />
+      <stop offset="50%" stop-color="#700505" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#260101" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Piel realista en penumbra fría con sutil rebote rojizo -->
+    <linearGradient id="skin-base" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8da5ab" />
+      <stop offset="45%" stop-color="#556c73" />
+      <stop offset="80%" stop-color="#2d3d42" />
+      <stop offset="100%" stop-color="#151f21" />
+    </linearGradient>
+
+    <linearGradient id="hair-gradient" x1="0%" y1="0%" x2="70%" y2="100%">
+      <stop offset="0%" stop-color="#1c252b" />
+      <stop offset="40%" stop-color="#0a1013" />
+      <stop offset="100%" stop-color="#020405" />
+    </linearGradient>
+  </defs>
+
+  <!-- ================= CAPA 1: FONDO ESTRUCTURAL Y HABITACIÓN ================= -->
+  <!-- Pared con papel tapiz descolorido y mohoso de la casa de campo -->
+  <rect x="0" y="0" width="720" height="1280" fill="#070c0e" />
+
+  <!-- Patrón tenue y lúgubre de la pared húmeda -->
+  <g opacity="0.08" stroke="#3d575c" stroke-width="1.5" fill="none">
+    <path d="M-20,100 Q40,80 100,100 T220,100 T340,100 T460,100 T580,100 T700,100" />
+    <path d="M-20,220 Q40,200 100,220 T220,220 T340,220 T460,220 T580,220 T700,220" />
+    <path d="M-20,340 Q40,320 100,340 T220,340 T340,340 T460,340 T580,340 T700,340" />
+    <path d="M-20,460 Q40,440 100,460 T220,460 T340,460 T460,460 T580,460 T700,460" />
+    <!-- Líneas verticales de escurrimiento -->
+    <path d="M80,0 V600 M190,0 V700 M310,0 V500 M550,0 V650 M670,0 V550" stroke-dasharray="8 12" />
+  </g>
+
+  <!-- Suelo de tablones rústicos de madera con perspectiva hacia la puerta -->
+  <g id="wooden-floor">
+    <polygon points="0,960 720,960 720,1280 0,1280" fill="#080e12" />
+    <!-- Vetas del suelo convergiendo -->
+    <path d="M-80,1280 L160,960 L164,960 L-70,1280 Z" fill="#04070a" />
+    <path d="M60,1280 L250,960 L254,960 L75,1280 Z" fill="#050a0d" />
+    <path d="M220,1280 L340,960 L344,960 L235,1280 Z" fill="#04070a" />
+    <path d="M380,1280 L430,960 L435,960 L395,1280 Z" fill="#050a0d" />
+    <path d="M540,1280 L520,960 L525,960 L558,1280 Z" fill="#04070a" />
+    <path d="M690,1280 L610,960 L615,960 L710,1280 Z" fill="#030608" />
+
+    <!-- Clavos oxidados en el piso -->
+    <circle cx="163" cy="980" r="2" fill="#000" />
+    <circle cx="253" cy="980" r="2" fill="#000" />
+    <circle cx="343" cy="980" r="2" fill="#000" />
+    <circle cx="433" cy="980" r="2" fill="#000" />
+    <circle cx="215" cy="1120" r="3" fill="#000" />
+    <circle cx="370" cy="1120" r="3" fill="#000" />
+  </g>
+
+  <!-- ================= CAPA 2: LA PUERTA RÚSTICA CERRADA DESDE ADENTRO ================= -->
+  <!-- Marco exterior de la puerta maciza -->
+  <g id="door-frame" filter="url(#shadow-depth)">
+    <!-- Dintel y jambas con volumen tallado -->
+    <polygon points="120,80 520,80 500,120 140,120" fill="#0c1417" />
+    <polygon points="120,80 140,120 140,970 110,970" fill="#070c0e" />
+    <polygon points="520,80 500,120 500,970 530,970" fill="#131e21" />
+
+    <!-- Fondo del umbral en sombra profunda -->
+    <rect x="138" y="118" width="364" height="846" fill="#020405" />
+
+    <!-- Hojas / Tablones verticales pesados de la puerta de campo -->
+    <!-- Tablón 1 -->
+    <rect x="144" y="124" width="68" height="832" fill="url(#wood-plank-lit)" stroke="#060a0c" stroke-width="2" />
+    <path d="M165,150 Q162,380 167,620 T164,920" stroke="#060b0d" stroke-width="1.5" fill="none" opacity="0.7" />
+    <path d="M185,200 Q188,450 183,720 T186,880" stroke="#070d10" stroke-width="1" fill="none" opacity="0.6" />
+
+    <!-- Tablón 2 -->
+    <rect x="214" y="124" width="72" height="832" fill="#152024" stroke="#05080a" stroke-width="2" />
+    <path d="M245,130 Q252,410 248,700 T250,940" stroke="#080e12" stroke-width="1.5" fill="none" opacity="0.8" />
+    <!-- Nudo de la madera -->
+    <ellipse cx="260" cy="380" rx="6" ry="12" fill="#091013" stroke="#05090b" stroke-width="1" />
+
+    <!-- Tablón 3 -->
+    <rect x="288" y="124" width="72" height="832" fill="url(#wood-plank-lit)" stroke="#05080a" stroke-width="2" />
+    <path d="M320,160 Q315,390 324,670 T318,910" stroke="#060a0d" stroke-width="1.5" fill="none" opacity="0.7" />
+
+    <!-- Tablón 4 -->
+    <rect x="362" y="124" width="70" height="832" fill="#111c1f" stroke="#05080a" stroke-width="2" />
+    <path d="M395,140 Q400,430 392,690 T397,930" stroke="#070c0f" stroke-width="1.5" fill="none" opacity="0.8" />
+    <ellipse cx="385" cy="740" rx="7" ry="15" fill="#080d10" stroke="#040608" stroke-width="1" />
+
+    <!-- Tablón 5 -->
+    <rect x="434" y="124" width="64" height="832" fill="#0d1618" stroke="#040708" stroke-width="2" />
+    <path d="M465,130 Q460,350 468,610 T463,940" stroke="#05090b" stroke-width="1.5" fill="none" opacity="0.7" />
+
+    <!-- Travesaño horizontal superior de refuerzo rústico -->
+    <polygon points="144,220 498,220 498,285 144,285" fill="#182528" stroke="#040708" stroke-width="2" />
+    <rect x="144" y="280" width="354" height="8" fill="#060a0c" />
+    <!-- Pernos de hierro forjado en travesaño superior -->
+    <circle cx="170" cy="252" r="5" fill="#0b1012" stroke="#253538" stroke-width="1.5" />
+    <circle cx="240" cy="252" r="5" fill="#0b1012" stroke="#253538" stroke-width="1.5" />
+    <circle cx="320" cy="252" r="5" fill="#0b1012" stroke="#253538" stroke-width="1.5" />
+    <circle cx="400" cy="252" r="5" fill="#0b1012" stroke="#253538" stroke-width="1.5" />
+    <circle cx="475" cy="252" r="5" fill="#0b1012" stroke="#253538" stroke-width="1.5" />
+
+    <!-- Travesaño horizontal inferior -->
+    <polygon points="144,790 498,790 498,855 144,855" fill="#131e21" stroke="#040708" stroke-width="2" />
+    <rect x="144" y="850" width="354" height="8" fill="#040708" />
+    <circle cx="170" cy="822" r="5" fill="#090d0f" stroke="#1d2a2d" stroke-width="1.5" />
+    <circle cx="240" cy="822" r="5" fill="#090d0f" stroke="#1d2a2d" stroke-width="1.5" />
+    <circle cx="320" cy="822" r="5" fill="#090d0f" stroke="#1d2a2d" stroke-width="1.5" />
+    <circle cx="400" cy="822" r="5" fill="#090d0f" stroke="#1d2a2d" stroke-width="1.5" />
+    <circle cx="475" cy="822" r="5" fill="#090d0f" stroke="#1d2a2d" stroke-width="1.5" />
+
+    <!-- Bisagras de hierro forjado antiguo a la izquierda -->
+    <path d="M125,235 L195,235 L185,265 L125,265 Z" fill="#080c0e" stroke="#1c2b2e" stroke-width="1" />
+    <circle cx="140" cy="250" r="3" fill="#2d3f42" />
+    <circle cx="175" cy="250" r="3" fill="#2d3f42" />
+
+    <path d="M125,805 L195,805 L185,835 L125,835 Z" fill="#080c0e" stroke="#1c2b2e" stroke-width="1" />
+    <circle cx="140" cy="820" r="3" fill="#2d3f42" />
+    <circle cx="175" cy="820" r="3" fill="#2d3f42" />
+
+    <!-- CERROJO SUPERIOR CERRADO POR DENTRO (Mecanismo de seguridad de la casa de campo) -->
+    <!-- Placa base de hierro negro montada sobre la madera -->
+    <rect x="400" y="470" width="100" height="28" rx="3" fill="#0c1214" stroke="#1f2c30" stroke-width="1.5" />
+    <circle cx="410" cy="484" r="3" fill="#05080a" />
+    <circle cx="490" cy="484" r="3" fill="#05080a" />
+    <!-- Barra pesada deslizante introducida en el marco para asegurar que está cerrada desde adentro -->
+    <rect x="420" y="476" width="95" height="16" rx="2" fill="#1b292e" stroke="#2f464d" stroke-width="1" />
+    <!-- Manija del cerrojo trabada hacia abajo -->
+    <path d="M445,482 L445,510 A4,4 0 0,0 453,510 L453,482 Z" fill="#283a3e" stroke="#131d20" stroke-width="1" />
+    <!-- Cerradero en el marco -->
+    <rect x="502" y="468" width="18" height="32" rx="2" fill="#0e1518" stroke="#2b3b40" stroke-width="1" />
+
+    <!-- POMO ANTIGUO DECORADO (LATÓN ENVEJECIDO CON DETALLE ORNAMENTAL) -->
+    <!-- Placa escusón barroca alargada con pátina -->
+    <path d="M438,550 C448,542 462,542 472,550 C478,558 478,575 475,600 C478,635 480,680 473,710 C465,720 445,720 437,710 C430,680 432,635 435,600 C432,575 432,558 438,550 Z" 
+          fill="url(#antique-brass)" stroke="#1a150c" stroke-width="2" filter="url(#shadow-depth)" />
+
+    <!-- Tornillos decorativos de la placa -->
+    <circle cx="455" cy="556" r="2.5" fill="#1d170c" />
+    <circle cx="455" cy="704" r="2.5" fill="#1d170c" />
+
+    <!-- Pomo esférico macizo con reflejos y sombras realistas -->
+    <!-- Base o cuello del pomo -->
+    <ellipse cx="455" cy="605" rx="14" ry="11" fill="#2e2515" stroke="#120e07" stroke-width="1.5" />
+    <ellipse cx="455" cy="603" rx="9" ry="6" fill="#4d3f24" />
+
+    <!-- Esfera principal del pomo antiguo proyectando volumen tridimensional -->
+    <circle cx="455" cy="598" r="22" fill="url(#brass-knob-sphere)" stroke="#241d10" stroke-width="1.5" />
+
+    <!-- Brillo superior especular frío de la esfera metálica -->
+    <ellipse cx="447" cy="588" rx="7" ry="4" transform="rotate(-25 447 588)" fill="#e8dfbe" opacity="0.65" />
+    <circle cx="445" cy="587" r="2" fill="#ffffff" opacity="0.8" />
+
+    <!-- Ojo de la cerradura antiguo debajo del pomo -->
+    <circle cx="455" cy="652" r="5" fill="#050708" />
+    <polygon points="452,652 458,652 460,676 450,676" fill="#050708" />
+    <rect x="451" y="674" width="8" height="3" rx="1" fill="#050708" />
+
+    <!-- Luz espectral que se cuela por el ojo de la cerradura (foco dramático) -->
+    <ellipse cx="455" cy="655" rx="2" ry="2" fill="#71b5d6" opacity="0.75" filter="url(#soft-blur)" />
+    <polygon points="455,655 410,750 480,750" fill="url(#door-crack-light)" opacity="0.3" />
+
+    <!-- Sombra proyectada por el pomo en la madera -->
+    <path d="M472,610 Q495,625 490,655 Q470,665 460,630 Z" fill="#030507" opacity="0.75" />
+  </g>
+
+  <!-- Rendija inferior de la puerta: haz de luz fría penetrando en la habitación oscura -->
+  <polygon points="144,956 500,956 640,1180 40,1180" fill="url(#door-crack-light)" opacity="0.25" style="mix-blend-mode: screen;" />
+  <line x1="144" y1="958" x2="500" y2="958" stroke="#a6d8f0" stroke-width="2.5" opacity="0.85" filter="url(#soft-blur)" />
+
+  <!-- FILTRACIÓN DE SANGRE BAJO LA PUERTA (Acento rojo siniestro) -->
+  <g id="creeping-blood">
+    <!-- Charco espeso que se desliza desde el exterior hacia adentro -->
+    <path d="M310,958 C325,968 335,975 330,990 C324,1008 340,1015 355,1022 C375,1032 360,1050 345,1055 C330,1060 300,1048 290,1035 C280,1022 285,1000 295,985 C300,974 302,962 305,958 Z" 
+          fill="url(#blood-red)" />
+    <!-- Brillo viscoso sobre la sangre -->
+    <path d="M325,975 Q340,995 345,1018 Q335,1020 325,1000 Z" fill="url(#blood-sheen)" opacity="0.7" />
+    <ellipse cx="348" cy="1040" rx="12" ry="5" fill="#4d0202" />
+    <ellipse cx="347" cy="1039" rx="7" ry="2.5" fill="#9e1313" opacity="0.6" />
+
+    <!-- Un segundo rastro más fino goteando bajo la jamba derecha -->
+    <path d="M465,958 Q470,985 475,1005 Q480,1020 472,1030 Q465,1025 466,1000 Z" fill="#3b0202" />
+  </g>
+
+  <!-- Niebla espesa en el suelo arrastrándose frente a la puerta (Capa atmosférica) -->
+  <g id="low-fog" opacity="0.4" filter="url(#heavy-fog)">
+    <path d="M0,1020 Q180,970 360,1030 T720,1010 L720,1280 L0,1280 Z" fill="#203a42" />
+    <path d="M0,1100 Q200,1060 450,1110 T720,1080 L720,1280 L0,1280 Z" fill="#13262c" />
+    <circle cx="280" cy="1080" r="140" fill="#2e4d57" opacity="0.25" />
+    <circle cx="520" cy="1060" r="160" fill="#253e47" opacity="0.3" />
+  </g>
+
+  <!-- ================= CAPA 3: PERSONAJE ATERRORIZADO EN PRIMER PLANO ================= -->
+  <!-- Una joven arrinconada contra el marco lateral de la puerta, congelada de pavor -->
+  <!-- Anatomía precisa: rostro expresivo con ojos desorbitados, nariz, boca temblorosa, cuello tenso, manos con dedos realistas -->
+  <g id="terrified-character" transform="translate(40, 20)">
+
+    <!-- Silueta corporal y ropa de lana gruesa y fría -->
+    <g id="torso-clothing">
+      <!-- Espalda y hombro apoyados en pánico contra la pared -->
+      <path d="M510,720 C480,750 440,790 415,860 C390,930 375,1020 370,1180 L680,1180 L680,780 C630,730 560,705 510,720 Z" 
+            fill="#0b151a" stroke="#04080a" stroke-width="2" />
+      
+      <!-- Pliegues del abrigo/suéter texturizado en sombras frías -->
+      <path d="M440,840 C430,890 415,960 410,1050" stroke="#050a0d" stroke-width="4" stroke-linecap="round" fill="none" />
+      <path d="M465,820 C460,880 445,980 440,1120" stroke="#132026" stroke-width="3" stroke-linecap="round" fill="none" />
+      <path d="M500,810 C505,890 495,1010 490,1150" stroke="#060d10" stroke-width="3.5" stroke-linecap="round" fill="none" />
+      <path d="M420,910 Q450,935 480,915" stroke="#16272e" stroke-width="2" fill="none" />
+      <path d="M400,1030 Q435,1055 465,1030" stroke="#04080a" stroke-width="2" fill="none" />
+      
+      <!-- Cuello de la prenda con textura -->
+      <path d="M495,735 C480,750 482,775 500,785 C518,795 545,785 555,765 Z" fill="#0e1b21" stroke="#1c2f38" stroke-width="1.5" />
+    </g>
+
+    <!-- CUELLO Y TENDONES EN TENSIÓN EXTREMA -->
+    <g id="neck">
+      <path d="M505,670 C502,705 498,735 496,755 C520,765 542,750 550,730 C548,700 545,670 540,645 Z" 
+            fill="url(#skin-base)" />
+      <!-- Músculo esternocleidomastoideo visible por el terror del momento -->
+      <path d="M525,655 Q518,700 500,745" stroke="#25353a" stroke-width="2.5" fill="none" opacity="0.8" />
+      <path d="M538,665 Q532,710 522,748" stroke="#182529" stroke-width="1.8" fill="none" opacity="0.7" />
+      <!-- Sombra profunda bajo la mandíbula -->
+      <path d="M485,635 C500,650 530,655 550,642 L535,665 C510,670 495,655 485,635 Z" fill="#121b1e" />
+    </g>
+
+    <!-- CABEZA Y ROSTRO REALISTA CON EXPRESIÓN DE ESPANTO -->
+    <g id="head-and-face">
+      <!-- Base de la cabeza y perfil facial (vista en tres cuartos hacia la puerta) -->
+      <path d="M445,540 C445,490 475,440 525,435 C580,430 625,470 625,535 C625,580 610,625 570,645 C540,660 500,650 475,630 C458,615 445,580 445,540 Z" 
+            fill="url(#skin-base)" />
+
+      <!-- Mandíbula y barbilla definidas temblando de horror -->
+      <path d="M472,590 L470,615 C470,628 482,638 495,638 C515,638 545,630 560,610" 
+            stroke="#1d2c30" stroke-width="1.5" fill="none" />
+
+      <!-- OREJA HUMANA REALISTA -->
+      <g id="ear" transform="translate(560, 525)">
+        <path d="M0,0 C12,-8 24,0 24,18 C24,35 15,48 2,42 C-4,40 -2,30 2,28 C8,25 12,18 8,8 C5,2 0,4 0,0 Z" 
+              fill="#43575c" stroke="#223034" stroke-width="1" />
+        <!-- Cartílago interno / concha -->
+        <path d="M6,12 C12,14 14,24 8,30" stroke="#1b262a" stroke-width="1.5" fill="none" />
+      </g>
+
+      <!-- MEJILLA Y PÓMULO ANATÓMICO -->
+      <!-- Sombra que acentúa la palidez cadavérica del pánico -->
+      <path d="M485,550 Q515,575 555,545" stroke="#25353a" stroke-width="1.5" fill="none" opacity="0.6" />
+      <path d="M455,540 Q470,555 490,560" stroke="#2b3e45" stroke-width="2" fill="none" opacity="0.5" />
+
+      <!-- OJO IZQUIERDO DESORBITADO (EXPRESIÓN PRINCIPAL DE TERROR) -->
+      <g id="frightened-eye" transform="translate(468, 515)">
+        <!-- Cuenca ocular sombría -->
+        <ellipse cx="18" cy="8" rx="18" ry="14" fill="#182326" opacity="0.7" />
+
+        <!-- Esclerótica (el blanco del ojo, muy visible por el terror) -->
+        <path d="M2,8 C6,0 26,-2 34,7 C31,16 10,17 2,8 Z" fill="#d2dee3" stroke="#2b3b40" stroke-width="1" />
+
+        <!-- Capilares / venas diminutas inyectadas en sangre en el ojo -->
+        <path d="M4,7 Q10,6 12,8 M32,6 Q26,7 24,9" stroke="#7a2a2a" stroke-width="0.7" fill="none" opacity="0.6" />
+
+        <!-- Iris dilatado pero contraído por la conmoción -->
+        <circle cx="19" cy="8" r="7.5" fill="#1b3036" stroke="#0e191c" stroke-width="1" />
+        <circle cx="19" cy="8" r="6" fill="#2d4952" />
+
+        <!-- Pupila dilatada fija en la puerta -->
+        <circle cx="18.5" cy="8" r="4.2" fill="#010304" />
+
+        <!-- Reflejo especular blanco de terror (la luz de la puerta en su mirada) -->
+        <circle cx="16" cy="6" r="1.5" fill="#ffffff" />
+        <circle cx="21" cy="9.5" r="0.7" fill="#ffffff" opacity="0.8" />
+
+        <!-- Párpado superior tenso levantado -->
+        <path d="M0,8 C6,-3 27,-4 36,7" stroke="#0d1618" stroke-width="2" fill="none" />
+        <!-- Pestañas finas tensas -->
+        <path d="M6,1 L4,-4 M14,-1 L13,-6 M22,-1 L23,-6 M30,2 L33,-3" stroke="#080e10" stroke-width="1.2" />
+
+        <!-- Párpado inferior con ojera marcada por la falta de sueño y la angustia -->
+        <path d="M3,11 C10,18 25,18 34,9" stroke="#223238" stroke-width="1.2" fill="none" />
+        <path d="M5,17 C13,23 24,23 32,15" stroke="#162327" stroke-width="1.5" fill="none" opacity="0.7" />
+
+        <!-- Ceja arqueada con dolor y pavor -->
+        <path d="M-2, -4 C8,-18 24,-16 38,-4" stroke="#0a1012" stroke-width="3" stroke-linecap="round" fill="none" />
+        <path d="M4, -10 C14,-19 26,-17 36,-6" stroke="#131e21" stroke-width="1.5" fill="none" />
+      </g>
+
+      <!-- NARIZ REALISTA EN PERFIL 3/4 -->
+      <g id="nose" transform="translate(450, 520)">
+        <!-- Tabique nasal descendente -->
+        <path d="M22,5 L16,35 L10,43 C5,45 0,43 0,38 C0,34 5,30 9,28" stroke="#1a272b" stroke-width="1.5" fill="none" />
+        <!-- Punta de la nariz iluminada por la luz fría del pomo -->
+        <path d="M16,35 C14,42 7,46 2,42 C-2,38 1,32 7,32 C12,32 15,34 16,35 Z" fill="#698187" opacity="0.6" />
+        <!-- Fosa nasal en sombra profunda con respiración contenida -->
+        <ellipse cx="6" cy="40" rx="3.5" ry="2" transform="rotate(-15 6 40)" fill="#0d1417" />
+        <path d="M10,38 C12,43 5,46 2,44" stroke="#1b282c" stroke-width="1" fill="none" />
+      </g>
+
+      <!-- BOCA TEMBLOROSA ENTREABIERTA POR EL JADEO SILENCIOSO -->
+      <g id="trembling-mouth" transform="translate(460, 580)">
+        <!-- Filtrum labial -->
+        <path d="M9,-3 L8,6" stroke="#2d4045" stroke-width="1" fill="none" opacity="0.6" />
+
+        <!-- Labio superior crispado -->
+        <path d="M-4,10 C2,6 7,7 10,8 C14,7 19,6 25,12" stroke="#182428" stroke-width="2" fill="none" />
+        <path d="M-2,10 C3,8 8,9 10,10 C13,9 18,8 23,12 C18,13 14,12 10,12 C6,12 2,13 -2,10 Z" fill="#3d4f54" />
+
+        <!-- Hueco de la boca entreabierta: se aprecian los dientes superiores -->
+        <path d="M0,12 C5,10 16,10 21,14 C16,19 5,18 0,12 Z" fill="#080d0f" />
+
+        <!-- Dientes superiores asomando con sutileza anatómica -->
+        <rect x="5" y="11" width="4" height="3.5" rx="1" fill="#c4d3d6" opacity="0.8" />
+        <rect x="10" y="11.5" width="4" height="3.5" rx="1" fill="#b1c2c5" opacity="0.75" />
+
+        <!-- Labio inferior tenso y seco -->
+        <path d="M1,16 C6,20 15,20 20,15 C16,21 5,21 1,16 Z" fill="#37494e" stroke="#141f22" stroke-width="1" />
+
+        <!-- Línea de comisura y tensión hacia la mandíbula -->
+        <path d="M-4,10 L-7,13 M25,12 L28,15" stroke="#152024" stroke-width="1.5" />
+        <!-- Gota de sudor frío en la mejilla -->
+        <path d="M26,3 C27,10 25,16 25,19" stroke="#789ba6" stroke-width="1" stroke-dasharray="1 3" fill="none" opacity="0.7" />
+      </g>
+
+      <!-- CABELLO HUMANO REALISTA Y DESORDENADO POR LA ANGUSTIA -->
+      <g id="hair">
+        <!-- Masa posterior oscura -->
+        <path d="M520,430 C580,425 630,460 635,530 C640,610 630,680 610,740 C590,735 575,700 575,660 C575,560 560,480 520,430 Z" 
+              fill="url(#hair-gradient)" />
+
+        <!-- Mechones cayendo alrededor del rostro y sobre la frente -->
+        <path d="M495,435 C460,455 450,490 445,540 C440,580 445,640 455,670 C452,630 450,560 460,520 C470,480 490,450 515,440 Z" 
+              fill="#080e10" />
+
+        <!-- Mechones individuales finos trazados con fluidez orgánica -->
+        <path d="M525,435 Q485,465 470,510 T460,590" stroke="#1a272e" stroke-width="2" fill="none" />
+        <path d="M545,435 Q500,470 485,530 T475,610" stroke="#0f191d" stroke-width="1.8" fill="none" />
+        <path d="M560,440 Q530,490 515,550" stroke="#253740" stroke-width="1.2" fill="none" />
+        <path d="M480,455 Q450,500 440,560 T445,650" stroke="#070c0e" stroke-width="2.2" fill="none" />
+        <path d="M600,490 Q620,560 610,640 T585,730" stroke="#121b20" stroke-width="2.5" fill="none" />
+        <path d="M615,530 Q630,600 620,680" stroke="#1f2f37" stroke-width="1.5" fill="none" />
+
+        <!-- Luz de recorte fría (rim light) sobre la coronilla y sienes -->
+        <path d="M515,435 C550,430 585,442 610,470" stroke="#688a96" stroke-width="1.5" fill="none" opacity="0.6" filter="url(#soft-blur)" />
+      </g>
+    </g>
+
+    <!-- MANO Y DEDOS REALISTAS CONTRA LA PARED / PECHO (DETALLE ANATÓMICO PRECISO) -->
+    <!-- Mano izquierda alzada, nudillos tensos, uñas marcadas, dedos bien diferenciados -->
+    <g id="hand-clutching" transform="translate(350, 720)">
+      <!-- Sombra de la mano sobre la pared -->
+      <path d="M5,25 C15,-5 65,-2 75,20 C85,45 80,85 70,110 C50,115 15,90 5,25 Z" fill="#020406" opacity="0.8" filter="url(#soft-blur)" />
+
+      <!-- Muñeca y tendones del carpo -->
+      <path d="M50,130 L65,180 L15,175 L25,125 Z" fill="url(#skin-base)" stroke="#131c1f" stroke-width="1.5" />
+      <path d="M35,130 L32,175" stroke="#1a2529" stroke-width="1.5" fill="none" opacity="0.8" />
+      <path d="M48,132 L52,178" stroke="#23353b" stroke-width="1.2" fill="none" opacity="0.7" />
+
+      <!-- Palma dorsal en tensión -->
+      <path d="M20,70 C15,90 20,115 30,130 C45,135 60,130 68,115 C75,95 72,75 65,65 Z" fill="url(#skin-base)" stroke="#162226" stroke-width="1.5" />
+
+      <!-- DEDO MEÑIQUE (curvado rígidamente) -->
+      <g id="pinky-finger">
+        <path d="M65,75 C75,70 88,78 92,90 C95,102 88,112 80,112 C72,112 68,98 65,75 Z" fill="#44575c" stroke="#152125" stroke-width="1.2" />
+        <!-- Nudillo y articulación interfalángica -->
+        <circle cx="78" cy="88" r="2" fill="#29393e" />
+        <!-- Uña pálida -->
+        <path d="M86,95 C88,98 87,104 84,105" stroke="#7b99a3" stroke-width="1" fill="none" />
+      </g>
+
+      <!-- DEDO ANULAR -->
+      <g id="ring-finger">
+        <path d="M55,60 C68,45 80,48 84,65 C88,80 80,95 72,95 C66,95 60,80 55,60 Z" fill="#4b6066" stroke="#172428" stroke-width="1.2" />
+        <circle cx="72" cy="62" r="2.5" fill="#2d3f45" />
+        <line x1="68" y1="75" x2="76" y2="78" stroke="#223338" stroke-width="1" />
+        <!-- Uña -->
+        <path d="M80,72 C82,78 81,85 77,87" stroke="#89a7b0" stroke-width="1.2" fill="none" />
+      </g>
+
+      <!-- DEDO MEDIO (el más extendido y tembloroso) -->
+      <g id="middle-finger">
+        <path d="M42,50 C48,22 62,20 68,38 C74,56 68,82 58,85 C50,85 45,70 42,50 Z" fill="url(#skin-base)" stroke="#152125" stroke-width="1.5" />
+        <!-- Nudillo mayor del dedo medio -->
+        <ellipse cx="55" cy="42" rx="3.5" ry="2.5" fill="#30444a" />
+        <line x1="52" y1="58" x2="62" y2="60" stroke="#1e2c31" stroke-width="1.2" />
+        <!-- Uña del dedo medio con reflejo cian -->
+        <path d="M62,32 C65,36 64,44 60,46" stroke="#a2c0c9" stroke-width="1.2" fill="none" />
+      </g>
+
+      <!-- DEDO ÍNDICE (apoyado con fuerza, arqueado) -->
+      <g id="index-finger">
+        <path d="M26,55 C28,32 40,28 46,45 C52,60 48,80 38,82 C30,82 25,70 26,55 Z" fill="#52686e" stroke="#162226" stroke-width="1.4" />
+        <ellipse cx="38" cy="46" rx="3" ry="2" fill="#2a3c42" />
+        <line x1="36" y1="62" x2="44" y2="64" stroke="#1b282d" stroke-width="1" />
+        <!-- Uña del índice -->
+        <path d="M42,38 C45,42 44,48 40,50" stroke="#9bb7bf" stroke-width="1.2" fill="none" />
+      </g>
+
+      <!-- DEDO PULGAR (pegado al lateral en rigidez) -->
+      <g id="thumb">
+        <path d="M12,85 C-2,72 2,55 12,58 C22,60 26,75 25,95 C22,105 18,95 12,85 Z" fill="#42555b" stroke="#131e21" stroke-width="1.4" />
+        <circle cx="10" cy="70" r="2.5" fill="#243439" />
+        <!-- Uña del pulgar vista lateral -->
+        <path d="M8,63 C9,66 8,72 5,73" stroke="#8caab3" stroke-width="1" fill="none" />
+      </g>
+    </g>
+
+    <!-- Fina línea de sudor frío y temblor sobre la sien del personaje -->
+    <path d="M500,480 Q495,505 492,525" stroke="#7ba4b3" stroke-width="1.2" stroke-dasharray="2 3" fill="none" opacity="0.6" />
+  </g>
+
+  <!-- ================= CAPA 4: EFECTOS CINEMATOGRÁFICOS Y AMBIENTE FINAL ================= -->
+  <!-- Resplandor frío fantasmal rodeando el pomo y la cerradura -->
+  <circle cx="495" cy="620" r="140" fill="#264857" opacity="0.12" filter="url(#horror-glow)" />
+
+  <!-- Partículas de polvo en suspensión en el haz de luz de la puerta -->
+  <g id="dust-motes" fill="#cbe3f0" opacity="0.5">
+    <circle cx="380" cy="850" r="1.5" />
+    <circle cx="410" cy="910" r="1.2" />
+    <circle cx="340" cy="780" r="1" />
+    <circle cx="440" cy="740" r="1.8" opacity="0.3" />
+    <circle cx="360" cy="990" r="1.4" />
+    <circle cx="290" cy="920" r="1" />
+    <circle cx="470" cy="830" r="1.5" />
+    <circle cx="420" cy="670" r="1.2" />
+    <circle cx="320" cy="860" r="1" />
+    <circle cx="490" cy="930" r="1.6" />
+  </g>
+
+  <!-- Sombra espectral que parece asomarse tras la madera/rendija exterior -->
+  <!-- Silueta imperceptible en el exterior que bloquea levemente la luz -->
+  <path d="M144,280 L144,380 L152,380 L152,280 Z" fill="#000000" opacity="0.8" />
+  <path d="M495,310 L498,390 L492,390 Z" fill="#000000" opacity="0.6" />
+
+  <!-- Gran viñeta cinematográfica para concentrar el terror en la puerta y el rostro -->
+  <rect x="0" y="0" width="720" height="1280" fill="url(#vignette)" style="mix-blend-mode: multiply;" />
+
+  <!-- Oscurecimiento perimetral claustrofóbico -->
+  <rect x="0" y="0" width="720" height="1280" fill="none" stroke="#000204" stroke-width="35" opacity="0.9" />
+</svg>

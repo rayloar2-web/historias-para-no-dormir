@@ -1,0 +1,615 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="100%" height="100%">
+  <defs>
+    <!-- Lighting Filters -->
+    <filter id="candle-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="12" result="blur1"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="28" result="blur2"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="60" result="blur3"/>
+      <feMerge>
+        <feMergeNode in="blur3"/>
+        <feMergeNode in="blur2"/>
+        <feMergeNode in="blur1"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="horror-blur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+
+    <filter id="soft-mist" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="4" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="25" xChannelSelector="R" yChannelSelector="G"/>
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+
+    <filter id="shadow-drop" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="8"/>
+      <feOffset dx="-5" dy="10" result="offsetblur"/>
+      <feFlood flood-color="#020406" flood-opacity="0.85"/>
+      <feComposite in2="offsetblur" operator="in"/>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Gradients -->
+    <!-- Ambient Room Gradient -->
+    <radialGradient id="room-ambient" cx="30%" cy="65%" r="85%" fx="30%" fy="65%">
+      <stop offset="0%" stop-color="#1c2228" stop-opacity="0.6"/>
+      <stop offset="45%" stop-color="#0a0f14" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#020305" stop-opacity="1"/>
+    </radialGradient>
+
+    <!-- Candle Radial Light -->
+    <radialGradient id="candle-light-glow" cx="240" cy="740" r="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffeed1" stop-opacity="1"/>
+      <stop offset="12%" stop-color="#ffaa3b" stop-opacity="0.85"/>
+      <stop offset="28%" stop-color="#e05307" stop-opacity="0.5"/>
+      <stop offset="50%" stop-color="#541305" stop-opacity="0.25"/>
+      <stop offset="75%" stop-color="#140608" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#050a0f" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Candle Light on Face & Skin -->
+    <linearGradient id="skin-light" x1="0%" y1="80%" x2="70%" y2="0%">
+      <stop offset="0%" stop-color="#ffc88a"/>
+      <stop offset="35%" stop-color="#cf733e"/>
+      <stop offset="65%" stop-color="#4d2b27"/>
+      <stop offset="85%" stop-color="#1b1c24"/>
+      <stop offset="100%" stop-color="#0a0d12"/>
+    </linearGradient>
+
+    <linearGradient id="hair-light" x1="0%" y1="100%" x2="50%" y2="0%">
+      <stop offset="0%" stop-color="#b0521e"/>
+      <stop offset="30%" stop-color="#3d1b11"/>
+      <stop offset="70%" stop-color="#111014"/>
+      <stop offset="100%" stop-color="#06070a"/>
+    </linearGradient>
+
+    <linearGradient id="sweater-lighting" x1="15%" y1="90%" x2="80%" y2="20%">
+      <stop offset="0%" stop-color="#914d29"/>
+      <stop offset="25%" stop-color="#422927"/>
+      <stop offset="55%" stop-color="#1c2528"/>
+      <stop offset="85%" stop-color="#0a1217"/>
+      <stop offset="100%" stop-color="#030608"/>
+    </linearGradient>
+
+    <!-- Table Wood Gradients -->
+    <linearGradient id="table-top" x1="20%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#2a231d"/>
+      <stop offset="30%" stop-color="#1a1411"/>
+      <stop offset="70%" stop-color="#0b0a09"/>
+      <stop offset="100%" stop-color="#030304"/>
+    </linearGradient>
+
+    <!-- Flame Core -->
+    <linearGradient id="flame-grad" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#244bff"/>
+      <stop offset="25%" stop-color="#ff5900"/>
+      <stop offset="70%" stop-color="#ffdc33"/>
+      <stop offset="95%" stop-color="#ffffff"/>
+    </linearGradient>
+
+    <!-- Ceramic Mug Light -->
+    <linearGradient id="mug-grad" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#ffa042"/>
+      <stop offset="30%" stop-color="#803816"/>
+      <stop offset="65%" stop-color="#241b18"/>
+      <stop offset="100%" stop-color="#0b0e12"/>
+    </linearGradient>
+
+    <!-- Cold Horror Window Sky -->
+    <linearGradient id="window-sky" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#03080e"/>
+      <stop offset="50%" stop-color="#09141f"/>
+      <stop offset="100%" stop-color="#152636"/>
+    </linearGradient>
+
+    <!-- Wall Brick Pattern Mask -->
+    <pattern id="rustic-brick" width="60" height="30" patternUnits="userSpaceOnUse">
+      <path d="M 0 0 L 60 0 L 60 30 L 0 30 Z" fill="none" stroke="#000000" stroke-width="2" stroke-opacity="0.3"/>
+      <path d="M 0 15 L 60 15 M 30 0 L 30 15 M 0 30 L 0 15 M 45 15 L 45 30 M 15 15 L 15 30" fill="none" stroke="#000000" stroke-width="1.5" stroke-opacity="0.35"/>
+      <circle cx="20" cy="8" r="1.5" fill="#000000" opacity="0.25"/>
+      <circle cx="48" cy="22" r="2" fill="#000000" opacity="0.2"/>
+    </pattern>
+  </defs>
+
+  <!-- ================= BACKGROUND LAYER (Depth 1) ================= -->
+  <!-- Dark base wall -->
+  <rect x="0" y="0" width="720" height="1280" fill="#05080c"/>
+
+  <!-- Rustic brick wall texture with depth -->
+  <rect x="0" y="0" width="720" height="850" fill="#0d141a"/>
+  <rect x="0" y="0" width="720" height="850" fill="url(#rustic-brick)" opacity="0.6"/>
+
+  <!-- Wall degradation, stains and blood-tone seeps -->
+  <path d="M 0 0 Q 80 180 120 280 T 90 490 L 0 520 Z" fill="#030405" opacity="0.7"/>
+  <path d="M 280 0 Q 320 120 300 240 T 330 400 Q 340 450 310 500 L 290 500 Q 270 340 250 180 Z" fill="#170607" opacity="0.45"/>
+  <path d="M 620 0 L 720 0 L 720 600 L 670 540 Q 610 320 630 140 Z" fill="#020304" opacity="0.85"/>
+
+  <!-- Distant Rustic Kitchen Shelves & Sinister Props (Upper Right) -->
+  <g id="kitchen-cabinetry" opacity="0.65">
+    <!-- Shelf wooden planks -->
+    <polygon points="380,240 720,220 720,235 380,255" fill="#0d0e12"/>
+    <polygon points="380,255 720,235 720,245 380,265" fill="#050608"/>
+    <!-- Iron bracket -->
+    <path d="M 440 252 L 440 285 Q 440 295 450 295 L 460 295" fill="none" stroke="#000000" stroke-width="4"/>
+    <path d="M 640 236 L 640 270 Q 640 280 650 280" fill="none" stroke="#000000" stroke-width="4"/>
+
+    <!-- Specimen Jars & Old Bottles on Shelf -->
+    <!-- Jar 1 with Murky Preserved Organ -->
+    <rect x="475" y="195" width="28" height="48" rx="4" fill="#0d1d24" opacity="0.4" stroke="#1c2d38" stroke-width="1.5"/>
+    <path d="M 480 200 Q 490 205 487 220 Q 482 235 493 235" fill="none" stroke="#3d0a0d" stroke-width="7" stroke-linecap="round" opacity="0.7"/>
+    <!-- Jar 2 with Tall Black Liquid -->
+    <rect x="515" y="180" width="22" height="60" rx="3" fill="#0a1217" stroke="#182733" stroke-width="1.5"/>
+    <rect x="517" y="200" width="18" height="38" fill="#1c0507" opacity="0.6"/>
+    <ellipse cx="526" cy="180" rx="9" ry="3" fill="#05070a" stroke="#182733"/>
+    <!-- Chipped Stoneware Jug -->
+    <path d="M 565 240 L 560 195 Q 560 175 575 170 L 585 170 Q 600 175 600 195 L 595 240 Z" fill="#12161b"/>
+    <path d="M 560 185 Q 545 190 548 210 Q 552 225 563 225" fill="none" stroke="#0a0d11" stroke-width="3"/>
+
+    <!-- Hanging Dried Herbs & Sinister Bones -->
+    <path d="M 410 255 Q 405 290 400 330 M 400 330 L 392 345 M 400 330 L 408 348 M 400 310 L 390 325 M 400 315 L 412 328" fill="none" stroke="#1a201c" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M 415 255 L 420 310 L 415 325 M 420 290 L 428 305" fill="none" stroke="#121815" stroke-width="2"/>
+    <!-- Suspended Meat Hook (Ominous Detail) -->
+    <path d="M 675 240 L 675 285 Q 675 320 655 325 Q 640 330 645 310" fill="none" stroke="#020304" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- Heavy Cleaver Hanging on Wall Rack -->
+    <rect x="685" y="320" width="12" height="70" fill="#260404" stroke="#000000" stroke-width="1.5"/>
+    <path d="M 697 340 L 720 340 L 720 400 L 697 420 Z" fill="#0f151c" stroke="#000000" stroke-width="1.5"/>
+    <!-- Blade Cold Specular Highlight -->
+    <line x1="720" y1="345" x2="720" y2="395" stroke="#32495e" stroke-width="1.5" opacity="0.6"/>
+  </g>
+
+  <!-- Distant Window to Stormy Night (Left Background) -->
+  <g id="horror-window">
+    <!-- Deep Recessed Window Frame -->
+    <polygon points="55,140 255,140 240,550 70,550" fill="#020305"/>
+    <polygon points="65,150 245,150 235,540 80,540" fill="url(#window-sky)"/>
+
+    <!-- Barren Creepy Trees Outside in Fog -->
+    <path d="M 120 540 Q 125 430 115 350 Q 110 300 95 240 M 115 350 Q 135 320 150 280 M 105 280 Q 80 260 75 220 M 125 400 Q 150 370 170 360" 
+          fill="none" stroke="#03060a" stroke-width="3.5" stroke-linecap="round" opacity="0.8"/>
+    <path d="M 210 540 Q 195 440 200 360 Q 205 310 225 250 M 200 370 Q 180 340 175 310" 
+          fill="none" stroke="#03060a" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+
+    <!-- Lightning / Distant Cold Rain Streaks -->
+    <path d="M 90 150 L 75 540 M 130 150 L 115 540 M 170 150 L 155 540 M 210 150 L 195 540 M 240 150 L 225 540" 
+          stroke="#1c3044" stroke-width="0.8" opacity="0.4" stroke-dasharray="15 30 5 20"/>
+
+    <!-- HORROR ELEMENT 1: Pale Gaunt Face Peering In Through Glass -->
+    <g id="window-lurker" opacity="0.75" filter="url(#horror-blur)">
+      <!-- Spectral Face Silhouette -->
+      <path d="M 150 320 C 135 320 125 335 125 355 C 125 380 135 405 152 405 C 168 405 178 380 178 355 C 178 335 168 320 150 320 Z" fill="#6d838c"/>
+      <!-- Hollow Eye Sockets -->
+      <ellipse cx="143" cy="350" rx="4.5" ry="7" fill="#04090d"/>
+      <ellipse cx="161" cy="349" rx="4.5" ry="7" fill="#04090d"/>
+      <!-- Faint pinpoint white reflections in creature's eyes -->
+      <circle cx="144" cy="350" r="1.2" fill="#ffffff" opacity="0.8"/>
+      <circle cx="162" cy="349" r="1.2" fill="#ffffff" opacity="0.8"/>
+      <!-- Distorted elongated mouth -->
+      <path d="M 144 380 Q 152 395 160 380 Q 152 388 144 380 Z" fill="#05080c"/>
+      <!-- Slender bony fingers pressing against the pane -->
+      <path d="M 130 395 Q 128 380 122 375 M 135 390 Q 134 372 131 368 M 142 390 Q 142 368 140 365" 
+            fill="none" stroke="#5a707a" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+
+    <!-- Heavy Wooden Window Beams (Mullions) -->
+    <rect x="150" y="145" width="10" height="400" fill="#06090d" stroke="#000000" stroke-width="1"/>
+    <rect x="70" y="335" width="170" height="12" fill="#06090d" stroke="#000000" stroke-width="1"/>
+    <!-- Outer thick wooden sill -->
+    <polygon points="50,535 255,535 265,555 40,555" fill="#040608"/>
+    <!-- Rain drips running down the dark pane -->
+    <path d="M 100 340 L 98 420 M 140 220 L 138 290 M 185 345 L 182 460 M 215 200 L 213 310" 
+          stroke="#41617d" stroke-width="1" opacity="0.5"/>
+  </g>
+
+  <!-- Ominous Doorframe in Deep Shadow (Right Background) -->
+  <g id="dark-hallway">
+    <polygon points="490,120 650,80 650,850 490,850" fill="#020203"/>
+    <!-- Inner absolute void -->
+    <polygon points="510,135 635,100 635,850 510,850" fill="#000000"/>
+
+    <!-- HORROR ELEMENT 2: The Tall Lurking Entity in Darkness -->
+    <!-- Unnatural elongated silhouette lurking just inside doorway -->
+    <g id="door-entity">
+      <path d="M 570 280 C 555 280 548 295 545 320 C 540 370 535 440 530 540 Q 555 550 575 550 Q 600 550 620 540 C 615 440 610 370 605 320 C 600 295 585 280 570 280 Z" 
+            fill="#05070a"/>
+      <!-- Shoulders hunched unnaturally high -->
+      <path d="M 525 360 C 510 340 495 380 485 430 C 475 480 465 570 455 640" 
+            fill="none" stroke="#05070a" stroke-width="22" stroke-linecap="round"/>
+      <!-- Extremely faint sinister red specular eyes in the black -->
+      <circle cx="563" cy="325" r="2.5" fill="#b80f0a" filter="url(#candle-glow)"/>
+      <circle cx="563" cy="325" r="1" fill="#ff9999"/>
+      <circle cx="583" cy="324" r="2.5" fill="#b80f0a" filter="url(#candle-glow)"/>
+      <circle cx="583" cy="324" r="1" fill="#ff9999"/>
+      <!-- Spindly clawed hand clutching the doorframe edge -->
+      <path d="M 508 420 Q 498 422 492 435 M 508 438 Q 495 442 490 455 M 509 458 Q 496 462 491 475 M 510 478 Q 499 480 495 492" 
+            fill="none" stroke="#333d45" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- Deep Room Shadow Vignette before Midground -->
+  <rect x="0" y="0" width="720" height="1280" fill="url(#room-ambient)" pointer-events="none"/>
+
+  <!-- ================= MIDGROUND LAYER (Depth 2: Floor & Furniture) ================= -->
+  <!-- Old Rustic Floorboards in Perspective -->
+  <g id="floorboards">
+    <polygon points="0,800 720,780 720,1280 0,1280" fill="#070a0d"/>
+    <!-- Perspective Floor Grooves -->
+    <line x1="-100" y1="1280" x2="180" y2="795" stroke="#000000" stroke-width="4"/>
+    <line x1="80" y1="1280" x2="270" y2="792" stroke="#000000" stroke-width="3.5"/>
+    <line x1="280" y1="1280" x2="365" y2="790" stroke="#000000" stroke-width="3"/>
+    <line x1="490" y1="1280" x2="460" y2="788" stroke="#000000" stroke-width="3"/>
+    <line x1="680" y1="1280" x2="550" y2="785" stroke="#000000" stroke-width="3.5"/>
+    <line x1="880" y1="1280" x2="640" y2="783" stroke="#000000" stroke-width="4"/>
+
+    <!-- Horizontal wood plank joints & knots -->
+    <path d="M 0 980 L 720 940 M 0 1150 L 720 1100" stroke="#030406" stroke-width="2.5" opacity="0.8"/>
+  </g>
+
+  <!-- Low Fog / Cold Vapor creeping on the Floor -->
+  <g id="creeping-fog" opacity="0.3" filter="url(#soft-mist)">
+    <path d="M -50 950 Q 150 900 350 960 T 750 930 L 750 1280 L -50 1280 Z" fill="#223545"/>
+    <path d="M -50 1050 Q 200 1000 450 1080 T 800 1020 L 800 1280 L -50 1280 Z" fill="#152633"/>
+  </g>
+
+  <!-- High-backed rustic wooden dining chair (behind woman) -->
+  <g id="rustic-chair">
+    <!-- Back posts -->
+    <rect x="440" y="450" width="14" height="420" rx="2" fill="#080706" stroke="#000000" stroke-width="1"/>
+    <rect x="290" y="470" width="14" height="400" rx="2" fill="#0c0b0a" stroke="#000000" stroke-width="1"/>
+    <!-- Horizontal Slats -->
+    <polygon points="295,500 450,480 450,505 295,525" fill="#120e0b" stroke="#000000" stroke-width="1"/>
+    <polygon points="295,545 450,525 450,550 295,570" fill="#0f0c0a" stroke="#000000" stroke-width="1"/>
+    <polygon points="295,590 450,570 450,595 295,615" fill="#0a0807" stroke="#000000" stroke-width="1"/>
+    <!-- Top Finials -->
+    <path d="M 440 450 Q 447 435 454 450 Z" fill="#15100c"/>
+    <path d="M 290 470 Q 297 455 304 470 Z" fill="#15100c"/>
+  </g>
+
+  <!-- ================= CHARACTER LAYER: YOUNG WOMAN (Depth 2 - 3) ================= -->
+  <!-- Cast shadow of woman on table & wall -->
+  <ellipse cx="410" cy="880" rx="190" ry="60" fill="#020305" opacity="0.9" filter="url(#horror-blur)"/>
+  <path d="M 410 500 Q 560 520 620 750 Q 540 850 410 880 Z" fill="#010203" opacity="0.8" filter="url(#horror-blur)"/>
+
+  <g id="young-woman">
+    <!-- Body / Torso / Knitted Cable Sweater -->
+    <g id="woman-torso">
+      <!-- Back contour / Shadowed torso side -->
+      <path d="M 465 670 Q 490 730 505 840 L 290 840 Q 285 780 305 680 Q 320 630 355 620 Q 385 620 415 625 Q 450 635 465 670 Z" 
+            fill="url(#sweater-lighting)"/>
+
+      <!-- Cable-knit Texture & Fabric Folds -->
+      <!-- Shadow folds -->
+      <path d="M 370 630 Q 365 700 360 810 M 415 635 Q 425 710 435 820 M 450 670 Q 465 740 475 830" 
+            fill="none" stroke="#0c0706" stroke-width="5" stroke-linecap="round" opacity="0.8"/>
+      <!-- Midtone fold ridges -->
+      <path d="M 355 640 Q 350 710 345 810 M 390 630 Q 395 715 390 820 M 435 650 Q 445 730 455 830" 
+            fill="none" stroke="#2b1a16" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+      <!-- Candlelight Highlights on Knitted Texture (Front Right/Facing Candle) -->
+      <path d="M 315 680 Q 310 740 305 820" fill="none" stroke="#994d26" stroke-width="3" opacity="0.75"/>
+      <path d="M 330 660 Q 325 730 320 820" fill="none" stroke="#bd5f28" stroke-width="2.5" opacity="0.6"/>
+
+      <!-- Woolen Slouchy Collar around Neck -->
+      <path d="M 340 625 Q 380 645 425 635 Q 440 625 435 615 Q 410 605 375 605 Q 345 610 340 625 Z" 
+            fill="#381d17" stroke="#150a08" stroke-width="2"/>
+      <path d="M 345 620 Q 380 632 415 625" fill="none" stroke="#874322" stroke-width="2" opacity="0.8"/>
+    </g>
+
+    <!-- Slender Neck with Dramatic Tension -->
+    <g id="woman-neck">
+      <path d="M 360 550 L 360 618 Q 385 628 410 620 L 410 555 Z" fill="url(#skin-light)"/>
+      <!-- Sternocleidomastoid Muscle Tension (Fear response) -->
+      <path d="M 372 555 Q 370 585 365 615" fill="none" stroke="#b85f33" stroke-width="2.5" opacity="0.7"/>
+      <path d="M 395 558 Q 402 585 412 612" fill="none" stroke="#1c0a07" stroke-width="3" opacity="0.8"/>
+      <!-- Shadow under jaw -->
+      <path d="M 350 546 Q 380 568 418 555 Q 380 555 350 546 Z" fill="#140604" opacity="0.85"/>
+    </g>
+
+    <!-- Detailed Head & Facial Anatomy (3/4 Turn Looking Horrified into Room/Candle) -->
+    <g id="woman-head">
+      <!-- Head Base Structure -->
+      <path d="M 335 470 C 330 420 365 375 410 375 C 455 375 480 415 480 465 C 480 515 460 555 425 565 C 390 575 350 560 338 520 C 335 505 335 485 335 470 Z" 
+            fill="url(#skin-light)"/>
+
+      <!-- Ear (Anatomically Detailed with Rim Light) -->
+      <g id="woman-ear">
+        <path d="M 435 472 Q 452 470 454 488 Q 455 508 444 518 Q 436 525 432 516 Z" fill="#2d1512"/>
+        <!-- Inner Ear Concha & Antihelix Shading -->
+        <path d="M 440 480 Q 447 483 446 495 Q 444 505 437 508" fill="none" stroke="#0e0404" stroke-width="2"/>
+        <!-- Candle Rim Highlight on Helix -->
+        <path d="M 436 473 Q 448 472 450 486 Q 451 502 442 514" fill="none" stroke="#d97741" stroke-width="1.8" opacity="0.85"/>
+        <!-- Cold Creepy Shadow behind Ear -->
+        <path d="M 452 478 Q 458 495 450 512" fill="none" stroke="#030406" stroke-width="2.5"/>
+      </g>
+
+      <!-- Cheekbone & Temple Chiaroscuro -->
+      <path d="M 338 475 Q 355 490 358 525 Q 345 505 338 475 Z" fill="#e07538" opacity="0.45"/>
+      <path d="M 405 440 Q 430 475 435 525 Q 415 480 405 440 Z" fill="#140707" opacity="0.75"/>
+
+      <!-- Left Eye (Viewer's Left - Candle-lit side, Wide with Paralyzing Dread) -->
+      <g id="eye-lit">
+        <!-- Eye Socket Shadow -->
+        <ellipse cx="360" cy="460" rx="15" ry="10" fill="#210c08" opacity="0.6"/>
+        <!-- Eyebrow: Arched high in genuine fear, feathered hairs -->
+        <path d="M 342 450 Q 355 440 372 446" fill="none" stroke="#1c0b07" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 345 451 Q 358 442 374 447" fill="none" stroke="#a1491d" stroke-width="1.2" opacity="0.6"/>
+
+        <!-- Sclera (White of Eye, Veined & Shaded) -->
+        <path d="M 345 463 Q 358 454 373 463 Q 358 472 345 463 Z" fill="#d9d5d0"/>
+        <path d="M 345 463 Q 352 458 358 460" fill="none" stroke="#8a2727" stroke-width="0.6" opacity="0.5"/> <!-- Bloodshot vein -->
+
+        <!-- Iris (Dilated in terror, catching warm gold flame reflection) -->
+        <ellipse cx="360" cy="463" rx="5.5" ry="5.5" fill="#29140a"/>
+        <ellipse cx="360" cy="463" rx="4.5" ry="4.5" fill="#522a13"/>
+        <!-- Dilated Pupil -->
+        <circle cx="360" cy="463" r="3.2" fill="#040203"/>
+        <!-- Wet Specular Candle Reflection (Crisp Horror Sparkle) -->
+        <circle cx="358" cy="461" r="1.3" fill="#ffffff"/>
+        <circle cx="361" cy="464" r="0.6" fill="#ffb469"/>
+
+        <!-- Eyelashes & Eyelid Crease -->
+        <path d="M 343 462 Q 358 452 374 461" fill="none" stroke="#120504" stroke-width="2"/>
+        <path d="M 346 456 Q 358 450 370 456" fill="none" stroke="#4a180f" stroke-width="1.2" opacity="0.8"/>
+        <!-- Lower eyelid tension (dark circle under eye) -->
+        <path d="M 347 466 Q 359 474 371 465" fill="none" stroke="#1a0808" stroke-width="1.5" opacity="0.8"/>
+        <path d="M 344 471 Q 358 480 373 470" fill="none" stroke="#2b0a0f" stroke-width="1.8" opacity="0.5"/>
+      </g>
+
+      <!-- Right Eye (Viewer's Right - In Deep Shadow, Staring at the Threat) -->
+      <g id="eye-shadowed">
+        <!-- Deep Eyebrow arched in distress -->
+        <path d="M 400 450 Q 415 444 428 453" fill="none" stroke="#080303" stroke-width="3" stroke-linecap="round"/>
+        <!-- Eye Sclera in gloom -->
+        <path d="M 402 464 Q 414 458 425 466 Q 414 472 402 464 Z" fill="#635752"/>
+        <!-- Iris & Pupil merged in low-light dilation -->
+        <circle cx="414" cy="464" r="4.5" fill="#120807"/>
+        <circle cx="414" cy="464" r="2.8" fill="#020102"/>
+        <!-- Faint cold blue bounce light from the dark window -->
+        <circle cx="416" cy="463" r="0.8" fill="#7fa6c2" opacity="0.7"/>
+        <!-- Dark Eye socket sunken ring -->
+        <path d="M 401 470 Q 413 478 426 469" fill="none" stroke="#0a0304" stroke-width="2"/>
+      </g>
+
+      <!-- Nose Anatomy (Warm candle edge on left, cast shadow on right) -->
+      <g id="woman-nose">
+        <!-- Nose Bridge Highlight -->
+        <path d="M 374 460 Q 373 485 368 505 Q 375 510 380 505" fill="none" stroke="#ffaa5c" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- Nose Tip Bulb & Flare -->
+        <path d="M 368 505 C 363 505 362 513 369 515 C 376 517 384 513 381 505 Z" fill="#d9662b"/>
+        <!-- Nostril Cavity -->
+        <ellipse cx="372" cy="512" rx="2.5" ry="1.5" fill="#1f0704"/>
+        <path d="M 364 510 Q 361 513 366 515" fill="none" stroke="#8f3715" stroke-width="1.2"/>
+        <!-- Dark Cast Shadow of Nose extending toward right cheek -->
+        <polygon points="376,505 398,515 392,525 375,515" fill="#1c0705" opacity="0.85"/>
+      </g>
+
+      <!-- Mouth (Slightly Parted in Apprehension / Shallow Breathing) -->
+      <g id="woman-mouth">
+        <!-- Philtrum -->
+        <path d="M 373 516 L 372 525 M 376 516 L 377 525" stroke="#782d13" stroke-width="1" opacity="0.6"/>
+        <!-- Upper Lip (Defined Cupid's bow, warm highlight) -->
+        <path d="M 362 531 Q 370 527 375 529 Q 380 527 388 533 Q 380 534 375 533 Q 370 534 362 531 Z" fill="#541b17"/>
+        <path d="M 363 530 Q 370 527 375 528" fill="none" stroke="#e07738" stroke-width="1.2"/>
+        <!-- Parted Mouth Opening (Showing darkness of mouth cavity) -->
+        <path d="M 364 532 Q 375 535 386 534 Q 375 538 364 532 Z" fill="#0d0303"/>
+        <!-- Lower Lip (Plump, trembling, glossy highlight from candle) -->
+        <path d="M 365 534 Q 375 538 385 534 Q 383 546 374 546 Q 366 545 365 534 Z" fill="#7a2a22"/>
+        <!-- Gloss highlight -->
+        <path d="M 369 540 Q 374 543 379 540" fill="none" stroke="#ffa25e" stroke-width="1.5" stroke-linecap="round"/>
+        <!-- Chin indentation & Chin ball -->
+        <ellipse cx="374" cy="556" rx="7" ry="5" fill="#b35327" opacity="0.6"/>
+        <path d="M 368 548 Q 374 550 380 548" fill="none" stroke="#1e0705" stroke-width="1.5"/>
+      </g>
+
+      <!-- Disheveled Hair (Strands Falling, High Realism, Rim Lit) -->
+      <g id="woman-hair">
+        <!-- Mass hair back/base -->
+        <path d="M 345 420 C 320 400 300 450 295 520 C 290 570 300 640 315 670 C 310 630 305 560 320 500 C 325 480 330 450 345 420 Z" fill="#0a0505"/>
+        <path d="M 410 375 C 470 365 510 410 515 470 C 520 530 505 600 480 660 C 475 600 485 530 475 470 C 470 420 445 385 410 375 Z" fill="#050304"/>
+
+        <!-- Crown & Bangs falling forward in disarray -->
+        <path d="M 350 405 Q 380 375 425 380 Q 455 390 460 415 Q 430 400 385 405 Q 360 410 350 405 Z" fill="#24110b"/>
+        <!-- Strands crossing forehead (showing distress / wind / time alone) -->
+        <path d="M 370 395 Q 350 420 340 455" fill="none" stroke="#1f0c08" stroke-width="2.5"/>
+        <path d="M 385 390 Q 380 425 375 448" fill="none" stroke="#753518" stroke-width="1.8"/>
+        <path d="M 395 390 Q 405 420 415 440" fill="none" stroke="#120604" stroke-width="2.5"/>
+
+        <!-- Hair falling over left shoulder (Candlelight specular rim fire!) -->
+        <path d="M 325 485 Q 315 540 320 610 Q 325 650 330 680" fill="none" stroke="#c9672c" stroke-width="2.5"/>
+        <path d="M 330 495 Q 322 550 328 620" fill="none" stroke="#ffaa4a" stroke-width="1.2" opacity="0.85"/>
+        <path d="M 315 520 Q 308 580 315 650" fill="none" stroke="#733314" stroke-width="3"/>
+
+        <!-- Dark mass of hair trailing down the back into total gloom -->
+        <path d="M 460 450 Q 480 530 485 630 T 475 730" fill="none" stroke="#050406" stroke-width="12" stroke-linecap="round"/>
+        <path d="M 445 470 Q 465 550 468 640" fill="none" stroke="#140a08" stroke-width="6"/>
+      </g>
+    </g>
+
+    <!-- Arms and Clutched Hands (Anatomically Detailed Fingers Clinging to Mug) -->
+    <g id="arms-and-hands">
+      <!-- Right Forearm & Sweater Sleeve (Resting across table in cold shadow) -->
+      <path d="M 465 720 Q 485 765 470 820 L 420 835 Q 430 770 425 725 Z" fill="#0d1417"/>
+      <path d="M 470 820 Q 445 835 415 835 L 415 810 Q 445 805 465 800 Z" fill="#080c0e"/>
+
+      <!-- Left Forearm (Reaching toward the warm mug and candle, strongly illuminated) -->
+      <path d="M 285 790 Q 295 750 325 710 L 355 730 Q 335 770 330 820 Z" fill="#241512"/>
+      <path d="M 290 775 Q 310 745 335 725" fill="none" stroke="#b0582a" stroke-width="3" opacity="0.8"/>
+      <!-- Knitted Sleeve Cuff -->
+      <ellipse cx="335" cy="815" rx="14" ry="8" fill="#170c09" stroke="#6e3116" stroke-width="1.5"/>
+
+      <!-- Left Hand Wrapping Around the Mug (Detailed Knuckles, Nails, Tension) -->
+      <g id="hand-clutching">
+        <!-- Hand wrist & Metacarpal bones -->
+        <path d="M 332 815 Q 342 815 352 822 Q 355 832 345 838 Q 335 835 330 825 Z" fill="url(#skin-light)"/>
+
+        <!-- Fingers Wrapped around Mug side (Facing Candlelight) -->
+        <!-- Index Finger -->
+        <path d="M 350 822 Q 365 818 375 825 Q 378 830 372 833 Q 360 832 350 828 Z" fill="#c46433"/>
+        <circle cx="372" cy="828" r="1.5" fill="#f59c62"/> <!-- Knuckle amber catchlight -->
+
+        <!-- Middle Finger (Longest, tight grip) -->
+        <path d="M 348 828 Q 366 826 377 834 Q 378 840 371 842 Q 358 840 346 835 Z" fill="#ab5024"/>
+        <path d="M 368 834 L 375 835" stroke="#ffb87a" stroke-width="1.2" stroke-linecap="round"/>
+
+        <!-- Ring Finger -->
+        <path d="M 345 835 Q 362 836 373 844 Q 372 849 366 850 Q 355 848 344 842 Z" fill="#8f3e18"/>
+        <!-- Pinky Finger tucked in -->
+        <path d="M 342 842 Q 356 845 365 854 Q 362 858 355 857 Q 346 853 340 847 Z" fill="#66290e"/>
+
+        <!-- Realistic Fingernails catching specular flame glow -->
+        <ellipse cx="374" cy="827" rx="1" ry="1.8" fill="#ffe2b8" opacity="0.8"/>
+        <ellipse cx="374" cy="836" rx="1" ry="1.8" fill="#ffd099" opacity="0.75"/>
+        <ellipse cx="369" cy="846" rx="0.9" ry="1.6" fill="#e69d67" opacity="0.6"/>
+
+        <!-- Trembling Strain Lines / Hand Veins -->
+        <path d="M 336 820 Q 344 823 352 825" fill="none" stroke="#d47948" stroke-width="1.2" opacity="0.6"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- ================= FOREGROUND LAYER (Depth 3: Table, Candle, Mug) ================= -->
+  <!-- Heavy Rustic Kitchen Table Top (Foreground Perspective) -->
+  <g id="foreground-table">
+    <!-- Main Table Slab -->
+    <polygon points="-60,830 780,810 800,1280 -80,1280" fill="url(#table-top)"/>
+
+    <!-- Wood Grain Planks, Knife Cuts and Ancient Cracks -->
+    <!-- Plank separation lines -->
+    <path d="M -60 890 L 790 870" stroke="#000000" stroke-width="4.5"/>
+    <path d="M -60 892 L 790 872" stroke="#33241b" stroke-width="1" opacity="0.7"/>
+
+    <path d="M -60 1020 L 800 1000" stroke="#000000" stroke-width="5"/>
+    <path d="M -60 1023 L 800 1003" stroke="#261b14" stroke-width="1.2" opacity="0.6"/>
+
+    <path d="M -60 1170 L 800 1150" stroke="#000000" stroke-width="6"/>
+
+    <!-- Deep wood fissures and historical distress in wood -->
+    <path d="M 120 850 Q 180 855 240 848 M 160 852 L 175 856" stroke="#000000" stroke-width="2" opacity="0.7"/>
+    <path d="M 450 835 Q 520 840 590 832 M 510 838 L 530 841" stroke="#000000" stroke-width="2" opacity="0.8"/>
+    <path d="M 280 920 Q 340 930 420 918 Q 360 922 280 920 Z" fill="#000000" opacity="0.6"/>
+
+    <!-- Carved nervous tally marks / scratch in wood (Horror subtle touch) -->
+    <path d="M 480 895 L 484 912 M 488 894 L 492 911 M 496 893 L 500 910 M 504 892 L 508 909 M 481 905 L 510 898" 
+          stroke="#000000" stroke-width="1.2" opacity="0.75"/>
+  </g>
+
+  <!-- The Earthenware / Ceramic Steaming Mug -->
+  <g id="chipped-mug">
+    <!-- Cast Shadow of Mug -->
+    <ellipse cx="395" cy="858" rx="36" ry="14" fill="#000000" opacity="0.9" filter="url(#horror-blur)"/>
+
+    <!-- Mug Body -->
+    <path d="M 368 800 L 374 850 Q 375 858 395 858 Q 415 858 418 850 L 424 800 Z" fill="url(#mug-grad)" stroke="#1a0d09" stroke-width="1.5"/>
+
+    <!-- Mug Rim & Inside Hot Dark Liquid -->
+    <ellipse cx="396" cy="800" rx="28" ry="8" fill="#140a08" stroke="#542613" stroke-width="1.5"/>
+    <!-- Black Tea / Liquid Interior -->
+    <ellipse cx="396" cy="802" rx="24" ry="6" fill="#050202"/>
+    <!-- Candle reflection on liquid surface -->
+    <ellipse cx="388" cy="802" rx="6" ry="2" fill="#ff9436" opacity="0.7"/>
+    <circle cx="386" cy="802" r="1.2" fill="#ffffff"/>
+
+    <!-- Chipped glaze detail on rim -->
+    <path d="M 412 798 Q 416 802 414 806" fill="none" stroke="#d99362" stroke-width="1.5"/>
+
+    <!-- Ceramic Loop Handle -->
+    <path d="M 422 810 Q 438 812 436 828 Q 434 844 419 845" fill="none" stroke="#24140e" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 422 810 Q 435 812 433 828 Q 431 842 420 843" fill="none" stroke="#753518" stroke-width="1.8"/>
+
+    <!-- Ghostly Wisps of Mug Steam rising into the freezing room -->
+    <g id="mug-steam" opacity="0.45" filter="url(#soft-mist)">
+      <path d="M 395 795 Q 380 760 395 725 T 385 660" fill="none" stroke="#e0e8f0" stroke-width="5" stroke-linecap="round"/>
+      <path d="M 405 792 Q 420 755 405 720 T 415 650" fill="none" stroke="#d1a98c" stroke-width="3.5" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- THE CANDLE & ORNATE BRASS HOLDER (The Sole Heart of Warm Light) -->
+  <g id="the-candle-assembly">
+    <!-- Candle Cast Shadow (Deep and sharp backwards toward woman and wall) -->
+    <polygon points="210,870 270,870 380,845 280,840" fill="#000000" opacity="0.8" filter="url(#horror-blur)"/>
+
+    <!-- Ornate Tarnished Brass Chamberstick Holder -->
+    <!-- Base saucer / Pan with rim catch -->
+    <ellipse cx="240" cy="860" rx="55" ry="16" fill="#140f08" stroke="#000000" stroke-width="2"/>
+    <ellipse cx="240" cy="858" rx="52" ry="14" fill="#382812" stroke="#5e441f" stroke-width="1"/>
+    <!-- Saucer warm rim highlight -->
+    <path d="M 195 860 Q 240 873 285 860" fill="none" stroke="#ffba52" stroke-width="1.8" opacity="0.85"/>
+
+    <!-- Finger Ring Handle -->
+    <path d="M 188 856 Q 165 850 168 834 Q 172 818 192 828 L 195 842" fill="none" stroke="#261b0c" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 188 855 Q 168 850 171 835 Q 174 821 190 830" fill="none" stroke="#cfa04c" stroke-width="1.5" opacity="0.8"/>
+
+    <!-- Central Candle Stem / Socket -->
+    <rect x="231" y="828" width="18" height="26" fill="#1c1308" stroke="#000000" stroke-width="1.2"/>
+    <ellipse cx="240" cy="828" rx="11" ry="4" fill="#523a18" stroke="#cfa04c" stroke-width="1"/>
+
+    <!-- The Wax Candle Pillar -->
+    <!-- Candle Body -->
+    <path d="M 233 740 L 232 828 Q 240 832 248 828 L 247 740 Q 240 737 233 740 Z" fill="#d6cbb8"/>
+    <!-- Dark vertical shading on shadowed side of candle -->
+    <path d="M 242 740 L 243 828 Q 246 828 248 828 L 247 740 Z" fill="#4d4231" opacity="0.75"/>
+
+    <!-- Translucent Subsurface Glow inside wax top -->
+    <path d="M 233 740 Q 240 744 247 740 L 247 758 Q 240 762 233 758 Z" fill="#ff9926" opacity="0.75"/>
+
+    <!-- Dripping Melted Wax Trails (Irregular, organic horror aesthetic) -->
+    <path d="M 234 748 Q 232 770 231 785 Q 230 795 234 797 Q 236 788 236 765 Z" fill="#ede4d1"/>
+    <path d="M 241 745 Q 240 780 241 805 Q 242 815 244 812 Q 245 795 244 760 Z" fill="#ffffff" opacity="0.9"/>
+    <path d="M 246 750 Q 249 768 248 780 Q 246 775 245 752 Z" fill="#c7baa1"/>
+    <!-- Hardened wax pool puddles in the brass dish -->
+    <ellipse cx="240" cy="835" rx="20" ry="6" fill="#ded4be" opacity="0.8"/>
+    <path d="M 225 836 Q 220 848 214 852 Q 222 854 228 842 Z" fill="#c4b69d"/>
+
+    <!-- Charred Twisted Wick -->
+    <path d="M 240 741 Q 241 730 238 722" fill="none" stroke="#1f1008" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="238" cy="722" r="1.2" fill="#ff2600"/> <!-- Wick glowing red coal -->
+
+    <!-- VOLUMETRIC FLAME & DRAMATIC GLOW -->
+    <!-- Massive Outer Radial Atmosphere (Cuts through darkness) -->
+    <circle cx="240" cy="720" r="480" fill="url(#candle-light-glow)" pointer-events="none" mix-blend-mode="screen"/>
+
+    <!-- Multi-layered Candle Flame Geometry -->
+    <!-- Outer Soft Glow Aura -->
+    <ellipse cx="239" cy="716" rx="20" ry="34" fill="#ff5e00" opacity="0.35" filter="url(#candle-glow)"/>
+    <!-- Mid Teardrop Flame -->
+    <path d="M 240 730 C 232 727 230 714 235 700 C 238 688 240 674 240 674 C 240 674 242 688 245 700 C 250 714 248 727 240 730 Z" 
+          fill="url(#flame-grad)" filter="url(#candle-glow)"/>
+    <!-- Inner Core Incandescent Heart (Pure White-Yellow Heat) -->
+    <path d="M 240 728 C 235 726 234 717 237 706 C 239 696 240 686 240 686 C 240 686 241 696 243 706 C 246 717 245 726 240 728 Z" 
+          fill="#ffffff"/>
+    <!-- Base Blue Flame Pocket (Oxygenation point) -->
+    <ellipse cx="239.5" cy="727" rx="3.5" ry="2.5" fill="#1f44ff" opacity="0.8"/>
+  </g>
+
+  <!-- Candle Light Volumetric Beam onto Woman's Terrified Face -->
+  <polygon points="240,715 330,440 450,470 410,630 350,820" fill="#ffa633" opacity="0.08" filter="url(#soft-mist)" mix-blend-mode="screen" pointer-events="none"/>
+
+  <!-- ================= HORROR ATMOSPHERICS & CINEMATIC POST-PROCESSING ================= -->
+  <!-- Floating Dust Motes / Ash Specks in the Light Cone -->
+  <g id="atmospheric-motes" opacity="0.6">
+    <circle cx="270" cy="690" r="1.5" fill="#ffe7ba"/>
+    <circle cx="290" cy="720" r="1" fill="#ffd182"/>
+    <circle cx="255" cy="640" r="1.2" fill="#ffb357"/>
+    <circle cx="310" cy="620" r="0.8" fill="#ffeac2"/>
+    <circle cx="330" cy="580" r="1.4" fill="#ffd59e"/>
+    <circle cx="350" cy="510" r="1" fill="#ffeed1"/>
+    <circle cx="280" cy="530" r="0.9" fill="#ff9d3b"/>
+    <circle cx="320" cy="480" r="1.2" fill="#ffe8c7"/>
+    <circle cx="380" cy="450" r="0.7" fill="#ffffff"/>
+  </g>
+
+  <!-- Heavy Cold Sinister Edge Vignette (Framing the Terror) -->
+  <radialGradient id="cinematic-vignette" cx="42%" cy="54%" r="62%">
+    <stop offset="45%" stop-color="#000000" stop-opacity="0"/>
+    <stop offset="75%" stop-color="#020407" stop-opacity="0.6"/>
+    <stop offset="92%" stop-color="#010204" stop-opacity="0.92"/>
+    <stop offset="100%" stop-color="#000000" stop-opacity="0.99"/>
+  </radialGradient>
+  <rect x="0" y="0" width="720" height="1280" fill="url(#cinematic-vignette)" pointer-events="none"/>
+
+  <!-- Subconscious Horror Tint: Crimson Undertone in the Shadows -->
+  <rect x="0" y="0" width="720" height="1280" fill="#2b0204" opacity="0.06" mix-blend-mode="color-burn" pointer-events="none"/>
+</svg>

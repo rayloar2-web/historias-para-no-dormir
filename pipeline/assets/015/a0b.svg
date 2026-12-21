@@ -1,0 +1,497 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="100%" height="100%">
+  <defs>
+    <!-- Filtros de Desenfoque y Niebla -->
+    <filter id="fog-blur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="18" />
+    </filter>
+    <filter id="soft-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="12" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+    <filter id="lantern-flare" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="35" />
+    </filter>
+    <filter id="dof-far" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="2.5" />
+    </filter>
+
+    <!-- Gradientes Atmosféricos y Cielo -->
+    <linearGradient id="sky-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#02050b" />
+      <stop offset="45%" stop-color="#080e18" />
+      <stop offset="75%" stop-color="#121d28" />
+      <stop offset="100%" stop-color="#1a262c" />
+    </linearGradient>
+
+    <radialGradient id="moon-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#d6e6ea" stop-opacity="0.8" />
+      <stop offset="25%" stop-color="#7ea0ab" stop-opacity="0.3" />
+      <stop offset="60%" stop-color="#324956" stop-opacity="0.1" />
+      <stop offset="100%" stop-color="#080e18" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Gradientes de Tierra y Sombras -->
+    <linearGradient id="ground-base" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#11181c" />
+      <stop offset="25%" stop-color="#161c1e" />
+      <stop offset="60%" stop-color="#0f1315" />
+      <stop offset="100%" stop-color="#050708" />
+    </linearGradient>
+
+    <radialGradient id="lantern-ground-pool" cx="72%" cy="68%" r="48%">
+      <stop offset="0%" stop-color="#d97706" stop-opacity="0.65" />
+      <stop offset="20%" stop-color="#b45309" stop-opacity="0.45" />
+      <stop offset="45%" stop-color="#78350f" stop-opacity="0.25" />
+      <stop offset="75%" stop-color="#1e1b18" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#0f1315" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="lantern-core-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fffbeb" stop-opacity="1" />
+      <stop offset="15%" stop-color="#fef08a" stop-opacity="0.9" />
+      <stop offset="40%" stop-color="#f59e0b" stop-opacity="0.6" />
+      <stop offset="70%" stop-color="#b45309" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#78350f" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Gradiente Iluminación del Personaje -->
+    <linearGradient id="char-lit-side" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0b1116" />
+      <stop offset="45%" stop-color="#1e2930" />
+      <stop offset="75%" stop-color="#3d3d34" />
+      <stop offset="92%" stop-color="#b45309" />
+      <stop offset="100%" stop-color="#fbbf24" />
+    </linearGradient>
+
+    <linearGradient id="skin-shading" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0d171b" />
+      <stop offset="40%" stop-color="#243438" />
+      <stop offset="70%" stop-color="#697f80" />
+      <stop offset="88%" stop-color="#c99758" />
+      <stop offset="100%" stop-color="#fef08a" />
+    </linearGradient>
+
+    <linearGradient id="blood-red" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#991b1b" />
+      <stop offset="70%" stop-color="#580808" />
+      <stop offset="100%" stop-color="#220000" />
+    </linearGradient>
+
+    <!-- Niebla Gradientes -->
+    <linearGradient id="mist-horiz" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#253744" stop-opacity="0" />
+      <stop offset="30%" stop-color="#3b5261" stop-opacity="0.35" />
+      <stop offset="70%" stop-color="#2d424e" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#1d2b33" stop-opacity="0" />
+    </linearGradient>
+
+    <radialGradient id="vignette" cx="50%" cy="50%" r="55%">
+      <stop offset="55%" stop-color="#000000" stop-opacity="0" />
+      <stop offset="85%" stop-color="#020406" stop-opacity="0.65" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.95" />
+    </radialGradient>
+  </defs>
+
+  <!-- ==================== CAPA 1: FONDO (Cielo, Luna, Casa lejana, Árboles) ==================== -->
+  <g id="layer-background">
+    <!-- Cielo Nocturno Turbio -->
+    <rect width="720" height="1280" fill="url(#sky-grad)" />
+
+    <!-- Resplandor Lunar Oculto Tras Nubes -->
+    <circle cx="180" cy="220" r="140" fill="url(#moon-glow)" />
+    <ellipse cx="175" cy="215" r="28" fill="#e2edf0" opacity="0.45" filter="url(#soft-glow)" />
+
+    <!-- Nubes de Tormenta Bajas y Niebla de Copa -->
+    <path d="M-40,160 Q60,110 180,150 T400,130 T600,170 T760,140 L760,380 L-40,380 Z" fill="#081019" opacity="0.75" filter="url(#fog-blur)" />
+    <path d="M-20,240 Q110,210 260,250 T540,220 T760,260 L760,450 L-20,450 Z" fill="#0c1722" opacity="0.6" filter="url(#fog-blur)" />
+
+    <!-- Silueta Lejana de Árboles Muertos Retorcidos -->
+    <g fill="#070c12" filter="url(#dof-far)">
+      <!-- Árbol Izquierda Fondo -->
+      <path d="M-10,540 L15,480 Q10,410 -8,360 Q-20,310 -30,260 L-10,260 Q5,310 18,370 Q35,320 25,240 L38,240 Q45,310 32,380 Q55,420 40,490 L70,550 Z" />
+      <!-- Ramas Finas Silueteadas -->
+      <path d="M18,370 Q60,350 95,305 M32,345 Q80,330 115,270 M-8,360 Q-50,330 -80,290" stroke="#070c12" stroke-width="3" fill="none" />
+      <!-- Árboles Centro-Fondo -->
+      <path d="M480,560 L495,430 Q490,360 460,310 Q440,280 435,230 L445,230 Q455,275 475,315 Q510,290 530,220 L540,225 Q525,295 498,345 Q520,390 515,460 L540,560 Z" />
+      <path d="M475,315 Q430,295 400,260 M498,345 Q545,335 580,285 M515,410 Q565,395 610,360" stroke="#070c12" stroke-width="2.5" fill="none" />
+    </g>
+
+    <!-- La Casa de Campo en Ángulo Picado (Perspectiva Envolvente) -->
+    <!-- Techo de Chapa Oxidada / Tejas Rotas de la Fachada Izquierda -->
+    <polygon points="-60,340 320,410 340,445 -60,415" fill="#090f14" />
+    <polygon points="-60,415 340,445 330,680 -60,650" fill="#0f171d" />
+
+    <!-- Tablones de Madera de la Fachada (Desvencijados y Podridos) -->
+    <g stroke="#090d10" stroke-width="2.5">
+      <line x1="-60" y1="440" x2="338" y2="465" />
+      <line x1="-60" y1="470" x2="336" y2="495" />
+      <line x1="-60" y1="500" x2="335" y2="525" />
+      <line x1="-60" y1="535" x2="333" y2="560" />
+      <line x1="-60" y1="570" x2="331" y2="595" />
+      <line x1="-60" y1="605" x2="330" y2="630" />
+      <line x1="-60" y1="640" x2="328" y2="665" />
+    </g>
+
+    <!-- Ventana Rota de la Fila Superior -->
+    <rect x="110" y="465" width="85" height="115" rx="3" fill="#030608" stroke="#1d2b33" stroke-width="4" />
+    <!-- Marco interno y postigo roto caído -->
+    <line x1="152" y1="465" x2="152" y2="580" stroke="#1a252b" stroke-width="3" />
+    <line x1="110" y1="520" x2="195" y2="520" stroke="#1a252b" stroke-width="3" />
+    <!-- Vidrio partido remanente con reflejo pálido -->
+    <polygon points="112,467 150,467 130,515" fill="#38515e" opacity="0.3" />
+    <polygon points="154,522 192,545 154,570" fill="#38515e" opacity="0.2" />
+
+    <!-- Rostro Macabro / Silueta Espectral Asomada en la Ventana -->
+    <ellipse cx="165" cy="498" r="14" fill="#05080b" />
+    <ellipse cx="165" cy="496" r="10" fill="#2d424b" opacity="0.6" />
+    <!-- Ojos hundidos y brillantes que miran al patio -->
+    <circle cx="161" cy="495" r="1.5" fill="#fef08a" opacity="0.75" />
+    <circle cx="167" cy="495" r="1.5" fill="#fef08a" opacity="0.75" />
+    <!-- Mano cadavérica apoyada en el marco -->
+    <path d="M152,550 C150,542 144,541 144,545 C144,539 139,539 139,545 C139,540 135,541 135,546 C134,542 131,544 131,548 L133,558 Z" fill="#607b82" opacity="0.7" />
+
+    <!-- Galería / Porche Derruido -->
+    <polygon points="260,432 440,465 420,490 250,460" fill="#090e13" />
+    <!-- Pilares de Madera Torcidos -->
+    <path d="M280,455 L272,690 L286,690 L292,457 Z" fill="#0d1419" stroke="#05080a" stroke-width="1.5" />
+    <path d="M410,480 L400,695 L412,695 L420,482 Z" fill="#131c22" stroke="#05080a" stroke-width="1.5" />
+  </g>
+
+  <!-- ==================== CAPA 2: PLANO MEDIO (Suelo de Tierra, Farol de Campo, Herramientas) ==================== -->
+  <g id="layer-midground-ground">
+    <!-- Base del Patio de Tierra -->
+    <path d="M-20,620 Q180,610 380,635 T740,650 L740,1290 L-20,1290 Z" fill="url(#ground-base)" />
+
+    <!-- Iluminación Radial del Farol Sobre la Tierra Oscura -->
+    <ellipse cx="530" cy="880" rx="360" ry="240" fill="url(#lantern-ground-pool)" />
+
+    <!-- Textura y Grietas del Suelo de Tierra Seca / Barro Petrificado -->
+    <g stroke="#090d0f" stroke-width="2" fill="none" opacity="0.8">
+      <path d="M180,720 Q240,735 290,725 T380,740" />
+      <path d="M420,780 Q480,800 560,785 T660,810" />
+      <path d="M70,840 Q140,865 210,845 T310,875" />
+      <path d="M330,960 Q420,990 510,970 T680,1010" />
+      <!-- Piedras y Montículos -->
+      <ellipse cx="260" cy="790" rx="14" ry="7" fill="#0e1317" stroke="#1c2429" stroke-width="1" />
+      <ellipse cx="480" cy="850" rx="22" ry="9" fill="#201a14" stroke="#452711" stroke-width="1" />
+      <ellipse cx="380" cy="920" rx="16" ry="6" fill="#181716" stroke="#2d2117" stroke-width="1" />
+      <ellipse cx="610" cy="910" rx="28" ry="11" fill="#281e15" stroke="#603713" stroke-width="1" />
+    </g>
+
+    <!-- Charco de Sangre Coagulada y Huellas en el Patio -->
+    <!-- Rastro de arrastre siniestro -->
+    <path d="M320,830 Q340,860 350,910 Q370,970 340,1040" stroke="#450a0a" stroke-width="18" fill="none" opacity="0.6" filter="url(#soft-glow)" />
+    <path d="M325,835 Q343,862 353,912 Q372,970 343,1038" stroke="#7f1d1d" stroke-width="6" fill="none" opacity="0.8" />
+    <ellipse cx="340" cy="1040" rx="42" ry="18" fill="url(#blood-red)" opacity="0.75" />
+
+    <!-- Poste de Madera Rústica del Farol (A la Derecha) -->
+    <g id="lantern-post">
+      <!-- Poste Vertical Retorcido -->
+      <path d="M570,610 L560,940 L582,940 L590,608 Z" fill="#11181c" stroke="#090d0f" stroke-width="2" />
+      <path d="M580,610 L582,940" stroke="#d97706" stroke-width="1.5" opacity="0.4" /> <!-- Brillo de borde en poste -->
+      <!-- Brazo Metálico de Hierro Forjado -->
+      <path d="M565,645 Q530,642 505,665 L505,685" fill="none" stroke="#0a0e11" stroke-width="6" stroke-linecap="round" />
+      <path d="M565,675 L525,650" fill="none" stroke="#0a0e11" stroke-width="4" />
+      <!-- Cadena de Sujeción -->
+      <line x1="505" y1="685" x2="505" y2="705" stroke="#0a0e11" stroke-width="3" stroke-dasharray="3,2" />
+    </g>
+
+    <!-- EL FAROL AMARILLENTO (Foco Principal de Luz Diegética) -->
+    <g id="lantern-fixture">
+      <!-- Resplandor Gigante de Luz Cáustica y Niebla Iluminada -->
+      <circle cx="505" cy="745" r="220" fill="url(#lantern-core-glow)" opacity="0.85" filter="url(#lantern-flare)" />
+      <circle cx="505" cy="745" r="90" fill="url(#lantern-core-glow)" opacity="0.95" filter="url(#soft-glow)" />
+
+      <!-- Caperuza Superior de Latón Ennegrecido -->
+      <path d="M485,710 Q505,698 525,710 L532,722 L478,722 Z" fill="#1e1810" stroke="#0a0805" stroke-width="2" />
+      <circle cx="505" cy="703" r="5" fill="#2d2315" />
+
+      <!-- Vidrio del Farol y Mecha de Fuego Intenso -->
+      <rect x="483" y="722" width="44" height="48" rx="4" fill="#fef08a" fill-opacity="0.25" stroke="#1f1811" stroke-width="3" />
+      
+      <!-- Llama de Aceite Oscilante -->
+      <path d="M505,758 Q496,748 503,735 Q505,722 506,720 Q508,726 512,736 Q517,748 505,758 Z" fill="#ffffff" filter="url(#soft-glow)" />
+      <path d="M505,758 Q499,750 504,740 Q506,730 506,727 Q508,732 510,740 Q514,750 505,758 Z" fill="#f59e0b" />
+
+      <!-- Rejilla Protectora de Alambre Rústico -->
+      <line x1="483" y1="722" x2="527" y2="770" stroke="#120e09" stroke-width="2" />
+      <line x1="527" y1="722" x2="483" y2="770" stroke="#120e09" stroke-width="2" />
+      <line x1="505" y1="722" x2="505" y2="770" stroke="#120e09" stroke-width="2.5" />
+
+      <!-- Base Inferior del Tanque de Kerosén -->
+      <path d="M478,770 L532,770 L527,785 L483,785 Z" fill="#1b1610" stroke="#090604" stroke-width="2" />
+      <!-- Goteo de Aceite Sucio -->
+      <path d="M495,785 L494,796 M520,785 L521,793" stroke="#0a0705" stroke-width="2" stroke-linecap="round" />
+    </g>
+
+    <!-- Rueda de Carreta Vieja Apoyada y Tridente Oxidado (Ambientación Campesina) -->
+    <g id="farm-tools">
+      <!-- Rueda de Carreta en Perspectiva -->
+      <ellipse cx="650" cy="760" rx="38" ry="75" fill="none" stroke="#11171a" stroke-width="9" transform="rotate(-15, 650, 760)" />
+      <ellipse cx="650" cy="760" rx="34" ry="71" fill="none" stroke="#3d2a1b" stroke-width="3" transform="rotate(-15, 650, 760)" opacity="0.7" />
+      <!-- Rayos de la Rueda Iluminados por el Farol -->
+      <line x1="650" y1="685" x2="650" y2="835" stroke="#f59e0b" stroke-width="3" opacity="0.4" />
+      <line x1="615" y1="760" x2="685" y2="760" stroke="#f59e0b" stroke-width="3" opacity="0.4" />
+      <circle cx="650" cy="760" r="10" fill="#0b0f12" stroke="#b45309" stroke-width="2" />
+
+      <!-- Horquilla / Tridente Clavado en el Suelo -->
+      <line x1="615" y1="650" x2="595" y2="790" stroke="#0d1214" stroke-width="5" />
+      <!-- Dientes Metálicos con Brillo Carmesí y Herrumbre -->
+      <path d="M595,785 L590,825 M595,787 L596,828 M598,786 L604,824" stroke="#854d0e" stroke-width="3" stroke-linecap="round" />
+      <path d="M590,815 L590,826" stroke="#b91c1c" stroke-width="3.5" stroke-linecap="round" /> <!-- Sangre en el diente -->
+    </g>
+
+    <!-- SOMBRA PROYECTADA LARGA Y DEFORMADA DEL PERSONAJE -->
+    <!-- Proyectada desde la fuente de luz (X:505, Y:745) hacia la izquierda y adelante -->
+    <path d="M285,1020 L-40,1110 L-60,1050 L110,880 L220,850 Q235,920 285,1020 Z" fill="#020405" opacity="0.88" filter="url(#soft-glow)" />
+    <!-- Sombra del torso y cabeza proyectada hacia el borde izquierdo -->
+    <path d="M200,870 L-70,950 L-90,880 L140,820 Z" fill="#020405" opacity="0.8" filter="url(#soft-glow)" />
+  </g>
+
+  <!-- ==================== CAPA 3: EL ENTE DEL PATIO (Figura de Terror Hiper-Reconocible) ==================== -->
+  <!-- Una presencia cadavérica femenina con camisón victoriano sucio, anatomía esquelética y rostro aterrador detallado -->
+  <g id="layer-character">
+    <!-- Piel y Fisionomía: Vista 3/4 hacia el espectador pero cabeza torcida siniestramente -->
+    
+    <!-- Silueta Posterior y Sombreado del Vestido / Camisón Sucio -->
+    <path d="M225,720 Q200,840 180,1030 L325,1025 Q305,860 295,720 Z" fill="#090f14" />
+    
+    <!-- Volumen del Vestido Ropaje Rasgado y Manchado con Luces del Farol -->
+    <path d="M225,720 Q200,840 180,1030 Q240,1045 325,1025 Q310,910 295,720 Q260,735 225,720 Z" fill="url(#char-lit-side)" opacity="0.9" />
+
+    <!-- Pliegues Realistas y Manchas de Suciedad/Tierra en la Falda -->
+    <g stroke="#080c0e" stroke-width="3" fill="none">
+      <path d="M235,740 Q220,850 205,1028" />
+      <path d="M255,750 Q245,860 240,1032" />
+      <path d="M275,745 Q278,870 280,1027" />
+      <path d="M288,760 Q298,880 305,1024" />
+    </g>
+    <!-- Harapos y Desgarros Borde Inferior -->
+    <path d="M180,1030 L190,1020 L202,1035 L218,1022 L230,1038 L250,1018 L268,1035 L285,1019 L305,1032 L325,1025 L320,1038 L300,1045 L275,1038 L245,1050 L215,1036 L185,1048 Z" fill="#05080a" />
+    <!-- Salpicaduras de Sangre y Barro en el Traje -->
+    <path d="M220,940 Q235,970 230,1010 Q245,950 260,990" stroke="#580808" stroke-width="4" fill="none" opacity="0.8" />
+    <circle cx="235" cy="980" r="3" fill="#7f1d1d" />
+    <circle cx="258" cy="995" r="4" fill="#450a0a" />
+
+    <!-- Torso y Cuello Anatómico -->
+    <path d="M232,670 L225,725 Q260,735 295,720 L285,670 Z" fill="url(#char-lit-side)" />
+    <!-- Clavículas Hundidas Visibles en el Escote Ajado -->
+    <path d="M242,682 Q258,690 274,680" stroke="#0a0f13" stroke-width="3" fill="none" />
+    <path d="M245,684 Q260,692 276,682" stroke="#d97706" stroke-width="1.5" fill="none" opacity="0.6" />
+
+    <!-- Pies Descalzos y Sucios Asomando entre los Harapos -->
+    <g id="feet">
+      <!-- Pie Izquierdo (En penumbra) -->
+      <path d="M210,1025 L200,1052 L225,1056 L228,1035 Z" fill="#1b252a" stroke="#090d0f" stroke-width="2" />
+      <!-- Pie Derecho (Recibe Luz Rasante del Farol) -->
+      <path d="M280,1020 L285,1050 Q298,1052 308,1048 L302,1024 Z" fill="#32352b" stroke="#0a0d0f" stroke-width="2" />
+      <path d="M298,1048 L308,1048" stroke="#f59e0b" stroke-width="2" /> <!-- Brillo en los dedos -->
+      <!-- Dedos Cadavéricos del Pie -->
+      <circle cx="286" cy="1050" r="2.5" fill="#1f2324" />
+      <circle cx="292" cy="1051" r="2.5" fill="#2d302a" />
+      <circle cx="298" cy="1051" r="2.5" fill="#544c33" />
+      <circle cx="304" cy="1049" r="2.5" fill="#926f3b" />
+    </g>
+
+    <!-- Brazo Derecho (Cuelga Rígido Hacia Abajo con Dedos Alargados Espasmódicos) -->
+    <!-- Lado Izquierdo de la Figura -->
+    <g id="arm-left">
+      <path d="M228,680 Q210,750 200,820 L212,822 Q224,755 238,685 Z" fill="#141e24" stroke="#090e12" stroke-width="1.5" />
+      <!-- Antebrazo y Muñeca Descarnada -->
+      <path d="M200,820 L188,895 L199,897 L212,822 Z" fill="#182329" />
+      <!-- Mano Izquierda con 5 Dedos Claros y Garras Negras -->
+      <path d="M188,895 Q182,920 180,945 L183,945 Q186,922 191,897 Z" fill="#1c282e" stroke="#0a0f12" stroke-width="1" /> <!-- Pulgar -->
+      <path d="M190,896 Q187,930 185,960 L188,960 Q191,930 194,897 Z" fill="#1a262c" /> <!-- Índice -->
+      <path d="M193,897 Q192,935 191,968 L194,968 Q196,935 197,897 Z" fill="#162126" /> <!-- Medio -->
+      <path d="M196,897 Q198,932 199,962 L202,962 Q200,932 198,897 Z" fill="#131b20" /> <!-- Anular -->
+      <path d="M198,896 Q204,925 208,950 L211,949 Q206,924 200,896 Z" fill="#10171a" /> <!-- Meñique -->
+      <!-- Uñas Negras Puntiagudas -->
+      <polygon points="185,960 188,960 186.5,967" fill="#000000" />
+      <polygon points="191,968 194,968 192.5,975" fill="#000000" />
+    </g>
+
+    <!-- Brazo Izquierdo (Alzándose Siniestramente Hacia la Luz, Mostrando la Mano Genuina) -->
+    <!-- Lado Derecho de la Figura (Bañado en la Luz Ámbar del Farol) -->
+    <g id="arm-right">
+      <!-- Hombro y Brazo -->
+      <path d="M284,675 Q315,720 330,775 L318,782 Q302,735 276,685 Z" fill="#323329" stroke="#0a0d0f" stroke-width="1.5" />
+      <path d="M280,680 Q310,725 328,775" stroke="#f59e0b" stroke-width="3" fill="none" opacity="0.85" /> <!-- Borde iluminado vivo -->
+      <!-- Antebrazo Hacia Arriba/Frente -->
+      <path d="M330,775 Q355,815 375,855 L363,862 Q342,822 318,782 Z" fill="#4d442c" />
+      <path d="M330,775 Q355,815 375,855" stroke="#fbbf24" stroke-width="2.5" fill="none" /> <!-- Luz directa -->
+
+      <!-- Mano Alzada y Tensa (Detalle Anatómico Realista: Palmas, Nudillos, Dedos) -->
+      <g id="creepy-hand">
+        <path d="M370,855 Q385,862 395,875 L382,885 Q375,870 362,862 Z" fill="#695937" stroke="#1f1a10" stroke-width="1" />
+        <!-- Palma iluminada con resplandor dorado mortal -->
+        <!-- Dedo Pulgar Separado Contorsionado -->
+        <path d="M375,860 Q382,852 395,850 Q405,850 412,858 L409,862 Q402,856 394,856 Q382,860 374,868 Z" fill="#917441" stroke="#261b07" stroke-width="1" />
+        <!-- Dedo Índice Señalando Parcialmente -->
+        <path d="M388,868 Q410,865 432,875 L428,881 Q408,873 386,876 Z" fill="#b8934f" stroke="#362507" stroke-width="1" />
+        <!-- Dedo Mayor Extendido Esquelético -->
+        <path d="M386,876 Q415,878 440,890 L436,896 Q412,885 384,882 Z" fill="#d4aa59" stroke="#422f0c" stroke-width="1" />
+        <!-- Dedo Anular Enroscado Hacia Adentro -->
+        <path d="M382,882 Q408,890 428,908 L424,913 Q404,897 380,888 Z" fill="#9e7c3e" stroke="#261b07" stroke-width="1" />
+        <!-- Dedo Meñique Hiperextendido Quebrado -->
+        <path d="M378,886 Q398,905 415,928 L410,932 Q394,910 374,891 Z" fill="#6e552d" stroke="#1c1303" stroke-width="1" />
+        <!-- Luces de Borde Amarillas en Cada Dedo por el Farol -->
+        <path d="M395,850 L412,858 M410,865 L432,875 M415,878 L440,890 M408,890 L428,908 M398,905 L415,928" stroke="#fef08a" stroke-width="1.5" fill="none" />
+        <!-- Uñas Negras Ensuciadas de Tierra -->
+        <circle cx="411" cy="859" r="2" fill="#180f03" />
+        <circle cx="431" cy="877" r="2.5" fill="#180f03" />
+        <circle cx="439" cy="892" r="2.5" fill="#180f03" />
+        <circle cx="427" cy="910" r="2.5" fill="#180f03" />
+        <circle cx="413" cy="930" r="2.5" fill="#180f03" />
+      </g>
+    </g>
+
+    <!-- CABEZA Y ROSTRO HIPERDETALLADO (El Núcleo del Terror Cinematográfico) -->
+    <g id="head-and-face">
+      <!-- Cuello Descarnado con Tendones Marcados -->
+      <path d="M246,625 L242,678 Q260,684 274,676 L270,625 Z" fill="#25353d" />
+      <line x1="252" y1="635" x2="248" y2="675" stroke="#10191f" stroke-width="2.5" />
+      <line x1="264" y1="635" x2="268" y2="675" stroke="#c28b48" stroke-width="2" opacity="0.8" /> <!-- Tendón iluminado -->
+
+      <!-- Base Estructural de la Cabeza (Ligeramente inclinada, ángulo no natural) -->
+      <!-- Contorno de Mandíbula Cadavérica y Pómulos Salientes -->
+      <path d="M226,560 Q218,610 238,642 Q252,658 266,648 Q282,628 288,575 Q288,520 256,515 Q230,518 226,560 Z" fill="url(#skin-shading)" stroke="#090e12" stroke-width="2" />
+
+      <!-- Pelo Oscuro Grasiento, Enmarañado, Húmedo Cayendo a Mechones Realistas -->
+      <g id="hair-back" fill="#050709" stroke="#020304">
+        <path d="M235,520 Q205,570 195,670 Q202,730 185,780 L195,780 Q215,720 215,660 Q225,590 240,530 Z" />
+        <path d="M270,520 Q295,560 305,640 Q315,710 325,770 L315,770 Q300,700 292,630 Q285,570 270,520 Z" />
+        <!-- Pelo con Luz Ámbar del Farol -->
+        <path d="M280,535 Q305,580 312,650 Q320,720 328,780" stroke="#f59e0b" stroke-width="2" fill="none" opacity="0.75" />
+      </g>
+
+      <!-- Fosas Oculares Profundas (Cuencas Cadavéricas Hundidas) -->
+      <ellipse cx="243" cy="568" rx="10" ry="13" fill="#080e12" />
+      <ellipse cx="268" cy="572" rx="9" ry="12" fill="#141817" />
+      <!-- Iluminación del Borde de la Cuenca Derecha -->
+      <path d="M262,562 Q274,560 276,574" stroke="#d97706" stroke-width="2" fill="none" />
+
+      <!-- Ojos Terroríficos (Escleróticas Amarillentas Inyectadas en Sangre, Pupilas Desiguales) -->
+      <!-- Ojo Izquierdo (Sombra Espectral) -->
+      <ellipse cx="244" cy="568" rx="6.5" ry="5.5" fill="#bcccd0" />
+      <circle cx="244" cy="568" r="3.5" fill="#1f0303" />
+      <circle cx="244" cy="568" r="1.5" fill="#000000" />
+      <circle cx="242" cy="566" r="1" fill="#ffffff" /> <!-- Brillo vítreo -->
+      <!-- Venas Rojas en el Ojo -->
+      <path d="M239,568 Q241,569 243,568 M247,566 L250,567" stroke="#991b1b" stroke-width="0.8" fill="none" />
+
+      <!-- Ojo Derecho (Fijado Hacia Adelante, Reflejando Directamente el Farol) -->
+      <ellipse cx="268" cy="572" rx="6" ry="5" fill="#e5e7eb" />
+      <circle cx="268" cy="572" r="3.2" fill="#3b0808" />
+      <circle cx="268" cy="572" r="1.8" fill="#000000" />
+      <!-- Reflejo Intenso del Farol Amarillo en la Pupila -->
+      <circle cx="267" cy="570" r="1.2" fill="#fef08a" />
+      <path d="M264,573 L262,574 M271,570 L273,569" stroke="#b91c1c" stroke-width="0.8" fill="none" />
+
+      <!-- Nariz Afilada, Cartilaginosa y Cadavérica -->
+      <path d="M255,555 L252,588 L246,594 L255,596 L259,592 L258,586 Z" fill="#2d3b40" stroke="#0b1013" stroke-width="1" />
+      <!-- Fosa Nasal Visible Retorcida -->
+      <ellipse cx="249" cy="593" rx="2" ry="1.2" fill="#050709" />
+      <ellipse cx="256" cy="594" rx="1.8" ry="1.2" fill="#0f0c08" />
+      <!-- Brillo Ámbar en el Tabique y Aleta Nasal -->
+      <path d="M255,562 L254,588 L259,592" stroke="#f59e0b" stroke-width="1.8" fill="none" opacity="0.9" />
+
+      <!-- Pómulos y Arrugas Marcadas -->
+      <path d="M233,585 Q242,595 246,608" stroke="#0c1318" stroke-width="2" fill="none" />
+      <path d="M275,586 Q268,600 264,612" stroke="#b45309" stroke-width="2" fill="none" opacity="0.8" />
+
+      <!-- Boca Entreabierta Espeluznante (Dientes Manchados, Rictus Macabro) -->
+      <path d="M242,615 Q254,612 268,618 Q258,634 245,630 Q240,622 242,615 Z" fill="#050708" stroke="#000000" stroke-width="1.5" />
+      <!-- Dientes Humanos Irregulares y Visibles -->
+      <!-- Dientes Superiores -->
+      <path d="M245,616 L246,621 L248,616 L250,622 L253,616 L256,622 L259,617 L263,622 L265,618" stroke="#d6d3d1" stroke-width="1.5" fill="none" />
+      <!-- Dientes Inferiores Sucios -->
+      <path d="M246,628 L248,624 L251,627 L254,623 L257,627 L261,624" stroke="#a8a29e" stroke-width="1.2" fill="none" />
+
+      <!-- Hilo de Sangre Negra / Baba Seca Goteando de la Comisura Hacia la Barbilla -->
+      <path d="M243,622 Q240,638 244,652 Q246,662 243,674" stroke="#450a0a" stroke-width="2.5" fill="none" />
+      <path d="M244,622 Q241,638 245,652" stroke="#991b1b" stroke-width="1.2" fill="none" />
+      <circle cx="243" cy="674" r="1.8" fill="#991b1b" />
+
+      <!-- Mechones de Cabello Delanteros Cayendo Sobre la Cara -->
+      <g stroke="#030406" stroke-width="2.2" fill="none">
+        <path d="M236,525 Q245,550 238,585 Q232,615 228,645" />
+        <path d="M248,522 Q252,545 250,565" />
+        <path d="M260,522 Q265,548 261,578 Q258,610 262,640" />
+        <path d="M272,528 Q278,555 282,595 Q285,635 292,668" stroke="#78350f" />
+        <path d="M276,535 Q283,565 288,605" stroke="#f59e0b" stroke-width="1.5" opacity="0.8" /> <!-- Cabello encendido por el farol -->
+      </g>
+    </g>
+  </g>
+
+  <!-- ==================== CAPA 4: NIEBLA VOLUMÉTRICA Y AMBIENTE CINEMATOGRÁFICO ==================== -->
+  <g id="layer-fog-and-atmosphere">
+    <!-- Haces de Luz Cónicos Visibles del Farol en la Polvareda/Bruma -->
+    <polygon points="505,745 -40,940 -40,1180" fill="url(#lantern-ground-pool)" opacity="0.25" filter="url(#fog-blur)" style="mix-blend-mode: screen;" />
+    <polygon points="505,745 180,600 230,760" fill="#f59e0b" opacity="0.08" filter="url(#fog-blur)" />
+
+    <!-- Capas de Niebla Baja Arrastrándose por el Suelo del Patio -->
+    <path d="M-60,980 Q140,920 360,960 T780,940 L780,1120 Q560,1180 340,1130 T-60,1160 Z" fill="url(#mist-horiz)" filter="url(#fog-blur)" />
+    <path d="M-40,820 Q180,780 420,830 T800,810 L800,940 Q540,910 280,950 T-40,910 Z" fill="url(#mist-horiz)" opacity="0.7" filter="url(#fog-blur)" />
+    <!-- Niebla Espesa Abajo Cubriendo Parcialmente los Pies -->
+    <path d="M-20,1080 Q190,1030 450,1070 T760,1040 L760,1290 L-20,1290 Z" fill="#101920" opacity="0.65" filter="url(#fog-blur)" />
+    <path d="M120,1060 Q260,1010 460,1040 T720,1020" stroke="#d97706" stroke-width="16" fill="none" opacity="0.18" filter="url(#fog-blur)" />
+  </g>
+
+  <!-- ==================== CAPA 5: PRIMER PLANO (Profundidad Máxima: Ramas, Alambre de Espino) ==================== -->
+  <g id="layer-foreground-silhouette">
+    <!-- Borde Inferior Izquierdo: Poste de Cercado con Alambre de Púas Clavado -->
+    <g fill="#020304" stroke="#000000">
+      <!-- Poste de Madera Carcomida en Primer Plano Extremo -->
+      <path d="M-20,950 L55,930 L75,1290 L-20,1290 Z" />
+      <path d="M55,930 L65,1290" stroke="#1f2930" stroke-width="2" />
+      
+      <!-- Hilos de Alambre de Espino en Silueta Afilada Cruzando la Pantalla -->
+      <path d="M55,990 Q220,1060 410,1140 T740,1240" fill="none" stroke="#040608" stroke-width="4.5" />
+      <path d="M55,990 Q220,1060 410,1140 T740,1240" fill="none" stroke="#d97706" stroke-width="1.2" opacity="0.35" /> <!-- Reflejo cobrizo tenue -->
+
+      <!-- Púas Retorcidas en el Alambre -->
+      <!-- Púa 1 -->
+      <line x1="140" y1="1025" x2="152" y2="1038" stroke="#020304" stroke-width="4" />
+      <line x1="148" y1="1022" x2="142" y2="1042" stroke="#020304" stroke-width="4" />
+      <!-- Púa 2 con Gota Roja Brillante -->
+      <line x1="280" y1="1085" x2="295" y2="1098" stroke="#020304" stroke-width="4" />
+      <line x1="292" y1="1082" x2="284" y2="1102" stroke="#020304" stroke-width="4" />
+      <path d="M288,1102 Q288,1114 291,1118 Q294,1114 294,1102 Z" fill="#dc2626" /> <!-- Gota fresca colgando -->
+
+      <!-- Púa 3 -->
+      <line x1="450" y1="1155" x2="465" y2="1168" stroke="#020304" stroke-width="4" />
+      <line x1="462" y1="1152" x2="454" y2="1172" stroke="#020304" stroke-width="4" />
+
+      <!-- Maleza y Cardos Espinosos Creciendo al Frente -->
+      <path d="M30,1290 L45,1160 L55,1290 Z" />
+      <path d="M70,1290 L95,1190 L110,1290 Z" />
+      <path d="M120,1290 L135,1210 L148,1290 Z" />
+      <path d="M-10,1150 Q40,1140 85,1170" fill="none" stroke="#030507" stroke-width="5" />
+    </g>
+
+    <!-- Rama Negra Descendente en la Esquina Superior Derecha (Encuadre Opresivo) -->
+    <g fill="#020405" stroke="#000000">
+      <path d="M740,40 Q620,90 540,160 Q480,220 440,310 L455,315 Q495,235 550,180 Q630,115 740,75 Z" />
+      <!-- Sub-ramas puntiagudas colgando como dedos -->
+      <path d="M570,165 Q540,210 515,265 L522,268 Q548,215 578,172 Z" />
+      <path d="M640,110 Q610,165 590,215 L597,218 Q618,170 648,115 Z" />
+      <path d="M470,270 Q430,300 405,350 L412,354 Q435,308 476,275 Z" />
+    </g>
+
+    <!-- Borde Inferior Derecho: Cardos Altos Fuera de Foco -->
+    <g fill="#020305" opacity="0.95" filter="url(#dof-far)">
+      <path d="M680,1290 L650,1120 L665,1120 L710,1290 Z" />
+      <path d="M640,1290 L610,1180 L625,1180 L660,1290 Z" />
+      <path d="M710,1290 L735,1140 L745,1140 L745,1290 Z" />
+    </g>
+  </g>
+
+  <!-- ==================== CAPA 6: VIÑETEADO CINEMATOGRÁFICO Y GRANO / FILTRO FINAL ==================== -->
+  <rect width="720" height="1280" fill="url(#vignette)" pointer-events="none" />
+  
+  <!-- Tinte de Atmósfera Fría General con Exclusión del Núcleo Ámbar -->
+  <rect width="720" height="1280" fill="#04121f" opacity="0.12" style="mix-blend-mode: color-burn;" pointer-events="none" />
+</svg>
