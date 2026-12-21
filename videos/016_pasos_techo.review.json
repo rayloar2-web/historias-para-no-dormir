@@ -1,0 +1,14 @@
+{
+ "score": 9,
+ "ok": true,
+ "issues": [
+  {
+   "t": "00:00",
+   "type": "texto_ilegible",
+   "severity": "baja",
+   "detail": "El texto inicial 'NO SUBAS' ocupa parte de la zona superior central, pero se lee bien.",
+   "fix": "Mantener subtítulos en la zona segura inferior para evitar solapes con elementos superiores."
+  }
+ ],
+ "summary": "Excelente video de terror vertical con gran ambientación sonora, ritmo dinámico y excelente sincronización de texto. Listo para publicar tras mínimos ajustes estéticos."
+}
