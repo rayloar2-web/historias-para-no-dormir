@@ -1,0 +1,53 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="lightBeam" cx="0.2" cy="0.4" r="0.8">
+      <stop offset="0%" stop-color="#fff" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blurFog">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <filter id="shadowDepth">
+      <feDropShadow dx="10" dy="10" stdDeviation="5" flood-color="#050508"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo: Paredes y Azulejos -->
+  <rect width="720" height="1280" fill="#1a1c20"/>
+  <g id="tiles" fill="#2c3035" stroke="#15171a" stroke-width="2">
+    <rect x="0" y="0" width="120" height="120"/>
+    <rect x="120" y="0" width="120" height="120"/>
+    <rect x="240" y="0" width="120" height="120"/>
+    <rect x="0" y="120" width="120" height="120"/>
+    <rect x="120" y="120" width="120" height="120"/>
+  </g>
+
+  <!-- Puerta entreabierta (Capa 1: Fondo) -->
+  <g id="doorway" transform="translate(450, 200)">
+    <rect width="200" height="600" fill="#0a0a0c" stroke="#333" stroke-width="4"/>
+    <path d="M 50 0 L 200 100 L 200 700 L 50 600 Z" fill="#151518" stroke="#000"/>
+    <polygon points="50,0 200,100 200,700 50,600" fill="url(#lightBeam)"/>
+  </g>
+
+  <!-- Personaje (Capa 2: Medio) -->
+  <g id="character" filter="url(#shadowDepth)">
+    <circle cx="200" cy="800" r="60" fill="#3e444a"/> <!-- Cabeza -->
+    <path d="M 160 800 Q 150 750 180 740 Q 220 740 240 800" fill="#1a1a1a"/> <!-- Pelo -->
+    <ellipse cx="180" cy="790" rx="8" ry="4" fill="#800"/> <!-- Ojo rojo -->
+    <path d="M 170 820 Q 200 830 230 820" stroke="#000" stroke-width="2" fill="none"/> <!-- Boca -->
+    <rect x="150" y="860" width="100" height="200" rx="10" fill="#252a30"/> <!-- Cuerpo -->
+    <path d="M 150 880 L 100 950 M 250 880 L 300 950" stroke="#252a30" stroke-width="20" stroke-linecap="round"/> <!-- Brazos -->
+  </g>
+
+  <!-- Muebles (Capa 3: Primer Plano) -->
+  <g id="furniture" transform="translate(50, 1000)">
+    <rect x="0" y="0" width="200" height="200" fill="#121417" stroke="#333"/>
+    <rect x="20" y="20" width="160" height="40" fill="#1e2226"/>
+  </g>
+
+  <!-- Niebla y Atmosfera -->
+  <rect width="720" height="1280" fill="#34495e" opacity="0.15" filter="url(#blurFog)"/>
+  
+  <!-- Hilo de luz final -->
+  <path d="M 500 300 L 720 500" stroke="rgba(255,255,255,0.05)" stroke-width="100" filter="url(#blurFog)"/>
+</svg>

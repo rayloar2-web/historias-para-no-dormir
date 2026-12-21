@@ -1,0 +1,53 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="grad-luz" cx="50%" cy="95%" r="40%">
+      <stop offset="0%" stop-color="#ffcc00" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="f-niebla" x="0" y="0" width="100%" height="100%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <filter id="f-sombra" x="0" y="0" width="100%" height="100%">
+      <feGaussianBlur stdDeviation="2"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo: Pared y Suelo -->
+  <rect x="0" y="0" width="720" height="1280" fill="#0a0a0c"/>
+  <rect x="0" y="0" width="720" height="1280" fill="url(#grad-luz)" opacity="0.3"/>
+  
+  <!-- Azulejos de pared (Detalle) -->
+  <g stroke="#1a1a20" stroke-width="2" fill="none">
+    <line x1="0" y1="200" x2="720" y2="200"/>
+    <line x1="180" y1="0" x2="180" y2="1280"/>
+    <line x1="540" y1="0" x2="540" y2="1280"/>
+  </g>
+
+  <!-- Capa 2: Puerta de madera (Realista) -->
+  <g id="puerta">
+    <rect x="160" y="300" width="400" height="700" fill="#2d1e15" stroke="#100a08" stroke-width="10"/>
+    <rect x="180" y="350" width="360" height="250" fill="#241810"/>
+    <rect x="180" y="650" width="360" height="300" fill="#241810"/>
+    <!-- Manilla -->
+    <circle cx="480" cy="650" r="15" fill="#4a4a4a"/>
+    <ellipse cx="480" cy="650" rx="25" ry="10" fill="#333"/>
+  </g>
+
+  <!-- Capa 1: Resplandor bajo la puerta -->
+  <rect x="160" y="990" width="400" height="30" fill="#ffcc00" filter="url(#f-niebla)"/>
+  
+  <!-- Capa 3: Elementos de terror / Sombra de mano -->
+  <path id="mano" d="M100 1100 Q 120 1050 150 1080 L 170 1020 L 190 1090 L 210 1030 L 230 1100 Z" fill="#050505" stroke="#111" stroke-width="2"/>
+
+  <!-- Niebla ambiental -->
+  <rect x="0" y="800" width="720" height="480" fill="#334444" opacity="0.15" filter="url(#f-niebla)"/>
+
+  <!-- Detalles de textura de madera -->
+  <g opacity="0.2">
+    <path d="M160 300 Q 360 320 560 300" stroke="#443322" stroke-width="2" fill="none"/>
+    <path d="M160 500 Q 360 520 560 500" stroke="#443322" stroke-width="2" fill="none"/>
+  </g>
+
+  <!-- Sombras dramáticas -->
+  <rect x="0" y="0" width="720" height="1280" fill="url(#grad-luz)" opacity="0.2" filter="url(#f-sombra)"/>
+</svg>

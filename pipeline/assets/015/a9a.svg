@@ -1,0 +1,45 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="focoLuz" cx="0.3" cy="0.3" r="0.7">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="niebla">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <filter id="sombras">
+      <feDropShadow dx="5" dy="5" stdDeviation="10" flood-color="#000"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo: Paredes y Azulejos -->
+  <rect width="720" height="1280" fill="#1a1f24"/>
+  <rect x="0" y="800" width="720" height="480" fill="#2c343a"/>
+  <rect x="50" y="200" width="620" height="600" fill="#252a2f" stroke="#101214" stroke-width="2"/>
+  
+  <!-- Detalle de azulejos en pared -->
+  <path d="M50 200 v600 M150 200 v600 M250 200 v600 M350 200 v600 M450 200 v600 M550 200 v600 M650 200 v600" stroke="#353b42" stroke-width="2"/>
+
+  <!-- Mesa de noche (Capa 2: Profundidad) -->
+  <rect id="mesa" x="150" y="700" width="420" height="150" fill="#15181b" filter="url(#sombras)"/>
+  
+  <!-- Objeto: Paquete de empaque -->
+  <rect id="paquete" x="200" y="720" width="120" height="80" fill="#3a4046" rx="5"/>
+  <rect id="paqueteDetalle" x="210" y="730" width="100" height="60" fill="#2a3036" rx="2"/>
+
+  <!-- Objeto: Celular Nuevo -->
+  <rect id="celular" x="380" y="710" width="100" height="200" fill="#0f0f0f" rx="10" transform="rotate(-15 430 810)" filter="url(#sombras)"/>
+  <rect id="pantalla" x="390" y="720" width="80" height="180" fill="#1e252b" rx="5" transform="rotate(-15 430 810)"/>
+  
+  <!-- Objeto: Tarjeta SIM -->
+  <rect id="simCard" x="490" y="780" width="20" height="30" fill="#d11a1a" rx="2"/>
+  
+  <!-- Iluminación Dramática (Foco principal) -->
+  <circle cx="400" cy="600" r="500" fill="url(#focoLuz)"/>
+  
+  <!-- Niebla Atmosférica -->
+  <rect width="720" height="1280" fill="#78848c" opacity="0.1" filter="url(#niebla)"/>
+
+  <!-- Sombra proyectada del celular -->
+  <ellipse cx="430" cy="880" rx="60" ry="20" fill="#000" opacity="0.6" filter="url(#niebla)"/>
+</svg>

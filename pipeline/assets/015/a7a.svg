@@ -1,0 +1,44 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="grad-foco" cx="0.3" cy="0.6" r="0.5">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur-niebla">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+  </defs>
+
+  <rect width="720" height="1280" fill="#0a0f14"/>
+  
+  <g id="fondo-capa-1">
+    <rect x="0" y="800" width="720" height="480" fill="#151a1e"/>
+    <path d="M0 800 L720 800 L720 1280 L0 1280 Z" fill="url(#grad-foco)" opacity="0.2"/>
+    <rect x="0" y="0" width="720" height="1280" fill="url(#grad-foco)" opacity="0.1"/>
+  </g>
+
+  <g id="pared-azulejos" fill="none" stroke="#2c3e50" stroke-width="2">
+    <path d="M0 0 v1280 M100 0 v1280 M200 0 v1280 M300 0 v1280 M400 0 v1280 M500 0 v1280 M600 0 v1280 M720 0 v1280"/>
+    <path d="M0 0 h720 M0 150 h720 M0 300 h720 M0 450 h720 M0 600 h720 M0 750 h720 M0 900 h720 M0 1050 h720"/>
+  </g>
+
+  <g id="personaje-mujer">
+    <path id="cabello" d="M200 200 c-50 100 -20 400 100 500 c120 0 150 -300 100 -500 Z" fill="#050505"/>
+    <path id="rostro" d="M250 300 c-30 0 -60 50 -60 120 c0 100 80 150 150 150 c70 0 150 -50 150 -150 c0 -70 -30 -120 -60 -120 Z" fill="#4a5568"/>
+    <ellipse id="ojo-izq" cx="260" cy="380" rx="15" ry="8" fill="#1a1a1a"/>
+    <ellipse id="ojo-der" cx="340" cy="380" rx="15" ry="8" fill="#1a1a1a"/>
+    <path id="boca" d="M280 450 q40 10 80 0" stroke="#7f1d1d" stroke-width="3" fill="none"/>
+  </g>
+
+  <g id="manos-y-celular" transform="translate(100, 500)">
+    <rect id="cuerpo-celular" x="150" y="200" width="200" height="350" rx="20" fill="#111"/>
+    <rect id="pantalla" x="170" y="250" width="160" height="250" fill="#1e3a8a"/>
+    <text x="250" y="380" font-family="Arial" font-size="30" fill="#ef4444" text-anchor="middle" font-weight="bold">Hermano</text>
+    <path id="mano-derecha" d="M350 350 c50 0 100 50 100 150 l-50 50 Z" fill="#374151"/>
+    <path id="mano-izquierda" d="M150 350 c-50 0 -100 50 -100 150 l50 50 Z" fill="#374151"/>
+  </g>
+
+  <g id="niebla-efecto" filter="url(#blur-niebla)">
+    <ellipse cx="360" cy="640" rx="500" ry="200" fill="#2d3748" opacity="0.15"/>
+  </g>
+</svg>

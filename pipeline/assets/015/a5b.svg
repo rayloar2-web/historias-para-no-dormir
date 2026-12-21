@@ -1,0 +1,56 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="moonlight" cx="0.2" cy="0.2" r="0.8">
+      <stop offset="0%" stop-color="#a0c0ff" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#050a15" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="fog">
+      <feTurbulence type="fractalNoise" baseFrequency="0.01" numOctaves="3" seed="1"/>
+      <feDisplacementMap in="SourceGraphic" scale="20"/>
+      <feGaussianBlur stdDeviation="2"/>
+    </filter>
+    <linearGradient id="shadowGradient" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#000" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#1a1a2e" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Fondo: Pared y Azulejos -->
+  <rect width="720" height="1280" fill="#0f172a"/>
+  <rect x="0" y="0" width="720" height="1280" fill="url(#shadowGradient)"/>
+  
+  <!-- Detalle Azulejos pared -->
+  <g stroke="#1e293b" stroke-width="2" fill="none">
+    <path d="M0 200h720M0 400h720M0 600h720M180 0v1280M360 0v1280M540 0v1280"/>
+  </g>
+
+  <!-- Capa 1: Ventana (Fondo) -->
+  <rect x="240" y="150" width="240" height="300" fill="#1e293b" stroke="#000" stroke-width="10"/>
+  <rect x="358" y="150" width="4" height="300" fill="#000"/>
+  <rect x="240" y="300" width="240" height="4" fill="#000"/>
+  <circle cx="360" cy="300" r="80" fill="url(#moonlight)"/>
+
+  <!-- Capa 2: Cama y Muebles -->
+  <path d="M100 800 L620 800 L580 1200 L140 1200 Z" fill="#2d3748" stroke="#1a202c" stroke-width="5"/>
+  <path d="M120 850 Q360 700 600 850 L580 950 Q360 850 140 950 Z" fill="#4a5568"/> <!-- Manta -->
+
+  <!-- Capa 3: Mujer -->
+  <g id="woman">
+    <!-- Pelo -->
+    <path d="M250 750 Q250 650 360 650 Q470 650 470 750 L450 850 L270 850 Z" fill="#000"/>
+    <!-- Cara -->
+    <ellipse cx="360" cy="780" rx="60" ry="70" fill="#cbd5e0"/>
+    <!-- Ojos -->
+    <ellipse cx="330" cy="770" rx="10" ry="5" fill="#000"/>
+    <ellipse cx="390" cy="770" rx="10" ry="5" fill="#000"/>
+    <!-- Manta sobre nariz -->
+    <path d="M280 820 Q360 780 440 820 L440 950 L280 950 Z" fill="#718096"/>
+    <!-- Mano asomando -->
+    <path d="M420 880 Q450 850 480 880 L470 910 Q430 900 420 880 Z" fill="#a0aec0" stroke="#4a5568" stroke-width="2"/>
+    <!-- Acento rojo (uña/herida) -->
+    <circle cx="475" cy="885" r="3" fill="#9b2c2c"/>
+  </g>
+
+  <!-- Efecto Niebla -->
+  <rect width="720" height="1280" fill="white" filter="url(#fog)" opacity="0.15"/>
+</svg>

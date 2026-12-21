@@ -1,0 +1,55 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="grad-luz-celular" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#aaffaa" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#004400" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur-niebla">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <filter id="sombras-profundas">
+      <feDropShadow dx="0" dy="10" stdDeviation="15" flood-color="#000" flood-opacity="0.9"/>
+    </filter>
+  </defs>
+
+  <!-- Capa 1: Fondo (Pared y Azulejos) -->
+  <rect width="720" height="1280" fill="#1a2025"/>
+  <pattern id="azulejos" width="80" height="80" patternUnits="userSpaceOnUse">
+    <rect width="78" height="78" fill="#2c343a" stroke="#1a2025" stroke-width="2"/>
+  </pattern>
+  <rect width="720" height="1280" fill="url(#azulejos)"/>
+
+  <!-- Capa 2: Profundidad/Sombras -->
+  <rect x="0" y="800" width="720" height="480" fill="#0d1114" filter="url(#sombras-profundas)"/>
+  <rect x="0" y="0" width="720" height="1280" fill="url(#grad-luz-celular)" opacity="0.15" filter="url(#blur-niebla)"/>
+
+  <!-- Personaje: Mujer -->
+  <g id="personaje" transform="translate(150, 300)">
+    <!-- Cuerpo y Ropa -->
+    <path d="M100 200 C 50 400, 50 700, 200 900 L 400 900 C 550 700, 550 400, 500 200 Z" fill="#222"/>
+    
+    <!-- Cara -->
+    <ellipse cx="300" cy="150" rx="90" ry="110" fill="#a0a8b0"/>
+    <path d="M260 140 A 10 10 0 1 0 280 140 A 10 10 0 1 0 260 140" fill="#000"/>
+    <path d="M320 140 A 10 10 0 1 0 340 140 A 10 10 0 1 0 320 140" fill="#000"/>
+    <path d="M280 200 Q 300 215 320 200" stroke="#444" stroke-width="3" fill="none"/>
+    
+    <!-- Pelo -->
+    <path d="M210 80 Q 300 0 390 80 L 390 200 Q 300 180 210 200 Z" fill="#0a0a0a"/>
+    
+    <!-- Mano temblorosa -->
+    <g id="mano" transform="rotate(-15 400 300)">
+      <path d="M350 300 L 420 320 L 410 350 L 340 330 Z" fill="#b8a090"/>
+      <rect x="400" y="280" width="60" height="100" rx="5" fill="#111" stroke="#aaffaa" stroke-width="2"/>
+      <rect x="410" y="290" width="40" height="80" fill="#aaffaa" opacity="0.6"/>
+      <circle cx="430" cy="330" r="20" fill="url(#grad-luz-celular)"/>
+    </g>
+  </g>
+
+  <!-- Mobiliario (Silla con perspectiva) -->
+  <path d="M50 900 L 200 850 L 200 1200 L 50 1250 Z" fill="#151a1d" stroke="#333"/>
+  <rect x="180" y="850" width="30" height="400" fill="#0a0a0a"/>
+
+  <!-- Acentos Rojos (Mancha de sangre/detalle) -->
+  <ellipse cx="600" cy="1100" rx="80" ry="40" fill="#800000" opacity="0.4" filter="url(#blur-niebla)"/>
+</svg>

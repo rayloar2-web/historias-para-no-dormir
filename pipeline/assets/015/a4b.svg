@@ -1,0 +1,47 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="fogGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blurShadow">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="4"/>
+    </filter>
+    <filter id="deepShadow">
+      <feDropShadow dx="0" dy="10" stdDeviation="5" flood-color="#050505"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo: Cielo Nocturno y Ciudad Lejana -->
+  <rect width="720" height="1280" fill="#0a0e14"/>
+  <circle cx="360" cy="200" r="150" fill="#1a202c" filter="url(#blurShadow)"/>
+  <rect x="200" y="300" width="320" height="50" fill="#1e2a38" rx="5"/>
+  <rect x="220" y="310" width="20" height="20" fill="#ff4d4d"/>
+  <rect x="480" y="310" width="20" height="20" fill="#ff4d4d"/>
+
+  <!-- Capa Media: Carretera y Niebla -->
+  <path d="M0 1280 L300 600 L420 600 L720 1280 Z" fill="#161b22"/>
+  <path d="M340 600 L380 600 L400 1280 L320 1280 Z" fill="#2d3748"/>
+  <rect x="0" y="600" width="720" height="680" fill="url(#fogGlow)"/>
+
+  <!-- Capa Frontal: Personaje (Silueta Detallada) -->
+  <g id="figure" transform="translate(100, 700)" filter="url(#deepShadow)">
+    <!-- Cuerpo -->
+    <path d="M50 0 L150 0 L140 300 L60 300 Z" fill="#0f1419"/>
+    <!-- Cabeza -->
+    <ellipse cx="100" cy="-50" rx="40" ry="50" fill="#1a202c"/>
+    <!-- Ojos -->
+    <circle cx="85" cy="-60" r="5" fill="#ff0000"/>
+    <circle cx="115" cy="-60" r="5" fill="#ff0000"/>
+    <!-- Mano -->
+    <path d="M140 100 L180 150 L170 160 L130 110 Z" fill="#1a202c"/>
+    <path d="M180 150 L190 170 L180 175 L170 160 Z" fill="#1a202c"/>
+  </g>
+
+  <!-- Detalles de Suelo: Grietas -->
+  <path d="M0 1200 L100 1100 L120 1120" stroke="#2d3748" stroke-width="2" fill="none"/>
+  <path d="M720 1250 L600 1150 L580 1170" stroke="#2d3748" stroke-width="2" fill="none"/>
+
+  <!-- Iluminacion Dramatica -->
+  <circle cx="360" cy="600" r="400" fill="url(#fogGlow)" style="mix-blend-mode: overlay;"/>
+</svg>

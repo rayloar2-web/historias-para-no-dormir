@@ -1,0 +1,61 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="foco" cx="0.3" cy="0.3" r="0.7">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#0a0a1a" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="niebla">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <filter id="brilloFoto">
+      <feGaussianBlur stdDeviation="2"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo: Paredes y Azulejos -->
+  <rect width="720" height="1280" fill="#1a1c22"/>
+  <g id="fondo">
+    <rect x="0" y="0" width="720" height="1280" fill="url(#foco)"/>
+    <path d="M0 800 L720 800 L720 1280 L0 1280 Z" fill="#252830"/>
+    <!-- Azulejos -->
+    <g stroke="#15171d" stroke-width="2">
+      <line x1="0" y1="850" x2="720" y2="850"/>
+      <line x1="180" y1="800" x2="180" y2="1280"/>
+      <line x1="360" y1="800" x2="360" y2="1280"/>
+      <line x1="540" y1="800" x2="540" y2="1280"/>
+    </g>
+  </g>
+
+  <!-- Mesa (Capa Media) -->
+  <g id="mesa" transform="translate(100, 700)">
+    <path d="M0 0 L520 0 L480 300 L40 300 Z" fill="#121418"/>
+    <path d="M40 300 L40 500 M480 300 L480 500" stroke="#0a0b0e" stroke-width="20"/>
+  </g>
+
+  <!-- Celular (Objeto principal) -->
+  <g id="celular" transform="translate(260, 650)">
+    <rect width="200" height="350" rx="20" fill="#000"/>
+    <rect x="10" y="30" width="180" height="290" fill="#1a2b3c"/>
+    <!-- Foto en pantalla -->
+    <g id="fotoHermano" filter="url(#brilloFoto)">
+      <circle cx="100" cy="100" r="40" fill="#4a5d6e"/>
+      <path d="M70 160 Q100 140 130 160" stroke="#000" stroke-width="5" fill="none"/>
+      <rect x="80" y="80" width="10" height="15" fill="#000"/>
+      <rect x="110" y="80" width="10" height="15" fill="#000"/>
+    </g>
+    <rect x="90" y="300" width="20" height="20" rx="10" fill="#333"/>
+  </g>
+
+  <!-- Mano (Capa Frontal - Horror) -->
+  <g id="mano" transform="translate(150, 750) rotate(-10)">
+    <path d="M0 100 C 20 20, 150 0, 200 50 L 220 150 L 100 200 Z" fill="#2d3436"/>
+    <path d="M180 50 L200 10 L220 60" stroke="#2d3436" stroke-width="15" stroke-linecap="round"/>
+    <path d="M200 40 L240 20 L250 70" stroke="#2d3436" stroke-width="12" stroke-linecap="round"/>
+  </g>
+
+  <!-- Niebla y atmósfera -->
+  <rect width="720" height="1280" fill="#556677" filter="url(#niebla)" opacity="0.15"/>
+  
+  <!-- Acento Rojo (Sutil) -->
+  <circle cx="650" cy="50" r="100" fill="#8b0000" opacity="0.05" filter="url(#niebla)"/>
+</svg>

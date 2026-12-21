@@ -1,0 +1,49 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="foco" cx="0.3" cy="0.3" r="0.7">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="niebla">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <linearGradient id="azulejos" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" stop-color="#2c3e50"/>
+      <stop offset="100%" stop-color="#1a252f"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Fondo: Pared con azulejos -->
+  <rect width="720" height="1280" fill="#0d1117"/>
+  <rect x="0" y="0" width="720" height="1280" fill="url(#azulejos)" opacity="0.6"/>
+  <path d="M0 0h720v1280H0z" fill="none" stroke="#2c3e50" stroke-width="2" stroke-dasharray="80 80"/>
+
+  <!-- Capa 3: Profundidad (Sombras de esquina) -->
+  <path d="M0 0h200v1280H0z" fill="black" opacity="0.4" filter="url(#niebla)"/>
+
+  <!-- Capa 2: Personaje (Mujer abrazando rodillas) -->
+  <g id="mujer" transform="translate(180, 600)">
+    <!-- Cuerpo -->
+    <path d="M150 100 Q 200 50 250 100 L 300 300 Q 200 350 100 300 Z" fill="#34495e"/>
+    <!-- Brazos -->
+    <ellipse cx="180" cy="200" rx="40" ry="80" fill="#2c3e50" transform="rotate(-20 180 200)"/>
+    <ellipse cx="280" cy="200" rx="40" ry="80" fill="#2c3e50" transform="rotate(20 280 200)"/>
+    <!-- Cabeza -->
+    <circle cx="230" cy="80" r="70" fill="#7f8c8d"/>
+    <!-- Pelo -->
+    <path d="M170 60 Q 230 10 290 60 L 230 150 Z" fill="#1a1a1a"/>
+    <!-- Expresion: Ojos cerrados (lineas) -->
+    <path d="M200 70 L 220 80 M240 80 L 260 70" stroke="#000" stroke-width="3"/>
+    <!-- Acento rojo (labios o detalle) -->
+    <path d="M215 110 Q 230 115 245 110" stroke="#8b0000" stroke-width="2"/>
+  </g>
+
+  <!-- Capa 1: Primer plano y foco -->
+  <rect width="720" height="1280" fill="url(#foco)"/>
+  
+  <!-- Suelo -->
+  <path d="M0 1000 L 720 1000 L 800 1280 L -80 1280 Z" fill="#162128"/>
+  
+  <!-- Niebla volumetrica -->
+  <rect width="720" height="1280" fill="#bdc3c7" opacity="0.05" filter="url(#niebla)"/>
+</svg>

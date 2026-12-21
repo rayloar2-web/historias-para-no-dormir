@@ -1,0 +1,50 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="foco" cx="0.3" cy="0.3" r="0.8">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="niebla">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <linearGradient id="pared-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a202c"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Capa 1: Fondo -->
+  <rect width="720" height="1280" fill="url(#pared-grad)"/>
+  <path d="M0 800 L720 800 L720 1280 L0 1280 Z" fill="#0f172a"/>
+  <!-- Azulejos -->
+  <g stroke="#2d3748" stroke-width="2" fill="none">
+    <line x1="0" y1="800" x2="720" y2="800"/>
+    <line x1="180" y1="800" x2="180" y2="1280"/>
+    <line x1="360" y1="800" x2="360" y2="1280"/>
+    <line x1="540" y1="800" x2="540" y2="1280"/>
+  </g>
+
+  <!-- Capa 2: Personaje (Manos sosteniendo celular) -->
+  <g id="manos">
+    <path d="M150 700 C150 600, 250 550, 300 600 L350 750 Z" fill="#2d3748"/> <!-- Manga -->
+    <ellipse cx="320" cy="720" rx="40" ry="60" fill="#4a5568"/> <!-- Mano derecha -->
+    <ellipse cx="450" cy="700" rx="40" ry="60" fill="#4a5568"/> <!-- Mano izquierda -->
+  </g>
+
+  <!-- Capa 3: Celular y Luz -->
+  <g id="celular" transform="translate(260, 450)">
+    <rect width="200" height="400" rx="20" fill="#111"/>
+    <rect x="10" y="10" width="180" height="380" rx="15" fill="#000"/>
+    <!-- Pantalla: Llamada -->
+    <circle cx="100" cy="120" r="40" fill="#4a5568"/>
+    <text x="100" y="200" font-family="Arial" font-size="24" fill="white" text-anchor="middle">HERMANO</text>
+    <circle cx="70" cy="320" r="30" fill="#e53e3e"/> <!-- Botón rojo -->
+    <circle cx="130" cy="320" r="30" fill="#48bb78"/> <!-- Botón verde -->
+  </g>
+
+  <!-- Efectos de Iluminación y Niebla -->
+  <rect width="720" height="1280" fill="url(#foco)" filter="url(#niebla)"/>
+  
+  <!-- Sombra proyectada -->
+  <ellipse cx="360" cy="1250" rx="200" ry="30" fill="black" opacity="0.4" filter="url(#niebla)"/>
+</svg>

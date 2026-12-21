@@ -1,0 +1,41 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="blueLight" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#3498db" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blurLayer">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo: Pared con azulejos -->
+  <rect width="720" height="1280" fill="#1a1c20"/>
+  <g id="tiledWall" fill="#2c3e50" stroke="#1a1c20" stroke-width="2">
+    <rect x="0" y="0" width="180" height="200"/>
+    <rect x="180" y="0" width="180" height="200"/>
+    <rect x="360" y="0" width="180" height="200"/>
+    <rect x="540" y="0" width="180" height="200"/>
+  </g>
+
+  <!-- Profundidad: Sombra de fondo -->
+  <rect x="0" y="0" width="720" height="1280" fill="url(#blueLight)" filter="url(#blurLayer)"/>
+
+  <!-- Objeto: Teléfono antiguo -->
+  <g id="telephone" transform="translate(100, 600)">
+    <path d="M50 50 L250 50 L230 250 L70 250 Z" fill="#34495e" stroke="#000"/>
+    <circle cx="150" cy="150" r="40" fill="#2c3e50" stroke="#7f8c8d" stroke-width="5"/>
+    <path d="M100 300 L200 300 L210 400 L90 400 Z" fill="#7f8c8d"/>
+  </g>
+
+  <!-- Personaje: Boca susurrando (Primer plano) -->
+  <g id="whisperingMouth">
+    <path d="M200 650 Q360 620 520 650 Q360 750 200 650" fill="#e74c3c" stroke="#000" stroke-width="2"/>
+    <path d="M220 660 Q360 640 500 660" fill="none" stroke="#000" stroke-width="3"/>
+    <path d="M250 680 Q360 720 470 680" fill="#000" opacity="0.3"/>
+  </g>
+
+  <!-- Iluminación dramática y Niebla -->
+  <circle cx="360" cy="640" r="400" fill="url(#blueLight)" style="mix-blend-mode: overlay;"/>
+  <rect width="720" height="1280" fill="#bdc3c7" opacity="0.1" filter="url(#blurLayer)"/>
+</svg>

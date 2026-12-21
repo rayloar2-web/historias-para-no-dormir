@@ -1,0 +1,52 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="blur-fog" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="5" />
+    </filter>
+    <radialGradient id="moonlight" cx="0.3" cy="0.3" r="0.7">
+      <stop offset="0%" stop-color="#aaccff" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#050510" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="wall-gradient" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a1c22" />
+      <stop offset="100%" stop-color="#0a0b0e" />
+    </linearGradient>
+  </defs>
+
+  <!-- Capa 1: Fondo (Pared y Suelo) -->
+  <rect width="720" height="1280" fill="url(#wall-gradient)" />
+  <rect x="0" y="800" width="720" height="480" fill="#15181d" />
+  <path d="M0 800 L720 800 L720 1280 L0 1280 Z" fill="#0f1114" />
+  
+  <!-- Azulejos/Detalle Pared -->
+  <g stroke="#252a30" stroke-width="1" fill="none">
+    <line x1="0" y1="200" x2="720" y2="200" />
+    <line x1="0" y1="400" x2="720" y2="400" />
+    <line x1="0" y1="600" x2="720" y2="600" />
+  </g>
+
+  <!-- Capa 2: Ventana y Cortinas -->
+  <rect x="160" y="200" width="400" height="500" fill="#000" stroke="#333" stroke-width="10" />
+  <path d="M160 200 L560 200 L560 700 L160 700 Z" fill="#0a0e14" />
+  
+  <!-- Cortinas -->
+  <path d="M160 200 Q 200 400, 160 700 L160 200" fill="#2c3e50" opacity="0.8" />
+  <path d="M560 200 Q 520 400, 560 700 L560 200" fill="#2c3e50" opacity="0.8" />
+
+  <!-- Sombra Detrás del Vidrio -->
+  <g id="shadow-figure" transform="translate(260, 250)">
+    <circle cx="100" cy="100" r="40" fill="#050505" filter="url(#blur-fog)" />
+    <path d="M60 140 Q 100 250, 140 140" fill="#050505" filter="url(#blur-fog)" />
+    <path d="M80 180 L50 300 M120 180 L150 300" stroke="#050505" stroke-width="15" filter="url(#blur-fog)" />
+  </g>
+
+  <!-- Capa 3: Primer Plano (Mueble/Detalle) -->
+  <rect x="50" y="900" width="200" height="300" fill="#1b2028" stroke="#101215" stroke-width="5" />
+  <circle cx="150" cy="950" r="20" fill="#8b0000" /> <!-- Acento rojo -->
+  
+  <!-- Iluminación Dramática -->
+  <rect width="720" height="1280" fill="url(#moonlight)" />
+  
+  <!-- Niebla -->
+  <rect width="720" height="1280" fill="#ffffff" opacity="0.05" filter="url(#blur-fog)" />
+</svg>
