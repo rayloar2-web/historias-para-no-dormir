@@ -1,0 +1,50 @@
+{
+ "title": "Si a las 3 de la mañana te llaman por tu nombre desde afuera, NO respondas | Terror #shorts",
+ "hook": [
+  "NO",
+  "RESPONDAS"
+ ],
+ "style": "clean",
+ "pad": 0.35,
+ "lines": [
+  "Nunca respondas cuando te llaman por tu nombre desde afuera a las tres de la mañana.",
+  "Estaba sola en la casa de campo de mi abuela.",
+  "A las tres en punto, alguien me llamó desde el patio. Era la voz de mi hermano.",
+  "Regla uno. No abras la puerta.",
+  "Mi hermano estaba en la ciudad. Lo sabía.",
+  "La voz volvió, más cerca. Ahora hablaba desde la ventana de mi cuarto.",
+  "Regla dos. No mires hacia afuera.",
+  "Entonces sonó mi celular. Era mi hermano, llamando desde la ciudad.",
+  "Me susurró: no abras, yo también la estoy escuchando.",
+  "Pero cambié de número esta mañana. Él no lo tiene.",
+  "Del otro lado, la voz dijo despacito: abrí, que ya estoy en el pasillo.",
+  "Nunca respondas."
+ ],
+ "scenes": [
+  "img_015_a0a+img_015_a0b+img_015_a0c",
+  "img_015_a1a+img_015_a1b+img_015_a1c",
+  "img_015_a2a+img_015_a2b+img_015_a2c",
+  "img_015_a3a+img_015_a3b+img_015_a3c",
+  "img_015_a4a+img_015_a4b+img_015_a4c",
+  "img_015_a5a+img_015_a5b+img_015_a5c",
+  "img_015_a6a+img_015_a6b+img_015_a6c",
+  "img_015_a7a+img_015_a7b+img_015_a7c",
+  "img_015_a8a+img_015_a8b+img_015_a8c",
+  "img_015_a9a+img_015_a9b+img_015_a9c",
+  "img_015_a10a+img_015_a10b+img_015_a10c",
+  "img_015_a11a+img_015_a11b+img_015_a11c"
+ ],
+ "scare_line": 9,
+ "sfx": {
+  "rain": false,
+  "knock": 5,
+  "subbass": 9
+ },
+ "bed_gain": 0.18,
+ "voice_gain": 1.7,
+ "sub_cy": 915,
+ "engine": "vidiq",
+ "voice_dir": "pipeline/voice/015",
+ "voice_tempo": 1.0,
+ "audio": "soft"
+}
