@@ -1,0 +1,62 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="gradFoco" cx="0.5" cy="0.3" r="0.4">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blurNiebla">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <filter id="sombrasProfundas">
+      <feDropShadow dx="0" dy="10" stdDeviation="5" flood-color="#000" flood-opacity="0.8"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo: Paredes y azulejos -->
+  <rect width="720" height="1280" fill="#1a1f24"/>
+  <g id="fondoAzulejos" opacity="0.6">
+    <rect x="0" y="0" width="720" height="1280" fill="url(#gradFoco)"/>
+    <path d="M0 0h720v1280H0z" fill="url(#patronAzulejos)"/>
+  </g>
+  <defs>
+    <pattern id="patronAzulejos" width="80" height="80" patternUnits="userSpaceOnUse">
+      <rect width="78" height="78" fill="none" stroke="#2c3e50" stroke-width="2"/>
+    </pattern>
+  </defs>
+
+  <!-- Capa Media: Muebles (Silla antigua) -->
+  <g id="mueble" transform="translate(100, 600)" filter="url(#sombrasProfundas)">
+    <path d="M50 400 L50 200 L150 200 L150 400 Z" fill="#2c3e50"/>
+    <path d="M150 200 L250 250 L250 450 L150 400 Z" fill="#1a252f"/>
+  </g>
+
+  <!-- Capa Primer Plano: Rostro mujer mirando abajo -->
+  <g id="rostroMujer" transform="translate(180, 200)">
+    <!-- Piel palida -->
+    <ellipse cx="180" cy="200" rx="160" ry="200" fill="#b2bec3"/>
+    
+    <!-- Ojos mirando hacia abajo -->
+    <g id="ojos">
+      <ellipse cx="120" cy="180" rx="30" ry="15" fill="#fff"/>
+      <circle cx="120" cy="185" r="8" fill="#5d4037"/>
+      <ellipse cx="240" cy="180" rx="30" ry="15" fill="#fff"/>
+      <circle cx="240" cy="185" r="8" fill="#5d4037"/>
+      <!-- Parpados caidos -->
+      <path d="M90 180 Q120 160 150 180" fill="#95a5a6"/>
+      <path d="M210 180 Q240 160 270 180" fill="#95a5a6"/>
+    </g>
+
+    <!-- Nariz y boca -->
+    <path d="M180 220 L170 250 L190 250 Z" fill="#95a5a6" opacity="0.5"/>
+    <path d="M140 280 Q180 290 220 280" stroke="#d63031" stroke-width="3" fill="none"/>
+    
+    <!-- Pelo -->
+    <path d="M20 50 Q180 0 340 50 L340 150 Q180 100 20 150 Z" fill="#000"/>
+  </g>
+
+  <!-- Niebla y atmósfera -->
+  <rect width="720" height="1280" fill="#7f8c8d" opacity="0.15" filter="url(#blurNiebla)"/>
+  
+  <!-- Acento Rojo (Sangre/Luz) -->
+  <circle cx="600" cy="1000" r="100" fill="#ff0000" opacity="0.05" filter="url(#blurNiebla)"/>
+</svg>

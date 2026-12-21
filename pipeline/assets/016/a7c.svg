@@ -1,0 +1,52 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="foco" cx="0.3" cy="0.3" r="0.7">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="niebla">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <filter id="sombraProfunda">
+      <feDropShadow dx="10" dy="10" stdDeviation="5" flood-color="#050505"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo: Paredes y azulejos -->
+  <rect width="720" height="1280" fill="#1a1c20"/>
+  <g id="paredes" fill="#2c343a">
+    <rect x="0" y="0" width="720" height="600"/>
+    <path d="M0 600 L720 600 L600 1280 L120 1280 Z" fill="#23292f"/>
+  </g>
+
+  <!-- Capa 2: Muebles (Cama) -->
+  <g id="cama" transform="translate(50, 700)">
+    <rect x="0" y="200" width="620" height="300" rx="20" fill="#3a4048" filter="url(#sombraProfunda)"/>
+    <path d="M50 150 Q310 50 600 150 L550 400 L100 400 Z" fill="#4a525c"/>
+    <path d="M80 180 Q310 100 550 180 L520 350 L110 350 Z" fill="#5c6672"/>
+  </g>
+
+  <!-- Capa 1: Personaje -->
+  <g id="mujer" transform="translate(180, 650)">
+    <!-- Cabello -->
+    <path d="M100 50 Q100 0 200 0 Q300 0 300 50 Q300 100 200 120 Z" fill="#0a0a0a"/>
+    <!-- Cara -->
+    <ellipse cx="200" cy="100" rx="70" ry="85" fill="#a8b0b8"/>
+    <!-- Ojos -->
+    <ellipse cx="170" cy="90" rx="10" ry="5" fill="#000"/>
+    <ellipse cx="230" cy="90" rx="10" ry="5" fill="#000"/>
+    <!-- Nariz y manta -->
+    <path d="M190 110 L200 120 L210 110" stroke="#808890" stroke-width="2" fill="none"/>
+    <path d="M50 130 Q200 100 350 130 L320 400 L80 400 Z" fill="#7a828a"/>
+    <!-- Manos sobre la manta -->
+    <ellipse cx="120" cy="160" rx="30" ry="20" fill="#a8b0b8"/>
+    <ellipse cx="280" cy="160" rx="30" ry="20" fill="#a8b0b8"/>
+  </g>
+
+  <!-- Iluminación dramática y atmósfera -->
+  <rect width="720" height="1280" fill="url(#foco)"/>
+  <rect width="720" height="1280" fill="#2c3e50" fill-opacity="0.2" filter="url(#niebla)"/>
+  
+  <!-- Acento rojo (sangre/detalle) -->
+  <circle cx="360" cy="640" r="2" fill="#8b0000" filter="url(#niebla)"/>
+</svg>

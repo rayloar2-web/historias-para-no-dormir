@@ -1,0 +1,49 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="lightSource" cx="0.3" cy="0.3" r="0.8">
+      <stop offset="0%" stop-color="#fff" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="fogg">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <filter id="shadow">
+      <feDropShadow dx="2" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.8"/>
+    </filter>
+  </defs>
+
+  <!-- Capa 1: Fondo (Paredes y Azulejos) -->
+  <rect width="720" height="1280" fill="#1a2024"/>
+  <g id="walls" fill="#2c343a">
+    <rect x="0" y="0" width="720" height="600"/>
+    <rect x="0" y="600" width="720" height="680" fill="#252a2f"/>
+  </g>
+  <g id="tiles" stroke="#101416" stroke-width="2">
+    <path d="M0 600h720M0 700h720M0 800h720M0 900h720M0 1000h720M0 1100h720" fill="none"/>
+    <path d="M100 600v680M300 600v680M500 600v680" fill="none"/>
+  </g>
+
+  <!-- Capa 2: Puerta Clausurada -->
+  <g id="door" transform="translate(210, 300)">
+    <rect width="300" height="500" fill="#1e2226" stroke="#000" stroke-width="5"/>
+    <path d="M0 0l300 500M300 0l-300 500" stroke="#8b0000" stroke-width="25" opacity="0.7"/>
+    <text x="150" y="250" fill="#8b0000" font-size="40" text-anchor="middle" font-family="sans-serif" font-weight="bold">X</text>
+  </g>
+
+  <!-- Capa 3: Personaje (Silueta realista con detalle) -->
+  <g id="character" transform="translate(450, 750)">
+    <circle cx="50" cy="50" r="40" fill="#2d3338"/>
+    <ellipse cx="35" cy="45" rx="5" ry="8" fill="#550000"/>
+    <ellipse cx="65" cy="45" rx="5" ry="8" fill="#550000"/>
+    <path d="M30 80h40v100h-40z" fill="#1a1d20"/>
+    <path d="M20 100l-30 50M80 100l30 50" stroke="#1a1d20" stroke-width="15" stroke-linecap="round"/>
+  </g>
+
+  <!-- Iluminación y Niebla -->
+  <rect width="720" height="1280" fill="url(#lightSource)"/>
+  <rect width="720" height="1280" fill="#cad5e0" opacity="0.15" filter="url(#fogg)"/>
+  
+  <!-- Farol -->
+  <circle cx="200" cy="200" r="10" fill="#ffffcc" filter="url(#shadow)"/>
+  <path d="M200 200l-150 400" stroke="#444" stroke-width="2"/>
+</svg>

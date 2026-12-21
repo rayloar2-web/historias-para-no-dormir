@@ -1,0 +1,931 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="720" height="1280">
+  <defs>
+    <!-- Global & Architecture Gradients -->
+    <linearGradient id="ceilingGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#05080d"/>
+      <stop offset="65%" stop-color="#0c151c"/>
+      <stop offset="100%" stop-color="#142228"/>
+    </linearGradient>
+
+    <linearGradient id="backWallGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0d161d"/>
+      <stop offset="52%" stop-color="#16242a"/>
+      <stop offset="86%" stop-color="#1a2626"/>
+      <stop offset="100%" stop-color="#292c1e"/>
+    </linearGradient>
+
+    <linearGradient id="leftWallGrad" x1="0" y1="0" x2="1" y2="0.15">
+      <stop offset="0%" stop-color="#070d12"/>
+      <stop offset="55%" stop-color="#101b22"/>
+      <stop offset="88%" stop-color="#19282e"/>
+      <stop offset="100%" stop-color="#223033"/>
+    </linearGradient>
+
+    <linearGradient id="rightWallGrad" x1="1" y1="0" x2="0" y2="0.15">
+      <stop offset="0%" stop-color="#060b10"/>
+      <stop offset="52%" stop-color="#0f191f"/>
+      <stop offset="88%" stop-color="#19262c"/>
+      <stop offset="100%" stop-color="#233030"/>
+    </linearGradient>
+
+    <linearGradient id="wainscotLeftGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#060a0e"/>
+      <stop offset="70%" stop-color="#0d161a"/>
+      <stop offset="100%" stop-color="#192222"/>
+    </linearGradient>
+
+    <linearGradient id="wainscotRightGrad" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0%" stop-color="#05080c"/>
+      <stop offset="70%" stop-color="#0d1519"/>
+      <stop offset="100%" stop-color="#1a2220"/>
+    </linearGradient>
+
+    <linearGradient id="floorBaseGrad" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#1f2a29"/>
+      <stop offset="30%" stop-color="#121d22"/>
+      <stop offset="70%" stop-color="#091116"/>
+      <stop offset="100%" stop-color="#04070b"/>
+    </linearGradient>
+
+    <!-- Door & Hardware Gradients -->
+    <linearGradient id="doorTrimGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#162127"/>
+      <stop offset="55%" stop-color="#1c2a30"/>
+      <stop offset="92%" stop-color="#262c25"/>
+      <stop offset="100%" stop-color="#5c4921"/>
+    </linearGradient>
+
+    <linearGradient id="doorWoodGrad" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#121d24"/>
+      <stop offset="32%" stop-color="#1a2a31"/>
+      <stop offset="72%" stop-color="#162429"/>
+      <stop offset="93%" stop-color="#292e24"/>
+      <stop offset="100%" stop-color="#614a1e"/>
+    </linearGradient>
+
+    <linearGradient id="doorPanelBevel" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1318"/>
+      <stop offset="50%" stop-color="#1b2b32"/>
+      <stop offset="100%" stop-color="#2a3e43"/>
+    </linearGradient>
+
+    <linearGradient id="doorPanelInner" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#101a20"/>
+      <stop offset="100%" stop-color="#1d2d34"/>
+    </linearGradient>
+
+    <linearGradient id="doorBottomBounce" x1="0.5" y1="1" x2="0.5" y2="0">
+      <stop offset="0%" stop-color="#f7c852" stop-opacity="0.78"/>
+      <stop offset="18%" stop-color="#c98e27" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#6b4e1c" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </linearGradient>
+
+    <radialGradient id="brassKnobGrad" cx="42%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#9c8a5a"/>
+      <stop offset="38%" stop-color="#66532e"/>
+      <stop offset="75%" stop-color="#332815"/>
+      <stop offset="100%" stop-color="#1a140a"/>
+    </radialGradient>
+
+    <linearGradient id="hingeMetalGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0d1112"/>
+      <stop offset="50%" stop-color="#454a42"/>
+      <stop offset="100%" stop-color="#1b2021"/>
+    </linearGradient>
+
+    <!-- Main Focal Light Gradients -->
+    <linearGradient id="slitCoreGrad" x1="0" y1="0.5" x2="1" y2="0.5">
+      <stop offset="0%" stop-color="#ffaa1d" stop-opacity="0.75"/>
+      <stop offset="12%" stop-color="#ffe57f"/>
+      <stop offset="50%" stop-color="#fff8cc"/>
+      <stop offset="88%" stop-color="#ffe175"/>
+      <stop offset="100%" stop-color="#f5a623" stop-opacity="0.75"/>
+    </linearGradient>
+
+    <linearGradient id="floorLightConeGrad" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#ffe98a" stop-opacity="0.92"/>
+      <stop offset="14%" stop-color="#f2bd46" stop-opacity="0.62"/>
+      <stop offset="38%" stop-color="#a87c24" stop-opacity="0.30"/>
+      <stop offset="72%" stop-color="#574115" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#1c1608" stop-opacity="0"/>
+    </linearGradient>
+
+    <radialGradient id="slitBloomGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff3b0" stop-opacity="0.88"/>
+      <stop offset="35%" stop-color="#ffbe3b" stop-opacity="0.42"/>
+      <stop offset="72%" stop-color="#a66f14" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="bulbColdGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#b4d6d9" stop-opacity="0.32"/>
+      <stop offset="35%" stop-color="#4e7580" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#09131a" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Props & Crimson Accents -->
+    <linearGradient id="crimsonRibbonGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9e1b24"/>
+      <stop offset="50%" stop-color="#6e1118"/>
+      <stop offset="100%" stop-color="#3b070c"/>
+    </linearGradient>
+
+    <radialGradient id="bloodSmearGrad" cx="45%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#59090e" stop-opacity="0.88"/>
+      <stop offset="65%" stop-color="#380508" stop-opacity="0.62"/>
+      <stop offset="100%" stop-color="#1c0204" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="tableWoodGrad" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0%" stop-color="#29241e"/>
+      <stop offset="50%" stop-color="#1b1815"/>
+      <stop offset="100%" stop-color="#0c0b0b"/>
+    </linearGradient>
+
+    <linearGradient id="mirrorGlassGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#142129"/>
+      <stop offset="45%" stop-color="#1f3138"/>
+      <stop offset="78%" stop-color="#0c151a"/>
+      <stop offset="100%" stop-color="#1c292b"/>
+    </linearGradient>
+
+    <linearGradient id="candleBodyGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#877867"/>
+      <stop offset="55%" stop-color="#b8aa96"/>
+      <stop offset="100%" stop-color="#52463b"/>
+    </linearGradient>
+
+    <linearGradient id="portraitFrameGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2f2a22"/>
+      <stop offset="50%" stop-color="#1b1814"/>
+      <stop offset="100%" stop-color="#0e0c0a"/>
+    </linearGradient>
+
+    <radialGradient id="portraitBgGrad" cx="50%" cy="42%" r="60%">
+      <stop offset="0%" stop-color="#2e3d3a"/>
+      <stop offset="60%" stop-color="#172222"/>
+      <stop offset="100%" stop-color="#0a0f10"/>
+    </radialGradient>
+
+    <!-- Character Skin, Hair & Clothing Gradients -->
+    <linearGradient id="skinLitGrad" x1="1" y1="0.85" x2="0" y2="0.1">
+      <stop offset="0%" stop-color="#e3bc7c"/>
+      <stop offset="28%" stop-color="#c29873"/>
+      <stop offset="65%" stop-color="#6e5c59"/>
+      <stop offset="100%" stop-color="#36353d"/>
+    </linearGradient>
+
+    <linearGradient id="skinHandGrad" x1="1" y1="0.9" x2="0" y2="0">
+      <stop offset="0%" stop-color="#dab47a"/>
+      <stop offset="35%" stop-color="#ad8a6d"/>
+      <stop offset="78%" stop-color="#5d5254"/>
+      <stop offset="100%" stop-color="#33333b"/>
+    </linearGradient>
+
+    <linearGradient id="skinNeckGrad" x1="1" y1="0.8" x2="0" y2="0.2">
+      <stop offset="0%" stop-color="#b89268"/>
+      <stop offset="42%" stop-color="#5c4e4e"/>
+      <stop offset="100%" stop-color="#24252d"/>
+    </linearGradient>
+
+    <linearGradient id="hairBaseGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b0e14"/>
+      <stop offset="55%" stop-color="#1a171c"/>
+      <stop offset="88%" stop-color="#2b211e"/>
+      <stop offset="100%" stop-color="#4d3720"/>
+    </linearGradient>
+
+    <linearGradient id="cardiganGrad" x1="0" y1="0" x2="1" y2="0.7">
+      <stop offset="0%" stop-color="#0c131a"/>
+      <stop offset="48%" stop-color="#18242e"/>
+      <stop offset="86%" stop-color="#29363c"/>
+      <stop offset="100%" stop-color="#524634"/>
+    </linearGradient>
+
+    <linearGradient id="undershirtGrad" x1="0" y1="0" x2="1" y2="0.8">
+      <stop offset="0%" stop-color="#283138"/>
+      <stop offset="68%" stop-color="#505c61"/>
+      <stop offset="100%" stop-color="#9e8762"/>
+    </linearGradient>
+
+    <radialGradient id="eyeIrisGrad" cx="45%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#15232b"/>
+      <stop offset="35%" stop-color="#4d6d7a"/>
+      <stop offset="78%" stop-color="#7c9aa3"/>
+      <stop offset="100%" stop-color="#243840"/>
+    </radialGradient>
+
+    <linearGradient id="lipGrad" x1="0" y1="0" x2="1" y2="0.5">
+      <stop offset="0%" stop-color="#4a2b2d"/>
+      <stop offset="55%" stop-color="#7d4843"/>
+      <stop offset="100%" stop-color="#a86d52"/>
+    </linearGradient>
+
+    <!-- Atmospheric Fog & Vignette -->
+    <radialGradient id="fogMistCold1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#60808c" stop-opacity="0.22"/>
+      <stop offset="55%" stop-color="#35505e" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#101c24" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="fogMistWarm" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#d6aa4e" stop-opacity="0.22"/>
+      <stop offset="50%" stop-color="#8a6c2d" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#1a170c" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="vignetteGrad" cx="52%" cy="56%" r="72%">
+      <stop offset="30%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="72%" stop-color="#020508" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#010204" stop-opacity="0.88"/>
+    </radialGradient>
+
+    <!-- Filters -->
+    <filter id="blurTight" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3.5"/>
+    </filter>
+    <filter id="blurMed" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="11"/>
+    </filter>
+    <filter id="blurWide" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+    <filter id="blurFog" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="34"/>
+    </filter>
+    <filter id="blurSoftShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <filter id="blurMote" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="1.3"/>
+    </filter>
+    <filter id="blurForeground" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4.5"/>
+    </filter>
+
+    <!-- Clips -->
+    <clipPath id="canvasClip">
+      <rect x="0" y="0" width="720" height="1280"/>
+    </clipPath>
+    <clipPath id="floorClip">
+      <polygon points="216,848 614,848 720,1020 720,1280 0,1280 0,1198"/>
+    </clipPath>
+    <clipPath id="doorClip">
+      <rect x="266" y="214" width="298" height="628"/>
+    </clipPath>
+    <clipPath id="leftWallClip">
+      <polygon points="0,0 114,0 216,178 216,848 0,1198"/>
+    </clipPath>
+    <clipPath id="rightWallClip">
+      <polygon points="716,0 720,0 720,1020 614,848 614,178"/>
+    </clipPath>
+    <clipPath id="portraitClip">
+      <polygon points="74,264 171,326 171,500 74,475"/>
+    </clipPath>
+    <clipPath id="mirrorClip">
+      <ellipse cx="668" cy="482" rx="28" ry="86" transform="rotate(-3 668 482)"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#canvasClip)">
+    <!-- ================= LAYER 1: BACKGROUND ARCHITECTURE ================= -->
+
+    <!-- Ceiling -->
+    <polygon points="0,0 720,0 716,0 614,178 216,178 114,0" fill="url(#ceilingGrad)"/>
+    <!-- Ceiling plaster cracks & stains -->
+    <path d="M180,0 L215,54 L268,90 L282,126 M268,90 L318,96" stroke="#080d12" stroke-width="2" fill="none" opacity="0.65"/>
+    <path d="M512,35 L546,84 L528,125 M546,84 L582,102" stroke="#070c11" stroke-width="1.6" fill="none" opacity="0.55"/>
+    <ellipse cx="415" cy="96" rx="185" ry="68" fill="url(#bulbColdGlow)"/>
+    <ellipse cx="265" cy="130" rx="58" ry="18" fill="#091014" opacity="0.45" filter="url(#blurMed)"/>
+    <ellipse cx="560" cy="142" rx="46" ry="15" fill="#080f12" opacity="0.42" filter="url(#blurMed)"/>
+    <!-- Ceiling crown molding -->
+    <polygon points="114,0 128,0 226,172 216,178" fill="#0c1318"/>
+    <polygon points="716,0 704,0 604,172 614,178" fill="#0a1116"/>
+    <rect x="216" y="174" width="398" height="10" fill="#10181f"/>
+    <line x1="216" y1="184" x2="614" y2="184" stroke="#060a0e" stroke-width="2"/>
+
+    <!-- Back Wall -->
+    <rect x="216" y="178" width="398" height="670" fill="url(#backWallGrad)"/>
+    <!-- Back Wall faded wallpaper vertical stripes -->
+    <g opacity="0.16">
+      <rect x="222" y="184" width="12" height="476" fill="#2c4447"/>
+      <rect x="590" y="184" width="12" height="476" fill="#2c4447"/>
+      <rect x="606" y="184" width="8" height="476" fill="#0a1216"/>
+    </g>
+    <!-- Back Wall Wainscoting & Baseboard -->
+    <rect x="216" y="660" width="398" height="188" fill="#0f181c"/>
+    <rect x="216" y="655" width="398" height="10" fill="#1b262a"/>
+    <rect x="216" y="808" width="398" height="40" fill="#0d1417"/>
+    <line x1="216" y1="808" x2="614" y2="808" stroke="#263132" stroke-width="1.5"/>
+
+    <!-- Left Receding Wall -->
+    <polygon points="0,0 114,0 216,178 216,848 0,1198" fill="url(#leftWallGrad)"/>
+    <g clip-path="url(#leftWallClip)">
+      <!-- Faded striped wallpaper in perspective -->
+      <g opacity="0.17">
+        <polygon points="18,0 32,0 158,190 158,890 18,1160" fill="#2a4347"/>
+        <polygon points="56,0 68,0 176,190 176,880 56,1095" fill="#263d42"/>
+        <polygon points="90,0 99,0 194,185 194,865 90,1040" fill="#243a3f"/>
+        <polygon points="124,0 130,0 206,180 206,855 124,985" fill="#203438"/>
+      </g>
+      <!-- Damp wall stains & peeling wallpaper edge -->
+      <path d="M168,265 Q186,335 178,410 Q171,470 190,540 L216,540 L216,230 Z" fill="#0a1216" opacity="0.32" filter="url(#blurSoftShadow)"/>
+      <path d="M14,195 Q40,260 22,340 Q8,405 32,490" stroke="#080d11" stroke-width="2" fill="none" opacity="0.5"/>
+      <path d="M192,292 C199,310 193,345 199,368 C206,360 205,320 202,290 Z" fill="#243336" opacity="0.65"/>
+      <path d="M199,368 C204,352 204,316 202,290" stroke="#3c4f52" stroke-width="1" fill="none" opacity="0.5"/>
+      <!-- Left wainscoting -->
+      <polygon points="0,806 216,660 216,848 0,1198" fill="url(#wainscotLeftGrad)"/>
+      <!-- Recessed wainscoting panels in perspective -->
+      <polygon points="24,826 108,765 108,950 24,1046" fill="#091014" stroke="#1b262a" stroke-width="2"/>
+      <polygon points="126,752 192,704 192,832 126,912" fill="#0b1318" stroke="#1f2c30" stroke-width="1.8"/>
+      <!-- Chair rail -->
+      <polygon points="0,796 216,654 216,666 0,814" fill="#1d2a2e"/>
+      <line x1="0" y1="814" x2="216" y2="666" stroke="#060a0d" stroke-width="2.5"/>
+      <!-- Baseboard -->
+      <polygon points="0,1115 216,808 216,848 0,1198" fill="#0a1114"/>
+      <line x1="0" y1="1115" x2="216" y2="808" stroke="#253233" stroke-width="2"/>
+    </g>
+
+    <!-- Crooked Framed Portrait on Left Wall (Perspective) -->
+    <g transform="rotate(-1.8 122 390)">
+      <!-- Drop shadow on wall -->
+      <polygon points="56,245 182,318 182,516 56,492" fill="#04070a" opacity="0.72" filter="url(#blurSoftShadow)"/>
+      <!-- Outer molded frame -->
+      <polygon points="62,244 180,316 180,512 62,486" fill="url(#portraitFrameGrad)" stroke="#3d352a" stroke-width="1.5"/>
+      <polygon points="69,255 174,322 174,504 69,480" fill="#12100d" stroke="#473b2c" stroke-width="1"/>
+      <!-- Canvas interior -->
+      <g clip-path="url(#portraitClip)">
+        <rect x="65" y="255" width="115" height="255" fill="url(#portraitBgGrad)"/>
+        <!-- Faint ghostly Victorian silhouette -->
+        <ellipse cx="123" cy="368" rx="19" ry="26" fill="#222a2a"/>
+        <ellipse cx="124" cy="366" rx="14" ry="20" fill="#3c4644" opacity="0.58"/>
+        <path d="M104,368 C101,334 146,332 145,368 C139,352 114,352 104,368 Z" fill="#111617"/>
+        <!-- Hollow dark eyes -->
+        <ellipse cx="118" cy="365" rx="3" ry="2.2" fill="#090c0c"/>
+        <ellipse cx="131" cy="367" rx="2.8" ry="2.2" fill="#090c0c"/>
+        <circle cx="118.5" cy="364.8" r="0.7" fill="#7c8f8a" opacity="0.7"/>
+        <circle cx="131.5" cy="366.8" r="0.7" fill="#7c8f8a" opacity="0.7"/>
+        <path d="M124,368 L123,376 L127,377" stroke="#182020" stroke-width="1.1" fill="none"/>
+        <path d="M119,382 Q125,380 130,383" stroke="#22191a" stroke-width="1.3" fill="none"/>
+        <!-- Dark coat shoulders -->
+        <path d="M84,492 C86,435 102,402 122,400 C145,398 158,438 164,498 Z" fill="#0c1112"/>
+        <polygon points="118,401 129,402 125,432" fill="#505c58" opacity="0.55"/>
+        <!-- Glass crack -->
+        <path d="M148,318 L138,378 L112,415 M138,378 L156,406" stroke="#89a5a6" stroke-width="0.9" fill="none" opacity="0.32"/>
+        <polygon points="74,264 114,290 74,388" fill="#8ca8b0" opacity="0.06"/>
+      </g>
+    </g>
+
+    <!-- Vintage Light Switch Plate on Left Wall near door -->
+    <g>
+      <polygon points="222,608 237,607 237,638 222,641" fill="#0a0e12" opacity="0.6"/>
+      <polygon points="220,606 235,605 235,636 220,639" fill="#3a4547" stroke="#1a2224" stroke-width="1"/>
+      <rect x="225" y="616" width="5" height="10" rx="1" fill="#1b2325"/>
+      <polygon points="226,617 229,617 231,613 227,613" fill="#596666"/>
+      <circle cx="227.5" cy="610" r="1" fill="#1c2426"/>
+      <circle cx="227.5" cy="633" r="1" fill="#1c2426"/>
+    </g>
+
+    <!-- Right Receding Wall -->
+    <polygon points="716,0 720,0 720,1020 614,848 614,178" fill="url(#rightWallGrad)"/>
+    <g clip-path="url(#rightWallClip)">
+      <g opacity="0.16">
+        <polygon points="622,180 629,180 704,0 694,0 622,180" fill="#23383d"/>
+        <rect x="622" y="180" width="9" height="675" fill="#22363a"/>
+        <rect x="648" y="135" width="14" height="750" fill="#284044"/>
+        <rect x="684" y="65" width="18" height="900" fill="#243b40"/>
+      </g>
+      <!-- Subtle red rust/damp streak behind mirror -->
+      <path d="M645,250 Q652,320 644,390" stroke="#361416" stroke-width="3" fill="none" opacity="0.3" filter="url(#blurTight)"/>
+      <!-- Right wainscoting -->
+      <polygon points="614,660 720,732 720,1020 614,848" fill="url(#wainscotRightGrad)"/>
+      <polygon points="628,690 698,740 698,895 628,822" fill="#091115" stroke="#1d282c" stroke-width="1.8"/>
+      <!-- Chair rail -->
+      <polygon points="614,654 720,722 720,740 614,666" fill="#1d292d"/>
+      <line x1="614" y1="666" x2="720" y2="740" stroke="#060a0d" stroke-width="2.5"/>
+      <!-- Baseboard -->
+      <polygon points="614,808 720,959 720,1020 614,848" fill="#0b1214"/>
+      <line x1="614" y1="808" x2="720" y2="959" stroke="#283536" stroke-width="2"/>
+    </g>
+
+    <!-- Oval Antique Mirror on Right Wall -->
+    <g>
+      <ellipse cx="672" cy="486" rx="34" ry="96" transform="rotate(-3 672 486)" fill="#030508" opacity="0.72" filter="url(#blurSoftShadow)"/>
+      <ellipse cx="668" cy="482" rx="34" ry="95" transform="rotate(-3 668 482)" fill="#2b251e" stroke="#4a3e30" stroke-width="1.5"/>
+      <g clip-path="url(#mirrorClip)">
+        <ellipse cx="668" cy="482" rx="28" ry="86" transform="rotate(-3 668 482)" fill="url(#mirrorGlassGrad)"/>
+        <!-- Faint reflection hint of warm door glow and fog -->
+        <ellipse cx="655" cy="545" rx="20" ry="26" fill="#b88d35" opacity="0.16" filter="url(#blurMed)"/>
+        <polygon points="642,405 688,430 676,470 638,442" fill="#8ca8b0" opacity="0.08"/>
+        <path d="M648,452 L676,475 L664,515" stroke="#85a1a6" stroke-width="0.9" fill="none" opacity="0.3"/>
+      </g>
+    </g>
+
+    <!-- Dim Caged Hallway Ceiling Light Fixture (Minimal secondary cold accent) -->
+    <g>
+      <line x1="415" y1="0" x2="415" y2="86" stroke="#182226" stroke-width="4"/>
+      <ellipse cx="415" cy="88" rx="18" ry="6" fill="#1e2a30"/>
+      <path d="M402,90 C402,118 428,118 428,90 Z" fill="#4f6d73" opacity="0.45"/>
+      <circle cx="415" cy="100" r="5" fill="#9bc2c4" opacity="0.58" filter="url(#blurTight)"/>
+      <circle cx="415" cy="100" r="2.5" fill="#cfe6e6" opacity="0.72"/>
+      <!-- Thin metal cage -->
+      <path d="M398,90 C398,124 432,124 432,90 M415,89 L415,120 M402,107 L428,107" stroke="#12181c" stroke-width="1.3" fill="none"/>
+    </g>
+
+    <!-- ================= FLOOR & PERSPECTIVE TILES ================= -->
+    <polygon points="216,848 614,848 720,1020 720,1280 0,1280 0,1198" fill="url(#floorBaseGrad)"/>
+
+    <g clip-path="url(#floorClip)">
+      <!-- Subtle alternating cold slate-green ceramic tiles -->
+      <g opacity="0.52">
+        <!-- Row 1 (848..876) -->
+        <polygon points="216,848 282,848 270,876 198,876" fill="#141e21"/>
+        <polygon points="349,848 415,848 415,876 343,876" fill="#1b2628"/>
+        <polygon points="481,848 548,848 560,876 487,876" fill="#152023"/>
+        <!-- Row 2 (876..912) -->
+        <polygon points="270,876 343,876 335,912 255,912" fill="#131e22"/>
+        <polygon points="415,876 487,876 495,912 415,912" fill="#182427"/>
+        <polygon points="560,876 631,876 654,912 575,912" fill="#111b20"/>
+        <!-- Row 3 (912..958) -->
+        <polygon points="176,912 255,912 235,958 147,958" fill="#101a1e"/>
+        <polygon points="335,912 415,912 415,958 326,958" fill="#162225"/>
+        <polygon points="495,912 575,912 595,958 504,958" fill="#121d21"/>
+        <!-- Row 4 (958..1017) -->
+        <polygon points="235,958 326,958 314,1017 210,1017" fill="#10191e"/>
+        <polygon points="415,958 504,958 516,1017 415,1017" fill="#141e22"/>
+        <polygon points="595,958 682,958 718,1017 620,1017" fill="#0d151a"/>
+        <!-- Row 5 (1017..1094) -->
+        <polygon points="111,1017 210,1017 179,1094 64,1094" fill="#0b1217"/>
+        <polygon points="314,1017 415,1017 415,1094 298,1094" fill="#0f181c"/>
+        <polygon points="516,1017 620,1017 652,1094 532,1094" fill="#0c1419"/>
+        <!-- Row 6 (1094..1192) -->
+        <polygon points="179,1094 298,1094 278,1192 139,1192" fill="#091015"/>
+        <polygon points="415,1094 532,1094 552,1192 415,1192" fill="#0c1419"/>
+      </g>
+
+      <!-- Main perspective grout lines converging toward VP (415, 525) -->
+      <g stroke="#04080b" stroke-width="2.2" opacity="0.88">
+        <line x1="216" y1="848" x2="0" y2="1198"/>
+        <line x1="282" y1="848" x2="104" y2="1280"/>
+        <line x1="349" y1="848" x2="261" y2="1280"/>
+        <line x1="415" y1="848" x2="415" y2="1280"/>
+        <line x1="481" y1="848" x2="569" y2="1280"/>
+        <line x1="548" y1="848" x2="726" y2="1280"/>
+        <line x1="614" y1="848" x2="720" y2="1020"/>
+        <!-- Horizontal grout rows -->
+        <line x1="198" y1="876" x2="632" y2="876" stroke-width="1.6"/>
+        <line x1="175" y1="912" x2="655" y2="912" stroke-width="1.8"/>
+        <line x1="145" y1="958" x2="686" y2="958" stroke-width="2"/>
+        <line x1="108" y1="1017" x2="720" y2="1017" stroke-width="2.2"/>
+        <line x1="60" y1="1094" x2="720" y2="1094" stroke-width="2.6"/>
+        <line x1="0" y1="1192" x2="720" y2="1192" stroke-width="3"/>
+      </g>
+
+      <!-- Subtle cracked ceramic tile lines -->
+      <path d="M460,928 L478,944 L506,936 M478,944 L484,968" stroke="#05090d" stroke-width="1.3" fill="none" opacity="0.75"/>
+      <path d="M312,1045 L335,1070 L328,1108" stroke="#05090d" stroke-width="1.5" fill="none" opacity="0.7"/>
+
+      <!-- DRAMATIC VOLUMETRIC YELLOW LIGHT BEAM SPILLING FROM UNDER THE DOOR -->
+      <polygon points="266,845 564,845 735,1280 90,1280" fill="url(#floorLightConeGrad)" filter="url(#blurMed)"/>
+      <!-- Sharper inner specular tile reflection wedge -->
+      <polygon points="274,847 556,847 670,1180 182,1180" fill="url(#floorLightConeGrad)" opacity="0.62" filter="url(#blurTight)"/>
+      <!-- Bright grout edges catching warm floor bounce -->
+      <g stroke="#e6b94c" stroke-width="1" opacity="0.22">
+        <line x1="282" y1="848" x2="215" y2="1008"/>
+        <line x1="349" y1="848" x2="314" y2="1017"/>
+        <line x1="415" y1="848" x2="415" y2="1040"/>
+        <line x1="481" y1="848" x2="516" y2="1017"/>
+        <line x1="548" y1="848" x2="612" y2="1000"/>
+      </g>
+
+      <!-- EERIE LONG SHADOWS OF TWO BARE FEET STANDING RIGHT BEHIND THE DOOR -->
+      <g filter="url(#blurSoftShadow)">
+        <!-- Left foot shadow stretching toward lower left-center -->
+        <polygon points="376,845 403,845 368,1185 304,1178" fill="#080a0b" opacity="0.82"/>
+        <!-- Right foot shadow stretching toward lower center -->
+        <polygon points="424,845 451,845 480,1190 420,1192" fill="#080a0b" opacity="0.82"/>
+      </g>
+      <!-- Sharper root contact shadows closest to the slit -->
+      <polygon points="377,845 402,845 388,975 352,970" fill="#050607" opacity="0.92" filter="url(#blurTight)"/>
+      <polygon points="425,845 450,845 462,975 426,975" fill="#050607" opacity="0.92" filter="url(#blurTight)"/>
+
+      <!-- Dark crimson smear trailing out from under the right edge of the door (subtle horror accent) -->
+      <path d="M510,846 C512,866 530,874 522,892 C515,906 538,912 528,926 C523,932 505,926 502,912 C499,896 492,882 496,846 Z" fill="url(#bloodSmearGrad)"/>
+      <ellipse cx="520" cy="870" rx="14" ry="7" fill="#42060a" opacity="0.72"/>
+      <!-- Scattered dark red fallen rose petals near right console -->
+      <ellipse cx="585" cy="962" rx="7" ry="3.2" transform="rotate(-14 585 962)" fill="#6e1017"/>
+      <ellipse cx="602" cy="978" rx="5.5" ry="2.6" transform="rotate(24 602 978)" fill="#520a10"/>
+      <ellipse cx="566" cy="988" rx="6" ry="2.8" transform="rotate(8 566 988)" fill="#7d141c"/>
+      <ellipse cx="628" cy="1008" rx="4.8" ry="2.2" transform="rotate(-30 628 1008)" fill="#4d090e"/>
+    </g>
+
+    <!-- ================= LAYER 2: THE CLOSED BEDROOM DOOR (FOCAL POINT) ================= -->
+    <g>
+      <!-- Subtle cast shadow around outer doorframe -->
+      <rect x="234" y="186" width="362" height="664" fill="#030608" opacity="0.58" filter="url(#blurSoftShadow)"/>
+
+      <!-- Outer Door Casing / Molded Trim -->
+      <rect x="242" y="192" width="346" height="656" fill="url(#doorTrimGrad)"/>
+      <!-- Stepped molding inner bevel -->
+      <rect x="252" y="202" width="326" height="646" fill="#0e161b" stroke="#2c3d42" stroke-width="1.2"/>
+      <rect x="261" y="210" width="308" height="636" fill="#070c10"/>
+
+      <!-- Door Slab -->
+      <rect x="266" y="214" width="298" height="628" fill="url(#doorWoodGrad)"/>
+
+      <!-- Subtle Wood Grain, Scratches & Age inside door clip -->
+      <g clip-path="url(#doorClip)">
+        <g stroke="#0b1318" stroke-width="1" opacity="0.45">
+          <line x1="278" y1="214" x2="278" y2="842"/>
+          <line x1="292" y1="214" x2="292" y2="842"/>
+          <line x1="308" y1="214" x2="308" y2="842"/>
+          <line x1="414" y1="214" x2="414" y2="842"/>
+          <line x1="428" y1="214" x2="428" y2="842"/>
+          <line x1="522" y1="214" x2="522" y2="842"/>
+          <line x1="544" y1="214" x2="544" y2="842"/>
+          <line x1="556" y1="214" x2="556" y2="842"/>
+        </g>
+
+        <!-- Recessed Classic 4-Panel Door Geometry -->
+        <!-- Top Left Panel -->
+        <rect x="294" y="252" width="106" height="278" fill="url(#doorPanelBevel)"/>
+        <rect x="303" y="261" width="88" height="260" fill="url(#doorPanelInner)" stroke="#091014" stroke-width="2"/>
+        <polyline points="303,521 303,261 391,261" fill="none" stroke="#2c4147" stroke-width="1.4" opacity="0.7"/>
+        <polyline points="391,261 391,521 303,521" fill="none" stroke="#080e12" stroke-width="1.8"/>
+
+        <!-- Top Right Panel -->
+        <rect x="430" y="252" width="106" height="278" fill="url(#doorPanelBevel)"/>
+        <rect x="439" y="261" width="88" height="260" fill="url(#doorPanelInner)" stroke="#091014" stroke-width="2"/>
+        <polyline points="439,521 439,261 527,261" fill="none" stroke="#2c4147" stroke-width="1.4" opacity="0.7"/>
+        <polyline points="527,261 527,521 439,521" fill="none" stroke="#080e12" stroke-width="1.8"/>
+
+        <!-- Bottom Left Panel -->
+        <rect x="294" y="574" width="106" height="202" fill="url(#doorPanelBevel)"/>
+        <rect x="303" y="583" width="88" height="184" fill="url(#doorPanelInner)" stroke="#091014" stroke-width="2"/>
+        <polyline points="303,767 303,583 391,583" fill="none" stroke="#2c4147" stroke-width="1.2" opacity="0.65"/>
+        <polyline points="391,583 391,767 303,767" fill="none" stroke="#a68132" stroke-width="1" opacity="0.3"/>
+
+        <!-- Bottom Right Panel -->
+        <rect x="430" y="574" width="106" height="202" fill="url(#doorPanelBevel)"/>
+        <rect x="439" y="583" width="88" height="184" fill="url(#doorPanelInner)" stroke="#091014" stroke-width="2"/>
+        <polyline points="439,767 439,583 527,583" fill="none" stroke="#2c4147" stroke-width="1.2" opacity="0.65"/>
+        <polyline points="527,583 527,767 439,767" fill="none" stroke="#a68132" stroke-width="1" opacity="0.3"/>
+
+        <!-- Subtle chilling claw/scrape scratches near lower middle-right -->
+        <g stroke="#343d39" stroke-width="1.2" opacity="0.62" fill="none">
+          <path d="M404,610 C409,638 405,665 408,688"/>
+          <path d="M412,606 C418,634 414,668 416,695"/>
+          <path d="M420,614 C424,640 421,666 423,686"/>
+        </g>
+
+        <!-- Upward golden bounce light on bottom face of the door -->
+        <rect x="266" y="655" width="298" height="187" fill="url(#doorBottomBounce)"/>
+        <!-- Sharp warm lip glow along very bottom wood edge -->
+        <line x1="266" y1="841" x2="564" y2="841" stroke="#ffe178" stroke-width="2.5" opacity="0.88"/>
+      </g>
+
+      <!-- Three Metal Butt Hinges on Left Edge -->
+      <g>
+        <rect x="262" y="290" width="9" height="44" rx="1.5" fill="url(#hingeMetalGrad)" stroke="#080c0e" stroke-width="0.8"/>
+        <circle cx="266.5" cy="298" r="1.3" fill="#0b0e0f"/>
+        <circle cx="266.5" cy="326" r="1.3" fill="#0b0e0f"/>
+
+        <rect x="262" y="514" width="9" height="44" rx="1.5" fill="url(#hingeMetalGrad)" stroke="#080c0e" stroke-width="0.8"/>
+        <circle cx="266.5" cy="522" r="1.3" fill="#0b0e0f"/>
+        <circle cx="266.5" cy="550" r="1.3" fill="#0b0e0f"/>
+
+        <rect x="262" y="728" width="9" height="44" rx="1.5" fill="url(#hingeMetalGrad)" stroke="#080c0e" stroke-width="0.8"/>
+        <circle cx="266.5" cy="736" r="1.3" fill="#0b0e0f"/>
+        <circle cx="266.5" cy="764" r="1.3" fill="#0b0e0f"/>
+      </g>
+
+      <!-- Brass Doorknob, Backplate, Keyhole & Red Ribbon Accent -->
+      <g>
+        <!-- Cast shadow of knob -->
+        <ellipse cx="527" cy="592" rx="19" ry="26" fill="#05080b" opacity="0.65" filter="url(#blurTight)"/>
+        <!-- Ornate lock rosette/escutcheon -->
+        <rect x="514" y="544" width="26" height="84" rx="12" fill="#2b2519" stroke="#110e0a" stroke-width="1.5"/>
+        <rect x="517" y="547" width="20" height="78" rx="9" fill="#443823" opacity="0.55"/>
+        <!-- Screws -->
+        <circle cx="527" cy="553" r="1.8" fill="#17120c"/>
+        <circle cx="527" cy="619" r="1.8" fill="#17120c"/>
+        <!-- Keyhole (warm tiny hint of light peeking out!) -->
+        <circle cx="527" cy="603" r="3.4" fill="#0d0904"/>
+        <polygon points="525,604 529,604 530.5,613 523.5,613" fill="#0d0904"/>
+        <circle cx="527" cy="603.5" r="1.8" fill="#ffd966" opacity="0.68" filter="url(#blurMote)"/>
+        <!-- Red frayed ribbon tied around knob neck -->
+        <path d="M521,579 C513,589 514,618 507,642 C505,648 511,648 513,641 C519,622 520,598 525,584 Z" fill="url(#crimsonRibbonGrad)"/>
+        <path d="M530,581 C535,596 537,620 532,638 C530,644 537,645 538,638 C543,620 541,596 534,580 Z" fill="#8f1821"/>
+        <ellipse cx="526" cy="582" rx="8" ry="4.5" fill="#7a131a"/>
+        <!-- Round Doorknob -->
+        <circle cx="527" cy="576" r="17" fill="url(#brassKnobGrad)" stroke="#17120a" stroke-width="1"/>
+        <!-- Bottom yellow rim bounce reflection on knob -->
+        <path d="M515,586 C521,593 533,593 539,586" stroke="#ffdf7d" stroke-width="2" fill="none" opacity="0.72"/>
+        <!-- Top cold highlight -->
+        <ellipse cx="522" cy="568" rx="4.5" ry="2.5" transform="rotate(-25 522 568)" fill="#c9ba8e" opacity="0.45"/>
+      </g>
+
+      <!-- ======== THE BLINDING YELLOW SLIT OF LIGHT UNDER THE DOOR ======== -->
+      <!-- Wide soft amber bloom -->
+      <ellipse cx="415" cy="848" rx="185" ry="42" fill="url(#slitBloomGrad)" filter="url(#blurWide)"/>
+      <ellipse cx="415" cy="847" rx="158" ry="16" fill="url(#slitBloomGrad)" filter="url(#blurTight)"/>
+
+      <!-- Crisp horizontal slit gap -->
+      <rect x="266" y="841" width="298" height="10" fill="url(#slitCoreGrad)"/>
+      <!-- Pure white-hot core center strip -->
+      <rect x="272" y="843.5" width="286" height="4.5" fill="#fffbe0" opacity="0.92"/>
+
+      <!-- Silhouettes of TWO BARE FEET blocking the slit of light from inside -->
+      <g fill="#0c0e0e">
+        <!-- Left foot -->
+        <path d="M376,840 L402,840 L402,851.5 L376,851.5 Z"/>
+        <ellipse cx="381" cy="851" rx="4" ry="2"/>
+        <ellipse cx="389" cy="851.5" rx="4" ry="2"/>
+        <ellipse cx="397" cy="851" rx="4" ry="2"/>
+        <!-- Right foot -->
+        <path d="M425,840 L451,840 L451,851.5 L425,851.5 Z"/>
+        <ellipse cx="430" cy="851" rx="4" ry="2"/>
+        <ellipse cx="438" cy="851.5" rx="4" ry="2"/>
+        <ellipse cx="446" cy="851" rx="4" ry="2"/>
+      </g>
+      <!-- Tiny rim-light glow creeping underneath the toes -->
+      <line x1="378" y1="851.8" x2="400" y2="851.8" stroke="#ffea8a" stroke-width="1" opacity="0.65"/>
+      <line x1="427" y1="851.8" x2="449" y2="851.8" stroke="#ffea8a" stroke-width="1" opacity="0.65"/>
+    </g>
+
+    <!-- ================= RIGHT HALLWAY CONSOLE TABLE & PROPS ================= -->
+    <g>
+      <!-- Table cast shadow onto wall & tiles -->
+      <polygon points="622,740 720,810 720,1040 606,968" fill="#030508" opacity="0.72" filter="url(#blurSoftShadow)"/>
+      <!-- Back/side legs -->
+      <polygon points="632,746 641,748 637,932 629,926" fill="#100e0d"/>
+      <polygon points="695,792 706,796 703,1012 691,1004" fill="#0d0c0b"/>
+      <!-- Front left slender tapered leg -->
+      <polygon points="602,756 614,760 610,972 601,964" fill="url(#tableWoodGrad)"/>
+      <line x1="602" y1="756" x2="601" y2="964" stroke="#856b38" stroke-width="1.2" opacity="0.52"/>
+      <!-- Lower stretcher shelf -->
+      <polygon points="608,894 636,882 704,938 692,952" fill="#161412"/>
+      <!-- Table apron / small drawer -->
+      <polygon points="602,754 714,820 714,846 602,778" fill="#1a1714" stroke="#0c0b0a" stroke-width="1"/>
+      <polygon points="625,774 688,811 688,828 625,790" fill="#12100e" stroke="#2d2620" stroke-width="0.9"/>
+      <circle cx="656" cy="801" r="2.6" fill="#7a6845"/>
+      <!-- Tabletop surface in perspective -->
+      <polygon points="598,750 638,738 720,788 716,822 598,756" fill="url(#tableWoodGrad)" stroke="#383028" stroke-width="1.1"/>
+      <line x1="598" y1="750" x2="716" y2="822" stroke="#8f7541" stroke-width="1" opacity="0.4"/>
+
+      <!-- Tall Wilted Vase with Dead Deep-Red Roses -->
+      <g>
+        <path d="M645,768 C638,762 637,738 643,724 L646,712 L658,712 L661,724 C667,738 666,762 659,768 Z" fill="#1a2626" stroke="#364c4d" stroke-width="1"/>
+        <ellipse cx="652" cy="712" rx="6" ry="2.2" fill="#0d1414"/>
+        <path d="M643,728 C640,742 642,754 646,762" stroke="#5c7d7c" stroke-width="1.3" fill="none" opacity="0.45"/>
+        <!-- Bending stems -->
+        <path d="M651,712 C648,686 634,672 626,684" stroke="#1f2e1f" stroke-width="1.8" fill="none"/>
+        <path d="M654,712 C659,680 676,668 684,686" stroke="#1b291c" stroke-width="1.8" fill="none"/>
+        <path d="M652,712 C651,678 656,652 668,660" stroke="#223322" stroke-width="1.6" fill="none"/>
+        <!-- Deep crimson rose heads -->
+        <g>
+          <ellipse cx="624" cy="686" rx="9" ry="7" transform="rotate(-35 624 686)" fill="#5c0c13"/>
+          <ellipse cx="623" cy="685" rx="6" ry="4.5" transform="rotate(-25 623 685)" fill="#8c161f"/>
+          <ellipse cx="624" cy="684" rx="2.8" ry="2" fill="#3a0509"/>
+        </g>
+        <g>
+          <ellipse cx="670" cy="662" rx="8.5" ry="6.5" transform="rotate(20 670 662)" fill="#4d090f"/>
+          <ellipse cx="669" cy="661" rx="5.5" ry="4" transform="rotate(15 669 661)" fill="#7d131b"/>
+        </g>
+        <g>
+          <ellipse cx="685" cy="688" rx="8" ry="6" transform="rotate(42 685 688)" fill="#570b11"/>
+          <ellipse cx="684" cy="687" rx="5" ry="3.5" fill="#82151e"/>
+        </g>
+      </g>
+
+      <!-- Unlit Taper Candle in Brass Holder with Red Wax Drips -->
+      <g>
+        <ellipse cx="622" cy="756" rx="12" ry="4.2" fill="#4f4126" stroke="#1f190e" stroke-width="0.9"/>
+        <rect x="617" y="746" width="10" height="10" fill="#5e4e2e"/>
+        <rect x="618.5" y="710" width="7" height="38" fill="url(#candleBodyGrad)"/>
+        <!-- Thick red wax drips cascading down -->
+        <path d="M618.5,710 L625.5,710 L625.5,721 C624,728 623,721 622.5,732 C622,739 620.5,734 620.5,724 C619.5,728 618.5,724 618.5,718 Z" fill="#85151e"/>
+        <circle cx="622.5" cy="738" r="1.5" fill="#6b0f16"/>
+        <line x1="622" y1="710" x2="622" y2="704" stroke="#161414" stroke-width="1.3"/>
+      </g>
+    </g>
+
+    <!-- ================= FOREGROUND CHARACTER (TERRIFIED WOMAN) ================= -->
+    <g id="protagonist">
+      <!-- Cast shadow of crouching woman onto floor & left wall -->
+      <ellipse cx="95" cy="1235" rx="138" ry="52" fill="#030508" opacity="0.88" filter="url(#blurMed)"/>
+
+      <!-- Back billowing dark hair behind neck & shoulder -->
+      <path d="M90,552 C52,575 30,645 34,735 C38,795 16,858 10,895 C45,875 88,835 128,790 C150,740 162,650 155,580 Z" fill="url(#hairBaseGrad)"/>
+
+      <!-- Torso / Cardigan / Knit Sweater (Left foreground crouching posture) -->
+      <path d="M0,745 C32,718 98,698 148,708 C178,714 205,738 220,762 L232,890 C222,990 198,1135 206,1280 L0,1280 Z" fill="url(#cardiganGrad)"/>
+      <!-- Heavy sweater knit fold shadows -->
+      <path d="M46,780 C76,845 78,940 62,1080 M122,748 C132,802 152,852 184,915 M25,950 C70,968 128,958 168,942" stroke="#090f15" stroke-width="4" fill="none" opacity="0.58" filter="url(#blurTight)"/>
+      <path d="M210,775 C215,845 202,960 194,1110" stroke="#c9a155" stroke-width="2" fill="none" opacity="0.28"/>
+
+      <!-- Pale undershirt neckline & collarbone edge -->
+      <path d="M126,708 C142,745 164,775 184,782 C194,752 192,726 178,714 Z" fill="url(#undershirtGrad)"/>
+      <!-- Cardigan lapels -->
+      <path d="M114,710 C128,760 152,805 178,835 C166,855 152,866 135,862 C110,822 92,768 88,718 Z" fill="#16212a" stroke="#090f14" stroke-width="2"/>
+      <path d="M174,714 C186,742 190,776 184,812 L198,808 C206,772 204,734 188,714 Z" fill="#3b3c37"/>
+
+      <!-- Right Arm & Raised Trembling Hand Bracing Against Left Wall/Doorframe Edge -->
+      <g>
+        <!-- Sleeve reaching forward/up -->
+        <path d="M168,750 C192,732 214,724 226,738 L228,768 C210,782 188,798 166,805 Z" fill="#212d33" stroke="#0c1216" stroke-width="1.5"/>
+        <!-- Exposed pale wrist -->
+        <path d="M214,732 L228,722 L236,740 L220,750 Z" fill="url(#skinHandGrad)"/>
+        <!-- Hand palm & 5 realistic anatomically positioned fingers resting against molding -->
+        <g>
+          <!-- Palm contact shadow on wall/casing -->
+          <path d="M225,720 C235,700 245,684 256,686 C264,696 264,726 252,746 C242,756 230,750 225,738 Z" fill="#080c0f" opacity="0.58" filter="url(#blurTight)"/>
+          <!-- Palm mass -->
+          <path d="M222,724 C228,712 241,704 249,710 C253,720 249,738 236,746 C228,748 221,738 222,724 Z" fill="url(#skinHandGrad)"/>
+          <!-- Thumb pointing inward/up -->
+          <path d="M226,722 C226,706 231,694 236,693 C240,693 241,702 238,712 Z" fill="url(#skinHandGrad)" stroke="#4d3d35" stroke-width="0.6"/>
+          <!-- Index finger -->
+          <path d="M236,709 C241,691 247,676 252,676 C256,677 255,690 247,710 Z" fill="url(#skinHandGrad)" stroke="#4d3d35" stroke-width="0.6"/>
+          <!-- Middle finger -->
+          <path d="M242,713 C248,694 255,679 260,680 C263,682 260,697 251,715 Z" fill="url(#skinHandGrad)" stroke="#4d3d35" stroke-width="0.6"/>
+          <!-- Ring finger -->
+          <path d="M245,719 C252,703 258,691 262,693 C265,696 261,709 252,724 Z" fill="url(#skinHandGrad)" stroke="#4d3d35" stroke-width="0.6"/>
+          <!-- Pinky finger -->
+          <path d="M246,728 C252,716 258,708 261,711 C262,715 258,724 249,734 Z" fill="url(#skinHandGrad)" stroke="#4d3d35" stroke-width="0.6"/>
+          <!-- Delicate knuckle shading & fingernail warm highlights -->
+          <ellipse cx="252" cy="679" rx="1.6" ry="2.6" fill="#eed6ad" opacity="0.68"/>
+          <ellipse cx="259" cy="683" rx="1.5" ry="2.6" fill="#eed6ad" opacity="0.68"/>
+          <ellipse cx="261" cy="696" rx="1.4" ry="2.3" fill="#e5c89b" opacity="0.6"/>
+          <ellipse cx="259" cy="713" rx="1.2" ry="2" fill="#e5c89b" opacity="0.55"/>
+          <path d="M242,714 L249,716 M236,720 L244,724" stroke="#634f44" stroke-width="0.8" opacity="0.65"/>
+        </g>
+      </g>
+
+      <!-- Foreground Bent Left Arm Clutching Red-Ribboned Locket at Chest -->
+      <g>
+        <!-- Sleeve forearm wrapping across torso -->
+        <path d="M0,885 C26,862 68,850 112,835 C128,828 148,826 154,845 C158,864 136,892 104,904 C62,922 24,956 0,985 Z" fill="#17232c" stroke="#080e13" stroke-width="2"/>
+        <!-- Sleeve warm rim edge -->
+        <path d="M40,860 C82,846 118,832 146,832" stroke="#85704a" stroke-width="1.3" fill="none" opacity="0.45"/>
+        <!-- Cuff -->
+        <path d="M132,824 C146,826 156,842 152,858 L138,864 C140,848 134,834 124,830 Z" fill="#0d151b"/>
+        <!-- Small red ribbon + tarnished brass locket dangling from fingers -->
+        <path d="M168,832 C172,856 176,882 171,908" stroke="#8f1720" stroke-width="2.2" fill="none"/>
+        <path d="M170,835 C163,854 166,872 162,890" stroke="#690e15" stroke-width="1.6" fill="none"/>
+        <ellipse cx="171" cy="912" rx="7" ry="9" fill="#59492a" stroke="#1e170c" stroke-width="1"/>
+        <ellipse cx="173" cy="910" rx="2.5" ry="3.5" fill="#e6c473" opacity="0.58"/>
+        <!-- Clutching left hand with curled fingers -->
+        <g>
+          <path d="M144,828 C154,812 168,804 180,810 C186,818 182,836 168,844 C156,849 145,840 144,828 Z" fill="url(#skinHandGrad)"/>
+          <!-- 4 curled fingers gripping collar/ribbon -->
+          <path d="M158,811 C166,804 176,804 179,809 C181,814 173,818 162,818 Z" fill="#c79f77" stroke="#523f35" stroke-width="0.6"/>
+          <path d="M162,817 C171,811 182,812 184,817 C185,822 175,826 164,825 Z" fill="#be966e" stroke="#4f3d33" stroke-width="0.6"/>
+          <path d="M163,825 C172,821 182,822 183,827 C182,832 173,835 163,833 Z" fill="#b38c67" stroke="#4a3930" stroke-width="0.6"/>
+          <path d="M162,833 C169,831 177,833 177,838 C176,842 168,843 160,840 Z" fill="#9c7858" stroke="#44352c" stroke-width="0.6"/>
+          <!-- Thumb tucked across -->
+          <path d="M148,828 C152,816 161,808 167,811 C170,815 164,826 155,832 Z" fill="#caa379" stroke="#523f35" stroke-width="0.6"/>
+          <!-- Nail glint highlights -->
+          <ellipse cx="177" cy="810" rx="1.6" ry="1.8" fill="#efd8b2" opacity="0.62"/>
+          <ellipse cx="181" cy="818" rx="1.6" ry="1.8" fill="#efd8b2" opacity="0.62"/>
+          <ellipse cx="180" cy="827" rx="1.5" ry="1.6" fill="#e5c89b" opacity="0.55"/>
+        </g>
+      </g>
+
+      <!-- NECK -->
+      <path d="M132,658 C134,686 128,712 118,728 L178,744 C174,718 171,694 172,672 Z" fill="url(#skinNeckGrad)"/>
+      <!-- Soft chin shadow beneath jaw -->
+      <path d="M132,664 C146,684 166,690 176,684 C174,698 152,704 132,692 Z" fill="#1e1a1e" opacity="0.65"/>
+      <!-- Subtle neck tendon highlight catching yellow light -->
+      <path d="M164,684 C160,704 166,724 172,738" stroke="#cfa870" stroke-width="1.5" fill="none" opacity="0.45"/>
+
+      <!-- HEAD & REALISTIC 3/4 FACE (FACING RIGHT-DOWN TOWARD THE DOOR & FEET SHADOWS) -->
+      <g>
+        <!-- Skull & face silhouette -->
+        <path d="M114,578
+                 C128,554 162,554 176,574
+                 C185,586 186,598 184,606
+                 C183,612 183,615 186,620
+                 C194,631 200,636 198,642
+                 C196,646 190,646 189,649
+                 C190,653 196,657 194,661
+                 C192,664 189,664 189,666
+                 C192,669 193,673 190,676
+                 C187,679 187,685 183,689
+                 C174,696 154,691 138,676
+                 C124,663 116,645 112,622 Z"
+              fill="url(#skinLitGrad)"/>
+
+        <!-- Subtle cheek & eye-socket anatomical contour shading -->
+        <ellipse cx="163" cy="619" rx="16" ry="12" fill="#3a2f32" opacity="0.42" filter="url(#blurTight)"/>
+        <path d="M140,650 C148,668 164,676 178,672 C168,684 148,680 135,664 Z" fill="#2c2427" opacity="0.48"/>
+        <!-- Warm golden rim bounce along forehead, nose tip, lip, and jaw -->
+        <path d="M178,582 C185,594 184,604 183,612 C188,622 197,633 197,640 C196,644 190,645 188,648 C191,654 195,658 193,661 M191,671 C191,676 187,685 181,689"
+              stroke="#ffe099" stroke-width="1.6" fill="none" opacity="0.72"/>
+
+        <!-- Ear (realistic outer helix & concha shadow) -->
+        <path d="M119,618 C113,616 111,628 115,642 C118,652 126,656 131,651 C134,644 132,628 125,620 Z" fill="#705a54" stroke="#2d2324" stroke-width="0.9"/>
+        <path d="M118,624 C116,632 119,644 124,646 C128,644 127,632 123,626" stroke="#362829" stroke-width="1.4" fill="none"/>
+        <!-- Tiny silver stud earring catching golden glow -->
+        <circle cx="127" cy="650" r="1.9" fill="#f0d797"/>
+
+        <!-- Nostril & underside nose shadow -->
+        <path d="M182,644 C186,647 192,647 196,643" stroke="#472d29" stroke-width="1.4" fill="none"/>
+        <ellipse cx="187" cy="643" rx="2.4" ry="1.4" fill="#2c1918"/>
+        <!-- Subtle cheekbone glow catching door light -->
+        <ellipse cx="174" cy="640" rx="8" ry="5" transform="rotate(-12 174 640)" fill="#f2ca80" opacity="0.28" filter="url(#blurTight)"/>
+
+        <!-- Realistic Parted Lips (tense breath) -->
+        <path d="M179,662 C185,658 190,656 194,660 C190,664 185,665 179,662 Z" fill="url(#lipGrad)"/>
+        <path d="M180,665 C186,665 191,666 192,670 C190,675 184,675 179,670 Z" fill="url(#lipGrad)"/>
+        <!-- Slightly parted mouth dark interior -->
+        <path d="M181,663 C186,663 190,664 191,666 C188,667 183,666 181,663 Z" fill="#1a0c0e"/>
+        <!-- Subtle sheen on lower lip -->
+        <ellipse cx="188" cy="670" rx="2.4" ry="1.1" fill="#f5d19d" opacity="0.58"/>
+
+        <!-- Distant Foreshortened Far Eye Edge (adds convincing 3/4 anatomy) -->
+        <path d="M182,616 C185,615 186,619 184,622" stroke="#181214" stroke-width="1.3" fill="none"/>
+        <circle cx="184" cy="619" r="1.4" fill="#cfd6d9" opacity="0.65"/>
+
+        <!-- Primary Expressive Eye (Wide open in dread, staring toward the slit of light) -->
+        <g>
+          <!-- Eyelid crease -->
+          <path d="M150,613 C158,605 170,606 177,613" stroke="#2c2022" stroke-width="1.2" fill="none"/>
+          <!-- Almond sclera -->
+          <path d="M152,618 C158,610 169,610 176,618 C169,625 159,625 152,618 Z" fill="#cfd3d1" stroke="#2e2224" stroke-width="0.9"/>
+          <!-- Iris looking slightly right-down -->
+          <circle cx="168" cy="618.5" r="5.3" fill="url(#eyeIrisGrad)"/>
+          <!-- Dilated terrified pupil -->
+          <circle cx="169" cy="619" r="3.2" fill="#070a0d"/>
+          <!-- Bright warm yellow reflection catchlight from the bedroom light! -->
+          <circle cx="171.2" cy="620.5" r="1.25" fill="#fff2ad"/>
+          <circle cx="166.8" cy="616.8" r="0.7" fill="#d9edf2" opacity="0.75"/>
+          <!-- Upper eyelid & curved lashes -->
+          <path d="M150,617 C157,608 170,608 177,617" stroke="#0d0c10" stroke-width="2.1" fill="none"/>
+          <path d="M174,613 L179,610 M171,611 L175,607 M167,610 L170,606" stroke="#0c0b0e" stroke-width="1.1" fill="none"/>
+          <!-- Lower subtle rim tearline -->
+          <path d="M153,619 C159,625 169,625 175,619" stroke="#664b47" stroke-width="1" fill="none"/>
+        </g>
+
+        <!-- Expressive Fearful Eyebrow (raised & furrowed inward) -->
+        <path d="M148,601 C156,593 168,591 178,596 C171,596 158,598 150,604 Z" fill="#181314"/>
+
+        <!-- Layered Tousled Dark Hair Swept Around Face -->
+        <path d="M108,655
+                 C86,620 84,568 118,546
+                 C144,528 178,538 188,568
+                 C176,556 154,556 138,572
+                 C128,582 126,600 129,614
+                 C122,608 114,616 112,626
+                 C109,638 112,650 116,660
+                 C112,664 108,660 108,655 Z"
+              fill="url(#hairBaseGrad)"/>
+        <!-- Sweeping hair strands over temple and behind ear -->
+        <path d="M142,542 C112,556 96,606 102,684 C105,722 92,768 78,808" stroke="#0b0d12" stroke-width="9" fill="none" opacity="0.8"/>
+        <path d="M118,548 C96,574 84,634 86,704 C88,748 72,794 52,844" stroke="#1e1c20" stroke-width="5" fill="none" opacity="0.65"/>
+        <!-- Loose wispy bangs catching golden light across forehead/cheek -->
+        <path d="M168,556 C182,566 184,580 181,595" stroke="#241c1a" stroke-width="2.2" fill="none"/>
+        <path d="M158,558 C170,572 164,588 158,598" stroke="#141013" stroke-width="2.6" fill="none"/>
+        <path d="M174,560 C186,570 188,584 185,596" stroke="#c99f57" stroke-width="0.9" fill="none" opacity="0.58"/>
+        <!-- Cold faint overhead blue rim highlight on top hair curve -->
+        <path d="M112,554 C132,536 164,536 180,556" stroke="#5d7d8a" stroke-width="1.8" fill="none" opacity="0.45"/>
+        <!-- Soft hair lock falling forward behind shoulder -->
+        <path d="M126,652 C122,688 106,728 96,768 C108,748 126,718 134,678 Z" fill="#171418"/>
+      </g>
+    </g>
+
+    <!-- ================= LAYER 3: ATMOSPHERIC FOG, DUST MOTES & VIGNETTE ================= -->
+
+    <!-- Subtle foreground corridor edge dark framing on extreme right -->
+    <rect x="698" y="0" width="22" height="1280" fill="#030508" opacity="0.82" filter="url(#blurForeground)"/>
+
+    <!-- Low-lying cold & warm mist clouds drifting softly across hallway floor -->
+    <ellipse cx="145" cy="1115" rx="235" ry="96" fill="url(#fogMistCold1)" filter="url(#blurFog)"/>
+    <ellipse cx="620" cy="1095" rx="215" ry="88" fill="url(#fogMistCold1)" filter="url(#blurFog)"/>
+    <ellipse cx="425" cy="1030" rx="205" ry="62" fill="url(#fogMistWarm)" filter="url(#blurWide)"/>
+    <ellipse cx="320" cy="1210" rx="280" ry="95" fill="url(#fogMistCold1)" filter="url(#blurFog)"/>
+    <ellipse cx="520" cy="1245" rx="260" ry="85" fill="url(#fogMistCold1)" filter="url(#blurFog)"/>
+
+    <!-- Floating Illuminated Dust Motes in the Yellow Light Cone -->
+    <g fill="#ffe999" filter="url(#blurMote)">
+      <circle cx="318" cy="884" r="1.4" opacity="0.65"/>
+      <circle cx="362" cy="918" r="1.8" opacity="0.52"/>
+      <circle cx="448" cy="898" r="1.5" opacity="0.7"/>
+      <circle cx="496" cy="942" r="2.0" opacity="0.45"/>
+      <circle cx="406" cy="968" r="1.3" opacity="0.6"/>
+      <circle cx="342" cy="1012" r="2.1" opacity="0.38"/>
+      <circle cx="524" cy="996" r="1.6" opacity="0.42"/>
+      <circle cx="468" cy="1062" r="1.9" opacity="0.32"/>
+      <circle cx="288" cy="946" r="1.2" opacity="0.55"/>
+      <circle cx="386" cy="868" r="1.1" opacity="0.78"/>
+      <circle cx="432" cy="866" r="1.2" opacity="0.72"/>
+      <circle cx="546" cy="892" r="1.4" opacity="0.48"/>
+    </g>
+
+    <!-- Subtle Cold Ambient Top Vignette Fog -->
+    <ellipse cx="360" cy="110" rx="420" ry="180" fill="#040910" opacity="0.36" filter="url(#blurFog)"/>
+
+    <!-- Dramatic Cinematic Edge Vignette -->
+    <rect x="0" y="0" width="720" height="1280" fill="url(#vignetteGrad)"/>
+  </g>
+</svg>

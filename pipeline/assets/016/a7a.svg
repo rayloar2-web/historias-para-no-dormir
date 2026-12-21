@@ -1,0 +1,61 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="focoLuz" cx="0.5" cy="0.3" r="0.6">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#0a0a12" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="niebla">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <filter id="sombras">
+      <feDropShadow dx="2" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.8"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo: Techo de dormitorio -->
+  <rect width="720" height="1280" fill="#1a1c22"/>
+  <rect x="0" y="0" width="720" height="1280" fill="url(#focoLuz)"/>
+  
+  <!-- Textura de techo -->
+  <g id="techo" fill="#2c3038">
+    <rect x="0" y="0" width="720" height="600" />
+    <!-- Marcas de golpes -->
+    <path id="golpe1" d="M200 150 Q220 130 240 150 T280 150" stroke="#101012" stroke-width="4" fill="none"/>
+    <circle cx="240" cy="150" r="15" fill="#050505"/>
+    <path id="golpe2" d="M400 200 Q420 180 440 200 T480 200" stroke="#101012" stroke-width="4" fill="none"/>
+    <circle cx="440" cy="200" r="18" fill="#050505"/>
+    <path id="golpe3" d="M300 300 Q320 280 340 300 T380 300" stroke="#101012" stroke-width="4" fill="none"/>
+    <circle cx="340" cy="300" r="12" fill="#050505"/>
+  </g>
+
+  <!-- Partículas de polvo -->
+  <g id="polvo" filter="url(#niebla)">
+    <circle cx="240" cy="180" r="1" fill="#ffffff" opacity="0.4"/>
+    <circle cx="450" cy="230" r="1.5" fill="#ffffff" opacity="0.3"/>
+    <circle cx="350" cy="330" r="1" fill="#ffffff" opacity="0.5"/>
+  </g>
+
+  <!-- Personaje (Capas de profundidad: Manos alcanzando) -->
+  <g id="manos" filter="url(#sombras)">
+    <path d="M150 900 C150 800, 200 750, 250 800 L260 850 L240 860 Z" fill="#3a4040"/>
+    <path d="M450 950 C450 850, 500 800, 550 850 L560 900 L540 910 Z" fill="#3a4040"/>
+    <!-- Detalles de dedos -->
+    <line x1="250" y1="800" x2="270" y2="750" stroke="#222" stroke-width="8" stroke-linecap="round"/>
+    <line x1="550" y1="850" x2="570" y2="800" stroke="#222" stroke-width="8" stroke-linecap="round"/>
+  </g>
+
+  <!-- Detalles de pared y azulejos -->
+  <g id="paredes" stroke="#15171d" stroke-width="2">
+    <rect x="0" y="600" width="720" height="680" fill="#252a30"/>
+    <line x1="0" y1="600" x2="720" y2="600" stroke="#000" stroke-width="5"/>
+    <!-- Acabado tipo azulejo desgastado -->
+    <path d="M0 600 H720 M0 800 H720 M0 1000 H720" stroke="#1a1e22" stroke-width="2"/>
+  </g>
+
+  <!-- Acentos Rojos (Sangre/Detalle) -->
+  <ellipse cx="240" cy="150" rx="5" ry="2" fill="#8b0000" opacity="0.6"/>
+  <ellipse cx="440" cy="200" rx="6" ry="3" fill="#8b0000" opacity="0.7"/>
+
+  <!-- Iluminación final -->
+  <rect width="720" height="1280" fill="url(#focoLuz)" style="mix-blend-mode: overlay;"/>
+</svg>

@@ -1,0 +1,45 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="foco" cx="0.3" cy="0.3" r="0.8">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="niebla">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <filter id="sombraLarga">
+      <feDropShadow dx="20" dy="40" stdDeviation="5" flood-color="#050505" flood-opacity="0.8"/>
+    </filter>
+  </defs>
+
+  <!-- Capa 1: Fondo (Pared y Suelo) -->
+  <rect width="720" height="1280" fill="#1a1f24"/>
+  <rect x="0" y="800" width="720" height="480" fill="#2c343a"/>
+  <!-- Azulejos -->
+  <g id="pared" stroke="#10151a" stroke-width="2" fill="#252a30">
+    <rect x="0" y="0" width="720" height="800"/>
+    <path d="M0 100 h720 M0 300 h720 M0 500 h720 M0 700 h720 M180 0 v800 M540 0 v800" stroke="#3d444d"/>
+  </g>
+
+  <!-- Capa 2: Niebla y atmósfera -->
+  <rect width="720" height="1280" fill="url(#foco)" filter="url(#niebla)"/>
+
+  <!-- Capa 3: Objetos (Gancho y Llaves) -->
+  <g id="gancho_llaves" filter="url(#sombraLarga)">
+    <!-- Gancho -->
+    <path d="M350 300 v50 c0 20 20 20 20 0" fill="none" stroke="#4a4a4a" stroke-width="8" stroke-linecap="round"/>
+    <!-- Llavero (3 llaves antiguas) -->
+    <g id="llaves" transform="translate(360, 350)">
+      <path d="M0 0 c-10 20 -10 40 0 60 m5 -55 l15 15 m-15 0 l10 -10" stroke="#b0b0b0" stroke-width="4" fill="none"/>
+      <path d="M-20 10 c-10 20 -10 40 0 60 m5 -55 l15 15 m-15 0 l10 -10" stroke="#a0a0a0" stroke-width="4" fill="none"/>
+      <path d="M20 10 c-10 20 -10 40 0 60 m5 -55 l15 15 m-15 0 l10 -10" stroke="#909090" stroke-width="4" fill="none"/>
+    </g>
+  </g>
+
+  <!-- Acentos rojos (gotas de sangre o marca) -->
+  <circle cx="360" cy="350" r="3" fill="#8b0000"/>
+  <path d="M365 355 q5 10 0 20" stroke="#8b0000" stroke-width="2"/>
+
+  <!-- Iluminación dramática final -->
+  <rect width="720" height="1280" fill="url(#foco)" style="mix-blend-mode: overlay;"/>
+</svg>

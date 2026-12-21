@@ -1,0 +1,56 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="focoLuz" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="niebla">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo: Paredes y Suelo -->
+  <rect width="720" height="1280" fill="#1a1c20"/>
+  <rect x="0" y="800" width="720" height="480" fill="#25282e"/>
+  <path d="M0 800 L300 700 L720 800 Z" fill="#15171a"/>
+  
+  <!-- Azulejos de pared con perspectiva -->
+  <g stroke="#2c3038" stroke-width="2" fill="none">
+    <line x1="0" y1="0" x2="720" y2="400"/>
+    <line x1="360" y1="0" x2="360" y2="1280"/>
+  </g>
+
+  <!-- Cama (Capa media) -->
+  <rect x="50" y="600" width="620" height="400" rx="20" fill="#2d3436" filter="url(#niebla)"/>
+  <path d="M70 650 Q360 600 650 650 L650 900 Q360 950 70 900 Z" fill="#1e272e"/>
+
+  <!-- Mujer (Capa frontal) -->
+  <g id="mujer">
+    <!-- Cuerpo bajo sábanas -->
+    <ellipse cx="360" cy="750" rx="200" ry="80" fill="#485460"/>
+    <!-- Cabeza -->
+    <circle cx="360" cy="620" r="70" fill="#a4b0be"/>
+    <!-- Ojos (Terror) -->
+    <circle cx="330" cy="610" r="12" fill="white"/>
+    <circle cx="330" cy="610" r="5" fill="black"/>
+    <circle cx="390" cy="610" r="12" fill="white"/>
+    <circle cx="390" cy="610" r="5" fill="black"/>
+    <!-- Boca abierta -->
+    <ellipse cx="360" cy="650" rx="15" ry="8" fill="#4b0000"/>
+    <!-- Pelo -->
+    <path d="M290 600 Q360 540 430 600 L430 680 Q360 650 290 680 Z" fill="#000000"/>
+    <!-- Manos crispadas -->
+    <path d="M200 700 L180 750 L220 760 L210 700" fill="#a4b0be"/>
+    <path d="M520 700 L540 750 L500 760 L510 700" fill="#a4b0be"/>
+  </g>
+
+  <!-- Sombra en el suelo (Punto de interés) -->
+  <ellipse cx="360" cy="1100" rx="100" ry="30" fill="black" opacity="0.6"/>
+  <circle cx="360" cy="1100" r="20" fill="#ff0000" opacity="0.4" filter="url(#niebla)"/>
+
+  <!-- Iluminacion Dramatica -->
+  <rect width="720" height="1280" fill="url(#focoLuz)" style="mix-blend-mode: overlay;"/>
+  
+  <!-- Niebla de profundidad -->
+  <rect width="720" height="1280" fill="#ffffff" opacity="0.05" filter="url(#niebla)"/>
+</svg>

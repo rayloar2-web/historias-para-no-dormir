@@ -1,0 +1,46 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="moonlight" cx="0.2" cy="0.2" r="0.8">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#0a192f" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blurLayer">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+    <filter id="shadow">
+      <feDropShadow dx="5" dy="5" stdDeviation="5" flood-color="#000" flood-opacity="0.8"/>
+    </filter>
+  </defs>
+
+  <!-- Capa 1: Fondo (Paredes y azulejos) -->
+  <rect width="720" height="1280" fill="#0f172a"/>
+  <rect x="0" y="800" width="720" height="480" fill="#1e293b"/>
+  <g id="tiles" opacity="0.4">
+    <path d="M0 800h720v480H0z" fill="url(#grid-pattern)"/>
+  </g>
+
+  <!-- Capa 2: Muebles cubiertos -->
+  <g id="furniture-mid" filter="url(#shadow)">
+    <path d="M100 700l150-50v300l-150 50z" fill="#cbd5e1"/>
+    <path d="M120 650l120-40 20 20-120 40z" fill="#f8fafc"/>
+    <path d="M500 750l150-40v250l-150 40z" fill="#cbd5e1"/>
+    <ellipse cx="575" cy="710" rx="70" ry="30" fill="#f8fafc"/>
+  </g>
+
+  <!-- Capa 3: Personaje (Figura humana realista) -->
+  <g id="character" transform="translate(360, 600)">
+    <circle cx="0" cy="0" r="60" fill="#334155"/>
+    <path d="M-20 -20h10v20h-10zM10 -20h10v20h-10z" fill="#ef4444"/>
+    <path d="M-30 20 q30 20 60 0" stroke="#f8fafc" stroke-width="4" fill="none"/>
+    <path d="M-40 80h80v200h-80z" fill="#1e293b"/>
+    <path d="M-50 100l-30 50M50 100l30 50" stroke="#334155" stroke-width="20" stroke-linecap="round"/>
+  </g>
+
+  <!-- Iluminación y Niebla -->
+  <rect width="720" height="1280" fill="url(#moonlight)"/>
+  <rect width="720" height="1280" fill="#0f172a" opacity="0.3" filter="url(#blurLayer)"/>
+  
+  <!-- Ventana de luz -->
+  <path d="M200 100h320v400h-320z" fill="#e2e8f0" opacity="0.1"/>
+  <path d="M200 100h320v400h-320z" stroke="#334155" stroke-width="10" fill="none"/>
+</svg>

@@ -1,0 +1,51 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="focoLuz" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="niebla">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <linearGradient id="pisoMadera" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c3e50"/>
+      <stop offset="100%" stop-color="#1a1a1a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Capa 1: Fondo (Pared y Azulejos) -->
+  <rect width="720" height="1280" fill="#0f171a"/>
+  <rect x="0" y="0" width="720" height="600" fill="#1b2631"/>
+  <path d="M0 600 L720 600 L720 1280 L0 1280 Z" fill="url(#pisoMadera)"/>
+  
+  <!-- Detalles de pared (Azulejos) -->
+  <g stroke="#2c3e50" stroke-width="2" fill="none">
+    <line x1="0" y1="0" x2="720" y2="200"/>
+    <line x1="0" y1="200" x2="720" y2="400"/>
+  </g>
+
+  <!-- Capa 2: La Cama (Estructura) -->
+  <g id="cama">
+    <rect x="50" y="550" width="620" height="100" fill="#263238" rx="10"/>
+    <rect x="70" y="650" width="580" height="20" fill="#15191c"/>
+  </g>
+
+  <!-- Capa 3: Personaje (Mano asomando bajo la cama) -->
+  <g id="mano" transform="translate(300, 750)">
+    <path d="M20 20 Q50 0 80 20 L90 80 Q50 100 10 80 Z" fill="#7f8c8d"/>
+    <path d="M80 20 L120 10 L130 40 L90 50 Z" fill="#8e44ad" stroke="#c0392b" stroke-width="2"/>
+    <circle cx="125" cy="25" r="5" fill="#ff0000"/>
+  </g>
+
+  <!-- Iluminación y Niebla -->
+  <rect width="720" height="1280" fill="url(#focoLuz)" filter="url(#niebla)"/>
+  
+  <!-- Sombras profundas bajo la cama -->
+  <rect x="100" y="670" width="520" height="500" fill="#000000" opacity="0.8"/>
+  
+  <!-- Resplandor tenue bajo cama -->
+  <ellipse cx="360" cy="700" rx="200" ry="30" fill="#2c3e50" filter="url(#niebla)" opacity="0.4"/>
+  
+  <!-- Detalle final: Veta de madera -->
+  <path d="M0 800 Q360 750 720 800" stroke="#34495e" stroke-width="2" fill="none"/>
+</svg>

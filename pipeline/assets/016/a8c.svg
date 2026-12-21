@@ -1,0 +1,46 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="blurShadow">
+      <feGaussianBlur stdDeviation="4" />
+    </filter>
+    <radialGradient id="spotlight" cx="0.4" cy="0.6" r="0.5">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="wallGradient" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a1f24" />
+      <stop offset="100%" stop-color="#0a0d10" />
+    </linearGradient>
+  </defs>
+
+  <!-- Fondo: Pared y Suelo -->
+  <rect width="720" height="1280" fill="url(#wallGradient)" />
+  <rect x="0" y="800" width="720" height="480" fill="#121518" />
+  
+  <!-- Azulejos en la pared -->
+  <g stroke="#2c3e50" stroke-width="1" fill="none" opacity="0.3">
+    <path d="M0 0h720M0 100h720M0 200h720M0 300h720M0 400h720M0 500h720M0 600h720M0 700h720" />
+    <path d="M100 0v800M200 0v800M300 0v800M400 0v800M500 0v800M600 0v800" />
+  </g>
+
+  <!-- Capa 1: Cama (Profundidad) -->
+  <path id="bedFrame" d="M50 850 L670 850 L720 1000 L0 1000 Z" fill="#05070a" />
+  <path id="bedLeg" d="M100 950 L120 1280 L140 1280 L120 950 Z" fill="#020305" />
+
+  <!-- Capa 2: Mano pálida saliendo de debajo -->
+  <g id="creepyHand" transform="translate(200, 980)">
+    <path d="M10 20 C 20 10, 40 10, 50 20 L 60 80 L 40 100 L 20 90 Z" fill="#b0b8b5" filter="url(#blurShadow)" />
+    <!-- Dedos -->
+    <ellipse cx="25" cy="15" rx="8" ry="12" fill="#d1d8d5" />
+    <ellipse cx="45" cy="15" rx="8" ry="12" fill="#d1d8d5" />
+    <path d="M35 10 L35 40" stroke="#8a928f" stroke-width="2" />
+  </g>
+
+  <!-- Capa 3: Niebla y Sombras (Atmósfera) -->
+  <rect x="0" y="0" width="720" height="1280" fill="url(#spotlight)" />
+  <path d="M0 1000 Q 360 1200 720 1000 L 720 1280 L 0 1280 Z" fill="#000" opacity="0.6" />
+
+  <!-- Acento Rojo (Sangre/Detalle) -->
+  <circle cx="150" cy="1050" r="5" fill="#8b0000" filter="url(#blurShadow)" />
+  <circle cx="160" cy="1060" r="3" fill="#8b0000" />
+</svg>
