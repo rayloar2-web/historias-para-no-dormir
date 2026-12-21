@@ -1,0 +1,505 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="100%" height="100%">
+  <defs>
+    <!-- Filtros de atmósfera y niebla -->
+    <filter id="fog-blur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="18" />
+    </filter>
+    <filter id="soft-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+    <filter id="dramatic-shadow" x="-20%" y="-20%" width="150%" height="150%">
+      <feDropShadow dx="-10" dy="15" stdDeviation="12" flood-color="#02050b" flood-opacity="0.9" />
+    </filter>
+    <filter id="creepy-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <!-- Degradados para Iluminación Cinematográfica -->
+    <linearGradient id="moonlight-beam" x1="0%" y1="0%" x2="70%" y2="100%">
+      <stop offset="0%" stop-color="#bfe3ff" stop-opacity="0.55" />
+      <stop offset="35%" stop-color="#729ec4" stop-opacity="0.25" />
+      <stop offset="70%" stop-color="#2a4563" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#0a121c" stop-opacity="0" />
+    </linearGradient>
+
+    <radialGradient id="moon-source" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="30%" stop-color="#d4ebfc" />
+      <stop offset="65%" stop-color="#80abcf" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#2b4661" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="vignette" cx="50%" cy="50%" r="65%">
+      <stop offset="40%" stop-color="#000000" stop-opacity="0" />
+      <stop offset="80%" stop-color="#02060d" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#000205" stop-opacity="0.98" />
+    </radialGradient>
+
+    <linearGradient id="wall-wood" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0a1118" />
+      <stop offset="25%" stop-color="#131e28" />
+      <stop offset="50%" stop-color="#0b131c" />
+      <stop offset="75%" stop-color="#16222e" />
+      <stop offset="100%" stop-color="#080e14" />
+    </linearGradient>
+
+    <linearGradient id="floor-perspective" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#060b10" />
+      <stop offset="40%" stop-color="#0f1922" />
+      <stop offset="100%" stop-color="#030508" />
+    </linearGradient>
+
+    <linearGradient id="skin-lit" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d8e7f5" />
+      <stop offset="45%" stop-color="#8ba5bc" />
+      <stop offset="80%" stop-color="#496175" />
+      <stop offset="100%" stop-color="#223342" />
+    </linearGradient>
+
+    <linearGradient id="skin-shadow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#556c80" />
+      <stop offset="60%" stop-color="#283949" />
+      <stop offset="100%" stop-color="#131d26" />
+    </linearGradient>
+
+    <linearGradient id="blood-glow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#b51212" stop-opacity="0.8" />
+      <stop offset="50%" stop-color="#660505" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#1f0000" stop-opacity="0" />
+    </linearGradient>
+
+    <radialGradient id="red-eye" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff3b3b" />
+      <stop offset="40%" stop-color="#a80a0a" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="sheet-lit" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#8da5ba" />
+      <stop offset="35%" stop-color="#4a6379" />
+      <stop offset="75%" stop-color="#1e2c38" />
+      <stop offset="100%" stop-color="#0d141b" />
+    </linearGradient>
+  </defs>
+
+  <!-- ================= CAPA 1: FONDO ESTRUCTURAL Y VENTANA ================= -->
+  <g id="capa-fondo">
+    <!-- Pared rústica oscura de cabaña -->
+    <rect x="0" y="0" width="720" height="880" fill="url(#wall-wood)" />
+    
+    <!-- Tablas verticales de madera con relieve sombrío -->
+    <g opacity="0.35" stroke="#000205" stroke-width="2.5">
+      <line x1="60" y1="0" x2="60" y2="880" />
+      <line x1="120" y1="0" x2="120" y2="880" />
+      <line x1="180" y1="0" x2="180" y2="880" />
+      <line x1="240" y1="0" x2="240" y2="880" />
+      <line x1="300" y1="0" x2="300" y2="880" />
+      <line x1="360" y1="0" x2="360" y2="880" />
+      <line x1="420" y1="0" x2="420" y2="880" />
+      <line x1="480" y1="0" x2="480" y2="880" />
+      <line x1="540" y1="0" x2="540" y2="880" />
+      <line x1="600" y1="0" x2="600" y2="880" />
+      <line x1="660" y1="0" x2="660" y2="880" />
+    </g>
+
+    <!-- Papel tapiz descascarado o humedad en la pared -->
+    <path d="M0,180 Q40,190 70,240 T90,360 L0,380 Z" fill="#060c12" opacity="0.6" />
+    <path d="M440,80 Q470,140 450,210 T490,320 L510,290 L520,80 Z" fill="#04080d" opacity="0.7" />
+
+    <!-- Puerta entreabierta hacia la oscuridad absoluta a la derecha -->
+    <g id="puerta-tenebrosa">
+      <!-- Marco de puerta -->
+      <polygon points="560,90 700,40 700,840 560,840" fill="#070d13" />
+      <!-- Interior tenebroso de la puerta entreabierta -->
+      <polygon points="585,115 690,75 690,840 585,840" fill="#010204" />
+      <!-- Ojos acechando en lo profundo de la oscuridad de la puerta -->
+      <ellipse cx="630" cy="380" rx="4" ry="2.5" fill="url(#red-eye)" filter="url(#creepy-glow)" />
+      <ellipse cx="654" cy="377" rx="3.5" ry="2" fill="url(#red-eye)" filter="url(#creepy-glow)" />
+      <!-- Dedo pálido huesudo asomándose al marco de la puerta -->
+      <path d="M583,430 C580,432 575,445 577,452 C578,455 582,454 584,448 Z" fill="#758d9b" opacity="0.6" />
+      <path d="M584,453 C580,457 573,468 576,475 C578,477 583,476 585,469 Z" fill="#647b8a" opacity="0.6" />
+      <path d="M585,477 C581,482 574,492 578,498 C580,500 584,498 586,491 Z" fill="#586c7a" opacity="0.5" />
+    </g>
+
+    <!-- Ventana Rústica con Luna de Medianoche (Izquierda) -->
+    <g id="ventana-luna">
+      <!-- Resplandor exterior nocturno -->
+      <rect x="40" y="80" width="220" height="340" fill="#081422" />
+      <!-- Silueta de ramas retorcidas afuera de la ventana -->
+      <path d="M40,320 Q90,290 120,240 T150,140 Q170,100 190,80" stroke="#03070c" stroke-width="8" fill="none" />
+      <path d="M120,240 Q160,230 190,200" stroke="#03070c" stroke-width="4.5" fill="none" />
+      <path d="M150,140 Q120,110 110,80" stroke="#03070c" stroke-width="3" fill="none" />
+      <path d="M165,210 Q210,230 240,225" stroke="#03070c" stroke-width="3" fill="none" />
+
+      <!-- Luna Llena Fría y Nebulosa -->
+      <circle cx="160" cy="180" r="46" fill="url(#moon-source)" />
+      <circle cx="160" cy="180" r="45" fill="#eaf5ff" opacity="0.85" filter="url(#soft-glow)" />
+      <!-- Cráteres lunares sutiles -->
+      <ellipse cx="145" cy="170" rx="9" ry="7" fill="#b0c8dc" opacity="0.4" />
+      <ellipse cx="170" cy="195" rx="14" ry="10" fill="#b0c8dc" opacity="0.3" />
+      <ellipse cx="175" cy="165" rx="7" ry="5" fill="#a4bcd0" opacity="0.3" />
+
+      <!-- Niebla exterior cruzando la luna -->
+      <path d="M40,210 C100,190 140,220 200,195 C230,180 250,190 260,195 L260,220 C220,230 170,210 120,230 C80,245 50,230 40,220 Z" fill="#2c4b67" opacity="0.5" filter="url(#fog-blur)" />
+
+      <!-- Marco de la ventana con madera gruesa carcomida -->
+      <!-- Marco exterior -->
+      <rect x="30" y="70" width="240" height="360" fill="none" stroke="#0a1219" stroke-width="18" />
+      <!-- Marco interior y cruceta en perspectiva -->
+      <rect x="38" y="78" width="224" height="344" fill="none" stroke="#162330" stroke-width="6" />
+      <!-- Poste vertical -->
+      <rect x="145" y="78" width="12" height="344" fill="#0d1721" stroke="#050a0f" stroke-width="1.5" />
+      <!-- Travesaño horizontal -->
+      <rect x="38" y="240" width="224" height="12" fill="#0d1721" stroke="#050a0f" stroke-width="1.5" />
+      <!-- Alféizar de la ventana proyectando sombra -->
+      <polygon points="20,425 280,425 265,445 35,445" fill="#1b2a38" />
+      <polygon points="25,445 275,445 260,455 40,455" fill="#090f15" />
+    </g>
+
+    <!-- Suelo de tablones anchos con perspectiva cónica dramática -->
+    <g id="suelo-tablones">
+      <polygon points="0,780 720,780 720,1280 0,1280" fill="url(#floor-perspective)" />
+      <!-- Líneas de unión de las tablas que convergen hacia el fondo -->
+      <line x1="-120" y1="1280" x2="160" y2="780" stroke="#000204" stroke-width="5" />
+      <line x1="70" y1="1280" x2="260" y2="780" stroke="#000204" stroke-width="4.5" />
+      <line x1="260" y1="1280" x2="360" y2="780" stroke="#000204" stroke-width="4" />
+      <line x1="470" y1="1280" x2="460" y2="780" stroke="#000204" stroke-width="4.5" />
+      <line x1="680" y1="1280" x2="560" y2="780" stroke="#000204" stroke-width="5" />
+      <line x1="880" y1="1280" x2="650" y2="780" stroke="#000204" stroke-width="6" />
+
+      <!-- Clavos y vetas oscuras del suelo -->
+      <ellipse cx="280" cy="850" rx="2" ry="1" fill="#1d2e3d" />
+      <ellipse cx="445" cy="850" rx="2" ry="1" fill="#1d2e3d" />
+      <ellipse cx="230" cy="980" rx="3" ry="1.5" fill="#1d2e3d" />
+      <ellipse cx="490" cy="1010" rx="3" ry="1.5" fill="#1d2e3d" />
+      <ellipse cx="110" cy="1190" rx="4" ry="2" fill="#14212c" />
+      <ellipse cx="610" cy="1160" rx="4" ry="2" fill="#14212c" />
+    </g>
+
+    <!-- Luz volumétrica: Haz de luna cinematográfico que atraviesa la habitación -->
+    <polygon points="40,100 250,80 720,950 200,1280 0,1180 0,380" fill="url(#moonlight-beam)" style="mix-blend-mode: screen;" />
+    
+    <!-- Partículas flotantes de polvo en el haz de luz -->
+    <g fill="#c8e4fc" opacity="0.5" filter="url(#soft-glow)">
+      <circle cx="160" cy="380" r="1.5" />
+      <circle cx="210" cy="420" r="2" />
+      <circle cx="180" cy="490" r="1" />
+      <circle cx="250" cy="530" r="1.5" />
+      <circle cx="220" cy="620" r="2.5" />
+      <circle cx="290" cy="670" r="1" />
+      <circle cx="190" cy="740" r="1.5" />
+      <circle cx="270" cy="790" r="2" />
+      <circle cx="340" cy="840" r="1.5" />
+      <circle cx="230" cy="910" r="2.5" />
+      <circle cx="380" cy="960" r="1.2" />
+      <circle cx="310" cy="1050" r="2" />
+    </g>
+  </g>
+
+  <!-- ================= CAPA 2: MUEBLES, CAMA Y LA MUJER ================= -->
+  <g id="capa-intermedia">
+    <!-- Respaldo de madera tallada gótica/antigua de la cama -->
+    <g id="cabecera-cama">
+      <path d="M120,480 Q130,420 180,410 Q280,390 380,410 Q430,420 440,480 L440,780 L120,780 Z" fill="#080e14" stroke="#020407" stroke-width="4" />
+      <!-- Postes laterales tallados -->
+      <rect x="105" y="380" width="25" height="420" fill="#0c1620" stroke="#03060a" stroke-width="3" />
+      <polygon points="100,380 117,340 135,380" fill="#14212d" />
+      <rect x="430" y="380" width="25" height="420" fill="#091118" stroke="#03060a" stroke-width="3" />
+      <polygon points="425,380 442,340 460,380" fill="#101b25" />
+      <!-- Paneles tallados y molduras interiores -->
+      <path d="M145,460 Q280,430 415,460 L415,620 Q280,600 145,620 Z" fill="#05090e" stroke="#000000" stroke-width="2" />
+      <line x1="280" y1="440" x2="280" y2="610" stroke="#0b141d" stroke-width="3" />
+    </g>
+
+    <!-- Almohadas desordenadas con pliegues realistas -->
+    <g id="almohadas">
+      <!-- Almohada trasera vacía (en sombra) -->
+      <path d="M140,600 C150,560 210,550 270,560 C290,565 300,590 290,620 C270,645 190,645 140,600 Z" fill="#172532" stroke="#0a1117" stroke-width="2" />
+      <!-- Almohada de la protagonista (iluminada lateralmente) -->
+      <path d="M250,590 C270,550 370,545 420,565 C440,575 440,610 420,635 C380,660 280,650 250,590 Z" fill="#223445" stroke="#0f1922" stroke-width="2" />
+      <!-- Hendidura donde reposaba su cabeza segundos antes -->
+      <ellipse cx="320" cy="595" rx="35" ry="18" fill="#121d28" />
+      <!-- Pliegues de tensión -->
+      <path d="M285,595 Q320,610 360,590" stroke="#0c141c" stroke-width="2" fill="none" />
+      <path d="M300,610 Q325,625 350,608" stroke="#0c141c" stroke-width="2" fill="none" />
+    </g>
+
+    <!-- PROTAGONISTA: Mujer incorporándose en la cama, aterrorizada y escuchando -->
+    <g id="mujer-protagonista">
+      <!-- Sombra proyectada por su cuerpo sobre la cama y pared trasera -->
+      <path d="M240,540 C280,500 370,490 410,530 C450,580 470,720 460,780 L230,780 Z" fill="#04070a" opacity="0.8" filter="url(#fog-blur)" />
+
+      <!-- Hombro y brazo derecho (alejado, en profunda penumbra) -->
+      <path d="M380,650 Q415,670 420,740 L380,750 Z" fill="url(#skin-shadow)" />
+
+      <!-- Torso con camisón de época colonial / campesino -->
+      <g id="torso-ropa">
+        <!-- Espalda y pecho tenso y erguido -->
+        <path d="M270,660 C270,630 300,610 335,615 C370,618 395,640 400,670 C405,710 400,770 395,800 L260,800 C260,760 268,700 270,660 Z" fill="#1b2834" />
+        
+        <!-- Cuello del camisón blanco sucio/gastado con borde de encaje tenue -->
+        <path d="M295,645 Q335,675 375,645 Q385,660 370,675 Q335,700 295,670 Q285,655 295,645 Z" fill="#3a5166" stroke="#253746" stroke-width="1.5" />
+        
+        <!-- Pliegues de tensión en el pecho (respiración contenida por el pánico) -->
+        <path d="M335,665 Q338,720 345,780" stroke="#0f1922" stroke-width="3" fill="none" />
+        <path d="M315,665 Q310,720 295,780" stroke="#121e2a" stroke-width="3" fill="none" />
+        <path d="M360,665 Q370,710 380,770" stroke="#101c27" stroke-width="2.5" fill="none" />
+        <!-- Luz fría lateral sobre el pecho y hombro izquierdo -->
+        <path d="M280,655 C275,690 272,740 270,780 C278,775 285,750 290,700 C295,660 288,655 280,655 Z" fill="#587997" opacity="0.5" />
+      </g>
+
+      <!-- Cuello rígido, tenso, tragando saliva -->
+      <path d="M312,560 L310,640 Q335,650 355,640 L352,565 Z" fill="url(#skin-shadow)" />
+      <!-- Tendones del cuello tensados (Esternocleidomastoideo resaltado por el miedo) -->
+      <path d="M315,570 Q322,605 332,642" stroke="#a1bee0" stroke-width="2.5" stroke-linecap="round" fill="none" />
+      <path d="M348,575 Q342,605 338,642" stroke="#2a3f52" stroke-width="2" stroke-linecap="round" fill="none" />
+      <ellipse cx="335" cy="635" rx="5" ry="3" fill="#1b2a38" opacity="0.6" /> <!-- Fosa yugular -->
+
+      <!-- Clavículas visibles bajo la piel pálida -->
+      <path d="M298,642 Q320,648 333,640" stroke="#7795b0" stroke-width="2" fill="none" />
+      <path d="M337,640 Q350,648 370,642" stroke="#31475c" stroke-width="1.8" fill="none" />
+
+      <!-- Cabeza girada 3/4 hacia la fuente del ruido siniestro (la puerta) -->
+      <g id="cabeza-rostro">
+        <!-- Base de la cabeza y mandíbula angulosa -->
+        <path d="M292,530 C285,480 300,435 345,435 C390,435 410,475 405,530 C400,560 385,585 350,595 C320,600 298,570 292,530 Z" fill="url(#skin-shadow)" />
+        
+        <!-- Iluminación de Luna en el lado izquierdo del rostro (Key Light cortante) -->
+        <path d="M335,436 C305,440 290,475 293,525 C295,555 315,585 342,593 C332,580 325,565 322,540 C320,510 325,470 338,445 Z" fill="url(#skin-lit)" />
+
+        <!-- Oreja izquierda alerta, escuchando atentamente el crujido -->
+        <path d="M290,505 C282,508 280,525 284,538 C287,545 293,546 295,540 C293,532 291,525 294,512 Z" fill="#69859d" stroke="#1d2e3d" stroke-width="1" />
+        <path d="M287,515 Q285,528 290,532" stroke="#253a4d" stroke-width="1.2" fill="none" />
+
+        <!-- Ojo Izquierdo (Abierto de par en par, pupila dilatada, terrorífico brillo lunar) -->
+        <g id="ojo-izquierdo">
+          <!-- Cuenca hundida por la fatiga y miedo -->
+          <path d="M305,490 Q320,483 333,490 Q320,508 305,490 Z" fill="#13212e" />
+          <!-- Esclerótica (blanco del ojo pálido/frío) -->
+          <path d="M308,491 Q320,486 331,491 Q320,503 308,491 Z" fill="#d2e4f2" />
+          <!-- Iris y Pupila dilatada fija hacia la derecha (hacia la puerta) -->
+          <circle cx="323" cy="494" r="5" fill="#0f1922" />
+          <circle cx="324" cy="494" r="3.2" fill="#020305" />
+          <!-- Reflejo blanco nítido de la ventana en la córnea -->
+          <rect x="323" y="492" width="2" height="2.5" fill="#ffffff" filter="url(#soft-glow)" />
+          <!-- Párpado superior tenso y pestañas -->
+          <path d="M306,490 Q320,484 333,489" stroke="#091017" stroke-width="2.5" fill="none" />
+          <!-- Ojera marcada (desvelo, terror psicológico) -->
+          <path d="M308,499 Q320,507 330,499" stroke="#1b2b3a" stroke-width="1.8" fill="none" opacity="0.8" />
+        </g>
+
+        <!-- Ojo Derecho (en penumbra pero visiblemente desorbitado) -->
+        <g id="ojo-derecho">
+          <path d="M355,492 Q367,486 379,493 Q367,508 355,492 Z" fill="#0b141d" />
+          <path d="M357,493 Q367,488 376,493 Q367,504 357,493 Z" fill="#66829a" />
+          <circle cx="369" cy="495" r="4.5" fill="#0c151e" />
+          <circle cx="370" cy="495" r="2.8" fill="#000000" />
+          <!-- Destello rojo tenue reflejado en la pupila derecha (reflejo de la criatura) -->
+          <circle cx="369" cy="494" r="1.2" fill="#ff4d4d" />
+          <path d="M354,491 Q367,485 379,492" stroke="#050a0f" stroke-width="2.5" fill="none" />
+          <path d="M358,502 Q368,508 377,501" stroke="#0d1721" stroke-width="1.5" fill="none" />
+        </g>
+
+        <!-- Cejas arqueadas y contraídas por la angustia extrema -->
+        <path d="M303,478 Q318,470 334,479" stroke="#162330" stroke-width="2.8" stroke-linecap="round" fill="none" />
+        <path d="M352,480 Q366,472 382,481" stroke="#0a121a" stroke-width="2.8" stroke-linecap="round" fill="none" />
+        <!-- Arrugas verticales en el entrecejo -->
+        <line x1="341" y1="477" x2="340" y2="487" stroke="#1a2938" stroke-width="1.5" />
+        <line x1="346" y1="476" x2="347" y2="486" stroke="#0d1721" stroke-width="1.5" />
+
+        <!-- Nariz perfilada con volumen y sombras proyectadas -->
+        <path d="M338,480 L336,525 L348,532 Q353,530 351,524 L345,518" stroke="#101924" stroke-width="1" fill="none" />
+        <!-- Tabique nasal recibiendo la luna de perfil -->
+        <path d="M336,482 L334,524 L343,527 Q338,520 338,482 Z" fill="#9dbcd8" opacity="0.7" />
+        <!-- Fosa nasal en sombra -->
+        <ellipse cx="344" cy="528" rx="3.5" ry="2" fill="#091017" />
+        <ellipse cx="333" cy="526" rx="2" ry="1.5" fill="#182736" />
+
+        <!-- Boca entreabierta, jadeando en silencio, labios resecos -->
+        <g id="boca-miedo">
+          <!-- Labio superior crispado -->
+          <path d="M328,552 Q342,548 357,554 Q343,553 328,552 Z" fill="#2d4052" stroke="#121b24" stroke-width="1" />
+          <!-- Cavidad bucal oscura -->
+          <path d="M330,554 Q343,556 355,556 Q350,568 340,567 Q332,564 330,554 Z" fill="#080c10" />
+          <!-- Dientes superiores apenas insinuados en la oscuridad -->
+          <path d="M334,554 Q342,555 351,555 L350,558 Q342,558 335,557 Z" fill="#9db0c2" opacity="0.8" />
+          <!-- Labio inferior tembloroso, iluminado en el borde -->
+          <path d="M332,566 Q342,569 349,567 Q343,574 335,572 Z" fill="#395063" stroke="#162330" stroke-width="1" />
+          <!-- Sombra bajo el labio (mentón crispado) -->
+          <ellipse cx="341" cy="578" rx="8" ry="3" fill="#101a24" />
+        </g>
+
+        <!-- Cabello femenino despeinado, oscuro, cayendo en mechones realistas por el hombro y rostro -->
+        <g id="cabello">
+          <!-- Mechones traseros oscuros -->
+          <path d="M305,435 C280,430 250,470 245,530 C240,580 255,640 270,680 L285,670 C270,620 260,560 270,520 C275,490 290,460 305,435 Z" fill="#060b10" />
+          <path d="M370,435 C420,440 445,490 440,560 C435,620 420,680 405,730 L390,720 C405,670 415,610 415,550 C415,480 390,450 370,435 Z" fill="#04080c" />
+          
+          <!-- Corona y volumen superior -->
+          <path d="M300,445 C320,420 370,420 395,445 C410,460 415,485 415,500 C395,470 365,455 330,460 C310,465 305,480 300,445 Z" fill="#0d1822" />
+          <!-- Mechón fino iluminado plateado por la luna que cruza la frente y mejilla -->
+          <path d="M320,435 Q300,460 302,510 Q303,535 295,565" stroke="#9bc2e6" stroke-width="2" fill="none" opacity="0.85" filter="url(#soft-glow)" />
+          <path d="M335,435 Q310,465 312,495" stroke="#688fae" stroke-width="1.8" fill="none" opacity="0.7" />
+          <path d="M365,435 Q385,465 390,515" stroke="#1a2d3d" stroke-width="2.5" fill="none" />
+          <path d="M280,510 Q265,560 275,630" stroke="#7da4c7" stroke-width="2" fill="none" opacity="0.6" />
+        </g>
+      </g>
+
+      <!-- Brazo Izquierdo y Manos aferrando la sábana contra su pecho con nudillos blancos de pánico -->
+      <g id="brazo-manos">
+        <!-- Brazo izquierdo en escorzo emergiendo hacia el frente -->
+        <path d="M270,670 Q240,710 245,760 L285,765 Q280,720 295,685 Z" fill="url(#skin-shadow)" />
+        <!-- Borde del brazo iluminado cortante por la luz de la ventana -->
+        <path d="M270,670 Q240,710 245,760" stroke="#aed0ee" stroke-width="3" fill="none" filter="url(#soft-glow)" />
+
+        <!-- Mano izquierda: Garras de terror crispadas sobre el edredón -->
+        <g id="mano-izquierda" filter="url(#dramatic-shadow)">
+          <!-- Dorso de la mano anguloso -->
+          <polygon points="265,750 300,740 315,775 275,785" fill="#4d677d" />
+          <!-- Tendones tensores del dorso -->
+          <line x1="280" y1="750" x2="285" y2="770" stroke="#8cb0d1" stroke-width="1.5" />
+          <line x1="290" y1="745" x2="298" y2="768" stroke="#8cb0d1" stroke-width="1.5" />
+          
+          <!-- Nudillos y Dedos aferrados con fuerza desmedida -->
+          <!-- Dedo índice -->
+          <path d="M298,740 C310,735 322,745 320,760 C318,770 310,772 305,765" fill="#7b9bb7" stroke="#213545" stroke-width="1.5" />
+          <!-- Dedo medio (el más tenso, nudillo blanqueado por la fuerza) -->
+          <path d="M308,745 C325,742 332,755 330,770 C328,780 318,782 312,772" fill="#91afca" stroke="#213545" stroke-width="1.5" />
+          <!-- Nudillo blanco de presión extrema -->
+          <circle cx="310" cy="750" r="3.5" fill="#d8ebfa" />
+          <circle cx="320" cy="754" r="3" fill="#d8ebfa" />
+
+          <!-- Dedo anular -->
+          <path d="M305,765 C320,763 328,775 324,785 C320,792 310,790 305,780" fill="#67859e" stroke="#1d2e3d" stroke-width="1.5" />
+          <!-- Dedo meñique -->
+          <path d="M295,775 C310,775 315,787 312,795 C308,800 300,798 295,788" fill="#4d687e" stroke="#162532" stroke-width="1.5" />
+          <!-- Pulgar aprisionando la tela -->
+          <path d="M272,750 C265,760 270,775 282,773" stroke="#82a5c4" stroke-width="3" fill="none" />
+        </g>
+
+        <!-- Mano derecha sosteniendo la sábana desde el otro lado -->
+        <g id="mano-derecha">
+          <path d="M375,760 C385,745 400,748 402,765 C400,780 390,785 380,775" fill="#2d4152" stroke="#101922" stroke-width="1.5" />
+          <path d="M365,770 C378,758 390,762 390,778" stroke="#1c2c3a" stroke-width="3" fill="none" />
+        </g>
+      </g>
+
+      <!-- Sábana y Edredón voluminoso con pliegues realistas y claroscuro profundo -->
+      <g id="edredon-cama">
+        <!-- Cuerpo principal del edredón cubriendo las piernas encogidas -->
+        <!-- Silueta de rodillas levantadas bajo las mantas -->
+        <path d="M160,780 C180,730 240,710 270,750 C290,730 360,735 410,750 C460,730 510,760 540,810 C570,860 560,950 540,1020 L120,1020 C100,940 120,840 160,780 Z" fill="url(#sheet-lit)" stroke="#091017" stroke-width="3" />
+
+        <!-- Arrugas tensadas hacia las manos que jalan la sábana -->
+        <path d="M305,765 Q250,820 180,850" stroke="#101a24" stroke-width="6" fill="none" />
+        <path d="M312,772 Q270,840 210,880" stroke="#101a24" stroke-width="5" fill="none" />
+        <path d="M305,765 Q250,820 180,850" stroke="#8faec9" stroke-width="2" fill="none" opacity="0.6" />
+
+        <path d="M328,770 Q370,820 440,860" stroke="#0a1219" stroke-width="7" fill="none" />
+        <path d="M328,770 Q370,820 440,860" stroke="#486277" stroke-width="2" fill="none" opacity="0.5" />
+
+        <!-- Pliegues profundos del volumen de las rodillas bajo la tela -->
+        <path d="M220,770 Q250,740 280,770 Q250,800 220,770 Z" fill="#2c4254" opacity="0.7" />
+        <path d="M420,770 Q460,750 490,780 Q450,820 420,770 Z" fill="#14212c" />
+
+        <!-- Gran embozo y doblez superior de la sábana blanca arrugada -->
+        <path d="M235,760 C270,740 310,750 345,750 C380,750 420,740 450,765 C430,780 390,775 350,775 C310,775 270,785 235,760 Z" fill="#5b7891" stroke="#1c2d3b" stroke-width="2" />
+        <path d="M250,762 C280,750 310,758 340,758 C370,758 400,750 430,766" stroke="#c0dcf5" stroke-width="2.5" fill="none" filter="url(#soft-glow)" />
+
+        <!-- Caída inferior de la colcha hacia los pies de la cama -->
+        <path d="M120,980 L90,1180 L560,1180 L540,980 Z" fill="#0c151e" stroke="#040608" stroke-width="3" />
+        <!-- Pliegues verticales de caída de tela pesada -->
+        <path d="M160,980 L140,1180" stroke="#04080c" stroke-width="8" />
+        <path d="M168,980 L148,1180" stroke="#253746" stroke-width="2" />
+        <path d="M280,980 L270,1180" stroke="#04080c" stroke-width="10" />
+        <path d="M290,980 L280,1180" stroke="#253746" stroke-width="2.5" />
+        <path d="M420,980 L430,1180" stroke="#04080c" stroke-width="12" />
+        <path d="M430,980 L440,1180" stroke="#1e2d3a" stroke-width="2" />
+      </g>
+    </g>
+
+    <!-- Mesita de noche rústica en primer plano (Izquierda) -->
+    <g id="mesa-noche" filter="url(#dramatic-shadow)">
+      <!-- Tablero de madera en perspectiva -->
+      <polygon points="0,820 130,790 170,870 0,910" fill="#111c26" stroke="#060b10" stroke-width="2" />
+      <!-- Lateral visible -->
+      <polygon points="0,910 170,870 165,1140 0,1180" fill="#080e14" stroke="#03060a" stroke-width="2" />
+      <!-- Pata tallada frontal -->
+      <rect x="145" y="870" width="22" height="300" fill="#0d1720" stroke="#04070a" stroke-width="2" />
+
+      <!-- Vaso de agua turbia con reflejo siniestro -->
+      <ellipse cx="65" cy="830" rx="14" ry="7" fill="#1b2e3f" stroke="#3d5a73" stroke-width="1.5" />
+      <path d="M51,830 L55,870 Q65,876 75,870 L79,830 Z" fill="#253d52" opacity="0.6" stroke="#3d5a73" stroke-width="1" />
+      <ellipse cx="65" cy="860" rx="10" ry="4" fill="#0f1a24" opacity="0.8" />
+      <line x1="56" y1="835" x2="58" y2="865" stroke="#9ec5e8" stroke-width="1.5" opacity="0.7" />
+
+      <!-- Vela apagada con mecha humeante (el humo denota que se apagó hace un segundo) -->
+      <g id="vela-humo">
+        <!-- Cabo de vela de cera derretida -->
+        <path d="M105,820 Q120,820 120,845 Q105,850 100,845 Q98,825 105,820 Z" fill="#4d6170" stroke="#1b2730" stroke-width="1" />
+        <!-- Gotas de esperma derretida cayendo -->
+        <path d="M120,835 Q123,845 120,855" stroke="#4d6170" stroke-width="2.5" fill="none" />
+        <ellipse cx="110" cy="823" rx="8" ry="4" fill="#2a3945" />
+        <!-- Pábilo quemado y brasa roja agonizante (Acento de horror vívido) -->
+        <path d="M110,823 Q112,813 115,808" stroke="#0a0505" stroke-width="2" fill="none" />
+        <!-- Brasa incandescente roja en la punta -->
+        <circle cx="115" cy="808" r="2" fill="#ff2200" filter="url(#creepy-glow)" />
+        <circle cx="115" cy="808" r="0.8" fill="#ffffff" />
+        
+        <!-- Hilo de humo siniestro y ondulante que sube hacia la cara de la mujer -->
+        <path d="M115,806 Q112,780 125,760 T120,710 T145,660 T135,600" stroke="#5d7b93" stroke-width="2" fill="none" opacity="0.45" filter="url(#soft-glow)" />
+        <path d="M115,806 Q118,775 130,755 T128,705 T155,650" stroke="#89a9c2" stroke-width="1" fill="none" opacity="0.3" />
+      </g>
+    </g>
+  </g>
+
+  <!-- ================= CAPA 3: PRIMER PLANO, NIEBLA Y AMENAZA ================= -->
+  <g id="capa-atmosfera-miedo">
+    <!-- Niebla fría y espesa arrastrándose por el suelo de la recámara -->
+    <path d="M-20,1120 Q120,1050 280,1110 T560,1080 T760,1130 L760,1280 L-20,1280 Z" fill="#132333" opacity="0.6" filter="url(#fog-blur)" />
+    <path d="M0,1190 Q180,1130 360,1170 T720,1150 L720,1280 L0,1280 Z" fill="#1e344a" opacity="0.4" filter="url(#fog-blur)" />
+    <path d="M0,1220 Q240,1180 480,1210 T740,1190 L740,1280 L0,1280 Z" fill="#09131d" opacity="0.8" filter="url(#fog-blur)" />
+
+    <!-- SOMBRA MONSTRUOSA Y RETORCIDA EN PRIMER PLANO (LA FUENTE DEL TERROR) -->
+    <!-- Una silueta amenazante que entra desde la esquina inferior derecha proyectándose hacia la mujer -->
+    <g id="sombra-acechante" opacity="0.92">
+      <!-- Brazo/Garra alargada inhumana que se proyecta diagonalmente hacia la cama -->
+      <path d="M740,1280 L520,1080 C500,1060 485,1065 470,1080 C460,1090 475,1105 495,1115 L660,1280 Z" fill="#010305" filter="url(#soft-glow)" />
+      <!-- Dedo índice monstruosamente largo y afilado -->
+      <path d="M510,1070 C460,1030 415,1020 380,1025 C370,1026 372,1038 385,1038 C420,1038 460,1055 495,1085 Z" fill="#010305" filter="url(#soft-glow)" />
+      <!-- Dedo medio con articulaciones hiper-extendidas -->
+      <path d="M495,1060 C440,1005 390,985 340,990 C330,991 332,1003 345,1003 C390,1003 435,1025 480,1075 Z" fill="#010305" filter="url(#soft-glow)" />
+      <!-- Dedo anular retorcido -->
+      <path d="M485,1080 C445,1045 400,1035 365,1045 C355,1048 358,1058 370,1056 C400,1050 435,1065 470,1098 Z" fill="#010305" filter="url(#soft-glow)" />
+      <!-- Dedo pulgar deforme proyectado hacia el suelo -->
+      <path d="M545,1125 C520,1125 475,1140 440,1160 C430,1166 438,1175 448,1172 C478,1160 515,1150 540,1145 Z" fill="#010305" filter="url(#soft-glow)" />
+    </g>
+
+    <!-- Resplandor rojo sanguinolento sutil bajo la cama (horror oculto) -->
+    <ellipse cx="360" cy="1180" rx="280" ry="15" fill="url(#blood-glow)" style="mix-blend-mode: color-dodge;" />
+
+    <!-- Mancha de sangre vieja/seca salpicada en las tablas inferiores -->
+    <path d="M480,1190 Q495,1185 505,1195 Q515,1205 500,1210 Q485,1215 480,1190 Z" fill="#200303" opacity="0.7" />
+    <circle cx="515" cy="1208" r="2.5" fill="#170202" opacity="0.6" />
+    <circle cx="472" cy="1200" r="1.5" fill="#170202" opacity="0.6" />
+
+    <!-- Gotas de sudor frío y brillante escurriendo por la sien de la mujer -->
+    <path d="M301,515 Q300,523 298,528" stroke="#d5edff" stroke-width="1.2" stroke-linecap="round" fill="none" filter="url(#creepy-glow)" />
+    <circle cx="298" cy="529" r="1" fill="#ffffff" />
+    <path d="M328,525 Q327,533 325,537" stroke="#90b8db" stroke-width="1" stroke-linecap="round" fill="none" opacity="0.8" />
+
+    <!-- Efecto de Viñeta Cinematográfica Periférica Ultra-Oscura -->
+    <rect x="0" y="0" width="720" height="1280" fill="url(#vignette)" style="mix-blend-mode: multiply;" />
+
+    <!-- Grano de película de terror / Ruido visual sutil con patrón de líneas -->
+    <line x1="0" y1="260" x2="720" y2="260" stroke="#ffffff" stroke-width="0.4" opacity="0.04" />
+    <line x1="0" y1="580" x2="720" y2="580" stroke="#ffffff" stroke-width="0.3" opacity="0.03" />
+    <line x1="0" y1="890" x2="720" y2="890" stroke="#ffffff" stroke-width="0.5" opacity="0.04" />
+    <line x1="0" y1="1110" x2="720" y2="1110" stroke="#ffffff" stroke-width="0.3" opacity="0.05" />
+  </g>
+</svg>

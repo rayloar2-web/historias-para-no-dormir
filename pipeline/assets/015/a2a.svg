@@ -1,0 +1,516 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="100%" height="100%">
+  <defs>
+    <!-- Filtros de Iluminación y Terror -->
+    <filter id="horrorGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 2 -0.1" result="boost" />
+      <feMerge>
+        <feMergeNode in="boost" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="softFog" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="4" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="35" xChannelSelector="R" yChannelSelector="G" result="displaced" />
+      <feGaussianBlur stdDeviation="9" />
+    </filter>
+
+    <filter id="shadowBlur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="15" />
+    </filter>
+
+    <filter id="fineBlur">
+      <feGaussianBlur stdDeviation="2" />
+    </filter>
+
+    <!-- Degradados de Iluminación Cinematográfica -->
+    <linearGradient id="moonlightBeam" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a3c4dc" stop-opacity="0.45" />
+      <stop offset="40%" stop-color="#4a6984" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#050b14" stop-opacity="0" />
+    </linearGradient>
+
+    <radialGradient id="clockAura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#9bb7d4" stop-opacity="0.25" />
+      <stop offset="50%" stop-color="#3b1d28" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="redAccentGaze" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff1a3c" stop-opacity="0.9" />
+      <stop offset="40%" stop-color="#800513" stop-opacity="0.5" />
+      <stop offset="100%" stop-color="#2a0004" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="vignetteGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#020408" stop-opacity="0.95" />
+      <stop offset="25%" stop-color="#020408" stop-opacity="0.2" />
+      <stop offset="70%" stop-color="#020408" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#010204" stop-opacity="0.98" />
+    </linearGradient>
+
+    <linearGradient id="woodTone" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0d090a" />
+      <stop offset="30%" stop-color="#211617" />
+      <stop offset="50%" stop-color="#362222" />
+      <stop offset="70%" stop-color="#1e1314" />
+      <stop offset="100%" stop-color="#0a0708" />
+    </linearGradient>
+
+    <linearGradient id="clockFaceGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#cfc7b0" />
+      <stop offset="45%" stop-color="#a89f88" />
+      <stop offset="80%" stop-color="#696150" />
+      <stop offset="100%" stop-color="#383125" />
+    </linearGradient>
+
+    <linearGradient id="pendulumBrass" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#3d2d13" />
+      <stop offset="40%" stop-color="#94763c" />
+      <stop offset="70%" stop-color="#e2bf6e" />
+      <stop offset="100%" stop-color="#4a3717" />
+    </linearGradient>
+
+    <!-- Patrón de Papel Tapiz Antiguo Victoriano Desgastado -->
+    <pattern id="decayedDamask" width="90" height="120" patternUnits="userSpaceOnUse">
+      <path d="M45,20 C50,35 65,38 65,50 C65,65 48,70 45,85 C42,70 25,65 25,50 C25,38 40,35 45,20 Z" fill="#0d141d" opacity="0.6" />
+      <path d="M45,28 C47,38 56,42 56,50 C56,60 46,64 45,72 C44,64 34,60 34,50 C34,42 43,38 45,28 Z" fill="#080d14" opacity="0.8" />
+      <path d="M0,75 C8,70 18,74 20,80 C15,90 5,95 0,105 C-5,95 -15,90 -20,80 C-18,74 -8,70 0,75 Z" fill="#0d141d" opacity="0.4" />
+      <path d="M90,75 C98,70 108,74 110,80 C105,90 95,95 90,105 C85,95 75,90 70,80 C72,74 82,70 90,75 Z" fill="#0d141d" opacity="0.4" />
+      <!-- Grietas del papel -->
+      <path d="M12,10 L18,24 L14,35 L26,55" stroke="#040609" stroke-width="1.2" fill="none" opacity="0.7" />
+      <path d="M70,80 L76,95 L84,102" stroke="#040609" stroke-width="1" fill="none" opacity="0.6" />
+    </pattern>
+
+    <!-- Relieve de los marcos del piso -->
+    <linearGradient id="floorPlank" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#080c10" />
+      <stop offset="50%" stop-color="#141a20" />
+      <stop offset="100%" stop-color="#05070a" />
+    </linearGradient>
+  </defs>
+
+  <!-- ================= CAPA 1: FONDO (HABITACIÓN Y PARED) ================= -->
+  <g id="capaFondo">
+    <!-- Pared base sombría -->
+    <rect x="0" y="0" width="720" height="1280" fill="#0a0f16" />
+    
+    <!-- Papel tapiz desgastado y mohoso -->
+    <rect x="0" y="0" width="720" height="840" fill="url(#decayedDamask)" />
+    
+    <!-- Manchas de humedad y moho en pared -->
+    <path d="M0,0 Q180,60 220,190 T140,380 Q90,440 0,480 Z" fill="#04070a" opacity="0.8" />
+    <path d="M720,50 Q600,120 580,260 T640,490 Q690,520 720,540 Z" fill="#05080c" opacity="0.7" />
+    <path d="M340,0 Q400,100 370,220 T420,320 Q440,360 400,410" fill="none" stroke="#040608" stroke-width="32" filter="url(#fineBlur)" opacity="0.6" />
+
+    <!-- Ventana gótica de fondo con tormenta fría exterior (Lado Izquierdo) -->
+    <g id="ventanaGotica" transform="translate(45, 120)">
+      <!-- Luz exterior crepuscular fría -->
+      <path d="M 0,220 L 0,600 L 160,600 L 160,220 C 160,100 120,20 80,0 C 40,20 0,100 0,220 Z" fill="#1b2a38" />
+      <path d="M 10,225 L 10,590 L 150,590 L 150,225 C 150,115 115,35 80,18 C 45,35 10,115 10,225 Z" fill="#2d4255" opacity="0.8" />
+      
+      <!-- Silueta de ramas secas y retorcidas en el exterior -->
+      <path d="M110,380 Q90,320 60,280 T30,160 M65,285 Q95,240 115,170 M45,210 Q20,180 15,130 M75,450 Q45,410 35,340" stroke="#0f171f" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.9" />
+      <path d="M60,280 L40,260 M85,220 L105,200 M32,170 L20,150" stroke="#0f171f" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.9" />
+
+      <!-- Gotas y regueros de lluvia intensa -->
+      <path d="M35,160 L30,280 M75,110 L70,340 M120,190 L115,400 M45,350 L42,500 M95,280 L92,460 M135,380 L132,530" stroke="#46627a" stroke-width="1.2" stroke-dasharray="30,15,10,20" opacity="0.5" />
+
+      <!-- Marco de la ventana -->
+      <path d="M 0,220 L 0,600 L 160,600 L 160,220 C 160,100 120,20 80,0 C 40,20 0,100 0,220 Z" fill="none" stroke="#080b0f" stroke-width="16" />
+      <!-- Parteluces de madera desgastada -->
+      <line x1="80" y1="18" x2="80" y2="600" stroke="#080b0f" stroke-width="10" />
+      <line x1="0" y1="360" x2="160" y2="360" stroke="#080b0f" stroke-width="9" />
+      <line x1="0" y1="490" x2="160" y2="490" stroke="#080b0f" stroke-width="8" />
+      <!-- Arco ojival interior -->
+      <path d="M 10,360 C 10,270 80,240 80,240 C 80,240 150,270 150,360" fill="none" stroke="#080b0f" stroke-width="8" />
+    </g>
+
+    <!-- Zócalo de madera carcomida -->
+    <rect x="0" y="810" width="720" height="32" fill="#0a0808" />
+    <line x1="0" y1="810" x2="720" y2="810" stroke="#1d1516" stroke-width="3" />
+    <line x1="0" y1="841" x2="720" y2="841" stroke="#020304" stroke-width="4" />
+
+    <!-- Suelo en perspectiva dramática -->
+    <g id="sueloPerspectiva">
+      <!-- Base de piso oscuro -->
+      <polygon points="0,840 720,840 720,1280 0,1280" fill="#080a0d" />
+
+      <!-- Tablas del suelo con líneas de fuga diagonales -->
+      <polygon points="-80,1280 40,1280 180,840 140,840" fill="url(#floorPlank)" stroke="#020305" stroke-width="3" />
+      <polygon points="40,1280 170,1280 250,840 200,840" fill="#0d1117" stroke="#020305" stroke-width="3" />
+      <polygon points="170,1280 320,1280 330,840 280,840" fill="url(#floorPlank)" stroke="#020305" stroke-width="3" />
+      <polygon points="320,1280 480,1280 410,840 360,840" fill="#0b0e13" stroke="#020305" stroke-width="3" />
+      <polygon points="480,1280 640,1280 500,840 440,840" fill="url(#floorPlank)" stroke="#020305" stroke-width="3" />
+      <polygon points="640,1280 800,1280 590,840 530,840" fill="#090d12" stroke="#020305" stroke-width="3" />
+      <polygon points="800,1280 950,1280 680,840 620,840" fill="url(#floorPlank)" stroke="#020305" stroke-width="3" />
+
+      <!-- Juntas horizontales y clavos de las maderas -->
+      <path d="M-50,1050 L780,1050 M-20,940 L740,940 M-10,1190 L790,1190" stroke="#030406" stroke-width="2.5" opacity="0.8" />
+      
+      <!-- Charco de sangre oscura coagulada en las rendijas del piso -->
+      <!-- Acento rojo sutil y tétrico -->
+      <path d="M240,980 Q290,965 350,985 T430,1010 Q450,1040 390,1050 T280,1040 Q220,1020 240,980 Z" fill="#2d0307" opacity="0.85" />
+      <path d="M260,985 Q300,975 350,990 T410,1012 Q400,1030 360,1035 T280,1025 Z" fill="#54070e" opacity="0.7" />
+      <ellipse cx="325" cy="1000" rx="35" ry="8" fill="#7a0c17" opacity="0.4" filter="url(#fineBlur)" />
+      <!-- Pequeño rastro de sangre hacia el personaje -->
+      <path d="M370,1015 Q410,1030 435,1065 Q450,1090 470,1105" stroke="#3d050a" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.6" />
+      <circle cx="438" cy="1070" r="4" fill="#4d060d" />
+      <circle cx="474" cy="1110" r="3" fill="#4d060d" />
+    </g>
+
+    <!-- Haz volumétrico de luz de luna atravesando la habitación -->
+    <polygon points="45,260 210,260 620,1280 180,1280" fill="url(#moonlightBeam)" style="mix-blend-mode: screen;" />
+  </g>
+
+  <!-- ================= CAPA 2: PLANO MEDIO (RELOJ ANTIGUO Y ENTIDAD DE TERROR) ================= -->
+  
+  <!-- EL GRAN RELOJ DE PARED ANTIGUO (Marcando exactamente las 3:00) -->
+  <g id="relojDeParedAntiguo" transform="translate(430, 110)">
+    <!-- Sombra proyectada del reloj sobre la pared -->
+    <rect x="-8" y="15" width="225" height="740" rx="10" fill="#000000" opacity="0.85" filter="url(#shadowBlur)" />
+
+    <!-- Corona / Remate superior tallado barroco -->
+    <path d="M 10,70 Q 55,-10 105,10 Q 155,-10 200,70 Z" fill="url(#woodTone)" stroke="#090505" stroke-width="3" />
+    <path d="M 75,25 Q 105,0 135,25 Q 105,40 75,25 Z" fill="#442a22" stroke="#000" stroke-width="1.5" />
+    <!-- Finial superior central de bronce ennegrecido -->
+    <path d="M 100,5 C 95,-15 115,-15 110,5 L 108,12 L 102,12 Z" fill="#695328" stroke="#000" stroke-width="1" />
+    <circle cx="105" cy="-18" r="6" fill="#8f7236" />
+
+    <!-- Caja Principal del Reloj -->
+    <rect x="15" y="65" width="180" height="660" rx="4" fill="url(#woodTone)" stroke="#050303" stroke-width="4" />
+    <!-- Molduras laterales talladas -->
+    <rect x="22" y="75" width="10" height="640" fill="#150e0f" />
+    <rect x="178" y="75" width="10" height="640" fill="#2d1c1d" />
+
+    <!-- Sección Superior: Cabina de la Esfera -->
+    <rect x="25" y="75" width="160" height="175" rx="5" fill="#0b0808" stroke="#2b1a1c" stroke-width="3" />
+    
+    <!-- Bisel de bronce oscuro y relieve de esfera -->
+    <circle cx="105" cy="162" r="74" fill="#140f09" stroke="#523e1b" stroke-width="4" />
+    <circle cx="105" cy="162" r="70" fill="#2b2010" stroke="#0a0703" stroke-width="2" />
+    <!-- Esfera del reloj con aspecto sucio, agrietado y envejecido -->
+    <circle cx="105" cy="162" r="67" fill="url(#clockFaceGrad)" />
+
+    <!-- Aureola espectral rojiza macabra sobre el reloj -->
+    <circle cx="105" cy="162" r="67" fill="url(#clockAura)" />
+
+    <!-- Números Romanos Claramente Visibles y Reconocibles -->
+    <g id="numerosReloj" font-family="'Times New Roman', serif" font-weight="bold" font-size="14" fill="#14110b" text-anchor="middle" dominant-baseline="central">
+      <!-- XII (12) -->
+      <text x="105" y="108">XII</text>
+      <!-- I (1) -->
+      <text x="133" y="115">I</text>
+      <!-- II (2) -->
+      <text x="151" y="134">II</text>
+      <!-- III (3) - CLAVE HORARIA -->
+      <text x="158" y="162" font-size="16" fill="#40060b">III</text>
+      <!-- IV (4) -->
+      <text x="151" y="190">IV</text>
+      <!-- V (5) -->
+      <text x="133" y="209">V</text>
+      <!-- VI (6) -->
+      <text x="105" y="217">VI</text>
+      <!-- VII (7) -->
+      <text x="77" y="209">VII</text>
+      <!-- VIII (8) -->
+      <text x="59" y="190">VIII</text>
+      <!-- IX (9) -->
+      <text x="52" y="162">IX</text>
+      <!-- X (10) -->
+      <text x="59" y="134">X</text>
+      <!-- XI (11) -->
+      <text x="77" y="115">XI</text>
+    </g>
+
+    <!-- Marcas de minutos en el dial -->
+    <circle cx="105" cy="162" r="63" stroke="#2b2316" stroke-width="1.2" stroke-dasharray="1.5,5.1" fill="none" />
+
+    <!-- Grieta y mancha siniestra en el cristal del reloj -->
+    <path d="M105,162 L130,140 L145,142 L160,128" stroke="#1c1610" stroke-width="1.5" fill="none" opacity="0.8" />
+    <path d="M105,162 L95,185 L80,195" stroke="#1c1610" stroke-width="1" fill="none" opacity="0.7" />
+    <!-- Sangre rezumando del eje central hacia el 3 -->
+    <path d="M105,164 Q125,164 150,165" stroke="#660a13" stroke-width="2.5" fill="none" opacity="0.75" />
+    <circle cx="105" cy="162" r="6" fill="#140e06" />
+
+    <!-- AGUJAS DEL RELOJ: MARCANDO EXACTAMENTE LAS 3:00 -->
+    <!-- Aguja de los Minutos (Apuntando verticalmente al XII / 12 en punto) -->
+    <g id="agujaMinutero">
+      <!-- Sombra de la aguja -->
+      <line x1="107" y1="165" x2="107" y2="105" stroke="#000000" stroke-width="4" stroke-linecap="round" opacity="0.6" />
+      <!-- Diseño filigrana victoriano gótico de la aguja -->
+      <path d="M 103,162 L 104,128 C 101,126 100,122 105,114 C 110,122 109,126 106,128 L 107,162 Z" fill="#090a0c" />
+      <line x1="105" y1="120" x2="105" y2="102" stroke="#08080a" stroke-width="2.5" stroke-linecap="round" />
+      <circle cx="105" cy="122" r="3.5" fill="#38080c" />
+    </g>
+
+    <!-- Aguja de las Horas (Apuntando horizontalmente recta al III / 3 en punto) -->
+    <g id="agujaHoraria">
+      <!-- Sombra de la aguja horaria -->
+      <line x1="106" y1="164" x2="148" y2="164" stroke="#000" stroke-width="4.5" stroke-linecap="round" opacity="0.6" />
+      <!-- Cuerpo ornate de la aguja apuntando al 3 -->
+      <path d="M 105,160 L 128,161 C 130,158 133,157 138,162 C 133,167 130,166 128,163 L 105,164 Z" fill="#0c0708" />
+      <line x1="138" y1="162" x2="149" y2="162" stroke="#0a0506" stroke-width="3" stroke-linecap="round" />
+      <circle cx="134" cy="162" r="2.5" fill="#4d0910" />
+    </g>
+
+    <!-- Eje / Centro de bronce -->
+    <circle cx="105" cy="162" r="4" fill="#8f773c" stroke="#120c02" stroke-width="1.5" />
+    <circle cx="105" cy="162" r="1.5" fill="#000" />
+
+    <!-- Sección Media e Inferior: Péndulo y Puerta de Cristal -->
+    <rect x="30" y="260" width="150" height="420" rx="3" fill="#050404" stroke="#211516" stroke-width="3" />
+    
+    <!-- Fondo oscuro del hueco del péndulo -->
+    <rect x="36" y="266" width="138" height="408" fill="#080507" />
+
+    <!-- Varilla del péndulo oscilante -->
+    <line x1="105" y1="266" x2="105" y2="520" stroke="#362915" stroke-width="4" />
+    <line x1="104" y1="266" x2="104" y2="520" stroke="#785e2b" stroke-width="1.5" />
+
+    <!-- Lenteja/Disco del péndulo de bronce oxidado -->
+    <g id="penduloDisco">
+      <circle cx="105" cy="520" r="38" fill="url(#pendulumBrass)" stroke="#1a1205" stroke-width="3" />
+      <!-- Reflejo tenebroso distorsionado dentro del péndulo -->
+      <ellipse cx="105" cy="520" rx="32" ry="32" fill="#0d0903" opacity="0.6" />
+      <circle cx="105" cy="520" r="26" fill="none" stroke="#2e220c" stroke-width="2" />
+      <circle cx="105" cy="520" r="16" fill="none" stroke="#634e20" stroke-width="1.5" />
+      <!-- Destello espectral en el borde -->
+      <path d="M 82,505 A 34 34 0 0 1 124,495" stroke="#f0d38d" stroke-width="2" fill="none" opacity="0.4" />
+    </g>
+
+    <!-- Vidrio protector con reflejos dramáticos oblicuos -->
+    <polygon points="36,266 110,266 50,674 36,674" fill="#a8c7e0" opacity="0.06" />
+    <polygon points="85,266 150,266 110,674 65,674" fill="#a8c7e0" opacity="0.04" />
+
+    <!-- Mancha roja de salpicadura en la base del reloj -->
+    <path d="M120,640 Q130,670 145,685 T138,710 Q120,705 110,695 Z" fill="#3b050a" opacity="0.8" />
+
+    <!-- Base tallada inferior con remates -->
+    <polygon points="15,725 195,725 180,755 30,755" fill="url(#woodTone)" stroke="#090506" stroke-width="2" />
+    <path d="M 30,755 Q 105,785 180,755 L 170,775 Q 105,800 40,775 Z" fill="#140d0e" stroke="#000" stroke-width="2" />
+  </g>
+
+  <!-- ENTIDAD DE TERROR CINEMATOGRÁFICA (Personaje antropomórfico y realista: Aparición Cadavérica) -->
+  <!-- Ubicada emergiendo de las sombras entre la ventana y el reloj, iluminada por el haz frío y el reloj -->
+  <g id="entidadHorror">
+    <!-- Sombra propia pesada en el suelo debajo del vestido -->
+    <ellipse cx="295" cy="1160" rx="145" ry="35" fill="#000000" opacity="0.9" filter="url(#shadowBlur)" />
+
+    <!-- CUERPO Y VESTIDO DE LA ENTIDAD -->
+    <!-- Bata de dormir victoriana andrajosa, sucia y manchada -->
+    <g id="vestidoEntidad">
+      <!-- Masa principal del vestido en penumbra -->
+      <path d="M 270,580 C 235,640 215,740 200,890 C 185,1020 160,1110 175,1160 C 210,1175 390,1185 430,1150 C 420,1070 400,980 375,850 C 355,730 330,640 310,580 Z" fill="#182329" />
+      
+      <!-- Pliegues iluminados por la luz fría lateral de la ventana -->
+      <path d="M 270,580 C 250,650 230,760 215,900 C 200,1030 185,1120 180,1160 C 210,1165 250,1140 255,1080 C 265,970 270,860 280,720 Z" fill="#293945" />
+      <path d="M 230,740 C 235,840 235,970 230,1090 C 245,1125 270,1130 280,1070 C 290,980 295,840 295,730 Z" fill="#3b4f5e" opacity="0.6" />
+      <path d="M 215,890 C 220,970 210,1060 190,1150 C 215,1155 240,1145 245,1100 C 250,1020 255,930 255,870 Z" fill="#5c758a" opacity="0.5" />
+      
+      <!-- Zona de sombra profunda del vestido hacia el reloj -->
+      <path d="M 310,580 C 330,680 355,790 375,910 C 395,1030 420,1110 425,1150 C 385,1165 345,1155 330,1110 C 340,990 335,850 320,710 Z" fill="#0d1418" />
+      <path d="M 345,780 C 365,880 380,990 395,1120 C 375,1135 350,1130 340,1080 C 335,970 325,870 320,770 Z" fill="#06090c" />
+
+      <!-- Harapos y jirones deshilachados en el ruedo inferior -->
+      <path d="M 175,1160 L 185,1145 L 195,1168 L 210,1142 L 230,1165 L 245,1138 L 270,1172 L 295,1140 L 330,1165 L 360,1138 L 390,1162 L 415,1140 L 430,1150" stroke="#0a0f13" stroke-width="3" fill="none" />
+      
+      <!-- Manchas viejas de sangre seca / suciedad en el pecho y bajo vientre -->
+      <path d="M 265,650 Q 285,710 270,780 T 290,890 Q 305,920 315,850 T 300,720 Q 290,670 280,640 Z" fill="#1c070a" opacity="0.8" />
+      <path d="M 272,710 Q 282,750 278,790 T 285,850" stroke="#3b060d" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.7" />
+    </g>
+
+    <!-- BRAZO IZQUIERDO Y MANO ANATÓMICA DETALLADA (Extendida hacia abajo con dedos rígidos y huesudos) -->
+    <g id="brazoIzquierdo">
+      <!-- Manga desgarrada -->
+      <path d="M 245,550 C 230,590 205,640 190,690 C 205,700 220,690 230,660 C 240,620 255,580 260,560 Z" fill="#1b252c" />
+      <!-- Antebrazo cadavérico iluminado -->
+      <path d="M 198,685 C 190,730 180,780 172,830 C 178,840 188,835 195,815 C 205,770 215,720 220,680 Z" fill="#758f9c" />
+      <path d="M 198,685 C 190,730 180,780 172,830 C 170,832 172,836 176,836 C 182,820 195,765 204,710 Z" fill="#a4bdc9" />
+
+      <!-- Muñeca y Mano Izquierda Realista -->
+      <!-- Palma y dorso -->
+      <path d="M 172,830 C 168,845 165,860 162,878 C 168,885 178,880 185,865 C 188,850 192,835 194,820 Z" fill="#758f9c" />
+      
+      <!-- Dedos individuales alargados y huesudos (5 Dedos bien estructurados) -->
+      <!-- Pulgar -->
+      <path d="M 174,845 C 178,855 182,865 185,875 C 187,877 190,875 189,871 C 185,862 181,852 178,842 Z" fill="#8eaab8" />
+      <!-- Índice con articulaciones marcadas -->
+      <path d="M 166,870 C 163,890 159,910 152,930 C 151,933 153,936 156,934 C 162,912 168,892 172,872 Z" fill="#9db8c7" />
+      <!-- Uña sucia/negra del índice -->
+      <path d="M 152,927 L 151,934 L 155,932 Z" fill="#1b080b" />
+      
+      <!-- Corazón (el más largo) -->
+      <path d="M 169,873 C 168,895 166,920 160,945 C 159,948 162,950 165,947 C 172,922 175,896 176,872 Z" fill="#8eaab8" />
+      <path d="M 160,941 L 159,949 L 164,946 Z" fill="#1b080b" />
+
+      <!-- Anular -->
+      <path d="M 175,870 C 176,890 176,912 174,935 C 174,938 177,939 179,936 C 182,913 182,891 180,868 Z" fill="#758f9c" />
+      <path d="M 174,931 L 174,938 L 178,935 Z" fill="#1b080b" />
+
+      <!-- Meñique (torcido y crispado) -->
+      <path d="M 181,862 C 186,880 190,898 193,918 C 194,921 197,920 196,916 C 193,897 189,880 184,860 Z" fill="#5f7885" />
+      <path d="M 193,914 L 194,921 L 197,917 Z" fill="#1b080b" />
+    </g>
+
+    <!-- BRAZO DERECHO Y MANO (Alzada en escorzo sutil, señalando hacia el reloj) -->
+    <g id="brazoDerecho">
+      <!-- Hombro y bíceps en sombra -->
+      <path d="M 315,545 C 335,580 350,620 365,660 C 355,670 340,665 330,640 C 320,605 310,575 305,550 Z" fill="#0d1418" />
+      <!-- Antebrazo hacia adelante -->
+      <path d="M 358,655 C 380,670 405,685 430,695 C 430,705 418,710 400,705 C 375,695 355,680 342,668 Z" fill="#30414d" />
+      
+      <!-- Mano derecha crispada huesuda -->
+      <path d="M 425,692 C 440,695 455,695 470,690 C 472,698 465,705 450,708 C 435,708 425,702 420,696 Z" fill="#506675" />
+      <!-- Dedos en garra hacia el espectador/reloj -->
+      <path d="M 465,688 Q 480,682 495,685 Q 488,692 472,695 Z" fill="#758f9c" />
+      <path d="M 468,693 Q 485,692 502,696 Q 492,702 475,702 Z" fill="#607785" />
+      <path d="M 460,698 Q 478,705 492,715 Q 482,718 466,710 Z" fill="#425561" />
+      <!-- Garras/Uñas ensangrentadas -->
+      <circle cx="498" cy="686" r="2" fill="#5e0911" />
+      <circle cx="504" cy="697" r="2" fill="#5e0911" />
+      <circle cx="493" cy="716" r="2" fill="#5e0911" />
+    </g>
+
+    <!-- CUELLO Y CABEZA ANATÓMICAMENTE DETALLADA Y ESPELUZNANTE -->
+    <g id="cabezaEntidad" transform="translate(10, -5)">
+      <!-- Cuello demacrado con tendones y tráquea visibles -->
+      <path d="M 268,485 L 262,560 C 275,570 295,570 310,560 L 305,485 Z" fill="#526a78" />
+      <!-- Músculos esternocleidomastoideos en tensión cadavérica -->
+      <path d="M 270,495 C 270,520 274,545 282,562" stroke="#2c3c45" stroke-width="3" fill="none" />
+      <path d="M 300,495 C 298,520 292,545 286,562" stroke="#718c99" stroke-width="2.5" fill="none" />
+      <ellipse cx="284" cy="528" rx="4" ry="7" fill="#3b4d57" /> <!-- Sombra fosa yugular -->
+
+      <!-- Base del cráneo y mandíbula angulosa ladeada siniestramente -->
+      <!-- Cabeza girada levemente hacia el observador -->
+      <path d="M 240,430 C 235,360 250,300 285,295 C 325,290 345,350 345,420 C 345,465 325,505 285,510 C 255,508 242,475 240,430 Z" fill="#5f7785" />
+      <!-- Lado derecho en sombra profunda de penumbra -->
+      <path d="M 285,295 C 325,290 345,350 345,420 C 345,465 325,505 285,510 C 295,470 300,420 295,360 C 292,330 290,310 285,295 Z" fill="#131d24" />
+      <!-- Pómulo izquierdo iluminado por el haz lunar -->
+      <path d="M 242,410 C 248,425 260,435 272,430 C 265,415 255,405 248,405 Z" fill="#9db7c4" />
+      <!-- Mandíbula afilada y cadavérica -->
+      <path d="M 252,455 L 275,495 L 295,485 L 315,450" stroke="#1d2930" stroke-width="3" fill="none" />
+
+      <!-- RASGOS FACIALES REALISTAS Y PERTURBADORES -->
+      <!-- Cuencas oculares hundidas y ennegrecidas -->
+      <!-- Ojo Izquierdo (Hacia la luz) -->
+      <path d="M 248,390 C 252,375 268,375 272,390 C 270,402 252,404 248,390 Z" fill="#090e12" />
+      <!-- Globo ocular marchito / esclerótica turbia amarillenta -->
+      <ellipse cx="260" cy="389" rx="8" ry="6" fill="#a49c87" />
+      <ellipse cx="260" cy="389" rx="5" ry="5" fill="#4d5961" />
+      <!-- Iris lechoso con micro pupila espeluznante -->
+      <circle cx="260" cy="389" r="3.5" fill="#d2e4ed" />
+      <circle cx="260" cy="389" r="1.2" fill="#000000" />
+      <!-- Punto de brillo demencial y lagrimal sangriento -->
+      <circle cx="258.5" cy="387.5" r="0.8" fill="#ffffff" />
+      <!-- Hilo de sangre brotando del lagrimal hacia la mejilla -->
+      <path d="M 255,394 Q 254,420 258,445" stroke="#5e0911" stroke-width="1.8" fill="none" opacity="0.85" />
+      <path d="M 258,445 L 259,455" stroke="#3b050a" stroke-width="1.2" fill="none" opacity="0.7" />
+
+      <!-- Ojo Derecho (En penumbra mórbida) -->
+      <path d="M 292,390 C 295,378 312,380 316,394 C 312,405 296,404 292,390 Z" fill="#05080a" />
+      <ellipse cx="304" cy="392" rx="7" ry="5" fill="#36393b" />
+      <circle cx="304" cy="392" r="3" fill="#111618" />
+      <!-- Destello carmesí demoníaco en la pupila derecha en sombra -->
+      <circle cx="304" cy="392" r="2.2" fill="url(#redAccentGaze)" filter="url(#horrorGlow)" />
+      <circle cx="304" cy="392" r="0.7" fill="#ffb8c2" />
+
+      <!-- Nariz realista fina, huesuda y con cartílago visible -->
+      <path d="M 280,380 L 275,422 C 273,428 276,432 280,432 C 283,432 286,428 284,422 Z" fill="#698291" />
+      <!-- Tabique nasal y sombra lateral -->
+      <path d="M 278,380 L 274,422 L 271,424" stroke="#1d2a33" stroke-width="2.5" fill="none" />
+      <!-- Fosas nasales oscuras y dilatadas -->
+      <ellipse cx="275" cy="428" rx="2.2" ry="1.5" fill="#0c1216" />
+      <ellipse cx="282" cy="428" rx="2.5" ry="1.6" fill="#080c0f" />
+
+      <!-- Boca realista, entreabierta en rictus de agonía silenciosa -->
+      <!-- Labios resecos, agrietados y cianóticos -->
+      <path d="M 264,458 C 273,453 288,454 298,460 C 288,467 273,466 264,458 Z" fill="#2d3c45" />
+      <!-- Cavidad bucal negra y profunda -->
+      <path d="M 267,460 C 274,458 287,458 294,462 C 291,472 272,471 267,460 Z" fill="#050608" />
+      <!-- Dientes humanos irregulares, manchados y cadavéricos -->
+      <path d="M 272,460 L 273,464 L 276,464 L 276,460 M 278,460 L 279,464 L 282,464 L 282,460 M 284,460 L 285,465 L 288,465 L 288,461" stroke="#a39a81" stroke-width="1.4" fill="#6e6653" />
+      <!-- Labio inferior caído -->
+      <path d="M 269,466 C 277,472 285,472 292,467 C 288,474 274,474 269,466 Z" fill="#1b252a" />
+      <!-- Rastro oscuro coagulado cayendo de la comisura de los labios -->
+      <path d="M 293,464 Q 298,475 295,492 T 298,510" stroke="#4a040b" stroke-width="2.2" fill="none" opacity="0.85" />
+
+      <!-- Pelo largo, negro azabache, lacio, mojado y enmarañado cayendo en mechones realistas -->
+      <g id="cabelloEntidad">
+        <!-- Masa posterior del pelo -->
+        <path d="M 245,340 C 220,380 210,480 205,580 C 200,660 195,730 210,810 C 215,730 220,640 225,560 C 230,470 235,390 245,340 Z" fill="#040608" />
+        <path d="M 330,340 C 355,400 370,490 380,590 C 385,670 375,760 365,840 C 360,760 355,670 345,580 C 340,490 335,410 330,340 Z" fill="#020304" />
+        
+        <!-- Mechones frontales cayendo sobre el rostro desfigurado -->
+        <path d="M 275,295 Q 260,335 250,380 T 242,460" stroke="#080c10" stroke-width="4.5" fill="none" />
+        <path d="M 275,295 Q 268,340 262,390 T 257,480" stroke="#10171e" stroke-width="3" fill="none" />
+        
+        <!-- Mechón que cruza entre los ojos -->
+        <path d="M 285,295 Q 282,345 278,390 T 273,465" stroke="#06090d" stroke-width="3.5" fill="none" />
+        <path d="M 290,295 Q 295,340 300,380 T 308,460" stroke="#090e13" stroke-width="3.5" fill="none" />
+        
+        <!-- Mechones laterales con reflejo frío lunar -->
+        <path d="M 255,310 C 240,360 232,420 230,480 C 228,540 222,600 220,670" stroke="#374854" stroke-width="2" fill="none" opacity="0.6" />
+        <path d="M 250,330 C 238,380 230,440 228,500" stroke="#526b7a" stroke-width="1.2" fill="none" opacity="0.5" />
+        <path d="M 320,310 C 335,360 348,420 352,490 C 356,560 362,630 365,700" stroke="#0a0f14" stroke-width="3" fill="none" />
+        <!-- Pelo desordenado en la coronilla -->
+        <path d="M 265,305 Q 255,275 275,285 Q 295,270 310,290" stroke="#0d131a" stroke-width="3" fill="none" />
+      </g>
+    </g>
+  </g>
+
+  <!-- ================= CAPA 3: PRIMER PLANO, NIEBLA Y ELEMENTOS FOREGROUND ================= -->
+  
+  <!-- Marco de la puerta en ruinas / Umbral en primer plano (Sensación voyerista / cinematográfica) -->
+  <g id="primerPlanoUmbral">
+    <!-- Jamba izquierda carcomida en penumbra total -->
+    <path d="M 0,0 L 75,0 L 50,1280 L 0,1280 Z" fill="#010203" />
+    <path d="M 75,0 L 85,0 L 60,1280 L 50,1280 Z" fill="#0a0d12" />
+    <!-- Clavo oxidado sobresaliendo en el marco -->
+    <line x1="72" y1="410" x2="95" y2="406" stroke="#1f1814" stroke-width="3" />
+    <circle cx="96" cy="405" r="2.5" fill="#3b2b1d" />
+
+    <!-- Dintel superior tenebroso -->
+    <polygon points="0,0 720,0 720,55 0,85" fill="#010203" />
+    <line x1="0" y1="85" x2="720" y2="55" stroke="#0a0e14" stroke-width="3" />
+
+    <!-- Cortinaje andrajoso en el lateral derecho superior -->
+    <path d="M 660,0 C 640,110 610,240 630,360 C 645,460 680,520 720,560 L 720,0 Z" fill="#040608" />
+    <path d="M 675,0 C 660,100 635,220 650,330 C 665,420 690,480 720,510" stroke="#0f161e" stroke-width="3" fill="none" opacity="0.6" />
+
+    <!-- Telarañas tenues en las esquinas -->
+    <g opacity="0.3">
+      <path d="M 75,85 L 145,95 M 75,130 L 130,150 M 75,175 L 115,200 M 110,87 Q 120,130 145,95 M 95,90 Q 105,150 130,150" stroke="#60798c" stroke-width="0.8" fill="none" />
+      <path d="M 640,55 L 580,95 M 655,90 L 600,140 M 610,65 Q 600,110 580,95" stroke="#60798c" stroke-width="0.8" fill="none" />
+    </g>
+  </g>
+
+  <!-- Niebla espesa baja y vapor espectral sobre el suelo (Volumétrico) -->
+  <g id="nieblaSuelo" filter="url(#softFog)" opacity="0.55">
+    <!-- Nubes de niebla frías rastreras -->
+    <path d="M -50,1220 Q 90,1120 260,1170 T 540,1140 Q 670,1100 780,1200 L 780,1320 L -50,1320 Z" fill="#2d4052" />
+    <path d="M 20,1280 Q 180,1180 380,1220 T 740,1190 L 740,1340 L 20,1340 Z" fill="#4d677d" opacity="0.5" />
+    <path d="M 120,1150 Q 280,1080 430,1120 T 680,1100 Q 720,1140 760,1220 L 100,1220 Z" fill="#182530" opacity="0.7" />
+  </g>
+
+  <!-- Polvo flotante / motas de suspensión iluminadas por la luz de la luna -->
+  <g id="motasPolvo" opacity="0.65">
+    <circle cx="160" cy="380" r="1.8" fill="#d9ecf7" filter="url(#fineBlur)" />
+    <circle cx="190" cy="450" r="1.2" fill="#c4dfed" />
+    <circle cx="130" cy="520" r="2.2" fill="#e3f3fc" filter="url(#fineBlur)" />
+    <circle cx="240" cy="340" r="1.5" fill="#d9ecf7" />
+    <circle cx="210" cy="610" r="1" fill="#c4dfed" />
+    <circle cx="280" cy="490" r="1.7" fill="#e3f3fc" />
+    <circle cx="340" cy="410" r="1.3" fill="#d9ecf7" filter="url(#fineBlur)" />
+    <circle cx="220" cy="270" r="2" fill="#ffffff" filter="url(#fineBlur)" />
+    <circle cx="175" cy="720" r="1.5" fill="#a8cde3" />
+    <circle cx="290" cy="670" r="1.2" fill="#a8cde3" />
+    <circle cx="390" cy="580" r="1.6" fill="#d9ecf7" />
+    <circle cx="480" cy="440" r="1.4" fill="#ffb0b8" opacity="0.5" /> <!-- Mota rojiza cerca del reloj -->
+    <circle cx="460" cy="290" r="1.8" fill="#ffccd1" opacity="0.4" />
+  </g>
+
+  <!-- Viñeta cinematográfica envolvente para forzar el foco oscuro -->
+  <rect x="0" y="0" width="720" height="1280" fill="url(#vignetteGrad)" pointer-events="none" />
+</svg>
