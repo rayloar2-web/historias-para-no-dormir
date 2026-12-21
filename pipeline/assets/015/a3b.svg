@@ -1,0 +1,49 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="focoLuz" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="niebla">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <filter id="sombraSuave">
+      <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#000"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo: Pared con azulejos -->
+  <rect width="720" height="1280" fill="#1a1f24"/>
+  <pattern id="azulejos" x="0" y="0" width="120" height="120" patternUnits="userSpaceOnUse">
+    <rect width="118" height="118" fill="#2c343a" stroke="#161a1e" stroke-width="2"/>
+  </pattern>
+  <rect width="720" height="1280" fill="url(#azulejos)"/>
+
+  <!-- Capa 2: Puerta Rústica -->
+  <g id="puerta" transform="translate(100, 200)">
+    <rect width="520" height="800" rx="10" fill="#252a2d" stroke="#101214" stroke-width="5"/>
+    <path d="M50 100 h420 v600 h-420 z" fill="#1e2225"/>
+    <!-- Detalle de madera -->
+    <path d="M50 200 h420 M50 400 h420 M50 600 h420" stroke="#353b40" stroke-width="2"/>
+  </g>
+
+  <!-- Capa 1: Picaporte (Primer plano) -->
+  <g id="picaporte" transform="translate(450, 600)">
+    <ellipse cx="0" cy="0" rx="40" ry="60" fill="#4a5054" stroke="#000" stroke-width="3"/>
+    <circle cx="0" cy="-20" r="15" fill="#8b0000"/>
+    <path d="M-10 20 l20 0 l-5 40 l-10 0 z" fill="#333"/>
+  </g>
+
+  <!-- Sombra bajo la rendija -->
+  <rect id="sombraRendija" x="100" y="990" width="520" height="40" fill="#000" filter="url(#sombraSuave)"/>
+
+  <!-- Iluminación dramática y Niebla -->
+  <rect width="720" height="1280" fill="url(#focoLuz)"/>
+  <rect width="720" height="1280" fill="#78848c" fill-opacity="0.1" filter="url(#niebla)"/>
+  
+  <!-- Acento de terror: Ojos en la oscuridad (al fondo) -->
+  <g id="ojos">
+    <circle cx="360" cy="500" r="8" fill="#ff0000" opacity="0.6"/>
+    <circle cx="390" cy="500" r="8" fill="#ff0000" opacity="0.6"/>
+  </g>
+</svg>

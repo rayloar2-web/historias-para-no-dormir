@@ -1,0 +1,52 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="foco" cx="0.3" cy="0.3" r="0.7">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="niebla">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <filter id="sombra">
+      <feDropShadow dx="2" dy="2" stdDeviation="3" flood-color="#000"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo: Pared y Suelo -->
+  <rect width="720" height="1280" fill="#1a1c20"/>
+  <rect x="0" y="800" width="720" height="480" fill="#2c2f33"/>
+  <path d="M0 800 L720 800 L680 1280 L40 1280 Z" fill="#25272a"/>
+  
+  <!-- Azulejos en la pared -->
+  <g stroke="#3a3d42" stroke-width="2" fill="none">
+    <line x1="0" y1="0" x2="720" y2="0"/>
+    <line x1="0" y1="200" x2="720" y2="200"/>
+    <line x1="0" y1="400" x2="720" y2="400"/>
+    <line x1="0" y1="600" x2="720" y2="600"/>
+  </g>
+
+  <!-- Ventana: Patio y Silueta -->
+  <rect x="150" y="150" width="420" height="500" fill="#050a0f" stroke="#4a4a4a" stroke-width="15"/>
+  <rect x="150" y="150" width="420" height="500" fill="url(#foco)"/>
+  
+  <!-- Árboles lejanos -->
+  <path d="M160 650 Q180 300 200 150 M250 650 Q270 350 290 150" stroke="#10151a" stroke-width="40"/>
+  
+  <!-- Silueta borrosa -->
+  <ellipse cx="400" cy="400" rx="15" ry="30" fill="#30353a" filter="url(#niebla)"/>
+  <circle cx="400" cy="370" r="10" fill="#30353a" filter="url(#niebla)"/>
+
+  <!-- Primer plano: Mano en el cristal -->
+  <g id="mano" transform="translate(100, 700)" filter="url(#sombra)">
+    <path d="M50 100 Q60 20 80 0 L100 20 Q90 120 90 150 L50 150 Z" fill="#b0b5b8"/>
+    <path d="M90 100 Q100 10 120 -10 L140 10 Q130 110 130 150 L90 150 Z" fill="#a8adad"/>
+    <path d="M130 110 Q140 20 160 0 L180 20 Q170 120 170 150 L130 150 Z" fill="#b0b5b8"/>
+    <path d="M170 120 Q180 40 200 30 L220 50 Q210 140 210 160 L170 160 Z" fill="#a8adad"/>
+  </g>
+
+  <!-- Acento Rojo -->
+  <circle cx="600" cy="1000" r="30" fill="#8b0000" filter="url(#niebla)"/>
+  
+  <!-- Capa final de niebla -->
+  <rect width="720" height="1280" fill="#000" opacity="0.2"/>
+</svg>

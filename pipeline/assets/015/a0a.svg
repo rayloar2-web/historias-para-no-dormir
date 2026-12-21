@@ -1,0 +1,44 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="windowLight" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff4500" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#8b0000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="fog">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+  </defs>
+
+  <!-- Capa 1: Fondo y Cielo -->
+  <rect width="720" height="1280" fill="#050a0f"/>
+  <circle cx="150" cy="150" r="60" fill="url(#moonGlow)"/>
+  
+  <!-- Capa 2: Campo y Niebla -->
+  <path d="M0 1280 L0 800 C360 700 720 800 720 1280 Z" fill="#1a242a" filter="url(#fog)"/>
+  <path d="M0 1280 L720 1280 L720 900 C360 850 0 900 0 1280 Z" fill="#0f161a"/>
+
+  <!-- Capa 3: Casa de campo (Perspectiva y Detalles) -->
+  <g id="house" transform="translate(200, 600)">
+    <!-- Cuerpo casa -->
+    <rect x="0" y="100" width="300" height="200" fill="#2c3e50" stroke="#1a252f" stroke-width="2"/>
+    <!-- Techo -->
+    <path d="M-20 100 L150 0 L320 100 Z" fill="#1a1a1a"/>
+    <!-- Ventana encendida -->
+    <rect x="110" y="140" width="80" height="80" fill="#4a1a1a"/>
+    <rect x="120" y="150" width="60" height="60" fill="url(#windowLight)"/>
+    <!-- Marco ventana -->
+    <line x1="150" y1="150" x2="150" y2="210" stroke="#000" stroke-width="4"/>
+    <line x1="120" y1="180" x2="180" y2="180" stroke="#000" stroke-width="4"/>
+  </g>
+
+  <!-- Detalles de profundidad (Árboles secos) -->
+  <path d="M50 1280 L50 600 L60 590 L70 600 L60 650 L80 650 L90 640 L100 650 L80 1280 Z" fill="#0a0f12"/>
+  <path d="M650 1280 L650 700 L660 690 L670 700 L660 750 L680 750 L690 740 L700 750 L680 1280 Z" fill="#0a0f12"/>
+
+  <!-- Efecto de atmósfera final -->
+  <rect width="720" height="1280" fill="rgba(0, 20, 40, 0.2)"/>
+</svg>
