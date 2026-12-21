@@ -1,0 +1,28 @@
+{
+ "score": 7,
+ "ok": false,
+ "issues": [
+  {
+   "t": "00:00",
+   "type": "ritmo",
+   "severity": "media",
+   "detail": "El gancho inicial es demasiado lento y estático.",
+   "fix": "Añadir un ligero zoom in o movimiento de cámara para aumentar la tensión desde el segundo 0."
+  },
+  {
+   "t": "00:07",
+   "type": "escena_estatica",
+   "severity": "baja",
+   "detail": "La escena del cuadro es demasiado estática.",
+   "fix": "Aplicar un efecto de 'shake' sutil o parpadeo de luz para mantener el interés visual."
+  },
+  {
+   "t": "00:44",
+   "type": "ritmo",
+   "severity": "alta",
+   "detail": "El corte negro es demasiado largo y rompe la inmersión.",
+   "fix": "Reducir la duración del fundido a negro a 0.2 segundos o añadir un efecto de glitch rápido."
+  }
+ ],
+ "summary": "El video tiene una narrativa sólida y buena sincronización de subtítulos. Requiere ajustes en el ritmo visual y dinamismo de las escenas estáticas para maximizar la retención."
+}
