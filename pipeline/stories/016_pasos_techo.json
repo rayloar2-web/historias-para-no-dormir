@@ -1,0 +1,48 @@
+{
+ "title": "Si a las 3 de la mañana oís pasos en el techo del último piso, NO subas | Terror #shorts",
+ "hook": [
+  "NO",
+  "SUBAS"
+ ],
+ "style": "clean",
+ "pad": 0.35,
+ "lines": [
+  "Si vivís en el último piso y a las tres de la mañana escuchás pasos arriba, no subas.",
+  "Me mudé al último piso de un edificio viejo. Era tranquilo y silencioso.",
+  "La primera noche, a las tres, escuché pasos en el techo. Lentos, de un lado a otro.",
+  "Regla uno. No golpees el techo.",
+  "Al otro día el portero me dijo: arriba no hay nada. La azotea está clausurada hace años.",
+  "Esa noche los pasos se detuvieron justo sobre mi cama. Y arrastraron una silla.",
+  "Regla dos. No mires hacia arriba.",
+  "Alguien golpeó tres veces el techo, como pidiendo permiso.",
+  "Y tres golpes respondieron. Desde abajo de mi cama.",
+  "Mi departamento está sobre uno vacío, deshabitado hace años.",
+  "Nunca golpees el techo."
+ ],
+ "scenes": [
+  "img_016_a0a+img_016_a0b+img_016_a0c",
+  "img_016_a1a+img_016_a1b+img_016_a1c",
+  "img_016_a2a+img_016_a2b+img_016_a2c",
+  "img_016_a3a+img_016_a3b+img_016_a3c",
+  "img_016_a4a+img_016_a4b+img_016_a4c",
+  "img_016_a5a+img_016_a5b+img_016_a5c",
+  "img_016_a6a+img_016_a6b+img_016_a6c",
+  "img_016_a7a+img_016_a7b+img_016_a7c",
+  "img_016_a8a+img_016_a8b+img_016_a8c",
+  "img_016_a9a+img_016_a9b+img_016_a9c",
+  "img_016_a10a+img_016_a10b+img_016_a10c"
+ ],
+ "scare_line": 8,
+ "sfx": {
+  "rain": false,
+  "knock": 7,
+  "subbass": 8
+ },
+ "bed_gain": 0.18,
+ "voice_gain": 1.7,
+ "sub_cy": 915,
+ "engine": "vidiq",
+ "voice_dir": "pipeline/voice/016",
+ "voice_tempo": 1.12,
+ "audio": "soft"
+}
