@@ -258,7 +258,7 @@ def _img_scene(path, seed):
             im = im.point([int(255 * ((i / 255.0) ** g)) for i in range(256)] * 3)
             _IMG_CACHE[path] = im
         base = _IMG_CACHE[path]
-        e = in_out_cubic(min(1, lt / 4.5))
+        _x = min(1.0, lt / max(0.8, globals().get('SHOT_DUR', 4.5))); e = 0.5 * _x + 0.5 * in_out_cubic(_x)
         z = 1.0 + (z1 - 1.0) * e + 0.006 * math.sin(T * 1.1)
         w, h = base.size; cw, ch = w / z, h / z
         mx, my = (w - cw) / 2, (h - ch) / 2

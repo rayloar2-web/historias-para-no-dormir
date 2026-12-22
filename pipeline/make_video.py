@@ -301,15 +301,17 @@ def render_frame(f):
     for i in range(len(LINES)):
         if T >= starts[i] - 0.3: idx = i
     lt = max(0, T - (starts[idx] - 0.3))
-    scene = SCENES[idx]
+    scene = SCENES[idx]; kk = 0
+    import scenes_extra2 as _se2
+    _se2.SHOT_DUR = max(0.8, ((starts[idx + 1] - 0.3) if idx + 1 < len(starts) else TOTAL) - (starts[idx] - 0.3))
     if '+' in scene:   # corte intra-linea: 'a+b' cambia de escena a mitad de la linea
         parts = scene.split('+')
         end = (starts[idx + 1] - 0.3) if idx + 1 < len(starts) else TOTAL
         seg = (end - (starts[idx] - 0.3)) / len(parts)
         k = min(len(parts) - 1, int(lt / seg))
-        scene, lt = parts[k], lt - k * seg
+        scene, lt = parts[k], lt - k * seg; kk = k; _se2.SHOT_DUR = max(0.8, seg)
     # second "kitchen" line gets a different look: reuse scene but different time offset
-    img = draw_scene(scene, lt + 3 * (idx % 3 == 2), T)
+    img = draw_scene(scene, lt + (3 if (idx % 3 == 2 and not scene.startswith('img_')) else 0), T)
     img = post(img, T, lt, scene, idx)
     if STORY.get('style') == 'analog':
         from scenes_analog import analog
@@ -318,15 +320,15 @@ def render_frame(f):
         from scenes_flatglow import flatglow
         img = flatglow(img, T, lt, idx, SCARE)
     # cut transition: quick glitch + flash
-    if lt < 0.2 and idx > 0:
-        img = glitch(img, 14 * (1 - lt / 0.2))
-    if idx == SCARE and lt < 0.5:
+    if lt < 0.2 and (idx > 0 or kk > 0):
+        img = glitch(img, (14 if (idx == SCARE and kk == 0) else 5) * (1 - lt / 0.2))
+    if idx == SCARE and kk == 0 and lt < 0.5:
         k = max(0, 1 - lt / 0.5)
         img = Image.blend(img, Image.new("RGB", (W, H), (255, 255, 255)), 0.5 * k * (1 if int(lt * 24) % 2 == 0 else 0.4))
-    if idx == SCARE and 1.0 < lt < 1.15:
+    if idx == SCARE and kk == 0 and 1.0 < lt < 1.15:
         img = glitch(img, 10)
     # fades
-    fi = min(1, f / (FPS * 0.35), (TOTAL - T) / 0.4)
+    fi = 1 if STORY.get('hard_cut') else min(1, f / (FPS * 0.35), (TOTAL - T) / 0.4)
     if fi < 1: img = Image.blend(BLACK, img, max(0, fi))
     # hook title (first 2.2 s)
     if T < 2.4:

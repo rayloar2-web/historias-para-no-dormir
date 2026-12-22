@@ -44,5 +44,7 @@
  "engine": "vidiq",
  "voice_dir": "pipeline/voice/116",
  "voice_tempo": 1.3,
- "audio": "soft"
+ "audio": "soft",
+ "hard_cut": true,
+ "lead": 0.05
 }
