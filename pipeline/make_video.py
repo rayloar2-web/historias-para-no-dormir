@@ -219,22 +219,25 @@ def draw_sub(img, T):
     slide = 26 * (1 - out_back(age / 0.22)) if age >= 0 else 26
     words = [w.upper() for w, _, _ in cur]
     font = F_SUB if sum(len(w) for w in words) < 17 else F_SUB_S
-    layer = Image.new("RGBA", (W, 260), (0, 0, 0, 0))
+    layer = Image.new("RGBA", (W, 380), (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
     spw = d.textlength(" ", font=font)
-    widths = [d.textlength(w, font=font) for w in words]
-    total = sum(widths) + spw * (len(words) - 1)
-    if total > W - 60:  # wrap into 2 lines
-        rows = [words[:len(words) // 2 + 1], words[len(words) // 2 + 1:]] if len(words) > 1 else [words]
-    else:
-        rows = [words]
+    rows = [[]]; cur_w = 0
+    for w in words:   # corte de linea voraz (hasta 3 filas, nunca se sale del cuadro)
+        ww = d.textlength(w, font=font)
+        if rows[-1] and cur_w + spw + ww > W - 80:
+            rows.append([]); cur_w = 0
+        cur_w += (spw if rows[-1] else 0) + ww; rows[-1].append(w)
+    KW = set(k.upper() for k in STORY.get("keywords", []))
     act = max([i for i, (_, s, _) in enumerate(cur) if T >= s] or [0])
     idx = 0
+    y0 = 40 if len(rows) < 3 else 10
     for ri, row in enumerate(rows):
         rw = sum(d.textlength(w, font=font) for w in row) + spw * (len(row) - 1)
-        x = (W - rw) / 2; y = 40 + ri * 100
+        x = (W - rw) / 2; y = y0 + ri * 100
         for w in row:
-            col = (255, 224, 40, 255) if idx == act else (255, 255, 255, 255)
+            wc = "".join(ch for ch in w if ch.isalpha())
+            col = (255, 224, 40, 255) if idx == act else ((255, 70, 60, 255) if wc in KW else (255, 255, 255, 255))
             d.text((x + 5, y + 7), w, font=font, fill=(0, 0, 0, 170), stroke_width=9, stroke_fill=(0, 0, 0, 170))
             d.text((x, y), w, font=font, fill=col, stroke_width=9, stroke_fill=(10, 8, 12, 255))
             x += d.textlength(w, font=font) + spw; idx += 1
@@ -331,13 +334,13 @@ def render_frame(f):
     fi = 1 if STORY.get('hard_cut') else min(1, f / (FPS * 0.35), (TOTAL - T) / 0.4)
     if fi < 1: img = Image.blend(BLACK, img, max(0, fi))
     # hook title (first 2.2 s)
-    if T < 2.4:
+    if T < 1.9:
         d = ImageDraw.Draw(img, "RGBA")
-        a = int(255 * min(1, T / 0.2, (2.4 - T) / 0.35))
+        a = int(255 * min(1, (1.9 - T) / 0.3)) if T < 1.9 else 0
         for j, txt in enumerate(HOOK):
             tt0 = T - 0.10 * j                                   # palabras escalonadas
-            e = anticipate(tt0, 0.5, 0.10)                       # entra con overshoot
-            ex = in_back((tt0 - 1.95) / 0.4) if tt0 > 1.95 else 0 # sale con anticipacion
+            e = anticipate(tt0, 0.3, 0.10)                       # entra con overshoot
+            ex = in_back((tt0 - 1.55) / 0.35) if tt0 > 1.55 else 0 # sale con anticipacion
             fs = int(74 * (1.0 + 0.55 * (1 if j == len(HOOK) - 1 else 0.0)) * (0.55 + 0.45 * clamp(e, 0, 1.15)))
             fnt = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Black.otf", max(20, fs))
             tw = d.textlength(txt, font=fnt)

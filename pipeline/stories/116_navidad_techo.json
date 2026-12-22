@@ -23,12 +23,12 @@
   "img_116_a0a+img_116_a0b+img_116_a0c",
   "img_116_a1a+img_116_a1b+img_116_a1c",
   "img_116_a2a+img_116_a2b+img_116_a2c",
-  "img_116_a3a+img_116_a3b+img_116_a3c",
+  "img_116_a3a+img_116_a3b",
   "img_116_a4a+img_116_a4b+img_116_a4c",
-  "img_116_a5a+img_116_a5b+img_116_a5c",
+  "img_116_a5a+img_116_a5b",
   "img_116_a6a+img_116_a6b+img_116_a6c",
-  "img_116_a7a+img_116_a7b+img_116_a7c",
-  "img_116_a8a+img_116_a8b+img_116_a8c",
+  "img_116_a7a+img_116_a7b",
+  "img_116_a8a+img_116_a8b",
   "img_116_a9a+img_116_a9b+img_116_a9c",
   "img_116_a10a+img_116_a10b+img_116_a10c"
  ],
@@ -46,5 +46,18 @@
  "voice_tempo": 1.2,
  "audio": "soft",
  "hard_cut": true,
- "lead": 0.05
+ "lead": 0.05,
+ "keywords": [
+  "NOCHEBUENA",
+  "TRES",
+  "PASOS",
+  "SOLAS",
+  "ARRIBA",
+  "GOLPEA",
+  "ABAJO",
+  "PIES",
+  "SALGAS",
+  "MIRAR",
+  "CAMA"
+ ]
 }
