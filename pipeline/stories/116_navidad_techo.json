@@ -5,7 +5,7 @@
   "SALGAS"
  ],
  "style": "clean",
- "pad": 0.35,
+ "pad": 0.5,
  "lines": [
   "Si en Nochebuena, a las tres, escuchás pasos en el techo, no salgas a mirar.",
   "Me lo repetía mi abuela. Cada Nochebuena dejaba un plato de galletitas abajo de mi cama.",
@@ -43,7 +43,7 @@
  "sub_cy": 915,
  "engine": "vidiq",
  "voice_dir": "pipeline/voice/116",
- "voice_tempo": 1.3,
+ "voice_tempo": 1.2,
  "audio": "soft",
  "hard_cut": true,
  "lead": 0.05
