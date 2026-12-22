@@ -1,28 +1,14 @@
 {
- "score": 6,
+ "score": 8,
  "ok": false,
  "issues": [
   {
-   "t": "00:00",
-   "type": "texto_ilegible",
+   "t": "00:22",
+   "type": "corte_muerto",
    "severity": "media",
-   "detail": "El texto \"SI EN\" queda cortado en la parte inferior y con poco contraste frente al fondo.",
-   "fix": "Reubicar el texto en la zona segura superior y asegurar legibilidad completa."
-  },
-  {
-   "t": "00:06",
-   "type": "sync",
-   "severity": "baja",
-   "detail": "Desfase leve entre la locución \"me lo repetía mi abuela\" y los cortes visuales rápidos.",
-   "fix": "Ajustar la duración del fotograma para alinear exactamente con el audio."
-  },
-  {
-   "t": "00:26",
-   "type": "ritmo",
-   "severity": "alta",
-   "detail": "Secuencia de planos muy acelerada entre 00:26 y 00:35, lo que satura visualmente y dificulta procesar la regla dos.",
-   "fix": "Dar más aire y duración a los planos de las reglas de terror para generar tensión real."
+   "detail": "Pequeño salto visual brusco al encenderse el arbolito.",
+   "fix": "Añadir transición suave o fundido para evitar el corte abrupto."
   }
  ],
- "summary": "Shorts de terror vertical con buen concepto narrativo y visuales temáticos atractivos. Sin embargo, sufre de problemas de legibilidad en los subtítulos iniciales y un ritmo demasiado frenético en la sección central que reduce la tensión."
+ "summary": "El video cuenta con una excelente atmósfera de terror, buen ritmo y subtítulos sincronizados. Solo se detecta un pequeño corte visual mejorable a mitad del clip."
 }
