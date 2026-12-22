@@ -313,6 +313,7 @@ def render_frame(f):
         seg = (end - (starts[idx] - 0.3)) / len(parts)
         k = min(len(parts) - 1, int(lt / seg))
         scene, lt = parts[k], lt - k * seg; kk = k; _se2.SHOT_DUR = max(0.8, seg)
+    if idx == 0 and kk == 0: _se2.SHOT_DUR = 1.6   # empuje rapido al arranque (gancho dinamico)
     # second "kitchen" line gets a different look: reuse scene but different time offset
     img = draw_scene(scene, lt + (3 if (idx % 3 == 2 and not scene.startswith('img_')) else 0), T)
     img = post(img, T, lt, scene, idx)
@@ -341,7 +342,7 @@ def render_frame(f):
             tt0 = T - 0.10 * j                                   # palabras escalonadas
             e = anticipate(tt0, 0.3, 0.10)                       # entra con overshoot
             ex = in_back((tt0 - 1.55) / 0.35) if tt0 > 1.55 else 0 # sale con anticipacion
-            fs = int(74 * (1.0 + 0.55 * (1 if j == len(HOOK) - 1 else 0.0)) * (0.55 + 0.45 * clamp(e, 0, 1.15)))
+            fs = int(86 * (1.0 + 0.55 * (1 if j == len(HOOK) - 1 else 0.0)) * (0.55 + 0.45 * clamp(e, 0, 1.15)))
             fnt = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Black.otf", max(20, fs))
             tw = d.textlength(txt, font=fnt)
             yy_ = 200 + j * 100 + 40 * (1 - clamp(e, 0, 1.2)) - 50 * ex
