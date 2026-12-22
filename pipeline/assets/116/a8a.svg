@@ -1,0 +1,49 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="focoLuz" cx="0.3" cy="0.3" r="0.7">
+      <stop offset="0%" stop-color="#fff5e0" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#1a2a3a" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="niebla">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <filter id="sombraProfunda">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+  </defs>
+
+  <!-- Capa 1: Fondo (Pared y Azulejos) -->
+  <rect width="720" height="1280" fill="#0f172a"/>
+  <rect x="0" y="640" width="720" height="640" fill="#1e293b"/>
+  <!-- Azulejos -->
+  <g stroke="#334155" stroke-width="2" fill="none">
+    <path d="M0 0h720M0 100h720M0 200h720M0 300h720"/>
+  </g>
+
+  <!-- Capa 2: Cama y Muebles -->
+  <g id="cama">
+    <rect x="100" y="700" width="520" height="150" fill="#334155" rx="10"/>
+    <rect x="120" y="650" width="480" height="60" fill="#475569" rx="5"/>
+    <!-- Detalle Navideño -->
+    <circle cx="150" cy="680" r="15" fill="#991b1b"/>
+    <circle cx="570" cy="680" r="15" fill="#991b1b"/>
+  </g>
+
+  <!-- Capa 3: Sombra que se asoma -->
+  <g id="criatura" filter="url(#sombraProfunda)">
+    <path d="M250 850 Q360 820 470 850 L450 950 Q360 920 270 950 Z" fill="#020617"/>
+    <!-- Cabeza y manos -->
+    <circle cx="360" cy="830" r="40" fill="#1e293b"/>
+    <ellipse cx="340" cy="820" rx="8" ry="12" fill="#ef4444"/>
+    <ellipse cx="380" cy="820" rx="8" ry="12" fill="#ef4444"/>
+    <rect x="330" y="860" width="15" height="40" rx="5" fill="#1e293b"/>
+    <rect x="375" y="860" width="15" height="40" rx="5" fill="#1e293b"/>
+  </g>
+
+  <!-- Iluminación Dramática -->
+  <rect width="720" height="1280" fill="url(#focoLuz)"/>
+  <rect width="720" height="1280" fill="#0f172a" fill-opacity="0.2" filter="url(#niebla)"/>
+
+  <!-- Foco Claro (Luz puntual) -->
+  <circle cx="200" cy="200" r="120" fill="white" fill-opacity="0.05" filter="url(#niebla)"/>
+</svg>

@@ -1,0 +1,60 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="foco" cx="0.3" cy="0.3" r="0.8">
+      <stop offset="0%" stop-color="#fff5e0" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="niebla" x="0" y="0">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <linearGradient id="paredGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a202c"/>
+      <stop offset="100%" stop-color="#2d3748"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Capa 1: Fondo (Paredes y Techo) -->
+  <rect width="720" height="1280" fill="#0f172a"/>
+  <rect x="0" y="0" width="720" height="1280" fill="url(#paredGrad)"/>
+  
+  <!-- Detalles del techo -->
+  <path d="M200 50 L250 50 L225 80 Z" fill="#7f1d1d" filter="url(#niebla)"/>
+  <path d="M300 40 L350 40 L325 70 Z" fill="#7f1d1d" filter="url(#niebla)"/>
+  <path d="M400 60 L450 60 L425 90 Z" fill="#7f1d1d" filter="url(#niebla)"/>
+  <path d="M250 80 Q 350 100 450 80" stroke="#4a5568" stroke-width="3" fill="none"/>
+
+  <!-- Azulejos -->
+  <g stroke="#334155" stroke-width="1" fill="none">
+    <rect x="0" y="800" width="120" height="120"/>
+    <rect x="120" y="800" width="120" height="120"/>
+    <rect x="240" y="800" width="120" height="120"/>
+  </g>
+
+  <!-- Capa 2: Personaje (Niña con vestido rojo) -->
+  <g id="personaje" transform="translate(150, 400)">
+    <!-- Cuerpo -->
+    <path d="M50 200 L150 200 L120 400 L80 400 Z" fill="#991b1b"/>
+    <!-- Cabeza -->
+    <circle cx="100" cy="150" r="50" fill="#cbd5e1"/>
+    <!-- Pelo -->
+    <path d="M60 140 Q100 100 140 140 Q150 200 100 220 Q50 200 60 140" fill="#0f172a"/>
+    <!-- Ojos -->
+    <circle cx="85" cy="145" r="5" fill="black"/>
+    <circle cx="115" cy="145" r="5" fill="black"/>
+    <!-- Mano -->
+    <path d="M130 250 L160 280 M130 255 L155 290" stroke="#cbd5e1" stroke-width="4"/>
+  </g>
+
+  <!-- Capa 3: Mueble y Profundidad -->
+  <rect x="450" y="500" width="200" height="400" fill="#1e293b" stroke="#000"/>
+  <rect x="460" y="520" width="180" height="50" fill="#334155"/>
+  
+  <!-- Iluminación Dramática -->
+  <rect width="720" height="1280" fill="url(#foco)"/>
+  
+  <!-- Niebla Atmosférica -->
+  <rect width="720" height="1280" fill="#e2e8f0" opacity="0.1" filter="url(#niebla)"/>
+  
+  <!-- Acento Rojo Navideño (Adorno en el suelo) -->
+  <circle cx="300" cy="950" r="20" fill="#ef4444"/>
+</svg>

@@ -1,0 +1,52 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="focoLuz" cx="0.3" cy="0.3" r="0.7">
+      <stop offset="0%" stop-color="#fff" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="niebla">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <linearGradient id="paredGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a2a3a"/>
+      <stop offset="100%" stop-color="#050a10"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Fondo: Pared y Azulejos -->
+  <rect width="720" height="1280" fill="url(#paredGrad)"/>
+  <g id="fondo" opacity="0.6">
+    <rect x="0" y="800" width="720" height="480" fill="#2c3e50"/>
+    <path d="M0 800h720v480H0z" fill="url(#rejilla)"/>
+  </g>
+
+  <!-- Capa Media: Arbol de Navidad y Esferas -->
+  <g id="arbol">
+    <path d="M360 1000 L200 1280 H520 Z" fill="#0a1a0a"/>
+    <circle cx="280" cy="900" r="25" fill="#800" stroke="#ff0" stroke-width="2">
+      <title>Esfera roja con reflejo</title>
+    </circle>
+    <!-- Silueta en el reflejo -->
+    <path d="M275 895 l5 10 l5 -10" fill="#000"/>
+  </g>
+
+  <!-- Capa Frontal: Personaje (El espectro) -->
+  <g id="personaje" filter="url(#niebla)">
+    <!-- Cuerpo alto -->
+    <path d="M450 200 v400 c0 50 100 50 100 0 v-400" fill="#111"/>
+    <!-- Cabeza -->
+    <ellipse cx="500" cy="180" rx="40" ry="50" fill="#222"/>
+    <!-- Ojos -->
+    <ellipse cx="485" cy="170" rx="5" ry="8" fill="#500"/>
+    <ellipse cx="515" cy="170" rx="5" ry="8" fill="#500"/>
+    <!-- Manos -->
+    <path d="M430 400 l-30 50" stroke="#222" stroke-width="15" stroke-linecap="round"/>
+    <path d="M570 400 l30 50" stroke="#222" stroke-width="15" stroke-linecap="round"/>
+  </g>
+
+  <!-- Iluminacion Dramatica -->
+  <rect width="720" height="1280" fill="url(#focoLuz)"/>
+  
+  <!-- Detalle de piso -->
+  <path d="M0 1200 Q360 1150 720 1200" stroke="#34495e" stroke-width="2" fill="none"/>
+</svg>

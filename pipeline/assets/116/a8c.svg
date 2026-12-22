@@ -1,0 +1,64 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="lightSource" cx="0.3" cy="0.4" r="0.6">
+      <stop offset="0%" stop-color="#ff4444" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#0a0a1a" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="fog">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <linearGradient id="wallGradient" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a1a2e"/>
+      <stop offset="100%" stop-color="#0f0f1a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Capa 1: Fondo -->
+  <rect width="720" height="1280" fill="url(#wallGradient)"/>
+  <rect x="0" y="800" width="720" height="480" fill="#2d2d3a"/>
+  <path d="M0 800 L720 800 L720 1280 L0 1280 Z" fill="#151520" opacity="0.5"/>
+  
+  <!-- Azulejos/Detalles pared -->
+  <g stroke="#252535" stroke-width="2" fill="none">
+    <line x1="0" y1="0" x2="720" y2="200"/>
+    <line x1="0" y1="400" x2="720" y2="600"/>
+  </g>
+
+  <!-- Capa 2: Objetos (Árbol y Muebles) -->
+  <g id="christmasTree">
+    <path d="M600 400 L680 1200 L520 1200 Z" fill="#051505"/>
+    <circle cx="620" cy="500" r="8" fill="#ff0000"/>
+    <circle cx="580" cy="700" r="8" fill="#ff0000"/>
+  </g>
+
+  <!-- Capa 3: Personaje -->
+  <g id="womanInBed">
+    <!-- Cama -->
+    <rect x="50" y="900" width="620" height="300" rx="20" fill="#2a2a40"/>
+    <path d="M80 950 Q360 850 640 950 L640 1100 Q360 1000 80 1100 Z" fill="#404060"/>
+    
+    <!-- Cara aterrada -->
+    <g id="face" transform="translate(360, 850)">
+      <ellipse cx="0" cy="0" rx="80" ry="100" fill="#d1b2a5"/>
+      <!-- Ojos -->
+      <ellipse cx="-30" cy="-10" rx="15" ry="8" fill="white"/>
+      <circle cx="-30" cy="-10" r="5" fill="black"/>
+      <ellipse cx="30" cy="-10" rx="15" ry="8" fill="white"/>
+      <circle cx="30" cy="-10" r="5" fill="black"/>
+      <!-- Boca -->
+      <path d="M-20 40 Q0 60 20 40" stroke="black" stroke-width="3" fill="none"/>
+      <!-- Pelo -->
+      <path d="M-85 -30 Q-100 -120 0 -120 Q100 -120 85 -30" fill="#1a1a1a"/>
+    </g>
+    
+    <!-- Manos -->
+    <path d="M200 950 L250 900 L280 940 L230 990 Z" fill="#d1b2a5"/>
+  </g>
+
+  <!-- Iluminación y Efectos -->
+  <rect width="720" height="1280" fill="url(#lightSource)"/>
+  <rect width="720" height="1280" fill="white" filter="url(#fog)" opacity="0.1"/>
+  
+  <!-- Foco principal de luz roja -->
+  <circle cx="600" cy="600" r="200" fill="none" stroke="#ff0000" stroke-width="1" opacity="0.2"/>
+</svg>

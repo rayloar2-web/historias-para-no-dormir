@@ -1,0 +1,51 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="foco" cx="0.3" cy="0.7" r="0.5">
+      <stop offset="0%" stop-color="#fff5e6" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="niebla">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <linearGradient id="suelo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a1f25"/>
+      <stop offset="100%" stop-color="#050505"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Capa 1: Fondo (Pared y Azulejos) -->
+  <rect width="720" height="1280" fill="#0d1117"/>
+  <rect x="0" y="0" width="720" height="1280" fill="url(#suelo)"/>
+  <path d="M0 800 L720 800 L720 1280 L0 1280 Z" fill="#1a1a1a" stroke="#2c2c2c" stroke-width="2"/>
+  
+  <!-- Capa 2: Cama (Madera realista) -->
+  <g id="cama">
+    <rect x="50" y="500" width="620" height="40" rx="10" fill="#2d1e15"/>
+    <rect x="80" y="540" width="560" height="20" fill="#1e140e"/>
+    <path d="M50 540 L70 900 L650 900 L670 540 Z" fill="#120c09"/>
+  </g>
+
+  <!-- Capa 3: Plato de galletas y detalle -->
+  <g id="plato-galletas">
+    <ellipse cx="360" cy="850" rx="60" ry="20" fill="#333"/>
+    <circle cx="340" cy="845" r="15" fill="#8b4513"/>
+    <circle cx="380" cy="855" r="12" fill="#8b4513"/>
+    <circle cx="360" cy="830" r="14" fill="#a0522d"/>
+    <circle cx="350" cy="860" r="5" fill="#ff0000"/> <!-- Acento rojo -->
+  </g>
+
+  <!-- Oscuridad profunda bajo la cama -->
+  <rect x="80" y="560" width="560" height="300" fill="#000" opacity="0.8"/>
+
+  <!-- Iluminación dramática -->
+  <rect width="720" height="1280" fill="url(#foco)" style="mix-blend-mode: overlay;"/>
+  
+  <!-- Niebla atmosférica -->
+  <rect width="720" height="1280" fill="#e0e0ff" opacity="0.05" filter="url(#niebla)"/>
+
+  <!-- Elemento de terror: Mano bajo la cama -->
+  <g id="mano-espectral">
+    <path d="M420 750 C450 720, 500 750, 480 800 L490 850 L460 840 L440 780 Z" fill="#2a3a4a" stroke="#1a2a3a" stroke-width="2"/>
+    <circle cx="485" cy="850" r="5" fill="#4a5a6a"/>
+  </g>
+</svg>

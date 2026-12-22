@@ -1,0 +1,52 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="foco" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#fff" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="niebla">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <filter id="brillo">
+      <feGaussianBlur stdDeviation="2"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo: Pared y Azulejos -->
+  <rect width="720" height="1280" fill="#1a202c"/>
+  <rect x="0" y="800" width="720" height="480" fill="#2d3748"/>
+  <path d="M0 800h720v480H0z" fill="url(#foco)" opacity="0.3"/>
+
+  <!-- Guirnalda (Luces calidas) -->
+  <g id="guirnalda">
+    <circle cx="100" cy="900" r="8" fill="#f6ad55" filter="url(#brillo)"/>
+    <circle cx="300" cy="920" r="8" fill="#f6ad55" filter="url(#brillo)"/>
+    <circle cx="500" cy="900" r="8" fill="#f6ad55" filter="url(#brillo)"/>
+  </g>
+
+  <!-- Cama y Nieta -->
+  <g id="escena-cama">
+    <!-- Cama -->
+    <rect x="50" y="700" width="620" height="100" fill="#4a5568" rx="10"/>
+    <!-- Nieta -->
+    <path id="cuerpo" d="M200 650 Q300 600 400 650 L380 750 L220 750 Z" fill="#718096"/>
+    <circle id="cabeza" cx="300" cy="620" r="60" fill="#cbd5e0"/>
+    <!-- Pelo -->
+    <path d="M250 620 Q300 550 350 620 Q300 580 250 620" fill="#2d3748"/>
+    <!-- Ojos mirando abajo -->
+    <ellipse cx="280" cy="610" rx="8" ry="4" fill="#000"/>
+    <ellipse cx="320" cy="610" rx="8" ry="4" fill="#000"/>
+  </g>
+
+  <!-- Plato en el suelo -->
+  <g id="plato-suelo">
+    <ellipse cx="360" cy="1100" rx="60" ry="20" fill="#e2e8f0"/>
+    <path d="M320 1100 Q360 1120 400 1100" fill="#c53030"/> <!-- Acento rojo -->
+  </g>
+
+  <!-- Capa de niebla -->
+  <rect width="720" height="1280" fill="#a0aec0" opacity="0.15" filter="url(#niebla)"/>
+
+  <!-- Sombra proyectada -->
+  <ellipse cx="360" cy="1200" rx="200" ry="50" fill="#000" opacity="0.4"/>
+</svg>

@@ -1,0 +1,53 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="grad-foco" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#fff" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="niebla">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <filter id="sombra-suave">
+      <feDropShadow dx="0" dy="10" stdDeviation="15" flood-color="#000" flood-opacity="0.8"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo: Pared y Azulejos -->
+  <rect width="720" height="1280" fill="#1a202c"/>
+  <g id="pared-fondo">
+    <path d="M0 0h720v1280H0z" fill="#2d3748"/>
+    <pattern id="azulejos" x="0" y="0" width="120" height="120" patternUnits="userSpaceOnUse">
+      <rect width="118" height="118" fill="none" stroke="#1a202c" stroke-width="2"/>
+    </pattern>
+    <rect width="720" height="1280" fill="url(#azulejos)"/>
+  </g>
+
+  <!-- Capa 2: Árbol de Navidad apagado -->
+  <g id="arbol" transform="translate(150, 200)">
+    <path d="M150 800 L300 200 L450 800 Z" fill="#062006"/>
+    <circle cx="200" cy="600" r="10" fill="#742a2a"/>
+    <circle cx="350" cy="400" r="10" fill="#742a2a"/>
+    <circle cx="400" cy="700" r="10" fill="#742a2a"/>
+  </g>
+
+  <!-- Capa 1: Primer plano - Mano y Enchufe -->
+  <g id="primer-plano" filter="url(#sombra-suave)">
+    <!-- Enchufe en pared -->
+    <rect x="50" y="600" width="80" height="100" rx="10" fill="#4a5568"/>
+    <rect x="65" y="620" width="50" height="60" rx="5" fill="#2d3748"/>
+    
+    <!-- Mano humana realista -->
+    <g id="mano" transform="translate(300, 700) rotate(-10)">
+      <path d="M0 0 C 20 -50 80 -60 120 -20 S 150 100 80 150 L 20 120 Z" fill="#a0aec0"/>
+      <path d="M80 150 L 90 250 L 110 250 L 100 150" fill="#a0aec0"/> <!-- Dedo índice -->
+      <path d="M60 140 L 50 240 L 70 240 L 75 140" fill="#a0aec0"/> <!-- Dedo medio -->
+    </g>
+  </g>
+
+  <!-- Iluminación Dramática -->
+  <rect width="720" height="1280" fill="url(#grad-foco)" style="mix-blend-mode: overlay;"/>
+  <rect width="720" height="1280" fill="#000" opacity="0.4"/>
+  
+  <!-- Niebla -->
+  <rect width="720" height="1280" fill="#cbd5e0" filter="url(#niebla)" opacity="0.15"/>
+</svg>

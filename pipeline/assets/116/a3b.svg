@@ -1,0 +1,46 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="focoLuz" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#fff7e0" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#1a2a3a" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="niebla">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <filter id="sombraProfunda">
+      <feDropShadow dx="0" dy="10" stdDeviation="5" flood-color="#000" flood-opacity="0.8"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo: Pared con azulejos -->
+  <rect width="720" height="1280" fill="#121820"/>
+  <g id="pared" stroke="#252c36" stroke-width="2">
+    <rect x="0" y="0" width="720" height="1280" fill="#1a222d"/>
+    <path d="M0 100h720M0 300h720M0 500h720M0 700h720M0 900h720M0 1100h720" stroke="#2a3440"/>
+    <path d="M100 0v1280M300 0v1280M500 0v1280" stroke="#2a3440"/>
+  </g>
+
+  <!-- Capa Media: Mueble y Decoración Navideña -->
+  <g id="mueble" filter="url(#sombraProfunda)">
+    <rect x="400" y="600" width="300" height="400" fill="#0d1117" rx="10"/>
+    <circle cx="550" cy="700" r="40" fill="#8b0000"/>
+    <path d="M550 740v50m-20-30h40" stroke="#d4af37" stroke-width="5"/>
+  </g>
+
+  <!-- Capa Frente: Mano y Interruptor -->
+  <g id="mano" transform="translate(100, 400)">
+    <path d="M150 300c-20-50 10-100 50-120 40-20 80 10 90 60s-20 80-60 90" fill="#c5a085"/>
+    <path d="M240 240l40-20M250 260l50-10M260 280l40 10" stroke="#c5a085" stroke-width="15" stroke-linecap="round"/>
+    <circle cx="300" cy="230" r="15" fill="#e0e0e0" stroke="#333" stroke-width="2"/>
+  </g>
+
+  <!-- Iluminación y Efectos -->
+  <rect id="niebla_overlay" width="720" height="1280" fill="url(#focoLuz)" filter="url(#niebla)" pointer-events="none"/>
+  
+  <g id="luz_focal">
+    <circle cx="300" cy="630" r="150" fill="url(#focoLuz)"/>
+    <circle cx="300" cy="630" r="20" fill="#ffcc00" opacity="0.6">
+      <animate attributeName="opacity" values="0.4;0.7;0.4" dur="2s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+</svg>

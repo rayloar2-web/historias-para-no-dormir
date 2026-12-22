@@ -1,0 +1,46 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="focoRojo" cx="0.5" cy="0.8" r="0.5">
+      <stop offset="0%" stop-color="#800000" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="1"/>
+    </radialGradient>
+    <filter id="niebla">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <filter id="sombraProfunda">
+      <feDropShadow dx="0" dy="10" stdDeviation="15" flood-color="black" flood-opacity="0.9"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo: Pared y Suelo -->
+  <rect width="720" height="1280" fill="#050508"/>
+  <rect x="0" y="800" width="720" height="480" fill="#101215"/>
+  
+  <!-- Azulejos (Capa 1: Fondo) -->
+  <g id="pared-azulejos" opacity="0.3">
+    <path d="M0 0h720v800H0z" fill="url(#focoRojo)"/>
+    <line x1="0" y1="200" x2="720" y2="200" stroke="#222" stroke-width="2"/>
+    <line x1="180" y1="0" x2="180" y2="800" stroke="#222" stroke-width="2"/>
+  </g>
+
+  <!-- Capa 2: Objeto (Silla antigua) -->
+  <g id="silla-horror" transform="translate(100, 700)" filter="url(#sombraProfunda)">
+    <path d="M50 0 L150 0 L140 150 L60 150 Z" fill="#1a1a20"/>
+    <path d="M70 150 L70 300 M130 150 L130 300" stroke="#101015" stroke-width="15"/>
+  </g>
+
+  <!-- Capa 3: Personaje (Silueta realista de mano asomando) -->
+  <g id="mano-personaje" transform="translate(400, 900)">
+    <path d="M0 0 C20 -50 80 -50 100 0 L90 150 L10 150 Z" fill="#0a0a0c"/>
+    <!-- Dedos -->
+    <path d="M10 0 L10 -80 Q10 -100 30 -100 Q50 -100 50 -80 L50 0" fill="#0f0f12"/>
+    <path d="M60 0 L60 -70 Q60 -90 80 -90 Q100 -90 100 -70 L100 0" fill="#0f0f12"/>
+  </g>
+
+  <!-- Niebla y Atmosfera -->
+  <rect width="720" height="1280" fill="white" filter="url(#niebla)" opacity="0.05"/>
+  
+  <!-- Foco de luz rojo tenue al fondo -->
+  <circle cx="360" cy="1100" r="150" fill="#400000" filter="url(#niebla)" opacity="0.4"/>
+  <circle cx="360" cy="1100" r="50" fill="#ff0000" opacity="0.1"/>
+</svg>

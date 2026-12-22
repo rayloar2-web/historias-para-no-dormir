@@ -1,0 +1,51 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="focoLuz" cx="0.3" cy="0.3" r="0.7">
+      <stop offset="0%" stop-color="#fff8e1" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#1a237e" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="niebla" x="0" y="0" width="100%" height="100%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <filter id="sombras" x="0" y="0" width="100%" height="100%">
+      <feDropShadow dx="2" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.8"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo: Pared y Suelo -->
+  <rect x="0" y="0" width="720" height="1280" fill="#12141c"/>
+  <rect x="0" y="800" width="720" height="480" fill="#263238"/>
+  <path d="M0 800 L720 800 L720 1280 L0 1280 Z" fill="url(#gradSuelo)" opacity="0.3"/>
+  
+  <!-- Azulejos de fondo -->
+  <g stroke="#37474f" stroke-width="2" fill="none">
+    <path d="M0 0 v1280 M120 0 v1280 M240 0 v1280 M360 0 v1280 M480 0 v1280 M600 0 v1280"/>
+    <path d="M0 0 h720 M0 200 h720 M0 400 h720 M0 600 h720 M0 800 h720"/>
+  </g>
+
+  <!-- Medias Navideñas (Movimiento) -->
+  <g id="medias" filter="url(#sombras)">
+    <path d="M400 300 q-20 50 -10 100 l40 20 l20 -80 z" fill="#b71c1c"/>
+    <path d="M480 320 q-20 60 -5 120 l45 25 l25 -90 z" fill="#b71c1c"/>
+    <rect x="390" y="290" width="70" height="20" fill="#fff"/>
+    <rect x="470" y="310" width="70" height="20" fill="#fff"/>
+  </g>
+
+  <!-- Personaje (Silueta realista detallada) -->
+  <g id="personaje" transform="translate(100, 400)">
+    <circle cx="100" cy="100" r="60" fill="#cfd8dc"/> <!-- Cara -->
+    <ellipse cx="80" cy="90" rx="8" ry="12" fill="#000"/> <!-- Ojo -->
+    <ellipse cx="120" cy="90" rx="8" ry="12" fill="#000"/> <!-- Ojo -->
+    <path d="M85 130 q15 10 30 0" stroke="#000" stroke-width="3" fill="none"/> <!-- Boca -->
+    <rect x="40" y="180" width="120" height="300" fill="#37474f"/> <!-- Cuerpo -->
+    <path d="M40 250 l-50 50" stroke="#37474f" stroke-width="20" stroke-linecap="round"/> <!-- Brazo -->
+  </g>
+
+  <!-- Iluminación Dramática -->
+  <rect x="0" y="0" width="720" height="1280" fill="url(#focoLuz)"/>
+  <rect x="0" y="0" width="720" height="1280" fill="#000" opacity="0.2" filter="url(#niebla)"/>
+
+  <!-- Acentos Rojos -->
+  <circle cx="430" cy="310" r="15" fill="#ff5252" opacity="0.6"/>
+  <circle cx="510" cy="330" r="15" fill="#ff5252" opacity="0.6"/>
+</svg>

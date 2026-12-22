@@ -1,0 +1,50 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="foco" cx="0.3" cy="0.3" r="0.7">
+      <stop offset="0%" stop-color="#fff5e6" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#0a0a1a" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="niebla" x="0" y="0" width="100%" height="100%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <filter id="brilloBrasas">
+      <feGaussianBlur stdDeviation="2"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo: Pared y Suelo -->
+  <rect width="720" height="1280" fill="#0f121a"/>
+  <rect x="0" y="800" width="720" height="480" fill="#1a1d26"/>
+  <path d="M0 800 L200 600 L520 600 L720 800 Z" fill="#252a35"/>
+
+  <!-- Chimenea (Capa Profunda) -->
+  <rect x="200" y="400" width="320" height="200" fill="#151515" stroke="#333" stroke-width="4"/>
+  <rect x="230" y="430" width="260" height="140" fill="#050505"/>
+  <circle cx="360" cy="520" r="15" fill="#ff4500" filter="url(#brilloBrasas)"/>
+  <circle cx="330" cy="540" r="10" fill="#ff4500" filter="url(#brilloBrasas)"/>
+  
+  <!-- Medias Navideñas -->
+  <path d="M260 400 Q260 460 290 460 Q320 460 320 400" fill="#8b0000"/>
+  <path d="M400 400 Q400 460 430 460 Q460 460 460 400" fill="#8b0000"/>
+
+  <!-- Árbol de Navidad (Silueta oscura) -->
+  <path d="M600 700 L700 700 L650 300 Z" fill="#0a1a0a" opacity="0.8"/>
+  <circle cx="650" cy="350" r="5" fill="#ff0000" opacity="0.5"/>
+
+  <!-- Personaje (Capa Media) -->
+  <g id="personaje">
+    <ellipse cx="360" cy="700" rx="60" ry="80" fill="#2c3e50"/>
+    <circle cx="360" cy="620" r="40" fill="#dcdcdc"/>
+    <path d="M340 610 L350 615 M370 610 L380 615" stroke="#000" stroke-width="3"/>
+    <path d="M350 640 Q360 650 370 640" stroke="#000" stroke-width="2" fill="none"/>
+    <path d="M320 700 L300 800 M400 700 L420 800" stroke="#2c3e50" stroke-width="20" stroke-linecap="round"/>
+  </g>
+
+  <!-- Iluminación y Niebla (Capa Frontal) -->
+  <rect width="720" height="1280" fill="url(#foco)"/>
+  <rect width="720" height="1280" fill="#4a5568" opacity="0.15" filter="url(#niebla)"/>
+
+  <!-- Detalles de Suelo -->
+  <line x1="0" y1="1200" x2="720" y2="1200" stroke="#333" stroke-width="2"/>
+  <line x1="100" y1="800" x2="100" y2="1280" stroke="#333" stroke-width="2"/>
+</svg>

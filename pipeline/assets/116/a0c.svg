@@ -1,0 +1,50 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="moonlight" cx="0.2" cy="0.2" r="0.8">
+      <stop offset="0%" stop-color="#a0c0ff" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#101520" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lampGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#ffcc66" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#ff6600" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blurFog">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo: Cielo Nocturno -->
+  <rect width="720" height="1280" fill="#050a15"/>
+  <circle cx="150" cy="150" r="60" fill="#d0d8ff" filter="url(#blurFog)"/>
+  
+  <!-- Capa 1: Techo de tejas con nieve -->
+  <path d="M0 1280 L360 800 L720 1280 Z" fill="#1a2030"/>
+  <path d="M0 1280 L360 800 L720 1280 Z" fill="url(#moonlight)"/>
+  <g id="tiles">
+    <path d="M0 1280 L180 1000 L360 1280" stroke="#000" stroke-width="2" fill="#252c3e"/>
+    <path d="M360 1280 L540 1000 L720 1280" stroke="#000" stroke-width="2" fill="#252c3e"/>
+  </g>
+  
+  <!-- Nieve y Huellas -->
+  <path d="M0 1280 L360 800 L720 1280" fill="#e0e8ff" opacity="0.8"/>
+  <ellipse cx="300" cy="950" rx="15" ry="5" fill="#000" opacity="0.4"/>
+  <ellipse cx="340" cy="920" rx="15" ry="5" fill="#000" opacity="0.4"/>
+  <ellipse cx="380" cy="890" rx="15" ry="5" fill="#000" opacity="0.4"/>
+
+  <!-- Capa 2: Personaje (Silueta detallada) -->
+  <g id="figure" transform="translate(400, 700)">
+    <circle cx="50" cy="50" r="40" fill="#151a25"/> <!-- Cabeza -->
+    <path d="M10 50 L90 50 L80 150 L20 150 Z" fill="#101520"/> <!-- Cuerpo -->
+    <path d="M20 150 L10 250 M80 150 L90 250" stroke="#101520" stroke-width="20" stroke-linecap="round"/> <!-- Piernas -->
+    <circle cx="35" cy="40" r="5" fill="#ff0000"/> <!-- Ojo Rojo -->
+    <circle cx="65" cy="40" r="5" fill="#ff0000"/>
+  </g>
+
+  <!-- Capa 3: Elementos en primer plano y acentos navideños -->
+  <rect x="500" y="750" width="40" height="100" fill="#202535"/>
+  <circle cx="520" cy="760" r="15" fill="#ff0000" filter="url(#lampGlow)"/>
+  <path d="M520 775 L520 850" stroke="#ff0000" stroke-width="2"/>
+  
+  <!-- Niebla Atmosferica -->
+  <rect width="720" height="1280" fill="url(#moonlight)" filter="url(#blurFog)" opacity="0.5"/>
+</svg>

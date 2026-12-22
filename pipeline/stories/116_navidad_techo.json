@@ -1,0 +1,48 @@
+{
+ "title": "Si en Nochebuena oís pasos en el techo a las 3, NO salgas a mirar | Terror navideño #shorts",
+ "hook": [
+  "NO",
+  "SALGAS"
+ ],
+ "style": "clean",
+ "pad": 0.35,
+ "lines": [
+  "Si en Nochebuena, a las tres de la mañana, escuchás pasos en el techo, no salgas a mirar.",
+  "Me lo repetía mi abuela. Y cada Nochebuena dejaba un plato de galletitas. No en el arbolito: abajo de mi cama.",
+  "Este es el primer año sin ella. Del plato me olvidé. A las tres, escuché pasos.",
+  "Regla uno. No prendas las luces del arbolito.",
+  "Se prendieron solas. Y en el techo sonó una campanita. Una sola.",
+  "Los pasos se frenaron justo arriba de mi cama.",
+  "Regla dos. Si golpea, no contestes.",
+  "Golpeó tres veces. Yo no me moví.",
+  "Y tres golpes contestaron. Desde abajo de mi cama.",
+  "Ahí entendí a mi abuela. Para salir a mirar, primero tenés que bajar los pies de la cama.",
+  "¿Vos los bajarías? Dale me gusta y comentame sí o no. Y si esta noche oís pasos, no salgas."
+ ],
+ "scenes": [
+  "img_116_a0a+img_116_a0b+img_116_a0c",
+  "img_116_a1a+img_116_a1b+img_116_a1c",
+  "img_116_a2a+img_116_a2b+img_116_a2c",
+  "img_116_a3a+img_116_a3b+img_116_a3c",
+  "img_116_a4a+img_116_a4b+img_116_a4c",
+  "img_116_a5a+img_116_a5b+img_116_a5c",
+  "img_116_a6a+img_116_a6b+img_116_a6c",
+  "img_116_a7a+img_116_a7b+img_116_a7c",
+  "img_116_a8a+img_116_a8b+img_116_a8c",
+  "img_116_a9a+img_116_a9b+img_116_a9c",
+  "img_116_a10a+img_116_a10b+img_116_a10c"
+ ],
+ "scare_line": 8,
+ "sfx": {
+  "rain": false,
+  "knock": 7,
+  "subbass": 8
+ },
+ "bed_gain": 0.18,
+ "voice_gain": 1.7,
+ "sub_cy": 915,
+ "engine": "vidiq",
+ "voice_dir": "pipeline/voice/116",
+ "voice_tempo": 1.2,
+ "audio": "soft"
+}

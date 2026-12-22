@@ -1,0 +1,51 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="focoLuz" cx="0.3" cy="0.3" r="0.7">
+      <stop offset="0%" stop-color="#fff5e6" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#0a0a1a" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="niebla">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <linearGradient id="paredGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a1a2e"/>
+      <stop offset="100%" stop-color="#0f0f1a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Fondo: Pared y Azulejos -->
+  <rect width="720" height="1280" fill="url(#paredGrad)"/>
+  <g id="azulejos" stroke="#2d2d44" stroke-width="2" fill="none">
+    <path d="M0 200h720M0 400h720M0 600h720M0 800h720M0 1000h720M144 0v1280M288 0v1280M432 0v1280M576 0v1280"/>
+  </g>
+
+  <!-- Capa 1: Fondo (Retrato) -->
+  <g id="cuadro" transform="translate(450, 150)">
+    <rect width="180" height="220" fill="#333" stroke="#8b0000" stroke-width="5"/>
+    <ellipse cx="90" cy="80" rx="40" ry="50" fill="#d4b483"/>
+    <path d="M70 70h10M100 70h10M75 100q15 10 30 0" stroke="#000" fill="none" stroke-width="2"/>
+  </g>
+
+  <!-- Capa 2: Mesa de luz -->
+  <g id="mesa" transform="translate(100, 700)">
+    <rect width="520" height="300" fill="#16213e" rx="10"/>
+    <rect x="20" y="20" width="480" height="260" fill="#0f3460" rx="5"/>
+    <!-- Reloj digital -->
+    <rect x="160" y="100" width="200" height="80" fill="#000" rx="5" stroke="#ff0000" stroke-width="3"/>
+    <text x="180" y="160" font-family="Arial" font-size="60" fill="#ff0000" font-weight="bold">03:00</text>
+  </g>
+
+  <!-- Capa 3: Personaje (Manos) -->
+  <g id="manos" transform="translate(200, 950)">
+    <path d="M0 0c20-50 80-60 120-20l20 80c-40 20-80 0-100-40z" fill="#a0a0a0"/>
+    <path d="M120 -20l30-10 10 40-30 10z" fill="#a0a0a0"/>
+    <path d="M130 -30l30-10 10 40-30 10z" fill="#a0a0a0"/>
+  </g>
+
+  <!-- Iluminacion y Efectos -->
+  <rect width="720" height="1280" fill="url(#focoLuz)"/>
+  <rect width="720" height="1280" fill="#000" fill-opacity="0.2" filter="url(#niebla)"/>
+  
+  <!-- Acentos Rojos -->
+  <circle cx="600" cy="50" r="20" fill="#ff0000" filter="url(#niebla)"/>
+</svg>

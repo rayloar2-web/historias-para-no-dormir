@@ -1,0 +1,49 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="foco" cx="0.3" cy="0.3" r="0.7">
+      <stop offset="0%" stop-color="#fff5e6" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#0a0a1a" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="niebla">
+      <feGaussianBlur stdDeviation="2"/>
+    </filter>
+    <linearGradient id="pared" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a1c2c"/>
+      <stop offset="100%" stop-color="#050508"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Fondo: Pared y Azulejos -->
+  <rect width="720" height="1280" fill="url(#pared)"/>
+  <path d="M0 800 L720 800 L720 1280 L0 1280 Z" fill="#12141a"/>
+  
+  <!-- Mesa de luz (Capa 3 - Profundidad) -->
+  <rect x="450" y="700" width="200" height="150" fill="#0d0f14" stroke="#252830" stroke-width="2"/>
+  
+  <!-- Retrato enmarcado -->
+  <rect x="470" y="720" width="60" height="80" fill="#2a2e38"/>
+  <circle cx="500" cy="745" r="20" fill="#d1d1d1"/> <!-- Abuela -->
+  <path d="M485 770 Q500 760 515 770" stroke="#000" fill="none"/>
+  
+  <!-- Cama y Mujer (Capa 2) -->
+  <path d="M50 900 Q360 850 670 900 L670 1280 L50 1280 Z" fill="#1e2430"/>
+  
+  <!-- Mujer joven -->
+  <g id="mujer">
+    <ellipse cx="250" cy="850" rx="60" ry="80" fill="#cbb5a7"/> <!-- Cara -->
+    <path d="M210 820 L230 820 M270 820 L290 820" stroke="#000" stroke-width="3"/> <!-- Ojos -->
+    <path d="M250 850 L240 870 L260 870 Z" fill="#000"/> <!-- Nariz -->
+    <path d="M230 890 Q250 900 270 890" stroke="#a00" stroke-width="2"/> <!-- Boca -->
+    <path d="M190 780 Q250 750 310 780 L300 860 L200 860 Z" fill="#202020"/> <!-- Pelo -->
+  </g>
+
+  <!-- Detalle Navidad (Acentos rojos) -->
+  <circle cx="500" cy="720" r="10" fill="#800"/>
+  <path d="M470 720 L530 720" stroke="#800" stroke-width="2"/>
+
+  <!-- Iluminación y Niebla (Capa 1) -->
+  <rect width="720" height="1280" fill="url(#foco)" filter="url(#niebla)"/>
+  
+  <!-- Sombra proyectada -->
+  <ellipse cx="250" cy="950" rx="100" ry="20" fill="#000" opacity="0.4"/>
+</svg>

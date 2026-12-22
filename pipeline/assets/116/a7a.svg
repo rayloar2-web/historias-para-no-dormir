@@ -1,0 +1,55 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="grad-light" cx="0.5" cy="0.3" r="0.5">
+      <stop offset="0%" stop-color="#ff0000" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur-dust">
+      <feGaussianBlur stdDeviation="1.5"/>
+    </filter>
+    <filter id="wall-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" result="noise"/>
+      <feDiffuseLighting in="noise" lighting-color="#4a4a4a" surfaceScale="2">
+        <feDistantLight azimuth="45" elevation="55"/>
+      </feDiffuseLighting>
+    </filter>
+  </defs>
+
+  <!-- Background Layer: Wall and Floor -->
+  <rect x="0" y="0" width="720" height="1280" fill="#1a1f26"/>
+  <rect x="0" y="0" width="720" height="1280" filter="url(#wall-texture)" opacity="0.3"/>
+  <rect x="0" y="900" width="720" height="380" fill="#0d1117"/>
+
+  <!-- Mid Layer: Wooden Ceiling -->
+  <rect x="0" y="0" width="720" height="300" fill="#2c2420"/>
+  <path d="M0 0h720v300H0z" fill="url(#wood-grain)" opacity="0.4"/>
+  
+  <!-- Impact Spots (The 3 Knocks) -->
+  <circle cx="200" cy="150" r="25" fill="#5c1a1a" filter="url(#blur-dust)"/>
+  <circle cx="360" cy="150" r="25" fill="#5c1a1a" filter="url(#blur-dust)"/>
+  <circle cx="520" cy="150" r="25" fill="#5c1a1a" filter="url(#blur-dust)"/>
+
+  <!-- Dust Particles -->
+  <g filter="url(#blur-dust)">
+    <circle cx="200" cy="200" r="2" fill="#ffffff" opacity="0.5"/>
+    <circle cx="365" cy="220" r="3" fill="#ffffff" opacity="0.4"/>
+    <circle cx="510" cy="190" r="2" fill="#ffffff" opacity="0.6"/>
+  </g>
+
+  <!-- Foreground: The Fist -->
+  <g transform="translate(300, 50)">
+    <path d="M40 100c-20 20-20 60 0 80l40 20c20 0 40-20 40-40V100c0-20-20-40-40-40-20 0-40 20-40 40z" fill="#3a3a3a"/>
+    <!-- Fingers -->
+    <rect x="50" y="60" width="15" height="40" rx="5" fill="#3a3a3a"/>
+    <rect x="70" y="50" width="15" height="50" rx="5" fill="#3a3a3a"/>
+    <rect x="90" y="50" width="15" height="50" rx="5" fill="#3a3a3a"/>
+    <rect x="110" y="60" width="15" height="40" rx="5" fill="#3a3a3a"/>
+  </g>
+
+  <!-- Dramatic Red Light Source -->
+  <circle cx="360" cy="150" r="400" fill="url(#grad-light)" style="mix-blend-mode: screen;"/>
+
+  <!-- Christmas Accents -->
+  <rect x="50" y="1100" width="100" height="150" fill="#800000" rx="10"/>
+  <circle cx="100" cy="1150" r="20" fill="#ff4d4d"/>
+</svg>

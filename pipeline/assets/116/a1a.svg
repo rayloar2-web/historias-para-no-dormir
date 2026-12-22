@@ -1,0 +1,52 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="candleLight" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#FFD700" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#8B4513" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="fog" x="0" y="0" width="100%" height="100%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a1c24"/>
+      <stop offset="100%" stop-color="#2c3e50"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Fondo: Paredes y Azulejos -->
+  <rect width="720" height="1280" fill="url(#wallGrad)"/>
+  <g id="background-layer" fill="#262a33">
+    <rect x="0" y="800" width="720" height="480"/>
+    <path d="M0 800 L720 800 L720 1280 L0 1280 Z" stroke="#101010" stroke-width="2"/>
+    <line x1="0" y1="900" x2="720" y2="900" stroke="#34495e" stroke-width="2"/>
+  </g>
+
+  <!-- Capa Media: Cama y Muebles -->
+  <g id="mid-layer">
+    <rect id="bed" x="300" y="500" width="400" height="200" rx="10" fill="#3e4a59" stroke="#1a1c24" stroke-width="5"/>
+    <ellipse cx="500" cy="500" rx="150" ry="80" fill="#2c3e50"/>
+  </g>
+
+  <!-- Capa Frontal: Abuela y Detalles -->
+  <g id="foreground-layer">
+    <!-- Abuela -->
+    <g id="grandmother">
+      <circle id="head" cx="200" cy="700" r="50" fill="#a0a0a0"/>
+      <path id="shawl" d="M150 720 L250 720 L200 900 Z" fill="#8b0000"/>
+      <rect id="hand" x="250" y="950" width="40" height="20" rx="5" fill="#c0c0c0"/>
+    </g>
+    
+    <!-- Plato de galletas -->
+    <g id="plate">
+      <ellipse cx="300" cy="1000" rx="40" ry="15" fill="#f0f0f0"/>
+      <circle cx="290" cy="1000" r="8" fill="#5d4037"/>
+      <circle cx="310" cy="995" r="8" fill="#5d4037"/>
+    </g>
+  </g>
+
+  <!-- Iluminación Dramática -->
+  <circle cx="220" cy="980" r="200" fill="url(#candleLight)" filter="url(#fog)"/>
+  
+  <!-- Sombra proyectada -->
+  <ellipse cx="200" cy="1150" rx="100" ry="30" fill="black" fill-opacity="0.4"/>
+</svg>
