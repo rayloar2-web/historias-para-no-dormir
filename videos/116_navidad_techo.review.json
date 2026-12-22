@@ -1,0 +1,14 @@
+{
+ "score": 9,
+ "ok": true,
+ "issues": [
+  {
+   "t": "00:13",
+   "type": "ritmo",
+   "severity": "baja",
+   "detail": "La transición de la escena del plato a la del reloj es un poco abrupta.",
+   "fix": "Añadir un ligero efecto de desenfoque o fundido cruzado para suavizar la transición."
+  }
+ ],
+ "summary": "El video tiene un excelente ritmo, subtítulos bien sincronizados y una estética visual coherente con el género de terror. El gancho es efectivo y mantiene la tensión hasta el final."
+}

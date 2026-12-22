@@ -1,5 +1,5 @@
 # Registro de videos
-**Próximo episodio: 016** (015 subido 2026-12-21; slot siguiente: 2026-12-23T00:00Z; voz local CosyVoice3 gratis (VOICESTUDIO.md), NO vidIQ; probar flujo híbrido Colab LTX en 1-2 escenas clave del 016)
+**Próximo episodio: 017 (116 navideño listo, sin subir; ideas Opus 24-29/12 en learnings)** (015 subido 2026-12-21; slot siguiente: 2026-12-23T00:00Z; voz local CosyVoice3 gratis (VOICESTUDIO.md), NO vidIQ; probar flujo híbrido Colab LTX en 1-2 escenas clave del 016)
 
 | # | Título | Gancho | YouTube | Estado |
 |---|--------|--------|---------|--------|
