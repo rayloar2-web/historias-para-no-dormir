@@ -1,14 +1,28 @@
 {
- "score": 9,
- "ok": true,
+ "score": 6,
+ "ok": false,
  "issues": [
   {
-   "t": "00:13",
-   "type": "ritmo",
+   "t": "00:00",
+   "type": "texto_ilegible",
+   "severity": "media",
+   "detail": "El texto \"SI EN\" queda cortado en la parte inferior y con poco contraste frente al fondo.",
+   "fix": "Reubicar el texto en la zona segura superior y asegurar legibilidad completa."
+  },
+  {
+   "t": "00:06",
+   "type": "sync",
    "severity": "baja",
-   "detail": "La transición de la escena del plato a la del reloj es un poco abrupta.",
-   "fix": "Añadir un ligero efecto de desenfoque o fundido cruzado para suavizar la transición."
+   "detail": "Desfase leve entre la locución \"me lo repetía mi abuela\" y los cortes visuales rápidos.",
+   "fix": "Ajustar la duración del fotograma para alinear exactamente con el audio."
+  },
+  {
+   "t": "00:26",
+   "type": "ritmo",
+   "severity": "alta",
+   "detail": "Secuencia de planos muy acelerada entre 00:26 y 00:35, lo que satura visualmente y dificulta procesar la regla dos.",
+   "fix": "Dar más aire y duración a los planos de las reglas de terror para generar tensión real."
   }
  ],
- "summary": "El video tiene un excelente ritmo, subtítulos bien sincronizados y una estética visual coherente con el género de terror. El gancho es efectivo y mantiene la tensión hasta el final."
+ "summary": "Shorts de terror vertical con buen concepto narrativo y visuales temáticos atractivos. Sin embargo, sufre de problemas de legibilidad en los subtítulos iniciales y un ritmo demasiado frenético en la sección central que reduce la tensión."
 }
