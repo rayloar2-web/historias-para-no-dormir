@@ -1,52 +1,44 @@
 <svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <radialGradient id="candleLight" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0%" stop-color="#FFD700" stop-opacity="0.8"/>
-      <stop offset="100%" stop-color="#8B4513" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#ffcc00" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#8b4513" stop-opacity="0"/>
     </radialGradient>
-    <filter id="fog" x="0" y="0" width="100%" height="100%">
-      <feGaussianBlur stdDeviation="5"/>
+    <filter id="blurShadow">
+      <feGaussianBlur stdDeviation="4"/>
     </filter>
-    <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#1a1c24"/>
-      <stop offset="100%" stop-color="#2c3e50"/>
-    </linearGradient>
+    <filter id="mist">
+      <feTurbulence type="fractalNoise" baseFrequency="0.01" numOctaves="3" result="noise"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 0.2 0"/>
+    </filter>
   </defs>
 
-  <!-- Fondo: Paredes y Azulejos -->
-  <rect width="720" height="1280" fill="url(#wallGrad)"/>
-  <g id="background-layer" fill="#262a33">
-    <rect x="0" y="800" width="720" height="480"/>
-    <path d="M0 800 L720 800 L720 1280 L0 1280 Z" stroke="#101010" stroke-width="2"/>
-    <line x1="0" y1="900" x2="720" y2="900" stroke="#34495e" stroke-width="2"/>
+  <!-- Fondo: Pared y Suelo -->
+  <rect width="720" height="1280" fill="#1a1f25"/>
+  <rect x="0" y="800" width="720" height="480" fill="#2c343a"/>
+  <!-- Azulejos -->
+  <path d="M0 800h720v480H0z" fill="none" stroke="#3e4a52" stroke-width="2" stroke-dasharray="80 80"/>
+
+  <!-- Profundidad: Cama (Capa 1) -->
+  <rect id="bedFrame" x="100" y="400" width="520" height="400" fill="#0d1117" rx="10"/>
+  <rect id="bedLegs" x="120" y="750" width="30" height="50" fill="#050505"/>
+  <rect id="bedLegs2" x="570" y="750" width="30" height="50" fill="#050505"/>
+
+  <!-- Abuela (Sujeto principal, 60% del cuadro) -->
+  <g id="grandmother" transform="translate(150, 550)">
+    <path id="shawl" d="M0 100 Q 150 0 300 100 L 250 250 L 50 250 Z" fill="#800000"/>
+    <ellipse id="head" cx="150" cy="50" rx="40" ry="50" fill="#d1b2a6"/>
+    <path id="hair" d="M110 50 Q 150 0 190 50" stroke="#ffffff" stroke-width="5" fill="none"/>
+    <rect id="hand" x="250" y="180" width="60" height="30" rx="10" fill="#d1b2a6"/>
+    <rect id="plate" x="280" y="200" width="80" height="10" fill="#e0e0e0"/>
   </g>
 
-  <!-- Capa Media: Cama y Muebles -->
-  <g id="mid-layer">
-    <rect id="bed" x="300" y="500" width="400" height="200" rx="10" fill="#3e4a59" stroke="#1a1c24" stroke-width="5"/>
-    <ellipse cx="500" cy="500" rx="150" ry="80" fill="#2c3e50"/>
-  </g>
-
-  <!-- Capa Frontal: Abuela y Detalles -->
-  <g id="foreground-layer">
-    <!-- Abuela -->
-    <g id="grandmother">
-      <circle id="head" cx="200" cy="700" r="50" fill="#a0a0a0"/>
-      <path id="shawl" d="M150 720 L250 720 L200 900 Z" fill="#8b0000"/>
-      <rect id="hand" x="250" y="950" width="40" height="20" rx="5" fill="#c0c0c0"/>
-    </g>
-    
-    <!-- Plato de galletas -->
-    <g id="plate">
-      <ellipse cx="300" cy="1000" rx="40" ry="15" fill="#f0f0f0"/>
-      <circle cx="290" cy="1000" r="8" fill="#5d4037"/>
-      <circle cx="310" cy="995" r="8" fill="#5d4037"/>
-    </g>
-  </g>
-
-  <!-- Iluminación Dramática -->
-  <circle cx="220" cy="980" r="200" fill="url(#candleLight)" filter="url(#fog)"/>
+  <!-- Iluminación de Vela -->
+  <circle cx="350" cy="750" r="150" fill="url(#candleLight)" style="mix-blend-mode: screen;"/>
   
-  <!-- Sombra proyectada -->
-  <ellipse cx="200" cy="1150" rx="100" ry="30" fill="black" fill-opacity="0.4"/>
+  <!-- Niebla Atmosférica -->
+  <rect width="720" height="1280" fill="url(#mist)" opacity="0.3"/>
+
+  <!-- Sombra bajo cama -->
+  <ellipse cx="360" cy="800" rx="300" ry="50" fill="black" filter="url(#blurShadow)" opacity="0.6"/>
 </svg>

@@ -1,55 +1,55 @@
 <svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <radialGradient id="grad-light" cx="0.5" cy="0.3" r="0.5">
-      <stop offset="0%" stop-color="#ff0000" stop-opacity="0.6"/>
-      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    <radialGradient id="grad-foco" cx="0.5" cy="0.3" r="0.5">
+      <stop offset="0%" stop-color="#fff5e6" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#0a0a1a" stop-opacity="0"/>
     </radialGradient>
     <filter id="blur-dust">
-      <feGaussianBlur stdDeviation="1.5"/>
+      <feGaussianBlur stdDeviation="2"/>
     </filter>
-    <filter id="wall-texture">
-      <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" result="noise"/>
-      <feDiffuseLighting in="noise" lighting-color="#4a4a4a" surfaceScale="2">
-        <feDistantLight azimuth="45" elevation="55"/>
-      </feDiffuseLighting>
+    <filter id="shadow-soft">
+      <feDropShadow dx="0" dy="10" stdDeviation="5" flood-opacity="0.5"/>
     </filter>
   </defs>
 
-  <!-- Background Layer: Wall and Floor -->
-  <rect x="0" y="0" width="720" height="1280" fill="#1a1f26"/>
-  <rect x="0" y="0" width="720" height="1280" filter="url(#wall-texture)" opacity="0.3"/>
-  <rect x="0" y="900" width="720" height="380" fill="#0d1117"/>
+  <!-- Fondo: Pared y Suelo -->
+  <rect width="720" height="1280" fill="#1a1c24"/>
+  <rect x="0" y="800" width="720" height="480" fill="#2d3038"/>
+  <path d="M0 800 L720 800 L720 1280 L0 1280 Z" fill="url(#grad-foco)" opacity="0.2"/>
 
-  <!-- Mid Layer: Wooden Ceiling -->
-  <rect x="0" y="0" width="720" height="300" fill="#2c2420"/>
-  <path d="M0 0h720v300H0z" fill="url(#wood-grain)" opacity="0.4"/>
-  
-  <!-- Impact Spots (The 3 Knocks) -->
-  <circle cx="200" cy="150" r="25" fill="#5c1a1a" filter="url(#blur-dust)"/>
-  <circle cx="360" cy="150" r="25" fill="#5c1a1a" filter="url(#blur-dust)"/>
-  <circle cx="520" cy="150" r="25" fill="#5c1a1a" filter="url(#blur-dust)"/>
-
-  <!-- Dust Particles -->
-  <g filter="url(#blur-dust)">
-    <circle cx="200" cy="200" r="2" fill="#ffffff" opacity="0.5"/>
-    <circle cx="365" cy="220" r="3" fill="#ffffff" opacity="0.4"/>
-    <circle cx="510" cy="190" r="2" fill="#ffffff" opacity="0.6"/>
+  <!-- Capa 1: Techo (Contrapicado) -->
+  <g id="techo">
+    <rect x="0" y="0" width="720" height="200" fill="#3d2b1f"/>
+    <line x1="0" y1="50" x2="720" y2="50" stroke="#251a12" stroke-width="4"/>
+    <line x1="0" y1="150" x2="720" y2="150" stroke="#251a12" stroke-width="4"/>
+    <!-- Nubes de polvo -->
+    <circle cx="200" cy="180" r="15" fill="#a0a0a0" filter="url(#blur-dust)" opacity="0.6"/>
+    <circle cx="450" cy="160" r="12" fill="#a0a0a0" filter="url(#blur-dust)" opacity="0.5"/>
+    <circle cx="600" cy="190" r="18" fill="#a0a0a0" filter="url(#blur-dust)" opacity="0.4"/>
   </g>
 
-  <!-- Foreground: The Fist -->
-  <g transform="translate(300, 50)">
-    <path d="M40 100c-20 20-20 60 0 80l40 20c20 0 40-20 40-40V100c0-20-20-40-40-40-20 0-40 20-40 40z" fill="#3a3a3a"/>
-    <!-- Fingers -->
-    <rect x="50" y="60" width="15" height="40" rx="5" fill="#3a3a3a"/>
-    <rect x="70" y="50" width="15" height="50" rx="5" fill="#3a3a3a"/>
-    <rect x="90" y="50" width="15" height="50" rx="5" fill="#3a3a3a"/>
-    <rect x="110" y="60" width="15" height="40" rx="5" fill="#3a3a3a"/>
+  <!-- Capa 2: Sujeto (Mujer 25 años) -->
+  <g id="protagonista" transform="translate(144, 300)">
+    <!-- Pijama gris -->
+    <path d="M80 300 Q150 200 220 300 L200 700 L100 700 Z" fill="#4a4e54"/>
+    <!-- Cara -->
+    <ellipse cx="150" cy="150" rx="70" ry="90" fill="#bfaea3"/>
+    <ellipse cx="125" cy="140" rx="10" ry="5" fill="#000"/>
+    <ellipse cx="175" cy="140" rx="10" ry="5" fill="#000"/>
+    <path d="M130 180 Q150 190 170 180" stroke="#5c4a40" stroke-width="2" fill="none"/>
+    <!-- Pelo castaño -->
+    <path d="M80 80 Q150 0 220 80 L220 300 Q150 250 80 300 Z" fill="#3d2b1f"/>
+    <!-- Manos -->
+    <circle cx="90" cy="400" r="20" fill="#bfaea3"/>
+    <circle cx="210" cy="400" r="20" fill="#bfaea3"/>
   </g>
 
-  <!-- Dramatic Red Light Source -->
-  <circle cx="360" cy="150" r="400" fill="url(#grad-light)" style="mix-blend-mode: screen;"/>
-
-  <!-- Christmas Accents -->
-  <rect x="50" y="1100" width="100" height="150" fill="#800000" rx="10"/>
-  <circle cx="100" cy="1150" r="20" fill="#ff4d4d"/>
+  <!-- Capa 3: Detalles y Acentos -->
+  <g id="decoracion">
+    <!-- Adorno rojo navideño -->
+    <circle cx="550" cy="500" r="30" fill="#8b0000" filter="url(#shadow-soft)"/>
+    <path d="M550 470 L550 460" stroke="#ffd700" stroke-width="4"/>
+    <!-- Niebla -->
+    <rect x="0" y="600" width="720" height="680" fill="url(#grad-foco)" opacity="0.3"/>
+  </g>
 </svg>

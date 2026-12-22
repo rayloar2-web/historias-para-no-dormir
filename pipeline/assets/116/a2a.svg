@@ -1,49 +1,53 @@
 <svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <radialGradient id="foco" cx="0.3" cy="0.3" r="0.7">
-      <stop offset="0%" stop-color="#fff5e6" stop-opacity="0.3"/>
-      <stop offset="100%" stop-color="#0a0a1a" stop-opacity="0"/>
+    <radialGradient id="moonlight" cx="0.2" cy="0.2" r="0.8">
+      <stop offset="0%" stop-color="#4a6fa5" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#0a0f1d" stop-opacity="1"/>
     </radialGradient>
-    <filter id="niebla">
-      <feGaussianBlur stdDeviation="2"/>
+    <radialGradient id="warmGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#ffcc00" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="transparent" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blurFog">
+      <feGaussianBlur stdDeviation="4"/>
     </filter>
-    <linearGradient id="pared" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#1a1c2c"/>
-      <stop offset="100%" stop-color="#050508"/>
-    </linearGradient>
   </defs>
 
-  <!-- Fondo: Pared y Azulejos -->
-  <rect width="720" height="1280" fill="url(#pared)"/>
-  <path d="M0 800 L720 800 L720 1280 L0 1280 Z" fill="#12141a"/>
-  
-  <!-- Mesa de luz (Capa 3 - Profundidad) -->
-  <rect x="450" y="700" width="200" height="150" fill="#0d0f14" stroke="#252830" stroke-width="2"/>
-  
-  <!-- Retrato enmarcado -->
-  <rect x="470" y="720" width="60" height="80" fill="#2a2e38"/>
-  <circle cx="500" cy="745" r="20" fill="#d1d1d1"/> <!-- Abuela -->
-  <path d="M485 770 Q500 760 515 770" stroke="#000" fill="none"/>
-  
-  <!-- Cama y Mujer (Capa 2) -->
-  <path d="M50 900 Q360 850 670 900 L670 1280 L50 1280 Z" fill="#1e2430"/>
-  
-  <!-- Mujer joven -->
-  <g id="mujer">
-    <ellipse cx="250" cy="850" rx="60" ry="80" fill="#cbb5a7"/> <!-- Cara -->
-    <path d="M210 820 L230 820 M270 820 L290 820" stroke="#000" stroke-width="3"/> <!-- Ojos -->
-    <path d="M250 850 L240 870 L260 870 Z" fill="#000"/> <!-- Nariz -->
-    <path d="M230 890 Q250 900 270 890" stroke="#a00" stroke-width="2"/> <!-- Boca -->
-    <path d="M190 780 Q250 750 310 780 L300 860 L200 860 Z" fill="#202020"/> <!-- Pelo -->
+  <!-- Capa 1: Fondo (Pared con azulejos y sombras) -->
+  <rect width="720" height="1280" fill="url(#moonlight)"/>
+  <g id="wall-details" fill="#2c3e50" opacity="0.6">
+    <path d="M0 0h720v400H0z"/>
+    <path d="M0 0h720v50H0z" fill="#1a2530"/>
+    <rect x="50" y="100" width="620" height="300" fill="none" stroke="#34495e" stroke-width="2"/>
   </g>
 
-  <!-- Detalle Navidad (Acentos rojos) -->
-  <circle cx="500" cy="720" r="10" fill="#800"/>
-  <path d="M470 720 L530 720" stroke="#800" stroke-width="2"/>
+  <!-- Capa 2: Cama y Mobiliario -->
+  <g id="bed-structure">
+    <rect x="50" y="700" width="620" height="200" rx="20" fill="#3e4a5d"/>
+    <path d="M50 700l-20 100h660l-20-100z" fill="#2c3440"/>
+  </g>
 
-  <!-- Iluminación y Niebla (Capa 1) -->
-  <rect width="720" height="1280" fill="url(#foco)" filter="url(#niebla)"/>
+  <!-- Capa 3: Protagonista (Mujer joven en cama) -->
+  <g id="protagonist">
+    <!-- Pijama Gris -->
+    <path d="M200 500c-20-50 20-150 100-150s120 100 100 150l-50 200h-100z" fill="#7f8c8d"/>
+    <!-- Pelo castaño -->
+    <path d="M250 350c-20-80 60-120 120-120s140 40 120 120l-20 150h-200z" fill="#4a2c2a"/>
+    <!-- Cara -->
+    <ellipse cx="360" cy="400" rx="60" ry="75" fill="#d1b0a5"/>
+    <path d="M330 380a10 10 0 1 0 20 0 10 10 0 1 0-20 0M370 380a10 10 0 1 0 20 0 10 10 0 1 0-20 0" fill="#2c3e50"/>
+    <path d="M340 430q20 10 40 0" stroke="#a05d5d" stroke-width="3" fill="none"/>
+    <!-- Manos abrazando retrato -->
+    <rect x="280" y="550" width="160" height="200" fill="#2c1e1e" stroke="#c0392b" stroke-width="8"/>
+    <rect x="300" y="570" width="120" height="160" fill="#95a5a6"/>
+    <circle cx="360" cy="650" r="40" fill="#d1b0a5"/>
+  </g>
+
+  <!-- Efectos de Iluminación y Niebla -->
+  <rect width="720" height="1280" fill="url(#warmGlow)" filter="url(#blurFog)"/>
   
-  <!-- Sombra proyectada -->
-  <ellipse cx="250" cy="950" rx="100" ry="20" fill="#000" opacity="0.4"/>
+  <!-- Acentos Rojos Navideños (Pequeño adorno en la cama) -->
+  <circle cx="550" cy="720" r="20" fill="#c0392b"/>
+  <rect x="545" y="680" width="10" height="40" fill="#27ae60"/>
+
 </svg>

@@ -1,57 +1,48 @@
 <svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <radialGradient id="focoLuz" cx="0.3" cy="0.4" r="0.6">
-      <stop offset="0%" stop-color="#fff5e6" stop-opacity="0.3"/>
-      <stop offset="100%" stop-color="#0a0a1a" stop-opacity="0"/>
+    <radialGradient id="grad-luz-arbol" cx="0.3" cy="0.7" r="0.5">
+      <stop offset="0%" stop-color="#ff4444" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
     </radialGradient>
     <filter id="niebla">
       <feGaussianBlur stdDeviation="5"/>
     </filter>
-    <linearGradient id="brasas" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#ff4500"/>
-      <stop offset="100%" stop-color="#8b0000"/>
-    </linearGradient>
   </defs>
 
-  <!-- Fondo: Pared y Azulejos -->
-  <rect width="720" height="1280" fill="#1a1c24"/>
-  <g id="pared" fill="#2c3e50">
-    <rect x="0" y="0" width="720" height="1280" opacity="0.4"/>
-    <path d="M0 0h720v1280H0z" fill="url(#focoLuz)"/>
+  <!-- Fondo: Pared y Suelo -->
+  <rect x="0" y="0" width="720" height="1280" fill="#0a0a12"/>
+  <rect x="0" y="800" width="720" height="480" fill="#151520"/>
+  <path d="M0 800 L720 800 L720 1280 L0 1280 Z" fill="url(#grad-luz-arbol)" opacity="0.3"/>
+
+  <!-- Arbol de Navidad (Capa posterior) -->
+  <g id="arbol-navidad">
+    <path d="M450 900 L550 400 L650 900 Z" fill="#051005"/>
+    <circle cx="500" cy="750" r="8" fill="#ff0000"/>
+    <circle cx="580" cy="600" r="8" fill="#ff0000"/>
+    <circle cx="520" cy="500" r="8" fill="#ff0000"/>
+    <circle cx="550" cy="850" r="8" fill="#ff0000"/>
   </g>
 
-  <!-- Capa 2: Chimenea (Detallada) -->
-  <g id="chimenea" transform="translate(50, 600)">
-    <rect x="0" y="0" width="620" height="500" fill="#3e2723" stroke="#1b1b1b" stroke-width="10"/>
-    <rect x="50" y="50" width="520" height="400" fill="#000"/>
-    <!-- Ladrillos -->
-    <rect x="10" y="10" width="600" height="50" fill="#5d4037"/>
-    <!-- Brasas -->
-    <ellipse cx="310" cy="400" rx="200" ry="80" fill="url(#brasas)"/>
-    <circle cx="250" cy="380" r="10" fill="#ffcc00">
-      <animate attributeName="opacity" values="1;0.3;1" dur="2s" repeatCount="indefinite"/>
-    </circle>
-  </g>
-
-  <!-- Capa 1: Personaje (Primer plano, manos) -->
-  <g id="personaje" transform="translate(100, 700)">
-    <!-- Rostro realista -->
-    <ellipse cx="360" cy="150" rx="80" ry="100" fill="#b0bec5"/>
-    <ellipse cx="330" cy="130" rx="10" ry="15" fill="#000"/>
-    <ellipse cx="390" cy="130" rx="10" ry="15" fill="#000"/>
-    <path d="M340 180 q20 10 40 0" stroke="#000" stroke-width="2" fill="none"/>
+  <!-- Mujer (Sujeto principal 60%) -->
+  <g id="mujer-protagonista" transform="translate(100, 300)">
+    <!-- Cuerpo y Pijama -->
+    <path d="M100 800 C 50 700, 50 400, 150 200 C 250 400, 250 700, 200 800 Z" fill="#333840"/>
+    <!-- Pelo castaño -->
+    <path d="M120 180 C 100 50, 250 50, 230 300 L 230 600" fill="#2a1a10"/>
+    <!-- Cara realista -->
+    <ellipse cx="175" cy="200" rx="60" ry="75" fill="#d1b2a6"/>
+    <ellipse cx="150" cy="180" rx="8" ry="4" fill="#000"/>
+    <ellipse cx="200" cy="180" rx="8" ry="4" fill="#000"/>
+    <path d="M160 230 Q 175 240 190 230" stroke="#500" stroke-width="2" fill="none"/>
     <!-- Manos -->
-    <path d="M250 300 L200 350 L220 400 L270 350 Z" fill="#b0bec5"/>
-    <path d="M470 300 L520 350 L500 400 L450 350 Z" fill="#b0bec5"/>
+    <path d="M80 400 L50 450 L70 470 L100 420" fill="#d1b2a6"/>
+    <path d="M220 400 L250 450 L230 470 L200 420" fill="#d1b2a6"/>
   </g>
 
-  <!-- Capa Atmosferica: Niebla y hollín -->
-  <g id="efectos" filter="url(#niebla)">
-    <circle cx="360" cy="640" r="300" fill="#ffffff" opacity="0.05"/>
-    <rect x="0" y="0" width="720" height="1280" fill="#bdc3c7" opacity="0.1"/>
-  </g>
+  <!-- Efecto Niebla y Profundidad -->
+  <rect x="0" y="0" width="720" height="1280" fill="white" opacity="0.05" filter="url(#niebla)"/>
+  
+  <!-- Foco de luz dramático -->
+  <circle cx="500" cy="650" r="300" fill="url(#grad-luz-arbol)" style="mix-blend-mode: screen;"/>
 
-  <!-- Acentos Rojos -->
-  <circle cx="600" cy="100" r="40" fill="#8b0000" opacity="0.8"/>
-  <rect x="580" y="140" width="40" height="10" fill="#27ae60"/>
 </svg>

@@ -1,48 +1,58 @@
 <svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <radialGradient id="focoLuz" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0%" stop-color="#fff" stop-opacity="0.15"/>
+    <radialGradient id="foco" cx="0.3" cy="0.3" r="0.7">
+      <stop offset="0%" stop-color="#fff" stop-opacity="0.2"/>
       <stop offset="100%" stop-color="#000" stop-opacity="0"/>
     </radialGradient>
     <filter id="niebla">
       <feGaussianBlur stdDeviation="5"/>
     </filter>
-    <filter id="sombraProfunda">
-      <feDropShadow dx="0" dy="10" stdDeviation="5" flood-color="#000" flood-opacity="0.8"/>
-    </filter>
+    <linearGradient id="pisoGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a1c22"/>
+      <stop offset="100%" stop-color="#0a0a0c"/>
+    </linearGradient>
   </defs>
 
-  <!-- Fondo: Pared y Azulejos -->
-  <rect width="720" height="1280" fill="#1a202c"/>
-  <rect x="0" y="800" width="720" height="480" fill="#2d3748"/>
-  <path d="M0 800 L720 800 L720 1280 L0 1280 Z" fill="url(#focoLuz)"/>
+  <!-- Fondo: Pared con azulejos -->
+  <rect width="720" height="1280" fill="#1e252e"/>
+  <g id="pared" stroke="#2a323d" stroke-width="2">
+    <rect x="0" y="0" width="720" height="800" fill="none"/>
+    <line x1="0" y1="100" x2="720" y2="100"/>
+    <line x1="0" y1="200" x2="720" y2="200"/>
+    <line x1="180" y1="0" x2="180" y2="800"/>
+    <line x1="360" y1="0" x2="360" y2="800"/>
+    <line x1="540" y1="0" x2="540" y2="800"/>
+  </g>
+
+  <!-- Cama y Mujer (Sujeto principal) -->
+  <g id="cama_mujer">
+    <!-- Cama -->
+    <rect x="50" y="500" width="620" height="200" fill="#2c3440" rx="10"/>
+    <!-- Mujer -->
+    <ellipse cx="360" cy="450" rx="120" ry="150" fill="#d1d5db"/>
+    <ellipse cx="360" cy="380" rx="60" ry="70" fill="#b0a89d"/>
+    <path d="M300 350 Q 360 300 420 350 L 410 450 L 310 450 Z" fill="#b0a89d"/> <!-- Pelo -->
+    <circle cx="340" cy="370" r="5" fill="#000"/> <!-- Ojo -->
+    <circle cx="380" cy="370" r="5" fill="#000"/> <!-- Ojo -->
+    <path d="M350 400 Q 360 410 370 400" stroke="#000" fill="none"/> <!-- Boca -->
+  </g>
+
+  <!-- Mano y plato (Primer plano) -->
+  <g id="horror_element">
+    <path id="mano" d="M200 750 Q 150 780 180 850 L 200 850 L 220 780 Z" fill="#e5e7eb" stroke="#a1a1aa"/>
+    <ellipse id="plato" cx="300" cy="820" rx="50" ry="20" fill="#f3f4f6"/>
+    <circle cx="280" cy="820" r="5" fill="#8b4513"/>
+    <circle cx="320" cy="820" r="5" fill="#8b4513"/>
+  </g>
+
+  <!-- Decoración Navideña -->
+  <circle cx="650" cy="100" r="15" fill="#dc2626"/>
+  <rect x="645" y="115" width="10" height="20" fill="#dc2626"/>
+
+  <!-- Iluminación y Efectos -->
+  <rect width="720" height="1280" fill="url(#foco)" style="pointer-events:none"/>
+  <rect width="720" height="1280" fill="#000" opacity="0.3" filter="url(#niebla)"/>
   
-  <!-- Suelo de madera -->
-  <g id="suelo">
-    <rect x="0" y="900" width="720" height="380" fill="#2c2420"/>
-    <line x1="0" y1="950" x2="720" y2="950" stroke="#1a1410" stroke-width="2"/>
-    <line x1="0" y1="1100" x2="720" y2="1100" stroke="#1a1410" stroke-width="2"/>
-  </g>
-
-  <!-- Cama (Capa media) -->
-  <g id="cama" filter="url(#sombraProfunda)">
-    <rect x="100" y="600" width="520" height="200" rx="10" fill="#4a5568"/>
-    <rect x="120" y="580" width="480" height="30" rx="5" fill="#718096"/>
-    <!-- Detalle navideño: Lazo rojo -->
-    <path d="M360 620 L380 660 L340 660 Z" fill="#c53030"/>
-  </g>
-
-  <!-- Mano pálida (Capa frontal) -->
-  <g id="mano_palida" transform="translate(300, 850)">
-    <path d="M0 0 C10 -20, 50 -20, 60 0 L55 60 C50 80, 10 80, 5 60 Z" fill="#e2e8f0"/>
-    <path d="M5 5 L15 65 M20 5 L25 70 M35 5 L35 70 M50 5 L45 65" stroke="#cbd5e0" stroke-width="3" stroke-linecap="round"/>
-  </g>
-
-  <!-- Iluminación y Niebla -->
-  <rect width="720" height="1280" fill="#000" opacity="0.3"/>
-  <circle cx="360" cy="700" r="400" fill="url(#focoLuz)" filter="url(#niebla)"/>
-  
-  <!-- Luces cálidas tenues -->
-  <circle cx="150" cy="650" r="10" fill="#f6ad55" opacity="0.6"/>
-  <circle cx="570" cy="650" r="10" fill="#f6ad55" opacity="0.6"/>
+  <!-- Piso -->
+  <rect x="0" y="800" width="720" height="480" fill="url(#pisoGrad)"/>
 </svg>
