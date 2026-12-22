@@ -1,0 +1,52 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="focoRojo" cx="0.5" cy="0.3" r="0.5">
+      <stop offset="0%" stop-color="#ff0000" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="niebla">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <filter id="polvo">
+      <feTurbulence type="fractalNoise" baseFrequency="0.2" numOctaves="3" result="noise"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.2 0"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo: Paredes con azulejos -->
+  <rect width="720" height="1280" fill="#1a1f26"/>
+  <g id="paredes" fill="#2c3e50" stroke="#16212b" stroke-width="2">
+    <rect x="0" y="0" width="720" height="1280"/>
+    <path d="M0 0h720v1280H0z" fill="url(#gradientePared)"/>
+  </g>
+
+  <!-- Capa 1: Mueble al fondo -->
+  <g id="mueble" transform="translate(100, 400)">
+    <rect x="0" y="0" width="200" height="300" fill="#12161a" rx="10"/>
+    <rect x="20" y="50" width="160" height="40" fill="#0a0d10"/>
+  </g>
+
+  <!-- Capa 2: Personaje -->
+  <g id="personaje" transform="translate(300, 500)">
+    <circle cx="60" cy="50" r="50" fill="#7f8c8d"/>
+    <ellipse cx="40" cy="40" rx="8" ry="12" fill="#000"/>
+    <ellipse cx="80" cy="40" rx="8" ry="12" fill="#000"/>
+    <path d="M30 80 q30 20 60 0" stroke="#000" stroke-width="4" fill="none"/>
+    <rect x="20" y="120" width="80" height="200" fill="#34495e" rx="10"/>
+    <rect x="25" y="320" width="30" height="100" fill="#2c3e50"/>
+    <rect x="65" y="320" width="30" height="100" fill="#2c3e50"/>
+  </g>
+
+  <!-- Capa 3: Primer plano y foco -->
+  <path d="M0 0 L360 400 L720 0 Z" fill="url(#focoRojo)" filter="url(#niebla)"/>
+  
+  <!-- Polvo en el foco -->
+  <rect x="0" y="0" width="720" height="1280" filter="url(#polvo)" opacity="0.3"/>
+
+  <!-- Acentos Rojos Navideños -->
+  <circle cx="360" cy="200" r="15" fill="#ff0000" filter="url(#focoRojo)"/>
+  <rect x="355" y="0" width="10" height="200" fill="#330000"/>
+
+  <!-- Suelo -->
+  <rect x="0" y="1000" width="720" height="280" fill="#0f1214"/>
+</svg>

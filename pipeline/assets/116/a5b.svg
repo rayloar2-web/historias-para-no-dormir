@@ -1,0 +1,55 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="foco" cx="0.5" cy="0.3" r="0.6">
+      <stop offset="0%" stop-color="#fff4e0" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#0a0a1a" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="niebla">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <filter id="sombra">
+      <feDropShadow dx="2" dy="4" stdDeviation="3" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo: Paredes y suelo -->
+  <rect width="720" height="1280" fill="#1a1c24"/>
+  <rect x="0" y="800" width="720" height="480" fill="#252830"/>
+  
+  <!-- Azulejos pared -->
+  <path d="M0 0h720v800H0z" fill="url(#patronAzulejos)" opacity="0.1"/>
+  <defs>
+    <pattern id="patronAzulejos" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path d="M80 0H0v80h80V0z" fill="none" stroke="#444" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Capa 1: Cama y Muebles (Profundidad trasera) -->
+  <rect x="100" y="600" width="520" height="400" rx="20" fill="#333" filter="url(#sombra)"/>
+  
+  <!-- Capa 2: Personaje (Mujer en cama) -->
+  <g id="mujer">
+    <!-- Manta -->
+    <path d="M120 750 Q360 700 600 750 L600 950 L120 950 Z" fill="#556677"/>
+    <!-- Cara -->
+    <ellipse cx="360" cy="650" rx="60" ry="75" fill="#d1c4b9"/>
+    <!-- Pelo -->
+    <path d="M300 620 C300 550 420 550 420 620 L410 700 L310 700 Z" fill="#111"/>
+    <!-- Ojos -->
+    <circle cx="330" cy="640" r="8" fill="white"/>
+    <circle cx="390" cy="640" r="8" fill="white"/>
+    <!-- Nariz -->
+    <path d="M360 660 L355 675 L365 675 Z" fill="#b09e90"/>
+  </g>
+
+  <!-- Capa 3: Elementos decorativos (Acentos rojos) -->
+  <circle cx="600" cy="200" r="30" fill="#800000" filter="url(#sombra)"/>
+  <rect x="580" y="230" width="40" height="10" fill="#ff4444"/>
+
+  <!-- Iluminación Dramática -->
+  <rect width="720" height="1280" fill="url(#foco)"/>
+  <rect width="720" height="1280" fill="white" filter="url(#niebla)" opacity="0.15"/>
+
+  <!-- Foco principal -->
+  <circle cx="360" cy="650" r="200" fill="none" stroke="white" stroke-width="2" opacity="0.05"/>
+</svg>

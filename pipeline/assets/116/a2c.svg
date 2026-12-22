@@ -1,0 +1,50 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="foco" cx="0.5" cy="0.3" r="0.6">
+      <stop offset="0%" stop-color="#fff" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="niebla">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <filter id="sombras">
+      <feDropShadow dx="2" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.8"/>
+    </filter>
+  </defs>
+
+  <!-- Capa 1: Fondo (Pared y Suelo) -->
+  <rect width="720" height="1280" fill="#1a1c24"/>
+  <rect x="0" y="800" width="720" height="480" fill="#252830"/>
+  <path d="M0 800 L720 800 L600 1280 L120 1280 Z" fill="#16181d"/>
+  
+  <!-- Azulejos/Detalle Pared -->
+  <g stroke="#2f3542" stroke-width="1" fill="none">
+    <line x1="0" y1="0" x2="720" y2="800"/>
+    <line x1="720" y1="0" x2="0" y2="800"/>
+  </g>
+
+  <!-- Capa 2: Personaje en cama -->
+  <g id="personaje" transform="translate(150, 600)">
+    <ellipse cx="200" cy="200" rx="150" ry="80" fill="#3d4452"/> <!-- Cama -->
+    <path d="M100 150 Q200 50 300 150 L280 200 L120 200 Z" fill="#747d8c"/> <!-- Sábanas -->
+    <circle cx="200" cy="120" r="40" fill="#a4b0be"/> <!-- Cara -->
+    <path d="M180 110 L190 120 L180 130 M220 110 L210 120 L220 130" stroke="#2f3542" stroke-width="2"/> <!-- Ojos -->
+    <path d="M190 140 Q200 145 210 140" stroke="#2f3542" stroke-width="2"/> <!-- Boca -->
+  </g>
+
+  <!-- Capa 3: Techo y sombras (El horror) -->
+  <g id="techo" filter="url(#sombras)">
+    <path d="M0 0 L720 0 L720 300 L0 300 Z" fill="#0f1115"/>
+    <!-- Sombra de manos en el techo -->
+    <path d="M300 100 L350 50 L400 100 L380 150 L320 150 Z" fill="#000" opacity="0.6"/>
+    <path d="M380 80 L430 30 L480 80 L460 130 L400 130 Z" fill="#000" opacity="0.6"/>
+  </g>
+
+  <!-- Acentos Rojos Navideños -->
+  <circle cx="50" cy="50" r="10" fill="#c0392b"/>
+  <circle cx="670" cy="700" r="8" fill="#c0392b"/>
+
+  <!-- Iluminación final -->
+  <rect width="720" height="1280" fill="url(#foco)"/>
+  <rect width="720" height="1280" fill="#2c3e50" opacity="0.2" filter="url(#niebla)"/>
+</svg>

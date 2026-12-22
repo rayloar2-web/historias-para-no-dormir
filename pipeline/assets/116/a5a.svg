@@ -1,0 +1,47 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="foco" cx="0.5" cy="0.3" r="0.6">
+      <stop offset="0%" stop-color="#fff5e6" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#0a0a1a" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blurNiebla">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <filter id="sombraProfunda">
+      <feDropShadow dx="0" dy="10" stdDeviation="5" flood-color="#000" flood-opacity="0.8"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo: Techo y Paredes -->
+  <rect width="720" height="1280" fill="#1a1c24"/>
+  <rect x="0" y="0" width="720" height="600" fill="#252830"/>
+  
+  <!-- Marca de peso hundiendo el yeso (Centro superior) -->
+  <ellipse cx="360" cy="200" rx="120" ry="80" fill="#15171d" filter="url(#blurNiebla)"/>
+  <path d="M240 200 Q360 280 480 200 T240 200" fill="#2d313a" opacity="0.6"/>
+
+  <!-- Capa Media: Muebles y detalles de habitación -->
+  <rect x="0" y="800" width="720" height="480" fill="#1e2128"/>
+  <line x1="0" y1="800" x2="720" y2="800" stroke="#0f1115" stroke-width="4"/>
+  
+  <!-- Personaje (Manos sobre la cama) -->
+  <g id="manos" filter="url(#sombraProfunda)">
+    <path d="M200 950 C180 900, 220 850, 250 850 L280 980 Z" fill="#a0a8b5"/>
+    <path d="M470 950 C490 900, 450 850, 420 850 L390 980 Z" fill="#a0a8b5"/>
+  </g>
+
+  <!-- Acentos Rojos Navideños (Pequeña luz de serie) -->
+  <circle cx="100" cy="700" r="15" fill="#800000">
+    <animate attributeName="opacity" values="0.3;1;0.3" dur="3s" repeatCount="indefinite"/>
+  </circle>
+  <circle cx="620" cy="700" r="15" fill="#800000" opacity="0.5"/>
+
+  <!-- Iluminación dramática -->
+  <rect width="720" height="1280" fill="url(#foco)"/>
+  
+  <!-- Niebla volumétrica -->
+  <rect width="720" height="1280" fill="white" opacity="0.05" filter="url(#blurNiebla)"/>
+
+  <!-- Detalles de realismo: Grietas en el yeso -->
+  <path d="M360 200 L320 150 M360 200 L400 140 M360 200 L280 220" stroke="#000" stroke-width="2" opacity="0.3"/>
+</svg>

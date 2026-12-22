@@ -1,0 +1,52 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="focoLuz" cx="0.3" cy="0.3" r="0.7">
+      <stop offset="0%" stop-color="#fff5e6" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#0a0f1a" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="niebla">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <filter id="sombraProfunda">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo: Paredes y azulejos -->
+  <rect width="720" height="1280" fill="#121620"/>
+  <rect x="0" y="0" width="720" height="1280" fill="url(#focoLuz)"/>
+  
+  <!-- Suelo de madera -->
+  <rect x="0" y="800" width="720" height="480" fill="#2a2e38"/>
+  <path d="M0 800 L720 800 L720 1280 L0 1280 Z" fill="url(#focoLuz)" opacity="0.4"/>
+  
+  <!-- Cama (Capa 2) -->
+  <rect x="100" y="500" width="520" height="150" fill="#3b4252" rx="10"/>
+  <path d="M120 500 L600 500 L620 650 L100 650 Z" fill="#2e3440"/>
+  
+  <!-- Objeto: Adorno navideño rojo -->
+  <circle cx="150" cy="480" r="20" fill="#8b0000"/>
+  <path d="M145 460 L155 460 L150 450 Z" fill="#d4af37"/>
+
+  <!-- Personaje (Capa 1: Rostro realista) -->
+  <g id="personaje" transform="translate(360, 300)">
+    <ellipse cx="0" cy="0" rx="60" ry="80" fill="#4c566a"/>
+    <ellipse cx="-20" cy="-10" rx="10" ry="15" fill="#1a1a1a"/>
+    <ellipse cx="20" cy="-10" rx="10" ry="15" fill="#1a1a1a"/>
+    <path d="M-20 30 Q0 50 20 30" stroke="#bf616a" stroke-width="3" fill="none"/>
+  </g>
+
+  <!-- Sombra bajo la cama (Capa 3: Profundidad) -->
+  <rect id="sombraBajoCama" x="120" y="650" width="480" height="100" fill="#050505" filter="url(#sombraProfunda)"/>
+  
+  <!-- Mano acechando -->
+  <g id="mano" transform="translate(450, 700)">
+    <path d="M0 0 L10 50 L30 50 L40 0 Z" fill="#2e3440"/>
+    <path d="M10 50 L5 80" stroke="#2e3440" stroke-width="10" stroke-linecap="round"/>
+    <path d="M20 50 L20 90" stroke="#2e3440" stroke-width="10" stroke-linecap="round"/>
+    <path d="M30 50 L35 80" stroke="#2e3440" stroke-width="10" stroke-linecap="round"/>
+  </g>
+
+  <!-- Efecto Niebla -->
+  <rect width="720" height="1280" fill="#ffffff" opacity="0.05" filter="url(#niebla)"/>
+</svg>

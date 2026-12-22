@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280">
+  <defs>
+    <radialGradient id="blueLight" cx="0.5" cy="0.3" r="0.6">
+      <stop offset="0%" stop-color="#3498db" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#0a192f" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blurFog">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+    <filter id="shadow">
+      <feDropShadow dx="2" dy="4" stdDeviation="3" flood-color="#000" flood-opacity="0.8"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo: Pared y Suelo -->
+  <rect width="720" height="1280" fill="#1a1a2e"/>
+  <rect x="0" y="800" width="720" height="480" fill="#2c3e50"/>
+  <g id="tiles" opacity="0.3">
+    <path d="M0 0h720v1280H0z" fill="url(#grid)" />
+    <pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path d="M80 0H0v80" fill="none" stroke="#444" stroke-width="1"/>
+    </pattern>
+  </g>
+
+  <!-- Capa 3: Profundidad - Niebla -->
+  <rect width="720" height="1280" fill="url(#blueLight)" filter="url(#blurFog)"/>
+
+  <!-- Capa 2: Objetos (Mueble navideño) -->
+  <g id="furniture" filter="url(#shadow)">
+    <rect x="500" y="600" width="150" height="400" rx="10" fill="#2c3e50"/>
+    <circle cx="575" cy="650" r="30" fill="#c0392b"/>
+    <text x="560" y="660" font-family="Arial" font-size="20" fill="white">★</text>
+  </g>
+
+  <!-- Capa 1: Personaje (Mujer) -->
+  <g id="woman" transform="translate(100, 300)">
+    <!-- Pelo -->
+    <ellipse cx="200" cy="200" rx="120" ry="150" fill="#050505"/>
+    <!-- Cara -->
+    <ellipse cx="200" cy="220" rx="90" ry="110" fill="#bdc3c7"/>
+    <!-- Ojos grandes -->
+    <ellipse cx="160" cy="200" rx="15" ry="10" fill="white"/>
+    <circle cx="160" cy="200" r="6" fill="#3498db"/>
+    <ellipse cx="240" cy="200" rx="15" ry="10" fill="white"/>
+    <circle cx="240" cy="200" r="6" fill="#3498db"/>
+    <!-- Nariz -->
+    <path d="M200 220 L195 240 L205 240 Z" fill="#95a5a6"/>
+    <!-- Mano sobre boca -->
+    <path d="M150 280 Q200 250 250 280 L240 320 Q200 300 160 320 Z" fill="#bdc3c7" stroke="#7f8c8d" stroke-width="2"/>
+    <path d="M160 280 L150 310 M180 280 L175 320 M210 280 L210 320 M240 280 L245 310" stroke="#7f8c8d" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Foco dramático -->
+  <circle cx="360" cy="200" r="200" fill="url(#blueLight)"/>
+</svg>

@@ -7,17 +7,17 @@
  "style": "clean",
  "pad": 0.35,
  "lines": [
-  "Si en Nochebuena, a las tres de la mañana, escuchás pasos en el techo, no salgas a mirar.",
-  "Me lo repetía mi abuela. Y cada Nochebuena dejaba un plato de galletitas. No en el arbolito: abajo de mi cama.",
-  "Este es el primer año sin ella. Del plato me olvidé. A las tres, escuché pasos.",
+  "Si en Nochebuena, a las tres, escuchás pasos en el techo, no salgas a mirar.",
+  "Me lo repetía mi abuela. Cada Nochebuena dejaba un plato de galletitas abajo de mi cama.",
+  "Este año ya no está. Me olvidé del plato. A las tres, escuché pasos.",
   "Regla uno. No prendas las luces del arbolito.",
   "Se prendieron solas. Y en el techo sonó una campanita. Una sola.",
   "Los pasos se frenaron justo arriba de mi cama.",
   "Regla dos. Si golpea, no contestes.",
   "Golpeó tres veces. Yo no me moví.",
   "Y tres golpes contestaron. Desde abajo de mi cama.",
-  "Ahí entendí a mi abuela. Para salir a mirar, primero tenés que bajar los pies de la cama.",
-  "¿Vos los bajarías? Dale me gusta y comentame sí o no. Y si esta noche oís pasos, no salgas."
+  "Ahí entendí a mi abuela. Para salir a mirar, primero hay que bajar los pies de la cama.",
+  "¿Los bajarías? Dale me gusta y comentame sí o no. Y si oís pasos, no salgas."
  ],
  "scenes": [
   "img_116_a0a+img_116_a0b+img_116_a0c",
@@ -43,6 +43,6 @@
  "sub_cy": 915,
  "engine": "vidiq",
  "voice_dir": "pipeline/voice/116",
- "voice_tempo": 1.2,
+ "voice_tempo": 1.3,
  "audio": "soft"
 }

@@ -1,0 +1,48 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="foco" cx="0.4" cy="0.3" r="0.6">
+      <stop offset="0%" stop-color="#fff5e0" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#0a0a1a" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="niebla">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <filter id="sombra-suave">
+      <feDropShadow dx="0" dy="10" stdDeviation="15" flood-color="black" flood-opacity="0.8"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo: Pared y Azulejos -->
+  <rect width="720" height="1280" fill="#0f121a"/>
+  <path d="M0 800 L720 800 L720 1280 L0 1280 Z" fill="#050508"/>
+  <rect x="0" y="800" width="720" height="10" fill="#1a1d26"/>
+  
+  <!-- Capa 1: Cama y Manta -->
+  <path id="cama" d="M50 750 Q360 720 670 750 L700 950 L20 950 Z" fill="#2c3e50" filter="url(#sombra-suave)"/>
+  <path id="manta" d="M100 780 Q360 760 620 780 L650 1050 L70 1050 Z" fill="#34495e" stroke="#1c2833" stroke-width="2"/>
+  
+  <!-- Capa 2: Pies de la mujer (Anatomia realista) -->
+  <g id="pies" transform="translate(300, 950)">
+    <!-- Pie derecho -->
+    <ellipse cx="60" cy="50" rx="35" ry="55" fill="#d4a373" />
+    <circle cx="45" cy="15" r="12" fill="#d4a373"/>
+    <circle cx="60" cy="5" r="10" fill="#d4a373"/>
+    <circle cx="75" cy="8" r="9" fill="#d4a373"/>
+    <!-- Pie izquierdo -->
+    <ellipse cx="150" cy="60" rx="35" ry="55" fill="#d4a373" />
+    <circle cx="135" cy="25" r="12" fill="#d4a373"/>
+    <circle cx="150" cy="15" r="10" fill="#d4a373"/>
+    <circle cx="165" cy="18" r="9" fill="#d4a373"/>
+  </g>
+
+  <!-- Capa 3: Detalles Navidad (Acentos Rojos) -->
+  <circle cx="650" cy="900" r="15" fill="#8b0000" stroke="#ff4d4d" stroke-width="2"/>
+  <path d="M640 890 L660 910 M660 890 L640 910" stroke="#ff4d4d" stroke-width="2"/>
+
+  <!-- Iluminacion y Niebla -->
+  <rect width="720" height="1280" fill="url(#foco)"/>
+  <rect width="720" height="1280" fill="white" fill-opacity="0.05" filter="url(#niebla)"/>
+
+  <!-- Sombra proyectada de los pies -->
+  <ellipse cx="420" cy="1050" rx="100" ry="20" fill="black" fill-opacity="0.4" filter="url(#niebla)"/>
+</svg>

@@ -1,0 +1,61 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="focoLuz" cx="0.3" cy="0.3" r="0.7">
+      <stop offset="0%" stop-color="#fff5e6" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#0a0a1a" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="niebla">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <linearGradient id="sombras" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#050510"/>
+      <stop offset="100%" stop-color="#1a1a2e"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Fondo: Pared y Azulejos -->
+  <rect width="720" height="1280" fill="#1a1a2e"/>
+  <rect x="0" y="0" width="720" height="1280" fill="url(#sombras)"/>
+  <path d="M0 0h720v1280H0z" fill="url(#focoLuz)"/>
+
+  <!-- Capa 1: Fondo (Pared con textura) -->
+  <g id="pared">
+    <rect x="50" y="50" width="620" height="300" fill="#2d3446" opacity="0.5"/>
+    <path d="M50 50h620v300H50z" stroke="#101020" stroke-width="2" fill="none"/>
+  </g>
+
+  <!-- Capa 2: Cama deshecha -->
+  <g id="cama">
+    <path d="M100 400 L620 450 L580 900 L60 850 Z" fill="#3d4a66"/>
+    <path d="M120 420 L600 470 L560 880 L80 830 Z" fill="#5a6b8d"/>
+    <!-- Pliegues de sabanas -->
+    <path d="M200 500 Q300 450 400 500" stroke="#2a354a" stroke-width="5" fill="none"/>
+    <path d="M300 600 Q400 550 500 600" stroke="#2a354a" stroke-width="5" fill="none"/>
+  </g>
+
+  <!-- Capa 3: Pies y Oscuridad (Primer plano) -->
+  <g id="pies_y_oscuridad">
+    <!-- Oscuridad bajo cama -->
+    <path d="M80 850 L600 900 L620 1100 L60 1050 Z" fill="#020205"/>
+    
+    <!-- Pies realistas -->
+    <g id="pies" transform="translate(300, 750)">
+      <ellipse cx="0" cy="0" rx="40" ry="60" fill="#a89a8f"/>
+      <ellipse cx="90" cy="20" rx="40" ry="60" fill="#a89a8f"/>
+      <!-- Dedos -->
+      <circle cx="-20" cy="-50" r="10" fill="#a89a8f"/>
+      <circle cx="0" cy="-60" r="12" fill="#a89a8f"/>
+      <circle cx="70" cy="-30" r="10" fill="#a89a8f"/>
+      <circle cx="90" cy="-40" r="12" fill="#a89a8f"/>
+    </g>
+  </g>
+
+  <!-- Acentos Rojos Navideños -->
+  <g id="decoracion">
+    <circle cx="650" cy="100" r="20" fill="#8b0000"/>
+    <rect x="645" y="120" width="10" height="40" fill="#8b0000"/>
+  </g>
+
+  <!-- Niebla y Atmosfera -->
+  <rect width="720" height="1280" fill="#ffffff" opacity="0.05" filter="url(#niebla)"/>
+</svg>

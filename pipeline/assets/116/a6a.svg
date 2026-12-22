@@ -1,0 +1,42 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="g1" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#ff0000" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="f1" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo: Paredes con azulejos -->
+  <rect width="720" height="1280" fill="#1a1f26"/>
+  <g id="fondo-azulejos" opacity="0.3">
+    <pattern id="p1" x="0" y="0" width="80" height="80" patternUnits="userSpaceOnUse">
+      <rect width="78" height="78" fill="#2c3440" stroke="#10151a" stroke-width="2"/>
+    </pattern>
+    <rect width="720" height="1280" fill="url(#p1)"/>
+  </g>
+
+  <!-- Capa Profunda: Sombra del techo -->
+  <rect id="techo" y="0" width="720" height="150" fill="#050505"/>
+  
+  <!-- Capa Media: Objeto (Mueble) -->
+  <g id="mueble" transform="translate(50, 800)">
+    <rect width="200" height="300" fill="#151a20" rx="10"/>
+    <rect x="20" y="50" width="160" height="40" fill="#0a0c10"/>
+  </g>
+
+  <!-- Capa Frontal: Mano y Luz -->
+  <g id="mano-escena">
+    <path id="mano" d="M300 400 L300 200 L280 180 L260 200 L260 400 L240 180 L220 200 L220 400 L200 190 L180 210 L180 400 L160 210 L140 230 L140 400 Z" fill="#b0b5ba" stroke="#50555a" stroke-width="2"/>
+    <circle id="luz-guirnalda" cx="220" cy="200" r="40" fill="url(#g1)" filter="url(#f1)"/>
+    <circle cx="220" cy="200" r="10" fill="#ffcccc"/>
+  </g>
+
+  <!-- Niebla Atmosferica -->
+  <rect width="720" height="1280" fill="url(#g1)" opacity="0.2"/>
+  
+  <!-- Iluminacion Dramatica -->
+  <ellipse cx="360" cy="640" rx="500" ry="800" fill="url(#g1)" opacity="0.3"/>
+</svg>
