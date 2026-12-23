@@ -431,8 +431,8 @@ def _fx(cv, esc, lt, stage):
                 x = bx[0] + (_hh(i, 1) * (bx[2] - bx[0]) + _m.sin(lt * .6 + i) * 30) % (bx[2] - bx[0]); y = bx[3] - (_hh(i, 2) * (bx[3] - bx[1]) + lt * (12 + _hh(i, 3) * 20)) % (bx[3] - bx[1])
                 b = 0.4 + 0.6 * _m.sin(lt * 1.4 + i); b = max(0.15, b); c = int(255 * b); d.ellipse([x, y, x + 4, y + 4], fill=(c, int(c * .92), int(c * .7)))
         elif k == "drop":
-            kk = int(lt * 13); r_ = (_hh(kk, 7))
-            dk = 0.62 if r_ > e.get("rate", 0.88) else (0.12 if r_ > 0.78 else 0.0); dk += 0.05 * _m.sin(lt * 47)
+            kk = int(lt * 7); r_ = (_hh(kk, 7))
+            dk = 0.38 if r_ > e.get("rate", 0.88) else (0.12 if r_ > 0.78 else 0.0); dk += 0.03 * _m.sin(lt * 9)
             if dk > 0.03: cv.paste((0, 0, 0), (0, 0, W_, H_), Image.new("L", (W_, H_), int(255 * min(0.8, dk))))
 
 
@@ -462,7 +462,7 @@ def _layers_scene(ep, spec, seed):
             for lim, par in esc["back"]: _paste_par(cv, lim, par, fxe)
             _fx(cv, esc, lt, "pre")
             for (sx_, sy_, sw_) in esc.get("sh", []):
-                sh_ = _GL.setdefault(("sh", sw_), _mk_sh(sw_)); cv.paste((4, 6, 16), (int(sx_ - sw_ / 2), int(sy_ - sw_ * 0.11)), sh_)
+                sh_ = _GL.get(("sh", sw_)) or _GL.setdefault(("sh", sw_), _mk_sh(sw_)); cv.paste((4, 6, 16), (int(sx_ - sw_ / 2), int(sy_ - sw_ * 0.11)), sh_)
         if luz and _luz is None: _load_luz()
         lays = spec.get("layers", [])
         if any("pie" in l_ for l_ in lays): lays = sorted(lays, key=lambda l_: (l_["p0"][1] if "pie" in l_ else -1))
@@ -482,7 +482,17 @@ def _layers_scene(ep, spec, seed):
             par = L.get("par", 1.0); px -= (fx - 0.5) * (par - 1.0) * 0.4; py -= (fy - 0.5) * (par - 1.0) * 0.4
             tc = L.get("clin")
             bola = False
-            if tc is not None:
+            rball = None
+            if tc is not None and L.get("rig"):   # transformacion: el personaje se comprime hacia su centro y de ahi sale la bola
+                d_ = lt - tc
+                if d_ >= 0:
+                    k_ = min(1.0, d_ / 0.5); e_ = k_ * k_ * (3 - 2 * k_); hs_ = s; sf_ = 1 - 0.94 * e_
+                    py = py - 0.5 * hs_ * (1 - sf_); s = s * sf_; sx = 1 + 0.3 * e_; al = al * max(0.0, min(1.0, 1 - (k_ - 0.7) / 0.3))
+                    flash = max(flash, 0.9 * math.sin(math.pi * min(1.0, max(0.0, (d_ - 0.25) / 0.4))))
+                    if d_ >= 0.3:
+                        kb_ = min(1.0, (d_ - 0.3) / 0.4); rball = (px, (py + 0.5 * hs_ * (1 - sf_)) - 0.5 * hs_ + 0.004 * math.sin(lt * 3) - (0.27 * in_out_cubic(min(1.0, max(0.0, (d_ - 0.75) / 0.6))) if L.get('hang', True) else 0.0), hs_ * 0.30 * out_back(kb_))
+                    if d_ >= 0.5: al = 0.0
+            elif tc is not None:
                 d_ = lt - tc
                 if d_ >= 0.35: bola = True
                 elif d_ >= 0:
@@ -514,15 +524,24 @@ def _layers_scene(ep, spec, seed):
                     a_ = im2.getchannel("A"); im2 = Image.blend(im2.convert("RGB"), Image.new("RGB", im2.size, (46, 50, 92)), hz_).convert("RGBA"); im2.putalpha(a_)
             if L.get("pie"):
                 fx_, fy_ = int(px * CW), int(py * CH)
-                if luz and _luz is not None: _luz.sombra(cv, im2, fx_, fy_, luz, dirx)
+                if luz and _luz is not None and al > 0.02: _luz.sombra(cv, im2, fx_, fy_, luz, dirx)
                 cv.paste(im2, (fx_ - im2.width // 2, fy_ - im2.height), im2)
             else:
                 cv.paste(im2, (int(px * CW - im2.width / 2), int(py * CH - im2.height / 2)), im2)
-            if bola and L.get("rig"):
-                bi = _limg(_apath(ep, "L_B")); k2 = out_back(min(1.0, (lt - tc - 0.35) / 0.3)); hb = max(2, int(330 * kk_ * k2))
-                b2 = bi.resize((max(2, int(bi.width * hb / bi.height)), hb), Image.BILINEAR)
-                bx = fx_ - im2.width // 2 + int((360 - _ct * 0 - _cl) * kk_ * sx / sy); by = fy_ - im2.height + int((290 - _ct) * kk_)
-                cv.paste(b2, (bx - b2.width // 2, by - b2.height // 2), b2)
+            if rball:
+                bi = _limg(_apath(ep, "L_B")); hb = max(2, int(CH * rball[2] * 2.0))
+                if "tint" not in _GL:
+                    from PIL import ImageChops as _IC
+                    tb = bi.copy(); rgb_ = _IC.multiply(tb.convert("RGB"), Image.new("RGB", tb.size, (255, 96, 118))); rgb_ = tb.convert("RGB"); rgb_.putalpha(tb.getchannel("A").point(lambda v: 255 if v > 24 else v)); _GL["tint"] = rgb_
+                b2 = _GL["tint"].resize((max(2, int(bi.width * hb / bi.height)), hb), Image.BILINEAR)
+                if not L.get("hang", True):   # rueda por el piso hacia la izquierda, girando
+                    ur_ = in_out_cubic(min(1.0, max(0.0, (lt - tc - 0.7) / 1.3))); rad_ = 0.43 * hb; pf_ = L["p0"][1] * CH - rad_
+                    dist_ = 0.75 * CW * ur_; cyb = rball[1] * CH + (pf_ - rball[1] * CH) * min(1.0, max(0.0, (lt - tc - 0.5) / 0.3)) ** 2
+                    cxb = rball[0] * CW - dist_; q_ = int(hb * 1.3); sq_ = Image.new('RGBA', (q_, q_), (0, 0, 0, 0)); sq_.paste(b2, ((q_ - b2.width) // 2, int(q_ / 2 - 0.57 * hb))); b2 = sq_.rotate(math.degrees(dist_ / max(1.0, rad_)), resample=Image.BILINEAR)
+                    rball = (cxb / CW, cyb / CH, rball[2])
+                bx_ = int(rball[0] * CW - b2.width / 2); by_ = int(rball[1] * CH - b2.height * (0.57 if L.get('hang', True) else 0.5))
+                if L.get("hang", True) and rball[2] > 0.01: ImageDraw.Draw(cv).line([(rball[0] * CW, by_ + b2.height * 0.03), (rball[0] * CW, 0)], fill=(24, 26, 40), width=3)
+                cv.paste(b2, (bx_, by_), b2)
             elif bola:
                 bi = _limg(_apath(ep, "L_B")); hb = int(CH * _lerp(L.get("s0", 0.4), L.get("s1", L.get("s0", 0.4)), u) * 1.05)
                 b2 = bi.resize((max(2, int(bi.width * hb / bi.height)), hb), Image.BILINEAR)
@@ -531,7 +550,7 @@ def _layers_scene(ep, spec, seed):
         if esc:
             _fx(cv, esc, lt, "post")
             for gl in esc["glows"]:
-                gs = int(gl["r"] * CW * 2); gi = _GL.setdefault((gs, gl["c"]), _mk_glow(gs, gl["c"]))
+                gs = int(gl["r"] * CW * 2); gk_ = (gs, gl["c"]); gi = _GL.get(gk_) or _GL.setdefault(gk_, _mk_glow(gs, gl["c"]))
                 fk = 1 + 0.07 * math.sin(lt * 13 + gl["flick"] * 2.1) + 0.04 * math.sin(lt * 29 + gl["flick"]) - (0.45 if gl["flick"] >= 2 and _hh(int(lt * 11), gl["flick"]) > 0.9 else 0.0) + 0.05 * math.sin(lt * 3.1)
                 al_ = gi.getchannel("A").point(lambda v, a=gl["a"] / 255.0 * fk: int(min(255, v * a)))
                 cv.paste(gi.convert("RGB"), (int(gl["x"] * CW - gs / 2), int(gl["y"] * CH - gs / 2)), al_)

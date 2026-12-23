@@ -55,54 +55,66 @@ def load(name):
     base = Image.new("RGBA", (720, 1280)); 
     for k in ("armBack", "legL", "legR", "torso", "head", "armFront"): base.alpha_composite(parts[k])
     bb = base.getchannel("A").getbbox() or (0, 0, 720, 1280)
-    _RIG[name] = (parts, bb); return _RIG[name]
+    _RIG[name] = (parts, bb); _BB.update({id(v): v.getchannel('A').getbbox() for v in parts.values()}); return _RIG[name]
 
-def _rot(img, ang, c, dx=0, dy=0):
-    out = img.rotate(ang, center=c, resample=Image.BICUBIC) if ang else img
-    if dx or dy:
-        t = Image.new("RGBA", img.size); t.paste(out, (int(dx), int(dy))); out = t
+_BB = {}
+def _rot(img, ang, c, dx=0, dy=0, out=None):
+    """gira y desplaza en UNA transformacion con subpixel (sin saltos de 1 px). Solo calcula la zona ocupada.
+    Con `out` compone encima; sin `out` devuelve una imagen nueva del mismo tamano."""
+    bb = _BB.get(id(img)) if out is not None else None
+    if bb is None: bb = img.getchannel("A").getbbox()
+    if out is None: out = Image.new("RGBA", img.size)
+    if not bb: return out
+    if abs(ang) < .01 and abs(dx) < .01 and abs(dy) < .01: out.alpha_composite(img.crop(bb), bb[:2]); return out
+    r = math.radians(-ang); co, si = math.cos(r), math.sin(r); cx, cy = c; tx, ty = cx + dx, cy + dy
+    P = [(tx + co * (x - cx) - si * (y - cy), ty + si * (x - cx) + co * (y - cy)) for x in (bb[0], bb[2]) for y in (bb[1], bb[3])]
+    x0 = max(0, int(min(q[0] for q in P)) - 2); y0 = max(0, int(min(q[1] for q in P)) - 2)
+    x1 = min(img.width, int(max(q[0] for q in P)) + 3); y1 = min(img.height, int(max(q[1] for q in P)) + 3)
+    if x1 <= x0 or y1 <= y0: return out
+    X, Y = tx - x0, ty - y0
+    out.alpha_composite(img.transform((x1 - x0, y1 - y0), Image.AFFINE, (co, si, cx - co * X - si * Y, -si, co, cy + si * X - co * Y), resample=Image.BILINEAR), (x0, y0))
     return out
 
 def pose(name, t, anim="idle", speed=1.0, flip=False, mouth=None, blink=True, nohead=False):
     """devuelve (imagen RGBA 720x1280 con la pose, bbox base)"""
-    parts, bb = load(name); ph = 2 * math.pi * 1.6 * speed * t
+    parts, bb = load(name); ph = 2 * math.pi * 1.05 * speed * t
     a = dict(legL=0, legR=0, armF=0, armB=0, head=0, body_dy=0, hx=0)
     br = 3 * math.sin(2 * math.pi * t / 3.8)
     if anim == "walk":
         s = math.sin(ph)
-        a.update(legL=22 * s, legR=-22 * s, armF=-24 * s, armB=24 * s, head=2.5 * math.sin(2 * ph), body_dy=-7 * abs(math.sin(ph)))
+        a.update(legL=22 * s, legR=-22 * s, armF=-24 * s, armB=24 * s, head=1.2 * math.sin(ph), body_dy=-5 * math.sin(ph) ** 2)
     elif anim == "wave":
-        a.update(armF=-118 + 12 * math.sin(2 * math.pi * 3.2 * t), body_dy=br * .5, head=2 * math.sin(2 * math.pi * t / 2))
+        a.update(armF=-118 + 13 * math.sin(2 * math.pi * 1.2 * t), body_dy=br * .5, head=2 * math.sin(2 * math.pi * t / 2))
     elif anim == "point":
         a.update(armF=-82 + 2 * math.sin(ph / 2), body_dy=br * .5, head=-4)
     elif anim == "scared":
-        a.update(armF=-35 + 6 * math.sin(ph * 4), armB=35 - 6 * math.sin(ph * 4), body_dy=br * .3, hx=2.5 * math.sin(ph * 7), head=3 * math.sin(ph * 5))
+        a.update(armF=-38 + 3 * math.sin(2 * math.pi * t * .6), armB=38 - 3 * math.sin(2 * math.pi * t * .6), body_dy=br * .4, head=2.5 * math.sin(2 * math.pi * t * .5))
     elif anim == "still":   # parado, inmovil (solo una respiracion minima)
         a.update(body_dy=0.8 * math.sin(2 * math.pi * t / 4.5))
     elif anim == "reach":   # criatura estira ambos brazos hacia adelante
-        a.update(armF=-95 + 5 * math.sin(ph / 2), armB=95 - 5 * math.sin(ph / 2), body_dy=br, head=4 * math.sin(ph / 3))
+        a.update(armF=-95 + 4 * math.sin(2 * math.pi * t * .4), armB=95 - 4 * math.sin(2 * math.pi * t * .4), body_dy=br, head=3 * math.sin(2 * math.pi * t * .3))
     elif anim == "creep":   # camina lento, cabeza ladeada
-        s = math.sin(ph * .5); a.update(legL=14 * s, legR=-14 * s, armF=-8 * s - 6, armB=8 * s + 6, head=-9 + 2 * math.sin(ph), body_dy=-4 * abs(s))
+        s = math.sin(ph * .5); a.update(legL=14 * s, legR=-14 * s, armF=-8 * s - 6, armB=8 * s + 6, head=-9 + 2 * math.sin(ph), body_dy=-4 * s * s)
     elif anim == "hold":   # sostiene algo adelante
         a.update(armF=-48, armB=40, body_dy=br)
     else:   # idle
         a.update(armF=2.2 * math.sin(2 * math.pi * t / 3.1), armB=-2.2 * math.sin(2 * math.pi * t / 3.1), body_dy=br, head=1.8 * math.sin(2 * math.pi * t / 4.4))
     out = Image.new("RGBA", (720, 1280)); dy = a["body_dy"]; hx = a["hx"]
-    out.alpha_composite(_rot(parts["armBack"], a["armB"], SH["back"], hx, dy))
-    out.alpha_composite(_rot(parts["legL"], a["legL"], HIP["L"]))
-    out.alpha_composite(_rot(parts["legR"], a["legR"], HIP["R"]))
-    out.alpha_composite(_rot(parts["torso"], 0, (360, 600), hx, dy))
-    hd = _rot(parts["head"], 0, NECK, hx, dy)
-    if blink and not name.startswith("C_") and (t % 3.4) < 0.12:   # parpadeo: parpados del color de la piel
+    _rot(parts["armBack"], a["armB"], SH["back"], hx, dy, out=out)
+    _rot(parts["legL"], a["legL"], HIP["L"], out=out)
+    _rot(parts["legR"], a["legR"], HIP["R"], out=out)
+    _rot(parts["torso"], 0, (360, 600), hx, dy, out=out)
+    hd = parts["head"].copy()
+    if blink and not name.startswith("C_") and ((t + 1.6) % 3.4) < 0.12:   # parpadeo: parpados del color de la piel
         sk = parts["head"].getpixel((360, 215)); d = ImageDraw.Draw(hd, "RGBA")
-        for cx in (312 + hx, 408 + hx): d.ellipse([cx - 30, 280 + dy - 6, cx + 30, 296 + dy + 10], fill=sk); d.line([cx - 24, 292 + dy, cx + 24, 292 + dy], fill=(16, 19, 31, 255), width=5)
+        for cx in (312, 408): d.ellipse([cx - 30, 280 - 6, cx + 30, 296 + 10], fill=sk); d.line([cx - 24, 292, cx + 24, 292], fill=(16, 19, 31, 255), width=5)
     if mouth and not name.startswith("C_"):   # boca abierta: hablar (se mueve) o miedo (fija)
         op = (6 + 16 * abs(math.sin(t * 9))) if mouth == "talk" else 22
-        ImageDraw.Draw(hd, "RGBA").ellipse([360 - 26 + hx, 358 + dy - 2, 360 + 26 + hx, 358 + dy + op], fill=(70, 16, 28, 255), outline=(16, 19, 31, 255), width=5)
-    if not nohead: out.alpha_composite(_rot(hd, a["head"], NECK))
-    out.alpha_composite(_rot(parts["armFront"], a["armF"], SH["front"], hx, dy))
-    lean = {"walk": 3.0, "scared": -4 + 2.5 * math.sin(ph * 6), "creep": 5.0 + 1.5 * math.sin(ph), "reach": 2.0 * math.sin(ph / 2)}.get(anim, 1.4 * math.sin(2 * math.pi * t / 3.4))   # peso del cuerpo: inclinacion alrededor de los pies
-    out = out.rotate(lean, center=(360, 1180), resample=Image.BICUBIC)
+        ImageDraw.Draw(hd, "RGBA").ellipse([360 - 26 , 358 - 2, 360 + 26 , 358 + op], fill=(70, 16, 28, 255), outline=(16, 19, 31, 255), width=5)
+    if not nohead: _rot(hd, a["head"], NECK, hx, dy, out=out)
+    _rot(parts["armFront"], a["armF"], SH["front"], hx, dy, out=out)
+    lean = {"walk": 3.0, "scared": -3 + 1.2 * math.sin(2 * math.pi * t * .5), "creep": 5.0 + 1.0 * math.sin(ph * .5), "reach": 2.0 * math.sin(ph / 2)}.get(anim, 1.4 * math.sin(2 * math.pi * t / 3.4))   # peso del cuerpo: inclinacion alrededor de los pies
+    out = _rot(out, lean, (360, 1180))
     if name == "C_NENA":   # aura: borde de luz fria/roja para que se despegue del fondo
         from PIL import ImageFilter
         al = out.getchannel("A").filter(ImageFilter.GaussianBlur(26)).point(lambda v: int(v * .75)); au = Image.new("RGBA", out.size, (120, 90, 220, 0) if name == "C_SOMBRA" else (200, 200, 255, 0)); au.putalpha(al)

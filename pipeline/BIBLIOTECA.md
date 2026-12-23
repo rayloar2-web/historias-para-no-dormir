@@ -7,5 +7,7 @@
 **Objetos sueltos** (`"src":"L_ARBOLNAV"` etc.): PUERTA, PUERTA_AB, VENTANA, TELEFONO, LINTERNA, ESPEJO, SILLA, MESA, REGALO, ARBOLNAV, VELA, CHORIZOS, GANCHO.
 **Profundidad automática**: en escenas `esc`, cada capa con `pie` escala sola según su y (s = altura·(pie−.45)); bruma azul a lo lejos, sombras de contacto y de objetos, viñeta de piso. `fixs:1` la desactiva, `k` ajusta.
 **Vida de escenarios** (automática por `FX` en escenarios.py): nieve, estrellas que titilan, nubes pasando por la luna, luces del árbol que parpadean, luciérnagas, ojos de búho, hojas, polvo en la luz, tubos que fallan, luces con caídas. Personajes con inclinación de peso al caminar/asustarse.
+**Transformación** (`clin: seg` en capa rig): el personaje se comprime a su centro y de ahí sale la bola; `hang:false` = cae y rueda. Movimientos SIEMPRE lentos (<2 cambios de sentido por segundo): nada de temblor.
+**Re-render parcial**: `RANGE="6-12,22-25"` antes de make_video.py (mismo WORK). Hoja de cuadros: `pipeline/hoja.py`.
 **Planos** (Opus): general s .26-.34 pie .72-.80; entero s .38-.46 pie .86-.94; medio z 1.12-1.25; cara solo susto. Ejemplo completo: `assets/119_lay.json` + `stories/119_demo_catalogo.json`.
 Vista previa de todo: `assets/catalogo/_hoja_escenarios.png`, `_hoja_personajes.png`.

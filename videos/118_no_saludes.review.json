@@ -1,37 +1,21 @@
-[
- {
-  "score": 7,
-  "ok": false,
-  "issues": [
-   {
-    "t": "00:00",
-    "type": "ritmo",
-    "severity": "media",
-    "detail": "El gancho inicial es un poco lento y la transición de texto es estática.",
-    "fix": "Añadir un ligero zoom in o movimiento de cámara para aumentar la tensión desde el segundo 0."
-   },
-   {
-    "t": "00:05",
-    "type": "escena_estatica",
-    "severity": "baja",
-    "detail": "El personaje del carnicero permanece estático mientras se narra.",
-    "fix": "Añadir un ligero balanceo o parpadeo al personaje para mantener el dinamismo."
-   },
-   {
-    "t": "00:15",
-    "type": "texto_ilegible",
-    "severity": "media",
-    "detail": "El texto se superpone con elementos visuales oscuros, dificultando la lectura.",
-    "fix": "Añadir un borde negro o una sombra paralela más pronunciada al texto para mejorar el contraste."
-   },
-   {
-    "t": "00:30",
-    "type": "animacion_robotica",
-    "severity": "baja",
-    "detail": "El movimiento del gancho es lineal y poco natural.",
-    "fix": "Aplicar una curva de easing (ease-in-out) para que el movimiento sea más fluido."
-   }
-  ],
-  "summary": "El video tiene una narrativa sólida y un estilo visual coherente, pero carece de dinamismo en las animaciones y legibilidad en los subtítulos. Se requiere mejorar el contraste del texto y añadir micro-movimientos para evitar la sensación de estática."
- }
-]
+{
+ "score": 6,
+ "ok": false,
+ "issues": [
+  {
+   "t": "00:00",
+   "type": "audio",
+   "severity": "media",
+   "detail": "El gancho es un poco lento en arrancar con la voz sobre el texto inicial.",
+   "fix": "Ajustar la entrada de audio para enganchar en el segundo 0."
+  },
+  {
+   "t": "00:06",
+   "type": "corte_muerto",
+   "severity": "baja",
+   "detail": "Micro corte de transicion entre el choricero y la escena siguiente.",
+   "fix": "Suavizar la transicion o fusionar fotogramas para mantener flujo continuo."
+  }
+ ],
+ "summary": "El video cuenta con una buena atmosfera de terror y subtitulos sincronizados. Sin embargo, se pueden mejorar algunos detalles de transicion y ritmo en los primeros segundos para maximizar la retencion."
+}

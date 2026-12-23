@@ -355,7 +355,7 @@ def render_frame(f):
         from scenes_flatglow import flatglow
         img = flatglow(img, T, lt, idx, SCARE)
     # cut transition: quick glitch + flash
-    if lt < 0.2 and (idx > 0 or kk > 0):
+    if lt < 0.2 and (idx > 0 or kk > 0) and not STORY.get('directed'):   # en 'directed' corte limpio: el glitch partia a los personajes
         img = glitch(img, (14 if (idx == SCARE and kk == 0) else 5) * (1 - lt / 0.2))
     if idx == SCARE and kk == 0 and lt < 0.5:
         k = max(0, 1 - lt / 0.5)
@@ -387,7 +387,12 @@ def render_frame(f):
 import multiprocessing as mp
 if __name__ == '__main__':
     with mp.get_context('fork').Pool(4) as pool:
-        for _ in pool.imap_unordered(render_frame, range(nfr), chunksize=6): pass
+        # RANGE="6-12,22-25" (segundos): re-renderiza solo ese tramo si WORK ya tiene todos los cuadros de un render previo
+        _r = os.environ.get("RANGE"); _fs = range(nfr)
+        if _r:
+            if len([x for x in os.listdir("frames2") if x.endswith(".png")]) != nfr: raise SystemExit("RANGE: faltan cuadros previos en WORK, hacer render completo")
+            _fs = sorted({f for q in _r.split(",") for a, z in [map(float, q.split("-"))] for f in range(max(0, int(a * FPS)), min(nfr, int(z * FPS) + 1))})
+        for _ in pool.imap_unordered(render_frame, _fs, chunksize=6): pass
 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", "frames2/f%05d.png", "-i", "audio.wav",
                 "-vf", "scale=1080:1920:flags=lanczos,unsharp=5:5:0.6", "-c:v", "libx264", "-preset", "medium", "-crf", "27", "-maxrate", "5M", "-bufsize", "10M", "-pix_fmt", "yuv420p",
                 "-c:a", "aac", "-b:a", "192k", "-shortest", OUTNAME], check=True)
