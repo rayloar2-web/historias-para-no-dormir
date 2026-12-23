@@ -1,0 +1,16 @@
+exec(open('d.py').read().split("W2=")[0])
+W2=('char-widower','char-daughter')
+mk('F_marco','MB',rm=W2,vb='500 40 220 391',bright=3)
+mk('F_plato','MB',rm=W2,vb='85 640 220 391',bright=1.8)
+mk('F_manos','MB',rm=('char-daughter',),vb='85 560 260 462',bright=1.8)
+# retrato: viudo dentro del marco
+r=E.parse(A+'MC.svg').getroot()
+for c in list(r):
+    if not c.tag.endswith('defs') and c.get('id')!='widower_main':r.remove(c)
+r.set('viewBox','190 130 340 470');r.set('width','340');r.set('height','470')
+s=E.tostring(r,encoding='unicode')
+open('F_retrato.html','w').write('<body style="margin:0;background:radial-gradient(circle at 50%% 75%%,#4a3420,#0c131c 70%%)"><div style="position:absolute;left:170px;top:190px;width:340px;height:470px;border:22px solid #3a2415;outline:3px solid #7a5230;background:#5b6470;overflow:hidden;filter:sepia(.35) brightness(1.5)">%s</div><div style="position:absolute;left:100px;top:270px;width:260px;height:34px;background:#050505;transform:rotate(-45deg)"></div>'%s)
+subprocess.run(['google-chrome','--headless','--no-sandbox','--hide-scrollbars','--window-size=720,1280','--screenshot=F_retrato.png','F_retrato.html'],capture_output=True)
+c=Image.new('RGB',(4*365,640),'#444')
+for i,f in enumerate(['F_marco','F_plato','F_manos','F_retrato']):c.paste(Image.open(f+'.png').convert('RGB').resize((360,640)),(i*365,0))
+c.save('s2.png')
