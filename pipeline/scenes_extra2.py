@@ -423,9 +423,9 @@ def _layers_scene(ep, spec, seed):
             if L.get("rig"):
                 if _rig is None:
                     import rig as _R; _rig = _R
-                rimg, bb = _rig.pose(L["rig"], lt + L.get("toff", 0.0), L.get("anim", "idle"), L.get("speed", 1.0), L.get("flip", False))
+                rimg, bb = _rig.pose(L["rig"], lt + L.get("toff", 0.0), L.get("anim", "idle"), L.get("speed", 1.0), L.get("flip", False), L.get("mouth"))
                 if L.get("flip"): bb = (720 - bb[2], bb[1], 720 - bb[0], bb[3])
-                img = rimg.crop((max(0, bb[0] - 110), max(0, bb[1] - 40), min(720, bb[2] + 110), bb[3])); hb0 = bb[3] - bb[1]
+                img = rimg.crop((max(0, bb[0] - (320 if L['rig'].startswith('C_') else 110)), max(0, bb[1] - 40), min(720, bb[2] + (320 if L['rig'].startswith('C_') else 110)), bb[3])); hb0 = bb[3] - bb[1]
             else:
                 img = _limg(_apath(ep, L["src"])); hb0 = None
             if bola:

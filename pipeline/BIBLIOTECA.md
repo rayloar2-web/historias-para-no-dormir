@@ -1,0 +1,9 @@
+# Biblioteca de producción (reusar en cada capítulo; agregar si falta algo)
+
+**Personajes PNJ** (`assets/catalogo/L_*.svg`, rig `pipeline/rig.py`): JOVEN, ABUELA, CARNICERO, VECINA, POLICIA, NINO, REPARTIDOR, CURA, DOCTOR, NOVIA, CHICA, SERENO. Capa: `{"rig":"L_JOVEN","pie":1,"p0":[x,pie],"s0":.40,"anim":"walk","mouth":"talk"}`.
+**Criaturas** (`pipeline/criaturas.py`, ids del maniquí): C_SOMBRA, C_ARBOL, C_NENA, C_MUNECO (+ estáticos L_MONSTRUO, L_SOMBRA, L_RAMA, L_NENA, L_MUNECO, L_ASOMADO). Nueva: agregar `mk("C_X", ...)` en criaturas.py y correrlo.
+**Animaciones** (`anim`): idle (respira, mira), walk, wave, point, scared, hold, reach (brazos al frente), creep (lento, cabeza ladeada). Extras: `mouth` = "talk"/"open", parpadeo automático, `speed`, `toff`, `flip`.
+**Escenarios** (`pipeline/escenarios.py`, `"esc":"nombre"` en el shot): calle, casa, pasillo(=hospital), iglesia, dormitorio, cocina, sotano, plaza, bosque, azotea, tienda. Cada uno trae capas con paralaje (cielo/casas/suelo/objetos/primer plano), luces parpadeantes, niebla y la luz (`luz`,`dirx`) para relight + sombras. Nuevo: función en escenarios.py + `BUILD.update`.
+**Objetos sueltos** (`"src":"L_ARBOLNAV"` etc.): PUERTA, PUERTA_AB, VENTANA, TELEFONO, LINTERNA, ESPEJO, SILLA, MESA, REGALO, ARBOLNAV, VELA, CHORIZOS, GANCHO.
+**Planos** (Opus): general s .26-.34 pie .72-.80; entero s .38-.46 pie .86-.94; medio z 1.12-1.25; cara solo susto. Ejemplo completo: `assets/119_lay.json` + `stories/119_demo_catalogo.json`.
+Vista previa de todo: `assets/catalogo/_hoja_escenarios.png`, `_hoja_personajes.png`.

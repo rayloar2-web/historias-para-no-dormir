@@ -180,7 +180,8 @@
 0.9
 ],
 "s0": 0.33,
-"anim": "wave"
+"anim": "wave",
+"mouth": "talk"
 }
 ]
 },
@@ -244,19 +245,15 @@
 "hand": 0.1,
 "layers": [
 {
-"src": "L_SOMBRA",
+"rig": "C_SOMBRA",
 "pie": 1,
 "p0": [
 0.5,
-0.6
+0.62
 ],
-"s0": 0.22,
-"a0": 0,
-"a1": 1,
-"t": [
-0.8,
-1.6
-]
+"s0": 0.3,
+"anim": "creep",
+"speed": 0.6
 },
 {
 "rig": "L_JOVEN",
@@ -289,13 +286,24 @@
 "hand": 0.35,
 "layers": [
 {
-"src": "L_SOMBRA",
+"rig": "C_SOMBRA",
 "pie": 1,
 "p0": [
 0.5,
-0.6
+0.64
 ],
-"s0": 0.22
+"s0": 0.34,
+"p1": [
+0.5,
+0.7
+],
+"t": [
+0,
+4
+],
+"ease": "lin",
+"anim": "reach",
+"speed": 0.8
 },
 {
 "rig": "L_JOVEN",
@@ -305,7 +313,8 @@
 0.94
 ],
 "s0": 0.46,
-"anim": "scared"
+"anim": "scared",
+"mouth": "open"
 }
 ]
 }

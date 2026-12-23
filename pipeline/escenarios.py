@@ -88,10 +88,16 @@ def pasillo():
     d.polygon([(0, 0), (0, CH), (VP[0] - fw, HZ + 120), (VP[0] - fw, HZ - 120)], fill=(58, 86, 86, 255))        # pared izq
     d.polygon([(CW, 0), (CW, CH), (VP[0] + fw, HZ + 120), (VP[0] + fw, HZ - 120)], fill=(52, 78, 80, 255))      # pared der
     d.rectangle([VP[0] - fw, HZ - 120, VP[0] + fw, HZ + 120], fill=(6, 8, 16, 255)); d.rectangle([VP[0] - 70, HZ - 60, VP[0] + 70, HZ + 120], fill=(26, 10, 18, 255))
-    for k, t in enumerate((.16, .36, .54, .7)):   # puertas en perspectiva
-        for side in (-1, 1):
-            xn = VP[0] + side * (fw + (CW / 2 - fw) * (1 - t)); ww = (CW / 2 - fw) * (1 - t) * .22; hh = (HZ + 120 - (HZ - 120)) / 2 + (CH / 2 - 120) * (1 - t)
-            x2 = xn + side * ww; d.polygon([(xn, HZ + 120 + (CH - HZ - 120) * (1 - t) * .55), (x2, HZ + 120 + (CH - HZ - 120) * (1 - t) * .55 - 0), (x2, HZ - hh * .35), (xn, HZ - hh * .45)], fill=(34, 22, 26, 255))
+    def wp(side, x, fr):
+        u = x / (VP[0] - fw) if side < 0 else (CW - x) / (VP[0] - fw)    # 0 cerca, 1 lejos
+        yb = CH + (HZ + 120 - CH) * u; yt = 0 + (HZ - 120) * u; return (x, yb + (yt - yb) * fr)
+    for side in (-1, 1):
+        for (ua, ub) in ((.08, .22), (.36, .46), (.58, .66), (.76, .82)):
+            xa = (ua * (VP[0] - fw)) if side < 0 else CW - ua * (VP[0] - fw); xb = (ub * (VP[0] - fw)) if side < 0 else CW - ub * (VP[0] - fw)
+            q = [wp(side, xa, 0), wp(side, xa, .74), wp(side, xb, .74), wp(side, xb, 0)]; d.polygon(q, fill=(70, 46, 40, 255), outline=(14, 18, 24, 255))
+            m = [wp(side, xa, 0), wp(side, xa, .78), wp(side, xb, .78), wp(side, xb, 0)]; d.line(m + [m[0]], fill=(200, 210, 200, 255), width=5)
+            kx = xa + (xb - xa) * .8; ky = wp(side, kx, .36)[1]; d.ellipse([kx - 6, ky - 6, kx + 6, ky + 6], fill=(255, 210, 120, 255))
+            pn = wp(side, xa + (xb - xa) * .5, .6); d.rectangle([pn[0] - 12, pn[1] - 8, pn[0] + 12, pn[1] + 8], fill=(230, 236, 230, 255))
     for k in range(1, 9): y = HZ + 120 + (CH - HZ - 120) * (k / 9) ** 2; d.line([(VP[0] - fw - (y - HZ - 120) * .52, y), (VP[0] + fw + (y - HZ - 120) * .52, y)], fill=(34, 48, 56, 255), width=4)
     L["back"].append((p, .5))
     tubes = Image.new("RGBA", (CW, CH), (0, 0, 0, 0)); td = ImageDraw.Draw(tubes)
@@ -104,3 +110,131 @@ BUILD = {"calle": calle, "casa": casa, "pasillo": pasillo}
 def build(name):
     if name not in _C: _C[name] = BUILD[name]()
     return _C[name]
+
+
+# ---------- escenarios adicionales (biblioteca) ----------
+def _wall(c0, c1, stripe=None):
+    im = _grad(CW, CH, c0, c1); d = ImageDraw.Draw(im)
+    if stripe:
+        for x in range(0, CW, 64): d.line([(x, 0), (x, HZ + 60)], fill=stripe, width=16)
+    return im
+
+def _floor(im, col, line, y0=None, planks=True):
+    y0 = y0 or HZ + 62; d = ImageDraw.Draw(im); d.polygon([(0, CH), (CW, CH), (CW, y0), (0, y0)], fill=col)
+    if planks:
+        for k in range(-7, 9): d.line([(VP[0] + k * 34, y0), (VP[0] + k * 200, CH)], fill=line, width=5)
+    for k in range(1, 10): y = y0 + (CH - y0) * (k / 10) ** 1.7; d.line([(0, y), (CW, y)], fill=line, width=4)
+    d.rectangle([0, y0 - 24, CW, y0 + 2], fill=(236, 226, 214, 255))
+
+def _win(d, x0, y0, x1, y1, moon=True, frame=(236, 226, 214, 255)):
+    d.rectangle([x0, y0, x1, y1], fill=(18, 24, 56, 255)); d.rectangle([x0, y0, x1, y1], outline=frame, width=14); d.line([((x0 + x1) // 2, y0), ((x0 + x1) // 2, y1)], fill=frame, width=10)
+    if moon: d.ellipse([x1 - 90, y0 + 50, x1 - 30, y0 + 110], fill=(238, 240, 255, 255))
+
+def _base(): return {"back": [], "fg": [], "glows": []}
+def _vig(L): L["fg"].append((_edge(), 1.4))
+def _edge():
+    if "edge" not in _C:
+        im = Image.new("RGBA", (CW, CH), (0, 0, 0, 0)); d = ImageDraw.Draw(im); d.polygon([(0, CH), (0, 1560), (240, 1680), (180, CH)], fill=(6, 8, 16, 255)); d.polygon([(CW, CH), (CW, 1600), (CW - 220, 1700), (CW - 160, CH)], fill=(6, 8, 16, 255)); _C["edge"] = im
+    return _C["edge"]
+
+def dormitorio():
+    L = _base(); w = _wall((44, 40, 82), (28, 26, 56), (52, 48, 90)); d = ImageDraw.Draw(w); _win(d, 700, 320, 940, 740)
+    d.rectangle([60, 300, 250, 800], fill=(40, 30, 40, 255)); d.line([(155, 300), (155, 800)], fill=(20, 14, 22, 255), width=8)       # placard
+    d.rectangle([260, HZ - 80, 640, HZ + 70], fill=(70, 70, 140, 255)); d.rectangle([260, HZ - 140, 330, HZ + 70], fill=(150, 150, 210, 255))   # cama
+    d.rectangle([300, HZ - 150, 400, HZ - 90], fill=(230, 230, 245, 255)); L["back"].append((w, .25))
+    fl = Image.new("RGBA", (CW, CH), (0, 0, 0, 0)); _floor(fl, (84, 56, 54, 255), (56, 36, 36, 255)); fd = ImageDraw.Draw(fl); fd.ellipse([300, 1300, 900, 1560], fill=(60, 80, 120, 255)); L["back"].append((fl, .8))
+    nt = Image.new("RGBA", (CW, CH), (0, 0, 0, 0)); nd = ImageDraw.Draw(nt); nd.rectangle([700, 880, 820, HZ + 70], fill=(96, 60, 50, 255)); nd.polygon([(730, 790), (790, 790), (810, 880), (710, 880)], fill=(255, 224, 150, 255)); L["back"].append((nt, 1.0))
+    L["glows"].append(dict(x=.7, y=.43, r=.4, c=(255, 214, 140), a=110, flick=1)); _vig(L); L["fog"] = dict(y=.7, a=35); L["luz"] = ("lampara", 1); return L
+
+def cocina():
+    L = _base(); w = _wall((60, 74, 84), (40, 52, 66)); d = ImageDraw.Draw(w)
+    for x in range(0, CW, 90):
+        for y in range(240, HZ + 60, 90): d.rectangle([x, y, x + 86, y + 86], outline=(150, 170, 180, 255), width=3)
+    d.rectangle([80, 380, 330, HZ + 60], fill=(210, 214, 222, 255)); d.rectangle([80, 380, 330, 520], outline=(120, 124, 140, 255), width=6)    # heladera
+    d.rectangle([400, HZ - 20, CW, HZ + 62], fill=(86, 70, 62, 255)); d.rectangle([420, 300, 620, 520], fill=(40, 36, 52, 255)); _win(d, 700, 300, 950, 620)
+    L["back"].append((w, .25)); fl = Image.new("RGBA", (CW, CH), (0, 0, 0, 0)); fd = ImageDraw.Draw(fl); _floor(fl, (180, 180, 190, 255), (70, 70, 90, 255), planks=False)
+    for i in range(-8, 9):
+        for j in range(8):
+            if (i + j) % 2: y0 = HZ + 62 + (CH - HZ - 62) * (j / 8) ** 1.6; y1 = HZ + 62 + (CH - HZ - 62) * ((j + 1) / 8) ** 1.6; fd.polygon([(VP[0] + i * (60 + 300 * j / 8), y0), (VP[0] + (i + 1) * (60 + 300 * j / 8), y0), (VP[0] + (i + 1) * (60 + 300 * (j + 1) / 8), y1), (VP[0] + i * (60 + 300 * (j + 1) / 8), y1)], fill=(60, 60, 84, 255))
+    L["back"].append((fl, .8)); lp = Image.new("RGBA", (CW, CH), (0, 0, 0, 0)); ImageDraw.Draw(lp).line([(540, 0), (540, 420)], fill=(20, 20, 30, 255), width=6)
+    lp.alpha_composite(_cone(700, 1200, (255, 230, 170), 60), (190, 420)); ImageDraw.Draw(lp).polygon([(440, 420), (640, 420), (600, 370), (480, 370)], fill=(255, 232, 170, 255)); L["back"].append((lp, 1.0))
+    L["glows"].append(dict(x=.5, y=.22, r=.5, c=(255, 230, 170), a=120, flick=2)); _vig(L); L["luz"] = ("lampara", 0); return L
+
+def sotano():
+    L = _base(); w = _grad(CW, CH, (30, 28, 36), (18, 18, 26)); d = ImageDraw.Draw(w)
+    for y in range(120, HZ + 80, 56):
+        for x in range(0, CW, 120): off = 60 if (y // 56) % 2 else 0; d.rectangle([x - off, y, x - off + 116, y + 52], fill=(70, 50, 48, 255), outline=(38, 28, 30, 255), width=3)
+    for x in (200, 540, 880): d.rectangle([x, 0, x + 26, HZ + 70], fill=(60, 66, 80, 255))
+    d.line([(0, 180), (CW, 220)], fill=(60, 66, 80, 255), width=22); L["back"].append((w, .25))
+    st = Image.new("RGBA", (CW, CH), (0, 0, 0, 0)); sd = ImageDraw.Draw(st)
+    for k in range(10): sd.polygon([(700 + k * 30, 200 + k * 60), (1080, 200 + k * 60), (1080, 260 + k * 60), (700 + k * 30, 260 + k * 60)], fill=(110, 76, 56, 255), outline=(40, 28, 24, 255))
+    for (x, y, wd) in ((80, HZ - 120, 200), (300, HZ - 80, 150)): sd.rectangle([x, y, x + wd, HZ + 60], fill=(120, 90, 56, 255), outline=(50, 34, 20, 255), width=6)
+    L["back"].append((st, .5)); fl = Image.new("RGBA", (CW, CH), (0, 0, 0, 0)); _floor(fl, (52, 52, 64, 255), (34, 34, 44, 255), planks=False); L["back"].append((fl, .85))
+    bu = Image.new("RGBA", (CW, CH), (0, 0, 0, 0)); bd = ImageDraw.Draw(bu); bd.line([(540, 0), (540, 480)], fill=(20, 20, 30, 255), width=6); bd.ellipse([500, 470, 580, 530], fill=(255, 232, 150, 255)); L["back"].append((bu, 1.0))
+    L["glows"].append(dict(x=.5, y=.26, r=.6, c=(255, 214, 140), a=130, flick=3)); _vig(L); L["fog"] = dict(y=.72, a=60); L["luz"] = ("linterna", 0); return L
+
+def hospital():
+    L = pasillo.__wrapped__() if hasattr(pasillo, "__wrapped__") else pasillo(); return L
+
+def iglesia():
+    L = _base(); w = _grad(CW, CH, (30, 28, 56), (14, 14, 30)); d = ImageDraw.Draw(w); fw = 200
+    d.polygon([(VP[0] - fw, HZ - 160), (VP[0] + fw, HZ - 160), (VP[0] + fw, HZ + 110), (VP[0] - fw, HZ + 110)], fill=(52, 48, 84, 255)); d.rounded_rectangle([VP[0] - 70, HZ - 320, VP[0] + 70, HZ - 160], radius=60, fill=(60, 120, 150, 255))
+    d.rectangle([VP[0] - 14, HZ - 270, VP[0] + 14, HZ - 190], fill=(236, 226, 214, 255)); d.rectangle([VP[0] - 44, HZ - 240, VP[0] + 44, HZ - 218], fill=(236, 226, 214, 255))
+    for side in (-1, 1):
+        d.polygon([(VP[0] + side * fw, HZ - 160), (VP[0] + side * 520, 0), (VP[0] + side * 540, CH), (VP[0] + side * fw, HZ + 110)], fill=(38, 34, 66, 255))
+        for k in range(4): x = VP[0] + side * (fw + 70 + k * 80); d.rounded_rectangle([x - 22, 300 - k * 30, x + 22, 560], radius=22, fill=(90, 60, 130, 255))
+    L["back"].append((w, .3)); fl = Image.new("RGBA", (CW, CH), (0, 0, 0, 0)); _floor(fl, (70, 62, 80, 255), (40, 36, 52, 255)); fd = ImageDraw.Draw(fl)
+    for side in (-1, 1):
+        for k in range(5): t = k / 5; yb = HZ + 110 + (CH - HZ - 110) * t ** 1.6; xx = VP[0] + side * (fw + 60 + 260 * t ** 1.4); fd.rectangle([min(xx, xx - side * 220 * (.3 + t)), yb - 90 * (.3 + t), max(xx, xx - side * 220 * (.3 + t)), yb], fill=(110, 76, 56, 255), outline=(40, 28, 24, 255), width=3)
+    fd.rectangle([VP[0] - 230, HZ + 40, VP[0] + 230, HZ + 120], fill=(236, 226, 214, 255)); L["back"].append((fl, .8))
+    for x in (VP[0] - 160, VP[0] - 70, VP[0] + 70, VP[0] + 160): L["glows"].append(dict(x=x / CW, y=.45, r=.14, c=(255, 150, 60), a=130, flick=int(x) % 5))
+    _vig(L); L["fog"] = dict(y=.66, a=45); L["luz"] = ("vela", 0); return L
+
+def plaza():
+    rs = random.Random(11); L = _base(); sk = _grad(CW, CH, (14, 18, 46), (56, 42, 94)); d = ImageDraw.Draw(sk)
+    for _ in range(80): d.ellipse([(x := rs.randint(0, CW)), (y := rs.randint(0, HZ - 150)), x + 3, y + 3], fill=(230, 230, 255, 200))
+    sk.alpha_composite(_glow(800, (150, 190, 255), 110), (620 - 400, 260 - 400)); d.ellipse([560, 210, 680, 330], fill=(238, 240, 255, 255)); _houses(d, -40, CW + 40, HZ + 10, rs, (26, 32, 70, 255), lit=.3, hmin=200, hmax=360); L["back"].append((sk, .12))
+    tr = Image.new("RGBA", (CW, CH), (0, 0, 0, 0)); td = ImageDraw.Draw(tr)
+    for x in (100, 420, 760, 980):
+        td.rectangle([x - 14, HZ - 280, x + 14, HZ + 100], fill=(20, 16, 24, 255))
+        for a in range(-3, 4): td.line([(x, HZ - 200 - abs(a) * 20), (x + a * 70, HZ - 380 + abs(a) * 40)], fill=(20, 16, 24, 255), width=10)
+    L["back"].append((tr, .45)); gr = Image.new("RGBA", (CW, CH), (0, 0, 0, 0)); gd = ImageDraw.Draw(gr); gd.polygon([(0, CH), (CW, CH), (CW, HZ + 100), (0, HZ + 100)], fill=(30, 46, 50, 255))
+    gd.polygon([(VP[0] - 60, HZ + 100), (VP[0] + 60, HZ + 100), (CW, CH), (0, CH)], fill=(96, 90, 100, 255)); gd.rectangle([760, HZ + 40, 1010, HZ + 70], fill=(110, 76, 56, 255)); gd.rectangle([770, HZ + 70, 790, HZ + 150], fill=(20, 16, 24, 255)); gd.rectangle([980, HZ + 70, 1000, HZ + 150], fill=(20, 16, 24, 255))
+    L["back"].append((gr, .85)); lp = Image.new("RGBA", (CW, CH), (0, 0, 0, 0)); ld = ImageDraw.Draw(lp); lp.alpha_composite(_cone(520, 760, (255, 201, 74), 80), (40, 780)); ld.rectangle([284, 720, 300, 1560], fill=(12, 14, 30, 255)); ld.ellipse([250, 700, 334, 752], fill=(255, 224, 140, 255)); L["back"].append((lp, 1.0))
+    L["glows"].append(dict(x=.27, y=.37, r=.42, c=(255, 201, 74), a=120, flick=1)); _vig(L); L["fog"] = dict(y=.6, a=60); L["luz"] = ("farol", -1); return L
+
+def bosque():
+    rs = random.Random(13); L = _base(); sk = _grad(CW, CH, (10, 16, 36), (30, 36, 70)); d = ImageDraw.Draw(sk); sk.alpha_composite(_glow(900, (150, 190, 255), 90), (820 - 450, 300 - 450)); d.ellipse([760, 240, 880, 360], fill=(238, 240, 255, 255)); L["back"].append((sk, .1))
+    for k, (col, n, par, h) in enumerate(((  (22, 30, 56, 255), 9, .25, 620), ((16, 22, 44, 255), 7, .5, 800), ((10, 14, 30, 255), 5, .8, 1000))):
+        im = Image.new("RGBA", (CW, CH), (0, 0, 0, 0)); id_ = ImageDraw.Draw(im)
+        for i in range(n):
+            x = int((i + .5) * CW / n + rs.randint(-40, 40)); id_.rectangle([x - 18 - k * 6, HZ - h // 2 + 40, x + 18 + k * 6, HZ + 150 + k * 40], fill=col)
+            for a in range(3): y = HZ - h // 2 + 90 + a * 90; id_.line([(x, y), (x + rs.choice((-1, 1)) * rs.randint(90, 200), y - rs.randint(50, 120))], fill=col, width=14 - k * 2)
+        L["back"].append((im, par))
+    gr = Image.new("RGBA", (CW, CH), (0, 0, 0, 0)); gd = ImageDraw.Draw(gr); gd.polygon([(0, CH), (CW, CH), (CW, HZ + 120), (0, HZ + 120)], fill=(20, 30, 34, 255)); gd.polygon([(VP[0] - 50, HZ + 120), (VP[0] + 50, HZ + 120), (CW - 120, CH), (120, CH)], fill=(54, 50, 56, 255)); L["back"].append((gr, .9))
+    fg = Image.new("RGBA", (CW, CH), (0, 0, 0, 0)); fd = ImageDraw.Draw(fg)
+    for x in (30, 1040): fd.rectangle([x - 40, 0, x + 40, CH], fill=(6, 8, 14, 255))
+    L["fg"].append((fg, 1.6)); L["glows"].append(dict(x=.76, y=.15, r=.5, c=(150, 190, 255), a=70, flick=1)); L["fog"] = dict(y=.62, a=90); L["luz"] = ("luna", -1); return L
+
+def azotea():
+    rs = random.Random(17); L = _base(); sk = _grad(CW, CH, (12, 16, 44), (60, 44, 98)); d = ImageDraw.Draw(sk)
+    for _ in range(100): d.ellipse([(x := rs.randint(0, CW)), (y := rs.randint(0, HZ)), x + 3, y + 3], fill=(230, 230, 255, 200))
+    sk.alpha_composite(_glow(900, (150, 190, 255), 110), (260 - 450, 300 - 450)); d.ellipse([200, 240, 320, 360], fill=(238, 240, 255, 255)); sd = ImageDraw.Draw(sk); _houses(sd, -40, CW + 40, HZ + 40, rs, (28, 34, 74, 255), lit=.4, hmin=200, hmax=520); L["back"].append((sk, .12))
+    tk = Image.new("RGBA", (CW, CH), (0, 0, 0, 0)); td = ImageDraw.Draw(tk); td.ellipse([700, 500, 960, 600], fill=(70, 74, 100, 255)); td.rectangle([700, 550, 960, 800], fill=(70, 74, 100, 255)); td.rectangle([730, 800, 740, HZ + 100], fill=(30, 30, 40, 255)); td.rectangle([920, 800, 930, HZ + 100], fill=(30, 30, 40, 255))
+    td.line([(80, 760), (560, 760)], fill=(60, 60, 80, 255), width=6)
+    for x in range(120, 560, 140): td.polygon([(x, 760), (x + 110, 760), (x + 100, 1000), (x + 10, 1000)], fill=(220, 220, 235, 255))
+    L["back"].append((tk, .5)); gr = Image.new("RGBA", (CW, CH), (0, 0, 0, 0)); gd = ImageDraw.Draw(gr); gd.polygon([(0, CH), (CW, CH), (CW, HZ + 100), (0, HZ + 100)], fill=(64, 66, 90, 255)); gd.rectangle([0, HZ + 100, CW, HZ + 140], fill=(110, 112, 140, 255))
+    for k in range(1, 9): y = HZ + 140 + (CH - HZ - 140) * (k / 9) ** 1.7; gd.line([(0, y), (CW, y)], fill=(46, 48, 68, 255), width=4)
+    L["back"].append((gr, .9)); _vig(L); L["fog"] = dict(y=.55, a=40); L["luz"] = ("luna", 1); return L
+
+def tienda():
+    L = _base(); w = _wall((70, 64, 96), (44, 40, 70)); d = ImageDraw.Draw(w)
+    for y in (300, 480): d.rectangle([60, y, CW - 60, y + 18], fill=(110, 80, 56, 255))
+    rs = random.Random(19)
+    for y in (300, 480):
+        for x in range(90, CW - 120, 62): c = rs.choice(((216, 50, 74, 255), (255, 201, 74, 255), (90, 160, 220, 255), (90, 190, 120, 255))); d.rectangle([x, y - 90, x + 44, y], fill=c, outline=(16, 19, 31, 255), width=3)
+    d.rectangle([700, 640, 1000, HZ + 60], fill=(110, 80, 56, 255)); d.rectangle([760, 590, 900, 640], fill=(210, 214, 222, 255)); L["back"].append((w, .25))
+    fl = Image.new("RGBA", (CW, CH), (0, 0, 0, 0)); _floor(fl, (150, 150, 160, 255), (80, 80, 100, 255), planks=False); L["back"].append((fl, .8))
+    L["glows"].append(dict(x=.5, y=.1, r=.7, c=(235, 255, 245), a=90, flick=2)); _vig(L); L["luz"] = ("tubo", 0); return L
+
+BUILD.update({"dormitorio": dormitorio, "cocina": cocina, "sotano": sotano, "hospital": hospital, "iglesia": iglesia, "plaza": plaza, "bosque": bosque, "azotea": azotea, "tienda": tienda})
