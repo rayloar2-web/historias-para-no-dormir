@@ -109,3 +109,8 @@ Título fórmula "Si a las H:MM <situación concreta>, NO <acción>" + serie de 
 - "There's a man under your bed... Would you get up?" 2,27 M en 4 días, 19 mil likes; "La alerta dice CUENTA A TU FAMILIA" 301 mil/10 días; "Someone at the table isn't human" 148 mil/2 días; "Si tu hija pide agua" 840 mil/20 días; "¿Qué había dentro de la pared?" 1,7 M/3 sem.
 - Se comenta para ACUSAR a un sospechoso o decir qué haría; se quejan si el final no se entiende ("no entendí", "no había una pista"). Aun así los comentarios son ~0,01-0,03% de las vistas.
 - Receta: segunda persona o juego de sospechosos + pistas justas y visibles + revelación clara + duda chica al final (sí/no).
+
+## Análisis 2026-12-23 (Windsor, 15 videos: 15.225 vistas, 247 likes = 1,6%, 2 comentarios, 49 subs ganados)
+- 014 ascensor: 1.277v, 23 likes, 2 subs, ret 44,5%, 500 min (el que más minutos suma). 013 reflejo: ret 40,8%. 012 foto: ret 45,5%, 11 subs. 010 plata: ret 50,4%.
+- 015 voz desde afuera (primera voz local): 278v, ret 36,3%, 2 likes, menos de 48 h: dato parcial, no concluir. 116 aún sin datos.
+- Casi todos frenan cerca de 1.100-1.500 vistas y hay 2 comentarios en total: el problema a probar es la interacción. 120 (elegí un número / en qué segundo) y 121 (¿uno o dos?) son la prueba; comparar comentarios por vista contra 0,01% histórico tras 48 h.
