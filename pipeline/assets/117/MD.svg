@@ -1,0 +1,55 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="candleLight" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#ffcc00" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#2c3e50" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blurShadow">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="4"/>
+    </filter>
+    <filter id="mist">
+      <feTurbulence type="fractalNoise" baseFrequency="0.01" numOctaves="3"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 0.2 0"/>
+    </filter>
+  </defs>
+
+  <!-- Background Layer: Dining Room -->
+  <rect width="720" height="1280" fill="#1a202c"/>
+  <rect x="0" y="0" width="720" height="1280" fill="url(#mist)" opacity="0.3"/>
+  
+  <!-- Wall Detail -->
+  <g id="wall" fill="#2d3436">
+    <rect x="0" y="0" width="720" height="600"/>
+    <path d="M0 600 L720 600 L720 1280 L0 1280 Z" fill="#1e272e"/>
+  </g>
+
+  <!-- Character: Father (Back Layer) -->
+  <g id="viudo" transform="translate(450, 250) scale(0.6)">
+    <circle cx="50" cy="50" r="40" fill="#bdc3c7"/> <!-- Head -->
+    <rect x="20" y="100" width="60" height="150" fill="#7f8c8d" rx="10"/> <!-- Sweater -->
+    <path d="M30 40 Q50 30 70 40" stroke="#fff" stroke-width="5" fill="none"/> <!-- White Mustache -->
+  </g>
+
+  <!-- Candle (Light Source) -->
+  <circle id="candle" cx="360" cy="550" r="150" fill="url(#candleLight)"/>
+  <path d="M355 540 L365 540 L362 520 L358 520 Z" fill="#f1c40f"/>
+
+  <!-- Character: Daughter (Foreground) -->
+  <g id="hija" transform="translate(100, 300)">
+    <!-- Coat -->
+    <path d="M50 100 L450 100 L500 600 L0 600 Z" fill="#8b0000"/>
+    <path d="M225 0 Q250 150 225 300" stroke="#c0392b" stroke-width="10"/> <!-- Ribbon -->
+    <!-- Face -->
+    <ellipse cx="250" cy="150" rx="70" ry="90" fill="#dcdde1"/>
+    <path d="M220 140 A10 10 0 1 0 240 140 A10 10 0 1 0 220 140" fill="#2f3640"/> <!-- Eye 1 -->
+    <path d="M260 140 A10 10 0 1 0 280 140 A10 10 0 1 0 260 140" fill="#2f3640"/> <!-- Eye 2 -->
+    <path d="M230 180 Q250 195 270 180" stroke="#2f3640" stroke-width="3" fill="none"/> <!-- Mouth -->
+  </g>
+
+  <!-- Christmas Ornaments -->
+  <circle cx="150" cy="400" r="20" fill="#c0392b"/>
+  <circle cx="550" cy="350" r="25" fill="#c0392b"/>
+
+  <!-- Shadows -->
+  <rect x="0" y="1100" width="720" height="180" fill="black" filter="url(#blurShadow)" opacity="0.5"/>
+</svg>

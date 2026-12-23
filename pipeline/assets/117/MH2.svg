@@ -1,0 +1,57 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="blurShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" />
+    </filter>
+    <radialGradient id="candleLight" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#ffcc00" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#1a2a3a" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="wallGradient" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c3e50" />
+      <stop offset="100%" stop-color="#151b23" />
+    </linearGradient>
+  </defs>
+
+  <!-- Capa 1: Fondo (Pared con azulejos y profundidad) -->
+  <rect width="720" height="1280" fill="url(#wallGradient)" />
+  <g id="tiles" opacity="0.3">
+    <path d="M0 0h720v1280H0z" fill="url(#wallGradient)" />
+    <rect x="0" y="0" width="720" height="1280" fill="url(#wallGradient)" stroke="#000" stroke-width="1" />
+  </g>
+
+  <!-- Capa 2: Personajes (Viudo e Hija en tercio superior) -->
+  <g id="characters" transform="translate(100, 150)">
+    <!-- Viudo (70 años) -->
+    <g id="viudo">
+      <circle cx="100" cy="100" r="50" fill="#bdc3c7" /> <!-- Cabeza -->
+      <rect x="50" y="150" width="100" height="150" rx="20" fill="#7f8c8d" /> <!-- Sueter -->
+      <path d="M80 100 Q100 120 120 100" stroke="#fff" stroke-width="3" fill="none" /> <!-- Bigote -->
+    </g>
+    <!-- Hija (40 años) -->
+    <g id="hija" transform="translate(300, 50)">
+      <circle cx="100" cy="100" r="45" fill="#e0c0a0" />
+      <rect x="50" y="140" width="120" height="250" rx="10" fill="#8b0000" /> <!-- Abrigo Rojo -->
+      <path d="M100 50 L100 120" stroke="#4a2c2a" stroke-width="8" /> <!-- Pelo atado -->
+    </g>
+  </g>
+
+  <!-- Capa 3: Primer plano (Portarretrato y Vela) -->
+  <g id="foreground" transform="translate(200, 700)">
+    <!-- Mesa -->
+    <rect x="-200" y="200" width="720" height="400" fill="#1a1a1a" />
+    
+    <!-- Portarretrato -->
+    <rect x="50" y="0" width="150" height="200" fill="#333" stroke="#000" stroke-width="5" />
+    <rect x="65" y="15" width="120" height="170" fill="#bdc3c7" />
+    <path d="M50 0 L200 200 M200 0 L50 200" stroke="black" stroke-width="10" /> <!-- Cinta negra -->
+    
+    <!-- Vela -->
+    <circle cx="280" cy="150" r="20" fill="#f1c40f" />
+    <ellipse cx="280" cy="120" rx="10" ry="20" fill="#ff4500" />
+    <circle cx="280" cy="150" r="150" fill="url(#candleLight)" />
+  </g>
+
+  <!-- Niebla Atmosférica -->
+  <rect width="720" height="1280" fill="#fff" opacity="0.05" filter="url(#blurShadow)" />
+</svg>

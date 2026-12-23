@@ -1,0 +1,58 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="candleLight" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#FFD700" stop-opacity="0.8"/>
+      <stop offset="40%" stop-color="#FF4500" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blurFog">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+    <linearGradient id="wallGradient" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a2a3a"/>
+      <stop offset="100%" stop-color="#05080a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Capa 1: Fondo (Pared y Azulejos) -->
+  <rect width="720" height="1280" fill="url(#wallGradient)"/>
+  <rect x="0" y="600" width="720" height="680" fill="#2c3e50" opacity="0.3"/>
+  <g id="tiles" opacity="0.2">
+    <path d="M0 600h720v50H0zM0 700h720v50H0z" fill="#34495e" stroke="#1a2a3a" stroke-width="2"/>
+  </g>
+
+  <!-- Capa 2: Sujeto (El Viudo) -->
+  <g id="widower" transform="translate(180, 300)">
+    <!-- Cuerpo -->
+    <ellipse cx="180" cy="300" rx="100" ry="150" fill="#7f8c8d"/>
+    <!-- Cabeza -->
+    <circle cx="180" cy="150" r="60" fill="#bdc3c7"/>
+    <!-- Pelo y Bigote -->
+    <path d="M130 130 Q180 80 230 130" fill="#ffffff"/>
+    <rect x="150" y="170" width="60" height="10" rx="5" fill="#ffffff"/>
+    <!-- Ojos -->
+    <circle cx="160" cy="150" r="5" fill="#000"/>
+    <circle cx="200" cy="150" r="5" fill="#000"/>
+  </g>
+
+  <!-- Capa 3: Primer plano (Mesa, Vela, Silla) -->
+  <g id="foreground">
+    <!-- Silla de madera -->
+    <rect x="220" y="550" width="280" height="400" rx="10" fill="#3e2723"/>
+    <!-- Mesa/Plato -->
+    <ellipse cx="360" cy="650" rx="120" ry="40" fill="#bdc3c7"/>
+    <!-- Vela y luz -->
+    <circle cx="360" cy="620" r="150" fill="url(#candleLight)" filter="url(#blurFog)"/>
+    <rect x="350" y="600" width="20" height="40" fill="#fdfd96"/>
+    <path d="M360 590 L365 570 L355 570 Z" fill="#ff4500"/>
+  </g>
+
+  <!-- Elementos de acento (Abrigo rojo/esferas) -->
+  <g id="accents">
+    <path d="M50 800 Q360 850 670 800 L650 1280 L70 1280 Z" fill="#8b0000"/>
+    <circle cx="360" cy="680" r="10" fill="#ff0000"/>
+  </g>
+
+  <!-- Niebla Atmosferica -->
+  <rect width="720" height="1280" fill="#ffffff" opacity="0.05" filter="url(#blurFog)"/>
+</svg>

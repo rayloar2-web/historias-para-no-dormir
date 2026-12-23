@@ -1,0 +1,48 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="candleLight" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#ffcc00" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#ff6600" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blurFog">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo: Paredes y Azulejos -->
+  <rect width="720" height="1280" fill="#1a202c"/>
+  <rect x="0" y="800" width="720" height="480" fill="#2d3748"/>
+  <path d="M0 800 L720 800 L720 1280 L0 1280 Z" fill="#1a1a1a"/>
+  
+  <!-- Capa 1: Mesa y Portarretrato -->
+  <rect x="150" y="600" width="420" height="20" fill="#2c1810"/>
+  <rect x="280" y="450" width="160" height="200" fill="#000" stroke="#4a4a4a" stroke-width="10"/>
+  <rect x="290" y="460" width="140" height="180" fill="#0f0f0f"/>
+  <path d="M280 450 L300 430 L440 430 L420 450 Z" fill="#800000"/>
+  <rect x="350" y="680" width="20" height="50" fill="#fefefe"/>
+  <circle cx="360" cy="670" r="10" fill="#ffcc00" filter="url(#candleLight)"/>
+
+  <!-- Capa 2: Personajes (Viudo e Hija) -->
+  <g id="viudo">
+    <ellipse cx="220" cy="300" rx="40" ry="50" fill="#a0aec0"/>
+    <circle cx="220" cy="250" r="30" fill="#e2e8f0"/>
+    <rect x="210" y="270" width="20" height="10" fill="#fff"/>
+    <rect x="200" y="240" width="40" height="5" fill="#fff"/>
+  </g>
+
+  <g id="hija">
+    <path d="M500 250 L540 250 L530 600 L510 600 Z" fill="#8b0000"/>
+    <circle cx="520" cy="220" r="30" fill="#d6bcfa"/>
+    <rect x="505" y="210" width="30" height="20" fill="#4a3728"/>
+  </g>
+
+  <!-- Detalles de mesa y ambiente -->
+  <circle cx="450" cy="720" r="15" fill="#8b0000"/>
+  <circle cx="280" cy="700" r="15" fill="#8b0000"/>
+
+  <!-- Niebla y Efectos -->
+  <rect width="720" height="1280" fill="#3182ce" fill-opacity="0.1" filter="url(#blurFog)"/>
+  
+  <!-- Iluminación final -->
+  <circle cx="360" cy="680" r="400" fill="url(#candleLight)" style="mix-blend-mode: overlay;"/>
+</svg>

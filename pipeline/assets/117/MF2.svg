@@ -1,0 +1,49 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="candleLight" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#ffcc00" stop-opacity="0.8"/>
+      <stop offset="50%" stop-color="#ff6600" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#1a2a3a" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blurShadow">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="4"/>
+    </filter>
+  </defs>
+
+  <!-- Capa 1: Fondo (Pared con azulejos) -->
+  <rect width="720" height="1280" fill="#2c3e50"/>
+  <g id="wall-tiles" fill="#34495e" stroke="#1a252f" stroke-width="2">
+    <rect x="0" y="0" width="120" height="120"/>
+    <rect x="120" y="0" width="120" height="120"/>
+    <rect x="240" y="0" width="120" height="120"/>
+    <rect x="360" y="0" width="120" height="120"/>
+    <rect x="480" y="0" width="120" height="120"/>
+    <rect x="600" y="0" width="120" height="120"/>
+  </g>
+
+  <!-- Capa 2: Sujetos (El Viudo) -->
+  <g id="widower" transform="translate(180, 200)">
+    <circle cx="180" cy="80" r="60" fill="#bdc3c7"/> <!-- Cabeza -->
+    <rect x="120" y="140" width="120" height="200" rx="20" fill="#7f8c8d"/> <!-- Sueter Gris -->
+    <path d="M140 80 Q180 40 220 80" stroke="#fff" stroke-width="4" fill="none"/> <!-- Pelo blanco -->
+    <rect x="160" y="100" width="40" height="10" fill="#fff"/> <!-- Bigote -->
+  </g>
+
+  <!-- Capa 3: Primer plano (Silla vacía y mesa) -->
+  <g id="foreground-table">
+    <rect x="100" y="700" width="520" height="20" fill="#3e2723"/> <!-- Mesa -->
+    <rect x="260" y="750" width="200" height="300" fill="#5d4037"/> <!-- Silla frontal -->
+    <circle cx="360" cy="680" r="50" fill="#ecf0f1"/> <!-- Plato -->
+    <rect x="355" y="620" width="10" height="60" fill="#f1c40f"/> <!-- Vela -->
+    <circle cx="360" cy="620" r="20" fill="url(#candleLight)"/>
+  </g>
+
+  <!-- Detalles Navidad -->
+  <g id="christmas-accents">
+    <circle cx="500" cy="400" r="30" fill="#c0392b"/> <!-- Esfera -->
+    <rect x="500" y="370" width="5" height="30" fill="#c0392b"/> <!-- Cinta -->
+  </g>
+
+  <!-- Niebla y Sombra final -->
+  <rect width="720" height="1280" fill="#1a252f" fill-opacity="0.4" filter="url(#blurShadow)"/>
+</svg>

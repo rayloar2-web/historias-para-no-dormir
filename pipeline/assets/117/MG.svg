@@ -1,0 +1,55 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="candleLight" cx="0.3" cy="0.6" r="0.8">
+      <stop offset="0%" stop-color="#ffcc66" stop-opacity="0.8"/>
+      <stop offset="40%" stop-color="#4a5568" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#1a202c" stop-opacity="1"/>
+    </radialGradient>
+    <filter id="blurFog">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo y Paredes -->
+  <rect width="720" height="1280" fill="#2d3748"/>
+  <rect x="0" y="800" width="720" height="480" fill="#1a202c"/>
+  <path d="M0 800 L200 700 L520 700 L720 800 Z" fill="#2a3240"/>
+  
+  <!-- Azulejos y detalles perspectiva -->
+  <g stroke="#1a202c" stroke-width="2" opacity="0.3">
+    <line x1="0" y1="1280" x2="360" y2="800"/>
+    <line x1="720" y1="1280" x2="360" y2="800"/>
+  </g>
+
+  <!-- Puerta entreabierta (Capa 1: Fondo) -->
+  <rect x="400" y="200" width="200" height="600" fill="#000"/>
+  <rect x="420" y="220" width="160" height="560" fill="#2d3748"/>
+  
+  <!-- Hija (Capa 2: Contraluz) -->
+  <g id="hija" transform="translate(450, 250)">
+    <ellipse cx="40" cy="50" rx="30" ry="40" fill="#1a1a1a"/>
+    <rect x="10" y="100" width="60" height="200" fill="#8B0000"/> <!-- Abrigo rojo -->
+    <circle cx="45" cy="320" r="5" fill="#cc0000"/> <!-- Llave -->
+  </g>
+
+  <!-- Viudo (Capa 3: Primer plano) -->
+  <g id="viudo" transform="translate(100, 400)">
+    <!-- Cabeza -->
+    <circle cx="100" cy="100" r="60" fill="#b0b8c0"/>
+    <rect x="70" y="120" width="60" height="10" fill="#ffffff"/> <!-- Bigote -->
+    <rect x="50" y="200" width="100" height="150" fill="#718096"/> <!-- Sueter gris -->
+    <!-- Mesa con vela -->
+    <rect x="-50" y="350" width="300" height="20" fill="#4a5568"/>
+    <circle cx="100" cy="330" r="10" fill="#ffcc66" filter="url(#blurFog)"/>
+  </g>
+
+  <!-- Elementos Navidad (Acentos rojos) -->
+  <circle cx="150" cy="320" r="15" fill="#cc0000"/> <!-- Esfera -->
+  <path d="M140 330 L160 330 L150 350 Z" fill="#cc0000"/> <!-- Cinta -->
+
+  <!-- Iluminación Dramática -->
+  <rect width="720" height="1280" fill="url(#candleLight)" style="mix-blend-mode: multiply;"/>
+  
+  <!-- Niebla -->
+  <rect width="720" height="1280" fill="#718096" opacity="0.15" filter="url(#blurFog)"/>
+</svg>
