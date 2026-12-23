@@ -86,15 +86,16 @@ if PIPER:
     for t in LINES:
         ws = t.split(); _all.append(t); _all += [" ".join(ws[:k + 1]) for k in range(len(ws))]
     piper_batch(_all)
+import importlib.util as _iu
+_sp = _iu.spec_from_file_location('voz', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'voz.py')); _voz = _iu.module_from_spec(_sp); _sp.loader.exec_module(_voz)
 durs, wtimes = [], []
 for i, t in enumerate(LINES):
     words = t.split()
     if VIDIQ:
         src = os.path.join(REPO, STORY["voice_dir"], "l%d.mp3" % i)
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-af", "atempo=%s" % STORY.get("voice_tempo", 0.9), "-ar", "24000", "-ac", "1", f"l{i}.wav"], check=True)
-        with wave.open(f"l{i}.wav") as _w: d = _w.getnframes() / _w.getframerate()
-        durs.append(d)
-        cum = np.cumsum([len(w) + 1 for w in words]); ends = list(d * cum / cum[-1])
+        d, _vz = _voz.voz_segmentos(f"l{i}.wav", STORY.get("max_pause", {}).get(str(i)))
+        durs.append(d); wtimes.append(_voz.alinear(words, _vz, d)); continue
     else:
         d = synth(t, f"l{i}.wav"); durs.append(d)
         ends = []
@@ -210,16 +211,22 @@ subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", "voice_raw.wav", "-i
                 "-map", "[a]", "-ar", "44100", "audio.wav"], check=True)
 
 # --- subtitle chunks ---
+DEBILES = set('a al con de del el en la las le lo los me mi mis no por que se si su sus te tu un una y'.split())
 chunks = []  # (line, [(word,start,end)...])
 for li, wt in enumerate(wtimes):
     cur = []
     for w in wt:
         if cur and sum(len(x[0]) + 1 for x in cur) + len(w[0]) > 12:
-            chunks.append((li, cur)); cur = []
+            tail_ = []
+            while len(cur) > 1 and cur[-1][0].lower() in DEBILES: tail_.insert(0, cur.pop())   # "la/el/de/lo..." pasan al bloque siguiente
+            chunks.append((li, cur)); cur = tail_
         cur.append(w)
-        if len(cur) >= 3 or w[0].endswith((".", "?", ":", "…", "!", ",")):
+        if (len(cur) >= 3 and w[0].lower() not in DEBILES) or w[0].endswith((".", "?", ":", "…", "!", ",")):
             chunks.append((li, cur)); cur = []
     if cur: chunks.append((li, cur))
+if os.environ.get("SOLO_TIEMPOS"):   # ver bloques y tiempos sin renderizar
+    for li, cw in chunks: print("%6.2f  %s" % (starts[li] + cw[0][1], " ".join(w[0] for w in cw)))
+    raise SystemExit
 CH = [(li, [(w, starts[li] + s, starts[li] + e) for w, s, e in cw]) for li, cw in chunks]
 
 F_SUB = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Black.otf", 84)
@@ -331,6 +338,8 @@ def render_frame(f):
     scene = SCENES[idx]; kk = 0
     import scenes_extra2 as _se2
     _se2.SHOT_DUR = max(0.8, ((starts[idx + 1] - 0.3) if idx + 1 < len(starts) else TOTAL) - (starts[idx] - 0.3))
+    _off = 0.3 if starts[idx] >= 0.3 else starts[idx]
+    _se2.WT = [w[1] + _off for w in wtimes[idx]]   # segundo de cada palabra dentro de la toma
     if '+' in scene:   # corte intra-linea: 'a+b' cambia de escena a mitad de la linea
         parts = scene.split('+')
         end = (starts[idx + 1] - 0.3) if idx + 1 < len(starts) else TOTAL
@@ -343,7 +352,7 @@ def render_frame(f):
             _e = _b + [end]
             k = max([j for j in range(len(parts)) if T >= _b[j]] or [0])
             _t0 = _b[k] - (starts[idx] - 0.3); _sd = _e[k + 1] - _b[k]
-        scene, lt = parts[k], _lt0 - _t0; kk = k; _se2.SHOT_DUR = max(0.8, _sd)
+        scene, lt = parts[k], _lt0 - _t0; kk = k; _se2.SHOT_DUR = max(0.8, _sd); _se2.WT = [w - _t0 for w in _se2.WT]
     if idx == 0 and kk == 0: _se2.SHOT_DUR = 1.6   # empuje rapido al arranque (gancho dinamico)
     # second "kitchen" line gets a different look: reuse scene but different time offset
     img = draw_scene(scene, lt + (3 if (idx % 3 == 2 and not scene.startswith('img_')) else 0), T)
@@ -357,10 +366,10 @@ def render_frame(f):
     # cut transition: quick glitch + flash
     if lt < 0.2 and (idx > 0 or kk > 0) and not STORY.get('directed'):   # en 'directed' corte limpio: el glitch partia a los personajes
         img = glitch(img, (14 if (idx == SCARE and kk == 0) else 5) * (1 - lt / 0.2))
-    if idx == SCARE and kk == 0 and lt < 0.5:
+    if idx == SCARE and kk == 0 and lt < 0.5 and not STORY.get('directed'):
         k = max(0, 1 - lt / 0.5)
         img = Image.blend(img, Image.new("RGB", (W, H), (255, 255, 255)), 0.5 * k * (1 if int(lt * 24) % 2 == 0 else 0.4))
-    if idx == SCARE and kk == 0 and 1.0 < lt < 1.15:
+    if idx == SCARE and kk == 0 and 1.0 < lt < 1.15 and not STORY.get('directed'):
         img = glitch(img, 10)
     # fades
     fi = 1 if STORY.get('hard_cut') else min(1, f / (FPS * 0.35), (TOTAL - T) / 0.4)
@@ -382,7 +391,7 @@ def render_frame(f):
             col = (255, 255, 255, a) if j < len(HOOK) - 1 else (235, 30, 45, a)   # contraste: palabra clave en rojo, grande
             d.text(((W - tw) / 2, yy_), txt, font=fnt, fill=col, stroke_width=9, stroke_fill=(0, 0, 0, a))
     img = draw_sub(img, T)
-    img.save(f"frames2/f{f:05d}.png")
+    img.save(f"frames2/f{f:05d}.png", compress_level=1)
 
 import multiprocessing as mp
 if __name__ == '__main__':

@@ -481,6 +481,7 @@ def _layers_scene(ep, spec, seed):
                     if 0 <= d_ < 0.35: s *= 1 + L["pulse"][0] * math.sin(math.pi * d_ / 0.35)
             par = L.get("par", 1.0); px -= (fx - 0.5) * (par - 1.0) * 0.4; py -= (fy - 0.5) * (par - 1.0) * 0.4
             tc = L.get("clin")
+            if "clin_w" in L: tc = globals().get("WT", [0.5] * 40)[L["clin_w"]]   # se transforma justo en esa palabra
             bola = False
             rball = None
             if tc is not None and L.get("rig"):   # transformacion: el personaje se comprime hacia su centro y de ahi sale la bola
@@ -490,7 +491,7 @@ def _layers_scene(ep, spec, seed):
                     py = py - 0.5 * hs_ * (1 - sf_); s = s * sf_; sx = 1 + 0.3 * e_; al = al * max(0.0, min(1.0, 1 - (k_ - 0.7) / 0.3))
                     flash = max(flash, 0.9 * math.sin(math.pi * min(1.0, max(0.0, (d_ - 0.25) / 0.4))))
                     if d_ >= 0.3:
-                        kb_ = min(1.0, (d_ - 0.3) / 0.4); rball = (px, (py + 0.5 * hs_ * (1 - sf_)) - 0.5 * hs_ + 0.004 * math.sin(lt * 3) - (0.27 * in_out_cubic(min(1.0, max(0.0, (d_ - 0.75) / 0.6))) if L.get('hang', True) else 0.0), hs_ * 0.30 * out_back(kb_))
+                        kb_ = min(1.0, (d_ - 0.3) / 0.4); rball = (px, (py + 0.5 * hs_ * (1 - sf_)) - 0.5 * hs_ + 0.004 * math.sin(lt * 3) - (L.get('rise', 0.27) * in_out_cubic(min(1.0, max(0.0, (d_ - 0.75) / 0.6))) if L.get('hang', True) else 0.0), hs_ * 0.30 * out_back(kb_))
                     if d_ >= 0.5: al = 0.0
             elif tc is not None:
                 d_ = lt - tc

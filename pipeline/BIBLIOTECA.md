@@ -9,5 +9,6 @@
 **Vida de escenarios** (automática por `FX` en escenarios.py): nieve, estrellas que titilan, nubes pasando por la luna, luces del árbol que parpadean, luciérnagas, ojos de búho, hojas, polvo en la luz, tubos que fallan, luces con caídas. Personajes con inclinación de peso al caminar/asustarse.
 **Transformación** (`clin: seg` en capa rig): el personaje se comprime a su centro y de ahí sale la bola; `hang:false` = cae y rueda. Movimientos SIEMPRE lentos (<2 cambios de sentido por segundo): nada de temblor.
 **Re-render parcial**: `RANGE="6-12,22-25"` antes de make_video.py (mismo WORK). Hoja de cuadros: `pipeline/hoja.py`.
+**Voz y sincronía** (`pipeline/voz.py`): las palabras se alinean a las pausas reales; `max_pause:{"0":.16}` recorta silencios por línea; `clin_w:N` transforma justo en la palabra N; `SOLO_TIEMPOS=1` imprime los tiempos sin renderizar. Revisar que la voz no diga nada extra al final de cada línea.
 **Planos** (Opus): general s .26-.34 pie .72-.80; entero s .38-.46 pie .86-.94; medio z 1.12-1.25; cara solo susto. Ejemplo completo: `assets/119_lay.json` + `stories/119_demo_catalogo.json`.
 Vista previa de todo: `assets/catalogo/_hoja_escenarios.png`, `_hoja_personajes.png`.

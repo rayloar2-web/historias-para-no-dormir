@@ -6,7 +6,7 @@
  ],
  "style": "clean",
  "pad": 0.12,
- "lead": 0.05,
+ "lead": 0.0,
  "gaps": {
   "5": 0.3
  },
@@ -29,11 +29,11 @@
  ],
  "scenes": [
   "img_118_a0a+img_118_a0b+img_118_a0c",
-  "img_118_a1a+img_118_a1b",
-  "img_118_a2a+img_118_a2b",
+  "img_118_a1a",
+  "img_118_a2a",
   "img_118_a3a+img_118_a3b+img_118_a3c",
   "img_118_a4a+img_118_a4b+img_118_a4c",
-  "img_118_a5a+img_118_a5b+img_118_a5c",
+  "img_118_a5a+img_118_a5c",
   "img_118_a6a+img_118_a6b+img_118_a6c",
   "img_118_a7a+img_118_a7b+img_118_a7c",
   "img_118_a8a+img_118_a8b",
@@ -48,12 +48,10 @@
    10
   ],
   [
-   0,
-   4
+   0
   ],
   [
-   0,
-   4
+   0
   ],
   [
    0,
@@ -67,7 +65,6 @@
   ],
   [
    0,
-   1,
    2
   ],
   [
@@ -129,7 +126,7 @@
  "sub_cy": 915,
  "engine": "vidiq",
  "voice_dir": "pipeline/voice/118",
- "voice_tempo": 1.35,
+ "voice_tempo": 1.3,
  "audio": "soft",
  "cues": [
   {
@@ -208,6 +205,16 @@
    "type": "clin",
    "gain": 0.5,
    "dt": -0.06
+  },
+  {
+   "line": 0,
+   "word": 0,
+   "type": "clin",
+   "gain": 0.5,
+   "dt": 0.75
   }
- ]
+ ],
+ "max_pause": {
+  "0": 0.16
+ }
 }

@@ -6,16 +6,23 @@
    "t": "00:00",
    "type": "audio",
    "severity": "media",
-   "detail": "El gancho es un poco lento en arrancar con la voz sobre el texto inicial.",
-   "fix": "Ajustar la entrada de audio para enganchar en el segundo 0."
+   "detail": "El nivel de ruido de fondo o efectos de sonido en el arranque podria opacar ligeramente la voz principal si se escucha en movil.",
+   "fix": "Ecualizar y balancear el audio para que la locucion destaque siempre sobre la musica."
   },
   {
-   "t": "00:06",
-   "type": "corte_muerto",
+   "t": "00:04",
+   "type": "sync",
    "severity": "baja",
-   "detail": "Micro corte de transicion entre el choricero y la escena siguiente.",
-   "fix": "Suavizar la transicion o fusionar fotogramas para mantener flujo continuo."
+   "detail": "Ligero desfase entre la palabra 'clin' y la accion visual de la bola colgando.",
+   "fix": "Alinear exactamente el fotograma del impacto con el efecto de sonido."
+  },
+  {
+   "t": "00:15",
+   "type": "ritmo",
+   "severity": "baja",
+   "detail": "Transicion algo lenta entre la escena de la calle oscura y el encuentro con el monstruo.",
+   "fix": "Acelerar 2-3 frames las transiciones para mantener la tension alta en el segundo acto."
   }
  ],
- "summary": "El video cuenta con una buena atmosfera de terror y subtitulos sincronizados. Sin embargo, se pueden mejorar algunos detalles de transicion y ritmo en los primeros segundos para maximizar la retencion."
+ "summary": "El Short tiene excelente atmosfera de terror y cumple con las zonas seguras de subtitulado. Solo requiere ajustes menores de sincronizacion de audio y pequenas mejoras de ritmo para alcanzar la perfeccion."
 }
