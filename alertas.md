@@ -10,3 +10,5 @@
 - 010 "Plata abajo de la almohada" (NO LA AGARRES, primer video con ilustraciones Gemini): 1.000 vistas AVISADO 2026-12-19 (1.190 vistas, 21 likes, 2 subs en ~1,5 dias). Total subs ~28. Próximos hitos: 5.000 vistas, 100 subs.
 - 011 "Cámara del pasillo" (NO SUBAS): 1.000 vistas AVISADO 2026-12-19 (1.021 vistas, 14 likes, 2 subs en ~1,8 dias). Ilustraciones Gemini + voz Kokoro. Total subs ~30. Próximos hitos: 5.000 vistas, 100 subs.
 - 012 "Foto tuya durmiendo" (4:13, NO LA ABRAS): 1.000 vistas AVISADO 2026-12-20 (1.187 vistas, 31 likes, 10 subs, 1 comentario). Total subs ~42. Próximos hitos: 5.000 vistas, 100 subs.
+- 013 "Reflejo" (3:15, NO LE SONRÍAS): 1.000 vistas AVISADO 2026-12-23 (1.264 vistas, 17 likes, 4 subs, ret 41,5%). Ilustraciones Gemini + voz Francisco.
+- 014 "Ascensor" (3:33, NO BAJES): 1.000 vistas AVISADO 2026-12-23 (1.263 vistas, 23 likes, 2 subs). Total subs ~49. Próximos hitos: 5.000 vistas, 100 subs.
