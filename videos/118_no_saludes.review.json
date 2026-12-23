@@ -4,18 +4,32 @@
  "issues": [
   {
    "t": "00:00",
-   "type": "audio",
-   "severity": "media",
-   "detail": "El audio de la narracion en algunos tramos se siente un poco comprimido pero entendible.",
-   "fix": "Revisar ecualizacion y compresion vocal para mejorar nitidez."
+   "type": "ritmo",
+   "severity": "alta",
+   "detail": "El gancho inicial es demasiado lento y no genera suficiente intriga visual o sonora.",
+   "fix": "Acelerar la entrada de texto y añadir un efecto de sonido de suspenso más marcado al inicio."
   },
   {
-   "t": "00:03",
-   "type": "ritmo",
+   "t": "00:05",
+   "type": "animacion_robotica",
+   "severity": "media",
+   "detail": "Los movimientos de los personajes son muy rígidos y lineales.",
+   "fix": "Aplicar curvas de easing (suavizado) a las animaciones de los personajes para que se sientan más orgánicas."
+  },
+  {
+   "t": "00:12",
+   "type": "escena_estatica",
+   "severity": "media",
+   "detail": "La escena de la abuela es demasiado estática, lo que reduce el dinamismo del video.",
+   "fix": "Añadir un ligero movimiento de cámara (zoom lento o paneo) para mantener la atención visual."
+  },
+  {
+   "t": "00:22",
+   "type": "sync",
    "severity": "baja",
-   "detail": "Transicion de escenas algo repetitiva en patron de zoom.",
-   "fix": "Variar dinamica de camara con sutiles paneos o shakes."
+   "detail": "La sincronización entre el texto 'tarde' y el audio es ligeramente imprecisa.",
+   "fix": "Ajustar el frame de entrada del texto para que coincida exactamente con el inicio de la palabra hablada."
   }
  ],
- "summary": "Video de terror vertical con excelente tematica y buen gancho inicial. Los subtitulos son claros y cumplen zona segura, pero requiere ajustes menores en la dinamica de transiciones para optimizar retencion."
+ "summary": "El video tiene una buena premisa de terror, pero sufre de animaciones rígidas y falta de dinamismo visual. Se requiere mejorar el ritmo de edición y aplicar técnicas de movimiento de cámara para retener a la audiencia."
 }

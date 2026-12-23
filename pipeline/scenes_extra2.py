@@ -428,16 +428,17 @@ def _layers_scene(ep, spec, seed):
                 d_ = lt - tc
                 if d_ >= 0.35: bola = True
                 elif d_ >= 0:
-                    k_ = d_ / 0.35; sx = 1 + 0.15 * k_; sy = 1 - 0.2 * k_; s *= max(0.0, 1 - in_back(k_) * 0.0 - k_ * 0.4); flash = max(flash, 1 - k_)
+                    k_ = d_ / 0.35; sx = 1 + 0.15 * k_; sy = 1 - 0.2 * k_; s *= (1.0 if L.get('rig') else max(0.0, 1 - k_ * 0.4)); flash = max(flash, 1 - k_)
             if L.get("rig"):
                 if _rig is None:
                     import rig as _R; _rig = _R
-                rimg, bb = _rig.pose(L["rig"], lt + L.get("toff", 0.0), L.get("anim", "idle"), L.get("speed", 1.0), L.get("flip", False), L.get("mouth"))
+                rimg, bb = _rig.pose(L["rig"], lt + L.get("toff", 0.0), L.get("anim", "idle"), L.get("speed", 1.0), L.get("flip", False), L.get("mouth"), True, bool(bola))
                 if L.get("flip"): bb = (720 - bb[2], bb[1], 720 - bb[0], bb[3])
+                _cl = max(0, bb[0] - (320 if L['rig'].startswith('C_') else 110)); _ct = max(0, bb[1] - 40)
                 img = rimg.crop((max(0, bb[0] - (320 if L['rig'].startswith('C_') else 110)), max(0, bb[1] - 40), min(720, bb[2] + (320 if L['rig'].startswith('C_') else 110)), bb[3])); hb0 = bb[3] - bb[1]
             else:
                 img = _limg(_apath(ep, L["src"])); hb0 = None
-            if bola:
+            if bola and not L.get("rig"):
                 k2 = out_back(min(1.0, (lt - tc - 0.35) / 0.3)); s *= 0.62 * k2
             if hb0:
                 kk_ = CH * s * sy / hb0; h = max(2, int(img.height * kk_)); w = max(2, int(img.width * kk_ * sx / sy))
@@ -459,7 +460,12 @@ def _layers_scene(ep, spec, seed):
                 cv.paste(im2, (fx_ - im2.width // 2, fy_ - im2.height), im2)
             else:
                 cv.paste(im2, (int(px * CW - im2.width / 2), int(py * CH - im2.height / 2)), im2)
-            if bola:
+            if bola and L.get("rig"):
+                bi = _limg(_apath(ep, "L_B")); k2 = out_back(min(1.0, (lt - tc - 0.35) / 0.3)); hb = max(2, int(330 * kk_ * k2))
+                b2 = bi.resize((max(2, int(bi.width * hb / bi.height)), hb), Image.BILINEAR)
+                bx = fx_ - im2.width // 2 + int((360 - _ct * 0 - _cl) * kk_ * sx / sy); by = fy_ - im2.height + int((290 - _ct) * kk_)
+                cv.paste(b2, (bx - b2.width // 2, by - b2.height // 2), b2)
+            elif bola:
                 bi = _limg(_apath(ep, "L_B")); hb = int(CH * _lerp(L.get("s0", 0.4), L.get("s1", L.get("s0", 0.4)), u) * 1.05)
                 b2 = bi.resize((max(2, int(bi.width * hb / bi.height)), hb), Image.BILINEAR)
                 b2 = b2.rotate(r, resample=Image.BICUBIC, expand=True) if r else b2

@@ -87,7 +87,7 @@ def pasillo():
     d.polygon([(0, CH), (CW, CH), (VP[0] + fw, HZ + 120), (VP[0] - fw, HZ + 120)], fill=(44, 62, 70, 255))    # piso
     d.polygon([(0, 0), (0, CH), (VP[0] - fw, HZ + 120), (VP[0] - fw, HZ - 120)], fill=(58, 86, 86, 255))        # pared izq
     d.polygon([(CW, 0), (CW, CH), (VP[0] + fw, HZ + 120), (VP[0] + fw, HZ - 120)], fill=(52, 78, 80, 255))      # pared der
-    d.rectangle([VP[0] - fw, HZ - 120, VP[0] + fw, HZ + 120], fill=(6, 8, 16, 255)); d.rectangle([VP[0] - 70, HZ - 60, VP[0] + 70, HZ + 120], fill=(26, 10, 18, 255))
+    p.alpha_composite(_glow(900, (2, 3, 8), 255), (VP[0] - 450, HZ - 40 - 450))   # el fondo se pierde en la oscuridad (sin cuadro)
     def wp(side, x, fr):
         u = x / (VP[0] - fw) if side < 0 else (CW - x) / (VP[0] - fw)    # 0 cerca, 1 lejos
         yb = CH + (HZ + 120 - CH) * u; yt = 0 + (HZ - 120) * u; return (x, yb + (yt - yb) * fr)
@@ -102,7 +102,7 @@ def pasillo():
     L["back"].append((p, .5))
     tubes = Image.new("RGBA", (CW, CH), (0, 0, 0, 0)); td = ImageDraw.Draw(tubes)
     for k, t in enumerate((.1, .4, .62, .8)): y = (HZ - 120) * (1 - t) ** 1.2 * .9; ww = 40 + 230 * (1 - t); td.rounded_rectangle([VP[0] - ww, y, VP[0] + ww, y + 22 * (1 - t) + 8], radius=6, fill=(230, 255, 245, 255))
-    L["back"].append((tubes, .8)); L["glows"].append(dict(x=.5, y=.12, r=.55, c=(210, 255, 240), a=90, flick=3)); L["glows"].append(dict(x=.5, y=.45, r=.18, c=(216, 50, 74), a=70, flick=2))
+    L["back"].append((tubes, .8)); L["glows"].append(dict(x=.5, y=.12, r=.55, c=(210, 255, 240), a=90, flick=3))
     fg = Image.new("RGBA", (CW, CH), (0, 0, 0, 0)); fd = ImageDraw.Draw(fg); fd.polygon([(0, 0), (140, 0), (60, CH), (0, CH)], fill=(6, 8, 16, 255)); fd.polygon([(CW, 0), (CW - 140, 0), (CW - 60, CH), (CW, CH)], fill=(6, 8, 16, 255)); L["fg"].append((fg, 1.4))
     L["fog"] = dict(y=.5, a=55); L["luz"] = ("tubo", 0); return L
 
@@ -246,3 +246,13 @@ def tienda():
     L["glows"].append(dict(x=.5, y=.1, r=.7, c=(235, 255, 245), a=90, flick=2)); _vig(L); L["luz"] = ("tubo", 0); return L
 
 BUILD.update({"dormitorio": dormitorio, "cocina": cocina, "sotano": sotano, "hospital": hospital, "iglesia": iglesia, "plaza": plaza, "bosque": bosque, "azotea": azotea, "tienda": tienda})
+
+
+def calle_auto():
+    """calle con un auto sucio estacionado a la derecha (vidrio polvoriento)"""
+    L = calle(); car = Image.new("RGBA", (CW, CH), (0, 0, 0, 0)); d = ImageDraw.Draw(car)
+    d.rounded_rectangle([560, 1060, 1040, 1270], radius=50, fill=(96, 98, 112, 255), outline=(10, 12, 24, 255), width=8)
+    d.polygon([(640, 1060), (720, 930), (900, 930), (980, 1060)], fill=(86, 88, 102, 255), outline=(10, 12, 24, 255)); d.polygon([(668, 1052), (730, 950), (890, 950), (950, 1052)], fill=(176, 190, 196, 255))
+    for x in (680, 920): d.ellipse([x - 62, 1210, x + 62, 1334], fill=(16, 18, 28, 255)); d.ellipse([x - 28, 1244, x + 28, 1300], fill=(120, 122, 140, 255))
+    d.ellipse([1000, 1110, 1040, 1150], fill=(255, 224, 140, 255)); L["back"].append((car, 1.0)); L["sh"] = []; return L
+BUILD["calle_auto"] = calle_auto

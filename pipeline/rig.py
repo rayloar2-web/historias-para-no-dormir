@@ -63,7 +63,7 @@ def _rot(img, ang, c, dx=0, dy=0):
         t = Image.new("RGBA", img.size); t.paste(out, (int(dx), int(dy))); out = t
     return out
 
-def pose(name, t, anim="idle", speed=1.0, flip=False, mouth=None, blink=True):
+def pose(name, t, anim="idle", speed=1.0, flip=False, mouth=None, blink=True, nohead=False):
     """devuelve (imagen RGBA 720x1280 con la pose, bbox base)"""
     parts, bb = load(name); ph = 2 * math.pi * 1.6 * speed * t
     a = dict(legL=0, legR=0, armF=0, armB=0, head=0, body_dy=0, hx=0)
@@ -99,7 +99,7 @@ def pose(name, t, anim="idle", speed=1.0, flip=False, mouth=None, blink=True):
     if mouth and not name.startswith("C_"):   # boca abierta: hablar (se mueve) o miedo (fija)
         op = (6 + 16 * abs(math.sin(t * 9))) if mouth == "talk" else 22
         ImageDraw.Draw(hd, "RGBA").ellipse([360 - 26 + hx, 358 + dy - 2, 360 + 26 + hx, 358 + dy + op], fill=(70, 16, 28, 255), outline=(16, 19, 31, 255), width=5)
-    out.alpha_composite(_rot(hd, a["head"], NECK))
+    if not nohead: out.alpha_composite(_rot(hd, a["head"], NECK))
     out.alpha_composite(_rot(parts["armFront"], a["armF"], SH["front"], hx, dy))
     if name == "C_NENA":   # aura: borde de luz fria/roja para que se despegue del fondo
         from PIL import ImageFilter
