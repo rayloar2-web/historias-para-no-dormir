@@ -1,0 +1,20 @@
+{
+ "style": "Paleta fria desaturada azul grisaceo con acentos rojo navideno solo en abrigo, esferas y cinta; una vela calida como unica luz; comedor argentino de noche, ilustracion detallada y coherente, sin caras ni figuras no pedidas. Viudo: hombre de 70 anos, pelo blanco corto, bigote blanco, sueter gris cuello redondo. Hija: mujer de 40 anos, pelo castano atado, abrigo rojo oscuro. Sujeto principal en la parte superior del cuadro, tercio inferior despejado.",
+ "shots": {
+  "MA": "Mesa de comedor vista de perfil en plano medio: el viudo sentado a la izquierda y su hija a la derecha, dos platos de loza blanca con borde rojo, una vela encendida, arbol de Navidad atras, la hija proyecta sombra en la pared y el viudo no",
+  "MA2": "Mesa de comedor vista de perfil: solo el viudo sentado a la izquierda con un plato, silla vacia a la derecha con otro plato, vela, arbol de Navidad atras",
+  "MA3": "Mesa de comedor de perfil: solo la hija de abrigo rojo sentada a la derecha sirviendo comida en el plato del lado vacio izquierdo, vela, arbol de Navidad atras, silla izquierda sin nadie",
+  "MA4": "Mesa de comedor de perfil totalmente vacia, sin personas ni platos, solo vela apagandose y mantel gris, arbol de Navidad atras",
+  "MB": "Mesa vista en picado a 45 grados con dos platos de loza blanca con borde rojo, cubiertos y vela, mantel gris",
+  "MC": "Primer plano frontal del viudo de 70 anos con luz de vela desde abajo, mirada triste",
+  "MD": "Primer plano frontal de la hija de 40 anos con abrigo rojo oscuro, mirada apenas desviada de la camara, sin lagrimas",
+  "MD2": "Primer plano frontal de la hija de 40 anos con abrigo rojo oscuro llorando con lagrimas visibles y una media sonrisa triste",
+  "ME": "Detalle de dos manos viejas con punos grises sobre un plato de loza blanca con borde rojo, mesa con mantel gris",
+  "MF": "Contraplano desde el lugar de la hija: una silla de madera de frente con el viudo sentado de suéter gris, plato y vela delante",
+  "MF2": "Contraplano desde el lugar de la hija: una silla de madera frontal completamente vacia, plato y vela delante",
+  "MG": "Puerta de entrada entreabierta, la hija de 40 anos de cuerpo entero a contraluz con una llave en la mano",
+  "MH": "Portarretrato con cinta negra y una vela encendida delante, la foto dentro esta en sombra oscura",
+  "MH2": "Portarretrato con cinta negra y una vela encendida, la foto muestra con claridad al viudo de 70 anos de pelo blanco y bigote blanco",
+  "MI": "Foto enmarcada de la esposa de 65 anos en la pared con cinta negra y una esfera roja de Navidad al lado"
+ }
+}

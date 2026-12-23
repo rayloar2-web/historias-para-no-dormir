@@ -105,8 +105,8 @@ for i, t in enumerate(LINES):
     wtimes.append(list(zip(words, starts_w, ends)))
 starts, t = [], LEAD
 for d in durs:
-    starts.append(t); t += d + PAD
-TOTAL = t + 0.4
+    starts.append(t); t += d + PAD + STORY.get('gaps', {}).get(str(len(starts) - 1), 0)
+TOTAL = (starts[-1] + durs[-1] + STORY['tail']) if 'tail' in STORY else t + 0.4
 print("total", TOTAL)
 
 SR = 22050
@@ -188,7 +188,7 @@ VF_SOFT = "[0]highpass=f=70,lowpass=f=7800,equalizer=f=3500:t=q:w=1.2:g=-3,acomp
 VF = VF_SOFT if SOFT else ("[0]highpass=f=90,lowpass=f=9000,acompressor=threshold=0.05:ratio=3,aecho=0.8:0.7:90:0.18,volume=%s[v];" % STORY.get("voice_gain", 1.7 if STORY.get("style") == "analog" else 1.4) if KOKORO else "[0]highpass=f=140,lowpass=f=5200,acompressor=threshold=0.05:ratio=4,aecho=0.8:0.6:70|140:0.28|0.14,volume=1.5[v];")
 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", "voice_raw.wav", "-i", "music.wav", "-filter_complex",
                 VF +
-                "[1]volume=%.2f[m];[v][m]amix=inputs=2:normalize=0,afade=t=out:st=%.2f:d=0.4,alimiter=limit=0.95[a]" % (STORY.get("bed_gain", 0.4 if STORY.get("style") == "analog" else 0.8), TOTAL - 0.4),
+                "[1]volume=%.2f[m];[v][m]amix=inputs=2:normalize=0,afade=t=out:st=%.2f:d=%.2f,alimiter=limit=0.95[a]" % (STORY.get("bed_gain", 0.4 if STORY.get("style") == "analog" else 0.8), TOTAL - (0.03 if STORY.get("hard_cut") else 0.4), 0.03 if STORY.get("hard_cut") else 0.4),
                 "-map", "[a]", "-ar", "44100", "audio.wav"], check=True)
 
 # --- subtitle chunks ---
@@ -238,7 +238,7 @@ def draw_sub(img, T):
         x = (W - rw) / 2; y = y0 + ri * 100
         for w in row:
             wc = "".join(ch for ch in w if ch.isalpha())
-            col = (255, 224, 40, 255) if idx == act else ((255, 70, 60, 255) if wc in KW else (255, 255, 255, 255))
+            col = (255, 70, 60, 255) if wc in KW else ((255, 224, 40, 255) if idx == act else (255, 255, 255, 255))
             d.text((x + 5, y + 7), w, font=font, fill=(0, 0, 0, 170), stroke_width=9, stroke_fill=(0, 0, 0, 170))
             d.text((x, y), w, font=font, fill=col, stroke_width=9, stroke_fill=(10, 8, 12, 255))
             x += d.textlength(w, font=font) + spw; idx += 1
@@ -258,11 +258,16 @@ def post(img, T, lt, scene, idx):
     # camara: empuje con ease-out (nunca lineal) + golpe de entrada con anticipacion/overshoot + handheld continuo
     punch = 0.0 if idx == 0 else 0.07 * (1 - anticipate(lt, 0.5, 0.10))          # entra encima y se asienta con rebote
     push = 0.05 * out_cubic(lt / 3.0) + 0.02 * in_out_cubic(lt / 6.0)
-    z = 1.10 + push + punch + (0.06 if scene == "shadow" else 0) * out_cubic(lt / 2.5)
+    if STORY.get("directed"):
+        punch = 0.0 if lt > 0.4 else 0.02 * (1 - lt / 0.4); push = 0.0
+        z = 1.03 + punch
+    else:
+        z = 1.10 + push + punch + (0.06 if scene == "shadow" else 0) * out_cubic(lt / 2.5)
     z += 0.02 * max(0, 1 - lt / 0.6) * (1 if idx == SCARE else 0)                  # sacudida de susto
     cw, ch = W / z, H / z
-    ox = (W - cw) / 2 + 14 * handheld(T, idx) + 8 * breathe(T, 5.0, idx)
-    oy = (H - ch) / 2 + 12 * handheld(T + 7, idx * 1.3) + 6 * breathe(T, 3.7, idx)
+    _h = getattr(__import__('scenes_extra2'), 'HAND', 1.0) if STORY.get('directed') else 1.0
+    ox = (W - cw) / 2 + _h * (14 * handheld(T, idx) + 8 * breathe(T, 5.0, idx))
+    oy = (H - ch) / 2 + _h * (12 * handheld(T + 7, idx * 1.3) + 6 * breathe(T, 3.7, idx))
     ox = min(max(ox, 0), W - cw); oy = min(max(oy, 0), H - ch)
     img = img.resize((W, H), Image.BICUBIC, box=(ox, oy, ox + cw, oy + ch))
     d = ImageDraw.Draw(img, "RGBA")
@@ -313,7 +318,14 @@ def render_frame(f):
         end = (starts[idx + 1] - 0.3) if idx + 1 < len(starts) else TOTAL
         seg = (end - (starts[idx] - 0.3)) / len(parts)
         k = min(len(parts) - 1, int(lt / seg))
-        scene, lt = parts[k], lt - k * seg; kk = k; _se2.SHOT_DUR = max(0.8, seg)
+        _lt0 = T - (starts[idx] - 0.3); _t0 = k * seg; _sd = seg
+        if STORY.get("cuts") and len(STORY["cuts"][idx]) == len(parts):   # cortes dirigidos por palabra
+            _wt = wtimes[idx]
+            _b = [(starts[idx] - 0.3) if j == 0 else (starts[idx] + _wt[min(c, len(_wt) - 1)][1]) for j, c in enumerate(STORY["cuts"][idx])]
+            _e = _b + [end]
+            k = max([j for j in range(len(parts)) if T >= _b[j]] or [0])
+            _t0 = _b[k] - (starts[idx] - 0.3); _sd = _e[k + 1] - _b[k]
+        scene, lt = parts[k], _lt0 - _t0; kk = k; _se2.SHOT_DUR = max(0.8, _sd)
     if idx == 0 and kk == 0: _se2.SHOT_DUR = 1.6   # empuje rapido al arranque (gancho dinamico)
     # second "kitchen" line gets a different look: reuse scene but different time offset
     img = draw_scene(scene, lt + (3 if (idx % 3 == 2 and not scene.startswith('img_')) else 0), T)
@@ -346,6 +358,8 @@ def render_frame(f):
             fs = int(86 * (1.0 + 0.55 * (1 if j == len(HOOK) - 1 else 0.0)) * (0.55 + 0.45 * clamp(e, 0, 1.15)))
             fnt = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Black.otf", max(20, fs))
             tw = d.textlength(txt, font=fnt)
+            if tw > 840:
+                fs = int(fs * 840 / tw); fnt = ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Black.otf", max(20, fs)); tw = d.textlength(txt, font=fnt)
             yy_ = 200 + j * 100 + 40 * (1 - clamp(e, 0, 1.2)) - 50 * ex
             col = (255, 255, 255, a) if j < len(HOOK) - 1 else (235, 30, 45, a)   # contraste: palabra clave en rojo, grande
             d.text(((W - tw) / 2, yy_), txt, font=fnt, fill=col, stroke_width=9, stroke_fill=(0, 0, 0, a))

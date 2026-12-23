@@ -1,0 +1,124 @@
+{
+ "title": "Si en Nochebuena hay un plato de más en la mesa, NO lo levantes | Terror navideño #shorts",
+ "hook": [
+  "NO",
+  "LEVANTES"
+ ],
+ "style": "clean",
+ "pad": 0.2,
+ "gaps": {
+  "7": 1.0
+ },
+ "tail": 0.12,
+ "lead": 0.05,
+ "hard_cut": true,
+ "directed": true,
+ "lines": [
+  "Si en Nochebuena hay un plato de más en la mesa, no lo levantes.",
+  "Me lo decía mi mujer: ese plato tiene dueño. Desde que ella murió, ceno solo.",
+  "Esta noche encontré dos platos servidos. Yo había puesto uno.",
+  "Entró mi hija, con su llave. Se sentó enfrente. Ni me saludó.",
+  "Viniste, le dije. Nada. Prendió una vela. Pensé que era por su madre.",
+  "Me ofendí. Si nadie iba a hablarme, sobraba un plato. Lo agarré.",
+  "Apenas lo levanté, mi hija se largó a llorar. Miraba mi silla. Vacía.",
+  "Lo apoyé. Ella me sirvió igual. Feliz Navidad, pa. Otro año más.",
+  "Yo no había puesto ninguno. El plato de más era el mío.",
+  "Al que le levantan el plato, el año que viene no lo esperan.",
+  "¿Vos lo levantarías? Dale me gusta y comentame sí o no. Y hoy contá los platos."
+ ],
+ "scenes": [
+  "img_117_a0a+img_117_a0b+img_117_a0c",
+  "img_117_a1a+img_117_a1b",
+  "img_117_a2a+img_117_a2b",
+  "img_117_a3a+img_117_a3b+img_117_a3c",
+  "img_117_a4a+img_117_a4b+img_117_a4c",
+  "img_117_a5a+img_117_a5b+img_117_a5c",
+  "img_117_a6a+img_117_a6b+img_117_a6c",
+  "img_117_a7a+img_117_a7b+img_117_a7c",
+  "img_117_a8a+img_117_a8b",
+  "img_117_a9a+img_117_a9b",
+  "img_117_a10a+img_117_a10b+img_117_a10c"
+ ],
+ "cuts": [
+  [
+   0,
+   5,
+   11
+  ],
+  [
+   0,
+   9
+  ],
+  [
+   0,
+   6
+  ],
+  [
+   0,
+   6,
+   9
+  ],
+  [
+   0,
+   3,
+   4
+  ],
+  [
+   0,
+   7,
+   10
+  ],
+  [
+   0,
+   3,
+   11
+  ],
+  [
+   0,
+   2,
+   6
+  ],
+  [
+   0,
+   5
+  ],
+  [
+   0,
+   6
+  ],
+  [
+   0,
+   3,
+   11
+  ]
+ ],
+ "keywords": [
+  "NOCHEBUENA",
+  "LEVANTES",
+  "DUEÑO",
+  "DOS",
+  "UNO",
+  "LLAVE",
+  "VELA",
+  "AGARRÉ",
+  "SILLA",
+  "VACÍA",
+  "NINGUNO",
+  "MÍO",
+  "ESPERAN",
+  "LEVANTARÍAS",
+  "PLATOS"
+ ],
+ "scare_line": 6,
+ "sfx": {
+  "rain": false,
+  "subbass": 8
+ },
+ "bed_gain": 0.18,
+ "voice_gain": 1.7,
+ "sub_cy": 915,
+ "engine": "vidiq",
+ "voice_dir": "pipeline/voice/117",
+ "voice_tempo": 1.2,
+ "audio": "soft"
+}

@@ -279,3 +279,41 @@ def _img_scene(path, seed):
 for _p in sorted(_glob.glob(_os.path.join(_ASSETS, "*", "*.png"))):
     _ep = _os.path.basename(_os.path.dirname(_p)); _nm = _os.path.splitext(_os.path.basename(_p))[0]
     EXTRA2["img_%s_%s" % (_ep, _nm)] = _img_scene(_p, sum(map(ord, _nm)) % 997)
+
+
+# ---- Escenas dirigidas (planos con foco/zoom/mano definidos por el director): assets/<ep>_dir.json ----
+import json as _json
+HAND = 1.0
+
+
+def _dir_scene(path, spec, seed):
+    z0, z1 = spec["z"]; (fx0, fy0), (fx1, fy1) = spec["f"]; hand = spec.get("hand", 0.3)
+
+    def f(lt, T):
+        global HAND
+        HAND = hand
+        if path not in _IMG_CACHE:
+            im = Image.open(path).convert("RGB").resize((W, H), Image.LANCZOS)
+            m = max(1.0, sum(im.convert("L").resize((90, 160)).getdata()) / (90 * 160))
+            g = max(0.45, min(1.0, math.log(48 / 255.0) / math.log(m / 255.0))) if m < 48 else 1.0
+            _IMG_CACHE[path] = im.point([int(255 * ((i / 255.0) ** g)) for i in range(256)] * 3)
+        base = _IMG_CACHE[path]
+        x = min(1.0, lt / max(0.8, globals().get("SHOT_DUR", 3.0))); e = in_out_cubic(x)
+        z = z0 + (z1 - z0) * e
+        w, h = base.size; cw, ch = w / z, h / z
+        fx = fx0 + (fx1 - fx0) * e; fy = fy0 + (fy1 - fy0) * e
+        x0 = max(0, min(w - cw, fx * w - cw / 2)); y0 = max(0, min(h - ch, fy * h - ch / 2))
+        img = base.crop((int(x0), int(y0), int(x0 + cw), int(y0 + ch))).resize((W, H), Image.BILINEAR)
+        d = ImageDraw.Draw(img, "RGBA")
+        fl = 8 + int(8 * (0.5 + 0.5 * math.sin(T * 3.1 + seed) * math.sin(T * 1.7)))   # parpadeo de la vela
+        d.rectangle([0, 0, W, H], fill=(0, 0, 0, fl))
+        return img
+    return f
+
+
+for _jf in sorted(_glob.glob(_os.path.join(_ASSETS, "*_dir.json"))):
+    _ep = _os.path.basename(_jf).split("_")[0]
+    for _id, _sp in _json.load(open(_jf)).items():
+        _pp = _os.path.join(_ASSETS, _ep, _sp["src"] + ".png")
+        if _os.path.exists(_pp):
+            EXTRA2[_id] = _dir_scene(_pp, _sp, sum(map(ord, _id)) % 997)
