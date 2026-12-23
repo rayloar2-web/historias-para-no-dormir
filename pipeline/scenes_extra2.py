@@ -1,5 +1,5 @@
 import math, random
-from PIL import Image, ImageDraw, ImageEnhance
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
 from scenes_base import vgrad, W, H
 from motion import out_cubic, in_out_cubic, out_back
 
@@ -325,6 +325,8 @@ _EASE = {"lin": lambda x: max(0.0, min(1.0, x)), "out": out_cubic, "io": in_out_
          "ant": lambda x: anticipate(x * 0.5, 0.5, 0.12)}
 _LC = {}
 _luz = None
+_ESC = None
+_rig = None
 
 
 def _load_luz():
@@ -347,6 +349,31 @@ def _limg(path):
 def _lerp(a, b, u): return a + (b - a) * u
 
 
+_GL = {}
+_FOG = []
+
+
+def _mk_glow(size, c):
+    import escenarios as _E
+    return _E._glow(size, c, 255)
+
+
+def _fog():
+    if not _FOG:
+        import numpy as _np
+        rs = _np.random.RandomState(2); n = Image.fromarray((rs.rand(8, 14) * 255).astype("uint8")).resize((1080, 420), Image.BICUBIC).filter(ImageFilter.GaussianBlur(40))
+        _FOG.append(n)
+    return _FOG[0]
+
+
+def _paste_par(cv, lim, par, fxe):
+    key = id(lim)
+    if key not in _IMG_CACHE:
+        _IMG_CACHE[key] = lim.resize((int(lim.width * 1.12), int(lim.height * 1.12)), Image.BILINEAR)
+    b = _IMG_CACHE[key]; dx = int((fxe - 0.5) * lim.width * (1 - par) * 0.5)
+    cv.paste(b, (dx - int(lim.width * 0.06), -int(lim.height * 0.06)), b)
+
+
 def _layers_scene(ep, spec, seed):
     z0, z1 = spec.get("z", [1.0, 1.1]); (fx0, fy0), (fx1, fy1) = spec.get("f", [[0.5, 0.5], [0.5, 0.5]]); hand = spec.get("hand", 0.3)
     CW, CH = int(W * 1.5), int(H * 1.5)
@@ -364,6 +391,13 @@ def _layers_scene(ep, spec, seed):
             cv = Image.new("RGB", (CW, CH), (16, 20, 38))
         flash = 0.0
         luz = spec.get("luz"); dirx = spec.get("dirx", -1)
+        esc = None
+        if spec.get("esc"):
+            import escenarios as _E, rig as _R
+            global _rig
+            _rig = _R; esc = _E.build(spec["esc"]); luz, dirx = esc["luz"]; fxe = fx + 0.015 * math.sin(lt * 0.9 + seed)
+            cv = Image.new("RGB", (CW, CH), (8, 10, 22))
+            for lim, par in esc["back"]: _paste_par(cv, lim, par, fxe)
         if luz and _luz is None: _load_luz()
         lays = spec.get("layers", [])
         if any("pie" in l_ for l_ in lays): lays = sorted(lays, key=lambda l_: (l_["p0"][1] if "pie" in l_ else -1))
@@ -386,10 +420,20 @@ def _layers_scene(ep, spec, seed):
                 if d_ >= 0.35: bola = True
                 elif d_ >= 0:
                     k_ = d_ / 0.35; sx = 1 + 0.15 * k_; sy = 1 - 0.2 * k_; s *= max(0.0, 1 - in_back(k_) * 0.0 - k_ * 0.4); flash = max(flash, 1 - k_)
-            img = _limg(_apath(ep, L["src"]))
+            if L.get("rig"):
+                if _rig is None:
+                    import rig as _R; _rig = _R
+                rimg, bb = _rig.pose(L["rig"], lt + L.get("toff", 0.0), L.get("anim", "idle"), L.get("speed", 1.0), L.get("flip", False))
+                if L.get("flip"): bb = (720 - bb[2], bb[1], 720 - bb[0], bb[3])
+                img = rimg.crop((max(0, bb[0] - 110), max(0, bb[1] - 40), min(720, bb[2] + 110), bb[3])); hb0 = bb[3] - bb[1]
+            else:
+                img = _limg(_apath(ep, L["src"])); hb0 = None
             if bola:
                 k2 = out_back(min(1.0, (lt - tc - 0.35) / 0.3)); s *= 0.62 * k2
-            h = max(2, int(CH * s * sy)); w = max(2, int(img.width * h / img.height * sx / sy))
+            if hb0:
+                kk_ = CH * s * sy / hb0; h = max(2, int(img.height * kk_)); w = max(2, int(img.width * kk_ * sx / sy))
+            else:
+                h = max(2, int(CH * s * sy)); w = max(2, int(img.width * h / img.height * sx / sy))
             im2 = img.resize((w, h), Image.BILINEAR)
             if r: im2 = im2.rotate(r, resample=Image.BICUBIC, expand=True)
             if al < 1: im2.putalpha(im2.getchannel("A").point(lambda v, a=al: int(v * a)))
@@ -405,6 +449,17 @@ def _layers_scene(ep, spec, seed):
                 b2 = bi.resize((max(2, int(bi.width * hb / bi.height)), hb), Image.BILINEAR)
                 b2 = b2.rotate(r, resample=Image.BICUBIC, expand=True) if r else b2
                 cv.paste(b2, (int(px * CW - b2.width / 2), int(py * CH - b2.height / 2)), b2)
+        if esc:
+            for gl in esc["glows"]:
+                gs = int(gl["r"] * CW * 2); gi = _GL.setdefault((gs, gl["c"]), _mk_glow(gs, gl["c"]))
+                fk = 1 + 0.07 * math.sin(lt * 13 + gl["flick"] * 2.1) + 0.04 * math.sin(lt * 29 + gl["flick"])
+                al_ = gi.getchannel("A").point(lambda v, a=gl["a"] / 255.0 * fk: int(min(255, v * a)))
+                cv.paste(gi.convert("RGB"), (int(gl["x"] * CW - gs / 2), int(gl["y"] * CH - gs / 2)), al_)
+            if esc.get("fog"):
+                fg_ = _fog(); off = int((lt * 24 + seed * 40) % CW); fa = esc["fog"]["a"]
+                for ox in (-off, CW - off):
+                    cv.paste((150, 160, 200), (ox, int(esc["fog"]["y"] * CH)), fg_.point(lambda v, a=fa / 255.0: int(v * a)))
+            for lim, par in esc["fg"]: _paste_par(cv, lim, par, fxe)
         z = _lerp(z0, z1, e); cw, ch = CW / z, CH / z
         x0 = max(0.0, min(CW - cw, fx * CW - cw / 2)); y0 = max(0.0, min(CH - ch, fy * CH - ch / 2))
         img = cv.resize((W, H), Image.BILINEAR, box=(x0, y0, x0 + cw, y0 + ch))
