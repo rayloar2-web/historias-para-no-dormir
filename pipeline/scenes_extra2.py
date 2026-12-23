@@ -484,6 +484,11 @@ def _layers_scene(ep, spec, seed):
                 for tp in L["pulse"][1:]:
                     d_ = lt - tp
                     if 0 <= d_ < 0.35: s *= 1 + L["pulse"][0] * math.sin(math.pi * d_ / 0.35)
+            if "asoma" in L:   # [inicio, duracion, rampa]: algo que se abre desde una rendija y se cierra suave
+                t0_, du_, rp_ = (list(L["asoma"]) + [0.3])[:3]
+                k_ = in_out_cubic(max(0.0, min(1.0, (lt - t0_) / rp_, (t0_ + du_ - lt) / rp_)))
+                if k_ <= 0.01: continue
+                sx *= 0.08 + 0.92 * k_; al *= min(1.0, k_ * 2.5)
             par = L.get("par", 1.0); px -= (fx - 0.5) * (par - 1.0) * 0.4; py -= (fy - 0.5) * (par - 1.0) * 0.4
             tc = L.get("clin")
             if "clin_w" in L: tc = globals().get("WT", [0.5] * 40)[L["clin_w"]]   # se transforma justo en esa palabra
