@@ -447,6 +447,8 @@ def _layers_scene(ep, spec, seed):
             if r: im2 = im2.rotate(r, resample=Image.BICUBIC, expand=True)
             if al < 1: im2.putalpha(im2.getchannel("A").point(lambda v, a=al: int(v * a)))
             if luz and L.get("luz", 1) and _luz is not None: im2 = _luz.relight(im2, luz, dirx)
+            if L.get("dark"):   # se funde con la oscuridad: oscurece el recorte
+                a_ = im2.getchannel("A"); im2 = Image.blend(im2.convert("RGB"), Image.new("RGB", im2.size, (3, 4, 10)), L["dark"]).convert("RGBA"); im2.putalpha(a_)
             if esc and L.get("pie"):
                 hz_ = max(0.0, min(1.0, 1.0 - (py - 0.45) / 0.5)) * 0.42
                 if hz_ > 0.02:

@@ -77,6 +77,8 @@ def pose(name, t, anim="idle", speed=1.0, flip=False, mouth=None, blink=True):
         a.update(armF=-82 + 2 * math.sin(ph / 2), body_dy=br * .5, head=-4)
     elif anim == "scared":
         a.update(armF=-35 + 6 * math.sin(ph * 4), armB=35 - 6 * math.sin(ph * 4), body_dy=br * .3, hx=2.5 * math.sin(ph * 7), head=3 * math.sin(ph * 5))
+    elif anim == "still":   # parado, inmovil (solo una respiracion minima)
+        a.update(body_dy=0.8 * math.sin(2 * math.pi * t / 4.5))
     elif anim == "reach":   # criatura estira ambos brazos hacia adelante
         a.update(armF=-95 + 5 * math.sin(ph / 2), armB=95 - 5 * math.sin(ph / 2), body_dy=br, head=4 * math.sin(ph / 3))
     elif anim == "creep":   # camina lento, cabeza ladeada
@@ -99,7 +101,7 @@ def pose(name, t, anim="idle", speed=1.0, flip=False, mouth=None, blink=True):
         ImageDraw.Draw(hd, "RGBA").ellipse([360 - 26 + hx, 358 + dy - 2, 360 + 26 + hx, 358 + dy + op], fill=(70, 16, 28, 255), outline=(16, 19, 31, 255), width=5)
     out.alpha_composite(_rot(hd, a["head"], NECK))
     out.alpha_composite(_rot(parts["armFront"], a["armF"], SH["front"], hx, dy))
-    if name in ("C_SOMBRA", "C_NENA"):   # aura: borde de luz fria/roja para que se despegue del fondo
+    if name == "C_NENA":   # aura: borde de luz fria/roja para que se despegue del fondo
         from PIL import ImageFilter
         al = out.getchannel("A").filter(ImageFilter.GaussianBlur(26)).point(lambda v: int(v * .75)); au = Image.new("RGBA", out.size, (120, 90, 220, 0) if name == "C_SOMBRA" else (200, 200, 255, 0)); au.putalpha(al)
         au.alpha_composite(out); out = au
