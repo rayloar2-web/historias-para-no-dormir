@@ -1,0 +1,11 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <path id="L_bola_cuerpo" d="M360 256c-176 0-320 144-320 320s144 320 320 320 320-144 320-320-144-320-320-320z"/>
+  </defs>
+  <g stroke="#10131f" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+    <path id="L_capuchon_base" d="M280 280h160l-20-80h-120z" fill="#ffc94a"/>
+    <path id="L_argolla" d="M360 200c0-30-20-50-50-50s-50 20-50 50" fill="none"/>
+    <path id="L_bola_borde" d="M360 256c-176 0-320 144-320 320s144 320 320 320 320-144 320-320-144-320-320-320z" fill="#d8324a" fill-opacity="0.15"/>
+    <path id="L_brillo_curvo" d="M150 400c50-100 200-120 300-50" fill="none" stroke="#ffffff" stroke-width="20"/>
+  </g>
+</svg>

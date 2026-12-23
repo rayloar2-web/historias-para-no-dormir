@@ -1,0 +1,13 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <g id="monstruo_cartoon">
+    <path id="cuerpo_principal" d="M360 256 C 550 256, 640 400, 640 640 C 640 950, 480 1024, 360 1024 C 240 1024, 80 950, 80 640 C 80 400, 170 256, 360 256 Z" fill="#1b2440" stroke="#10131f" stroke-width="8" stroke-linejoin="round"/>
+    <path id="sombra_dura" d="M360 256 C 450 256, 520 320, 560 400 C 480 420, 400 450, 360 600 C 320 750, 280 900, 240 1020 C 180 980, 80 850, 80 640 C 80 400, 170 256, 360 256 Z" fill="#d8324a" opacity="0.3"/>
+    <path id="boca_terror" d="M280 800 C 320 860, 400 860, 440 800 C 400 820, 320 820, 280 800 Z" fill="#ffc94a"/>
+    <g id="ojos_contenedor">
+      <path id="ojo_izquierdo" d="M260 500 A 60 60 0 1 0 260 620 A 60 60 0 1 0 260 500 Z" fill="#ffffff" stroke="#10131f" stroke-width="8"/>
+      <path id="pupila_izquierda" d="M260 550 A 10 10 0 1 0 260 570 A 10 10 0 1 0 260 550 Z" fill="#10131f"/>
+      <path id="ojo_derecho" d="M460 500 A 60 60 0 1 0 460 620 A 60 60 0 1 0 460 500 Z" fill="#ffffff" stroke="#10131f" stroke-width="8"/>
+      <path id="pupila_derecha" d="M460 550 A 10 10 0 1 0 460 570 A 10 10 0 1 0 460 550 Z" fill="#10131f"/>
+    </g>
+  </g>
+</svg>

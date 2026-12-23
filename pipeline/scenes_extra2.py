@@ -317,3 +317,82 @@ for _jf in sorted(_glob.glob(_os.path.join(_ASSETS, "*_dir.json"))):
         _pp = _os.path.join(_ASSETS, _ep, _sp["src"] + ".png")
         if _os.path.exists(_pp):
             EXTRA2[_id] = _dir_scene(_pp, _sp, sum(map(ord, _id)) % 997)
+
+
+# ---- Motor de capas (episodio 118): fondo + recortes RGBA animados + camara ----
+from motion import out_bounce, in_back, anticipate
+_EASE = {"lin": lambda x: max(0.0, min(1.0, x)), "out": out_cubic, "io": in_out_cubic, "back": out_back, "bounce": out_bounce, "in": lambda x: max(0.0, min(1.0, x)) ** 3,
+         "ant": lambda x: anticipate(x * 0.5, 0.5, 0.12)}
+_LC = {}
+
+
+def _limg(path):
+    if path not in _LC:
+        im = Image.open(path).convert("RGBA"); bb = im.getchannel("A").point(lambda v: 255 if v > 24 else 0).getbbox()
+        _LC[path] = im.crop(bb) if bb else im
+    return _LC[path]
+
+
+def _lerp(a, b, u): return a + (b - a) * u
+
+
+def _layers_scene(ep, spec, seed):
+    z0, z1 = spec.get("z", [1.0, 1.1]); (fx0, fy0), (fx1, fy1) = spec.get("f", [[0.5, 0.5], [0.5, 0.5]]); hand = spec.get("hand", 0.3)
+    CW, CH = int(W * 1.5), int(H * 1.5)
+    bgp = _os.path.join(_ASSETS, ep, spec["bg"] + ".png") if spec.get("bg") else None
+
+    def f(lt, T):
+        global HAND
+        HAND = hand
+        dur = max(0.8, globals().get("SHOT_DUR", 3.0)); x = min(1.0, lt / dur); e = in_out_cubic(x)
+        fx = _lerp(fx0, fx1, e); fy = _lerp(fy0, fy1, e)
+        if bgp:
+            if bgp not in _IMG_CACHE: _IMG_CACHE[bgp] = Image.open(bgp).convert("RGB").resize((CW, CH), Image.LANCZOS)
+            cv = _IMG_CACHE[bgp].copy()
+        else:
+            cv = Image.new("RGB", (CW, CH), (16, 20, 38))
+        flash = 0.0
+        for L in spec.get("layers", []):
+            p0 = L.get("p0", [0.5, 0.5]); p1 = L.get("p1", p0); t0, t1 = L.get("t", [0, 0]); u = 1.0 if t1 <= t0 else _EASE[L.get("ease", "io")]((lt - t0) / (t1 - t0))
+            px = _lerp(p0[0], p1[0], u); py = _lerp(p0[1], p1[1], u); s = _lerp(L.get("s0", 0.4), L.get("s1", L.get("s0", 0.4)), u)
+            r = _lerp(L.get("r0", 0), L.get("r1", L.get("r0", 0)), u); al = _lerp(L.get("a0", 1.0), L.get("a1", L.get("a0", 1.0)), u)
+            sx = sy = 1.0
+            if "sway" in L: r += L["sway"][0] * math.sin(2 * math.pi * L["sway"][1] * lt + seed)
+            if "bob" in L: py += L["bob"][0] * math.sin(2 * math.pi * L["bob"][1] * lt)
+            if "pulse" in L:   # [amplitud, tiempos de latido...]
+                for tp in L["pulse"][1:]:
+                    d_ = lt - tp
+                    if 0 <= d_ < 0.35: s *= 1 + L["pulse"][0] * math.sin(math.pi * d_ / 0.35)
+            par = L.get("par", 1.0); px -= (fx - 0.5) * (par - 1.0) * 0.4; py -= (fy - 0.5) * (par - 1.0) * 0.4
+            tc = L.get("clin")
+            bola = False
+            if tc is not None:
+                d_ = lt - tc
+                if d_ >= 0.35: bola = True
+                elif d_ >= 0:
+                    k_ = d_ / 0.35; sx = 1 + 0.15 * k_; sy = 1 - 0.2 * k_; s *= max(0.0, 1 - in_back(k_) * 0.0 - k_ * 0.4); flash = max(flash, 1 - k_)
+            img = _limg(_os.path.join(_ASSETS, ep, L["src"] + ".png"))
+            if bola:
+                k2 = out_back(min(1.0, (lt - tc - 0.35) / 0.3)); s *= 0.62 * k2
+            h = max(2, int(CH * s * sy)); w = max(2, int(img.width * h / img.height * sx / sy))
+            im2 = img.resize((w, h), Image.BILINEAR)
+            if r: im2 = im2.rotate(r, resample=Image.BICUBIC, expand=True)
+            if al < 1: im2.putalpha(im2.getchannel("A").point(lambda v, a=al: int(v * a)))
+            cv.paste(im2, (int(px * CW - im2.width / 2), int(py * CH - im2.height / 2)), im2)
+            if bola:
+                bi = _limg(_os.path.join(_ASSETS, ep, "L_B.png")); hb = int(CH * _lerp(L.get("s0", 0.4), L.get("s1", L.get("s0", 0.4)), u) * 1.05)
+                b2 = bi.resize((max(2, int(bi.width * hb / bi.height)), hb), Image.BILINEAR)
+                b2 = b2.rotate(r, resample=Image.BICUBIC, expand=True) if r else b2
+                cv.paste(b2, (int(px * CW - b2.width / 2), int(py * CH - b2.height / 2)), b2)
+        z = _lerp(z0, z1, e); cw, ch = CW / z, CH / z
+        x0 = max(0.0, min(CW - cw, fx * CW - cw / 2)); y0 = max(0.0, min(CH - ch, fy * CH - ch / 2))
+        img = cv.resize((W, H), Image.BILINEAR, box=(x0, y0, x0 + cw, y0 + ch))
+        if flash > 0: img = Image.blend(img, Image.new("RGB", (W, H), (255, 255, 255)), 0.7 * flash)
+        return img
+    return f
+
+
+for _jf in sorted(_glob.glob(_os.path.join(_ASSETS, "*_lay.json"))):
+    _ep = _os.path.basename(_jf).split("_")[0]
+    for _id, _sp in _json.load(open(_jf)).items():
+        EXTRA2[_id] = _layers_scene(_ep, _sp, sum(map(ord, _id)) % 97)

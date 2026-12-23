@@ -1,0 +1,29 @@
+{
+ "base": "Escribe un SVG valido viewBox 0 0 720 1280, sin markdown ni texto. Usa paths curvos, nunca rectangulos u ovalos sueltos como cuerpo. Solo SVG, sin markdown. IDs unicos. Escena: ",
+ "style": "Cartoon plano nitido de terror comico: contorno azul muy oscuro #10131f de 8 px, colores planos con una sombra dura, ojos grandes expresivos, formas grandes legibles en celular. Noche azul #1b2440 y violeta, acentos dorado #ffc94a y rojo #d8324a. En claves L_: SOLO el elemento, centrado, ocupando 80% del alto o del ancho, fondo totalmente transparente (sin rect de fondo), sin sombra en el piso.",
+ "shots": {
+  "F1": "Calle de barrio argentino de noche, casas bajas, guirnaldas de luces, farol dorado, vereda; centro despejado, sin personas",
+  "F2": "Interior de carniceria de barrio, azulejos blancos, mostrador, ristras de chorizos colgando arriba, sin personas",
+  "F3": "Frente de casa con balcon grande arriba y zanja con agua en la vereda abajo, noche, sin personas",
+  "F4": "Interior de un arbol de Navidad seco y gigante, ramas oscuras retorcidas en los bordes, centro oscuro vacio",
+  "F5": "Parte trasera de un auto viejo estacionado de noche, luneta enorme cubierta de tierra marron clara y lisa, sin texto",
+  "L_CJ": "Solo cabeza de JOVEN de 25: pelo castano revuelto, cejas gruesas, pecas, cara de susto con boca abierta",
+  "L_JOVEN": "JOVEN de 25 de cuerpo entero en 3/4: pelo castano revuelto, cejas gruesas, pecas, buzo amarillo mostaza, jean, brazo derecho extendido al costado",
+  "L_CA": "Solo cabeza de ABUELA: rodete blanco, anteojos redondos enormes, cachetes rosados, boca abierta feliz",
+  "L_ABUELA": "ABUELA bajita de cuerpo entero en 3/4: rodete blanco, anteojos redondos enormes, saco violeta, cartera, una mano levantada saludando",
+  "L_CC": "Solo cabeza de CARNICERO: pelado, bigote negro enorme, sonrisa",
+  "L_CARNICERO": "CARNICERO gordo de medio cuerpo: pelado, bigote negro enorme, delantal blanco manchado, cuchilla en alto",
+  "L_CV": "Solo cabeza de VECINA: ruleros rosas, labios rojos, boca abierta gritando",
+  "L_VECINA": "VECINA de medio cuerpo: ruleros rosas, labios rojos, bata celeste, brazos en alto",
+  "L_B": "Bola de Navidad de vidrio: borde rojo, centro casi transparente (opacidad 0.15), brillo blanco curvo, capuchon dorado con argolla",
+  "L_M1": "Primer plano de dos manos agarradas: una joven con puno mostaza, una vieja arrugada con puno violeta",
+  "L_M2": "Primer plano de una mano joven abierta y vacia con puno mostaza, palma hacia arriba",
+  "L_MT": "Mano joven con puno mostaza, palma plana, lista para tapar una boca",
+  "L_MONSTRUO": "Monstruo altisimo hecho de arbol de Navidad seco: torso de ramas negras, cuernos de ramas, dos ojos blancos redondos, sonrisa torcida, estrella rota en la cabeza, sin brazos",
+  "L_RAMA": "Brazo largo de rama negra que baja vertical y termina en dedos de ramitas",
+  "L_GANCHO": "Gancho dorado de alambre para colgar adornos, vacio, grande",
+  "L_DEDO": "Mano joven con puno mostaza y dedo indice extendido hacia arriba a la izquierda, punta sucia de tierra",
+  "L_CHORIZOS": "Ristra de cinco chorizos colgando de un piolin",
+  "L_OJOS": "Dos ojos blancos redondos con pupila minima, separados"
+ }
+}

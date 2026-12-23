@@ -1,0 +1,14 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <g id="monstruo_arbol_seco">
+    <path id="torso_tronco" d="M360 250 C 420 250, 450 350, 440 600 C 430 850, 420 1050, 360 1050 C 300 1050, 290 850, 280 600 C 270 350, 300 250, 360 250 Z" fill="#1b2440" stroke="#10131f" stroke-width="8" stroke-linejoin="round"/>
+    <path id="rama_izquierda_1" d="M290 400 C 200 350, 150 450, 180 500 C 210 550, 280 500, 290 450 Z" fill="#1b2440" stroke="#10131f" stroke-width="8"/>
+    <path id="rama_derecha_1" d="M430 400 C 520 350, 570 450, 540 500 C 510 550, 440 500, 430 450 Z" fill="#1b2440" stroke="#10131f" stroke-width="8"/>
+    <path id="rama_izquierda_2" d="M280 700 C 180 650, 130 750, 160 800 C 190 850, 270 800, 280 750 Z" fill="#1b2440" stroke="#10131f" stroke-width="8"/>
+    <path id="rama_derecha_2" d="M440 700 C 540 650, 590 750, 560 800 C 530 850, 450 800, 440 750 Z" fill="#1b2440" stroke="#10131f" stroke-width="8"/>
+    <path id="cuernos" d="M320 250 C 250 150, 200 100, 250 50 C 300 100, 330 150, 330 250 M400 250 C 470 150, 520 100, 470 50 C 420 100, 390 150, 390 250" fill="none" stroke="#10131f" stroke-width="8" stroke-linecap="round"/>
+    <path id="estrella_rota" d="M360 30 L 375 70 L 415 70 L 380 95 L 395 135 L 360 110 L 325 135 L 340 95 L 305 70 L 345 70 Z" fill="#ffc94a" stroke="#10131f" stroke-width="8" stroke-linejoin="round"/>
+    <path id="ojo_izquierdo" d="M300 350 C 280 350, 270 380, 290 400 C 310 420, 330 380, 320 360 Z" fill="#ffffff" stroke="#10131f" stroke-width="8"/>
+    <path id="ojo_derecho" d="M420 350 C 440 350, 450 380, 430 400 C 410 420, 390 380, 400 360 Z" fill="#ffffff" stroke="#10131f" stroke-width="8"/>
+    <path id="sonrisa_torcida" d="M310 450 C 330 480, 390 480, 410 450 C 430 420, 450 470, 400 500 C 350 530, 300 480, 310 450 Z" fill="#d8324a" stroke="#10131f" stroke-width="8"/>
+  </g>
+</svg>

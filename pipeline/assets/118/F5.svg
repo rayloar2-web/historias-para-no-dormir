@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="100%" height="100%">
+  <g id="car-vehicle-assembly">
+    <!-- Exhaust System -->
+    <g id="exhaust-group">
+      <path id="exhaust-pipe-back" d="M 180 1005 L 170 1060 Q 215 1070 225 1015 Z" fill="#1b2440" stroke="#10131f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="exhaust-smoke-cloud-1" d="M 215 1050 Q 255 1055 260 1090 Q 230 1125 190 1100 Q 165 1075 215 1050 Z" fill="#2b2046" stroke="#10131f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="exhaust-smoke-cloud-2" d="M 250 1085 Q 290 1100 280 1135 Q 240 1160 215 1130 Q 210 1100 250 1085 Z" fill="#3b2d54" stroke="#10131f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Rear Wheels -->
+    <g id="wheels-group">
+      <path id="wheel-left-body" d="M 85 950 Q 145 950 150 1060 Q 135 1110 75 1100 Q 50 1050 85 950 Z" fill="#10131f" stroke="#10131f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="wheel-left-tread" d="M 70 1020 Q 110 1030 140 1025 Q 135 1065 80 1090 Z" fill="#1b2440"/>
+      <path id="wheel-right-body" d="M 635 950 Q 575 950 570 1060 Q 585 1110 645 1100 Q 670 1050 635 950 Z" fill="#10131f" stroke="#10131f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="wheel-right-tread" d="M 650 1020 Q 610 1030 580 1025 Q 585 1065 640 1090 Z" fill="#1b2440"/>
+    </g>
+
+    <!-- Upper Body Shell & Roof -->
+    <g id="roof-and-pillars-group">
+      <path id="roof-outer-shell" d="M 210 220 Q 360 180 510 220 Q 560 230 570 285 L 150 285 Q 160 230 210 220 Z" fill="#362954" stroke="#10131f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="roof-top-highlight" d="M 220 225 Q 360 195 500 225 Q 530 232 545 255 L 175 255 Q 190 232 220 225 Z" fill="#4d3c73"/>
+      <path id="body-side-pillars" d="M 150 280 L 95 610 Q 75 620 60 730 L 660 730 Q 645 620 625 610 L 570 280 Z" fill="#241b3d" stroke="#10131f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="body-side-shadow-left" d="M 150 280 L 95 610 Q 75 620 60 730 L 120 730 L 165 280 Z" fill="#161026"/>
+      <path id="body-side-shadow-right" d="M 570 280 L 625 610 Q 645 620 660 730 L 600 730 L 555 280 Z" fill="#161026"/>
+    </g>
+
+    <!-- Massive Rear Window (Luneta) Outer Frame -->
+    <g id="luneta-frame-group">
+      <path id="luneta-outer-frame" d="M 145 295 Q 360 260 575 295 Q 620 455 590 625 Q 360 655 130 625 Q 100 455 145 295 Z" fill="#10131f" stroke="#10131f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="luneta-inner-cavity" d="M 158 308 Q 360 275 562 308 Q 600 455 575 612 Q 360 640 145 612 Q 120 455 158 308 Z" fill="#0d0917"/>
+    </g>
+
+    <!-- Spooky Expressive Eyes (Glowing inside car behind dirty luneta) -->
+    <g id="interior-spooky-eyes">
+      <path id="eye-left-glow-back" d="M 210 445 Q 265 375 325 435 Q 270 495 210 445 Z" fill="#ffc94a"/>
+      <path id="eye-left-pupil" d="M 270 425 Q 295 410 305 445 Q 275 465 260 440 Z" fill="#d8324a"/>
+      <path id="eye-left-shine" d="M 245 425 Q 255 415 265 425 Q 255 435 245 425 Z" fill="#ffffff"/>
+      
+      <path id="eye-right-glow-back" d="M 395 435 Q 455 375 510 445 Q 450 495 395 435 Z" fill="#ffc94a"/>
+      <path id="eye-right-pupil" d="M 415 445 Q 405 420 430 410 Q 450 435 435 460 Z" fill="#d8324a"/>
+      <path id="eye-right-shine" d="M 470 425 Q 480 415 490 425 Q 480 435 470 425 Z" fill="#ffffff"/>
+
+      <!-- Angry Horror Brow Cutout -->
+      <path id="brow-shadow-cut" d="M 180 380 Q 360 440 540 380 L 555 435 Q 360 485 165 435 Z" fill="#0d0917"/>
+    </g>
+
+    <!-- Smooth Light Brown Dirt Covering the Luneta Completely -->
+    <g id="luneta-dirt-layers">
+      <path id="dirt-base-coverage" d="M 158 308 Q 360 275 562 308 Q 600 455 575 612 Q 360 640 145 612 Q 120 455 158 308 Z" fill="#c69a63" opacity="0.88" stroke="#10131f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="dirt-smooth-wave-top" d="M 158 308 Q 360 275 562 308 Q 585 390 535 430 Q 360 370 185 450 Q 130 380 158 308 Z" fill="#b0834e" opacity="0.75"/>
+      <path id="dirt-smooth-wave-bottom" d="M 145 612 Q 360 640 575 612 Q 590 530 525 490 Q 360 550 195 480 Q 130 540 145 612 Z" fill="#dcae76" opacity="0.8"/>
+      <path id="dirt-center-smooth-blend" d="M 185 450 Q 360 370 535 430 Q 550 470 525 490 Q 360 550 195 480 Q 175 465 185 450 Z" fill="#bd905a" opacity="0.65"/>
+      <path id="luneta-glass-rim-highlight" d="M 168 318 Q 360 288 552 318 Q 562 330 542 332 Q 360 305 178 332 Q 158 330 168 318 Z" fill="#ebd0aa" opacity="0.6"/>
+    </g>
+
+    <!-- Lower Body & Rear Trunk -->
+    <g id="car-lower-trunk-group">
+      <path id="trunk-main-body" d="M 60 730 Q 50 840 60 930 Q 360 970 660 930 Q 670 840 660 730 Z" fill="#2b2046" stroke="#10131f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="trunk-top-ridge-highlight" d="M 60 730 Q 360 760 660 730 Q 645 755 635 760 Q 360 785 85 760 Q 75 755 60 730 Z" fill="#47366d"/>
+      <path id="trunk-lower-cel-shadow" d="M 58 845 Q 360 885 662 845 Q 670 885 660 930 Q 360 970 60 930 Q 50 885 58 845 Z" fill="#18112b"/>
+      <path id="trunk-center-keyhole" d="M 352 785 Q 360 778 368 785 Q 368 798 360 803 Q 352 798 352 785 Z" fill="#ffc94a" stroke="#10131f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Expressive Horror-Comedy Taillights -->
+    <g id="taillights-group">
+      <!-- Left Taillight -->
+      <g id="taillight-left">
+        <path id="tl-left-housing" d="M 80 740 Q 165 720 225 750 Q 235 820 195 870 Q 115 880 70 830 Q 60 780 80 740 Z" fill="#10131f" stroke="#10131f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path id="tl-left-red-base" d="M 90 750 Q 160 733 212 760 Q 220 810 186 855 Q 122 865 82 820 Q 75 785 90 750 Z" fill="#9e1b30"/>
+        <path id="tl-left-red-bright" d="M 100 760 Q 155 745 200 770 Q 205 805 180 840 Q 130 848 95 815 Q 90 790 100 760 Z" fill="#d8324a"/>
+        <path id="tl-left-gold-center" d="M 120 775 Q 155 760 178 782 Q 182 810 160 828 Q 130 830 112 810 Q 108 790 120 775 Z" fill="#ffc94a"/>
+        <path id="tl-left-pupil-dot" d="M 145 785 Q 160 780 162 795 Q 150 805 140 798 Q 138 790 145 785 Z" fill="#10131f"/>
+      </g>
+
+      <!-- Right Taillight -->
+      <g id="taillight-right">
+        <path id="tl-right-housing" d="M 640 740 Q 555 720 495 750 Q 485 820 525 870 Q 605 880 650 830 Q 660 780 640 740 Z" fill="#10131f" stroke="#10131f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path id="tl-right-red-base" d="M 630 750 Q 560 733 508 760 Q 500 810 534 855 Q 598 865 638 820 Q 645 785 630 750 Z" fill="#9e1b30"/>
+        <path id="tl-right-red-bright" d="M 620 760 Q 565 745 520 770 Q 515 805 540 840 Q 590 848 625 815 Q 630 790 620 760 Z" fill="#d8324a"/>
+        <path id="tl-right-gold-center" d="M 600 775 Q 565 760 542 782 Q 538 810 560 828 Q 590 830 608 810 Q 612 790 600 775 Z" fill="#ffc94a"/>
+        <path id="tl-right-pupil-dot" d="M 575 785 Q 560 780 558 795 Q 570 805 580 798 Q 582 790 575 785 Z" fill="#10131f"/>
+      </g>
+    </g>
+
+    <!-- License Plate Area (Blank/No Text Spooky Bracket) -->
+    <g id="license-plate-group">
+      <path id="plate-outer-frame" d="M 275 830 Q 360 820 445 830 Q 455 895 445 915 Q 360 925 275 915 Q 265 895 275 830 Z" fill="#10131f" stroke="#10131f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="plate-inner-fill" d="M 288 840 Q 360 832 432 840 Q 440 885 432 902 Q 360 910 288 902 Q 280 885 288 840 Z" fill="#ffc94a"/>
+      <path id="plate-spooky-emblem" d="M 340 870 Q 360 850 380 870 Q 395 860 385 885 Q 360 900 335 885 Q 325 860 340 870 Z" fill="#10131f"/>
+    </g>
+
+    <!-- Massive Vintage Bumper -->
+    <g id="bumper-assembly-group">
+      <path id="bumper-main-contour" d="M 30 920 Q 360 965 690 920 Q 705 965 685 1010 Q 360 1055 35 1010 Q 15 965 30 920 Z" fill="#2d3752" stroke="#10131f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="bumper-top-shine" d="M 40 932 Q 360 977 680 932 Q 688 948 678 965 Q 360 1005 42 965 Q 32 948 40 932 Z" fill="#4a587d"/>
+      <path id="bumper-bottom-shadow" d="M 35 985 Q 360 1028 685 985 Q 688 998 678 1010 Q 360 1052 42 1010 Q 32 998 35 985 Z" fill="#10131f"/>
+
+      <!-- Bumper Guards / Vertical Blocks -->
+      <path id="bumper-guard-left-body" d="M 215 915 Q 240 915 240 1030 Q 215 1030 205 1025 L 200 920 Z" fill="#1b2440" stroke="#10131f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="bumper-guard-left-highlight" d="M 215 920 L 230 920 L 230 1022 L 215 1022 Z" fill="#3b486b"/>
+      
+      <path id="bumper-guard-right-body" d="M 505 915 Q 480 915 480 1030 Q 505 1030 515 1025 L 520 920 Z" fill="#1b2440" stroke="#10131f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="bumper-guard-right-highlight" d="M 505 920 L 490 920 L 490 1022 L 505 1022 Z" fill="#3b486b"/>
+    </g>
+  </g>
+</svg>

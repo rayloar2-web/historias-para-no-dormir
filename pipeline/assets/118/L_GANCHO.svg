@@ -1,0 +1,16 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="shadow">
+      <feDropShadow dx="12" dy="12" stdDeviation="0" flood-color="#10131f" flood-opacity="1"/>
+    </filter>
+  </defs>
+  <g id="L_gancho" stroke="#10131f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="#ffc94a">
+    <path id="gancho_cuerpo" d="M360 150 C 360 80, 480 80, 480 150 L 480 400 C 480 550, 240 550, 240 400 C 240 300, 360 300, 360 400" />
+    <path id="punta_gancho" d="M240 400 C 240 450, 280 480, 320 450" fill="none" stroke-width="12"/>
+    <circle id="ojo_izquierdo" cx="300" cy="250" r="40" fill="#ffffff"/>
+    <circle id="pupila_izquierda" cx="310" cy="250" r="15" fill="#10131f"/>
+    <circle id="ojo_derecho" cx="420" cy="250" r="40" fill="#ffffff"/>
+    <circle id="pupila_derecha" cx="430" cy="250" r="15" fill="#10131f"/>
+    <path id="boca_terror" d="M330 350 C 360 380, 400 380, 430 350 C 400 400, 360 400, 330 350" fill="#d8324a"/>
+  </g>
+</svg>

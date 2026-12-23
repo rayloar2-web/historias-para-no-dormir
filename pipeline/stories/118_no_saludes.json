@@ -1,0 +1,134 @@
+{
+ "title": "Si te saludan en Nochebuena, NO digas \"Feliz Navidad\" | Terror navideño #shorts",
+ "hook": [
+  "NO",
+  "SALUDES"
+ ],
+ "style": "clean",
+ "pad": 0.12,
+ "lead": 0.05,
+ "gaps": {
+  "5": 0.3
+ },
+ "tail": 0.5,
+ "hard_cut": true,
+ "directed": true,
+ "lines": [
+  "No digas feliz... ya sabés qué. El que lo dice, termina de adorno.",
+  "El carnicero lo dijo. ¡Clin! Colgado entre los chorizos.",
+  "La vecina lo gritó. ¡Clin! Rodó hasta la zanja.",
+  "Mi abuela saluda a todos. Le doy la mano: dos apretones, y se calla.",
+  "Nochebuena. Calle oscura. Alguien saludó. Apreté dos veces.",
+  "Tarde. ¡Clin! Mi mano quedó vacía.",
+  "Algo altísimo la levantó. Tenía ramas por brazos, y cientos de caritas colgando.",
+  "Me mostró un gancho vacío: Decí las dos palabras, y te la devuelvo.",
+  "Si hablaba, me colgaba. Si callaba, la perdía.",
+  "Entonces vi un auto sucio. Y lo escribí con el dedo.",
+  "El monstruo leyó. Resopló: Tramposo. Y me devolvió a mi abuela.",
+  "Zafamos. Dale me gusta, y feliz Navi"
+ ],
+ "scenes": [
+  "img_118_a0a+img_118_a0b+img_118_a0c",
+  "img_118_a1a+img_118_a1b",
+  "img_118_a2a+img_118_a2b",
+  "img_118_a3a+img_118_a3b+img_118_a3c",
+  "img_118_a4a+img_118_a4b+img_118_a4c",
+  "img_118_a5a+img_118_a5b+img_118_a5c",
+  "img_118_a6a+img_118_a6b+img_118_a6c",
+  "img_118_a7a+img_118_a7b+img_118_a7c",
+  "img_118_a8a+img_118_a8b",
+  "img_118_a9a+img_118_a9b",
+  "img_118_a10a+img_118_a10b+img_118_a10c",
+  "img_118_a11a+img_118_a11b+img_118_a11c"
+ ],
+ "cuts": [
+  [
+   0,
+   6,
+   10
+  ],
+  [
+   0,
+   4
+  ],
+  [
+   0,
+   4
+  ],
+  [
+   0,
+   5,
+   10
+  ],
+  [
+   0,
+   3,
+   6
+  ],
+  [
+   0,
+   1,
+   2
+  ],
+  [
+   0,
+   4,
+   8
+  ],
+  [
+   0,
+   5,
+   9
+  ],
+  [
+   0,
+   4
+  ],
+  [
+   0,
+   5
+  ],
+  [
+   0,
+   3,
+   5
+  ],
+  [
+   0,
+   1,
+   4
+  ]
+ ],
+ "keywords": [
+  "ADORNO",
+  "CLIN",
+  "ABUELA",
+  "APRETONES",
+  "TARDE",
+  "VACÍA",
+  "RAMAS",
+  "CARITAS",
+  "GANCHO",
+  "PALABRAS",
+  "HABLABA",
+  "CALLABA",
+  "ESCRIBÍ",
+  "TRAMPOSO",
+  "ZAFAMOS",
+  "NAVI",
+  "CLIN!",
+  "¡CLIN!"
+ ],
+ "scare_line": 5,
+ "sfx": {
+  "rain": false,
+  "subbass": 6
+ },
+ "bed_gain": 0.2,
+ "voice_gain": 1.7,
+ "sub_cy": 915,
+ "engine": "vidiq",
+ "voice_dir": "pipeline/voice/118",
+ "voice_tempo": 1.35,
+ "audio": "soft"
+}

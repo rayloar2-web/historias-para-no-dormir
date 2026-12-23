@@ -1,0 +1,20 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="shadow">
+      <feDropShadow dx="15" dy="15" stdDeviation="0" flood-color="#10131f" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+  <g id="carnicero" stroke="#10131f" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+    <path id="cuerpo" d="M180 450 Q360 400 540 450 L560 1100 Q360 1200 160 1100 Z" fill="#1b2440"/>
+    <path id="delantal" d="M220 550 Q360 520 500 550 L480 1100 Q360 1150 240 1100 Z" fill="#ffffff"/>
+    <path id="mancha_sangre" d="M300 700 Q360 680 420 700 Q400 750 360 800 Q320 750 300 700 Z" fill="#d8324a"/>
+    <path id="cabeza" d="M250 450 Q250 250 360 250 Q470 250 470 450 Q470 550 360 550 Q250 550 250 450" fill="#ffc94a"/>
+    <path id="bigote" d="M280 480 Q360 460 440 480 Q360 530 280 480" fill="#10131f"/>
+    <path id="ojo_izq" d="M300 380 Q320 350 340 380 Q320 410 300 380" fill="#ffffff"/>
+    <path id="ojo_der" d="M380 380 Q400 350 420 380 Q400 410 380 380" fill="#ffffff"/>
+    <path id="pupila_izq" d="M315 380 Q320 370 325 380 Q320 390 315 380" fill="#10131f"/>
+    <path id="pupila_der" d="M395 380 Q400 370 405 380 Q400 390 395 380" fill="#10131f"/>
+    <path id="brazo_derecho" d="M500 500 Q580 400 550 300 L600 250 L640 300 L580 350 Q550 450 500 500" fill="#1b2440"/>
+    <path id="cuchilla" d="M600 250 L660 190 Q700 230 640 290 Z" fill="#d8324a"/>
+  </g>
+</svg>

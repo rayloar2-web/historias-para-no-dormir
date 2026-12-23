@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="100%" height="100%">
+  <defs>
+    <style>
+      .st-out { stroke: #10131f; stroke-width: 8px; stroke-linecap: round; stroke-linejoin: round; }
+      .st-mid { stroke: #10131f; stroke-width: 5px; stroke-linecap: round; stroke-linejoin: round; }
+      .st-thin { stroke: #10131f; stroke-width: 3px; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+
+  <!-- WALL BACKDROP PANEL -->
+  <g id="l_wall_backdrop">
+    <path id="wall_panel_bg" d="M 72 220 C 72 130, 648 130, 648 220 L 648 1060 C 648 1130, 72 1130, 72 1060 Z" fill="#e2e8f0" class="st-out"/>
+    <path id="wall_panel_shadow" d="M 380 140 C 530 140, 648 180, 648 220 L 648 1060 C 648 1130, 520 1125, 450 1100 L 490 280 Z" fill="#cbd5e1"/>
+    
+    <!-- Tile Grid Lines -->
+    <path id="wall_tiles_horiz" d="M 72 240 L 648 240 M 72 320 L 648 320 M 72 400 L 648 400 M 72 480 L 648 480 M 72 560 L 648 560 M 72 640 L 648 640 M 72 720 L 648 720" class="st-mid"/>
+    <path id="wall_tiles_vert_1" d="M 160 145 L 160 240 M 320 135 L 320 240 M 480 135 L 480 240 M 240 240 L 240 320 M 400 240 L 400 320 M 560 240 L 560 320" class="st-mid"/>
+    <path id="wall_tiles_vert_2" d="M 160 320 L 160 400 M 320 320 L 320 400 M 480 320 L 480 400 M 240 400 L 240 480 M 400 400 L 400 480 M 560 400 L 560 480" class="st-mid"/>
+    <path id="wall_tiles_vert_3" d="M 160 480 L 160 560 M 320 480 L 320 560 M 480 480 L 480 560 M 240 560 L 240 640 M 400 560 L 400 640 M 560 560 L 560 640" class="st-mid"/>
+
+    <!-- Creepy Tile Cracks & Stains -->
+    <path id="wall_crack_1" d="M 210 260 L 225 285 L 215 310" fill="none" class="st-thin"/>
+    <path id="wall_stain_1" d="M 520 240 Q 515 290 525 320 Q 535 350 520 360 Q 508 345 512 300 Z" fill="#d8324a" class="st-mid"/>
+    <path id="wall_stain_2" d="M 180 400 Q 175 440 185 455 Q 175 450 178 420 Z" fill="#d8324a" class="st-thin"/>
+  </g>
+
+  <!-- OVERHEAD RACK AND CHORIZOS -->
+  <g id="l_hanging_rack">
+    <!-- Steel Rack Bar -->
+    <path id="rack_bar_shadow" d="M 110 188 Q 360 168 610 188" fill="none" stroke="#10131f" stroke-width="26" stroke-linecap="round"/>
+    <path id="rack_bar_main" d="M 110 180 Q 360 160 610 180" fill="none" stroke="#1b2440" stroke-width="16" stroke-linecap="round"/>
+    <path id="rack_bar_hi" d="M 115 175 Q 360 155 605 175" fill="none" stroke="#ffc94a" stroke-width="5" stroke-linecap="round"/>
+
+    <!-- Meat Hooks -->
+    <path id="hook_left" d="M 160 178 C 160 210, 140 210, 140 235 C 140 245, 150 250, 155 242" fill="none" class="st-out"/>
+    <path id="hook_center" d="M 345 172 C 345 202, 325 202, 325 227 C 325 237, 335 242, 340 234" fill="none" class="st-out"/>
+    <path id="hook_right" d="M 530 178 C 530 210, 510 210, 510 235 C 510 245, 520 250, 525 242" fill="none" class="st-out"/>
+
+    <!-- Left Ristra de Chorizos -->
+    <g id="l_ristra_left">
+      <!-- String knots -->
+      <path d="M 148 230 L 152 245 M 148 305 L 152 320 M 146 385 L 150 400" stroke="#ffc94a" stroke-width="6" stroke-linecap="round"/>
+      <!-- Sausage 1 -->
+      <path d="M 150 235 C 115 250, 115 295, 152 308 C 188 295, 185 250, 150 235 Z" fill="#d8324a" class="st-out"/>
+      <path d="M 125 265 C 125 288, 145 303, 152 308 C 135 298, 127 282, 125 265 Z" fill="#10131f"/>
+      <!-- Sausage 2 -->
+      <path d="M 152 310 C 115 330, 118 375, 150 388 C 185 375, 182 330, 152 310 Z" fill="#d8324a" class="st-out"/>
+      <path d="M 124 340 C 124 365, 143 382, 150 388 C 133 378, 125 360, 124 340 Z" fill="#10131f"/>
+      <!-- Sausage 3 -->
+      <path d="M 150 390 C 110 410, 115 455, 148 468 C 180 455, 178 410, 150 390 Z" fill="#d8324a" class="st-out"/>
+      <path d="M 122 420 C 122 445, 141 462, 148 468 C 131 458, 123 440, 122 420 Z" fill="#10131f"/>
+    </g>
+
+    <!-- Center Ristra (Monster Sausage Face) -->
+    <g id="l_ristra_center">
+      <path d="M 333 225 L 337 240" stroke="#ffc94a" stroke-width="6" stroke-linecap="round"/>
+      <!-- Monster Sausage Body -->
+      <path id="sausage_monster" d="M 340 230 C 280 255, 270 350, 330 395 C 405 385, 415 275, 340 230 Z" fill="#d8324a" class="st-out"/>
+      <!-- Hard Shadow Overlay -->
+      <path d="M 292 310 C 285 350, 325 385, 330 395 C 310 385, 288 355, 292 310 Z" fill="#1b2440"/>
+      <!-- Monster Eyes -->
+      <path d="M 310 275 C 295 262, 310 295, 328 290 C 335 278, 322 268, 310 275 Z" fill="#ffffff" class="st-mid"/>
+      <path d="M 318 277 C 312 274, 318 284, 323 281 Z" fill="#ffc94a" class="st-thin"/>
+      <path d="M 352 270 C 340 252, 372 252, 378 278 C 372 290, 350 285, 352 270 Z" fill="#ffffff" class="st-mid"/>
+      <path d="M 360 270 C 354 265, 364 277, 368 273 Z" fill="#ffc94a" class="st-thin"/>
+      <!-- Monster Mouth & Teeth -->
+      <path d="M 312 325 Q 338 368 378 320 C 360 348, 328 352, 312 325 Z" fill="#10131f" class="st-thin"/>
+      <path d="M 326 331 L 332 344 L 338 333 Z" fill="#ffffff"/>
+      <path d="M 352 331 L 358 345 L 364 330 Z" fill="#ffffff"/>
+
+      <!-- Lower Link hanging from Monster -->
+      <path d="M 330 395 L 333 410" stroke="#ffc94a" stroke-width="6" stroke-linecap="round"/>
+      <path d="M 333 410 C 305 425, 310 460, 335 472 C 362 460, 358 425, 333 410 Z" fill="#9b1c2e" class="st-out"/>
+    </g>
+
+    <!-- Right Ristra (Ribs / Meat Slab Cut) -->
+    <g id="l_ristra_right">
+      <path d="M 520 230 L 524 245" stroke="#ffc94a" stroke-width="6" stroke-linecap="round"/>
+      <path d="M 522 240 C 475 265, 465 350, 508 390 Q 560 400 572 350 C 588 288, 560 245, 522 240 Z" fill="#d8324a" class="st-out"/>
+      <!-- Shadow on Slab -->
+      <path d="M 480 300 C 475 340, 500 380, 508 390 C 490 375, 475 340, 480 300 Z" fill="#1b2440"/>
+      <!-- Bones in Rib Slab -->
+      <path d="M 495 275 Q 525 285 550 268" stroke="#edf2f7" stroke-width="14" stroke-linecap="round" fill="none"/>
+      <path d="M 495 275 Q 525 285 550 268" class="st-mid" fill="none"/>
+      <path d="M 490 315 Q 520 325 548 305" stroke="#edf2f7" stroke-width="14" stroke-linecap="round" fill="none"/>
+      <path d="M 490 315 Q 520 325 548 305" class="st-mid" fill="none"/>
+      <path d="M 495 355 Q 520 360 542 342" stroke="#edf2f7" stroke-width="14" stroke-linecap="round" fill="none"/>
+      <path d="M 495 355 Q 520 360 542 342" class="st-mid" fill="none"/>
+    </g>
+  </g>
+
+  <!-- COUNTER ITEMS (BLOCK, CLEAVER, SCALE, STEAK) -->
+  <g id="l_counter_items">
+    <!-- Vintage Scale -->
+    <g id="vintage_scale">
+      <path d="M 380 680 L 420 680 L 415 565 L 385 565 Z" fill="#1b2440" class="st-out"/>
+      <path d="M 400 490 C 355 490, 355 565, 400 565 C 445 565, 445 490, 400 490 Z" fill="#edf2f7" class="st-out"/>
+      <path d="M 400 482 C 345 482, 345 573, 400 573 C 455 573, 455 482, 400 482 Z" fill="none" stroke="#ffc94a" stroke-width="7" class="st-out"/>
+      <!-- Needle -->
+      <path d="M 400 528 L 428 505" stroke="#d8324a" stroke-width="6" stroke-linecap="round"/>
+      <!-- Tray Base -->
+      <path d="M 345 482 Q 400 502 455 482 Q 400 465 345 482 Z" fill="#ffc94a" class="st-out"/>
+    </g>
+
+    <!-- Wooden Butcher Block -->
+    <g id="butcher_block">
+      <!-- Side Body -->
+      <path d="M 125 645 L 125 760 C 125 795, 315 795, 315 760 L 315 645 C 315 680, 125 680, 125 645 Z" fill="#b37d14" class="st-out"/>
+      <!-- Body Shadow -->
+      <path d="M 220 663 C 285 660, 315 645, 315 645 L 315 760 C 315 795, 220 788, 220 760 Z" fill="#10131f" opacity="0.3"/>
+      <!-- Top Surface -->
+      <path d="M 125 645 C 125 615, 315 615, 315 645 C 315 675, 125 675, 125 645 Z" fill="#ffc94a" class="st-out"/>
+      <!-- Wood Rings -->
+      <path d="M 155 645 C 155 630, 285 630, 285 645 C 285 660, 155 660, 155 645 Z" fill="none" class="st-thin"/>
+      <path d="M 185 645 C 185 637, 255 637, 255 645 C 255 653, 185 653, 185 645 Z" fill="none" class="st-thin"/>
+    </g>
+
+    <!-- Embedded Meat Cleaver -->
+    <g id="meat_cleaver">
+      <!-- Blade -->
+      <path d="M 195 515 L 268 485 C 273 485, 283 495, 278 565 L 258 642 L 195 632 Z" fill="#cbd5e1" class="st-out"/>
+      <path d="M 195 632 L 258 642 L 268 585 L 202 575 Z" fill="#edf2f7"/>
+      <!-- Blood Splatter on Blade -->
+      <path d="M 225 637 L 258 642 L 265 595 Q 235 605 225 637 Z" fill="#d8324a"/>
+      <!-- Cleaver Handle -->
+      <path d="M 268 485 C 283 440, 303 430, 313 440 C 323 450, 298 495, 278 505 Z" fill="#d8324a" class="st-out"/>
+      <path d="M 288 473 C 286 470, 290 468, 292 470 C 294 472, 290 475, 288 473 Z" fill="#ffc94a" class="st-thin"/>
+      <path d="M 298 458 C 296 455, 300 453, 302 455 C 304 457, 300 460, 298 458 Z" fill="#ffc94a" class="st-thin"/>
+    </g>
+
+    <!-- Raw T-Bone Steak on Counter -->
+    <g id="steak_meat">
+      <path d="M 460 705 C 440 675, 520 645, 570 665 C 620 685, 600 735, 540 735 C 490 735, 470 720, 460 705 Z" fill="#d8324a" class="st-out"/>
+      <!-- Fat Rim -->
+      <path d="M 520 645 C 570 665, 620 685, 600 735 C 615 715, 610 675, 570 665 Z" fill="#ffc94a" class="st-mid"/>
+      <!-- Bone Accent -->
+      <path d="M 505 685 C 495 675, 515 665, 525 680 C 535 695, 515 700, 505 685 Z" fill="#edf2f7" class="st-mid"/>
+    </g>
+  </g>
+
+  <!-- BUTCHER COUNTER STRUCTURE -->
+  <g id="l_counter_structure">
+    <!-- Counter Top Rim -->
+    <path id="counter_top_base" d="M 68 725 C 68 705, 652 705, 652 725 L 668 770 C 668 785, 52 785, 52 770 Z" fill="#1b2440" class="st-out"/>
+    <path id="counter_top_shine" d="M 76 720 C 196 713, 524 713, 644 720 L 652 735 L 68 735 Z" fill="#3b4874"/>
+
+    <!-- Counter Front Main Panel (Tiled) -->
+    <path id="counter_front_panel" d="M 84 780 L 636 780 L 612 1040 C 612 1065, 108 1065, 108 1040 Z" fill="#edf2f7" class="st-out"/>
+
+    <!-- Counter Tiles Grid -->
+    <path d="M 91 845 L 629 845 M 98 915 L 622 915 M 104 985 L 616 985" class="st-mid"/>
+    <path d="M 220 780 L 220 845 M 360 780 L 360 845 M 500 780 L 500 845" class="st-mid"/>
+    <path d="M 150 845 L 150 915 M 290 845 L 290 915 M 430 845 L 430 915 M 570 845 L 570 915" class="st-mid"/>
+    <path d="M 220 915 L 220 985 M 360 915 L 360 985 M 500 915 L 500 985" class="st-mid"/>
+    <path d="M 150 985 L 150 1045 M 290 985 L 290 1052 M 430 985 L 430 1052 M 570 985 L 570 1045" class="st-mid"/>
+
+    <!-- Counter Hard Cast Shadow -->
+    <path d="M 84 780 L 636 780 L 628 860 L 145 1055 L 108 1040 Z" fill="#10131f" opacity="0.3"/>
+  </g>
+
+  <!-- DARK BASE & SPOOKY EYES UNDER COUNTER -->
+  <g id="l_counter_darkness">
+    <!-- Spooky Gap Under Counter -->
+    <path id="dark_gap_void" d="M 108 1035 C 200 995, 520 995, 612 1035 L 595 1080 C 500 1055, 220 1055, 125 1080 Z" fill="#10131f" class="st-mid"/>
+
+    <!-- Glowing Eyes Left -->
+    <g id="spooky_eyes_1">
+      <path d="M 185 1032 C 175 1018, 205 1012, 210 1027 C 210 1037, 190 1042, 185 1032 Z" fill="#ffc94a" class="st-thin"/>
+      <path d="M 200 1025 C 196 1023, 202 1030, 200 1025 Z" fill="#10131f"/>
+      <path d="M 220 1030 C 215 1014, 245 1012, 245 1027 C 243 1040, 223 1040, 220 1030 Z" fill="#ffc94a" class="st-thin"/>
+      <path d="M 233 1025 C 229 1023, 235 1030, 233 1025 Z" fill="#10131f"/>
+    </g>
+
+    <!-- Glowing Eyes Right (Angry Slanted) -->
+    <g id="spooky_eyes_2">
+      <path d="M 470 1028 C 460 1018, 490 1013, 495 1031 C 485 1036, 475 1036, 470 1028 Z" fill="#ffc94a" class="st-thin"/>
+      <path d="M 482 1025 C 480 1023, 485 1028, 482 1025 Z" fill="#d8324a"/>
+      <path d="M 505 1031 C 510 1013, 540 1018, 530 1028 C 520 1036, 510 1036, 505 1031 Z" fill="#ffc94a" class="st-thin"/>
+      <path d="M 518 1025 C 515 1023, 520 1028, 518 1025 Z" fill="#d8324a"/>
+    </g>
+  </g>
+
+  <!-- FOREGROUND ACCENTS & DRIPS -->
+  <g id="l_fg_accents">
+    <!-- Flying Bat silhouette top right -->
+    <path id="bat_1" d="M 585 245 C 570 230, 550 245, 535 238 C 550 255, 560 270, 568 255 C 575 270, 585 255, 600 238 C 585 245, 570 230, 585 245 Z" fill="#10131f"/>
+    <!-- Small Bat top left -->
+    <path id="bat_2" d="M 135 265 C 125 252, 110 265, 98 258 C 110 270, 118 282, 122 272 C 128 282, 135 270, 148 258 C 135 265, 125 252, 135 265 Z" fill="#10131f"/>
+
+    <!-- Dripping Blood / Sauce Drops -->
+    <path id="drip_center" d="M 333 472 C 328 487, 338 497, 333 502 C 328 497, 338 487, 333 472 Z" fill="#d8324a" class="st-thin"/>
+    <path id="drip_left" d="M 148 468 C 143 483, 153 493, 148 498 C 143 493, 153 483, 148 468 Z" fill="#d8324a" class="st-thin"/>
+  </g>
+</svg>

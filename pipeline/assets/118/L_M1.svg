@@ -1,0 +1,15 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="shadow">
+      <feDropShadow dx="12" dy="12" stdDeviation="0" flood-color="#10131f" flood-opacity="1"/>
+    </filter>
+  </defs>
+  <g id="hands_scene" transform="translate(60, 300)" stroke="#10131f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path id="young_hand" d="M200 400 C180 300, 220 200, 300 200 C380 200, 420 300, 400 400 L350 600 L250 600 Z" fill="#ffc94a" filter="url(#shadow)"/>
+    <path id="young_sleeve" d="M180 600 L420 600 L450 750 L150 750 Z" fill="#ffc94a"/>
+    <path id="old_hand" d="M300 350 C280 250, 320 150, 400 150 C480 150, 520 250, 500 350 L450 550 L350 550 Z" fill="#d8324a" filter="url(#shadow)"/>
+    <path id="old_sleeve" d="M280 550 L520 550 L550 700 L250 700 Z" fill="#8a2be2"/>
+    <path id="wrinkles_old" d="M320 250 C340 240, 360 250, 380 240 M350 300 C370 290, 390 300, 410 290" fill="none" stroke="#10131f" stroke-width="4"/>
+    <path id="knuckle_young" d="M250 250 C270 230, 330 230, 350 250" fill="none" stroke="#10131f" stroke-width="6"/>
+  </g>
+</svg>

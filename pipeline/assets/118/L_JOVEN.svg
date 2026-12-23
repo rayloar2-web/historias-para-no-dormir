@@ -1,0 +1,23 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="shadow">
+      <feDropShadow dx="15" dy="15" stdDeviation="0" flood-color="#10131f" flood-opacity="1"/>
+    </filter>
+  </defs>
+  <g id="L_joven" stroke="#10131f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path id="brazo_derecho" d="M480 550 Q 580 550 620 750" fill="none"/>
+    <path id="cuerpo_buzo" d="M300 450 Q 360 420 420 450 L 450 750 Q 360 780 270 750 Z" fill="#ffc94a"/>
+    <path id="cabeza" d="M360 200 Q 480 200 480 350 Q 480 480 360 480 Q 240 480 240 350 Q 240 200 360 200" fill="#f8e1c6"/>
+    <path id="pelo" d="M250 250 Q 220 150 300 150 Q 360 120 400 180 Q 450 150 480 220 Q 500 250 490 300 Q 470 280 450 300 Q 430 250 400 280 Q 380 220 350 250 Q 320 200 280 250" fill="#5d4037"/>
+    <path id="ojo_izquierdo" d="M290 330 Q 310 310 330 330 Q 310 350 290 330" fill="#ffffff"/>
+    <path id="ojo_derecho" d="M390 330 Q 410 310 430 330 Q 410 350 390 330" fill="#ffffff"/>
+    <path id="pupila_izq" d="M310 330 Q 320 320 320 330 Q 320 340 310 330" fill="#10131f"/>
+    <path id="pupila_der" d="M410 330 Q 420 320 420 330 Q 420 340 410 330" fill="#10131f"/>
+    <path id="ceja_izq" d="M280 300 Q 310 280 340 300" fill="none" stroke-width="12"/>
+    <path id="ceja_der" d="M380 300 Q 410 280 440 300" fill="none" stroke-width="12"/>
+    <path id="pecas" d="M300 380 L 302 380 M 320 390 L 322 390 M 400 380 L 402 380" stroke-width="6"/>
+    <path id="boca" d="M330 420 Q 360 440 390 420" fill="none" stroke-width="6"/>
+    <path id="pantalon" d="M270 750 L 300 1050 Q 360 1080 420 1050 L 450 750" fill="#374785"/>
+    <path id="brazo_izquierdo" d="M270 500 Q 200 550 220 700" fill="none"/>
+  </g>
+</svg>

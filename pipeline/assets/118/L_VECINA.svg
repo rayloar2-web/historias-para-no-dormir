@@ -1,0 +1,22 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="shadow">
+      <feDropShadow dx="15" dy="15" stdDeviation="0" flood-color="#10131f" flood-opacity="1"/>
+    </filter>
+  </defs>
+  <g id="vecina" stroke="#10131f" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+    <path id="brazo-izq" d="M120 700 C80 550, 150 450, 250 400 C300 380, 350 420, 320 480 L250 600 Z" fill="#a7d8ff" filter="url(#shadow)"/>
+    <path id="brazo-der" d="M600 700 C640 550, 570 450, 470 400 C420 380, 370 420, 400 480 L470 600 Z" fill="#a7d8ff" filter="url(#shadow)"/>
+    <path id="bata" d="M200 1100 C150 900, 150 600, 360 550 C570 600, 570 900, 520 1100 Z" fill="#a7d8ff" filter="url(#shadow)"/>
+    <path id="cabeza" d="M250 450 C220 300, 300 200, 360 200 C420 200, 500 300, 470 450 C480 480, 440 520, 360 520 C280 520, 240 480, 250 450" fill="#ffdbac" filter="url(#shadow)"/>
+    <path id="rulero-1" d="M250 250 C220 220, 250 180, 280 200 C310 220, 280 260, 250 250" fill="#ff9ecf"/>
+    <path id="rulero-2" d="M360 180 C330 150, 360 110, 390 130 C420 150, 390 190, 360 180" fill="#ff9ecf"/>
+    <path id="rulero-3" d="M470 250 C440 220, 470 180, 500 200 C530 220, 500 260, 470 250" fill="#ff9ecf"/>
+    <path id="ojo-izq" d="M290 350 C300 320, 330 320, 340 350 C330 380, 300 380, 290 350" fill="#ffffff"/>
+    <path id="ojo-der" d="M380 350 C390 320, 420 320, 430 350 C420 380, 390 380, 380 350" fill="#ffffff"/>
+    <path id="pupila-izq" d="M310 340 C315 330, 325 330, 330 340 C325 350, 315 350, 310 340" fill="#10131f"/>
+    <path id="pupila-der" d="M400 340 C405 330, 415 330, 420 340 C415 350, 405 350, 400 340" fill="#10131f"/>
+    <path id="boca" d="M310 450 C340 480, 380 480, 410 450 C380 460, 340 460, 310 450" fill="#d8324a"/>
+    <path id="collar" d="M260 520 C300 550, 420 550, 460 520 L450 540 C410 570, 310 570, 270 540 Z" fill="#ffc94a"/>
+  </g>
+</svg>

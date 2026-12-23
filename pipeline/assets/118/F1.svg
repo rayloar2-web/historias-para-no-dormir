@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="100%" height="100%">
+  <defs>
+    <radialGradient id="lamp_glow_grad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffc94a" stop-opacity="0.4" />
+      <stop offset="60%" stop-color="#ffc94a" stop-opacity="0.1" />
+      <stop offset="100%" stop-color="#ffc94a" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="bulb_glow_gold" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffc94a" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#ffc94a" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="bulb_glow_red" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#d8324a" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#d8324a" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- SKY AND BACKGROUND -->
+  <path id="night_sky" d="M 0,0 L 720,0 L 720,1280 L 0,1280 Z" fill="#1b2440" />
+  <path id="sky_violet_cloud" d="M -20,-20 C 180,40 360,10 540,60 C 660,90 700,40 740,10 L 740,450 C 580,520 380,490 180,440 C 60,410 -10,430 -20,410 Z" fill="#2d1b4e" stroke="#10131f" stroke-width="8" stroke-linejoin="round" />
+  <path id="spooky_deep_sky" d="M 120,0 C 280,80 440,30 620,110 L 740,250 L 740,0 Z" fill="#211438" />
+
+  <!-- MOON WITH CARTOON HORROR VIBE -->
+  <path id="spooky_moon" d="M 530,130 C 585,130 630,175 630,230 C 630,285 585,330 530,330 C 495,330 465,310 450,285 C 485,285 515,255 515,215 C 515,175 490,145 450,140 C 475,133 502,130 530,130 Z" fill="#ffc94a" stroke="#10131f" stroke-width="8" stroke-linejoin="round" />
+  <path id="moon_crater_1" d="M 550,175 C 560,165 575,175 570,188 C 565,198 550,195 548,185 Z" fill="#e0a326" stroke="#10131f" stroke-width="8" stroke-linejoin="round" />
+  <path id="moon_crater_2" d="M 575,235 C 585,230 595,245 588,255 C 580,265 568,250 575,235 Z" fill="#e0a326" stroke="#10131f" stroke-width="8" stroke-linejoin="round" />
+
+  <!-- DISTANT BUILDINGS SILHOUETTE (BACKGROUND DEPTH) -->
+  <path id="distant_city" d="M 220,620 C 270,590 320,610 360,580 L 410,610 L 460,570 L 520,630 L 520,760 L 220,760 Z" fill="#121727" stroke="#10131f" stroke-width="8" stroke-linejoin="round" />
+
+  <!-- LEFT HOUSE (CASA BAJA ARGENTINA - COLONIAL/BARRIO STYLE) -->
+  <path id="house_left_main" d="M -20,340 C 90,345 190,360 260,380 C 250,580 265,770 245,950 L -20,980 Z" fill="#253356" stroke="#10131f" stroke-width="8" stroke-linejoin="round" />
+  <path id="house_left_shadow" d="M 140,362 C 190,370 230,375 260,380 L 245,950 L 160,960 C 185,760 170,560 140,362 Z" fill="#161e33" opacity="0.8" />
+  <path id="house_left_roof_cornice" d="M -30,330 C 80,335 180,350 280,375 L 270,405 C 180,380 70,365 -30,360 Z" fill="#d8324a" stroke="#10131f" stroke-width="8" stroke-linejoin="round" />
+  
+  <!-- LEFT WINDOW (SPOOKY CARTOON EYES INSIDE) -->
+  <path id="win_left_frame" d="M 35,470 C 105,460 155,465 185,475 C 190,565 185,625 180,675 C 115,685 55,675 30,670 C 25,600 30,530 35,470 Z" fill="#10131f" stroke="#10131f" stroke-width="8" stroke-linejoin="round" />
+  <path id="win_left_interior" d="M 48,485 C 105,478 145,482 172,490 L 167,658 C 115,666 65,658 43,653 Z" fill="#3b2354" />
+  <path id="win_left_bars" d="M 108,480 L 105,663 M 43,570 L 172,575" stroke="#10131f" stroke-width="8" stroke-linecap="round" />
+  
+  <!-- EXPRESSIVE EYES IN LEFT WINDOW -->
+  <path id="left_eye_white_1" d="M 60,520 C 75,500 95,515 90,535 C 85,555 60,550 55,535 C 52,525 55,520 60,520 Z" fill="#ffffff" stroke="#10131f" stroke-width="8" stroke-linejoin="round" />
+  <path id="left_eye_iris_1" d="M 75,525 C 82,525 87,532 82,540 C 77,545 70,542 72,532 Z" fill="#d8324a" />
+  <path id="left_eye_pupil_1" d="M 78,530 A 2.5 2.5 0 1 1 73,530 A 2.5 2.5 0 1 1 78,530" fill="#10131f" />
+  
+  <path id="left_eye_white_2" d="M 120,525 C 135,505 155,520 150,540 C 145,560 120,555 115,540 C 112,530 115,525 120,525 Z" fill="#ffffff" stroke="#10131f" stroke-width="8" stroke-linejoin="round" />
+  <path id="left_eye_iris_2" d="M 135,530 C 142,530 147,537 142,545 C 137,550 130,547 132,537 Z" fill="#d8324a" />
+  <path id="left_eye_pupil_2" d="M 138,535 A 2.5 2.5 0 1 1 133,535 A 2.5 2.5 0 1 1 138,535" fill="#10131f" />
+
+  <!-- LEFT DOOR (TRADITIONAL ARGENTINE PH DOOR) -->
+  <path id="door_left_frame" d="M 45,730 C 110,723 145,730 185,735 L 180,958 L 40,972 Z" fill="#10131f" stroke="#10131f" stroke-width="8" stroke-linejoin="round" />
+  <path id="door_left_wood" d="M 55,742 C 110,737 138,742 173,746 L 168,958 L 50,968 Z" fill="#3a2154" />
+  <path id="door_left_panel_top" d="M 68,758 C 105,754 125,757 158,760 L 155,830 C 120,827 98,825 65,828 Z" fill="#d8324a" stroke="#10131f" stroke-width="8" stroke-linejoin="round" />
+  <path id="door_left_panel_bottom" d="M 65,850 C 102,847 122,850 155,853 L 152,945 L 60,953 Z" fill="#d8324a" stroke="#10131f" stroke-width="8" stroke-linejoin="round" />
+  <path id="door_knob" d="M 140,840 C 150,840 150,852 140,852 C 130,852 130,840 140,840 Z" fill="#ffc94a" stroke="#10131f" stroke-width="6" />
+
+  <!-- RIGHT HOUSE (CASA BAJA DERECHA WITH BALCONY & TILES) -->
+  <path id="house_right_main" d="M 740,290 L 460,335 C 475,545 465,745 480,925 L 740,950 Z" fill="#362447" stroke="#10131f" stroke-width="8" stroke-linejoin="round" />
+  <path id="house_right_shadow" d="M 460,335 L 565,320 C 550,530 555,730 570,935 L 480,925 Z" fill="#20132e" opacity="0.75" />
+  <path id="house_right_roof_tiles" d="M 750,270 C 650,285 540,305 440,328 L 450,360 C 550,338 650,318 750,302 Z" fill="#ffc94a" stroke="#10131f" stroke-width="8" stroke-linejoin="round" />
+
+  <!-- RIGHT ARCHED WINDOW -->
+  <path id="win_right_frame" d="M 525,415 C 525,360 635,360 635,415 L 630,585 L 520,585 Z" fill="#10131f" stroke="#10131f" stroke-width="8" stroke-linejoin="round" />
+  <path id="win_right_glow" d="M 538,420 C 538,375 622,375 622,420 L 617,572 L 533,572 Z" fill="#ffc94a" />
+  <path id="win_right_bars" d="M 578,375 L 575,572 M 533,485 L 620,485" stroke="#10131f" stroke-width="8" stroke-linecap="round" />
+
+  <!-- SPOOKY SHADOW CREEPING ON RIGHT WALL -->
+  <path id="spooky_shadow_hand" d="M 730,660 C 690,650 670,620 685,595 C 700,610 690,630 710,640 C 700,610 695,575 720,565 C 725,585 715,615 730,630 Z" fill="#10131f" opacity="0.8" />
+
+  <!-- STREET & SIDEWALKS (VEREDA Y CALLE) -->
+  <!-- CENTER ROAD (DESPEJADO) -->
+  <path id="street_road" d="M 245,950 L 480,925 L 515,1295 L 205,1295 Z" fill="#151b2d" stroke="#10131f" stroke-width="8" stroke-linejoin="round" />
+  <path id="road_center_line" d="M 365,940 L 360,1295" stroke="#253252" stroke-width="14" stroke-dasharray="35 25" stroke-linecap="round" />
+
+  <!-- LEFT SIDEWALK (VEREDA IZQUIERDA) -->
+  <path id="vereda_left" d="M -20,980 L 245,950 L 205,1295 L -20,1295 Z" fill="#2d3a5e" stroke="#10131f" stroke-width="8" stroke-linejoin="round" />
+  <path id="curb_left" d="M 245,950 L 205,1295 L 230,1295 L 265,950 Z" fill="#ffc94a" stroke="#10131f" stroke-width="8" stroke-linejoin="round" />
+  <path id="vereda_left_lines" d="M 45,970 L 35,1295 M 115,960 L 105,1295 M 185,955 L 175,1295" stroke="#10131f" stroke-width="6" opacity="0.35" />
+
+  <!-- RIGHT SIDEWALK (VEREDA DERECHA) -->
+  <path id="vereda_right" d="M 740,950 L 480,925 L 515,1295 L 740,1295 Z" fill="#3c2a52" stroke="#10131f" stroke-width="8" stroke-linejoin="round" />
+  <path id="curb_right" d="M 480,925 L 515,1295 L 490,1295 L 460,925 Z" fill="#d8324a" stroke="#10131f" stroke-width="8" stroke-linejoin="round" />
+  <path id="vereda_right_lines" d="M 670,945 L 680,1295 M 595,938 L 605,1295 M 525,930 L 535,1295" stroke="#10131f" stroke-width="6" opacity="0.35" />
+
+  <!-- SPOOKY EYES IN CENTER ALLEY DISTANCE -->
+  <g id="spooky_eyes_distance">
+    <path d="M 330,730 C 345,715 360,730 360,740 C 360,750 340,755 330,745 Z" fill="#ffc94a" stroke="#10131f" stroke-width="6" stroke-linejoin="round" />
+    <path d="M 375,728 C 390,713 405,728 405,738 C 405,748 385,753 375,743 Z" fill="#ffc94a" stroke="#10131f" stroke-width="6" stroke-linejoin="round" />
+    <path d="M 347,734 C 350,734 352,738 349,742 C 346,744 343,741 344,736 Z" fill="#d8324a" />
+    <path d="M 392,732 C 395,732 397,736 394,740 C 391,742 388,739 389,734 Z" fill="#d8324a" />
+  </g>
+
+  <!-- FAROL DORADO (GOLDEN VINTAGE STREET LAMP) -->
+  <!-- LAMP LIGHT GLOW BEAM -->
+  <path id="lamp_light_beam" d="M 135,660 L -40,1180 L 320,1180 Z" fill="url(#lamp_glow_grad)" />
+  
+  <!-- LAMP CAST SHADOW ON GROUND -->
+  <path id="lamp_ground_shadow" d="M 130,1090 L -10,1180 L -40,1150 L 115,1080 Z" fill="#10131f" opacity="0.65" />
+
+  <!-- LAMP POST & ORNAMENTS -->
+  <path id="lamp_base" d="M 95,1100 C 95,1065 165,1065 165,1100 C 165,1112 95,1112 95,1100 Z" fill="#ffc94a" stroke="#10131f" stroke-width="8" stroke-linejoin="round" />
+  <path id="lamp_post" d="M 120,1080 C 118,900 123,770 118,660 L 142,660 C 137,770 142,900 140,1080 Z" fill="#ffc94a" stroke="#10131f" stroke-width="8" stroke-linejoin="round" />
+  <path id="lamp_ornament_1" d="M 130,730 C 70,720 60,800 95,830 C 110,840 125,810 125,780" fill="none" stroke="#ffc94a" stroke-width="8" stroke-linecap="round" />
+  <path id="lamp_ornament_2" d="M 130,880 C 75,880 70,940 100,960" fill="none" stroke="#ffc94a" stroke-width="8" stroke-linecap="round" />
+
+  <!-- LAMP HEAD (GOLDEN LANTERN) -->
+  <path id="lamp_head_back" d="M 85,660 L 175,660 L 160,560 L 100,560 Z" fill="#d8324a" stroke="#10131f" stroke-width="8" stroke-linejoin="round" />
+  <path id="lamp_glass_gold" d="M 95,650 L 165,650 L 152,570 L 108,570 Z" fill="#ffc94a" stroke="#10131f" stroke-width="6" stroke-linejoin="round" />
+  <path id="lamp_glass_highlight" d="M 105,640 L 130,640 L 125,580 L 112,580 Z" fill="#ffffff" opacity="0.6" />
+  <path id="lamp_top_cap" d="M 90,560 C 90,515 170,515 170,560 Z" fill="#ffc94a" stroke="#10131f" stroke-width="8" stroke-linejoin="round" />
+  <path id="lamp_finial" d="M 124,518 C 124,495 136,495 136,518 Z" fill="#d8324a" stroke="#10131f" stroke-width="8" stroke-linejoin="round" />
+
+  <!-- GUIRNALDAS DE LUCES (FESTIVE LIGHT GARLANDS HANGING ACROSS STREET) -->
+  <!-- GARLAND WIRE 1 -->
+  <path id="wire_1" d="M -10,210 C 180,330 360,290 520,230 C 620,195 680,220 730,175" fill="none" stroke="#10131f" stroke-width="8" stroke-linecap="round" />
+  <!-- GARLAND WIRE 2 -->
+  <path id="wire_2" d="M -10,320 C 220,430 480,410 730,300" fill="none" stroke="#10131f" stroke-width="8" stroke-linecap="round" />
+
+  <!-- BULBS ON WIRE 1 -->
+  <!-- Bulb 1 (Gold) -->
+  <path id="b1_glow" d="M 115,285 A 35 35 0 1 1 114.9,285" fill="url(#bulb_glow_gold)" />
+  <path id="b1_cap" d="M 108,262 L 122,264 L 120,274 L 106,272 Z" fill="#10131f" stroke="#10131f" stroke-width="4" />
+  <path id="b1_body" d="M 104,272 C 98,285 102,302 114,310 C 126,312 134,298 128,282 C 124,272 108,268 104,272 Z" fill="#ffc94a" stroke="#10131f" stroke-width="8" stroke-linejoin="round" />
+
+  <!-- Bulb 2 (Red) -->
+  <path id="b2_glow" d="M 245,320 A 35 35 0 1 1 244.9,320" fill="url(#bulb_glow_red)" />
+  <path id="b2_cap" d="M 238,297 L 252,299 L 250,309 L 236,307 Z" fill="#10131f" stroke="#10131f" stroke-width="4" />
+  <path id="b2_body" d="M 234,307 C 228,320 232,337 244,345 C 256,347 264,333 258,317 C 254,307 238,303 234,307 Z" fill="#d8324a" stroke="#10131f" stroke-width="8" stroke-linejoin="round" />
+
+  <!-- Bulb 3 (Gold) -->
+  <path id="b3_glow" d="M 375,295 A 35 35 0 1 1 374.9,295" fill="url(#bulb_glow_gold)" />
+  <path id="b3_cap" d="M 368,272 L 382,274 L 380,284 L 366,282 Z" fill="#10131f" stroke="#10131f" stroke-width="4" />
+  <path id="b3_body" d="M 364,282 C 358,295 362,312 374,320 C 386,322 394,308 388,292 C 384,282 368,278 364,282 Z" fill="#ffc94a" stroke="#10131f" stroke-width="8" stroke-linejoin="round" />
+
+  <!-- Bulb 4 (Red) -->
+  <path id="b4_glow" d="M 495,255 A 35 35 0 1 1 494.9,255" fill="url(#bulb_glow_red)" />
+  <path id="b4_cap" d="M 488,232 L 502,234 L 500,244 L 486,242 Z" fill="#10131f" stroke="#10131f" stroke-width="4" />
+  <path id="b4_body" d="M 484,242 C 478,255 482,272 494,280 C 506,282 514,268 508,252 C 504,242 488,238 484,242 Z" fill="#d8324a" stroke="#10131f" stroke-width="8" stroke-linejoin="round" />
+
+  <!-- Bulb 5 (Gold) -->
+  <path id="b5_glow" d="M 615,215 A 35 35 0 1 1 614.9,215" fill="url(#bulb_glow_gold)" />
+  <path id="b5_cap" d="M 608,192 L 622,194 L 620,204 L 606,202 Z" fill="#10131f" stroke="#10131f" stroke-width="4" />
+  <path id="b5_body" d="M 604,202 C 598,215 602,232 614,240 C 626,242 634,228 628,212 C 624,202 608,198 604,202 Z" fill="#ffc94a" stroke="#10131f" stroke-width="8" stroke-linejoin="round" />
+
+  <!-- BULBS ON WIRE 2 -->
+  <!-- Bulb 6 (Red) -->
+  <path id="b6_glow" d="M 135,390 A 35 35 0 1 1 134.9,390" fill="url(#bulb_glow_red)" />
+  <path id="b6_cap" d="M 128,367 L 142,369 L 140,379 L 126,377 Z" fill="#10131f" stroke="#10131f" stroke-width="4" />
+  <path id="b6_body" d="M 124,377 C 118,390 122,407 134,415 C 146,417 154,403 148,387 C 144,377 128,373 124,377 Z" fill="#d8324a" stroke="#10131f" stroke-width="8" stroke-linejoin="round" />
+
+  <!-- Bulb 7 (Gold) -->
+  <path id="b7_glow" d="M 315,415 A 35 35 0 1 1 314.9,415" fill="url(#bulb_glow_gold)" />
+  <path id="b7_cap" d="M 308,392 L 322,394 L 320,404 L 306,402 Z" fill="#10131f" stroke="#10131f" stroke-width="4" />
+  <path id="b7_body" d="M 304,402 C 298,415 302,432 314,440 C 326,442 334,428 328,412 C 324,402 308,398 304,402 Z" fill="#ffc94a" stroke="#10131f" stroke-width="8" stroke-linejoin="round" />
+
+  <!-- Bulb 8 (Red) -->
+  <path id="b8_glow" d="M 515,375 A 35 35 0 1 1 514.9,375" fill="url(#bulb_glow_red)" />
+  <path id="b8_cap" d="M 508,352 L 522,354 L 520,364 L 506,362 Z" fill="#10131f" stroke="#10131f" stroke-width="4" />
+  <path id="b8_body" d="M 504,362 C 498,375 502,392 514,400 C 526,402 534,388 528,372 C 524,362 508,358 504,362 Z" fill="#d8324a" stroke="#10131f" stroke-width="8" stroke-linejoin="round" />
+
+  <!-- FOREGROUND HORROR ACCENT: BATS IN SKY -->
+  <path id="bat_1" d="M 240,180 C 255,165 270,175 280,190 C 290,175 305,165 320,180 C 305,195 295,215 280,200 C 265,215 255,195 240,180 Z" fill="#10131f" stroke="#10131f" stroke-width="4" stroke-linejoin="round" />
+  <path id="bat_2" d="M 400,120 C 410,108 422,115 430,126 C 438,115 450,108 460,120 C 448,132 440,146 430,134 C 420,146 412,132 400,120 Z" fill="#10131f" stroke="#10131f" stroke-width="4" stroke-linejoin="round" />
+</svg>

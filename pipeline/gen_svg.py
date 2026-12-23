@@ -19,15 +19,21 @@ BASE = ("Escribe un SVG (viewBox 0 0 720 1280, vertical) de una ilustracion de t
         "Sin texto salvo el que se pida. Solo un SVG valido, sin markdown. IDs unicos. Escena: ")
 def one(item):
     name, desc = item
+    BASE_ = spec.get('base') or BASE
+    layer = name.startswith('L_')
     p = os.path.join(out, name + '.png')
     if os.path.exists(p): return name, 'skip'
     for t in range(8):
         try:
-            r = c.models.generate_content(model=MODEL, contents=BASE + spec.get('style', '') + ' ' + desc, config=types.GenerateContentConfig(temperature=0.7))
+            r = c.models.generate_content(model=MODEL, contents=BASE_ + spec.get('style', '') + ' ' + desc, config=types.GenerateContentConfig(temperature=0.7))
             s = re.sub(r'^```\w*\n|```\s*$', '', r.text.strip()); s = s[s.find('<svg'):]
             open(os.path.join(out, name + '.svg'), 'w').write(s)
             cairosvg.svg2png(bytestring=s.encode(), write_to=p, output_width=1080, output_height=1920)
             from PIL import Image, ImageStat
+            if layer:   # recorte con alfa: la cobertura debe ser razonable
+                al = Image.open(p).convert('RGBA').getchannel('A'); cov = sum(al.resize((90, 160)).getdata()) / 255.0 / (90 * 160)
+                if not (0.05 < cov < 0.9): os.remove(p); raise RuntimeError('cobertura alfa %.2f' % cov)
+                return name, 'ok'
             st = ImageStat.Stat(Image.open(p).convert('L').resize((180, 320))); mean, sd = st.mean[0], st.stddev[0]
             if sd < 7 or (mean > 200 and sd < 40) or mean < 4:   # imagen vacia / blanca / negra: descartar y reintentar
                 os.remove(p); raise RuntimeError('imagen mala mean=%d sd=%d' % (mean, sd))

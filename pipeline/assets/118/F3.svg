@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="100%" height="100%">
+  <g id="L_house_scene" stroke="#10131f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    
+    <!-- Main House Outer Wall Structure -->
+    <g id="L_house_body">
+      <!-- House Facade Base Surface -->
+      <path id="wall-main-base" d="M 120,1070 C 110,880 125,600 135,440 C 230,370 360,250 360,250 C 360,250 490,370 585,440 C 595,600 610,880 600,1070 Z" fill="#2d1e47" />
+      
+      <!-- Hard Shadow on Right Half of Facade -->
+      <path id="wall-hard-shadow" d="M 360,250 C 360,250 490,370 585,440 C 595,600 610,880 600,1070 L 360,1070 C 375,850 370,580 360,250 Z" fill="#1b122e" stroke="none" />
+      <!-- Re-apply central shadow division line -->
+      <path id="wall-shadow-divider" d="M 360,250 C 370,580 375,850 360,1070" fill="none" />
+    </g>
+
+    <!-- Roof Structure -->
+    <g id="L_roof_group">
+      <!-- Main Crooked Roof Eaves -->
+      <path id="roof-main" d="M 90,450 C 190,390 360,220 360,220 C 360,220 530,390 630,450 C 650,462 625,490 590,475 C 500,430 360,270 360,270 C 360,270 220,430 130,475 C 95,490 70,462 90,450 Z" fill="#541c3b" />
+      <!-- Roof Hard Shadow Edge -->
+      <path id="roof-shadow" d="M 360,220 C 360,220 530,390 630,450 C 650,462 625,490 590,475 C 500,430 360,270 360,270 Z" fill="#361025" stroke="none" />
+      
+      <!-- Spooky Gold Roof Finial Crest -->
+      <path id="roof-finial" d="M 360,230 C 350,170 305,130 285,110 C 330,130 355,170 360,200 C 365,170 390,130 435,110 C 415,130 370,170 360,230 Z" fill="#ffc94a" />
+    </g>
+
+    <!-- Attic Window (Expressive Monster Eye Form) -->
+    <g id="L_attic_window">
+      <!-- Outer Window Frame -->
+      <path id="attic-frame" d="M 360,310 C 430,350 430,400 360,440 C 290,400 290,350 360,310 Z" fill="#10131f" />
+      <!-- Glowing Yellow Iris -->
+      <path id="attic-iris" d="M 360,328 C 410,358 410,392 360,422 C 310,392 310,358 360,328 Z" fill="#ffc94a" />
+      <!-- Angry Red Slit Pupil -->
+      <path id="attic-pupil" d="M 365,350 C 385,365 385,395 365,405 C 352,395 352,365 365,350 Z" fill="#d8324a" />
+      <!-- Eye Highlight -->
+      <path id="attic-glare" d="M 342,348 C 355,342 368,342 375,348 C 365,352 352,354 342,348 Z" fill="#ffffff" stroke="none" />
+    </g>
+
+    <!-- Upper Floor Balcony Door & Expressive Eyes inside Darkness -->
+    <g id="L_balcony_door_group">
+      <!-- Dark Curved Doorway Cavity -->
+      <path id="balcony-doorway" d="M 275,690 C 270,520 450,520 445,690 Z" fill="#10131f" />
+      
+      <!-- Big Expressive Cartoon Eyes Peeking From Darkness -->
+      <!-- Left Eye -->
+      <path id="door-eye-left-white" d="M 305,615 C 330,590 350,620 340,642 C 325,658 290,642 305,615 Z" fill="#ffc94a" />
+      <path id="door-eye-left-pupil" d="M 322,620 C 334,620 338,632 330,640 C 320,642 315,630 322,620 Z" fill="#d8324a" />
+      <path id="door-eye-left-glare" d="M 312,615 C 320,610 325,610 328,615 C 322,618 316,618 312,615 Z" fill="#ffffff" stroke="none" />
+      
+      <!-- Right Eye -->
+      <path id="door-eye-right-white" d="M 380,615 C 395,590 430,615 415,642 C 400,658 365,638 380,615 Z" fill="#ffc94a" />
+      <path id="door-eye-right-pupil" d="M 390,620 C 400,620 405,632 396,640 C 387,642 382,630 390,620 Z" fill="#d8324a" />
+      <path id="door-eye-right-glare" d="M 382,615 C 390,610 395,610 398,615 C 392,618 386,618 382,615 Z" fill="#ffffff" stroke="none" />
+    </g>
+
+    <!-- Large Upper Balcony Structure -->
+    <g id="L_balcony_structure">
+      <!-- Balcony Support Corbels Underneath -->
+      <path id="corbel-left" d="M 195,735 C 185,790 225,845 245,865 C 235,815 240,760 245,735 Z" fill="#1b122e" />
+      <path id="corbel-right" d="M 525,735 C 535,790 495,845 475,865 C 485,815 480,760 475,735 Z" fill="#1b122e" />
+      <path id="corbel-center" d="M 360,735 C 345,810 365,875 355,905 C 375,875 375,810 365,735 Z" fill="#d8324a" />
+
+      <!-- Balcony Floor Base Platform -->
+      <path id="balcony-platform-top" d="M 160,690 C 250,675 470,675 560,690 C 580,710 570,740 540,740 C 360,750 180,750 180,740 C 150,740 140,710 160,690 Z" fill="#48247d" />
+      <!-- Hard Shadow on Platform Under Edge -->
+      <path id="balcony-platform-shadow" d="M 180,725 C 360,738 540,725 540,740 C 360,750 180,750 180,740 Z" fill="#150a26" stroke="none" />
+    </g>
+
+    <!-- Decorative Spooky Balcony Railing -->
+    <g id="L_balcony_railing">
+      <!-- Main Railing Curved Top Bar -->
+      <path id="railing-top-bar" d="M 155,650 C 245,630 475,630 565,650 C 575,662 560,672 548,667 C 465,647 255,647 172,667 C 160,672 145,662 155,650 Z" fill="#ffc94a" />
+      
+      <!-- Spooky Curved Railing Pickets -->
+      <path id="picket-1" d="M 190,660 C 185,685 195,710 190,732" fill="none" />
+      <path id="picket-2" d="M 250,652 C 245,685 255,710 250,735" fill="none" />
+      <path id="picket-3" d="M 310,648 C 305,685 315,710 310,738" fill="none" />
+      <path id="picket-4" d="M 410,648 C 405,685 415,710 410,738" fill="none" />
+      <path id="picket-5" d="M 470,652 C 465,685 475,710 470,735" fill="none" />
+      <path id="picket-6" d="M 530,660 C 525,685 535,710 530,732" fill="none" />
+      
+      <!-- Center Emblem on Balcony Rail (Red Horned Bat Shape) -->
+      <path id="railing-emblem" d="M 360,630 C 340,605 330,645 350,665 C 358,673 362,673 370,665 C 390,645 380,605 360,630 Z" fill="#d8324a" />
+    </g>
+
+    <!-- Lower Floor Windows and Front Door -->
+    <g id="L_lower_facade_elements">
+      <!-- Left Ground Window with Spooky Red Eyes -->
+      <path id="window-left-frame" d="M 165,835 C 160,760 235,760 230,835 C 235,890 160,890 165,835 Z" fill="#10131f" />
+      <path id="window-left-eye1" d="M 180,820 C 195,810 202,825 198,840 C 190,845 180,835 180,820 Z" fill="#d8324a" />
+      <path id="window-left-eye2" d="M 202,820 C 217,810 224,825 220,840 C 212,845 202,835 202,820 Z" fill="#d8324a" />
+
+      <!-- Right Ground Window with Spooky Yellow Eyes -->
+      <path id="window-right-frame" d="M 490,835 C 485,760 560,760 555,835 C 560,890 485,890 490,835 Z" fill="#10131f" />
+      <path id="window-right-eye1" d="M 500,820 C 515,810 522,825 518,840 C 510,845 500,835 500,820 Z" fill="#ffc94a" />
+      <path id="window-right-eye2" d="M 522,820 C 537,810 544,825 540,840 C 532,845 522,835 522,820 Z" fill="#ffc94a" />
+
+      <!-- Main Crooked Front Door -->
+      <path id="door-frame" d="M 295,1070 C 290,880 430,880 425,1070 Z" fill="#3d1a2d" />
+      <!-- Hard Shadow on Door -->
+      <path id="door-shadow" d="M 360,885 C 430,885 425,1070 425,1070 L 360,1070 Z" fill="#1a0b14" stroke="none" />
+      <path id="door-center-line" d="M 360,885 L 360,1070" fill="none" />
+      
+      <!-- Door Hardware (Gold Knocker & Red Glowing Keyhole) -->
+      <path id="door-knocker-ring" d="M 330,970 C 320,995 350,1010 345,970 C 340,955 335,955 330,970 Z" fill="#ffc94a" />
+      <path id="door-keyhole-glow" d="M 385,975 C 375,965 395,955 390,975 L 392,990 L 383,990 Z" fill="#d8324a" />
+    </g>
+
+    <!-- Wall Vines and Horror Details -->
+    <g id="L_wall_vines">
+      <!-- Left Creeping Vine -->
+      <path id="vine-left" d="M 125,960 C 155,920 130,860 155,815 C 170,785 145,745 135,710" fill="none" stroke="#10131f" stroke-width="10" />
+      <path id="vine-leaf-1" d="M 140,910 C 165,900 170,925 140,910 Z" fill="#d8324a" />
+      <path id="vine-leaf-2" d="M 145,820 C 170,810 175,835 145,820 Z" fill="#d8324a" />
+      
+      <!-- Right Creeping Vine -->
+      <path id="vine-right" d="M 595,940 C 565,895 585,835 565,780 C 550,745 575,705 585,670" fill="none" stroke="#10131f" stroke-width="10" />
+      <path id="vine-leaf-3" d="M 580,880 C 555,870 550,895 580,880 Z" fill="#ffc94a" />
+      <path id="vine-leaf-4" d="M 570,780 C 545,770 540,795 570,780 Z" fill="#ffc94a" />
+    </g>
+
+    <!-- Sidewalk and Water Trench (Zanja con agua en la vereda abajo) -->
+    <g id="L_sidewalk_and_trench">
+      <!-- Left Broken Sidewalk Slab -->
+      <path id="sidewalk-left-slab" d="M 50,1060 C 160,1048 245,1055 265,1070 C 260,1130 245,1190 235,1235 C 145,1240 55,1245 45,1225 C 50,1165 50,1100 50,1060 Z" fill="#1b2440" />
+      <!-- Left Sidewalk Hard Top Highlight -->
+      <path id="sidewalk-left-top" d="M 50,1060 C 160,1048 245,1055 265,1070 L 255,1085 C 160,1070 60,1078 50,1060 Z" fill="#2c3a63" stroke="none" />
+
+      <!-- Right Broken Sidewalk Slab -->
+      <path id="sidewalk-right-slab" d="M 455,1070 C 475,1055 560,1048 670,1060 C 675,1100 675,1165 680,1225 C 670,1245 580,1240 490,1235 C 480,1190 465,1130 455,1070 Z" fill="#1b2440" />
+      <!-- Right Sidewalk Hard Top Highlight -->
+      <path id="sidewalk-right-top" d="M 455,1070 C 475,1055 560,1048 670,1060 L 670,1078 C 560,1070 470,1085 455,1070 Z" fill="#2c3a63" stroke="none" />
+
+      <!-- Deep Trench Hole Pit (Zanja Cavity) -->
+      <path id="trench-pit" d="M 245,1075 C 340,1058 380,1058 475,1075 C 495,1140 480,1205 465,1245 C 365,1260 340,1260 250,1245 C 235,1205 230,1140 245,1075 Z" fill="#090d17" />
+
+      <!-- Water Layer inside the Trench (Zanja con agua) -->
+      <path id="trench-water-body" d="M 252,1125 C 320,1108 400,1108 468,1125 C 482,1175 468,1218 452,1238 C 372,1252 312,1252 262,1238 C 246,1218 240,1175 252,1125 Z" fill="#135c75" />
+      
+      <!-- Bright Water Glow & Ripples -->
+      <path id="water-ripple-primary" d="M 275,1145 C 330,1133 390,1138 445,1145 C 415,1158 315,1158 275,1145 Z" fill="#26c6da" />
+      <path id="water-ripple-secondary" d="M 295,1185 C 350,1175 380,1178 425,1185 C 395,1198 325,1198 295,1185 Z" fill="#ffc94a" />
+
+      <!-- Mysterious Creature Eyes Emerging from Trench Water -->
+      <!-- Water Creature Left Eye -->
+      <path id="water-eye-left-bg" d="M 320,1125 C 340,1095 355,1125 340,1142 Z" fill="#ffc94a" />
+      <path id="water-eye-left-pupil" d="M 330,1115 C 338,1115 338,1128 330,1128 Z" fill="#10131f" />
+      
+      <!-- Water Creature Right Eye -->
+      <path id="water-eye-right-bg" d="M 360,1120 C 380,1090 395,1120 380,1140 Z" fill="#ffc94a" />
+      <path id="water-eye-right-pupil" d="M 370,1110 C 378,1110 378,1123 370,1123 Z" fill="#10131f" />
+
+      <!-- Water Drips and Splashes -->
+      <path id="water-drip-1" d="M 280,1090 C 285,1110 275,1120 280,1130 C 285,1120 290,1110 280,1090 Z" fill="#26c6da" />
+      <path id="water-drip-2" d="M 440,1085 C 445,1105 435,1115 440,1125 C 445,1115 450,1105 440,1085 Z" fill="#26c6da" />
+    </g>
+  </g>
+</svg>

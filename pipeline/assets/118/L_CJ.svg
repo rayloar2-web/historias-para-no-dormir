@@ -1,0 +1,247 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="100%" height="100%">
+  <defs>
+    <style>
+      .st-out { stroke: #10131f; stroke-width: 8px; stroke-linecap: round; stroke-linejoin: round; }
+      .st-mid { stroke: #10131f; stroke-width: 5px; stroke-linecap: round; stroke-linejoin: round; }
+      .st-thin { stroke: #10131f; stroke-width: 3px; stroke-linecap: round; }
+      .skin-base { fill: #f9c5a2; }
+      .skin-shadow { fill: #1b2440; }
+      .skin-darkshadow { fill: #c78d75; }
+      .hair-base { fill: #5a3825; }
+      .hair-shadow { fill: #361e12; }
+      .hair-highlight { fill: #8c5839; }
+      .accent-gold { fill: #ffc94a; }
+      .accent-red { fill: #d8324a; }
+      .night-blue { fill: #1b2440; }
+      .white { fill: #ffffff; }
+      .dark-bg { fill: #10131f; }
+    </style>
+    <clipPath id="face-clip">
+      <path d="M 190 420 C 140 560 155 700 220 790 C 270 860 320 890 360 890 C 400 890 450 860 500 790 C 565 700 580 560 530 420 C 460 440 260 440 190 420 Z"/>
+    </clipPath>
+    <clipPath id="mouth-clip">
+      <path d="M 260 710 C 250 670 470 670 460 710 C 440 850 280 850 260 710 Z"/>
+    </clipPath>
+    <clipPath id="left-eye-clip">
+      <path d="M 205 560 C 205 480 325 480 325 560 C 325 625 205 625 205 560 Z"/>
+    </clipPath>
+    <clipPath id="right-eye-clip">
+      <path d="M 395 560 C 395 480 515 480 515 560 C 515 625 395 625 395 560 Z"/>
+    </clipPath>
+  </defs>
+
+  <g id="L_YOUNG_SCARED_HEAD">
+    <!-- Back Hair Spikes -->
+    <g id="hair_back">
+      <path class="hair-shadow st-out" d="M 140 450 C 90 420 80 330 130 260 C 160 220 220 200 250 160 C 300 180 350 140 410 160 C 480 130 550 180 590 240 C 640 310 630 400 580 460 C 610 520 570 600 540 630 L 530 500 C 570 380 540 280 460 220 C 380 200 320 220 260 200 C 190 230 150 320 170 440 Z"/>
+      <path class="accent-gold st-out" d="M 100 340 C 70 310 80 250 130 220 C 160 240 140 290 100 340 Z"/>
+      <path class="accent-gold st-out" d="M 580 220 C 630 230 650 290 610 340 C 580 300 580 250 580 220 Z"/>
+    </g>
+
+    <!-- Neck and Shoulders/Collar Cutoff -->
+    <g id="neck_and_clothes">
+      <path class="skin-darkshadow st-out" d="M 270 830 C 260 940 210 1010 160 1060 C 280 1100 440 1100 560 1060 C 510 1010 460 940 450 830 Z"/>
+      <!-- Night Shadow on Neck -->
+      <path class="skin-shadow" d="M 360 890 C 430 890 455 850 450 830 C 490 950 520 1010 560 1060 C 480 1085 380 1080 320 1050 C 360 990 360 930 360 890 Z"/>
+      <!-- Collar outline -->
+      <path class="st-out" d="M 160 1060 C 280 1100 440 1100 560 1060"/>
+      <!-- T-shirt collar accent -->
+      <path class="accent-red st-out" d="M 210 1020 C 300 1060 420 1060 510 1020 C 528 1035 546 1048 560 1060 C 440 1100 280 1100 160 1060 C 178 1045 194 1032 210 1020 Z"/>
+    </g>
+
+    <!-- Ears -->
+    <g id="ears">
+      <!-- Left Ear -->
+      <path class="skin-base st-out" d="M 195 560 C 130 560 120 670 185 700 C 195 705 205 690 200 670 C 180 650 175 590 195 560 Z"/>
+      <path class="skin-darkshadow st-mid" d="M 170 590 C 150 610 155 650 175 665"/>
+      <!-- Right Ear -->
+      <path class="skin-base st-out" d="M 525 560 C 590 560 600 670 535 700 C 525 705 515 690 520 670 C 540 650 545 590 525 560 Z"/>
+      <path class="skin-shadow st-mid" d="M 550 590 C 570 610 565 650 545 665"/>
+    </g>
+
+    <!-- Base Head & Face Structure -->
+    <g id="face_base">
+      <path class="skin-base st-out" d="M 190 420 C 140 560 155 700 220 790 C 270 860 320 890 360 890 C 400 890 450 860 500 790 C 565 700 580 560 530 420 C 460 440 260 440 190 420 Z"/>
+      
+      <!-- Clipped Hard Shadows on Face -->
+      <g clip-path="url(#face-clip)">
+        <!-- Warm mid-shadow chin/cheeks -->
+        <path class="skin-darkshadow" d="M 140 660 L 580 660 L 580 920 L 140 920 Z"/>
+        <!-- Deep Night-Blue Shadow on Right Side -->
+        <path class="skin-shadow" d="M 410 400 C 410 400 450 600 390 730 C 340 840 430 890 590 890 L 590 400 Z"/>
+        <!-- Scared Drop Shadow under Hair -->
+        <path class="night-blue" opacity="0.4" d="M 140 410 C 250 470 470 470 580 410 L 580 480 C 450 530 270 530 140 480 Z"/>
+      </g>
+    </g>
+
+    <!-- Nose -->
+    <g id="nose">
+      <path class="skin-darkshadow st-mid" d="M 345 570 C 330 620 335 640 345 645 C 360 652 375 645 375 640"/>
+      <path class="st-out" fill="none" d="M 340 565 C 340 625 345 648 360 648 C 375 648 380 630 375 615"/>
+      <!-- Nose fear twitch highlight -->
+      <path class="accent-gold st-thin" d="M 350 580 C 352 600 355 610 358 615"/>
+    </g>
+
+    <!-- Freckles -->
+    <g id="freckles">
+      <!-- Left cheek freckles -->
+      <path class="hair-shadow" d="M 230 620 C 233 620 235 623 233 626 C 230 628 227 625 230 620 Z"/>
+      <path class="hair-shadow" d="M 250 635 C 254 635 256 639 253 642 C 250 644 246 641 250 635 Z"/>
+      <path class="hair-shadow" d="M 225 645 C 228 645 230 648 228 651 C 225 653 222 650 225 645 Z"/>
+      <path class="hair-shadow" d="M 270 625 C 273 625 275 628 273 631 C 270 633 267 630 270 625 Z"/>
+      <path class="hair-shadow" d="M 285 640 C 288 640 290 643 288 646 C 285 648 282 645 285 640 Z"/>
+      
+      <!-- Right cheek freckles -->
+      <path class="hair-shadow" d="M 430 640 C 433 640 435 643 433 646 C 430 648 427 645 430 640 Z"/>
+      <path class="hair-shadow" d="M 450 625 C 453 625 455 628 453 631 C 450 633 447 630 450 625 Z"/>
+      <path class="hair-shadow" d="M 470 635 C 474 635 476 639 473 642 C 470 644 466 641 470 635 Z"/>
+      <path class="hair-shadow" d="M 490 620 C 493 620 495 623 493 626 C 490 628 487 625 490 620 Z"/>
+      <path class="hair-shadow" d="M 495 645 C 498 645 500 648 498 651 C 495 653 492 650 495 645 Z"/>
+    </g>
+
+    <!-- Scared Expression: Eyes -->
+    <g id="eyes">
+      <!-- Left Eye Outer Shape & White -->
+      <path class="white st-out" d="M 205 560 C 205 480 325 480 325 560 C 325 625 205 625 205 560 Z"/>
+      <!-- Right Eye Outer Shape & White -->
+      <path class="white st-out" d="M 395 560 C 395 480 515 480 515 560 C 515 625 395 625 395 560 Z"/>
+
+      <!-- Left Eye Iris & Pupil (Tiny, Scared/Shrunken) -->
+      <g clip-path="url(#left-eye-clip)">
+        <!-- Red veins of terror in white of eye -->
+        <path class="accent-red st-thin" fill="none" d="M 210 540 L 230 550 L 215 565"/>
+        <path class="accent-red st-thin" fill="none" d="M 320 540 L 300 555 L 315 570"/>
+        <!-- Iris -->
+        <circle cx="270" cy="555" r="22" class="accent-gold st-mid"/>
+        <circle cx="270" cy="555" r="10" class="dark-bg"/>
+        <circle cx="274" cy="551" r="3" class="white"/>
+      </g>
+
+      <!-- Right Eye Iris & Pupil -->
+      <g clip-path="url(#right-eye-clip)">
+        <!-- Red veins of terror -->
+        <path class="accent-red st-thin" fill="none" d="M 400 540 L 420 555 L 405 570"/>
+        <path class="accent-red st-thin" fill="none" d="M 510 540 L 490 550 L 505 565"/>
+        <!-- Iris -->
+        <circle cx="440" cy="555" r="22" class="accent-gold st-mid"/>
+        <circle cx="440" cy="555" r="10" class="dark-bg"/>
+        <circle cx="444" cy="551" r="3" class="white"/>
+      </g>
+
+      <!-- Scared Eye Bags / Wrinkles -->
+      <path class="st-mid" fill="none" d="M 220 615 C 250 635 280 635 310 615"/>
+      <path class="st-mid" fill="none" d="M 410 615 C 440 635 470 635 500 615"/>
+      <path class="accent-red st-mid" fill="none" d="M 235 627 C 260 642 275 642 295 627"/>
+      <path class="accent-red st-mid" fill="none" d="M 425 627 C 450 642 465 642 485 627"/>
+      
+      <!-- Upper eyelid distress lines -->
+      <path class="st-mid" fill="none" d="M 220 495 C 250 480 280 480 310 495"/>
+      <path class="st-mid" fill="none" d="M 410 495 C 440 480 470 480 500 495"/>
+    </g>
+
+    <!-- Thick Scared Eyebrows (Wavy / Angled Up in Center) -->
+    <g id="eyebrows">
+      <!-- Left Eyebrow -->
+      <path class="hair-shadow st-out" d="M 185 490 C 230 450 280 430 330 470 C 340 478 325 490 310 485 C 270 460 230 475 195 505 Z"/>
+      <!-- Right Eyebrow -->
+      <path class="hair-shadow st-out" d="M 535 490 C 490 450 440 430 390 470 C 380 478 395 490 410 485 C 450 460 490 475 525 505 Z"/>
+      
+      <!-- Forehead Terror Wrinkles -->
+      <path class="st-out" fill="none" d="M 280 430 C 320 410 400 410 440 430"/>
+      <path class="st-mid" fill="none" d="M 300 400 C 330 385 390 385 420 400"/>
+      <path class="st-mid" fill="none" d="M 330 370 C 345 360 375 360 390 370"/>
+    </g>
+
+    <!-- Scared Open Screaming Mouth -->
+    <g id="mouth">
+      <!-- Mouth Hole -->
+      <path class="dark-bg st-out" d="M 260 710 C 250 670 470 670 460 710 C 440 850 280 850 260 710 Z"/>
+
+      <!-- Inside Mouth Details (Teeth & Tongue) -->
+      <g clip-path="url(#mouth-clip)">
+        <!-- Deep Throat Shadow -->
+        <path class="night-blue" d="M 250 670 L 470 670 L 470 850 L 250 850 Z"/>
+        <!-- Top Teeth (Wobbly cartoon block) -->
+        <path class="white st-mid" d="M 270 675 L 275 705 L 305 700 L 310 675 L 340 675 L 345 708 L 375 708 L 380 675 L 410 675 L 415 702 L 445 702 L 450 675 Z"/>
+        <!-- Bottom Teeth -->
+        <path class="white st-mid" d="M 290 820 L 295 795 L 325 798 L 330 820 L 360 820 L 365 790 L 395 795 L 400 820 Z"/>
+        <!-- Tongue vibrating in terror -->
+        <path class="accent-red st-mid" d="M 310 800 C 310 740 410 740 410 800 C 380 770 340 770 310 800 Z"/>
+        <path class="dark-bg" d="M 360 765 C 355 780 365 790 360 800"/>
+      </g>
+
+      <!-- Mouth Outline Extra Expression Lines -->
+      <path class="st-mid" fill="none" d="M 240 700 C 245 660 270 655 280 660"/>
+      <path class="st-mid" fill="none" d="M 480 700 C 475 660 450 655 440 660"/>
+      <path class="st-mid" fill="none" d="M 310 845 C 340 855 380 855 410 845"/>
+    </g>
+
+    <!-- Front Messy Brown Hair (Bangs & Top Layers) -->
+    <g id="hair_front">
+      <!-- Main Hair Volume Base -->
+      <path class="hair-base st-out" d="M 170 440 C 140 330 180 220 270 180 C 330 150 420 150 470 190 C 560 220 580 330 550 440 C 510 400 480 390 450 410 C 420 350 370 350 340 400 C 310 360 250 370 230 420 C 200 400 180 410 170 440 Z"/>
+
+      <!-- Hair Highlights & Layering Spikes -->
+      <path class="hair-highlight st-out" d="M 240 220 C 300 170 400 170 460 210 C 430 210 380 190 320 210 C 280 200 250 210 240 220 Z"/>
+      
+      <!-- Wild Messy Spikes overlap forehead -->
+      <!-- Spike 1 Left -->
+      <path class="hair-base st-out" d="M 165 420 C 120 380 140 300 190 280 C 180 320 200 360 230 370 C 210 390 180 390 165 420 Z"/>
+      <path class="hair-highlight" d="M 175 320 C 160 340 170 370 195 365 C 185 350 180 330 175 320 Z"/>
+
+      <!-- Spike 2 Top Left -->
+      <path class="hair-base st-out" d="M 230 220 C 210 140 300 110 340 170 C 320 180 310 200 310 230 C 280 210 250 210 230 220 Z"/>
+      <path class="accent-gold st-out" d="M 270 135 C 290 120 320 125 335 145 C 315 150 295 160 280 185 C 275 165 270 145 270 135 Z"/>
+
+      <!-- Spike 3 Top Right Center -->
+      <path class="hair-base st-out" d="M 360 160 C 400 90 490 130 470 200 C 450 180 420 180 400 200 C 390 170 375 165 360 160 Z"/>
+      <path class="hair-highlight" d="M 420 130 C 445 140 455 160 450 180 C 440 165 425 160 420 130 Z"/>
+
+      <!-- Spike 4 Right Bangs -->
+      <path class="hair-base st-out" d="M 480 230 C 560 210 600 300 550 370 C 535 330 510 330 490 350 C 510 300 500 260 480 230 Z"/>
+      <path class="hair-shadow st-mid" fill="none" d="M 510 320 C 530 290 540 260 530 240"/>
+
+      <!-- Center Bangs overlapping forehead -->
+      <path class="hair-base st-out" d="M 310 360 C 330 420 350 450 360 470 C 370 430 390 410 420 420 C 390 380 410 350 430 340 C 380 340 350 370 340 350 C 330 340 320 340 310 360 Z"/>
+      <path class="hair-shadow" d="M 345 420 L 360 470 L 370 430 C 355 435 350 425 345 420 Z"/>
+
+      <!-- Left Bang OVER EYE CREASE -->
+      <path class="hair-base st-out" d="M 220 380 C 240 420 260 460 275 480 C 280 440 295 420 310 410 C 270 400 250 370 220 380 Z"/>
+      <path class="hair-shadow" d="M 260 440 L 275 480 L 282 445 C 275 450 268 448 260 440 Z"/>
+
+      <!-- Shadow under main front locks -->
+      <path class="hair-shadow" d="M 200 425 C 190 435 180 438 170 440 C 185 415 205 410 230 420 C 215 425 205 425 200 425 Z"/>
+    </g>
+
+    <!-- Comic Terror Accents (Sweat drops, panic lines) -->
+    <g id="scare_accents">
+      <!-- Big flying sweat drop (Left) -->
+      <path class="accent-gold st-out" d="M 120 480 C 120 480 90 510 90 525 C 90 540 105 550 120 550 C 135 550 150 540 150 525 C 150 510 120 480 120 480 Z"/>
+      <path class="white" d="M 110 520 C 110 510 120 500 120 500 C 120 500 125 515 118 525 C 115 528 110 525 110 520 Z"/>
+
+      <!-- Small sweat drop (Right) -->
+      <path class="accent-gold st-out" d="M 600 530 C 600 530 580 550 580 560 C 580 570 590 578 600 578 C 610 578 620 570 620 560 C 620 550 600 530 600 530 Z"/>
+
+      <!-- Sweat drop on forehead -->
+      <path class="white st-out" d="M 460 440 C 460 440 445 460 445 470 C 445 478 452 483 460 483 C 468 483 475 478 475 470 C 475 460 460 440 460 440 Z"/>
+
+      <!-- Shock / Tremble Lines around head -->
+      <!-- Left shock lines -->
+      <path class="accent-gold st-out" fill="none" d="M 80 380 C 60 410 60 450 70 480"/>
+      <path class="white st-mid" fill="none" d="M 60 400 C 45 425 45 445 55 465"/>
+
+      <!-- Right shock lines -->
+      <path class="accent-gold st-out" fill="none" d="M 640 380 C 660 410 660 450 650 480"/>
+      <path class="white st-mid" fill="none" d="M 660 400 C 675 425 675 445 665 465"/>
+
+      <!-- Top panic spiky lines -->
+      <path class="accent-red st-out" d="M 230 100 L 245 130 L 220 125 Z"/>
+      <path class="accent-gold st-out" d="M 480 90 L 470 125 L 495 115 Z"/>
+      <path class="white st-out" d="M 350 70 L 360 105 L 340 100 Z"/>
+
+      <!-- Purple/Red Fear shading lines under eyes -->
+      <path class="night-blue" opacity="0.5" d="M 215 590 L 225 630 L 235 592 L 245 633 L 255 595 L 265 635 L 275 595 L 285 633 L 295 592 L 305 628 L 315 588 Z"/>
+      <path class="night-blue" opacity="0.5" d="M 405 588 L 415 628 L 425 592 L 435 633 L 445 595 L 455 635 L 465 595 L 475 633 L 485 592 L 495 630 L 505 590 Z"/>
+    </g>
+  </g>
+</svg>

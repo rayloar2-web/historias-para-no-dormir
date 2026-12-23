@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="100%" height="100%">
+  <g id="l_dry_tree_interior_scene" stroke="#10131f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    
+    <!-- CENTRAL DARK VOID -->
+    <path id="tree_interior_void_bg" fill="#10131f" d="M 360 140 C 490 130 610 230 630 430 C 650 630 630 870 540 1030 C 450 1140 270 1140 180 1030 C 90 870 70 630 90 430 C 110 230 230 130 360 140 Z"/>
+    
+    <!-- VOID DEEP SHADOW LAYER -->
+    <path id="tree_void_inner_depth" fill="#090a12" stroke="none" d="M 360 170 C 460 160 570 250 590 430 C 610 610 590 840 510 980 C 430 1080 290 1080 210 980 C 130 840 110 610 130 430 C 150 250 260 160 360 170 Z"/>
+
+    <!-- MONSTER IN THE HOLLOW: EYES & MOUTH -->
+    <!-- Left Eye (Gold & Red Comic Terror Eye) -->
+    <g id="monster_eye_left">
+      <path id="eye_l_white" fill="#ffc94a" d="M 210 500 C 180 420 300 370 330 470 C 350 540 230 570 210 500 Z"/>
+      <path id="eye_l_iris" fill="#d8324a" d="M 240 480 C 220 440 290 430 300 480 C 310 520 250 520 240 480 Z"/>
+      <path id="eye_l_pupil" fill="#10131f" d="M 255 480 C 245 460 280 450 285 480 C 290 500 260 500 255 480 Z"/>
+      <path id="eye_l_shine" fill="#ffffff" stroke="none" d="M 230 450 C 240 440 250 445 245 455 C 240 460 225 455 230 450 Z"/>
+      <!-- Angry Violet Eyelid -->
+      <path id="eye_l_lid" fill="#2a1b40" d="M 190 460 C 250 495 310 475 345 445 C 310 405 230 405 190 460 Z"/>
+    </g>
+
+    <!-- Right Eye (Giant Crazy Eye) -->
+    <g id="monster_eye_right">
+      <path id="eye_r_white" fill="#ffc94a" d="M 370 470 C 380 340 540 360 540 490 C 540 600 360 580 370 470 Z"/>
+      <path id="eye_r_iris" fill="#d8324a" d="M 415 480 C 405 400 505 400 505 480 C 505 530 415 530 415 480 Z"/>
+      <path id="eye_r_pupil" fill="#10131f" d="M 445 475 C 435 445 480 445 475 475 C 470 495 450 495 445 475 Z"/>
+      <path id="eye_r_shine" fill="#ffffff" stroke="none" d="M 405 425 C 420 415 435 425 425 440 C 415 445 400 435 405 425 Z"/>
+      <!-- Heavy Upper Eyelid -->
+      <path id="eye_r_lid" fill="#2a1b40" d="M 360 440 C 450 385 520 425 555 455 C 510 365 400 365 360 440 Z"/>
+    </g>
+
+    <!-- Monster Spooky Grin -->
+    <g id="monster_mouth">
+      <path id="mouth_cavity" fill="#d8324a" d="M 230 650 C 320 750 410 750 490 640 C 520 730 440 820 360 820 C 280 820 200 740 230 650 Z"/>
+      <path id="mouth_interior_shadow" fill="#10131f" d="M 230 650 C 320 710 410 710 490 640 C 450 670 390 680 360 680 C 330 680 270 670 230 650 Z"/>
+      <!-- Sharp Gold Teeth -->
+      <path id="teeth_top" fill="#ffc94a" d="M 270 660 L 290 690 L 310 665 L 340 700 L 370 665 L 400 700 L 430 660 L 460 685 L 475 650 C 400 680 320 680 270 660 Z"/>
+      <path id="teeth_bottom" fill="#ffc94a" d="M 280 770 L 310 720 L 335 760 L 360 715 L 385 760 L 410 720 L 440 760 C 390 790 320 790 280 770 Z"/>
+    </g>
+
+    <!-- SMALL HIDDEN CREEPY EYES IN CRACKS -->
+    <g id="hidden_eyes_left">
+      <path fill="#d8324a" stroke="none" d="M 140 330 C 135 320 150 315 155 325 C 160 335 145 340 140 330 Z"/>
+      <path fill="#d8324a" stroke="none" d="M 165 335 C 160 328 172 322 177 330 C 182 338 170 342 165 335 Z"/>
+      <path fill="#ffffff" stroke="none" d="M 148 324 C 152 324 152 328 148 328 Z"/>
+      <path fill="#ffffff" stroke="none" d="M 172 329 C 175 329 175 332 172 332 Z"/>
+    </g>
+    <g id="hidden_eyes_right">
+      <path fill="#ffc94a" stroke="none" d="M 550 780 C 540 770 560 760 565 775 C 570 790 555 790 550 780 Z"/>
+      <path fill="#ffc94a" stroke="none" d="M 580 790 C 570 782 590 775 595 785 C 600 795 588 798 580 790 Z"/>
+      <path fill="#10131f" stroke="none" d="M 555 776 C 558 776 558 780 555 780 Z"/>
+      <path fill="#10131f" stroke="none" d="M 585 786 C 588 786 588 790 585 790 Z"/>
+    </g>
+
+    <!-- FRAME LAYER 1: BACK TWISTED BRANCHES (VIOLET #2a1b40) -->
+    <!-- Top Canopy Branches -->
+    <path id="branch_back_top" fill="#2a1b40" d="M 220 180 C 270 120 450 120 500 180 C 570 110 480 60 360 60 C 240 60 150 110 220 180 Z"/>
+    
+    <!-- Left Twisted Main Trunk Wall -->
+    <path id="branch_back_left" fill="#2a1b40" d="M 150 200 C 60 300 70 500 40 700 C 20 850 90 1000 160 1080 C 110 960 90 800 110 650 C 130 500 100 350 170 230 Z"/>
+
+    <!-- Right Twisted Main Trunk Wall -->
+    <path id="branch_back_right" fill="#2a1b40" d="M 570 200 C 660 300 650 500 680 700 C 700 850 630 1000 560 1080 C 610 960 630 800 610 650 C 590 500 620 350 550 230 Z"/>
+
+    <!-- Bottom Intertwined Dark Roots -->
+    <path id="branch_back_bottom" fill="#2a1b40" d="M 140 1050 C 260 1150 460 1150 580 1050 C 500 1200 220 1200 140 1050 Z"/>
+
+    <!-- FRAME LAYER 2: FRONT DRY PINE NEEDLES & GNARLY BARK (NIGHT BLUE #1b2440) -->
+    <!-- Upper Left Spiky Cluster -->
+    <g id="pine_cluster_top_left">
+      <!-- Main body -->
+      <path fill="#1b2440" d="M 180 160 C 120 140 80 200 60 260 C 110 250 140 230 160 280 C 100 300 70 360 90 420 C 140 370 170 370 170 430 C 110 470 130 540 150 580 C 190 500 210 360 180 160 Z"/>
+      <!-- Hard Shadow Overlay -->
+      <path fill="#10131f" d="M 130 200 C 90 230 70 250 60 260 C 100 252 130 235 145 260 C 120 275 80 320 90 420 C 120 380 150 375 155 410 C 130 440 135 500 150 580 C 170 520 185 420 165 300 C 155 240 145 210 130 200 Z"/>
+    </g>
+
+    <!-- Upper Right Spiky Cluster -->
+    <g id="pine_cluster_top_right">
+      <path fill="#1b2440" d="M 540 160 C 600 140 640 200 660 260 C 610 250 580 230 560 280 C 620 300 650 360 630 420 C 580 370 550 370 550 430 C 610 470 590 540 570 580 C 530 500 510 360 540 160 Z"/>
+      <path fill="#10131f" d="M 590 200 C 630 230 650 250 660 260 C 620 252 590 235 575 260 C 600 275 640 320 630 420 C 600 380 570 375 565 410 C 590 440 585 500 570 580 C 550 520 535 420 555 300 C 565 240 575 210 590 200 Z"/>
+    </g>
+
+    <!-- Mid Left Jagged Needle Mass -->
+    <g id="pine_cluster_mid_left">
+      <path fill="#1b2440" d="M 130 550 C 70 600 40 680 70 760 C 110 720 140 730 130 800 C 80 840 70 910 110 970 C 160 880 200 780 170 640 C 150 600 160 570 130 550 Z"/>
+      <!-- Sharp Spikes extending inward -->
+      <path fill="#2a1b40" d="M 170 640 C 220 650 250 630 290 660 C 240 670 210 680 190 730 C 230 740 260 760 280 800 C 230 790 200 810 180 870 C 185 800 180 720 170 640 Z"/>
+    </g>
+
+    <!-- Mid Right Jagged Needle Mass -->
+    <g id="pine_cluster_mid_right">
+      <path fill="#1b2440" d="M 590 550 C 650 600 680 680 650 760 C 610 720 580 730 590 800 C 640 840 650 910 610 970 C 560 880 520 780 550 640 C 570 600 560 570 590 550 Z"/>
+      <path fill="#2a1b40" d="M 550 640 C 500 650 470 630 430 660 C 480 670 510 680 530 730 C 490 740 460 760 440 800 C 490 790 520 810 540 870 C 535 800 540 720 550 640 Z"/>
+    </g>
+
+    <!-- Bottom Gnarly Twisted Branches Frame Base -->
+    <g id="pine_cluster_bottom_base">
+      <path fill="#1b2440" d="M 120 950 C 180 1020 280 1060 360 1060 C 440 1060 540 1020 600 950 C 650 1040 580 1140 480 1170 C 400 1190 320 1190 240 1170 C 140 1140 70 1040 120 950 Z"/>
+      <!-- Hard Shadow details on roots -->
+      <path fill="#10131f" d="M 160 1000 C 230 1060 310 1080 360 1080 C 410 1080 490 1060 560 1000 C 580 1050 540 1120 460 1150 C 390 1165 330 1165 260 1150 C 180 1120 140 1050 160 1000 Z"/>
+      <!-- Dead branch forks pointing up -->
+      <path fill="#2a1b40" d="M 250 1060 C 270 1000 240 960 220 920 C 240 940 260 970 280 970 C 300 940 290 900 310 870 C 315 910 300 960 290 990 Z"/>
+      <path fill="#2a1b40" d="M 470 1060 C 450 1000 480 960 500 920 C 480 940 460 970 440 970 C 420 940 430 900 410 870 C 405 910 420 960 430 990 Z"/>
+    </g>
+
+    <!-- TOP ARCH TWISTED WOOD DETAILS -->
+    <g id="top_arch_branches">
+      <path fill="#1b2440" d="M 200 200 C 280 130 440 130 520 200 C 460 160 380 150 360 150 C 340 150 260 160 200 200 Z"/>
+      <!-- Sharp overhang needles -->
+      <path fill="#3d235a" d="M 280 160 L 300 210 L 320 170 L 350 230 L 370 170 L 400 220 L 430 160 Z"/>
+    </g>
+
+    <!-- HANGING SPOOKY ACCENTS / ORNAMENTS -->
+    <!-- Hanging Evil Red Bauble (Left) -->
+    <g id="ornament_left">
+      <!-- Twisted Thread -->
+      <path fill="none" stroke="#10131f" stroke-width="6" d="M 230 270 Q 210 340 235 400"/>
+      <!-- Cap -->
+      <path fill="#ffc94a" d="M 220 395 C 220 388 250 388 250 395 L 245 405 L 225 405 Z"/>
+      <!-- Cracked Red Skull Bauble -->
+      <path fill="#d8324a" d="M 235 405 C 270 405 280 450 260 480 C 240 510 190 480 205 440 C 210 420 225 405 235 405 Z"/>
+      <!-- Hard Shadow on Bauble -->
+      <path fill="#10131f" stroke="none" d="M 210 450 C 200 430 220 410 235 410 C 225 425 220 450 235 475 C 220 470 212 460 210 450 Z"/>
+      <!-- Creepy Yellow Eye on Bauble -->
+      <path fill="#ffc94a" stroke="none" d="M 240 435 C 255 435 260 455 245 460 C 235 460 230 445 240 435 Z"/>
+      <path fill="#10131f" stroke="none" d="M 245 442 C 250 442 250 450 245 450 Z"/>
+    </g>
+
+    <!-- Hanging Star Ornament (Right) -->
+    <g id="ornament_right">
+      <!-- Wire -->
+      <path fill="none" stroke="#10131f" stroke-width="6" d="M 490 270 Q 510 330 485 380"/>
+      <!-- Spiky Broken Gold Star -->
+      <path fill="#ffc94a" d="M 485 380 L 495 405 L 520 405 L 500 420 L 510 445 L 485 430 L 460 445 L 470 420 L 450 405 L 475 405 Z"/>
+      <!-- Shadow on Star -->
+      <path fill="#10131f" stroke="none" d="M 485 380 L 495 405 L 520 405 L 500 420 L 510 445 L 485 430 Z"/>
+      <!-- Red Center Glow -->
+      <path fill="#d8324a" stroke="none" d="M 485 410 C 492 410 495 420 485 425 C 478 425 475 415 485 410 Z"/>
+    </g>
+
+    <!-- Broken Christmas String Lights along branches -->
+    <g id="string_lights">
+      <!-- Cable -->
+      <path fill="none" stroke="#10131f" stroke-width="6" d="M 120 500 Q 180 560 170 640 Q 240 700 180 820"/>
+      <path fill="none" stroke="#10131f" stroke-width="6" d="M 600 500 Q 540 560 550 640 Q 480 700 540 820"/>
+      
+      <!-- Glowing Red Light 1 -->
+      <path fill="#d8324a" d="M 160 545 C 140 545 135 570 150 580 C 165 590 175 565 160 545 Z"/>
+      <path fill="#ffc94a" stroke="none" d="M 150 555 C 155 555 155 565 150 565 Z"/>
+
+      <!-- Glowing Gold Light 2 -->
+      <path fill="#ffc94a" d="M 550 545 C 570 545 575 570 560 580 C 545 590 535 565 550 545 Z"/>
+      <path fill="#ffffff" stroke="none" d="M 555 555 C 560 555 560 565 555 565 Z"/>
+
+      <!-- Glowing Red Light 3 -->
+      <path fill="#d8324a" d="M 195 720 C 180 700 205 685 215 700 C 225 715 210 735 195 720 Z"/>
+      
+      <!-- Glowing Gold Light 4 -->
+      <path fill="#ffc94a" d="M 525 720 C 540 700 515 685 505 700 C 495 715 510 735 525 720 Z"/>
+    </g>
+
+  </g>
+</svg>

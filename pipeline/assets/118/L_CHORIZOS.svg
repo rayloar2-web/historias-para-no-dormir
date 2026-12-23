@@ -1,0 +1,30 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .c { fill: #d8324a; stroke: #10131f; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
+      .s { fill: #a32038; }
+      .p { fill: none; stroke: #10131f; stroke-width: 8; stroke-linecap: round; }
+    </style>
+  </defs>
+  <path id="piolin" class="p" d="M150 150 Q 360 250 570 150" />
+  <g id="chorizo_1">
+    <path class="c" d="M180 150 Q 150 350 180 550 Q 210 550 240 550 Q 270 350 240 150 Z" />
+    <path class="s" d="M240 300 Q 220 350 240 400 Q 250 350 240 300 Z" />
+  </g>
+  <g id="chorizo_2" transform="translate(80 40)">
+    <path class="c" d="M180 150 Q 150 350 180 550 Q 210 550 240 550 Q 270 350 240 150 Z" />
+    <path class="s" d="M240 300 Q 220 350 240 400 Q 250 350 240 300 Z" />
+  </g>
+  <g id="chorizo_3" transform="translate(160 80)">
+    <path class="c" d="M180 150 Q 150 350 180 550 Q 210 550 240 550 Q 270 350 240 150 Z" />
+    <path class="s" d="M240 300 Q 220 350 240 400 Q 250 350 240 300 Z" />
+  </g>
+  <g id="chorizo_4" transform="translate(240 40)">
+    <path class="c" d="M180 150 Q 150 350 180 550 Q 210 550 240 550 Q 270 350 240 150 Z" />
+    <path class="s" d="M240 300 Q 220 350 240 400 Q 250 350 240 300 Z" />
+  </g>
+  <g id="chorizo_5" transform="translate(320 0)">
+    <path class="c" d="M180 150 Q 150 350 180 550 Q 210 550 240 550 Q 270 350 240 150 Z" />
+    <path class="s" d="M240 300 Q 220 350 240 400 Q 250 350 240 300 Z" />
+  </g>
+</svg>

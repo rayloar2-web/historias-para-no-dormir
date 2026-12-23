@@ -1,0 +1,13 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="shadow-hard">
+      <feDropShadow dx="12" dy="12" stdDeviation="0" flood-color="#10131f" flood-opacity="1"/>
+    </filter>
+  </defs>
+  <g id="mano-joven" stroke="#10131f" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+    <path id="dedo-indice" d="M350 400 C350 250, 420 250, 420 400 L420 750 C420 780, 350 780, 350 750 Z" fill="#ffc94a"/>
+    <path id="punta-sucia" d="M350 250 C350 220, 370 200, 385 200 C400 200, 420 220, 420 250 Z" fill="#7d5a3a"/>
+    <path id="puno" d="M250 700 C250 650, 520 650, 520 700 C520 850, 250 850, 250 700 Z" fill="#ffc94a"/>
+    <path id="detalle-puno" d="M270 730 C300 710, 470 710, 500 730" fill="none" stroke="#d8324a" stroke-width="6"/>
+  </g>
+</svg>
