@@ -430,10 +430,37 @@ def _fx(cv, esc, lt, stage):
             for i in range(e.get("n", 20)):
                 x = bx[0] + (_hh(i, 1) * (bx[2] - bx[0]) + _m.sin(lt * .6 + i) * 30) % (bx[2] - bx[0]); y = bx[3] - (_hh(i, 2) * (bx[3] - bx[1]) + lt * (12 + _hh(i, 3) * 20)) % (bx[3] - bx[1])
                 b = 0.4 + 0.6 * _m.sin(lt * 1.4 + i); b = max(0.15, b); c = int(255 * b); d.ellipse([x, y, x + 4, y + 4], fill=(c, int(c * .92), int(c * .7)))
+        elif k == "fuegos":   # los fuegos de la ventana tiñen la escena
+            import escenarios as _E
+            for n_, age in _E._burst_state(lt):
+                al = e.get("a", .12) * max(0.0, 1 - age / 1.0) * min(1.0, age / .12)
+                if al > .005: cv.paste(_E._BCOL[n_ % 5], (0, 0, W_, H_), Image.new("L", (W_, H_), int(255 * al)))
         elif k == "drop":
             kk = int(lt * 7); r_ = (_hh(kk, 7))
             dk = 0.38 if r_ > e.get("rate", 0.88) else (0.12 if r_ > 0.78 else 0.0); dk += 0.03 * _m.sin(lt * 9)
             if dk > 0.03: cv.paste((0, 0, 0), (0, 0, W_, H_), Image.new("L", (W_, H_), int(255 * min(0.8, dk))))
+
+
+def _world(cv, ep, L, px, py, s, al, lt, luz, dirx):
+    CW, CH = cv.size; path = _apath(ep, L["src"])
+    if ("w", path) not in _LC: _LC[("w", path)] = Image.open(path).convert("RGBA")
+    img = _LC[("w", path)]; h = CH * s; w = img.width * h / img.height; x0 = px * CW - w / 2; y0 = py * CH - h / 2
+    if L.get("sway"): x0 += L["sway"][0] * math.sin(2 * math.pi * L["sway"][1] * lt)
+    if L.get("bob"): y0 += CH * L["bob"][0] * math.sin(2 * math.pi * L["bob"][1] * lt)
+    if L.get("fxw"):
+        import escenarios as _E
+        _E.living_fx(cv, (x0, y0, w, h), lt, L["fxw"] == "osc"); return
+    ix0, iy0 = max(0, int(x0)), max(0, int(y0)); ix1, iy1 = min(CW, int(x0 + w) + 1), min(CH, int(y0 + h) + 1)
+    if ix1 <= ix0 or iy1 <= iy0 or al <= .01: return
+    k = img.height / h
+    box = (max(0, (ix0 - x0) * k), max(0, (iy0 - y0) * k), min(img.width, (ix1 - x0) * k), min(img.height, (iy1 - y0) * k))
+    part = img.resize((ix1 - ix0, iy1 - iy0), Image.BILINEAR, box=box)
+    if L.get("luz") and luz and _luz is not None: part = _luz.relight(part, luz, dirx)
+    if L.get("dark"):
+        a_ = part.getchannel("A"); part = Image.blend(part.convert("RGB"), Image.new("RGB", part.size, (3, 4, 10)), L["dark"]).convert("RGBA"); part.putalpha(a_)
+    m = part.getchannel("A")
+    if al < 1: m = m.point(lambda v: int(v * al))
+    cv.paste(part, (ix0, iy0), m)
 
 
 def _layers_scene(ep, spec, seed):
@@ -467,6 +494,7 @@ def _layers_scene(ep, spec, seed):
         lays = spec.get("layers", [])
         if any("pie" in l_ or "ord" in l_ for l_ in lays): lays = sorted(lays, key=lambda l_: (l_.get("ord", l_["p0"][1] if "pie" in l_ else -1)))
         for L in lays:
+            if "vis" in L and not (L["vis"][0] <= lt < L["vis"][1]): continue
             if "tw" in L or "blink_w" in L or "ev_w" in L:   # tiempos atados a la palabra N de la linea
                 _w = globals().get("WT", [0.5] * 60); L = dict(L)
                 if "tw" in L: L["t"] = [_w[L["tw"]], _w[L["tw"]] + 0.22]; L.setdefault("ease", "out"); L.setdefault("a0", 0); L.setdefault("a1", 1)
@@ -476,6 +504,9 @@ def _layers_scene(ep, spec, seed):
             px = _lerp(p0[0], p1[0], u); py = _lerp(p0[1], p1[1], u); s = _lerp(L.get("s0", 0.4), L.get("s1", L.get("s0", 0.4)), u)
             r = _lerp(L.get("r0", 0), L.get("r1", L.get("r0", 0)), u); al = _lerp(L.get("a0", 1.0), L.get("a1", L.get("a0", 1.0)), u)
             sx = sy = 1.0
+            if L.get("world"):   # capa grande en coordenadas exactas (sin recorte por alfa): fondo y primeros planos nitidos
+                _world(cv, ep, L, px, py, s, al, lt, luz, dirx)
+                continue
             if esc and L.get("pie") and not L.get("fixs"):   # tamaño segun profundidad: s = altura * (pie - horizonte)
                 s = _ALT.get(L.get("rig") or L.get("src"), 0.98) * L.get("k", 1.0) * max(0.05, py - 0.45)
             if "sway" in L: r += L["sway"][0] * math.sin(2 * math.pi * L["sway"][1] * lt + seed)

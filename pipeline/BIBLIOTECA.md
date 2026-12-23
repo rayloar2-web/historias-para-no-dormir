@@ -15,3 +15,7 @@
 `asoma:[inicio,dur,rampa]` (algo que se abre desde una rendija y se cierra; mano del mantel `L_MANTEL_*` en mesa.py, clave `mano=` de `toma`).
 **Planos** (Opus): general s .26-.34 pie .72-.80; entero s .38-.46 pie .86-.94; medio z 1.12-1.25; cara solo susto. Ejemplo completo: `assets/119_lay.json` + `stories/119_demo_catalogo.json`.
 Vista previa de todo: `assets/catalogo/_hoja_escenarios.png`, `_hoja_personajes.png`.
+**Dos Papá Noel** (`pipeline/noel.py`, ep. 121, regenerable): rigs `L_NOEL1` (barba de algodón con elástico, zapatillas azules), `L_PAPA` (el mismo sin barba), `L_NOEL2` (más grande, barba gris, botas embarradas), `L_PJ`/`L_PJESP` (nena en pijama, frente/espaldas). Anims `offerR`/`offerL` (tender la mano).
+**Living de Nochebuena** (`living_nav` / `living_nav_osc` en escenarios.py): mundo en PNG (`L_LIVING`, `L_LIVINGO`, versiones `B` desenfocadas) + `living_fx` (fuego, velas, luces desfasadas, fuegos artificiales en la ventana que tiñen la escena). Árbol, chimenea con medias, reloj en las 12, perchero MAMÁ/PULGA/PAPÁ (el de PAPÁ vacío).
+**Props**: L_HUELLA, L_REGALOG, L_MESITA (teléfono), L_CELPANT (llamada), L_GLOBO121, L_MANITO, L_BARBA1, L_ABRAZO, L_NENATEL, L_PIES1/2, carteles L_PN1-3, L_DIEZ, L_UNOODOS.
+**Capas nuevas del motor**: `world:1` (PNG grande recortado nítido, sigue la cámara virtual), `fxw` (efectos en coordenadas del mundo), `vis:[desde,hasta]`; cue `ring` (timbre).

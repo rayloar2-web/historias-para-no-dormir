@@ -192,6 +192,8 @@ def _cue(kind, t0, g):
         x = (np.sin(2 * np.pi * 45 * u) * np.exp(-u * 6) + 0.4 * rs.randn(L) * np.exp(-u * 18))
     elif kind == "whoosh":
         x = rs.randn(L) * np.sin(np.pi * np.clip(u / 0.5, 0, 1)) ** 2 * (u < 0.5) * 0.5
+    elif kind == "ring":   # timbre de telefono: dos rafagas tremoladas
+        x = (np.sin(2 * np.pi * 1320 * u) + np.sin(2 * np.pi * 1660 * u)) * .35 * (np.sin(2 * np.pi * 22 * u) > 0) * (((u < .36) | ((u > .48) & (u < .84))) * 1.0)
     elif kind == "tap":
         x = rs.randn(L) * np.exp(-u * 40) * 0.8 + np.sin(2 * np.pi * 800 * u) * np.exp(-u * 30) * 0.3
     else:

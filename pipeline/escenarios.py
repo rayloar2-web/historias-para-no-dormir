@@ -305,3 +305,191 @@ FX = {
 _b = build
 def build(name):
     L = _b(name); L["fx"] = FX.get(name, []); return L
+
+# ---------- living de Nochebuena (ep. 121). Mundo = 1080x1920 con margen lateral (x -120..1200); ver noel.py ----------
+LK = "#10131f"; LX0, LW = -120, 1320
+def _lv_luces():
+    r = random.Random(41); pts = []
+    cols = [(255, 74, 86), (255, 209, 72), (92, 190, 255), (120, 240, 140), (255, 130, 220)]
+    for k in range(7):   # tiras en diagonal sobre el arbol
+        y = 520 + k * 80; hw = 46 + (y - 440) * .30
+        for j in range(int(hw // 30) + 2):
+            u = -1 + 2 * (j + .5) / (int(hw // 30) + 2)
+            pts.append((930 + u * hw, y + 22 * u * u - 14 + u * 22 + r.randint(-7, 7), cols[(k + j) % 5]))
+    for i in range(22): x = -90 + i * 60; pts.append((x, 74 + 52 * abs(math.sin(i * .62)), cols[i % 5]))   # guirnalda del techo
+    for i in range(7): pts.append((-10 + i * 56, 792 + (i % 2) * 12, cols[(i + 2) % 5]))   # repisa
+    return pts
+
+def living_svg(osc=False):
+    r = random.Random(12); K = LK; o = []
+    a = o.append
+    def rect(x, y, w, h, c, sw=6, rx=0, extra=""): a(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{rx}" fill="{c}" stroke="{K}" stroke-width="{sw}" {extra}/>')
+    def path(d, c, sw=6, extra=""): a(f'<path d="{d}" fill="{c}" stroke="{K}" stroke-width="{sw}" stroke-linejoin="round" stroke-linecap="round" {extra}/>')
+    def line(d, c, sw): a(f'<path d="{d}" fill="none" stroke="{c}" stroke-width="{sw}" stroke-linecap="round" stroke-linejoin="round"/>')
+    def circ(x, y, rr, c, sw=4): a(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{rr}" fill="{c}" stroke="{K}" stroke-width="{sw}"/>')
+    def regalo(x, y, w, h, c, cinta, sw=6):   # x,y = esquina inferior izquierda
+        rect(x, y - h, w, h, c, sw, 6); rect(x - 8, y - h - 6, w + 16, h * .24, c, sw, 6)
+        rect(x + w * .42, y - h - 6, w * .16, h + 6, cinta, 4)
+        cx, cy = x + w * .5, y - h - 8; s = w * .22
+        path(f"M{cx} {cy} C{cx-s*1.5} {cy-s*1.6} {cx-s*1.8} {cy+s*.1} {cx} {cy} C{cx+s*1.8} {cy+s*.1} {cx+s*1.5} {cy-s*1.6} {cx} {cy}Z", cinta, 5); circ(cx, cy - 2, max(6, s * .26), cinta, 4)
+    # pared bordo, papel a rayas y molduras
+    rect(LX0, 0, LW, 1090, "#5e1c2c", 0)
+    for x in range(LX0, 1200, 92): a(f'<rect x="{x}" y="0" width="40" height="860" fill="#6a2233"/>'); a(f'<path d="M{x+66} 0 V860" stroke="#7a2c3d" stroke-width="5"/>')
+    for y in range(210, 820, 130):
+        for x in range(LX0 + 20, 1200, 92): a(f'<path d="M{x} {y + (65 if (x//92)%2 else 0)} l8 10 l-8 10 l-8 -10z" fill="#8a3a4a"/>')
+    rect(LX0, 860, LW, 232, "#1f4a3c", 0); rect(LX0, 848, LW, 26, "#e0c58c", 5)
+    for x in range(LX0 + 24, 1200, 190): rect(x, 902, 150, 150, "#25584a", 6, 8); rect(x + 18, 920, 114, 114, "#1f4a3c", 3, 6)
+    rect(LX0, 1070, LW, 24, "#c9a86a", 5)
+    # ventana con noche
+    rect(392, 318, 296, 530, "#e8d3a4", 8, 10)
+    a(f'<defs><linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1236"/><stop offset="1" stop-color="#243a78"/></linearGradient></defs>')
+    a(f'<rect x="412" y="338" width="256" height="490" fill="url(#cielo)"/>')
+    for _ in range(36): a(f'<circle cx="{r.randint(420,660)}" cy="{r.randint(348,640)}" r="{r.choice((2,2,3))}" fill="#dfe6ff"/>')
+    circ(622, 392, 30, "#f3f4ff", 3)
+    path("M412 760 L450 706 L478 736 L522 690 L560 742 L600 712 L668 768 V828 H412Z", "#0d1530", 4)
+    for x, y in ((440, 750), (520, 724), (596, 742), (634, 766)): a(f'<rect x="{x}" y="{y}" width="14" height="18" fill="#ffd45a"/>')
+    line("M540 338 V828 M412 583 H668", "#e8d3a4", 14)
+    path("M412 828 Q450 800 490 818 Q540 792 590 820 Q640 802 668 828Z", "#eef3ff", 3); rect(372, 838, 336, 30, "#e0c58c", 6, 6)
+    for sg, x in ((1, 340), (-1, 740)):
+        path(f"M{x} 300 L{x+sg*128} 300 C{x+sg*104} 470 {x+sg*52} 560 {x+sg*46} 630 C{x+sg*56} 720 {x+sg*86} 800 {x+sg*100} 896 L{x-sg*6} 896Z", "#b8273c", 7)
+        for d_ in (26, 56, 86): line(f"M{x+sg*d_} 312 C{x+sg*(d_-6)} 450 {x+sg*24} 560 {x+sg*24} 630 C{x+sg*28} 720 {x+sg*d_*.7} 800 {x+sg*d_*.8} 882", "#8c1a2e", 9)
+        rect(min(x - sg * 4, x + sg * 56), 616, 60, 26, "#f1c453", 5, 10)
+    rect(322, 282, 436, 24, "#f1c453", 6, 12); circ(322, 294, 18, "#f1c453"); circ(758, 294, 18, "#f1c453")
+    # reloj en las 12
+    circ(900, 290, 82, "#e0a94a", 7); circ(900, 290, 62, "#fbf4e2", 5)
+    for i in range(12): an = i * math.pi / 6; line(f"M{900+50*math.sin(an):.0f} {290-50*math.cos(an):.0f} L{900+57*math.sin(an):.0f} {290-57*math.cos(an):.0f}", K, 4)
+    line("M900 290 V243", K, 7); line("M900 290 V258", K, 12); circ(900, 290, 8, "#c0283a", 3)
+    # perchero con tres ganchos: MAMA y PULGA con abrigo, PAPA vacio
+    rect(8, 452, 326, 30, "#8a5a34", 6, 8)
+    for x, n in ((64, "MAMÁ"), (171, "PULGA"), (278, "PAPÁ")):
+        rect(x - 48, 412, 96, 38, "#f7ecd0", 4, 7); a(f'<text x="{x}" y="440" font-family="Inter" font-weight="900" font-size="27" text-anchor="middle" fill="{K}">{n}</text>')
+    path("M64 492 L40 500 L14 700 L40 712 L46 604 L40 722 Q66 734 100 720 L86 600 L98 712 L118 700 L90 502Z", "#6b4aa0"); line("M64 520 V722", "#4d3378", 5); path("M42 496 L64 540 L88 498 Q64 484 42 496Z", "#8a66c0", 4)
+    path("M171 492 L146 502 L126 604 L148 612 L152 560 L148 638 Q172 648 198 638 L190 560 L198 612 L216 604 L196 502Z", "#f2b838"); line("M171 510 V642", "#c98f1c", 5); path("M148 500 Q171 478 194 500 Q184 532 171 534 Q158 532 148 500Z", "#ffd062", 4)
+    for x in (64, 171, 278): line(f"M{x} 468 v20 q0 16 16 12", "#f1c453", 9)
+    # chimenea
+    rect(-60, 800, 390, 292, "#9a4a3a", 7)
+    for j, y in enumerate(range(806, 1086, 34)):
+        for x in range(-60 + (32 if j % 2 else 0), 320, 66): a(f'<rect x="{x}" y="{y}" width="60" height="28" rx="4" fill="{r.choice(("#a9543f","#8f4334","#b25c45"))}" stroke="#5c2a24" stroke-width="3"/>')
+    path("M30 1092 V960 Q30 884 150 884 Q270 884 270 960 V1092Z", "#170b10", 9)
+    rect(-80, 1086, 430, 34, "#6d6a78", 6, 6)
+    line("M70 1070 L228 1040 M76 1040 L232 1072", "#5a3020", 30); line("M70 1070 L228 1040 M76 1040 L232 1072", "#7a4228", 14)
+    rect(-90, 768, 452, 40, "#d8b577", 7, 8)
+    for i in range(30):   # guirnalda de pino sobre la repisa
+        x = -60 + i * 13.6; y = 782 + 20 * abs(math.sin(i * .5))
+        path(f"M{x-22} {y} Q{x} {y-18} {x+22} {y+4} Q{x} {y+22} {x-22} {y}Z", r.choice(("#1f7a4a", "#2a9158", "#17603c")), 2)
+    for x, c, cuff in ((-2, "#d3293d", "#f4f1ea"), (112, "#2f8f57", "#f4f1ea"), (228, "#d3293d", "#f1c453")):
+        path(f"M{x} 812 h56 v78 q0 40 -36 42 h-30 q-24 -4 -20 -28 q4 -20 30 -18z", c, 6); rect(x - 4, 806, 64, 30, cuff, 5, 8)
+        line(f"M{x+10} 858 h36 M{x+10} 874 h36", cuff, 6)
+    for x, h in ((-26, 62), (20, 44), (300, 66)): rect(x, 768 - h, 28, h, "#f7f0dc", 5, 6); rect(x - 6, 760, 40, 12, "#c99a4a", 4, 4)
+    # piso de madera
+    rect(LX0, 1092, LW, 830, "#8a5236", 0)
+    y = 1120; h = 40
+    while y < 1920:
+        line(f"M{LX0} {y} H1200", "#633620", 5)
+        for x in range(LX0 + r.randint(0, 200), 1200, 330): line(f"M{x} {y} v{h}", "#633620", 4); line(f"M{x+40} {y+h*.55:.0f} h{r.randint(60,160)}", "#9c6444", 3)
+        y += h; h = int(h * 1.12) + 2
+    line("M-80 1122 H350", "#4a2418", 8)
+    # alfombra
+    a(f'<ellipse cx="540" cy="1268" rx="560" ry="196" fill="#000" opacity=".22"/><ellipse cx="540" cy="1256" rx="548" ry="188" fill="#a3253a" stroke="{K}" stroke-width="7"/><ellipse cx="540" cy="1256" rx="496" ry="162" fill="none" stroke="#f1c453" stroke-width="14"/><ellipse cx="540" cy="1256" rx="452" ry="142" fill="#8c1c30" stroke="#2a7a52" stroke-width="16"/>')
+    for i in range(20): an = i * math.pi / 10; a(f'<circle cx="{540+474*math.cos(an):.0f}" cy="{1256+152*math.sin(an):.0f}" r="9" fill="#f4f1ea"/>')
+    for i in range(-10, 11): line(f"M{540+i*26} {1070+abs(i)*.0} m0 0", "#f1c453", 1)
+    # arbol
+    a('<ellipse cx="930" cy="1100" rx="270" ry="46" fill="#000" opacity=".35"/>')
+    rect(896, 1020, 68, 70, "#6a3d22", 6); path("M866 1052 H994 L972 1112 H888Z", "#c0283a", 6); rect(856, 1038, 148, 28, "#f1c453", 5, 6)
+    for i, (yt, yb, hw) in enumerate(((760, 1056, 258), (640, 900, 222), (540, 762, 182), (444, 640, 134))):
+        d = f"M930 {yt-40} "
+        n = 6
+        for k in range(1, n + 1): x = 930 - hw * k / n; yy = yt - 40 + (yb - yt + 40) * k / n; d += f"Q{x+26} {yy-18:.0f} {x:.0f} {yy:.0f} " + (f"Q{x+18} {yy-4:.0f} {x+24} {yy-16:.0f} " if k < n else "")
+        for k in range(n * 2): x = 930 - hw + 2 * hw * (k + 1) / (n * 2); d += f"Q{x-hw/(n*2):.0f} {yb+34} {x:.0f} {yb} "
+        for k in range(n - 1, 0, -1): x = 930 + hw * k / n; yy = yt - 40 + (yb - yt + 40) * k / n; d += f"Q{x+6} {yy-4:.0f} {x+hw/n-26:.0f} {yy+(yb-yt)/n-4:.0f} Q{x} {yy:.0f} {x-4:.0f} {yy-6:.0f} "
+        path(d + "Z", ("#155c3a", "#1a6b43", "#1f7a4b", "#248a54")[i], 7)
+        for k in range(14):
+            x = 930 + r.uniform(-.7, .7) * hw * .9; yy = r.uniform(yt + 40, yb - 6); line(f"M{x:.0f} {yy:.0f} q14 14 30 6", "#35a568", 6)
+    for k, (y0, hw) in enumerate(((640, 100), (790, 160), (948, 210))): line(f"M{930-hw} {y0} Q930 {y0+90} {930+hw} {y0-26}", "#f1c453", 10)
+    for x, y, c, rr in ((930, 540, "#e5283f", 22), (872, 628, "#f1c453", 24), (996, 650, "#3f8fe0", 22), (846, 742, "#e5283f", 28), (940, 716, "#c04fd0", 22), (1034, 768, "#f1c453", 27), (786, 866, "#3f8fe0", 28), (902, 838, "#f4f1ea", 25), (1002, 872, "#e5283f", 30), (1096, 898, "#3f8fe0", 24), (748, 1000, "#f1c453", 30), (862, 968, "#e5283f", 30), (966, 1004, "#3f8fe0", 28), (1070, 990, "#c04fd0", 30)):
+        line(f"M{x} {y-rr-10} v8", "#f1c453", 6); circ(x, y, rr, c, 5); a(f'<ellipse cx="{x-rr*.35:.0f}" cy="{y-rr*.35:.0f}" rx="{rr*.26:.0f}" ry="{rr*.18:.0f}" fill="#fff" opacity=".85"/>')
+    for x, y, s in ((992, 560, 26), (830, 808, 30), (1066, 852, 28), (940, 930, 32)):
+        path(f"M{x} {y} L{x-s} {y-s*.7:.0f} L{x-s} {y+s*.6:.0f}Z M{x} {y} L{x+s} {y-s*.7:.0f} L{x+s} {y+s*.6:.0f}Z M{x} {y} l{-s*.6:.0f} {s*1.3:.0f} M{x} {y} l{s*.6:.0f} {s*1.3:.0f}", "#e5283f", 5); circ(x, y, 9, "#e5283f", 4)
+    path("M930 344 L949 392 L1000 395 L960 428 L974 478 L930 450 L886 478 L900 428 L860 395 L911 392Z", "#ffd45a", 7)
+    for x, y, c in _lv_luces(): circ(x, y, 9, "#3a3b52" if osc else "#%02x%02x%02x" % c, 3)
+    for i in range(23):   # guirnalda del techo
+        x = -100 + i * 60; y = 50 + 52 * abs(math.sin((i - .1) * .62))
+        for dx in (0, 20, 40): path(f"M{x+dx-26} {y} Q{x+dx} {y-22} {x+dx+28} {y+8} Q{x+dx} {y+26} {x+dx-26} {y}Z", r.choice(("#1f7a4a", "#2a9158", "#17603c")), 2)
+    for x in (80, 540, 1000):
+        path(f"M{x} 92 l-48 -26 v56z M{x} 92 l48 -26 v56z M{x} 92 l-30 70 M{x} 92 l30 70", "#e5283f", 6); circ(x, 92, 16, "#e5283f", 5)
+    # regalos al pie del arbol y en primer plano
+    regalo(700, 1150, 130, 108, "#3f8fe0", "#f4f1ea"); regalo(1040, 1140, 150, 150, "#e5283f", "#f1c453"); regalo(826, 1176, 112, 84, "#f1c453", "#c0283a"); regalo(940, 1186, 130, 104, "#2f8f57", "#e5283f")
+    regalo(-70, 1700, 290, 250, "#2f8f57", "#f1c453", 8); regalo(150, 1780, 200, 150, "#e5283f", "#f4f1ea", 8); regalo(860, 1760, 300, 230, "#c04fd0", "#f1c453", 8); regalo(720, 1846, 190, 140, "#3f8fe0", "#e5283f", 8)
+    # tren de juguete y pelota
+    for x, c, w in ((380, "#e5283f", 110), (500, "#f1c453", 92), (602, "#2f8f57", 92)):
+        rect(x, 1606, w, 62, c, 6, 10); circ(x + 22, 1678, 20, "#2b2d42", 6); circ(x + w - 22, 1678, 20, "#2b2d42", 6)
+    rect(398, 1560, 48, 50, "#3f8fe0", 6, 6); rect(462, 1576, 22, 34, "#2b2d42", 5); line("M490 1640 h14 M592 1640 h14", "#2b2d42", 9)
+    line("M320 1710 H750", "#d8b577", 8)
+    circ(300, 1500, 46, "#3f8fe0", 7); line("M258 1488 Q300 1514 344 1484", "#f4f1ea", 12)
+    # sombras de rincon
+    a('<defs><radialGradient id="vg" cx=".5" cy=".52" r=".75"><stop offset=".55" stop-color="#14040c" stop-opacity="0"/><stop offset="1" stop-color="#14040c" stop-opacity=".55"/></radialGradient></defs>')
+    a(f'<rect x="{LX0}" y="0" width="{LW}" height="1920" fill="url(#vg)"/>')
+    if osc: a(f'<rect x="{LX0}" y="0" width="{LW}" height="1920" fill="#060a24" opacity=".66"/>')
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{LX0} 0 {LW} 1920">' + "".join(o) + "</svg>"
+
+_LVC = {}
+def _burst_state(lt):
+    """fuegos artificiales: (indice, edad) de cada estallido vivo; el mismo reloj tiñe la escena"""
+    out = []
+    for n in range(max(0, int((lt - 1.3) / .85)), int(lt / .85) + 2):
+        age = lt - (n * .85 - .25)
+        if 0 <= age < 1.3: out.append((n, age))
+    return out
+_BCOL = [(255, 90, 110), (255, 206, 80), (110, 190, 255), (150, 255, 160), (235, 130, 255)]
+
+def living_fx(cv, rect, lt, osc=False):
+    """vida del living en coordenadas del mundo: rect = (x0, y0, w, h) del fondo sobre el lienzo (sigue a la camara)"""
+    x0, y0, w, h = rect; k = w / LW; cw, ch = cv.size
+    M = lambda x, y: (x0 + (x - LX0) * k, y0 + y * k)
+    def vis(x, y, m): p, q = M(x, y); return -m * k < p < cw + m * k and -m * k < q < ch + m * k
+    def glow(x, y, rad, col, a):
+        if not vis(x, y, rad): return
+        d_ = max(4, int(rad * 2 * k)); key = (d_, col)
+        g = _LVC.get(key) or _LVC.setdefault(key, _glow(d_, col, 255).getchannel("A"))
+        p, q = M(x, y); cv.paste(col, (int(p - d_ / 2), int(q - d_ / 2)), g.point(lambda v: int(v * a)))
+    d = ImageDraw.Draw(cv)
+    br = .5 + .5 * math.sin(lt * 2.6) * math.sin(lt * 1.4 + 1)
+    f_ = .55 if osc else 1.0   # fuego bajo cuando suena el telefono
+    if vis(150, 1000, 300):
+        for j, (col, sc) in enumerate((((214, 62, 24), 1.0), ((255, 138, 30), .72), ((255, 222, 90), .44))):
+            for i, (fx, fw, fh) in enumerate(((95, 34, 98), (150, 44, 150), (205, 34, 104))):
+                hh = fh * sc * f_ * (1 + .13 * math.sin(lt * 5.2 + i * 2 + j) + .07 * math.sin(lt * 8.3 + i)); lean = 10 * math.sin(lt * 3.1 + i + j)
+                b = 1062; ww = fw * (.45 + .55 * sc)
+                pts = [(fx - ww, b - 20), (fx - ww * .7, b - hh * .45), (fx - ww * .15 + lean * .4, b - hh * .62), (fx + lean, b - hh), (fx + ww * .45 + lean * .3, b - hh * .52), (fx + ww, b - 24), (fx + ww * .4, b), (fx - ww * .5, b)]
+                d.polygon([M(*p) for p in pts], fill=col)
+        d.line([M(66, 1072), M(234, 1052)], fill=(94, 48, 30), width=max(2, int(20 * k)))
+    glow(150, 1010, 430, (255, 140, 40), (.34 + .10 * br) * f_)
+    for x, top in ((-12, 706), (34, 724), (314, 702)):   # velas
+        if not vis(x, top, 60): continue
+        sw = 3 * math.sin(lt * 6 + x)
+        d.polygon([M(x - 8, top - 4), M(x + sw, top - 34), M(x + 8, top - 4), M(x, top + 3)], fill=(255, 190, 60)); d.ellipse([M(x - 4, top - 12), M(x + 4, top)], fill=(255, 244, 190))
+        glow(x, top - 14, 70, (255, 200, 90), .45)
+    for i, (x, y, col) in enumerate(_lv_luces()):
+        if osc and i % 19 != 3: continue
+        if not vis(x, y, 40): continue
+        b = .5 + .5 * math.sin(lt * (2.6 + (i % 5) * .45) + i * 2.4)
+        glow(x, y, 26 + 10 * b, col, .25 + .6 * b)
+        c = tuple(min(255, int(v * (.55 + .55 * b))) for v in col); d.ellipse([M(x - 8, y - 8), M(x + 8, y + 8)], fill=c)
+        if b > .7: d.ellipse([M(x - 3, y - 4), M(x + 2, y + 1)], fill=(255, 255, 240))
+    if not osc: glow(930, 700, 420, (255, 214, 130), .13)
+    for n, age in _burst_state(lt):   # fuegos artificiales dentro de la ventana
+        cx, cy = [(470, 430), (606, 520), (490, 560), (600, 440)][n % 4]; col = _BCOL[n % 5]
+        u = min(1.0, age / .55); rr = 66 * (1 - (1 - u) ** 2); al = max(0.0, 1 - max(0.0, age - .55) / .7) * (.55 if osc else 1)
+        if not vis(cx, cy, 90): continue
+        glow(cx, cy, 130, col, .5 * al)
+        c = tuple(int(v * al + 20 * (1 - al)) for v in col)
+        for i in range(14):
+            an = i * math.tau / 14 + n; drop = 34 * max(0.0, age - .4) ** 2
+            p1 = (cx + math.cos(an) * rr * .5, cy + math.sin(an) * rr * .5 + drop); p2 = (cx + math.cos(an) * rr, cy + math.sin(an) * rr + drop)
+            if al < .3 or not (418 < p2[0] < 662 and 344 < p2[1] < 700): continue   # sin chispas apagadas (se veian como puntos negros)
+            d.line([M(*p1), M(*p2)], fill=c, width=max(1, int(5 * k * al))); d.ellipse([M(p2[0] - 4, p2[1] - 4), M(p2[0] + 4, p2[1] + 4)], fill=c)
+
+def _living(osc):
+    L = _base(); L["back"].append((Image.new("RGBA", (CW, CH), (30, 10, 20, 255)), 1.0)); L["luz"] = ("vela" if osc else "lampara", -1); return L
+BUILD.update({"living_nav": lambda: _living(0), "living_nav_osc": lambda: _living(1)})
+FX.update({"living_nav": [dict(t="fuegos", st="post", a=.13)], "living_nav_osc": [dict(t="fuegos", st="post", a=.06)]})

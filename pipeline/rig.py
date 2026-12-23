@@ -97,6 +97,12 @@ def pose(name, t, anim="idle", speed=1.0, flip=False, mouth=None, blink=True, no
         s = math.sin(ph * .5); a.update(legL=14 * s, legR=-14 * s, armF=-8 * s - 6, armB=8 * s + 6, head=-9 + 2 * math.sin(ph), body_dy=-4 * s * s)
     elif anim == "hold":   # sostiene algo adelante
         a.update(armF=-48, armB=40, body_dy=br)
+    elif anim == "offerR":   # tiende la mano derecha hacia el centro
+        u = min(1.0, t % 100 / .9); u = u * u * (3 - 2 * u); a.update(armB=40 * u, armF=2 * math.sin(2 * math.pi * t / 3.1), body_dy=br, head=3 * u)
+    elif anim == "offerL":
+        u = min(1.0, t % 100 / .9); u = u * u * (3 - 2 * u); a.update(armF=-40 * u, armB=-2 * math.sin(2 * math.pi * t / 3.1), body_dy=br, head=-3 * u)
+    elif anim in ("tiltR", "tiltL"):   # inclina la cabeza, lento, hacia la derecha / izquierda del cuadro
+        u = min(1.0, max(0.0, (t - .4) / .9)); u = u * u * (3 - 2 * u); a.update(head=(-11 if anim == "tiltR" else 11) * u, body_dy=br * .6)
     else:   # idle
         a.update(armF=2.2 * math.sin(2 * math.pi * t / 3.1), armB=-2.2 * math.sin(2 * math.pi * t / 3.1), body_dy=br, head=1.8 * math.sin(2 * math.pi * t / 4.4))
     out = Image.new("RGBA", (720, 1280)); dy = a["body_dy"]; hx = a["hx"]

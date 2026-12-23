@@ -1,0 +1,474 @@
+{
+ "title": "Hay DOS Papá Noel en mi casa. ¿Cuál es mi papá, el 1 o el 2? | Terror navideño #shorts",
+ "hook": [
+  "¿CUÁL ES",
+  "MI PAPÁ?"
+ ],
+ "style": "clean",
+ "pad": 0.12,
+ "lead": 0.0,
+ "tail": 0.12,
+ "hard_cut": true,
+ "directed": true,
+ "keywords": [
+  "PAPÁ",
+  "NOEL",
+  "DOS",
+  "BOTAS",
+  "HUELLAS",
+  "NEGRAS",
+  "ZAPATILLAS",
+  "CALLADO",
+  "PULGA",
+  "BARBA",
+  "SALIÓ",
+  "VERDAD",
+  "TELÉFONO",
+  "QUIÉN",
+  "DIEZ"
+ ],
+ "scare_line": 12,
+ "sfx": {
+  "rain": false,
+  "subbass": 9
+ },
+ "bed_gain": 0.2,
+ "voice_gain": 1.5,
+ "sub_cy": 985,
+ "engine": "vidiq",
+ "voice_dir": "pipeline/voice/121",
+ "voice_tempo": 1.25,
+ "audio": "soft",
+ "max_pause": {
+  "0": 0.2,
+  "1": 0.3,
+  "2": 0.3,
+  "3": 0.3,
+  "4": 0.3,
+  "5": 0.3,
+  "6": 0.3,
+  "7": 0.3,
+  "8": 0.45,
+  "9": 0.25,
+  "10": 0.3,
+  "11": 0.3,
+  "12": 0.5,
+  "13": 0.3
+ },
+ "lines": [
+  "Hay dos Papá Noel en mi casa. Uno es mi papá. ¿El uno, o el dos?",
+  "Nochebuena. Doce en punto. Bajé a espiar los regalos, y ahí estaban.",
+  "Los dos me dijeron lo mismo: vení, soy papá.",
+  "Primera pista: los pies. El uno tiene las zapatillas de papá.",
+  "El dos tiene botas. Y dejan huellas negras.",
+  "Segunda pista: ¿cómo me dice papá? El uno se quedó callado.",
+  "El dos sonrió. Pulga, me dijo. Y así me dice papá.",
+  "Última pista: la barba. La de papá es de algodón.",
+  "Tiré de la barba del dos. No salió. Era de verdad.",
+  "Tiré de la del uno. ¡Salió! Era papá. Lo abracé fuerte.",
+  "Y entonces, sonó el teléfono.",
+  "Pulga, soy papá. Estoy en la ruta. Llego en diez minutos.",
+  "¿Y quién tiene puestas sus zapatillas?",
+  "¿Con cuál te quedás diez minutos? Comentame, uno o dos. Y dale me gusta, porque esta noche,"
+ ],
+ "gaps": {
+  "9": 0.5,
+  "10": 0.6,
+  "11": 0.5,
+  "12": 1.2
+ },
+ "scenes": [
+  "img_121_a0a+img_121_a0b",
+  "img_121_a1a+img_121_a1b+img_121_a1c",
+  "img_121_a2a+img_121_a2b",
+  "img_121_a3a+img_121_a3b",
+  "img_121_a4a+img_121_a4b",
+  "img_121_a5a+img_121_a5b",
+  "img_121_a6a+img_121_a6b+img_121_a6c",
+  "img_121_a7a+img_121_a7b",
+  "img_121_a8a+img_121_a8b",
+  "img_121_a9a+img_121_a9b+img_121_a9c",
+  "img_121_a10a",
+  "img_121_a11a+img_121_a11b",
+  "img_121_a12a+img_121_a12b",
+  "img_121_a13a+img_121_a13b+img_121_a13c"
+ ],
+ "cuts": [
+  [
+   0,
+   11
+  ],
+  [
+   0,
+   4,
+   9
+  ],
+  [
+   0,
+   6
+  ],
+  [
+   0,
+   4
+  ],
+  [
+   0,
+   4
+  ],
+  [
+   0,
+   6
+  ],
+  [
+   0,
+   3,
+   6
+  ],
+  [
+   0,
+   4
+  ],
+  [
+   0,
+   7
+  ],
+  [
+   0,
+   6,
+   8
+  ],
+  [
+   0
+  ],
+  [
+   0,
+   3
+  ],
+  [
+   0,
+   3
+  ],
+  [
+   0,
+   6,
+   14
+  ]
+ ],
+ "cues": [
+  {
+   "line": 0,
+   "word": 0,
+   "type": "sub",
+   "gain": 0.45,
+   "dt": 0
+  },
+  {
+   "line": 0,
+   "word": 0,
+   "type": "clin",
+   "gain": 0.2,
+   "dt": 0
+  },
+  {
+   "line": 0,
+   "word": 7,
+   "type": "tap",
+   "gain": 0.3,
+   "dt": 0
+  },
+  {
+   "line": 0,
+   "word": 11,
+   "type": "whoosh",
+   "gain": 0.3,
+   "dt": 0
+  },
+  {
+   "line": 1,
+   "word": 1,
+   "type": "clin",
+   "gain": 0.25,
+   "dt": 0
+  },
+  {
+   "line": 1,
+   "word": 1,
+   "type": "clin",
+   "gain": 0.2,
+   "dt": 0.35
+  },
+  {
+   "line": 1,
+   "word": 1,
+   "type": "tap",
+   "gain": 0.25,
+   "dt": 0.7
+  },
+  {
+   "line": 1,
+   "word": 4,
+   "type": "whoosh",
+   "gain": 0.3,
+   "dt": -0.05
+  },
+  {
+   "line": 1,
+   "word": 9,
+   "type": "sub",
+   "gain": 0.35,
+   "dt": 0
+  },
+  {
+   "line": 1,
+   "word": 9,
+   "type": "clin",
+   "gain": 0.25,
+   "dt": 0
+  },
+  {
+   "line": 2,
+   "word": 6,
+   "type": "whoosh",
+   "gain": 0.3,
+   "dt": 0
+  },
+  {
+   "line": 3,
+   "word": 0,
+   "type": "tap",
+   "gain": 0.4,
+   "dt": 0
+  },
+  {
+   "line": 3,
+   "word": 4,
+   "type": "whoosh",
+   "gain": 0.3,
+   "dt": -0.05
+  },
+  {
+   "line": 3,
+   "word": 8,
+   "type": "tap",
+   "gain": 0.45,
+   "dt": 0
+  },
+  {
+   "line": 4,
+   "word": 0,
+   "type": "whoosh",
+   "gain": 0.3,
+   "dt": 0
+  },
+  {
+   "line": 4,
+   "word": 4,
+   "type": "tap",
+   "gain": 0.35,
+   "dt": 0.05
+  },
+  {
+   "line": 4,
+   "word": 4,
+   "type": "tap",
+   "gain": 0.35,
+   "dt": 0.24
+  },
+  {
+   "line": 4,
+   "word": 4,
+   "type": "tap",
+   "gain": 0.35,
+   "dt": 0.43
+  },
+  {
+   "line": 4,
+   "word": 4,
+   "type": "tap",
+   "gain": 0.35,
+   "dt": 0.62
+  },
+  {
+   "line": 4,
+   "word": 4,
+   "type": "tap",
+   "gain": 0.35,
+   "dt": 0.81
+  },
+  {
+   "line": 5,
+   "word": 0,
+   "type": "tap",
+   "gain": 0.4,
+   "dt": 0
+  },
+  {
+   "line": 5,
+   "word": 6,
+   "type": "whoosh",
+   "gain": 0.25,
+   "dt": 0
+  },
+  {
+   "line": 6,
+   "word": 0,
+   "type": "sub",
+   "gain": 0.25,
+   "dt": 0
+  },
+  {
+   "line": 6,
+   "word": 3,
+   "type": "clin",
+   "gain": 0.2,
+   "dt": 0
+  },
+  {
+   "line": 6,
+   "word": 6,
+   "type": "tap",
+   "gain": 0.45,
+   "dt": 0.35
+  },
+  {
+   "line": 7,
+   "word": 0,
+   "type": "tap",
+   "gain": 0.4,
+   "dt": 0
+  },
+  {
+   "line": 7,
+   "word": 4,
+   "type": "whoosh",
+   "gain": 0.3,
+   "dt": -0.05
+  },
+  {
+   "line": 8,
+   "word": 0,
+   "type": "whoosh",
+   "gain": 0.3,
+   "dt": 0
+  },
+  {
+   "line": 8,
+   "word": 6,
+   "type": "sub",
+   "gain": 0.4,
+   "dt": 0
+  },
+  {
+   "line": 8,
+   "word": 7,
+   "type": "sub",
+   "gain": 0.7,
+   "dt": 0.2
+  },
+  {
+   "line": 9,
+   "word": 0,
+   "type": "whoosh",
+   "gain": 0.3,
+   "dt": 0
+  },
+  {
+   "line": 9,
+   "word": 5,
+   "type": "whoosh",
+   "gain": 0.45,
+   "dt": 0
+  },
+  {
+   "line": 9,
+   "word": 6,
+   "type": "tap",
+   "gain": 0.4,
+   "dt": 0.2
+  },
+  {
+   "line": 9,
+   "word": 8,
+   "type": "clin",
+   "gain": 0.2,
+   "dt": 0
+  },
+  {
+   "line": 10,
+   "word": 2,
+   "type": "ring",
+   "gain": 0.35,
+   "dt": 0
+  },
+  {
+   "line": 10,
+   "word": 2,
+   "type": "ring",
+   "gain": 0.35,
+   "dt": 1.0
+  },
+  {
+   "line": 11,
+   "word": 0,
+   "type": "whoosh",
+   "gain": 0.3,
+   "dt": 0
+  },
+  {
+   "line": 11,
+   "word": 7,
+   "type": "tap",
+   "gain": 0.3,
+   "dt": 0
+  },
+  {
+   "line": 12,
+   "word": 0,
+   "type": "whoosh",
+   "gain": 0.25,
+   "dt": 0
+  },
+  {
+   "line": 12,
+   "word": 5,
+   "type": "sub",
+   "gain": 0.75,
+   "dt": 0.12
+  },
+  {
+   "line": 13,
+   "word": 0,
+   "type": "tap",
+   "gain": 0.35,
+   "dt": 0
+  },
+  {
+   "line": 13,
+   "word": 6,
+   "type": "whoosh",
+   "gain": 0.3,
+   "dt": 0
+  },
+  {
+   "line": 13,
+   "word": 7,
+   "type": "tap",
+   "gain": 0.4,
+   "dt": 0
+  },
+  {
+   "line": 13,
+   "word": 9,
+   "type": "tap",
+   "gain": 0.4,
+   "dt": 0
+  },
+  {
+   "line": 13,
+   "word": 14,
+   "type": "clin",
+   "gain": 0.2,
+   "dt": 0
+  }
+ ]
+}
