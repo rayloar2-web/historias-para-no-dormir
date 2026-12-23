@@ -5,9 +5,9 @@
   "LEVANTES"
  ],
  "style": "clean",
- "pad": 0.2,
+ "pad": 0.15,
  "gaps": {
-  "7": 1.0
+  "7": 0.9
  },
  "tail": 0.12,
  "lead": 0.05,
@@ -15,16 +15,16 @@
  "directed": true,
  "lines": [
   "Si en Nochebuena hay un plato de más en la mesa, no lo levantes.",
-  "Me lo decía mi mujer: ese plato tiene dueño. Desde que ella murió, ceno solo.",
+  "Me lo decía mi mujer: ese plato tiene dueño. Desde que murió, ceno solo.",
   "Esta noche encontré dos platos servidos. Yo había puesto uno.",
   "Entró mi hija, con su llave. Se sentó enfrente. Ni me saludó.",
-  "Viniste, le dije. Nada. Prendió una vela. Pensé que era por su madre.",
+  "Nada. Prendió una vela. Pensé que era por su madre.",
   "Me ofendí. Si nadie iba a hablarme, sobraba un plato. Lo agarré.",
-  "Apenas lo levanté, mi hija se largó a llorar. Miraba mi silla. Vacía.",
+  "Apenas lo levanté, mi hija lloró. Miraba mi silla. Vacía.",
   "Lo apoyé. Ella me sirvió igual. Feliz Navidad, pa. Otro año más.",
   "Yo no había puesto ninguno. El plato de más era el mío.",
   "Al que le levantan el plato, el año que viene no lo esperan.",
-  "¿Vos lo levantarías? Dale me gusta y comentame sí o no. Y hoy contá los platos."
+  "¿Lo levantarías? Dale me gusta y comentame sí o no."
  ],
  "scenes": [
   "img_117_a0a+img_117_a0b+img_117_a0c",
@@ -119,6 +119,6 @@
  "sub_cy": 915,
  "engine": "vidiq",
  "voice_dir": "pipeline/voice/117",
- "voice_tempo": 1.2,
+ "voice_tempo": 1.25,
  "audio": "soft"
 }
