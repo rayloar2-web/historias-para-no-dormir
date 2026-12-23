@@ -1,5 +1,5 @@
 # Registro de videos
-**Próximo episodio: 119 (serie navideña; 118 NO SALUDES subido 2026-12-22→publica 24/12; slot libre desde 2026-12-25T00:00Z; 117 NO LEVANTES renderizado sin subir (Gemini 6); ideas pendientes NO DESATES, NO PIDAS, NO CANTES, NO DESPEGUES, NO BUSQUES; fórmula viral: regla actuando en pantalla, dilema, giro con chiste; motor de capas en pipeline/scenes_extra2.py + assets/118_lay.json)** (015 subido 2026-12-21; slot siguiente: 2026-12-23T00:00Z; voz local CosyVoice3 gratis (VOICESTUDIO.md), NO vidIQ; probar flujo híbrido Colab LTX en 1-2 escenas clave del 016)
+**Próximo episodio: 121 (120 ¿QUIÉN SOBRA? listo, sale 2026-12-25T00:00Z; serie navideña; 118 NO SALUDES subido 2026-12-22→publica 24/12; slot libre desde 2026-12-25T00:00Z; 117 NO LEVANTES renderizado sin subir (Gemini 6); ideas pendientes NO DESATES, NO PIDAS, NO CANTES, NO DESPEGUES, NO BUSQUES; fórmula viral: regla actuando en pantalla, dilema, giro con chiste; motor de capas en pipeline/scenes_extra2.py + assets/118_lay.json)** (015 subido 2026-12-21; slot siguiente: 2026-12-23T00:00Z; voz local CosyVoice3 gratis (VOICESTUDIO.md), NO vidIQ; probar flujo híbrido Colab LTX en 1-2 escenas clave del 016)
 
 | # | Título | Gancho | YouTube | Estado |
 |---|--------|--------|---------|--------|
@@ -23,3 +23,4 @@
 | 116 | Navideño: pasos en el techo / plato de la abuela (53,8 s, voz CosyVoice3, guion revisado por Opus 5.6) | NO SALGAS | SUBIDO privado, publica 2026-12-23 00:00Z, id UPH2zPyuK-w; Gemini 9 (3.1-flash-lite) / 8 (3.5-flash-lite) |
 
 | 118 | NO SALUDES (Feliz Navidad → bola de árbol; fórmula del viral) | SUBIDO privado, publica 2026-12-24 00:00Z, id jf0kIOg7GSg; Gemini 6-8 (usuario aprobó subir) |
+| 120 | Alguien en la mesa NO es humano (¿QUIÉN SOBRA?; juego de 5 sospechosos, el impostor es el narrador) | Uno de estos cinco no es humano | LISTO, sin subir: 52,3 s, Gemini 9 (3.5-flash-lite) / 8 (3.1-flash-lite). Subir desde 2026-12-24 08:00Z, publica 2026-12-25T00:00Z |

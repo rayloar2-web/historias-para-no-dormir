@@ -1,0 +1,14 @@
+{
+ "score": 9,
+ "ok": true,
+ "issues": [
+  {
+   "t": "00:20",
+   "type": "sync",
+   "severity": "baja",
+   "detail": "Pequeño desfase entre la narración del plato lleno y la aparición visual del personaje.",
+   "fix": "Ajustar el frame de entrada para que coincida exactamente con la palabra 'plato'."
+  }
+ ],
+ "summary": "El video cuenta con excelente ritmo, ganchos visuales claros y subtítulos dinámicos bien ubicados en la zona segura. Solo requiere un ajuste menor de sincronización en la sección media."
+}
