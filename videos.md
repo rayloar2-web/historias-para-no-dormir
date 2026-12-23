@@ -23,4 +23,4 @@
 | 116 | Navideño: pasos en el techo / plato de la abuela (53,8 s, voz CosyVoice3, guion revisado por Opus 5.6) | NO SALGAS | SUBIDO privado, publica 2026-12-23 00:00Z, id UPH2zPyuK-w; Gemini 9 (3.1-flash-lite) / 8 (3.5-flash-lite) |
 
 | 118 | NO SALUDES (Feliz Navidad → bola de árbol; fórmula del viral) | SUBIDO privado, publica 2026-12-24 00:00Z, id jf0kIOg7GSg; Gemini 6-8 (usuario aprobó subir) |
-| 120 | Alguien en la mesa NO es humano (¿QUIÉN SOBRA?; juego de 5 sospechosos, el impostor es el narrador) | Uno de estos cinco no es humano | LISTO, sin subir: 52,3 s, Gemini 9 (3.5-flash-lite) / 8 (3.1-flash-lite). Subir desde 2026-12-24 08:00Z, publica 2026-12-25T00:00Z |
+| 120 | Alguien en la mesa NO es humano (¿QUIÉN SOBRA?; juego de 5 sospechosos, el impostor es el narrador) | Uno de estos cinco no es humano | LISTO v2 (algo asoma bajo el mantel en los segundos 7, 19 y 31; pregunta final por el segundo), sin subir: 54,6 s, Gemini 9 (3.5-flash-lite) / 8 (3.1-flash-lite). Subir desde 2026-12-24 08:00Z, publica 2026-12-25T00:00Z |

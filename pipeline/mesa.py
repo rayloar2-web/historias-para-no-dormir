@@ -155,7 +155,7 @@ if __name__ == "__main__":
     aro = dict(src="L_ARO", p0=[.5, .53], s0=.36, s1=.27, tw=0, sway=[2, .6])
     linea((0, toma(mesa="C", nums=True, extra=[aro], z=(1, 1.1))), (5, toma(mesa="C", K=3.0, c=(.5, .475), gente={2: dict(ev0=0, ev1=1, ev_w=7)}, z=(1, 1.2))))
     bajo = dict(p0=[.5, .56], p1=[.5, .50], t=[0, 1.4], luz=0)
-    boca = dict(p0=[.41, .745], s0=.345, luz=0)   # punta superior en y~0.58
+    boca = dict(p0=[.39, .56], s0=.46, luz=0)   # centrado; el subtitulo sube con sub_cy_t
     bajomesa = dict(esc="comedor", z=[1.0, 1.08], f=[[.5, .5], [.5, .5]], hand=.12, layers=[
         dict(src="L_MANTEL_CERCA", s0=1.17, ord=0, **bajo),
         dict(src="L_MANTEL_HUECO", ord=1, asoma=[.05, 30, 1.1], **boca),
@@ -164,10 +164,10 @@ if __name__ == "__main__":
         dict(src="L_MANTEL_DEDOS", ord=2, asoma=[1.0, 30, .8], **boca)])
     linea((0, toma(mesa="C", K=2.6, c=(.5, .475), gente={2: mira(0, 9)}, z=(1, 1.12))), (4, bajomesa))
     abajo = {i: mira(0, 9) for i in range(5)}
-    orden = [dict(src=f"L_ORD{i+1}", p0=[x, .72], s0=.085, s1=.062, tw=i) for i, x in enumerate((.25, .5, .75))]
+    orden = [dict(src=f"L_ORD{i+1}", p0=[x, .80], s0=.085, s1=.062, tw=i) for i, x in enumerate((.25, .5, .75))]
     linea((0, toma(mesa="C", gente=abajo, extra=orden, z=(1.06, 1.0))), (3, toma(mesa="C", K=1.5, c=(.5, .45), gente=abajo, extra=[dict(src="L_ENQUE", p0=[.5, .2], s0=.1, s1=.088, tw=3)], z=(1, 1.08))), (13, dict(hook, z=[1.16, 1.09])))
     json.dump(D, open(os.path.join(R, "assets", "120_lay.json"), "w"), ensure_ascii=False)
-    S["gaps"] = {"4": .3, "9": 1.15, "11": .9, "12": .5}; S["sub_cy"] = 985
+    S["gaps"] = {"4": .3, "9": 1.15, "11": .9, "12": .5}; S["sub_cy"] = 985; S["sub_cy_t"] = [[46.41, 49.2, 300]]
     S["scenes"] = sc; S["cuts"] = cu
     S["cues"] = [dict(line=l, word=w, type=ty, gain=g, dt=dt) for l, w, ty, g, dt in ((0, 0, "sub", .45, 0), (0, 7, "whoosh", .3, 0), (1, 7, "sub", .35, 0), (3, 6, "tap", .4, 0), (4, 5, "tap", .3, 0), (4, 6, "tap", .3, .3), (4, 7, "tap", .3, 0), (4, 8, "clin", .35, 0), (5, 0, "tap", .4, 0), (6, 4, "sub", .3, 0), (7, 0, "tap", .4, 0), (7, 5, "tap", .5, 0), (7, 9, "whoosh", .3, 0), (8, 1, "clin", .2, 0), (8, 3, "clin", .2, 0), (8, 5, "clin", .2, 0), (8, 7, "clin", .2, 0), (9, 3, "sub", .7, 0), (9, 2, "whoosh", .35, 0), (9, 3, "sub", .6, .55), (11, 0, "whoosh", .4, 0), (11, 7, "sub", .6, 0), (12, 9, "sub", .55, 0), (13, 0, "tap", .35, 0), (13, 1, "tap", .35, 0), (13, 2, "tap", .35, 0), (13, 3, "whoosh", .25, 0))]
     json.dump(S, open(os.path.join(R, "stories", "120_quien_sobra.json"), "w"), ensure_ascii=False, indent=1)

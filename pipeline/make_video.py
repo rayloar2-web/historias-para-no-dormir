@@ -269,7 +269,7 @@ def draw_sub(img, T):
             x += d.textlength(w, font=font) + spw; idx += 1
     ln = layer.size
     layer = layer.resize((int(ln[0] * sc), int(ln[1] * sc)), Image.BICUBIC)
-    cy = SUB_CY
+    cy = next((c for a, b, c in STORY.get("sub_cy_t", []) if a <= T < b), SUB_CY)   # sub_cy_t: [[desde, hasta, cy]] mueve el subtitulo en ese tramo
     img.paste(layer, (int((W - layer.size[0]) / 2), int(cy - layer.size[1] / 2 + slide)), layer)
     return img
 

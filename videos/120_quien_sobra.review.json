@@ -3,12 +3,12 @@
  "ok": true,
  "issues": [
   {
-   "t": "00:20",
-   "type": "sync",
+   "t": "00:46",
+   "type": "ritmo",
    "severity": "baja",
-   "detail": "Pequeño desfase entre la narración del plato lleno y la aparición visual del personaje.",
-   "fix": "Ajustar el frame de entrada para que coincida exactamente con la palabra 'plato'."
+   "detail": "La transición en la revelación final es ligeramente rápida pero efectiva para el formato.",
+   "fix": "Mantener tal cual para preservar el ritmo de tensión de YouTube Shorts."
   }
  ],
- "summary": "El video cuenta con excelente ritmo, ganchos visuales claros y subtítulos dinámicos bien ubicados en la zona segura. Solo requiere un ajuste menor de sincronización en la sección media."
+ "summary": "Excelente video de terror interactivo para YouTube Shorts con una narrativa sólida, excelente sincronización de subtítulos, ritmo dinámico y un gancho claro al inicio."
 }
