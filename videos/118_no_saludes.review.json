@@ -1,21 +1,28 @@
 {
- "score": 6,
+ "score": 8,
  "ok": false,
  "issues": [
   {
-   "t": "00:00",
-   "type": "sync",
-   "severity": "alta",
-   "detail": "Desincronización leve entre el audio 'NO DIGAS' y la visualización de los textos en la intro.",
-   "fix": "Alinear fotogramas clave de aparición del texto con el inicio exacto de la locución."
+   "t": "00:02",
+   "type": "escena_estatica",
+   "severity": "media",
+   "detail": "La escena del personaje caminando es totalmente estática, lo que reduce el dinamismo visual.",
+   "fix": "Añadir un ligero movimiento de cámara (zoom in lento o paneo) o animar el fondo."
   },
   {
-   "t": "00:23",
-   "type": "ritmo",
+   "t": "00:12",
+   "type": "escena_estatica",
    "severity": "media",
-   "detail": "Pausa prolongada donde la mano queda vacía, perdiendo el dinamismo del formato Shorts.",
-   "fix": "Acelerar la transición en 0.2 segundos para mantener alta la retención."
+   "detail": "La escena de la abuela saludando carece de movimiento, sintiéndose como una imagen fija.",
+   "fix": "Implementar una animación de ciclo de movimiento para el personaje o efectos de partículas."
+  },
+  {
+   "t": "00:40",
+   "type": "escena_estatica",
+   "severity": "media",
+   "detail": "El plano del auto es estático durante varios segundos.",
+   "fix": "Añadir un efecto de movimiento de cámara o luces parpadeantes para mantener el interés."
   }
  ],
- "summary": "El video cuenta con una excelente estética de terror y buen ritmo general. Sin embargo, requiere ajustes menores de sincronización en los subtítulos y fluidez en algunas transiciones para alcanzar la máxima retención."
+ "summary": "El video tiene una narrativa sólida y buena sincronización de subtítulos. Para alcanzar la excelencia, se requiere eliminar los planos estáticos mediante animaciones de cámara o efectos visuales."
 }
