@@ -1,0 +1,432 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="100%" height="100%">
+  <defs>
+    <!-- Filtros de atmósfera y desenfoque -->
+    <filter id="horror-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur1" />
+      <feGaussianBlur in="SourceGraphic" stdDeviation="18" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="soft-blur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" />
+    </filter>
+
+    <filter id="shadow-blur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="9" />
+    </filter>
+
+    <filter id="fog-blur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="15" />
+    </filter>
+
+    <!-- Iluminación de Vela: Foco único cálido -->
+    <radialGradient id="candle-light" cx="360" cy="620" r="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffeacc" stop-opacity="1" />
+      <stop offset="10%" stop-color="#ffb85c" stop-opacity="0.85" />
+      <stop offset="28%" stop-color="#e66a1f" stop-opacity="0.45" />
+      <stop offset="55%" stop-color="#4d2c20" stop-opacity="0.15" />
+      <stop offset="100%" stop-color="#0a1017" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Resplandor central de la llama -->
+    <radialGradient id="flame-core" cx="360" cy="615" r="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="25%" stop-color="#fff2a3" />
+      <stop offset="60%" stop-color="#ff8c1a" />
+      <stop offset="100%" stop-color="#bd2c00" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Ambiente frío general (Paleta azulada desaturada) -->
+    <linearGradient id="bg-wall" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0c1118" />
+      <stop offset="45%" stop-color="#161f2b" />
+      <stop offset="70%" stop-color="#111720" />
+      <stop offset="100%" stop-color="#070a0e" />
+    </linearGradient>
+
+    <!-- Gradiente de suelo clásico porteño -->
+    <linearGradient id="floor-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#131a24" />
+      <stop offset="40%" stop-color="#0e131a" />
+      <stop offset="100%" stop-color="#040608" />
+    </linearGradient>
+
+    <!-- Viñeta tenebrosa exterior -->
+    <radialGradient id="vignette" cx="50%" cy="45%" r="65%">
+      <stop offset="40%" stop-color="#000000" stop-opacity="0" />
+      <stop offset="80%" stop-color="#04070a" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#010204" stop-opacity="0.96" />
+    </radialGradient>
+
+    <!-- Rojo festivo apagado para el tapado de la hija -->
+    <linearGradient id="coat-red" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#781721" />
+      <stop offset="50%" stop-color="#541017" />
+      <stop offset="100%" stop-color="#2c080c" />
+    </linearGradient>
+
+    <!-- Adornos del árbol -->
+    <radialGradient id="ornament-red" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#cc2938" />
+      <stop offset="40%" stop-color="#80141e" />
+      <stop offset="100%" stop-color="#260407" />
+    </radialGradient>
+  </defs>
+
+  <!-- ================= CAPA 1: FONDO Y PARED ================= -->
+  <!-- Muro del fondo -->
+  <rect x="0" y="0" width="720" height="850" fill="url(#bg-wall)" />
+
+  <!-- Moldura de pared de estilo antiguo porteño -->
+  <line x1="0" y1="280" x2="720" y2="280" stroke="#0e151e" stroke-width="6" />
+  <line x1="0" y1="286" x2="720" y2="286" stroke="#1d2734" stroke-width="2" />
+  <line x1="0" y1="520" x2="720" y2="520" stroke="#0b1017" stroke-width="10" />
+  <line x1="0" y1="525" x2="720" y2="525" stroke="#1c2533" stroke-width="2" />
+
+  <!-- Empapelado desgastado de rayas verticales tenues en la pared -->
+  <path d="M40 0 v520 M90 0 v520 M140 0 v520 M190 0 v520 M240 0 v520 M290 0 v520 M340 0 v520 M390 0 v520 M440 0 v520 M490 0 v520 M540 0 v520 M590 0 v520 M640 0 v520 M690 0 v520" 
+        stroke="#1a2330" stroke-opacity="0.25" stroke-width="12" />
+
+  <!-- Ventana alta a la calle ciega de noche (siniestra, fría) a la izquierda -->
+  <rect x="60" y="80" width="120" height="260" rx="4" fill="#080b0f" stroke="#18202a" stroke-width="6" />
+  <line x1="120" y1="80" x2="120" y2="340" stroke="#18202a" stroke-width="4" />
+  <line x1="60" y1="180" x2="180" y2="180" stroke="#18202a" stroke-width="4" />
+  <!-- Luz lunar muy desaturada en el marco de la ventana -->
+  <path d="M64 84 h52 v92 h-52 Z" fill="#253545" fill-opacity="0.08" />
+
+  <!-- Árbol de Navidad triste y descolorido en segundo plano derecho -->
+  <g id="christmas-tree" opacity="0.85">
+    <!-- Silueta tenebrosa y ramas espinosas -->
+    <path d="M510 240 L535 300 L505 305 L550 380 L515 385 L570 480 L490 485 L590 600 L440 600 L470 485 L415 480 L465 385 L430 380 L475 305 L450 300 Z" fill="#0d161a" />
+    <path d="M515 250 L532 295 L510 300 L545 375 L520 380 L560 470 L500 475 L575 585 L455 585 L480 475 L430 470 L475 375 L445 370 L485 300 Z" fill="#142124" />
+    <path d="M500 270 L520 340 M470 360 L540 430 M460 440 L560 530 M450 540 L570 600" stroke="#0a1012" stroke-width="4" />
+    
+    <!-- Esferas rojas aisladas, desgastadas -->
+    <circle cx="515" cy="320" r="10" fill="url(#ornament-red)" />
+    <circle cx="460" cy="400" r="12" fill="url(#ornament-red)" />
+    <circle cx="545" cy="430" r="11" fill="url(#ornament-red)" />
+    <circle cx="480" cy="510" r="13" fill="url(#ornament-red)" />
+    <circle cx="535" cy="545" r="12" fill="url(#ornament-red)" />
+    <!-- Brillo especular frío en los adornos -->
+    <circle cx="513" cy="317" r="2.5" fill="#ffffff" opacity="0.4" />
+    <circle cx="457" cy="397" r="3" fill="#ffffff" opacity="0.4" />
+    <circle cx="542" cy="427" r="2.5" fill="#ffffff" opacity="0.4" />
+    <circle cx="477" cy="507" r="3" fill="#ffffff" opacity="0.4" />
+  </g>
+
+  <!-- LA SOMBRA PROYECTADA EN LA PARED:
+       HORROR ELEMENT: La sombra de la HIJA aparece amplificada y siniestra proyectada sobre la pared derecha.
+       El VIUDO a la izquierda NO TIENE NINGUNA SOMBRA proyectada contra su pared. -->
+  <g id="daughter-shadow" filter="url(#shadow-blur)" opacity="0.88">
+    <!-- Cabeza y moño de la sombra -->
+    <ellipse cx="615" cy="390" rx="38" ry="46" fill="#040608" transform="rotate(8 615 390)" />
+    <circle cx="655" cy="410" r="18" fill="#040608" /> <!-- Rodete proyectado -->
+    <!-- Nariz y mentón afilado proyectado -->
+    <path d="M580 395 Q565 405 575 418 Q580 435 600 445 L625 540 L695 570 L720 520 L660 430 Z" fill="#040608" />
+    <!-- Cuerpo masivo de la sombra distorsionada hacia arriba a la derecha -->
+    <path d="M570 440 C540 500 530 560 520 680 L720 680 L720 460 C680 450 630 430 570 440 Z" fill="#040608" />
+  </g>
+
+  <!-- Pared detrás del viudo iluminada limpiamente por la vela (EVIDENCIA DE NO SOMBRA) -->
+  <path d="M100 360 Q180 380 260 430 L260 620 L100 620 Z" fill="#ffb85c" fill-opacity="0.04" />
+
+
+  <!-- ================= CAPA 2: MOBILIARIO Y PERSONAJES ================= -->
+
+  <!-- Suelo de baldosas antiguas (Plano medio/inferior) -->
+  <path d="M0 720 L720 720 L720 1280 L0 1280 Z" fill="url(#floor-grad)" />
+
+  <!-- Trama en perspectiva geométrica de baldosas calcáreas tradicionales -->
+  <g stroke="#1a2533" stroke-width="1.5" stroke-opacity="0.25">
+    <!-- Líneas de fuga que se pierden hacia el fondo -->
+    <line x1="-100" y1="1280" x2="310" y2="720" />
+    <line x1="80" y1="1280" x2="335" y2="720" />
+    <line x1="260" y1="1280" x2="360" y2="720" />
+    <line x1="460" y1="1280" x2="385" y2="720" />
+    <line x1="640" y1="1280" x2="410" y2="720" />
+    <line x1="820" y1="1280" x2="435" y2="720" />
+
+    <!-- Líneas transversales -->
+    <line x1="0" y1="760" x2="720" y2="760" />
+    <line x1="0" y1="820" x2="720" y2="820" />
+    <line x1="0" y1="910" x2="720" y2="910" />
+    <line x1="0" y1="1040" x2="720" y2="1040" />
+    <line x1="0" y1="1220" x2="720" y2="1220" />
+  </g>
+
+  <!-- Silla del Viudo (respaldo clásico de madera curvada a la izquierda) -->
+  <g id="widower-chair" stroke="#090d12" stroke-width="6" fill="none">
+    <path d="M140 460 L140 780" />
+    <path d="M105 520 C105 450 160 440 160 440" />
+    <path d="M125 480 L125 780" stroke-width="3" />
+    <path d="M95 720 L160 720" stroke-width="8" stroke-linecap="round" />
+  </g>
+
+  <!-- Silla de la Hija (derecha) -->
+  <g id="daughter-chair" stroke="#090d12" stroke-width="6" fill="none">
+    <path d="M580 470 L580 780" />
+    <path d="M610 530 C610 460 560 450 560 450" />
+    <path d="M595 490 L595 780" stroke-width="3" />
+    <path d="M550 720 L620 720" stroke-width="8" stroke-linecap="round" />
+  </g>
+
+
+  <!-- PERSONAJE IZQUIERDA: EL VIUDO (70 años, pálido, translúcido/fantasmal sutil) -->
+  <g id="widower">
+    <!-- Cuerpo y Suéter Gris de Cuello Redondo -->
+    <!-- Espalda y hombro izquierdo en sombra -->
+    <path d="M130 720 C130 580 165 520 205 505 C215 500 230 495 245 500 C265 505 275 525 285 550 C295 580 300 640 300 720 Z" 
+          fill="#2b323d" />
+    <!-- Pliegues del suéter gris de lana fría -->
+    <path d="M175 530 Q200 580 210 660" stroke="#1c2129" stroke-width="4" fill="none" />
+    <path d="M225 515 Q245 560 250 630" stroke="#1a2028" stroke-width="3" fill="none" />
+    <path d="M150 620 Q200 640 280 620" stroke="#1f2630" stroke-width="3.5" fill="none" />
+    <!-- Cuello redondo acanalado -->
+    <path d="M225 495 C235 490 250 490 260 500 C255 507 240 512 225 495 Z" fill="#181e26" stroke="#3b4452" stroke-width="2" />
+
+    <!-- Cuello huesudo, anciano -->
+    <path d="M232 465 L232 496 C240 498 250 498 255 495 L255 465 Z" fill="#9faab8" />
+    <path d="M242 470 L242 495" stroke="#7e8b99" stroke-width="2" />
+
+    <!-- Cabeza y Rostro de perfil 3/4 mirando a su hija -->
+    <!-- Base cráneo y piel fría cadavérica -->
+    <path d="M205 440 C200 395 230 355 265 365 C295 375 305 410 300 445 C295 470 270 480 245 475 C220 470 205 460 205 440 Z" 
+          fill="#a6b2c2" />
+
+    <!-- Rasgos faciales realistas: cuencas hundidas, nariz aguileña, 70 años -->
+    <!-- Frente y ceño anciano -->
+    <path d="M260 375 C275 378 285 390 288 405 L280 412 L294 425 C296 430 290 435 284 436 L278 448 C270 458 255 462 245 460" 
+          stroke="#5a6575" stroke-width="2" fill="none" />
+    
+    <!-- Ojo melancólico, vidrioso, sombrío -->
+    <ellipse cx="277" cy="406" rx="5" ry="3.5" fill="#323c4a" />
+    <circle cx="278.5" cy="405.5" r="1.5" fill="#eaf0f8" />
+    <!-- Arrugas de expresión (patas de gallo, surco nasogeniano) -->
+    <path d="M285 404 Q292 403 294 407 M284 410 Q290 412 292 416" stroke="#687587" stroke-width="1.2" fill="none" />
+    <path d="M276 420 Q272 435 265 445" stroke="#687587" stroke-width="1.5" fill="none" />
+    <path d="M250 380 Q265 378 280 385 M252 386 Q266 384 278 390" stroke="#687587" stroke-width="1" fill="none" />
+
+    <!-- Bigote blanco poblado y caído clásico argentino -->
+    <path d="M274 433 C277 428 292 429 296 438 C290 444 280 446 270 442 C271 438 273 434 274 433 Z" 
+          fill="#e2e8f0" stroke="#b0bcc9" stroke-width="1" />
+    <path d="M282 433 Q286 445 288 450 M288 434 Q293 444 296 448" stroke="#cbd5e1" stroke-width="1.2" />
+
+    <!-- Labio inferior y barbilla firme pero avejentada -->
+    <path d="M275 446 C279 446 282 450 278 454 C272 456 268 454 266 450 Z" fill="#8c97a6" />
+    <path d="M276 455 C274 466 256 468 250 464" stroke="#637082" stroke-width="2" fill="none" />
+
+    <!-- Oreja detallada -->
+    <path d="M228 420 C222 418 218 428 220 438 C222 446 228 448 232 440 Z" fill="#97a4b5" stroke="#5a6678" stroke-width="1.5" />
+    <path d="M224 426 Q228 432 225 438" stroke="#5a6678" stroke-width="1.2" fill="none" />
+
+    <!-- Cabello blanco corto, ralo en la sien -->
+    <path d="M205 432 C202 390 225 360 262 360 C274 360 282 364 285 368 C278 370 265 370 252 376 C240 382 230 395 228 412 C222 415 214 420 205 432 Z" 
+          fill="#e6ecf2" />
+    <path d="M208 420 C215 390 235 372 260 366" stroke="#ffffff" stroke-width="1.5" fill="none" />
+    <path d="M218 435 C215 448 220 458 225 460" stroke="#d5dee8" stroke-width="2" fill="none" />
+
+    <!-- Brazo y mano huesuda sobre la mesa, dedos anatómicamente definidos -->
+    <!-- Antebrazo apoyado -->
+    <path d="M240 600 Q265 620 300 645 L320 670 L280 670 Z" fill="#2b323d" />
+    <!-- Manga arremangada sutil -->
+    <ellipse cx="305" cy="658" rx="14" ry="8" fill="#20262f" />
+    <!-- Mano izquierda pálida de anciano con venas y nudillos marcados -->
+    <path d="M308 655 C316 652 328 653 336 658 C342 662 344 668 338 672 C326 675 310 673 304 668 Z" fill="#9faab8" />
+    <!-- Dedos apoyados cerca del plato -->
+    <path d="M334 662 C342 662 355 664 362 668 C360 671 352 673 344 672 L335 670" stroke="#7b8899" stroke-width="2" fill="#9faab8" />
+    <path d="M332 667 C340 668 352 671 358 675 C354 677 345 678 338 676 L330 673" stroke="#7b8899" stroke-width="1.8" fill="#9faab8" />
+    <path d="M325 671 C332 673 342 677 346 680 C342 682 334 682 328 679 Z" stroke="#7b8899" stroke-width="1.5" fill="#9faab8" />
+
+    <!-- Iluminación cálida suave de la vela en el borde frontal derecho del viudo -->
+    <path d="M285 410 C294 425 292 436 280 445 M262 505 Q280 540 292 610 L285 615 Q270 540 252 508 Z" 
+          fill="#ffaa3b" fill-opacity="0.32" />
+    <path d="M312 654 C328 655 348 662 355 670" stroke="#ffc06e" stroke-width="1.5" stroke-opacity="0.5" fill="none" />
+  </g>
+
+
+  <!-- PERSONAJE DERECHA: LA HIJA (40 años, pelo castaño atado, tapado rojo oscuro) -->
+  <g id="daughter">
+    <!-- Tapado Rojo Oscuro (Abrigo de invierno solemne, paño pesado) -->
+    <!-- Espalda y hombro cayendo hacia el respaldo -->
+    <path d="M570 720 C570 590 535 530 495 510 C480 502 460 505 445 515 C425 530 415 565 408 610 C400 660 395 720 395 720 Z" 
+          fill="url(#coat-red)" />
+    <!-- Cuello alto y solapas gruesas de paño rojo oscuro -->
+    <path d="M465 510 L440 555 L475 580 L492 525 Z" fill="#420a0f" stroke="#260407" stroke-width="2" />
+    <path d="M440 555 L420 635 L455 645 L475 580 Z" fill="#520d14" stroke="#260407" stroke-width="2" />
+    <path d="M495 510 L520 560 L485 585 L472 522 Z" fill="#38080c" />
+    <!-- Pliegues profundos en el abrigo -->
+    <path d="M530 565 Q515 630 510 720" stroke="#2d0508" stroke-width="4.5" fill="none" />
+    <path d="M475 620 Q465 670 455 720" stroke="#38080c" stroke-width="3" fill="none" />
+
+    <!-- Cuello femenino y garganta tensa por el duelo -->
+    <path d="M475 470 L475 518 C465 520 455 520 448 515 L448 472 Z" fill="#c4a595" />
+    <path d="M460 480 Q458 505 452 516" stroke="#9e7c6c" stroke-width="2" fill="none" />
+
+    <!-- Cabeza y Rostro de perfil 3/4 mirando intensamente a su padre -->
+    <path d="M500 440 C505 390 475 365 440 375 C410 385 398 415 405 445 C412 470 435 480 460 478 C485 475 498 460 500 440 Z" 
+          fill="#cfb2a3" />
+
+    <!-- Facciones realistas de mujer de 40: tristeza contenida, ojeras, pómulo -->
+    <path d="M445 382 C430 385 418 396 414 410 L422 416 L410 426 C406 432 410 438 418 439 L422 447 C430 458 442 462 455 460" 
+          stroke="#785a4d" stroke-width="2" fill="none" />
+    <!-- Ojo femenino triste, pestañas, brillo acuoso por lágrimas contenidas -->
+    <path d="M422 408 Q428 404 435 407" stroke="#362219" stroke-width="2" fill="none" />
+    <ellipse cx="427" cy="410" rx="4.5" ry="3.5" fill="#2e1d15" />
+    <circle cx="425.5" cy="409" r="1.5" fill="#ffffff" />
+    <path d="M420 416 Q427 419 434 415" stroke="#947163" stroke-width="1.2" fill="none" /> <!-- Ojera profunda -->
+
+    <!-- Nariz delicada pero marcada, labios cerrados con amargura -->
+    <path d="M410 426 Q418 430 422 431" stroke="#8a6353" stroke-width="1.5" fill="none" />
+    <path d="M417 437 C423 436 428 438 424 443 C418 444 414 442 417 437 Z" fill="#8f4a4f" /> <!-- Labio tenue acento rojo apagado -->
+    <path d="M422 448 C426 454 436 456 442 454" stroke="#8a6353" stroke-width="1.5" fill="none" />
+
+    <!-- Cabello Castaño Oscuro atado en rodete bajo (Peinado sobrio) -->
+    <!-- Masa delantera y ondas hacia atrás -->
+    <path d="M440 375 C470 370 495 385 498 418 C488 412 475 408 455 406 C440 404 425 412 418 418 C418 400 428 382 440 375 Z" 
+          fill="#332219" />
+    <path d="M498 418 C505 440 495 462 478 472 C485 460 488 440 485 425 C485 415 492 410 498 418 Z" 
+          fill="#261912" />
+    <!-- Rodete / Moño recogido atrás -->
+    <ellipse cx="510" cy="442" rx="16" ry="20" fill="#21150f" stroke="#150d0a" stroke-width="2" />
+    <path d="M502 430 Q518 442 506 455 M508 425 Q524 440 514 458" stroke="#4a3427" stroke-width="1.5" fill="none" />
+    <!-- Mechones sueltos de pelo fino -->
+    <path d="M448 375 Q470 365 488 380" stroke="#4a3427" stroke-width="1.8" fill="none" />
+    <path d="M465 470 Q472 485 470 495" stroke="#332219" stroke-width="1.5" fill="none" />
+
+    <!-- Brazo derecho sobre la mesa, sosteniendo una servilleta o crispada -->
+    <path d="M430 610 Q410 635 385 660 L368 670 L410 670 Z" fill="#4a0d13" />
+    <ellipse cx="382" cy="662" rx="12" ry="7" fill="#30070b" />
+    <!-- Mano femenina con dedos largos, nudillos contraídos por la angustia -->
+    <path d="M380 658 C372 655 362 657 356 662 C352 666 354 672 360 673 C370 675 380 673 384 668 Z" fill="#cfb2a3" />
+    <path d="M358 663 C350 664 340 667 338 671 C340 673 348 673 354 671 Z" stroke="#a38273" stroke-width="1.5" fill="#cfb2a3" />
+    <path d="M360 668 C352 670 342 673 341 676 C344 678 351 677 356 674 Z" stroke="#a38273" stroke-width="1.5" fill="#cfb2a3" />
+
+    <!-- Fuerte iluminación dorada de la vela en el perfil de la hija -->
+    <path d="M415 410 L409 426 L418 438 L422 448 C432 460 445 464 458 462 L455 466 C440 468 426 462 418 450 L414 440 L404 427 L410 412 Z" 
+          fill="#ffba52" fill-opacity="0.6" />
+    <!-- Resplandor en solapa del tapado rojo -->
+    <path d="M440 555 L420 635 L428 638 L446 560 Z" fill="#ff9933" fill-opacity="0.4" />
+  </g>
+
+
+  <!-- MESA DE COMEDOR EN PLANO MEDIO (Vista de perfil) -->
+  <g id="dining-table">
+    <!-- Tablero macizo de madera oscura de comedor argentino -->
+    <!-- Sombra bajo el borde del mantel/madera -->
+    <rect x="180" y="662" width="370" height="18" rx="2" fill="#0b0f14" />
+    <!-- Superficie superior pulida que refleja la luz y platos -->
+    <polygon points="170,670 560,670 540,660 190,660" fill="#1b2430" stroke="#0e141c" stroke-width="2" />
+    
+    <!-- Faldón frontal de la mesa -->
+    <rect x="185" y="674" width="355" height="14" fill="#121822" />
+    
+    <!-- Pata torneada clásica de mesa antigua a la izquierda y derecha -->
+    <path d="M210 688 L210 880 L226 880 L226 688 Z" fill="#0d131a" />
+    <circle cx="218" cy="730" r="12" fill="#080c10" />
+    <path d="M515 688 L515 880 L531 880 L531 688 Z" fill="#0d131a" />
+    <circle cx="523" cy="730" r="12" fill="#080c10" />
+
+    <!-- VAJILLA: Dos platos de loza blanca con ribete rojo festivo -->
+    
+    <!-- Plato del Viudo (Izquierda) -->
+    <g id="plate-widower">
+      <!-- Sombra del plato -->
+      <ellipse cx="270" cy="668" rx="44" ry="10" fill="#070a0e" />
+      <!-- Base de loza blanca -->
+      <ellipse cx="270" cy="666" rx="42" ry="8.5" fill="#dce3eb" stroke="#a6b3c2" stroke-width="1" />
+      <!-- Centro hondo vacío, solitario -->
+      <ellipse cx="270" cy="666.5" rx="28" ry="5.5" fill="#bcc7d4" />
+      <!-- Fino borde rojo navideño en el perímetro de la loza -->
+      <ellipse cx="270" cy="666" rx="40" ry="7.8" fill="none" stroke="#9e1b27" stroke-width="1.8" />
+      <!-- Reflejo tenue del fuego -->
+      <path d="M285 664 C298 665 305 668 300 670" stroke="#ffaa3b" stroke-width="1.5" stroke-opacity="0.6" fill="none" />
+    </g>
+
+    <!-- Plato de la Hija (Derecha) -->
+    <g id="plate-daughter">
+      <!-- Sombra del plato -->
+      <ellipse cx="450" cy="668" rx="44" ry="10" fill="#070a0e" />
+      <!-- Base de loza blanca -->
+      <ellipse cx="450" cy="666" rx="42" ry="8.5" fill="#dce3eb" stroke="#a6b3c2" stroke-width="1" />
+      <!-- Centro hondo vacío -->
+      <ellipse cx="450" cy="666.5" rx="28" ry="5.5" fill="#bcc7d4" />
+      <!-- Fino borde rojo navideño -->
+      <ellipse cx="450" cy="666" rx="40" ry="7.8" fill="none" stroke="#9e1b27" stroke-width="1.8" />
+      <!-- Reflejo brillante del fuego -->
+      <path d="M425 664 C415 665 410 668 415 670" stroke="#ffba52" stroke-width="2" stroke-opacity="0.8" fill="none" />
+    </g>
+
+
+    <!-- ELEMENTO CENTRAL FOCAL: LA VELA ENCENDIDA -->
+    <g id="candle-center">
+      <!-- Palmatoria o candelabro de bronce bajo antiguo -->
+      <ellipse cx="360" cy="665" rx="22" ry="6" fill="#1f1a10" stroke="#42341c" stroke-width="1.5" />
+      <path d="M352 664 L355 648 L365 648 L368 664 Z" fill="#574321" />
+      <ellipse cx="360" cy="648" rx="7" ry="2.5" fill="#7a6032" />
+      <!-- Pequeña cinta / lazo rojo decrépito atado a la base -->
+      <path d="M354 656 Q345 660 342 668 M353 658 Q346 666 348 672" stroke="#a11f2c" stroke-width="2.5" fill="none" />
+      <circle cx="354" cy="657" r="2.5" fill="#78131d" />
+
+      <!-- Cilindro de cera blanca marfil con gotas derretidas escurriendo -->
+      <path d="M354 648 L354 595 C354 593 366 593 366 595 L366 648 Z" fill="#f0ebe1" />
+      <!-- Gotas de esperma cayendo -->
+      <path d="M353 605 C352 615 354 620 355 628" stroke="#ffffff" stroke-width="2" stroke-linecap="round" fill="none" />
+      <path d="M366 612 C367 622 365 630 366 638" stroke="#d9d0be" stroke-width="1.8" stroke-linecap="round" fill="none" />
+      <ellipse cx="360" cy="595" rx="6" ry="2" fill="#ded4c1" />
+
+      <!-- Pabilo quemado negro -->
+      <path d="M360 595 Q359 586 361 582" stroke="#261b14" stroke-width="2" fill="none" />
+
+      <!-- Llama ardiente y viva (Único foco claro del cuadro) -->
+      <!-- Halo de resplandor suave -->
+      <circle cx="360" cy="576" r="38" fill="url(#flame-core)" opacity="0.4" />
+      <!-- Cuerpo exterior de la flama -->
+      <path d="M360 560 C368 572 369 582 365 586 C361 590 357 590 354 586 C351 582 353 572 360 560 Z" 
+            fill="#ff7700" filter="url(#horror-glow)" />
+      <!-- Núcleo brillante blanco-amarillo -->
+      <path d="M360 565 C364 573 365 581 363 584 C361 587 358 587 356 584 C354 581 356 573 360 565 Z" 
+            fill="#ffffff" />
+      <!-- Base azulada espectral de combustión -->
+      <ellipse cx="360" cy="585" rx="3.5" ry="2" fill="#2962ff" opacity="0.8" />
+    </g>
+  </g>
+
+  <!-- ILUMINACIÓN GENERAL VOLUMÉTRICA DE LA VELA -->
+  <!-- Capa con blend mode que tiñe los rostros, mesa y centro -->
+  <circle cx="360" cy="620" r="420" fill="url(#candle-light)" style="mix-blend-mode: screen;" />
+
+
+  <!-- ================= CAPA 3: ATMÓSFERA, NIEBLA Y TERCIO INFERIOR DESPEJADO ================= -->
+
+  <!-- Niebla espesa y aire gélido flotando en el piso y alrededor de los personajes -->
+  <g id="creeping-fog" filter="url(#fog-blur)" opacity="0.45">
+    <!-- Vaho a media altura entre ambos comensales -->
+    <ellipse cx="360" cy="660" rx="140" ry="30" fill="#223242" />
+    <path d="M180 750 Q280 720 380 760 T580 740 L580 820 L180 820 Z" fill="#131e2b" />
+    <!-- Niebla densa en el tercio inferior -->
+    <ellipse cx="360" cy="1020" rx="320" ry="70" fill="#0d1622" />
+    <ellipse cx="240" cy="1150" rx="260" ry="90" fill="#091017" />
+    <ellipse cx="500" cy="1200" rx="280" ry="100" fill="#050a10" />
+  </g>
+
+  <!-- Partículas de polvo y ceniza suspendidas en la luz cálida de la vela -->
+  <g id="dust-motes" fill="#ffe099" opacity="0.6">
+    <circle cx="345" cy="550" r="1.5" />
+    <circle cx="375" cy="535" r="1" />
+    <circle cx="330" cy="580" r="1.2" />
+    <circle cx="390" cy="590" r="1.8" opacity="0.4" />
+    <circle cx="352" cy="510" r="1" />
+    <circle cx="370" cy="480" r="1.4" opacity="0.3" />
+    <circle cx="320" cy="520" r="0.8" />
+  </g>
+
+  <!-- El tercio inferior permanece oscuro, cinematográfico, despejado y sobrecogedor -->
+  <rect x="0" y="850" width="720" height="430" fill="url(#vignette)" style="mix-blend-mode: multiply;" />
+
+  <!-- Oscurecimiento perimetral final (Vignette claustrofóbica de horror) -->
+  <rect x="0" y="0" width="720" height="1280" fill="url(#vignette)" pointer-events="none" />
+</svg>
