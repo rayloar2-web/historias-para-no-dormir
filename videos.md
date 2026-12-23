@@ -1,5 +1,5 @@
 # Registro de videos
-**Próximo episodio: 017 (serie navideña; ideas Opus: NO LEVANTES 24/12, NO DESATES 25/12, NO PIDAS 26/12, NO CANTES 27/12, NO DESPEGUES 28/12, NO BUSQUES 29/12; slot libre desde 2026-12-24T00:00Z; 016 "Pasos en el techo" sin subir, no publicar junto al 116)** (015 subido 2026-12-21; slot siguiente: 2026-12-23T00:00Z; voz local CosyVoice3 gratis (VOICESTUDIO.md), NO vidIQ; probar flujo híbrido Colab LTX en 1-2 escenas clave del 016)
+**Próximo episodio: 119 (serie navideña; 118 NO SALUDES subido 2026-12-22→publica 24/12; slot libre desde 2026-12-25T00:00Z; 117 NO LEVANTES renderizado sin subir (Gemini 6); ideas pendientes NO DESATES, NO PIDAS, NO CANTES, NO DESPEGUES, NO BUSQUES; fórmula viral: regla actuando en pantalla, dilema, giro con chiste; motor de capas en pipeline/scenes_extra2.py + assets/118_lay.json)** (015 subido 2026-12-21; slot siguiente: 2026-12-23T00:00Z; voz local CosyVoice3 gratis (VOICESTUDIO.md), NO vidIQ; probar flujo híbrido Colab LTX en 1-2 escenas clave del 016)
 
 | # | Título | Gancho | YouTube | Estado |
 |---|--------|--------|---------|--------|
@@ -21,3 +21,5 @@
 | 014 | Ascensor piso 13 (63 s, voz Francisco, 42 escenas) | NO BAJES | SUBIDO por Windsor privado, publica 2026-12-21 00:00Z (21:00 ARG Dec 20), id 6m8LFWdrKMQ; Gemini 9 (3.1-flash-lite) / 6 (3.5-flash-lite) |
 | 015 | Voz desde afuera / casa de campo (57 s, voz local CosyVoice3 gratis, 36 escenas Gemini 3.1-flash-lite) | NO RESPONDAS | SUBIDO por Windsor privado, publica 2026-12-22 00:00Z (21:00 ARG Dec 21), id Rh5PN6WZpok; Gemini 7 (3.1-flash-lite) / 8 (3.5-flash-lite), subido igual por decisión del usuario |
 | 116 | Navideño: pasos en el techo / plato de la abuela (53,8 s, voz CosyVoice3, guion revisado por Opus 5.6) | NO SALGAS | SUBIDO privado, publica 2026-12-23 00:00Z, id UPH2zPyuK-w; Gemini 9 (3.1-flash-lite) / 8 (3.5-flash-lite) |
+
+| 118 | NO SALUDES (Feliz Navidad → bola de árbol; fórmula del viral) | SUBIDO privado, publica 2026-12-24 00:00Z, id jf0kIOg7GSg; Gemini 6-8 (usuario aprobó subir) |
