@@ -125,10 +125,78 @@
   "subbass": 6
  },
  "bed_gain": 0.2,
- "voice_gain": 1.7,
+ "voice_gain": 1.5,
  "sub_cy": 915,
  "engine": "vidiq",
  "voice_dir": "pipeline/voice/118",
  "voice_tempo": 1.35,
- "audio": "soft"
+ "audio": "soft",
+ "cues": [
+  {
+   "line": 0,
+   "word": 0,
+   "type": "sub",
+   "gain": 0.5
+  },
+  {
+   "line": 0,
+   "word": 11,
+   "type": "clin",
+   "gain": 0.25
+  },
+  {
+   "line": 1,
+   "word": 4,
+   "type": "clin",
+   "gain": 0.4
+  },
+  {
+   "line": 2,
+   "word": 4,
+   "type": "clin",
+   "gain": 0.4
+  },
+  {
+   "line": 5,
+   "word": 1,
+   "type": "clin",
+   "gain": 0.6
+  },
+  {
+   "line": 6,
+   "word": 0,
+   "type": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "line": 6,
+   "word": 3,
+   "type": "sub",
+   "gain": 0.4
+  },
+  {
+   "line": 7,
+   "word": 0,
+   "type": "whoosh",
+   "gain": 0.25
+  },
+  {
+   "line": 9,
+   "word": 7,
+   "type": "tap",
+   "gain": 0.35
+  },
+  {
+   "line": 10,
+   "word": 3,
+   "type": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "line": 11,
+   "word": 5,
+   "type": "clin",
+   "gain": 0.5
+  }
+ ]
 }

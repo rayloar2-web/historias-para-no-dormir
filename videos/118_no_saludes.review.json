@@ -1,0 +1,21 @@
+{
+ "score": 6,
+ "ok": false,
+ "issues": [
+  {
+   "t": "00:00",
+   "type": "sync",
+   "severity": "alta",
+   "detail": "Desincronización leve entre el audio 'NO DIGAS' y la visualización de los textos en la intro.",
+   "fix": "Alinear fotogramas clave de aparición del texto con el inicio exacto de la locución."
+  },
+  {
+   "t": "00:23",
+   "type": "ritmo",
+   "severity": "media",
+   "detail": "Pausa prolongada donde la mano queda vacía, perdiendo el dinamismo del formato Shorts.",
+   "fix": "Acelerar la transición en 0.2 segundos para mantener alta la retención."
+  }
+ ],
+ "summary": "El video cuenta con una excelente estética de terror y buen ritmo general. Sin embargo, requiere ajustes menores de sincronización en los subtítulos y fluidez en algunas transiciones para alcanzar la máxima retención."
+}

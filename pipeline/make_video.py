@@ -182,6 +182,24 @@ def wr(path, x):
     with wave.open(path, "w") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
         w.writeframes((x * 32767).astype("<i2").tobytes())
+# --- cues puntuales por (linea, palabra): se suman a music compensando bed_gain ---
+def _cue(kind, t0, g):
+    L = int(0.9 * SR); u = np.arange(L) / SR; rs = np.random.RandomState(int(t0 * 100) % 999)
+    if kind == "clin":
+        x = sum(np.sin(2 * np.pi * f_ * u) * a_ for f_, a_ in ((2100, 1), (3400, .8), (5300, .6))) * np.exp(-u * 7) / 2.4
+    elif kind == "sub":
+        x = (np.sin(2 * np.pi * 45 * u) * np.exp(-u * 6) + 0.4 * rs.randn(L) * np.exp(-u * 18))
+    elif kind == "whoosh":
+        x = rs.randn(L) * np.sin(np.pi * np.clip(u / 0.5, 0, 1)) ** 2 * (u < 0.5) * 0.5
+    elif kind == "tap":
+        x = rs.randn(L) * np.exp(-u * 40) * 0.8 + np.sin(2 * np.pi * 800 * u) * np.exp(-u * 30) * 0.3
+    else:
+        return
+    o = int(t0 * SR)
+    if 0 <= o < n: music[o:o + L] += (x * g / STORY.get("bed_gain", 0.4))[: n - o]
+for _c in STORY.get("cues", []):
+    _wt = wtimes[_c["line"]]; _w = _wt[min(_c.get("word", 0), len(_wt) - 1)]
+    _cue(_c["type"], starts[_c["line"]] + _w[1] + _c.get("dt", 0.0), _c.get("gain", 0.3))
 wr("voice_raw.wav", voice * 0.95); wr("music.wav", music * 0.9)
 SOFT = STORY.get("audio") == "soft"
 VF_SOFT = "[0]highpass=f=70,lowpass=f=7800,equalizer=f=3500:t=q:w=1.2:g=-3,acompressor=threshold=0.08:ratio=2,volume=%s[v];" % STORY.get("voice_gain", 1.5)
