@@ -142,25 +142,29 @@
    "line": 0,
    "word": 11,
    "type": "clin",
-   "gain": 0.25
+   "gain": 0.25,
+   "dt": -0.06
   },
   {
    "line": 1,
    "word": 4,
    "type": "clin",
-   "gain": 0.4
+   "gain": 0.4,
+   "dt": -0.06
   },
   {
    "line": 2,
    "word": 4,
    "type": "clin",
-   "gain": 0.4
+   "gain": 0.4,
+   "dt": -0.06
   },
   {
    "line": 5,
    "word": 1,
    "type": "clin",
-   "gain": 0.6
+   "gain": 0.6,
+   "dt": -0.06
   },
   {
    "line": 6,
@@ -196,7 +200,8 @@
    "line": 11,
    "word": 5,
    "type": "clin",
-   "gain": 0.5
+   "gain": 0.5,
+   "dt": -0.06
   }
  ]
 }

@@ -1,35 +1,21 @@
 {
- "score": 7,
+ "score": 6,
  "ok": false,
  "issues": [
   {
    "t": "00:00",
+   "type": "audio",
+   "severity": "media",
+   "detail": "El audio de la narracion en algunos tramos se siente un poco comprimido pero entendible.",
+   "fix": "Revisar ecualizacion y compresion vocal para mejorar nitidez."
+  },
+  {
+   "t": "00:03",
    "type": "ritmo",
-   "severity": "media",
-   "detail": "El gancho inicial es un poco lento y la transición de texto es algo brusca.",
-   "fix": "Acelerar la aparición del texto inicial y añadir un efecto de sonido de 'glitch' para captar la atención."
-  },
-  {
-   "t": "00:04",
-   "type": "texto_ilegible",
    "severity": "baja",
-   "detail": "El texto 'ADORNO' se superpone con elementos visuales oscuros, reduciendo la legibilidad.",
-   "fix": "Añadir un ligero borde negro o una sombra paralela al texto para mejorar el contraste."
-  },
-  {
-   "t": "00:12",
-   "type": "escena_estatica",
-   "severity": "alta",
-   "detail": "La escena de la abuela es demasiado estática, lo que reduce el dinamismo visual.",
-   "fix": "Añadir un ligero zoom in o un movimiento de cámara tipo 'shake' para mantener el interés visual."
-  },
-  {
-   "t": "00:23",
-   "type": "sync",
-   "severity": "media",
-   "detail": "El efecto de sonido 'CLIN' está ligeramente desfasado con la aparición del texto.",
-   "fix": "Ajustar el audio para que el 'CLIN' coincida exactamente con el frame donde aparece el texto."
+   "detail": "Transicion de escenas algo repetitiva en patron de zoom.",
+   "fix": "Variar dinamica de camara con sutiles paneos o shakes."
   }
  ],
- "summary": "El video tiene una estética de terror muy efectiva y un buen concepto narrativo. Requiere ajustes menores en la sincronización de audio, legibilidad de texto y dinamismo visual para maximizar la retención."
+ "summary": "Video de terror vertical con excelente tematica y buen gancho inicial. Los subtitulos son claros y cumplen zona segura, pero requiere ajustes menores en la dinamica de transiciones para optimizar retencion."
 }

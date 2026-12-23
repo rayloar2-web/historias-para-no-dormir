@@ -246,7 +246,7 @@ def draw_sub(img, T):
         if rows[-1] and cur_w + spw + ww > W - 80:
             rows.append([]); cur_w = 0
         cur_w += (spw if rows[-1] else 0) + ww; rows[-1].append(w)
-    d.rounded_rectangle([30, 0, W - 30, 40 + len(rows) * 100 + 20], radius=40, fill=(0, 0, 0, 120))   # franja oscura: contraste del subtitulo
+    d.rounded_rectangle([30, 0, W - 30, 40 + len(rows) * 100 + 20], radius=40, fill=(0, 0, 0, 175))   # franja oscura: contraste del subtitulo
     KW = set(k.upper() for k in STORY.get("keywords", []))
     act = max([i for i, (_, s, _) in enumerate(cur) if T >= s] or [0])
     idx = 0
