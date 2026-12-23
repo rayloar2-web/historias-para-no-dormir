@@ -1,0 +1,54 @@
+{
+ "title": "Demo catálogo",
+ "hook": [
+  "NO",
+  "MIRES"
+ ],
+ "style": "clean",
+ "pad": 0.15,
+ "lead": 0.05,
+ "tail": 0.5,
+ "hard_cut": true,
+ "directed": true,
+ "lines": [
+  "Esa noche, mi abuela y yo volvíamos a casa por la calle de siempre.",
+  "Adentro, la lámpara de la sala titilaba. Mi abuela no dijo nada.",
+  "Y al fondo del pasillo, alguien nos esperaba parado."
+ ],
+ "scenes": [
+  "img_119_a0a+img_119_a0b",
+  "img_119_a1a+img_119_a1b",
+  "img_119_a2a+img_119_a2b"
+ ],
+ "cuts": [
+  [
+   0,
+   6
+  ],
+  [
+   0,
+   7
+  ],
+  [
+   0,
+   5
+  ]
+ ],
+ "keywords": [
+  "ABUELA",
+  "PASILLO",
+  "ALGUIEN",
+  "LÁMPARA"
+ ],
+ "scare_line": 2,
+ "sfx": {
+  "rain": false
+ },
+ "bed_gain": 0.2,
+ "voice_gain": 1.5,
+ "sub_cy": 975,
+ "engine": "vidiq",
+ "voice_dir": "pipeline/voice/119",
+ "voice_tempo": 1.3,
+ "audio": "soft"
+}
