@@ -1,0 +1,52 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .outline { stroke: #10131f; stroke-width: 8px; stroke-linejoin: round; stroke-linecap: round; }
+      .bg-dark { fill: #2d2a4a; }
+      .bg-floor { fill: #3d3a60; }
+      .metal { fill: #5c5c7a; }
+      .danger { fill: #d8324a; }
+      .gold { fill: #ffc94a; }
+      .skin-light { fill: #f0c39a; }
+      .skin-mid { fill: #d99a6c; }
+      .skin-dark { fill: #a86b45; }
+    </style>
+  </defs>
+
+  <!-- Fondo a sangre -->
+  <rect id="bg-sky" width="720" height="576" class="bg-dark" />
+  <rect id="bg-floor" y="576" width="720" height="704" class="bg-floor" />
+
+  <!-- Plano 3: Fondo - Caja de cobro -->
+  <g id="checkout-counter">
+    <rect x="260" y="480" width="200" height="100" class="metal outline" />
+    <rect x="280" y="450" width="160" height="30" class="danger outline" />
+  </g>
+
+  <!-- Plano 2: Gondolas laterales -->
+  <g id="gondola-left">
+    <rect x="0" y="300" width="150" height="600" class="metal outline" />
+    <rect x="20" y="350" width="110" height="40" class="skin-mid outline" />
+    <rect x="20" y="450" width="110" height="40" class="skin-dark outline" />
+  </g>
+  
+  <g id="gondola-right">
+    <rect x="570" y="300" width="150" height="600" class="metal outline" />
+    <rect x="590" y="350" width="110" height="40" class="skin-mid outline" />
+  </g>
+
+  <!-- Plano 1: Heladera iluminada (Luz dorada) -->
+  <g id="fridge">
+    <rect x="480" y="400" width="120" height="200" class="gold outline" />
+    <rect x="500" y="420" width="80" height="160" class="bg-dark outline" />
+    <!-- Lineas de estantes en heladera -->
+    <line x1="500" y1="470" x2="580" y2="470" class="outline" />
+    <line x1="500" y1="520" x2="580" y2="520" class="outline" />
+  </g>
+
+  <!-- Elemento de peligro en el suelo -->
+  <path id="danger-spill" d="M200 900 Q 300 850 400 950 T 600 900" class="danger outline" fill="none" stroke-width="20" />
+
+  <!-- Luz unica arriba izquierda -->
+  <circle id="light-source" cx="100" cy="100" r="60" class="gold" opacity="0.4" />
+</svg>

@@ -1,0 +1,37 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .outline { stroke: #10131f; stroke-width: 8px; stroke-linejoin: round; stroke-linecap: round; }
+      .bg-wall { fill: #2d2d4a; }
+      .bg-floor { fill: #1e1e35; }
+      .danger { fill: #d8324a; }
+      .light { fill: #ffc94a; }
+      .furniture { fill: #a86b45; }
+    </style>
+  </defs>
+
+  <!-- Fondo a sangre -->
+  <rect id="wall" width="720" height="576" class="bg-wall" />
+  <rect id="floor" y="576" width="720" height="704" class="bg-floor" />
+
+  <!-- Plano 3: Cuadros al fondo -->
+  <rect id="frame1" x="100" y="150" width="120" height="150" fill="none" class="outline" />
+  <rect id="frame2" x="500" y="100" width="100" height="200" fill="none" class="outline" />
+  <rect id="danger-mark" x="520" y="120" width="60" height="160" class="danger" />
+
+  <!-- Plano 2: Sillon -->
+  <rect id="sofa" x="160" y="380" width="400" height="250" class="furniture outline" />
+  <path id="sofa-cushions" d="M160 380 h400 v60 h-400 z" fill="#d99a6c" class="outline" />
+
+  <!-- Plano 1: Lampara y alfombra -->
+  <rect id="rug" x="100" y="800" width="520" height="400" rx="40" fill="#3a3a5a" class="outline" />
+  
+  <g id="lamp">
+    <rect id="lamp-base" x="80" y="600" width="40" height="600" class="furniture outline" />
+    <path id="lamp-shade" d="M40 350 L160 350 L140 500 L60 500 Z" class="light outline" />
+    <circle id="bulb-glow" cx="100" cy="425" r="30" class="light" />
+  </g>
+
+  <!-- Elemento de peligro en primer plano -->
+  <path id="spilled-liquid" d="M300 1100 Q400 1050 500 1100 T700 1150 V1280 H300 Z" class="danger outline" />
+</svg>

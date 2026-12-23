@@ -1,0 +1,23 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <!-- Marco del espejo -->
+  <path d="M210 250 C 210 150, 510 150, 510 250 L 510 1030 C 510 1130, 210 1130, 210 1030 Z" 
+        fill="none" stroke="#10131f" stroke-width="8"/>
+  
+  <!-- Detalle tallado superior -->
+  <path d="M360 150 C 330 120, 390 120, 360 150" 
+        fill="none" stroke="#10131f" stroke-width="8"/>
+  <path d="M250 200 L 210 250 M470 200 L 510 250" 
+        fill="none" stroke="#10131f" stroke-width="8"/>
+  
+  <!-- Vidrio del espejo (gris azulado) -->
+  <path d="M230 260 C 230 180, 490 180, 490 260 L 490 1020 C 490 1100, 230 1100, 230 1020 Z" 
+        fill="#7f8c9d" stroke="#10131f" stroke-width="8"/>
+  
+  <!-- Soportes laterales del espejo -->
+  <path d="M210 600 L 170 650 M510 600 L 550 650" 
+        fill="none" stroke="#10131f" stroke-width="8"/>
+  
+  <!-- Base del espejo -->
+  <path d="M150 1050 L 570 1050 L 590 1100 L 130 1100 Z" 
+        fill="none" stroke="#10131f" stroke-width="8"/>
+</svg>

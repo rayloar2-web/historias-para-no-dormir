@@ -1,0 +1,40 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .outline { stroke: #10131f; stroke-width: 8px; stroke-linejoin: round; stroke-linecap: round; }
+    </style>
+  </defs>
+
+  <!-- FONDO A SANGRE -->
+  <rect width="720" height="1280" fill="#a0b8b5" />
+
+  <!-- HORIZONTE Y SUELO -->
+  <rect id="floor" x="0" y="576" width="720" height="704" fill="#8ca5a2" class="outline" />
+
+  <!-- PLANO 3: PUERTAS VAIVEN LEJANAS (FONDO) -->
+  <g id="doors_far">
+    <rect id="door_left" x="240" y="450" width="100" height="180" fill="#758d8a" class="outline" />
+    <rect id="door_right" x="380" y="450" width="100" height="180" fill="#758d8a" class="outline" />
+    <path d="M290 450 L290 630 M430 450 L430 630" stroke="#10131f" stroke-width="4" />
+  </g>
+
+  <!-- PLANO 2: CAMILLA LEJANA -->
+  <g id="stretcher_far">
+    <rect id="stretcher_base" x="480" y="550" width="120" height="60" fill="#d99a6c" class="outline" />
+    <rect id="stretcher_legs" x="490" y="610" width="10" height="30" fill="#a86b45" class="outline" />
+    <rect id="stretcher_legs2" x="580" y="610" width="10" height="30" fill="#a86b45" class="outline" />
+  </g>
+
+  <!-- PLANO 1: TUBOS TECHO Y ELEMENTOS CERCANOS -->
+  <g id="ceiling_pipes">
+    <rect id="pipe_1" x="0" y="0" width="80" height="150" fill="#758d8a" class="outline" />
+    <rect id="pipe_2" x="640" y="0" width="80" height="200" fill="#758d8a" class="outline" />
+    <circle id="light_source" cx="100" cy="100" r="40" fill="#ffc94a" class="outline" />
+  </g>
+
+  <!-- PELIGRO -->
+  <g id="danger_sign">
+    <rect id="sign_base" x="50" y="700" width="150" height="100" fill="#d8324a" class="outline" />
+    <path d="M125 720 L160 780 L90 780 Z" fill="#10131f" />
+  </g>
+</svg>

@@ -1,0 +1,13 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <!-- Platito -->
+  <path d="M210 950 C210 980, 510 980, 510 950 C510 920, 210 920, 210 950 Z" fill="none" stroke="#10131f" stroke-width="8"/>
+  <path d="M230 950 C230 990, 490 990, 490 950" fill="none" stroke="#10131f" stroke-width="8"/>
+  
+  <!-- Vela derretida -->
+  <path d="M300 950 L300 600 C300 550, 420 550, 420 600 L420 950" fill="#ffffff" stroke="#10131f" stroke-width="8"/>
+  <path d="M280 650 C250 650, 250 800, 300 800 C350 800, 350 700, 400 700 C450 700, 450 850, 420 850" fill="#ffffff" stroke="#10131f" stroke-width="8"/>
+  
+  <!-- Llama -->
+  <path d="M360 580 C360 520, 420 500, 420 450 C420 400, 300 400, 300 450 C300 500, 360 520, 360 580 Z" fill="#ffc94a" stroke="#10131f" stroke-width="8"/>
+  <path d="M360 550 C360 530, 390 520, 390 490 C390 470, 330 470, 330 490 C330 520, 360 530, 360 550 Z" fill="#ffffff" stroke="none"/>
+</svg>

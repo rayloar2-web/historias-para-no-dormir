@@ -1,0 +1,19 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <g stroke="#10131f" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Marco de la puerta -->
+    <path d="M180 200 L540 200 L540 1080 L180 1080 Z" fill="none" />
+    
+    <!-- Puerta de madera (entreabierta) -->
+    <path d="M180 200 L450 250 L450 1080 L180 1080 Z" fill="#a86b45" />
+    
+    <!-- Interior negro (el hueco) -->
+    <path d="M450 250 L540 200 L540 1080 L450 1080 Z" fill="#000000" />
+    
+    <!-- Detalles de madera en la puerta -->
+    <path d="M180 400 L410 440" fill="none" />
+    <path d="M180 700 L430 750" fill="none" />
+    
+    <!-- Picaporte dorado -->
+    <circle cx="410" cy="650" r="20" fill="#ffc94a" />
+  </g>
+</svg>

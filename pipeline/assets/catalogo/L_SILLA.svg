@@ -1,0 +1,10 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <path d="M260 450 L460 450 L500 500 L500 950 L440 950 L440 600 L320 600 L320 950 L260 950 Z" fill="#a86b45" stroke="#10131f" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M260 450 L320 500 L440 500 L500 450 Z" fill="#d99a6c" stroke="#10131f" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M240 400 L520 400 L540 450 L220 450 Z" fill="#f0c39a" stroke="#10131f" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M240 400 L260 450 L220 450 Z" fill="#a86b45" stroke="#10131f" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M520 400 L500 450 L540 450 Z" fill="#a86b45" stroke="#10131f" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M300 550 L320 550 L320 600 L300 600 Z" fill="#d99a6c" stroke="#10131f" stroke-width="8"/>
+  <path d="M440 550 L460 550 L460 600 L440 600 Z" fill="#d99a6c" stroke="#10131f" stroke-width="8"/>
+  <path d="M350 480 L350 520 M410 480 L410 520" stroke="#d8324a" stroke-width="8" stroke-linecap="round"/>
+</svg>

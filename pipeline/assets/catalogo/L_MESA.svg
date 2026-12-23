@@ -1,0 +1,20 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <g stroke="#10131f" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Mesa larga -->
+    <path d="M120 700 L600 700 L640 1050 L80 1050 Z" fill="#d8324a" />
+    <path d="M120 700 L600 700 L600 740 L120 740 Z" fill="#d8324a" />
+    
+    <!-- Patas de la mesa -->
+    <path d="M140 740 L140 1050" fill="none" />
+    <path d="M580 740 L580 1050" fill="none" />
+    
+    <!-- Objeto sobre la mesa: Un candelabro dorado con una vela -->
+    <path d="M360 400 L360 700" fill="none" />
+    <path d="M280 700 L440 700 L420 660 L300 660 Z" fill="#ffc94a" />
+    <path d="M340 660 L380 660 L380 620 L340 620 Z" fill="#ffc94a" />
+    
+    <!-- La vela -->
+    <path d="M350 500 L370 500 L370 620 L350 620 Z" fill="#f0c39a" />
+    <path d="M360 480 C 380 480, 380 500, 360 500 C 340 500, 340 480, 360 480" fill="#ffc94a" />
+  </g>
+</svg>

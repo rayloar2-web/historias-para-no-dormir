@@ -1,0 +1,23 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <g stroke="#10131f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Brazos largos -->
+    <path d="M280 400 L150 850 M440 400 L570 850" fill="none" />
+    
+    <!-- Cuerpo de ramas secas (tronco principal) -->
+    <path d="M360 250 L340 700 L380 700 Z" fill="#a86b45" />
+    <path d="M360 250 L350 400 M360 300 L380 350 M360 500 L330 550" fill="none" />
+    
+    <!-- Cabeza -->
+    <circle cx="360" cy="250" r="60" fill="#f0c39a" />
+    
+    <!-- Ojos blancos redondos -->
+    <circle cx="330" cy="240" r="15" fill="#ffffff" />
+    <circle cx="390" cy="240" r="15" fill="#ffffff" />
+    
+    <!-- Sonrisa torcida -->
+    <path d="M320 270 Q360 300 400 260" fill="none" stroke="#10131f" stroke-width="8" />
+    
+    <!-- Estrella rota (dorada) -->
+    <path d="M360 150 L370 180 L400 180 L375 200 L385 230 L360 210 L335 230 L345 200 L320 180 L350 180 Z" fill="#ffc94a" />
+  </g>
+</svg>

@@ -1,0 +1,60 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .outline { stroke: #10131f; stroke-width: 8px; stroke-linejoin: round; stroke-linecap: round; }
+      .bg-wall { fill: #e0e6ed; }
+      .bg-floor { fill: #b8c1cc; }
+      .danger { fill: #d8324a; }
+      .light { fill: #ffc94a; }
+      .metal { fill: #94a3b8; }
+    </style>
+  </defs>
+
+  <!-- Fondo: Cielo/Atmósfera oscura -->
+  <rect width="720" height="576" fill="#2d2a4a"/>
+  
+  <!-- Piso -->
+  <rect x="0" y="576" width="720" height="704" class="bg-floor" />
+  
+  <!-- Azulejos Pared -->
+  <g id="azulejos" class="outline" fill="#ffffff">
+    <rect x="0" y="0" width="180" height="144" />
+    <rect x="180" y="0" width="180" height="144" />
+    <rect x="360" y="0" width="180" height="144" />
+    <rect x="540" y="0" width="180" height="144" />
+    <rect x="0" y="144" width="180" height="144" />
+    <rect x="180" y="144" width="180" height="144" />
+    <rect x="360" y="144" width="180" height="144" />
+    <rect x="540" y="144" width="180" height="144" />
+    <rect x="0" y="288" width="180" height="144" />
+    <rect x="180" y="288" width="180" height="144" />
+    <rect x="360" y="288" width="180" height="144" />
+    <rect x="540" y="288" width="180" height="144" />
+    <rect x="0" y="432" width="180" height="144" />
+    <rect x="180" y="432" width="180" height="144" />
+    <rect x="360" y="432" width="180" height="144" />
+    <rect x="540" y="432" width="180" height="144" />
+  </g>
+
+  <!-- Mostrador Fondo -->
+  <rect id="mostrador" x="120" y="400" width="480" height="176" fill="#cbd5e1" class="outline" />
+  
+  <!-- Balanza -->
+  <g id="balanza" class="outline" fill="#94a3b8">
+    <rect x="480" y="320" width="80" height="80" />
+    <rect x="495" y="300" width="50" height="20" class="danger" />
+  </g>
+
+  <!-- Ganchos Vacíos -->
+  <g id="ganchos" class="outline" stroke-width="6">
+    <path d="M200 100 L200 200 M180 200 A20 20 0 1 0 220 200" fill="none" />
+    <path d="M360 120 L360 220 M340 220 A20 20 0 1 0 380 220" fill="none" />
+    <path d="M520 100 L520 200 M500 200 A20 20 0 1 0 540 200" fill="none" />
+  </g>
+
+  <!-- Luz única arriba a la izquierda -->
+  <circle cx="100" cy="100" r="60" class="light" style="opacity: 0.6;" />
+  
+  <!-- Detalle Peligro (Mancha en piso) -->
+  <path d="M100 800 Q 200 750, 300 850 T 500 800" class="danger" stroke-width="4" fill="none" />
+</svg>

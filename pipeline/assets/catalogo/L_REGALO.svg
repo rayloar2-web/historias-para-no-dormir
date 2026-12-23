@@ -1,0 +1,25 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <g transform="translate(180, 440)">
+    <!-- Caja de regalo (Cuerpo) -->
+    <path d="M60 100 L300 100 L300 400 L60 400 Z" fill="#2d5a27" stroke="#10131f" stroke-width="8" stroke-linejoin="round"/>
+    
+    <!-- Cinta vertical -->
+    <path d="M160 100 L200 100 L200 400 L160 400 Z" fill="#d8324a" stroke="#10131f" stroke-width="8" stroke-linejoin="round"/>
+    
+    <!-- Cinta horizontal -->
+    <path d="M60 220 L300 220 L300 260 L60 260 Z" fill="#d8324a" stroke="#10131f" stroke-width="8" stroke-linejoin="round"/>
+    
+    <!-- Tapa de la caja -->
+    <path d="M40 70 L320 70 L320 110 L40 110 Z" fill="#2d5a27" stroke="#10131f" stroke-width="8" stroke-linejoin="round"/>
+    
+    <!-- Mono (Cabeza) -->
+    <circle cx="180" cy="20" r="60" fill="#a86b45" stroke="#10131f" stroke-width="8"/>
+    
+    <!-- Orejas de mono -->
+    <circle cx="110" cy="20" r="25" fill="#a86b45" stroke="#10131f" stroke-width="8"/>
+    <circle cx="250" cy="20" r="25" fill="#a86b45" stroke="#10131f" stroke-width="8"/>
+    
+    <!-- Moño/Lazo superior -->
+    <path d="M150 70 Q120 20 150 0 T180 40 T210 0 Q240 20 210 70" fill="#d8324a" stroke="#10131f" stroke-width="8" stroke-linejoin="round"/>
+  </g>
+</svg>

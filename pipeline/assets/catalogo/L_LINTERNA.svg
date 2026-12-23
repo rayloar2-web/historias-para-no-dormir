@@ -1,0 +1,14 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <g stroke="#10131f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Cuerpo principal de la linterna -->
+    <path d="M220 590h280v100H220z" fill="#f0c39a"/>
+    <!-- Cabezal de la linterna -->
+    <path d="M500 560h50v160h-50z" fill="#f0c39a"/>
+    <!-- Lente (donde iría la luz, apagada) -->
+    <path d="M550 570v140l20-20v-100z" fill="#a86b45"/>
+    <!-- Tapa trasera -->
+    <path d="M220 570v140l-20-20v-100z" fill="#a86b45"/>
+    <!-- Detalle de agarre/textura -->
+    <path d="M280 590v100M340 590v100M400 590v100M460 590v100" fill="none" stroke="#10131f" stroke-width="8"/>
+  </g>
+</svg>

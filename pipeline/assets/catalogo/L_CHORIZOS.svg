@@ -1,0 +1,21 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <g stroke="#10131f" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Piolin (cuerda) -->
+    <path d="M220 640 Q 360 400 500 640" fill="none" stroke="#10131f" stroke-width="8"/>
+    
+    <!-- Seis chorizos ovalados unidos -->
+    <ellipse cx="220" cy="640" rx="45" ry="30" fill="#d8324a" transform="rotate(-20 220 640)"/>
+    <ellipse cx="270" cy="580" rx="45" ry="30" fill="#d8324a" transform="rotate(0 270 580)"/>
+    <ellipse cx="330" cy="540" rx="45" ry="30" fill="#d8324a" transform="rotate(20 330 540)"/>
+    <ellipse cx="390" cy="540" rx="45" ry="30" fill="#d8324a" transform="rotate(40 390 540)"/>
+    <ellipse cx="450" cy="580" rx="45" ry="30" fill="#d8324a" transform="rotate(60 450 580)"/>
+    <ellipse cx="500" cy="640" rx="45" ry="30" fill="#d8324a" transform="rotate(80 500 640)"/>
+    
+    <!-- Nudos de piolin entre chorizos -->
+    <circle cx="245" cy="610" r="8" fill="#10131f"/>
+    <circle cx="300" cy="560" r="8" fill="#10131f"/>
+    <circle cx="360" cy="540" r="8" fill="#10131f"/>
+    <circle cx="420" cy="560" r="8" fill="#10131f"/>
+    <circle cx="475" cy="610" r="8" fill="#10131f"/>
+  </g>
+</svg>

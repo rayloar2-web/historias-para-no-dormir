@@ -1,0 +1,38 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .outline { stroke: #10131f; stroke-width: 8px; stroke-linejoin: round; }
+    </style>
+  </defs>
+
+  <!-- Fondo -->
+  <rect width="720" height="1280" fill="#2d2a4a" />
+  
+  <!-- Piso -->
+  <path d="M0 576 L720 576 L720 1280 L0 1280 Z" fill="#3d3a6a" class="outline" />
+
+  <!-- Paredes (Plano 1 - Cercano) -->
+  <path d="M0 0 L0 1280 L120 1280 L120 0 Z" fill="#262340" class="outline" />
+  <path d="M600 0 L600 1280 L720 1280 L720 0 Z" fill="#262340" class="outline" />
+
+  <!-- Puertas Laterales (Plano 2 - Medio) -->
+  <rect x="0" y="300" width="120" height="400" fill="#1e1b33" class="outline" />
+  <rect x="600" y="300" width="120" height="400" fill="#1e1b33" class="outline" />
+
+  <!-- Puerta Fondo (Plano 3 - Lejano/Peligro) -->
+  <rect x="280" y="450" width="160" height="250" fill="#d8324a" class="outline" />
+  <!-- Puerta entreabierta -->
+  <path d="M360 450 L440 470 L440 700 L360 680 Z" fill="#10131f" class="outline" />
+
+  <!-- Luz (Dorado) -->
+  <circle cx="100" cy="100" r="60" fill="#ffc94a" opacity="0.8" />
+  
+  <!-- Detalles de perspectiva -->
+  <line x1="120" y1="576" x2="280" y2="450" stroke="#10131f" stroke-width="8" />
+  <line x1="600" y1="576" x2="440" y2="450" stroke="#10131f" stroke-width="8" />
+  
+  <!-- Elementos de piel (Paleta permitida) -->
+  <rect x="50" y="800" width="40" height="40" fill="#f0c39a" class="outline" />
+  <rect x="630" y="900" width="60" height="60" fill="#d99a6c" class="outline" />
+  <rect x="330" y="1000" width="50" height="50" fill="#a86b45" class="outline" />
+</svg>

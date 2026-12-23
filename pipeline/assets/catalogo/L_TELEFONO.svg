@@ -1,0 +1,17 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <g stroke="#10131f" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Mano (Color de piel #f0c39a) -->
+    <path fill="#f0c39a" d="M300 850c-20 0-40 10-50 30l-30 150c-5 25 10 50 35 55l150 30c25 5 50-10 55-35l30-150c5-25-10-50-35-55l-155-25z"/>
+    <path fill="#f0c39a" d="M360 850l-20-100c-5-25-30-40-55-35s-40 30-35 55l20 100z"/>
+    <path fill="#f0c39a" d="M410 860l-10-120c-5-25-30-40-55-35s-40 30-35 55l10 120z"/>
+    <path fill="#f0c39a" d="M460 880l-5-120c-5-25-30-40-55-35s-40 30-35 55l5 120z"/>
+    <path fill="#f0c39a" d="M500 920l10-100c5-25-10-50-35-55s-50 10-55 35l-10 100z"/>
+    
+    <!-- Celular -->
+    <rect x="220" y="450" width="280" height="480" rx="30" fill="#ffffff" />
+    <rect x="240" y="480" width="240" height="420" fill="#a2dff7" />
+    
+    <!-- Boton de inicio -->
+    <circle cx="360" cy="910" r="10" fill="#10131f" />
+  </g>
+</svg>

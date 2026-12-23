@@ -1,0 +1,37 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .outline { stroke: #10131f; stroke-width: 8px; stroke-linejoin: round; stroke-linecap: round; }
+    </style>
+  </defs>
+
+  <!-- FONDO A SANGRE -->
+  <rect width="720" height="1280" fill="#2d2a4a"/>
+
+  <!-- PLANO 3: Fondo Pared Ladrillo -->
+  <path d="M0 0h720v576H0z" fill="#3a3760" class="outline"/>
+  <g fill="#4a4775" class="outline">
+    <rect x="50" y="100" width="100" height="80"/>
+    <rect x="250" y="200" width="100" height="80"/>
+    <rect x="550" y="150" width="100" height="80"/>
+  </g>
+
+  <!-- PLANO 2: Escalera y Tubos -->
+  <path d="M0 576l720 100v604H0z" fill="#4d4a7a" class="outline"/>
+  <path d="M100 576l200 400h100l-200-400z" fill="#f0c39a" class="outline"/>
+  <rect x="600" y="400" width="40" height="880" fill="#2d2a4a" class="outline"/>
+  <rect x="650" y="450" width="40" height="830" fill="#2d2a4a" class="outline"/>
+
+  <!-- PLANO 1: Cajas en primer plano -->
+  <rect x="50" y="900" width="200" height="200" fill="#d99a6c" class="outline"/>
+  <rect x="500" y="1000" width="150" height="150" fill="#a86b45" class="outline"/>
+
+  <!-- LUZ DORADA (Foco) -->
+  <circle cx="150" cy="150" r="40" fill="#ffc94a" class="outline"/>
+  <path d="M150 190v100" stroke="#ffc94a" stroke-width="8"/>
+
+  <!-- PELIGRO (Rojo) -->
+  <rect x="20" y="600" width="40" height="40" fill="#d8324a" class="outline"/>
+  <rect x="660" y="600" width="40" height="40" fill="#d8324a" class="outline"/>
+
+</svg>

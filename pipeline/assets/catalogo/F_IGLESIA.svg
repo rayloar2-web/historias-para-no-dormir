@@ -1,0 +1,39 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      path, rect, polygon { stroke: #10131f; stroke-width: 8px; stroke-linejoin: round; stroke-linecap: round; }
+    </style>
+  </defs>
+
+  <!-- Fondo a sangre -->
+  <rect id="fondo-general" x="0" y="0" width="720" height="1280" fill="#2d2a4a" />
+  
+  <!-- Piso -->
+  <rect id="piso" x="0" y="576" width="720" height="704" fill="#3d3a6a" />
+
+  <!-- Plano 3: Vitral apagado y arquitectura lejana -->
+  <g id="plano-fondo">
+    <rect id="vitral" x="210" y="100" width="300" height="400" fill="#1b1930" />
+    <path id="marco-vitral" d="M210 500 V100 H510 V500 Z" fill="none" stroke="#10131f" stroke-width="8" />
+  </g>
+
+  <!-- Plano 2: Bancos laterales -->
+  <g id="plano-medio">
+    <rect id="banco-izq" x="0" y="650" width="200" height="300" fill="#252240" />
+    <rect id="banco-der" x="520" y="650" width="200" height="300" fill="#252240" />
+  </g>
+
+  <!-- Plano 1: Altar y velas (Peligro y Luz) -->
+  <g id="plano-frente">
+    <rect id="altar" x="260" y="500" width="200" height="200" fill="#3d3a6a" />
+    <!-- Velas -->
+    <rect id="vela-1" x="290" y="450" width="40" height="50" fill="#f0c39a" />
+    <path id="llama-1" d="M310 440 a20 20 0 0 1 0 -30 a20 20 0 0 1 0 30" fill="#ffc94a" />
+    
+    <rect id="vela-2" x="390" y="450" width="40" height="50" fill="#f0c39a" />
+    <path id="llama-2" d="M410 440 a20 20 0 0 1 0 -30 a20 20 0 0 1 0 30" fill="#ffc94a" />
+
+    <!-- Elemento de peligro -->
+    <path id="simbolo-peligro" d="M360 550 L340 600 L380 600 Z" fill="#d8324a" />
+  </g>
+</svg>

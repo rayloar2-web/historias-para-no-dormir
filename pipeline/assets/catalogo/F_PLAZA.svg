@@ -1,0 +1,42 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .outline { stroke: #10131f; stroke-width: 8px; stroke-linejoin: round; stroke-linecap: round; }
+      .bg-sky { fill: #2d2a4a; }
+      .bg-ground { fill: #3a3d66; }
+      .danger { fill: #d8324a; }
+      .light { fill: #ffc94a; }
+      .wood { fill: #a86b45; }
+    </style>
+  </defs>
+
+  <!-- Fondo a sangre -->
+  <rect id="sky" width="720" height="576" class="bg-sky" />
+  <rect id="ground" y="576" width="720" height="704" class="bg-ground" />
+
+  <!-- Planos de profundidad: Fondo (Arboles lejanos) -->
+  <path id="trees-far" d="M50 576 L50 300 L80 250 L110 300 L110 576 Z M150 576 L150 200 L180 150 L210 200 L210 576 Z M600 576 L600 350 L630 300 L660 350 L660 576 Z" fill="#202236" class="outline" />
+
+  <!-- Planos de profundidad: Medio (Hamacas vacias y banco) -->
+  <g id="middle-ground">
+    <!-- Banco -->
+    <rect id="bench" x="400" y="650" width="250" height="40" class="wood outline" />
+    <rect id="bench-leg-1" x="420" y="690" width="20" height="60" class="wood outline" />
+    <rect id="bench-leg-2" x="610" y="690" width="20" height="60" class="wood outline" />
+    
+    <!-- Hamacas vacias -->
+    <path id="swing-1" d="M100 500 Q200 650 300 500" fill="none" class="outline" stroke="#d8324a" stroke-width="6" />
+    <path id="swing-2" d="M450 550 Q550 700 650 550" fill="none" class="outline" stroke="#d8324a" stroke-width="6" />
+  </g>
+
+  <!-- Planos de profundidad: Frente (Farol a la izquierda) -->
+  <g id="foreground">
+    <rect id="pole" x="80" y="400" width="20" height="880" class="wood outline" />
+    <rect id="lamp-box" x="40" y="350" width="100" height="100" class="light outline" />
+    <!-- Elemento peligro en farol -->
+    <rect id="danger-sign" x="60" y="370" width="60" height="60" class="danger outline" />
+  </g>
+
+  <!-- Luz unica arriba izquierda -->
+  <circle id="moon-light" cx="100" cy="100" r="60" class="light" opacity="0.3" />
+</svg>

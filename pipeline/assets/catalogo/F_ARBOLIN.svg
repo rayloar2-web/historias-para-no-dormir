@@ -1,0 +1,33 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .outline { stroke: #10131f; stroke-width: 8; stroke-linejoin: round; stroke-linecap: round; }
+    </style>
+  </defs>
+
+  <!-- FONDO A SANGRE -->
+  <rect width="720" height="1280" fill="#2d2a4a" />
+  <rect x="0" y="576" width="720" height="704" fill="#1e1b36" />
+
+  <!-- PLANO 3: RAMAS LEJANAS -->
+  <path d="M50 0 L150 200 L120 0 Z" fill="#1e1b36" class="outline" />
+  <path d="M670 0 L550 250 L600 0 Z" fill="#1e1b36" class="outline" />
+
+  <!-- PLANO 2: RAMAS MEDIAS (INTERIOR ARBOL) -->
+  <path d="M0 0 L0 1280 L100 1280 L100 100 Q 200 50 300 100 L300 0 Z" fill="#2d2a4a" class="outline" />
+  <path d="M720 0 L720 1280 L620 1280 L620 100 Q 520 50 420 100 L420 0 Z" fill="#2d2a4a" class="outline" />
+
+  <!-- PLANO 1: RAMAS FRONTALES Y SUELO -->
+  <path d="M-50 1280 L150 900 L200 1280 Z" fill="#1e1b36" class="outline" />
+  <path d="M770 1280 L550 950 L500 1280 Z" fill="#1e1b36" class="outline" />
+  
+  <!-- LUZ UNICA ARRIBA IZQUIERDA -->
+  <circle cx="150" cy="150" r="80" fill="#ffc94a" />
+  
+  <!-- DETALLE PELIGRO -->
+  <path d="M360 600 L380 640 L340 640 Z" fill="#d8324a" class="outline" />
+  
+  <!-- ELEMENTOS DE TEXTURA INTERIOR (SIN CARAS) -->
+  <path d="M100 400 Q 150 450 100 500" fill="none" class="outline" />
+  <path d="M620 400 Q 570 450 620 500" fill="none" class="outline" />
+</svg>

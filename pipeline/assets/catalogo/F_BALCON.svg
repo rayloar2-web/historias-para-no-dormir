@@ -1,0 +1,36 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .outline { stroke: #10131f; stroke-width: 8px; stroke-linejoin: round; stroke-linecap: round; }
+    </style>
+  </defs>
+
+  <!-- FONDO A SANGRE -->
+  <rect id="sky" width="720" height="576" fill="#2d2d47" />
+  <rect id="ground" y="576" width="720" height="704" fill="#1b1b2f" />
+
+  <!-- PLANO 3: Fondo lejano -->
+  <path id="distant-trees" d="M0 576 L100 450 L200 576 Z M300 576 L400 400 L500 576 Z M600 576 L720 480 L720 576 Z" fill="#26263d" class="outline" />
+
+  <!-- PLANO 2: Zanja con agua -->
+  <rect id="ditch" y="1000" width="720" height="280" fill="#151525" class="outline" />
+  <path id="water-surface" d="M0 1050 Q360 1020 720 1050 L720 1280 L0 1280 Z" fill="#2a2a4a" />
+
+  <!-- PLANO 1: Casa -->
+  <rect id="house-base" x="120" y="500" width="480" height="500" fill="#3a3a5a" class="outline" />
+  
+  <!-- Balcon -->
+  <rect id="balcony-floor" x="100" y="650" width="520" height="40" fill="#4a4a6a" class="outline" />
+  <rect id="balcony-railing" x="100" y="610" width="520" height="40" fill="#3a3a5a" class="outline" />
+  
+  <!-- Puerta -->
+  <rect id="door" x="310" y="750" width="100" height="200" fill="#2a2a4a" class="outline" />
+  
+  <!-- Peligro -->
+  <path id="hazard-sign" d="M360 780 L390 830 L330 830 Z" fill="#d8324a" class="outline" />
+  
+  <!-- Luz -->
+  <circle id="light-source" cx="150" cy="150" r="60" fill="#ffc94a" class="outline" />
+  <path id="light-beam" d="M150 150 L0 576 L300 576 Z" fill="#ffc94a" fill-opacity="0.2" />
+
+</svg>

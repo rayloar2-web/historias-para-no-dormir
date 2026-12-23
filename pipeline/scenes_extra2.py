@@ -324,6 +324,17 @@ from motion import out_bounce, in_back, anticipate
 _EASE = {"lin": lambda x: max(0.0, min(1.0, x)), "out": out_cubic, "io": in_out_cubic, "back": out_back, "bounce": out_bounce, "in": lambda x: max(0.0, min(1.0, x)) ** 3,
          "ant": lambda x: anticipate(x * 0.5, 0.5, 0.12)}
 _LC = {}
+_luz = None
+
+
+def _load_luz():
+    global _luz
+    import luz as _l; _luz = _l
+
+
+def _apath(ep, name):
+    p = _os.path.join(_ASSETS, ep, name + ".png")
+    return p if _os.path.exists(p) else _os.path.join(_ASSETS, "catalogo", name + ".png")
 
 
 def _limg(path):
@@ -339,7 +350,7 @@ def _lerp(a, b, u): return a + (b - a) * u
 def _layers_scene(ep, spec, seed):
     z0, z1 = spec.get("z", [1.0, 1.1]); (fx0, fy0), (fx1, fy1) = spec.get("f", [[0.5, 0.5], [0.5, 0.5]]); hand = spec.get("hand", 0.3)
     CW, CH = int(W * 1.5), int(H * 1.5)
-    bgp = _os.path.join(_ASSETS, ep, spec["bg"] + ".png") if spec.get("bg") else None
+    bgp = _apath(ep, spec["bg"]) if spec.get("bg") else None
 
     def f(lt, T):
         global HAND
@@ -352,7 +363,11 @@ def _layers_scene(ep, spec, seed):
         else:
             cv = Image.new("RGB", (CW, CH), (16, 20, 38))
         flash = 0.0
-        for L in spec.get("layers", []):
+        luz = spec.get("luz"); dirx = spec.get("dirx", -1)
+        if luz and _luz is None: _load_luz()
+        lays = spec.get("layers", [])
+        if any("pie" in l_ for l_ in lays): lays = sorted(lays, key=lambda l_: (l_["p0"][1] if "pie" in l_ else -1))
+        for L in lays:
             p0 = L.get("p0", [0.5, 0.5]); p1 = L.get("p1", p0); t0, t1 = L.get("t", [0, 0]); u = 1.0 if t1 <= t0 else _EASE[L.get("ease", "io")]((lt - t0) / (t1 - t0))
             px = _lerp(p0[0], p1[0], u); py = _lerp(p0[1], p1[1], u); s = _lerp(L.get("s0", 0.4), L.get("s1", L.get("s0", 0.4)), u)
             r = _lerp(L.get("r0", 0), L.get("r1", L.get("r0", 0)), u); al = _lerp(L.get("a0", 1.0), L.get("a1", L.get("a0", 1.0)), u)
@@ -371,16 +386,22 @@ def _layers_scene(ep, spec, seed):
                 if d_ >= 0.35: bola = True
                 elif d_ >= 0:
                     k_ = d_ / 0.35; sx = 1 + 0.15 * k_; sy = 1 - 0.2 * k_; s *= max(0.0, 1 - in_back(k_) * 0.0 - k_ * 0.4); flash = max(flash, 1 - k_)
-            img = _limg(_os.path.join(_ASSETS, ep, L["src"] + ".png"))
+            img = _limg(_apath(ep, L["src"]))
             if bola:
                 k2 = out_back(min(1.0, (lt - tc - 0.35) / 0.3)); s *= 0.62 * k2
             h = max(2, int(CH * s * sy)); w = max(2, int(img.width * h / img.height * sx / sy))
             im2 = img.resize((w, h), Image.BILINEAR)
             if r: im2 = im2.rotate(r, resample=Image.BICUBIC, expand=True)
             if al < 1: im2.putalpha(im2.getchannel("A").point(lambda v, a=al: int(v * a)))
-            cv.paste(im2, (int(px * CW - im2.width / 2), int(py * CH - im2.height / 2)), im2)
+            if luz and L.get("luz", 1) and _luz is not None: im2 = _luz.relight(im2, luz, dirx)
+            if L.get("pie"):
+                fx_, fy_ = int(px * CW), int(py * CH)
+                if luz and _luz is not None: _luz.sombra(cv, im2, fx_, fy_, luz, dirx)
+                cv.paste(im2, (fx_ - im2.width // 2, fy_ - im2.height), im2)
+            else:
+                cv.paste(im2, (int(px * CW - im2.width / 2), int(py * CH - im2.height / 2)), im2)
             if bola:
-                bi = _limg(_os.path.join(_ASSETS, ep, "L_B.png")); hb = int(CH * _lerp(L.get("s0", 0.4), L.get("s1", L.get("s0", 0.4)), u) * 1.05)
+                bi = _limg(_apath(ep, "L_B")); hb = int(CH * _lerp(L.get("s0", 0.4), L.get("s1", L.get("s0", 0.4)), u) * 1.05)
                 b2 = bi.resize((max(2, int(bi.width * hb / bi.height)), hb), Image.BILINEAR)
                 b2 = b2.rotate(r, resample=Image.BICUBIC, expand=True) if r else b2
                 cv.paste(b2, (int(px * CW - b2.width / 2), int(py * CH - b2.height / 2)), b2)

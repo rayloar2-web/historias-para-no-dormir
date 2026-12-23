@@ -1,0 +1,51 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .stroke { stroke: #10131f; stroke-width: 8px; stroke-linejoin: round; stroke-linecap: round; }
+      .bg-sky { fill: #2d2a4a; }
+      .bg-ground { fill: #3d3b66; }
+      .danger { fill: #d8324a; }
+      .light { fill: #ffc94a; }
+      .house-wall { fill: #f0c39a; }
+      .house-roof { fill: #d99a6c; }
+      .tree-trunk { fill: #a86b45; }
+    </style>
+  </defs>
+
+  <!-- Fondo -->
+  <rect id="sky" width="720" height="576" class="bg-sky" />
+  <rect id="ground" y="576" width="720" height="704" class="bg-ground" />
+
+  <!-- Plano 3: Auto lejano -->
+  <g id="car-far" class="stroke" transform="translate(500, 520) scale(0.6)">
+    <rect width="100" height="40" fill="#a86b45" />
+    <circle cx="20" cy="40" r="15" fill="#10131f" />
+    <circle cx="80" cy="40" r="15" fill="#10131f" />
+    <rect x="10" y="5" width="30" height="20" fill="#d8324a" />
+  </g>
+
+  <!-- Plano 2: Casas bajas -->
+  <g id="houses" class="stroke">
+    <path d="M50 576 V350 L150 280 L250 350 V576" fill="#f0c39a" />
+    <path d="M50 350 L150 280 L250 350 Z" fill="#d99a6c" />
+    <path d="M300 576 V400 L400 350 L500 400 V576" fill="#f0c39a" />
+    <path d="M300 400 L400 350 L500 400 Z" fill="#d99a6c" />
+  </g>
+
+  <!-- Plano 1: Vereda, Arbol y Farol -->
+  <path id="sidewalk" d="M0 650 H720 V750 H0 Z" fill="#a86b45" class="stroke" />
+  
+  <g id="tree" class="stroke">
+    <rect x="600" y="500" width="30" height="200" class="tree-trunk" />
+    <circle cx="615" cy="450" r="60" fill="#2d2a4a" stroke="#10131f" stroke-width="8" />
+  </g>
+
+  <g id="lamp-post" class="stroke">
+    <rect x="100" y="400" width="10" height="300" fill="#10131f" />
+    <circle cx="105" cy="380" r="30" class="light" />
+    <rect x="90" y="365" width="30" height="30" class="light" />
+  </g>
+
+  <!-- Peligro -->
+  <rect id="danger-sign" x="350" y="600" width="50" height="50" class="danger" />
+</svg>

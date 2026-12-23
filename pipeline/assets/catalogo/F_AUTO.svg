@@ -1,0 +1,41 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      path, rect, circle { stroke: #10131f; stroke-width: 8px; stroke-linejoin: round; stroke-linecap: round; }
+    </style>
+  </defs>
+
+  <!-- Fondo: Cielo/Noche -->
+  <rect id="bg-sky" x="0" y="0" width="720" height="576" fill="#2d2d4a" />
+  
+  <!-- Fondo: Suelo/Carretera -->
+  <rect id="bg-ground" x="0" y="576" width="720" height="704" fill="#1e1e35" />
+  
+  <!-- Plano 3: Paisaje exterior a través del parabrisas -->
+  <path id="landscape-distant" d="M0 576 L200 400 L520 400 L720 576 Z" fill="#3a3a60" />
+  <path id="road-center" d="M320 576 L360 400 L400 576 Z" fill="#252540" />
+
+  <!-- Plano 2: Parabrisas y marco del auto -->
+  <rect id="windshield" x="120" y="250" width="480" height="326" fill="#4a4a75" />
+  <path id="car-frame" d="M120 576 L120 250 L200 150 L520 150 L600 250 L600 576 Z" fill="none" stroke="#10131f" stroke-width="8" />
+
+  <!-- Plano 1: Interior, Asientos y Volante -->
+  <!-- Asiento Izquierdo -->
+  <path id="seat-left" d="M50 1280 L50 700 L250 650 L280 1280 Z" fill="#a86b45" />
+  <!-- Asiento Derecho -->
+  <path id="seat-right" d="M670 1280 L670 700 L470 650 L440 1280 Z" fill="#a86b45" />
+  
+  <!-- Volante -->
+  <circle id="steering-wheel-rim" cx="360" cy="700" r="80" fill="none" />
+  <path id="steering-wheel-spokes" d="M360 620 L360 780 M280 700 L440 700" fill="none" />
+
+  <!-- Detalles de peligro y luz -->
+  <!-- Luz dorada arriba izquierda (reflejo) -->
+  <circle id="light-source" cx="150" cy="300" r="40" fill="#ffc94a" />
+  
+  <!-- Indicador de peligro (luz de tablero) -->
+  <rect id="danger-indicator" x="340" y="540" width="40" height="20" fill="#d8324a" />
+
+  <!-- Consola/Tablero -->
+  <path id="dashboard" d="M0 576 L720 576 L680 650 L40 650 Z" fill="#d99a6c" />
+</svg>

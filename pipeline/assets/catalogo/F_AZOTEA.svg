@@ -1,0 +1,48 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .outline { stroke: #10131f; stroke-width: 8px; stroke-linejoin: round; stroke-linecap: round; }
+    </style>
+  </defs>
+
+  <!-- Fondo a sangre -->
+  <rect width="720" height="1280" fill="#2d2d44"/>
+  
+  <!-- Horizonte -->
+  <rect x="0" y="576" width="720" height="704" fill="#3b3b59" class="outline"/>
+  
+  <!-- Ciudad lejana (Plano 3) -->
+  <g id="ciudad_lejana">
+    <rect x="50" y="450" width="80" height="126" fill="#1e1e30" class="outline"/>
+    <rect x="150" y="480" width="60" height="96" fill="#1e1e30" class="outline"/>
+    <rect x="500" y="420" width="100" height="156" fill="#1e1e30" class="outline"/>
+    <rect x="620" y="490" width="70" height="86" fill="#1e1e30" class="outline"/>
+  </g>
+
+  <!-- Luna (Luz dorada) -->
+  <circle id="luna" cx="120" cy="150" r="60" fill="#ffc94a" class="outline"/>
+
+  <!-- Terraza (Plano 2) -->
+  <g id="terraza">
+    <rect x="100" y="576" width="520" height="200" fill="#4a4a6a" class="outline"/>
+    <!-- Tanque de agua -->
+    <rect id="tanque" x="450" y="380" width="120" height="196" fill="#5c5c82" class="outline"/>
+    <rect id="tapa_tanque" x="440" y="360" width="140" height="20" fill="#5c5c82" class="outline"/>
+  </g>
+
+  <!-- Soga con sabanas (Plano 1 - Primer plano) -->
+  <g id="soga_y_sabanas">
+    <line x1="0" y1="300" x2="720" y2="300" stroke="#10131f" stroke-width="8"/>
+    <path d="M150 300 L150 550 L250 550 L250 300 Z" fill="#d1d1e0" class="outline"/>
+    <path d="M400 300 L400 500 L500 500 L500 300 Z" fill="#d1d1e0" class="outline"/>
+  </g>
+
+  <!-- Elemento de peligro (Rojo) -->
+  <g id="peligro_borde">
+    <path d="M600 650 L640 600 L680 650 Z" fill="#d8324a" class="outline"/>
+  </g>
+
+  <!-- Luz unica arriba a la izquierda (Reflejo en tanque) -->
+  <polygon points="450,380 480,380 450,410" fill="#ffc94a"/>
+
+</svg>

@@ -299,9 +299,9 @@ def post(img, T, lt, scene, idx):
     # bloom
     small = img.resize((W // 6, H // 6), Image.BILINEAR)
     bright = np.asarray(small).astype(np.float32)
-    bright = np.clip(bright - 90, 0, 255) * 2.2
+    bright = np.clip(bright - (185 if STORY.get('directed') else 90), 0, 255) * (1.2 if STORY.get('directed') else 2.2)
     bl = Image.fromarray(np.clip(bright, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(5)).resize((W, H), Image.BICUBIC)
-    a = 255 - (255 - a) * (255 - np.asarray(bl).astype(np.float32) * 0.9) / 255  # screen
+    a = 255 - (255 - a) * (255 - np.asarray(bl).astype(np.float32) * (0.35 if STORY.get('directed') else 0.9)) / 255  # screen
     # grade: cool shadows, warm highlights
     lum = a.mean(axis=2, keepdims=True) / 255
     a = a * np.array([0.96, 1.0, 1.08]) * (1 - lum) + a * np.array([1.08, 1.0, 0.9]) * lum

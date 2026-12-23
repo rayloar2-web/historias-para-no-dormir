@@ -1,0 +1,19 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <g stroke="#10131f" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Marco Exterior -->
+    <rect x="180" y="256" width="360" height="768" fill="#ffffff" />
+    
+    <!-- Division central del marco -->
+    <line x1="360" y1="256" x2="360" y2="1024" stroke="#10131f" stroke-width="8" />
+    <line x1="180" y1="640" x2="540" y2="640" stroke="#10131f" stroke-width="8" />
+    
+    <!-- Vidrios (4 paneles) -->
+    <rect x="200" y="276" width="140" height="344" fill="#2c3e50" />
+    <rect x="380" y="276" width="140" height="344" fill="#2c3e50" />
+    <rect x="200" y="660" width="140" height="344" fill="#2c3e50" />
+    <rect x="380" y="660" width="140" height="344" fill="#2c3e50" />
+    
+    <!-- Detalles de peligro (rojo) en las esquinas del marco -->
+    <path d="M180 256 L200 276 M540 256 L520 276 M180 1024 L200 1004 M540 1024 L520 1004" stroke="#d8324a" stroke-width="12" />
+  </g>
+</svg>

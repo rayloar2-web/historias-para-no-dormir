@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280"><g stroke="#10131f" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+<g id="brazo_atras">
+  <path d="M452 470 C500 520 512 610 500 700 L456 700 C462 620 450 560 424 520Z" fill="#2f5fa8"/>
+  <path d="M456 700 L500 700 C508 740 492 768 474 766 C454 762 450 730 456 700Z" fill="#f0c39a"/>
+</g>
+<g id="piernas">
+  <path d="M272 760 L356 760 L350 1130 L280 1130Z" fill="#2f5fa8"/>
+  <path d="M364 760 L448 760 L440 1130 L370 1130Z" fill="#2f5fa8"/>
+</g>
+<g id="pies">
+  <path d="M280 1130 L350 1130 L350 1180 L236 1180 C236 1150 260 1140 280 1130Z" fill="#10131f"/>
+  <path d="M370 1130 L440 1130 C462 1140 484 1150 484 1180 L370 1180Z" fill="#10131f"/>
+</g>
+<g id="torso">
+  <path d="M268 460 C310 436 410 436 452 460 C468 560 462 680 452 780 L268 780 C258 680 252 560 268 460Z" fill="#2f5fa8"/>
+  <rect x="320" y="500" width="80" height="20" fill="#ffc94a"/>
+  <rect x="280" y="740" width="160" height="40" fill="#10131f"/>
+</g>
+<g id="brazo_adelante">
+  <path d="M268 470 C220 520 208 610 220 700 L264 700 C258 620 270 560 296 520Z" fill="#2f5fa8"/>
+  <path d="M220 700 L264 700 C270 740 266 768 246 766 C228 764 212 740 220 700Z" fill="#f0c39a"/>
+</g>
+<g id="cuello">
+  <path d="M328 400 L392 400 L396 452 C376 470 344 470 324 452Z" fill="#f0c39a"/>
+</g>
+<g id="cabeza">
+  <path d="M252 250 C250 150 470 150 468 250 C470 350 430 420 360 420 C290 420 250 350 252 250Z" fill="#f0c39a"/>
+</g>
+<g id="ojos">
+  <ellipse cx="312" cy="282" rx="27" ry="32" fill="#fff"/>
+  <ellipse cx="408" cy="282" rx="27" ry="32" fill="#fff"/>
+  <circle cx="312" cy="286" r="12" fill="#10131f"/>
+  <circle cx="408" cy="286" r="12" fill="#10131f"/>
+</g>
+<g id="nariz_boca" fill="none">
+  <path d="M360 300 L350 334 L366 336"/>
+  <path d="M322 372 Q360 392 398 372"/>
+  <path d="M320 350 L400 350" stroke="#10131f" stroke-width="6"/>
+</g>
+<g id="pelo">
+  <path d="M260 220 C260 150 460 150 460 220 Z" fill="#10131f"/>
+</g>
+<g id="accesorio">
+  <path d="M240 220 L480 220 L460 180 L260 180 Z" fill="#2f5fa8"/>
+  <path d="M280 180 L440 180 L460 140 L260 140 Z" fill="#2f5fa8"/>
+  <rect x="340" y="220" width="40" height="20" fill="#ffc94a"/>
+</g>
+</g></svg>

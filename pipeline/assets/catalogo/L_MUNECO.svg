@@ -1,0 +1,26 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <g stroke="#10131f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Traje Bordo -->
+    <path fill="#800020" d="M260 550h200v250c0 100-200 100-200 0z"/>
+    <path fill="#800020" d="M280 400l-60 150h360l-60-150z"/>
+    
+    <!-- Cuerpo de Porcelana (Piel #f0c39a) -->
+    <path fill="#f0c39a" d="M310 250c0-60 100-60 100 0v150h-100z"/>
+    <path fill="#f0c39a" d="M280 400h160v50h-160z"/>
+    
+    <!-- Manos -->
+    <circle fill="#f0c39a" cx="240" cy="650" r="40"/>
+    <circle fill="#f0c39a" cx="480" cy="650" r="40"/>
+    
+    <!-- Grietas (Detalle de terror) -->
+    <path fill="none" stroke="#10131f" stroke-width="4" d="M360 250l-20 40m40 10l-30 50m60-80l20 30"/>
+    
+    <!-- Sonrisa pintada (Rojo #d8324a) -->
+    <path fill="none" stroke="#d8324a" stroke-width="6" d="M330 360c20 20 60 20 80 0"/>
+    <path fill="none" stroke="#d8324a" stroke-width="4" d="M330 360l-10-10m90 0l10-10"/>
+    
+    <!-- Botones dorados (#ffc94a) -->
+    <circle fill="#ffc94a" cx="360" cy="500" r="15"/>
+    <circle fill="#ffc94a" cx="360" cy="580" r="15"/>
+  </g>
+</svg>
