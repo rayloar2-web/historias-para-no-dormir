@@ -1,30 +1,35 @@
-[
- {
-  "score": 7,
-  "ok": false,
-  "issues": [
-   {
-    "t": "00:00",
-    "type": "ritmo",
-    "severity": "media",
-    "detail": "El gancho es efectivo, pero el texto inicial es demasiado grande y ocupa gran parte de la pantalla, dificultando la visibilidad de la animación.",
-    "fix": "Reducir el tamaño de la fuente y ajustar la posición para que no obstruya los elementos visuales clave."
-   },
-   {
-    "t": "00:05",
-    "type": "animacion_robotica",
-    "severity": "baja",
-    "detail": "Los movimientos de los personajes son muy lineales y carecen de easing, lo que les da un aspecto artificial.",
-    "fix": "Aplicar curvas de easing (ease-in-out) a las animaciones de los personajes para que se sientan más fluidas y naturales."
-   },
-   {
-    "t": "00:15",
-    "type": "escena_estatica",
-    "severity": "media",
-    "detail": "Hay momentos donde la escena permanece demasiado estática, lo que puede reducir la retención del espectador.",
-    "fix": "Añadir un ligero movimiento de cámara (zoom in lento o paneo) para mantener el dinamismo visual durante los diálogos."
-   }
-  ],
-  "summary": "El video tiene una narrativa de terror sólida y un buen gancho inicial. Para mejorar, es necesario pulir la fluidez de las animaciones y ajustar la composición de los subtítulos."
- }
-]
+{
+ "score": 6,
+ "ok": false,
+ "issues": [
+  {
+   "t": "00:00",
+   "type": "ritmo",
+   "severity": "alta",
+   "detail": "El gancho inicial es demasiado lento y no genera suficiente intriga inmediata.",
+   "fix": "Acelerar la entrada de texto y añadir un efecto de sonido de suspenso al inicio."
+  },
+  {
+   "t": "00:05",
+   "type": "escena_estatica",
+   "severity": "media",
+   "detail": "La escena se mantiene estática durante demasiado tiempo, perdiendo dinamismo.",
+   "fix": "Añadir un ligero zoom in o movimiento de cámara lento (pan) a los personajes."
+  },
+  {
+   "t": "00:15",
+   "type": "animacion_robotica",
+   "severity": "media",
+   "detail": "Los movimientos de los personajes son lineales y carecen de fluidez.",
+   "fix": "Aplicar curvas de easing (ease-in-out) a todas las animaciones de los personajes."
+  },
+  {
+   "t": "00:30",
+   "type": "sync",
+   "severity": "baja",
+   "detail": "La sincronización entre la voz en off y la aparición de los subtítulos tiene un ligero desfase.",
+   "fix": "Ajustar los keyframes de los subtítulos para que coincidan exactamente con el inicio de cada palabra."
+  }
+ ],
+ "summary": "El video tiene una narrativa interesante pero sufre de animaciones rígidas y falta de dinamismo visual. Se requiere mejorar el ritmo de edición y añadir movimiento de cámara para retener la atención."
+}
