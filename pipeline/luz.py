@@ -22,11 +22,11 @@ def relight(im, luz, dirx):
     o = rgb.convert('RGBA'); o.putalpha(a); return o
 def sombra(cv, im, px, py, luz, dirx):
     """Dibuja en cv la sombra; (px, py) = punto de apoyo de los pies. Llamar ANTES de pegar el recorte."""
-    p = LUZ[luz]; w = im.width; h = max(2, int(im.height * .2)); a = im.getchannel('A').resize((w, h))
+    p = LUZ[luz]; w = im.width; h = max(2, int(im.height * .26)); a = im.getchannel('A').resize((w, h))
     k = -dirx * p['largo']; pad = int(abs(k) * h)
     s = a.transform((w + pad, h), Image.AFFINE, (1, k, -k * h if k >= 0 else -pad - k * h, 0, 1, 0))
-    s = s.filter(ImageFilter.GaussianBlur(3)).point(lambda v: int(v * p['suelo']))
+    s = s.filter(ImageFilter.GaussianBlur(3)).point(lambda v: int(v * min(255, p['suelo'] * 1.35)))
     cv.paste((8, 10, 22), (px - w // 2 - (pad if k < 0 else 0), py - h), s)
-    ew, eh = int(w * .42), max(3, int(im.height * .018)); c = Image.new('L', (ew * 2, eh * 4), 0)   # contacto
-    ImageDraw.Draw(c).ellipse([4, eh, ew * 2 - 4, eh * 3], fill=170); c = c.filter(ImageFilter.GaussianBlur(eh // 2 + 1))
+    ew, eh = int(w * .55), max(3, int(im.height * .018)); c = Image.new('L', (ew * 2, eh * 4), 0)   # contacto
+    ImageDraw.Draw(c).ellipse([4, eh, ew * 2 - 4, eh * 3], fill=215); c = c.filter(ImageFilter.GaussianBlur(eh // 2 + 1))
     cv.paste((8, 10, 22), (px - ew, py - eh * 2), c)

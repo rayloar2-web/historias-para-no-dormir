@@ -107,8 +107,16 @@ def pasillo():
     L["fog"] = dict(y=.5, a=55); L["luz"] = ("tubo", 0); return L
 
 BUILD = {"calle": calle, "casa": casa, "pasillo": pasillo}
+SH = {"calle": [(292, 1562, 120), (170, 1760, 520)], "casa": [(90, 1562, 150), (900, 1370, 360), (540, 1700, 380)], "plaza": [(292, 1562, 120), (880, HZ + 150, 300)],
+      "dormitorio": [(760, HZ + 80, 200), (450, HZ + 80, 420)], "sotano": [(180, HZ + 66, 240), (390, HZ + 66, 190)], "cocina": [(200, HZ + 64, 300)], "azotea": [(820, HZ + 110, 260)], "tienda": [(850, HZ + 66, 340)], "bosque": []}
+def _depth(L):
+    """oscurece el piso hacia el horizonte y los bordes: refuerza la profundidad"""
+    g = np.zeros((CH, CW), np.uint8); y = np.arange(CH)[:, None]; v = np.clip((HZ + 140 - y) / 260.0, 0, 1) * 70 + np.clip((y - 1500) / 420.0, 0, 1) * 90
+    x = np.arange(CW)[None, :]; v = v + (np.abs(x - CW / 2) / (CW / 2)) ** 3 * 70
+    im = Image.new("RGBA", (CW, CH), (4, 6, 16, 0)); im.putalpha(Image.fromarray(np.clip(v, 0, 140).astype(np.uint8))); L["fg"].insert(0, (im, 1.0))
 def build(name):
-    if name not in _C: _C[name] = BUILD[name]()
+    if name not in _C:
+        _C[name] = BUILD[name](); _C[name]["sh"] = SH.get(name, []); _depth(_C[name])
     return _C[name]
 
 

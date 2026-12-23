@@ -349,6 +349,7 @@ def _limg(path):
 def _lerp(a, b, u): return a + (b - a) * u
 
 
+_ALT = {'L_ABUELA': .80, 'L_NINO': .62, 'L_CHICA': .86, 'C_SOMBRA': 1.25, 'C_ARBOL': 1.3, 'C_NENA': .80, 'C_MUNECO': .62, 'L_SOMBRA': .95, 'L_MONSTRUO': 1.1}
 _GL = {}
 _FOG = []
 
@@ -356,6 +357,10 @@ _FOG = []
 def _mk_glow(size, c):
     import escenarios as _E
     return _E._glow(size, c, 255)
+
+
+def _mk_sh(w):
+    h = max(8, int(w * 0.22)); im = Image.new("L", (w, h), 0); ImageDraw.Draw(im).ellipse([w * 0.06, h * 0.12, w * 0.94, h * 0.88], fill=150); return im.filter(ImageFilter.GaussianBlur(w * 0.05))
 
 
 def _fog():
@@ -398,6 +403,8 @@ def _layers_scene(ep, spec, seed):
             _rig = _R; esc = _E.build(spec["esc"]); luz, dirx = esc["luz"]; fxe = fx + 0.015 * math.sin(lt * 0.9 + seed)
             cv = Image.new("RGB", (CW, CH), (8, 10, 22))
             for lim, par in esc["back"]: _paste_par(cv, lim, par, fxe)
+            for (sx_, sy_, sw_) in esc.get("sh", []):
+                sh_ = _GL.setdefault(("sh", sw_), _mk_sh(sw_)); cv.paste((4, 6, 16), (int(sx_ - sw_ / 2), int(sy_ - sw_ * 0.11)), sh_)
         if luz and _luz is None: _load_luz()
         lays = spec.get("layers", [])
         if any("pie" in l_ for l_ in lays): lays = sorted(lays, key=lambda l_: (l_["p0"][1] if "pie" in l_ else -1))
@@ -406,6 +413,8 @@ def _layers_scene(ep, spec, seed):
             px = _lerp(p0[0], p1[0], u); py = _lerp(p0[1], p1[1], u); s = _lerp(L.get("s0", 0.4), L.get("s1", L.get("s0", 0.4)), u)
             r = _lerp(L.get("r0", 0), L.get("r1", L.get("r0", 0)), u); al = _lerp(L.get("a0", 1.0), L.get("a1", L.get("a0", 1.0)), u)
             sx = sy = 1.0
+            if esc and L.get("pie") and not L.get("fixs"):   # tamaño segun profundidad: s = altura * (pie - horizonte)
+                s = _ALT.get(L.get("rig") or L.get("src"), 0.98) * L.get("k", 1.0) * max(0.05, py - 0.45)
             if "sway" in L: r += L["sway"][0] * math.sin(2 * math.pi * L["sway"][1] * lt + seed)
             if "bob" in L: py += L["bob"][0] * math.sin(2 * math.pi * L["bob"][1] * lt)
             if "pulse" in L:   # [amplitud, tiempos de latido...]
@@ -438,6 +447,10 @@ def _layers_scene(ep, spec, seed):
             if r: im2 = im2.rotate(r, resample=Image.BICUBIC, expand=True)
             if al < 1: im2.putalpha(im2.getchannel("A").point(lambda v, a=al: int(v * a)))
             if luz and L.get("luz", 1) and _luz is not None: im2 = _luz.relight(im2, luz, dirx)
+            if esc and L.get("pie"):
+                hz_ = max(0.0, min(1.0, 1.0 - (py - 0.45) / 0.5)) * 0.42
+                if hz_ > 0.02:
+                    a_ = im2.getchannel("A"); im2 = Image.blend(im2.convert("RGB"), Image.new("RGB", im2.size, (46, 50, 92)), hz_).convert("RGBA"); im2.putalpha(a_)
             if L.get("pie"):
                 fx_, fy_ = int(px * CW), int(py * CH)
                 if luz and _luz is not None: _luz.sombra(cv, im2, fx_, fy_, luz, dirx)
