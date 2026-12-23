@@ -384,7 +384,7 @@ _CLOUD = []
 
 
 def _hh(i, k=1):
-    return ((i * 2654435761 + k * 40503) & 0xFFFFFFFF) / 4294967296.0
+    v = (i * 2654435761 + k * 3266489917 + 374761393) & 0xFFFFFFFF; v = ((v ^ (v >> 15)) * 2246822519) & 0xFFFFFFFF; v = ((v ^ (v >> 13)) * 3266489917) & 0xFFFFFFFF; return (v ^ (v >> 16)) / 4294967296.0
 
 
 def _fx(cv, esc, lt, stage):
@@ -451,7 +451,7 @@ def _layers_scene(ep, spec, seed):
             cv = _IMG_CACHE[bgp].copy()
         else:
             cv = Image.new("RGB", (CW, CH), (16, 20, 38))
-        flash = 0.0
+        flash = 0.0; hud = []
         luz = spec.get("luz"); dirx = spec.get("dirx", -1)
         esc = None
         if spec.get("esc"):
@@ -465,8 +465,13 @@ def _layers_scene(ep, spec, seed):
                 sh_ = _GL.get(("sh", sw_)) or _GL.setdefault(("sh", sw_), _mk_sh(sw_)); cv.paste((4, 6, 16), (int(sx_ - sw_ / 2), int(sy_ - sw_ * 0.11)), sh_)
         if luz and _luz is None: _load_luz()
         lays = spec.get("layers", [])
-        if any("pie" in l_ for l_ in lays): lays = sorted(lays, key=lambda l_: (l_["p0"][1] if "pie" in l_ else -1))
+        if any("pie" in l_ or "ord" in l_ for l_ in lays): lays = sorted(lays, key=lambda l_: (l_.get("ord", l_["p0"][1] if "pie" in l_ else -1)))
         for L in lays:
+            if "tw" in L or "blink_w" in L or "ev_w" in L:   # tiempos atados a la palabra N de la linea
+                _w = globals().get("WT", [0.5] * 60); L = dict(L)
+                if "tw" in L: L["t"] = [_w[L["tw"]], _w[L["tw"]] + 0.22]; L.setdefault("ease", "out"); L.setdefault("a0", 0); L.setdefault("a1", 1)
+                if "blink_w" in L: L["blinkat"] = _w[L["blink_w"]] + L.get("toff", 0.0)
+                if "ev_w" in L: L["evt"] = _w[L["ev_w"]]
             p0 = L.get("p0", [0.5, 0.5]); p1 = L.get("p1", p0); t0, t1 = L.get("t", [0, 0]); u = 1.0 if t1 <= t0 else _EASE[L.get("ease", "io")]((lt - t0) / (t1 - t0))
             px = _lerp(p0[0], p1[0], u); py = _lerp(p0[1], p1[1], u); s = _lerp(L.get("s0", 0.4), L.get("s1", L.get("s0", 0.4)), u)
             r = _lerp(L.get("r0", 0), L.get("r1", L.get("r0", 0)), u); al = _lerp(L.get("a0", 1.0), L.get("a1", L.get("a0", 1.0)), u)
@@ -501,7 +506,7 @@ def _layers_scene(ep, spec, seed):
             if L.get("rig"):
                 if _rig is None:
                     import rig as _R; _rig = _R
-                rimg, bb = _rig.pose(L["rig"], lt + L.get("toff", 0.0), L.get("anim", "idle"), L.get("speed", 1.0), L.get("flip", False), L.get("mouth"), True, bool(bola))
+                rimg, bb = _rig.pose(L["rig"], lt + L.get("toff", 0.0), L.get("anim", "idle"), L.get("speed", 1.0), L.get("flip", False), L.get("mouth"), True, bool(bola), L.get("noblink", False), L.get("blinkat"), L.get("gaze"), _lerp(L.get("ev0", 0.0), L.get("ev1", L.get("ev0", 0.0)), min(1.0, max(0.0, (lt - L.get("evt", 0.0)) / 0.5))))
                 if L.get("flip"): bb = (720 - bb[2], bb[1], 720 - bb[0], bb[3])
                 _cl = max(0, bb[0] - (320 if L['rig'].startswith('C_') else 110)); _ct = max(0, bb[1] - 40)
                 img = rimg.crop((max(0, bb[0] - (320 if L['rig'].startswith('C_') else 110)), max(0, bb[1] - 40), min(720, bb[2] + (320 if L['rig'].startswith('C_') else 110)), bb[3])); hb0 = bb[3] - bb[1]
@@ -516,16 +521,20 @@ def _layers_scene(ep, spec, seed):
             im2 = img.resize((w, h), Image.BILINEAR)
             if r: im2 = im2.rotate(r, resample=Image.BICUBIC, expand=True)
             if al < 1: im2.putalpha(im2.getchannel("A").point(lambda v, a=al: int(v * a)))
-            if luz and L.get("luz", 1) and _luz is not None: im2 = _luz.relight(im2, luz, dirx)
+            if L.get("sil"):   # silueta proyectada en la pared
+                a_ = im2.getchannel("A").filter(ImageFilter.GaussianBlur(7)).point(lambda v, k=L["sil"]: int(v * k)); im2 = Image.new("RGBA", im2.size, (6, 5, 14, 255)); im2.putalpha(a_)
+            elif luz and L.get("luz", 1) and _luz is not None: im2 = _luz.relight(im2, luz, dirx)
             if L.get("dark"):   # se funde con la oscuridad: oscurece el recorte
                 a_ = im2.getchannel("A"); im2 = Image.blend(im2.convert("RGB"), Image.new("RGB", im2.size, (3, 4, 10)), L["dark"]).convert("RGBA"); im2.putalpha(a_)
-            if esc and L.get("pie"):
+            if esc and L.get("pie") and not L.get("fixs"):
                 hz_ = max(0.0, min(1.0, 1.0 - (py - 0.45) / 0.5)) * 0.42
                 if hz_ > 0.02:
                     a_ = im2.getchannel("A"); im2 = Image.blend(im2.convert("RGB"), Image.new("RGB", im2.size, (46, 50, 92)), hz_).convert("RGBA"); im2.putalpha(a_)
+            if L.get("hud"):   # carteles: se pegan al final, sin que los apague la luz de la escena
+                hud.append((im2, (int(px * CW - im2.width / 2), int(py * CH - im2.height / 2)))); continue
             if L.get("pie"):
                 fx_, fy_ = int(px * CW), int(py * CH)
-                if luz and _luz is not None and al > 0.02: _luz.sombra(cv, im2, fx_, fy_, luz, dirx)
+                if luz and _luz is not None and al > 0.02 and not L.get("nosh"): _luz.sombra(cv, im2, fx_, fy_, luz, dirx)
                 cv.paste(im2, (fx_ - im2.width // 2, fy_ - im2.height), im2)
             else:
                 cv.paste(im2, (int(px * CW - im2.width / 2), int(py * CH - im2.height / 2)), im2)
@@ -560,6 +569,7 @@ def _layers_scene(ep, spec, seed):
                 for ox in (-off, CW - off):
                     cv.paste((150, 160, 200), (ox, int(esc["fog"]["y"] * CH)), fg_.point(lambda v, a=fa / 255.0: int(v * a)))
             for lim, par in esc["fg"]: _paste_par(cv, lim, par, fxe)
+        for hi_, hp_ in hud: cv.paste(hi_, hp_, hi_)
         z = _lerp(z0, z1, e); cw, ch = CW / z, CH / z
         x0 = max(0.0, min(CW - cw, fx * CW - cw / 2)); y0 = max(0.0, min(CH - ch, fy * CH - ch / 2))
         img = cv.resize((W, H), Image.BILINEAR, box=(x0, y0, x0 + cw, y0 + ch))

@@ -258,13 +258,36 @@ def calle_auto():
 BUILD["calle_auto"] = calle_auto
 
 
+def _comedor(vela=0):
+    """comedor de Nochebuena visto de frente (la mesa y la gente van en capas, ver mesa.py). vela: 0 lampara, 1 vela, 2 a oscuras"""
+    L = _base(); w = _wall((46, 74, 96), (30, 50, 72), (52, 82, 106)); d = ImageDraw.Draw(w)
+    d.rectangle([0, 1010, CW, CH], fill=(40, 30, 40, 255)); d.rectangle([0, 1000, CW, 1024], fill=(214, 200, 184, 255))
+    for (x0, y0, x1, y1) in ((60, 330, 230, 540), (290, 420, 420, 580)):
+        d.rectangle([x0, y0, x1, y1], fill=(196, 160, 96, 255)); d.rectangle([x0 + 14, y0 + 14, x1 - 14, y1 - 14], fill=(58, 62, 92, 255)); d.ellipse([(x0 + x1) // 2 - 26, y0 + 46, (x0 + x1) // 2 + 26, y0 + 108], fill=(150, 130, 130, 255)); d.pieslice([(x0 + x1) // 2 - 50, y0 + 105, (x0 + x1) // 2 + 50, y0 + 235], 180, 360, fill=(110, 90, 110, 255))
+    d.rectangle([60, 556, 230, 560], fill=(20, 30, 44, 255)); _win(d, 720, 300, 990, 720)
+    d.polygon([(690, 280), (770, 280), (724, 760), (680, 760)], fill=(150, 36, 58, 255)); d.polygon([(1020, 280), (940, 280), (986, 760), (1030, 760)], fill=(150, 36, 58, 255)); d.rectangle([670, 268, 1040, 288], fill=(196, 160, 96, 255))
+    d.ellipse([500, 300, 640, 440], fill=(236, 226, 206, 255), outline=(120, 80, 50, 255), width=12); d.line([(570, 370), (570, 322)], fill=(16, 19, 31, 255), width=7); d.line([(570, 370), (563, 334)], fill=(16, 19, 31, 255), width=9)   # reloj: casi las 12
+    import math as _m
+    for i in range(0, 1081, 6): y = 150 + 46 * abs(_m.sin(i / 1080 * _m.pi * 3)); d.ellipse([i - 13, y - 13, i + 13, y + 13], fill=(26, 84, 60, 255))   # guirnalda
+    if vela: w = Image.blend(w.convert("RGB"), Image.new("RGB", w.size, (14, 9, 18) if vela == 2 else (196, 112, 58)), .88 if vela == 2 else .62).convert("RGBA")
+    L["back"].append((w, 1.0))
+    if vela == 1: L["glows"] += [dict(x=.5, y=.5, r=.75, c=(255, 150, 60), a=120, flick=2), dict(x=.5, y=.53, r=.22, c=(255, 226, 150), a=150, flick=1)]
+    elif vela == 0: L["glows"].append(dict(x=.5, y=.2, r=.7, c=(255, 214, 140), a=70, flick=1))
+    L["luz"] = ("vela" if vela else "lampara", 0); return L
+BUILD.update({"comedor": lambda: _comedor(0), "comedor_vela": lambda: _comedor(1), "comedor_osc": lambda: _comedor(2)})
+
 # ---------- vida: efectos animados por escenario (los dibuja el motor, ver _fx en scenes_extra2.py) ----------
 def _tree_pts(n=16, seed=3):
     r = random.Random(seed); out = []
     for _ in range(n):
         y = r.randint(930, 1290); w = max(20, (y - 850) * .5); x = 900 + r.randint(-int(w), int(w)); out.append((x, y, r.choice([(255, 80, 90), (255, 214, 90), (120, 200, 255), (160, 255, 160)])))
     return out
+import math as _mm
+_GUIR = [(int(i * 60 + 30), int(170 + 46 * abs(_mm.sin((i * 60 + 30) / 1080 * _mm.pi * 3))), [(255, 80, 90), (255, 214, 90), (120, 200, 255), (160, 255, 160)][i % 4]) for i in range(18)]
 FX = {
+ "comedor": [dict(t="blink", st="pre", pts=_GUIR, hz=.7), dict(t="twinkle", st="pre", n=26, box=(734, 320, 976, 700)), dict(t="motes", st="post", n=22, box=(100, 300, 980, 1000))],
+ "comedor_vela": [dict(t="twinkle", st="pre", n=26, box=(734, 320, 976, 700)), dict(t="motes", st="post", n=26, box=(300, 500, 800, 1100))],
+ "comedor_osc": [dict(t="twinkle", st="pre", n=26, box=(734, 320, 976, 700))],
  "calle": [dict(t="twinkle", st="pre", n=40, box=(0, 0, 1080, 700)), dict(t="cloud", st="pre", x=810, y=320), dict(t="snow", st="post", n=70)],
  "casa": [dict(t="blink", st="pre", pts=_tree_pts(), hz=.8), dict(t="motes", st="post", n=26, box=(40, 700, 520, 1500)), dict(t="cloud", st="pre", x=820, y=420)],
  "pasillo": [dict(t="drop", st="post")],

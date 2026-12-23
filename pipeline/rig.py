@@ -75,7 +75,7 @@ def _rot(img, ang, c, dx=0, dy=0, out=None):
     out.alpha_composite(img.transform((x1 - x0, y1 - y0), Image.AFFINE, (co, si, cx - co * X - si * Y, -si, co, cy + si * X - co * Y), resample=Image.BILINEAR), (x0, y0))
     return out
 
-def pose(name, t, anim="idle", speed=1.0, flip=False, mouth=None, blink=True, nohead=False):
+def pose(name, t, anim="idle", speed=1.0, flip=False, mouth=None, blink=True, nohead=False, noblink=False, blinkat=None, gaze=None, evil=0.0):
     """devuelve (imagen RGBA 720x1280 con la pose, bbox base)"""
     parts, bb = load(name); ph = 2 * math.pi * 1.05 * speed * t
     a = dict(legL=0, legR=0, armF=0, armB=0, head=0, body_dy=0, hx=0)
@@ -105,7 +105,17 @@ def pose(name, t, anim="idle", speed=1.0, flip=False, mouth=None, blink=True, no
     _rot(parts["legR"], a["legR"], HIP["R"], out=out)
     _rot(parts["torso"], 0, (360, 600), hx, dy, out=out)
     hd = parts["head"].copy()
-    if blink and not name.startswith("C_") and ((t + 1.6) % 3.4) < 0.12:   # parpadeo: parpados del color de la piel
+    if (gaze or evil) and not name.startswith("C_"):   # mirada dirigida (gaze=[dx,dy]) y ojos/sonrisa de impostor (evil 0..1)
+        d = ImageDraw.Draw(hd, "RGBA"); gx, gy = gaze or (0, 0)
+        for cx in (312, 408):
+            w_ = tuple(int(255 + (12 - 255) * evil) for _ in range(3)) + (255,); d.ellipse([cx - 27, 250, cx + 27, 314], fill=w_, outline=(16, 19, 31, 255), width=5)
+            r_ = 12 - 7 * evil; pc = tuple(int(a_ + (b_ - a_) * evil) for a_, b_ in ((16, 255), (19, 240), (31, 225))); d.ellipse([cx + gx - r_, 285 + gy - r_, cx + gx + r_, 285 + gy + r_], fill=pc + (255,))
+        if evil > .02:
+            x_ = 38 + 40 * evil; d.chord([360 - x_, 330 - 26 * evil, 360 + x_, 368 + 40 * evil], 0, 180, fill=(30, 6, 14, 255), outline=(16, 19, 31, 255), width=5)
+            yc = (330 - 26 * evil + 368 + 40 * evil) / 2
+            for k_ in range(-3, 4): d.polygon([(360 + k_ * x_ / 4.2 - 8, yc), (360 + k_ * x_ / 4.2 + 8, yc), (360 + k_ * x_ / 4.2, yc + 20 * evil)], fill=(240, 236, 220, 255))
+    pd_ = (0 <= t - blinkat < 0.22) if blinkat is not None else ((t + 1.6) % 3.4) < 0.14
+    if blink and not noblink and not name.startswith("C_") and pd_:   # parpadeo: parpados del color de la piel
         sk = parts["head"].getpixel((360, 215)); d = ImageDraw.Draw(hd, "RGBA")
         for cx in (312, 408): d.ellipse([cx - 30, 280 - 6, cx + 30, 296 + 10], fill=sk); d.line([cx - 24, 292, cx + 24, 292], fill=(16, 19, 31, 255), width=5)
     if mouth and not name.startswith("C_"):   # boca abierta: hablar (se mueve) o miedo (fija)
