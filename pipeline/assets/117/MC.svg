@@ -1,0 +1,501 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="bg_wall" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#080c14"/>
+      <stop offset="40%" stop-color="#0e1520"/>
+      <stop offset="100%" stop-color="#141c28"/>
+    </linearGradient>
+
+    <linearGradient id="window_glow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1a2b3c" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#080c14" stop-opacity="0.9"/>
+    </linearGradient>
+
+    <!-- Candle Lighting Radial Gradients -->
+    <radialGradient id="candle_glow_core" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff8db" stop-opacity="1"/>
+      <stop offset="25%" stop-color="#ffbf42" stop-opacity="0.8"/>
+      <stop offset="55%" stop-color="#d65a12" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#111722" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="candle_glow_wide" cx="50%" cy="75%" r="70%">
+      <stop offset="0%" stop-color="#ff9922" stop-opacity="0.45"/>
+      <stop offset="35%" stop-color="#9e4310" stop-opacity="0.2"/>
+      <stop offset="70%" stop-color="#121824" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#070a10" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Upward Dramatic Light on Face -->
+    <linearGradient id="upward_face_light" x1="50%" y1="100%" x2="50%" y2="0%">
+      <stop offset="0%" stop-color="#f8a34d" stop-opacity="0.95"/>
+      <stop offset="25%" stop-color="#b65721" stop-opacity="0.7"/>
+      <stop offset="55%" stop-color="#483238" stop-opacity="0.5"/>
+      <stop offset="85%" stop-color="#1a2332" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#0a0f18" stop-opacity="0.98"/>
+    </linearGradient>
+
+    <!-- Daughter Red Coat Gradient -->
+    <linearGradient id="coat_red" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#540f16"/>
+      <stop offset="50%" stop-color="#3b080d"/>
+      <stop offset="100%" stop-color="#1c0306"/>
+    </linearGradient>
+
+    <!-- Christmas Baubles Gradient -->
+    <radialGradient id="bauble_glow" cx="35%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#e62e3d"/>
+      <stop offset="40%" stop-color="#8f111b"/>
+      <stop offset="90%" stop-color="#2b0004"/>
+      <stop offset="100%" stop-color="#0f0002"/>
+    </radialGradient>
+
+    <!-- Wood Floor Perspective Gradient -->
+    <linearGradient id="wood_floor" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#131720"/>
+      <stop offset="50%" stop-color="#171b22"/>
+      <stop offset="100%" stop-color="#090c10"/>
+    </linearGradient>
+
+    <!-- Table Surface Gradient -->
+    <linearGradient id="table_top" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#1c232c"/>
+      <stop offset="40%" stop-color="#141920"/>
+      <stop offset="100%" stop-color="#080a0e"/>
+    </linearGradient>
+
+    <!-- Candle Flame Shape Fill -->
+    <linearGradient id="flame_inner" x1="50%" y1="100%" x2="50%" y2="0%">
+      <stop offset="0%" stop-color="#0055ff" stop-opacity="0.8"/>
+      <stop offset="15%" stop-color="#ffeedd"/>
+      <stop offset="60%" stop-color="#ffaa00"/>
+      <stop offset="100%" stop-color="#dd2200"/>
+    </linearGradient>
+
+    <!-- Cinematic Vignette -->
+    <radialGradient id="vignette" cx="50%" cy="50%" r="60%">
+      <stop offset="50%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="85%" stop-color="#000000" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.95"/>
+    </radialGradient>
+
+    <!-- Atmosphere / Mist Filter -->
+    <filter id="mist_blur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+
+    <filter id="subtle_mist" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+
+    <filter id="candle_haze" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="25"/>
+    </filter>
+  </defs>
+
+  <!-- ================= LAYER 1: BACKGROUND (Cold Argentine Dining Room) ================= -->
+  <!-- Base Back Wall -->
+  <rect x="0" y="0" width="720" height="1280" fill="url(#bg_wall)"/>
+
+  <!-- Wallpaper Pattern (Stripe & Classic French/Argentine Decaying Damask) -->
+  <g opacity="0.04" stroke="#8ca3c7" stroke-width="1">
+    <path d="M 0,0 L 0,850 M 45,0 L 45,850 M 90,0 L 90,850 M 135,0 L 135,850 M 180,0 L 180,850 M 225,0 L 225,850 M 270,0 L 270,850 M 315,0 L 315,850 M 360,0 L 360,850 M 405,0 L 405,850 M 450,0 L 450,850 M 495,0 L 495,850 M 540,0 L 540,850 M 585,0 L 585,850 M 630,0 L 630,850 M 675,0 L 675,850 M 720,0 L 720,850" />
+  </g>
+
+  <!-- High Window with Cold Night Outside (Left side) -->
+  <g id="window_background" opacity="0.65">
+    <!-- Window Recess & Frame -->
+    <polygon points="20,120 180,150 180,520 20,560" fill="#070c14" stroke="#131b26" stroke-width="3"/>
+    <polygon points="28,135 170,162 170,510 28,545" fill="url(#window_glow)"/>
+    <!-- Window Panes & Grille -->
+    <line x1="99" y1="148" x2="99" y2="528" stroke="#090e17" stroke-width="4"/>
+    <line x1="28" y1="260" x2="170" y2="280" stroke="#090e17" stroke-width="4"/>
+    <line x1="28" y1="390" x2="170" y2="400" stroke="#090e17" stroke-width="4"/>
+    <!-- Rain Streaks on Glass -->
+    <path d="M 50,180 L 45,240 M 120,200 L 112,310 M 80,320 L 75,410 M 140,340 L 135,460 M 60,430 L 56,510" stroke="#48607a" stroke-width="1" opacity="0.3"/>
+  </g>
+
+  <!-- Argentine Wooden Wainscoting (Boiserie lower-mid wall) -->
+  <g id="boiserie">
+    <rect x="0" y="580" width="720" height="220" fill="#0b1019"/>
+    <!-- Moldings & Recessed Panels -->
+    <line x1="0" y1="580" x2="720" y2="580" stroke="#1a2330" stroke-width="5"/>
+    <line x1="0" y1="590" x2="720" y2="590" stroke="#06080e" stroke-width="3"/>
+
+    <!-- Wood Panels Behind Characters -->
+    <rect x="25" y="610" width="130" height="170" fill="#080c13" stroke="#141a24" stroke-width="2"/>
+    <rect x="180" y="610" width="160" height="170" fill="#080c13" stroke="#141a24" stroke-width="2"/>
+    <rect x="365" y="610" width="160" height="170" fill="#080c13" stroke="#141a24" stroke-width="2"/>
+    <rect x="550" y="610" width="145" height="170" fill="#080c13" stroke="#141a24" stroke-width="2"/>
+    <line x1="0" y1="800" x2="720" y2="800" stroke="#1a2330" stroke-width="6"/>
+  </g>
+
+  <!-- Gloomy Sideboard (Aparador Clásico) on the Right with Christmas elements -->
+  <g id="aparador_furniture">
+    <!-- Top Shelf Outline -->
+    <polygon points="520,380 720,350 720,580 520,580" fill="#070a10"/>
+    <path d="M 520,380 L 720,350 L 720,360 L 520,390 Z" fill="#131922"/>
+    <!-- Shadowed Glass Cabinet Shelves -->
+    <line x1="530" y1="440" x2="710" y2="420" stroke="#141c28" stroke-width="2"/>
+    <line x1="530" y1="510" x2="710" y2="495" stroke="#141c28" stroke-width="2"/>
+
+    <!-- Somber Dried Pine Branch in Vase (Decoración Navideña austera) -->
+    <path d="M 640,490 Q 635,430 600,380 Q 580,350 560,330" stroke="#0d141f" stroke-width="3" fill="none"/>
+    <path d="M 600,380 Q 630,360 650,340 M 580,350 Q 560,320 540,310" stroke="#0b1018" stroke-width="2" fill="none"/>
+    <!-- Dull Dark Glass Baubles (Red Accent allowed) -->
+    <circle cx="600" cy="385" r="14" fill="url(#bauble_glow)"/>
+    <circle cx="600" cy="385" r="14" fill="#000000" opacity="0.3"/>
+    <path d="M 598,371 L 602,371 L 600,366 Z" fill="#665533"/>
+    <!-- Faint reflection on glass sphere -->
+    <ellipse cx="596" cy="380" rx="3" ry="1.5" fill="#ff9999" opacity="0.3" transform="rotate(-30 596 380)"/>
+
+    <circle cx="645" cy="345" r="10" fill="url(#bauble_glow)"/>
+    <circle cx="645" cy="345" r="10" fill="#000000" opacity="0.4"/>
+    <path d="M 643,335 L 647,335 L 645,331 Z" fill="#665533"/>
+
+    <!-- Vintage Vase -->
+    <ellipse cx="640" cy="510" rx="16" ry="6" fill="#17202c"/>
+    <path d="M 626,510 C 624,475 632,460 635,445 L 645,445 C 648,460 656,475 654,510 Z" fill="#101722"/>
+  </g>
+
+  <!-- Cold Distant Flooring (Tiles/Baldosas Clásicas) -->
+  <g id="floor_tiles" opacity="0.35">
+    <path d="M 0,800 L 720,800 L 720,950 L 0,950 Z" fill="url(#wood_floor)"/>
+    <!-- Perspective Tile Joint Lines -->
+    <line x1="70" y1="800" x2="0" y2="920" stroke="#05070a" stroke-width="2"/>
+    <line x1="200" y1="800" x2="110" y2="950" stroke="#05070a" stroke-width="2"/>
+    <line x1="340" y1="800" x2="290" y2="950" stroke="#05070a" stroke-width="2"/>
+    <line x1="480" y1="800" x2="490" y2="950" stroke="#05070a" stroke-width="2"/>
+    <line x1="610" y1="800" x2="680" y2="950" stroke="#05070a" stroke-width="2"/>
+  </g>
+
+  <!-- Ghostly/Chilly Fog Drift in the Background -->
+  <ellipse cx="380" cy="450" rx="340" ry="180" fill="#1a293d" opacity="0.12" filter="url(#mist_blur)"/>
+  <ellipse cx="180" cy="380" rx="160" ry="120" fill="#22364f" opacity="0.1" filter="url(#mist_blur)"/>
+
+
+  <!-- ================= LAYER 2: MIDGROUND (The Daughter, 40 years old) ================= -->
+  <!-- Placed slightly back-right in cold shadows, watching in silent grief/distress -->
+  <g id="character_daughter">
+    <!-- Cold ambient silhouette shadow -->
+    <path d="M 430,420 Q 445,330 490,325 Q 545,330 560,420 L 590,620 L 400,620 Z" fill="#06090e" opacity="0.8"/>
+
+    <!-- Dark Red Winter Coat Body -->
+    <path d="M 435,470 C 430,520 420,590 415,680 L 585,680 C 580,590 575,520 565,470 C 540,460 520,455 500,455 C 475,455 455,460 435,470 Z" fill="url(#coat_red)"/>
+    
+    <!-- Coat High Structured Collar -->
+    <path d="M 460,440 L 485,468 L 500,460 L 515,468 L 538,440 C 520,432 480,432 460,440 Z" fill="#36070b"/>
+    <!-- Coat Lapels and Seams -->
+    <path d="M 485,468 L 490,680" stroke="#1d0305" stroke-width="2.5"/>
+    <path d="M 515,468 L 510,680" stroke="#260408" stroke-width="2"/>
+    <!-- Subtle Cold Rim Highlight on Left Shoulder of Coat -->
+    <path d="M 435,475 C 432,510 425,565 422,620" stroke="#3d4e63" stroke-width="1.5" stroke-linecap="round" opacity="0.4"/>
+
+    <!-- Daughter's Neck -->
+    <path d="M 482,415 L 482,448 C 490,452 505,452 514,448 L 514,415 Z" fill="#2d2b38"/>
+
+    <!-- Daughter's Head / Face (40 years old, delicate, hollow cheeked, sorrowful) -->
+    <!-- Jaw and Face Shape -->
+    <path d="M 473,365 C 470,395 476,428 497,432 C 518,428 526,395 525,365 C 524,335 474,335 473,365 Z" fill="#3a3847"/>
+    <!-- Subtle Candle Under-bounce on her right chin/jawbone -->
+    <path d="M 476,395 C 478,415 488,428 498,430 C 493,425 487,412 485,395 Z" fill="#91522e" opacity="0.5"/>
+
+    <!-- Facial Features in Cold Murk -->
+    <!-- Eyes (tired, swollen from weeping, looking at the father) -->
+    <ellipse cx="486" cy="374" rx="4.5" ry="2.5" fill="#1b1c26"/>
+    <ellipse cx="510" cy="374" rx="4.5" ry="2.5" fill="#1b1c26"/>
+    <circle cx="485.5" cy="374" r="1.3" fill="#08080c"/>
+    <circle cx="509.5" cy="374" r="1.3" fill="#08080c"/>
+    <!-- Under-eye dark bags -->
+    <path d="M 481,379 Q 486,383 491,379" stroke="#181822" stroke-width="1" fill="none"/>
+    <path d="M 506,379 Q 511,383 516,379" stroke="#181822" stroke-width="1" fill="none"/>
+    <!-- Subtle Glisten in Daughter's Eye -->
+    <circle cx="486" cy="373.5" r="0.6" fill="#8baec7" opacity="0.8"/>
+    <circle cx="510" cy="373.5" r="0.6" fill="#8baec7" opacity="0.8"/>
+    <!-- Nose -->
+    <path d="M 498,368 L 496,388 L 502,389" stroke="#252430" stroke-width="1.5" fill="none"/>
+    <!-- Sorrowful Mouth -->
+    <path d="M 490,405 Q 498,403 506,405" stroke="#251a22" stroke-width="1.8" fill="none"/>
+    <path d="M 493,408 Q 498,411 503,408" stroke="#1d1319" stroke-width="1" fill="none"/>
+
+    <!-- Brown Hair Tied Up (Pelo castaño atado en rodete) -->
+    <!-- Hair Volume -->
+    <path d="M 469,365 C 465,330 478,310 498,310 C 520,310 532,330 528,365 C 525,355 522,340 498,338 C 475,340 472,355 469,365 Z" fill="#1e1715"/>
+    <!-- Chignon / Bun at back of head -->
+    <ellipse cx="516" cy="320" rx="14" ry="12" fill="#15100e"/>
+    <path d="M 510,312 Q 520,315 526,324" stroke="#2c211c" stroke-width="1" fill="none"/>
+    <!-- Loose Strands of Hair -->
+    <path d="M 470,360 Q 466,390 469,415" stroke="#1a1412" stroke-width="1.2" fill="none"/>
+    <path d="M 524,360 Q 528,385 525,410" stroke="#1a1412" stroke-width="1.2" fill="none"/>
+  </g>
+
+
+  <!-- ================= LAYER 3: FOREGROUND MAIN SUBJECT ================= -->
+  <!-- Widower (70 years old), Front Close-up, Dramatic candle uplight from below -->
+  <g id="widower_main">
+    <!-- Deep Backing Silhouette for Separation -->
+    <path d="M 170,850 C 160,730 185,580 230,530 C 270,490 410,490 470,530 C 515,580 540,730 535,850 Z" fill="#04070b"/>
+
+    <!-- Gray Crew-Neck Sweater (Suéter gris cuello redondo) -->
+    <!-- Sweater Base Form -->
+    <path d="M 185,850 C 180,740 200,605 240,565 C 275,530 425,530 465,565 C 500,605 520,740 520,850 Z" fill="#1c242e"/>
+    <!-- Sweater Knit Folds & Shadowing -->
+    <path d="M 240,565 C 270,610 260,700 230,850" stroke="#12171f" stroke-width="14" fill="none" opacity="0.7"/>
+    <path d="M 465,565 C 435,610 445,700 475,850" stroke="#12171f" stroke-width="14" fill="none" opacity="0.7"/>
+    <path d="M 310,590 C 330,680 325,780 300,850" stroke="#10151c" stroke-width="10" fill="none" opacity="0.6"/>
+    <path d="M 390,590 C 370,680 375,780 400,850" stroke="#10151c" stroke-width="10" fill="none" opacity="0.6"/>
+
+    <!-- Intense Warm Upward Light Wash on Sweater Chest/Shoulders -->
+    <path d="M 260,610 Q 350,640 440,610 L 465,850 L 235,850 Z" fill="#3a271d" opacity="0.45"/>
+    <path d="M 285,635 Q 350,658 415,635 L 435,850 L 265,850 Z" fill="#663c1f" opacity="0.35"/>
+    <path d="M 310,660 Q 350,675 390,660 L 405,850 L 295,850 Z" fill="#b36224" opacity="0.25"/>
+
+    <!-- Crew Neck Collar Rim (Cuello Redondo) -->
+    <path d="M 292,545 C 300,578 330,595 352,595 C 374,595 404,578 412,545 C 402,570 376,584 352,584 C 328,584 302,570 292,545 Z" fill="#10141a" stroke="#273240" stroke-width="2"/>
+    <!-- Collar Ribbing Highlight from Candle Below -->
+    <path d="M 310,574 C 330,587 374,587 394,574" stroke="#d4732a" stroke-width="2.5" fill="none" opacity="0.8"/>
+
+    <!-- Neck and Throat with Aged Wrinkled Anatomy & Adam's Apple -->
+    <path d="M 310,540 L 310,480 C 325,485 375,485 394,480 L 394,540 C 375,565 325,565 310,540 Z" fill="#20222a"/>
+    <!-- Upward Warm Light on Trachea / Sternocleidomastoid Bands -->
+    <path d="M 336,535 L 340,490 L 350,495 L 344,535 Z" fill="#aa5825" opacity="0.7"/>
+    <path d="M 366,535 L 362,490 L 354,495 L 358,535 Z" fill="#aa5825" opacity="0.7"/>
+    <!-- Adam's Apple lit steeply from bottom -->
+    <polygon points="352,495 344,510 360,510" fill="#e68035" opacity="0.85"/>
+    <polygon points="352,495 344,502 360,502" fill="#381b12" opacity="0.6"/>
+
+    <!-- Head & Face (70 years old, grieving, gaunt, haunted) -->
+    <!-- Base Cranium and Ears -->
+    <!-- Left Ear -->
+    <path d="M 248,355 C 242,335 244,305 258,295 C 265,315 264,350 258,370 C 250,370 248,362 248,355 Z" fill="#242630"/>
+    <path d="M 250,345 C 252,355 256,362 258,362" stroke="#d4732a" stroke-width="1.5" fill="none" opacity="0.6"/>
+    <!-- Right Ear -->
+    <path d="M 456,355 C 462,335 460,305 446,295 C 439,315 440,350 446,370 C 454,370 456,362 456,355 Z" fill="#242630"/>
+    <path d="M 454,345 C 452,355 448,362 446,362" stroke="#8c471c" stroke-width="1.5" fill="none" opacity="0.4"/>
+
+    <!-- Main Face Shape (Gaunt cheeks, square aged jaw) -->
+    <path d="M 258,290 C 255,220 310,180 352,180 C 394,180 449,220 446,290 C 445,340 435,375 422,410 C 405,445 378,460 352,460 C 326,460 299,445 282,410 C 269,375 259,340 258,290 Z" fill="#1a1c24"/>
+
+    <!-- Upward Lit Chiaroscuro Mask on Face (Candle is low, so chin, under-nose, lower eyelids catch fire; forehead stays dark) -->
+    <path d="M 276,400 C 295,438 322,456 352,456 C 382,456 409,438 428,400 C 418,370 405,345 400,315 C 378,325 326,325 304,315 C 299,345 286,370 276,400 Z" fill="url(#upward_face_light)"/>
+
+    <!-- Deep Sunken Cheek Contours (Aged, hollow) -->
+    <path d="M 276,360 C 295,370 305,395 315,425" stroke="#1c110f" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.8"/>
+    <path d="M 428,360 C 409,370 399,395 389,425" stroke="#1c110f" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.8"/>
+
+    <!-- Forehead Wrinkles (Luz tenue ascendente corta) -->
+    <path d="M 315,245 Q 352,240 389,245" stroke="#2d3340" stroke-width="2" fill="none" opacity="0.7"/>
+    <path d="M 308,260 Q 352,253 396,260" stroke="#373e4d" stroke-width="2" fill="none" opacity="0.7"/>
+    <path d="M 318,272 Q 352,267 386,272" stroke="#484f5e" stroke-width="1.8" fill="none" opacity="0.6"/>
+
+    <!-- Sorrowful Brow & Glabella (Fruncido por angustia) -->
+    <path d="M 342,285 Q 346,298 344,310" stroke="#181318" stroke-width="2" fill="none"/>
+    <path d="M 362,285 Q 358,298 360,310" stroke="#181318" stroke-width="2" fill="none"/>
+    <path d="M 348,292 L 356,292" stroke="#181318" stroke-width="2"/>
+
+    <!-- Eyebrows (Thick, white, bushy, arched in grief) -->
+    <!-- Left Brow -->
+    <path d="M 290,305 C 305,295 330,294 344,302" stroke="#adb7c4" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+    <path d="M 293,303 C 306,293 328,292 342,300" stroke="#e8edf5" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+    <!-- Right Brow -->
+    <path d="M 414,305 C 399,295 374,294 360,302" stroke="#adb7c4" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+    <path d="M 411,303 C 398,293 376,292 362,300" stroke="#e8edf5" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+
+    <!-- Deep Set Eye Sockets (Deep horror chiaroscuro: Sockets dark on top, lit from below) -->
+    <ellipse cx="320" cy="328" rx="19" ry="14" fill="#0d0f14"/>
+    <ellipse cx="384" cy="328" rx="19" ry="14" fill="#0d0f14"/>
+
+    <!-- Lower Eyelids Catching Direct Flame Uplight -->
+    <path d="M 305,334 Q 320,344 336,334" stroke="#ffaa55" stroke-width="2.5" fill="none"/>
+    <path d="M 368,334 Q 384,344 400,334" stroke="#ffaa55" stroke-width="2.5" fill="none"/>
+
+    <!-- Eyes (Watery, Red-rimmed, Haunted, Grieving) -->
+    <!-- Sclera (Muddy, shadowed) -->
+    <path d="M 308,328 C 310,320 330,320 333,328 C 330,335 310,335 308,328 Z" fill="#4a4747"/>
+    <path d="M 371,328 C 373,320 393,320 396,328 C 393,335 373,335 371,328 Z" fill="#4a4747"/>
+    <!-- Irises (Dilated, reflecting candle) -->
+    <circle cx="321" cy="327" r="5.5" fill="#1b120c"/>
+    <circle cx="383" cy="327" r="5.5" fill="#1b120c"/>
+    <circle cx="321" cy="327" r="3" fill="#000000"/>
+    <circle cx="383" cy="327" r="3" fill="#000000"/>
+    <!-- Sharp Candle Reflection in Pupils (The sorrowful glint) -->
+    <circle cx="322" cy="329" r="1.3" fill="#fff5d6"/>
+    <circle cx="384" cy="329" r="1.3" fill="#fff5d6"/>
+    <circle cx="320.5" cy="329.8" r="0.8" fill="#ff9900"/>
+    <circle cx="382.5" cy="329.8" r="0.8" fill="#ff9900"/>
+
+    <!-- Tear Tracks Glistening on Aged Skin -->
+    <path d="M 322,335 Q 320,360 324,380" stroke="#fce2aa" stroke-width="1.2" opacity="0.65" fill="none"/>
+    <path d="M 382,335 Q 384,360 380,380" stroke="#fce2aa" stroke-width="0.8" opacity="0.5" fill="none"/>
+
+    <!-- Nose (Strong, prominent, aged bridge, lit fiercely underneath) -->
+    <!-- Nose Shadow Sides -->
+    <path d="M 346,306 L 340,365 L 332,382 L 344,386 L 352,387 L 360,386 L 372,382 L 364,365 L 358,306 Z" fill="#321c17"/>
+    <!-- Bright Underside of Nose (Horror uplight) -->
+    <path d="M 334,378 C 342,374 362,374 370,378 C 365,387 339,387 334,378 Z" fill="#ffa750"/>
+    <!-- Nostrils (Deep black slits) -->
+    <ellipse cx="343" cy="380" rx="3.5" ry="2" fill="#130805" transform="rotate(-15 343 380)"/>
+    <ellipse cx="361" cy="380" rx="3.5" ry="2" fill="#130805" transform="rotate(15 361 380)"/>
+    <!-- Nose Tip Highlight from below -->
+    <ellipse cx="352" cy="373" rx="4.5" ry="3.5" fill="#ffbd73" opacity="0.9"/>
+
+    <!-- Nasolabial Folds (Deep lines from nose to mouth corners) -->
+    <path d="M 336,375 C 326,395 320,418 316,432" stroke="#1e100d" stroke-width="3" fill="none"/>
+    <path d="M 368,375 C 378,395 384,418 388,432" stroke="#1e100d" stroke-width="3" fill="none"/>
+    <path d="M 338,378 C 329,398 324,418 320,432" stroke="#ea8838" stroke-width="1.5" fill="none" opacity="0.7"/>
+
+    <!-- Prominent White Mustache (Bigote blanco, denso, peinado hacia abajo) -->
+    <!-- Dark Undershape of Mustache -->
+    <path d="M 348,384 C 334,386 312,398 304,420 C 318,424 336,416 350,402 C 354,402 368,416 386,424 C 392,398 370,386 356,384 C 354,384 350,384 348,384 Z" fill="#1a1c22"/>
+    <!-- White Mustache Hair Texture & Form -->
+    <path d="M 349,385 C 335,387 315,398 306,421 C 319,422 336,413 349,401 C 355,401 372,413 385,421 C 389,398 369,387 355,385 Z" fill="#9daab8"/>
+    <!-- Fine Hair Strands (Illuminated vividly from underneath) -->
+    <g stroke="#ffffff" stroke-width="1" opacity="0.85">
+      <path d="M 348,387 Q 330,400 310,422"/>
+      <path d="M 349,390 Q 335,406 318,423"/>
+      <path d="M 350,394 Q 340,412 328,424"/>
+      <path d="M 352,387 Q 370,400 390,422"/>
+      <path d="M 351,390 Q 365,406 382,423"/>
+      <path d="M 350,394 Q 360,412 372,424"/>
+    </g>
+    <!-- Mustache Bright Golden Uplight Edge -->
+    <path d="M 307,422 C 322,424 338,416 350,403 C 362,416 378,424 393,422" stroke="#ffbd66" stroke-width="2.5" fill="none"/>
+
+    <!-- Mouth & Sorrowful Down-Turned Lips -->
+    <path d="M 334,425 Q 352,424 370,425" stroke="#100b0d" stroke-width="3" fill="none"/>
+    <!-- Lower Lip catching light -->
+    <path d="M 338,427 C 344,435 360,435 366,427" fill="#8f4325"/>
+    <path d="M 340,430 Q 352,437 364,430" stroke="#fca958" stroke-width="1.8" fill="none"/>
+
+    <!-- Aged Wrinkled Chin (Barbilla huesuda con luz dramática inferior) -->
+    <ellipse cx="352" cy="445" rx="14" ry="9" fill="#e27c2e" opacity="0.9"/>
+    <ellipse cx="352" cy="446" rx="8" ry="4" fill="#ffd185" opacity="0.8"/>
+    <!-- Chin crease -->
+    <path d="M 342,437 Q 352,440 362,437" stroke="#3d1b11" stroke-width="2" fill="none"/>
+    <path d="M 338,454 Q 352,458 366,454" stroke="#e07220" stroke-width="1.5" fill="none"/>
+
+    <!-- Short White Hair (Pelo blanco corto, ralo en sienes) -->
+    <!-- Base Hair Contour -->
+    <path d="M 256,295 C 252,240 280,185 352,185 C 424,185 452,240 448,295 C 438,255 420,205 352,205 C 284,205 266,255 256,295 Z" fill="#6d7a8a"/>
+    <path d="M 254,295 C 250,230 280,178 352,178 C 424,178 454,230 450,295 C 440,245 410,192 352,192 C 294,192 264,245 254,295 Z" fill="#cbd4df"/>
+    <!-- Hair Strands & Volume Details -->
+    <g stroke="#eef3f8" stroke-width="1.2" fill="none" opacity="0.75">
+      <!-- Left Temple Thin Hair -->
+      <path d="M 258,285 Q 266,245 295,225"/>
+      <path d="M 254,295 Q 260,260 282,240"/>
+      <path d="M 264,310 Q 262,275 276,260"/>
+      <!-- Crown -->
+      <path d="M 310,205 Q 352,195 394,205"/>
+      <path d="M 330,190 Q 352,185 374,190"/>
+      <path d="M 290,215 Q 352,202 414,215"/>
+      <!-- Right Temple Thin Hair -->
+      <path d="M 446,285 Q 438,245 409,225"/>
+      <path d="M 450,295 Q 444,260 422,240"/>
+      <path d="M 440,310 Q 442,275 428,260"/>
+    </g>
+    <!-- Cold Rim Light on Hair from high room ambient / window -->
+    <path d="M 270,215 C 310,185 394,185 434,215" stroke="#4a6582" stroke-width="2" fill="none" opacity="0.5"/>
+  </g>
+
+
+  <!-- ================= LAYER 4: CANDLE & TABLE (Lower Third, Clear & Uncluttered) ================= -->
+  <!-- Table Surface in Foreground (Tercio inferior despejado según prompt) -->
+  <g id="dining_table">
+    <!-- Table Horizon & Perspective Plane -->
+    <polygon points="0,870 720,870 720,1280 0,1280" fill="url(#table_top)"/>
+    <line x1="0" y1="870" x2="720" y2="870" stroke="#25303d" stroke-width="3"/>
+    <line x1="0" y1="873" x2="720" y2="873" stroke="#080b0f" stroke-width="2"/>
+
+    <!-- Subtle Grain of Dark Argentine Oak Table -->
+    <path d="M 0,940 Q 360,935 720,940 M 0,1030 Q 360,1020 720,1030 M 0,1140 Q 360,1125 720,1140" stroke="#10151c" stroke-width="1.5" fill="none" opacity="0.6"/>
+
+    <!-- Faint Reflection of Candle on Polished Dark Wood -->
+    <ellipse cx="360" cy="990" rx="90" ry="25" fill="#f58727" opacity="0.15" filter="url(#subtle_mist)"/>
+    <ellipse cx="360" cy="970" rx="40" ry="10" fill="#ffc366" opacity="0.25" filter="url(#subtle_mist)"/>
+
+    <!-- Lone Wilted Christmas Ornament / Ribbon on Table Edge (Red Accent Allowed) -->
+    <g id="table_ribbon" transform="translate(210, 930)">
+      <!-- Curled Satin Festive Ribbon (Dark Christmas Red) -->
+      <path d="M 0,40 C 25,25 45,55 70,35 C 85,22 80,5 65,15 C 50,25 40,5 20,20 C 5,30 -10,35 0,40 Z" fill="#690a12"/>
+      <path d="M 2,38 C 24,26 44,53 68,34" stroke="#aa1c28" stroke-width="1" fill="none"/>
+      <!-- Soft Shadow under ribbon -->
+      <path d="M -5,44 C 20,35 45,60 75,39" stroke="#05070a" stroke-width="3" fill="none" opacity="0.7"/>
+    </g>
+
+    <!-- The Solitary Warm Candle (Única Fuente de Luz) -->
+    <g id="the_candle" transform="translate(360, 920)">
+      <!-- Candle Cast Shadow Behind on table -->
+      <ellipse cx="0" cy="35" rx="55" ry="14" fill="#030508" opacity="0.9"/>
+
+      <!-- Old Heavy Brass Candlestick (Candelabro de Bronce Antiguo) -->
+      <!-- Base Plate -->
+      <ellipse cx="0" cy="32" rx="38" ry="10" fill="#2b1f11"/>
+      <ellipse cx="0" cy="30" rx="36" ry="9" fill="#52391b"/>
+      <ellipse cx="0" cy="29" rx="32" ry="7" fill="#805924"/>
+      <!-- Candlelight Brass Highlight on Lip -->
+      <path d="M -28,29 C -15,35 15,35 28,29" stroke="#ffc366" stroke-width="2" fill="none"/>
+
+      <!-- Candlestick Stem / Baluster -->
+      <path d="M -10,28 L -12,12 L -6,10 L -8,-8 L 8,-8 L 6,10 L 12,12 L 10,28 Z" fill="#422f18"/>
+      <path d="M -3,-8 L -3,28" stroke="#ffb74d" stroke-width="2" opacity="0.7"/>
+      <!-- Candle Sconce Cup -->
+      <ellipse cx="0" cy="-9" rx="15" ry="5" fill="#52391b"/>
+      <ellipse cx="0" cy="-11" rx="14" ry="4" fill="#26190a"/>
+
+      <!-- The Wax Candle Body (Tall, Pale Ivory, Dripping) -->
+      <path d="M -9,-11 L -8,-115 C -8,-118 8,-118 8,-115 L 9,-11 Z" fill="#d9d4cb"/>
+      <!-- Shadow Side of Candle -->
+      <path d="M 2,-115 L 8,-115 L 9,-11 L 3,-11 Z" fill="#69655f" opacity="0.5"/>
+      <!-- Melted Wax Drips (Lágrimas de cera) -->
+      <path d="M -8,-90 C -6,-85 -6,-70 -8,-65" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      <path d="M 0,-100 C 2,-90 3,-75 1,-60 C -0.5,-50 -0.5,-40 2,-30" stroke="#f0ece4" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <path d="M 7,-80 C 9,-75 8,-60 7,-55" stroke="#9e988f" stroke-width="2" stroke-linecap="round" fill="none"/>
+      <!-- Candle Top Concave Rim -->
+      <ellipse cx="0" cy="-115" rx="8" ry="3" fill="#36322b"/>
+      <ellipse cx="0" cy="-116" rx="6" ry="2" fill="#ffdd99"/>
+
+      <!-- Blackened Wick -->
+      <path d="M 0,-116 Q 3,-126 -2,-132" stroke="#1f140e" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      <circle cx="-1" cy="-131" r="1.5" fill="#ff3300"/>
+
+      <!-- Massive Warm Volumetric Radial Light Glow -->
+      <circle cx="0" cy="-135" r="180" fill="url(#candle_glow_core)" pointer-events="none"/>
+      <circle cx="0" cy="-135" r="380" fill="url(#candle_glow_wide)" pointer-events="none"/>
+
+      <!-- The Candle Flame (Realistic, Teardrop, Layered) -->
+      <!-- Flame Halo Glow -->
+      <ellipse cx="-2" cy="-145" rx="18" ry="32" fill="#ff6600" opacity="0.35" filter="url(#subtle_mist)"/>
+      <!-- Outer Flame -->
+      <path d="M 0,-128 C -9,-138 -9,-155 -2,-175 C 5,-155 5,-138 0,-128 Z" fill="url(#flame_inner)"/>
+      <!-- Bright Yellow Core -->
+      <path d="M 0,-130 C -5,-138 -5,-152 -2,-166 C 2,-152 2,-138 0,-130 Z" fill="#ffea75"/>
+      <!-- White Hot Center -->
+      <ellipse cx="-1" cy="-138" rx="2.5" ry="7" fill="#ffffff"/>
+      <!-- Blue Base of Flame (Oxygen-rich zone) -->
+      <ellipse cx="-0.5" cy="-129" rx="3.5" ry="2" fill="#2255ff" opacity="0.75"/>
+    </g>
+  </g>
+
+
+  <!-- ================= LAYER 5: ATMOSPHERIC HORROR OVERLAYS ================= -->
+  <!-- Subtle Cinematic Cold Fog Weaving Between Planes -->
+  <path d="M -50,750 Q 200,680 400,740 T 800,710 L 800,850 L -50,850 Z" fill="#141f2d" opacity="0.2" filter="url(#mist_blur)"/>
+
+  <!-- Dramatic Silhouette Framing / Vignette Overlay -->
+  <rect x="0" y="0" width="720" height="1280" fill="url(#vignette)" pointer-events="none"/>
+
+  <!-- Grain / Film Atmosphere Speckles (Very subtle, cold blue-gray dust) -->
+  <g fill="#7087a3" opacity="0.18">
+    <circle cx="95" cy="180" r="1"/>
+    <circle cx="210" cy="290" r="1.2"/>
+    <circle cx="480" cy="190" r="1"/>
+    <circle cx="620" cy="270" r="1.5"/>
+    <circle cx="150" cy="620" r="1"/>
+    <circle cx="580" cy="640" r="1.2"/>
+    <circle cx="280" cy="790" r="1"/>
+    <circle cx="450" cy="810" r="1.4"/>
+    <circle cx="110" cy="1050" r="1.2"/>
+    <circle cx="630" cy="1120" r="1"/>
+  </g>
+</svg>

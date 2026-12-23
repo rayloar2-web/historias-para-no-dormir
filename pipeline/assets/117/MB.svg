@@ -1,0 +1,505 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="100%" height="100%">
+  <defs>
+    <!-- Filtros de Iluminación y Niebla -->
+    <filter id="f-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="12" result="blur1" />
+      <feGaussianBlur in="SourceGraphic" stdDeviation="25" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur2" />
+        <feMergeNode in="blur1" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="f-candle-spread" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="60" />
+    </filter>
+
+    <filter id="f-fog-soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="30" />
+    </filter>
+
+    <filter id="f-shadow-blur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" />
+    </filter>
+
+    <!-- Gradientes Principales -->
+    <radialGradient id="grad-candle-light" cx="360" cy="690" r="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffe8a3" stop-opacity="1" />
+      <stop offset="12%" stop-color="#fca338" stop-opacity="0.8" />
+      <stop offset="30%" stop-color="#c85a17" stop-opacity="0.45" />
+      <stop offset="55%" stop-color="#3d2c29" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#0a0f16" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="grad-candle-core" cx="360" cy="685" r="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="35%" stop-color="#fff2a1" />
+      <stop offset="70%" stop-color="#fa8c16" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#d4380d" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Ambiente Frío General -->
+    <linearGradient id="grad-wall-ambient" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#080c12" />
+      <stop offset="45%" stop-color="#111823" />
+      <stop offset="100%" stop-color="#070a0e" />
+    </linearGradient>
+
+    <linearGradient id="grad-floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#141a22" />
+      <stop offset="50%" stop-color="#0e1319" />
+      <stop offset="100%" stop-color="#05070a" />
+    </linearGradient>
+
+    <!-- Ropa y Personajes -->
+    <linearGradient id="grad-coat-red" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#540b10" />
+      <stop offset="45%" stop-color="#3b060a" />
+      <stop offset="100%" stop-color="#1f0204" />
+    </linearGradient>
+
+    <linearGradient id="grad-coat-lit" x1="0" y1="0" x2="1" y2="0.3">
+      <stop offset="0%" stop-color="#7a141c" />
+      <stop offset="50%" stop-color="#4a0b10" />
+      <stop offset="100%" stop-color="#240407" />
+    </linearGradient>
+
+    <linearGradient id="grad-man-sweater" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#485361" />
+      <stop offset="50%" stop-color="#2d3642" />
+      <stop offset="100%" stop-color="#181f28" />
+    </linearGradient>
+
+    <!-- Manteles y Superficies -->
+    <linearGradient id="grad-tablecloth" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#4a5563" />
+      <stop offset="35%" stop-color="#343d47" />
+      <stop offset="70%" stop-color="#1e242b" />
+      <stop offset="100%" stop-color="#0d1014" />
+    </linearGradient>
+
+    <linearGradient id="grad-vignette" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#020406" stop-opacity="0.85" />
+      <stop offset="25%" stop-color="#020406" stop-opacity="0.1" />
+      <stop offset="70%" stop-color="#020406" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#010203" stop-opacity="0.95" />
+    </linearGradient>
+
+    <!-- Patrón de Azulejos de Fondo -->
+    <pattern id="pat-argentine-tiles" width="70" height="70" patternUnits="userSpaceOnUse" patternTransform="rotate(20)">
+      <path d="M 0 0 L 70 0 L 70 70 L 0 70 Z" fill="none" stroke="#1c2533" stroke-width="1.2" stroke-opacity="0.35" />
+      <circle cx="35" cy="35" r="14" fill="none" stroke="#1c2533" stroke-width="0.8" stroke-opacity="0.25" />
+      <path d="M 35 0 L 70 35 L 35 70 L 0 35 Z" fill="none" stroke="#18202c" stroke-width="0.8" stroke-opacity="0.2" />
+    </pattern>
+  </defs>
+
+  <!-- ================= CAPA 1: FONDO Y ESTRUCTURA (Comedor tradicional) ================= -->
+  <rect id="bg-wall" x="0" y="0" width="720" height="1280" fill="url(#grad-wall-ambient)" />
+
+  <!-- Azulejos y Molduras en Pared de Fondo -->
+  <g id="bg-wall-details" opacity="0.4">
+    <!-- Empapelado / Boiserie inferior en sombra -->
+    <rect x="0" y="280" width="720" height="360" fill="url(#pat-argentine-tiles)" />
+    <!-- Línea de guardasilla porteña -->
+    <rect x="0" y="276" width="720" height="10" fill="#0d141d" />
+    <line x1="0" y1="276" x2="720" y2="276" stroke="#222f3e" stroke-width="1.5" />
+    <line x1="0" y1="286" x2="720" y2="286" stroke="#05080c" stroke-width="2" />
+  </g>
+
+  <!-- Ventana Alta Tenebrosa y Fría (Persiana Americana entreabierta) -->
+  <g id="bg-window" opacity="0.35">
+    <rect x="40" y="50" width="160" height="200" fill="#0b1117" stroke="#19232f" stroke-width="6" />
+    <!-- Ranuras de persiana con reflejo azul acero fantasmal exterior -->
+    <path d="M 46 80 L 194 80 M 46 100 L 194 100 M 46 120 L 194 120 M 46 140 L 194 140 M 46 160 L 194 160 M 46 180 L 194 180 M 46 200 L 194 200 M 46 220 L 194 220" stroke="#314255" stroke-width="3" />
+    <!-- Vaho/Frío condensado exterior -->
+    <rect x="46" y="56" width="148" height="188" fill="#486581" opacity="0.08" />
+  </g>
+
+  <!-- Cuadro / Portarretrato Antiguo Torcido (Fondo derecho) -->
+  <g id="bg-frame" opacity="0.4" transform="rotate(-2.5, 610, 150)">
+    <rect x="540" y="70" width="130" height="170" fill="#0a0e14" stroke="#1f2937" stroke-width="5" />
+    <rect x="552" y="82" width="106" height="146" fill="#0f151e" />
+    <!-- Silueta fotográfica victoriana desvanecida e inquietante -->
+    <circle cx="605" cy="130" r="24" fill="#1b2430" />
+    <path d="M 575 195 C 575 160, 635 160, 635 195 Z" fill="#18202c" />
+  </g>
+
+  <!-- Ramillete Navideño Mustio Colgado en la Pared (Toque Rojo Solicitado: Cinta y Esferas) -->
+  <g id="bg-christmas-wreath" transform="translate(360, 110)">
+    <!-- Rama seca oscura desaturada -->
+    <path d="M -40 -10 C -20 -30, 20 -30, 40 -10 C 25 15, -25 15, -40 -10 Z" fill="none" stroke="#1c261e" stroke-width="8" stroke-linecap="round" />
+    <path d="M -30 -5 C -15 -20, 15 -20, 30 -5" fill="none" stroke="#121a14" stroke-width="4" stroke-dasharray="3,4" />
+    <!-- Cinta y Moño Rojo Navideño Oscuro -->
+    <path d="M 0 -18 C -15 -35, -35 -20, -12 -8 Z" fill="#6e1319" stroke="#3d070a" stroke-width="1" />
+    <path d="M 0 -18 C 15 -35, 35 -20, 12 -8 Z" fill="#6e1319" stroke="#3d070a" stroke-width="1" />
+    <!-- Colgantes del moño -->
+    <path d="M -5 -12 Q -15 15 -22 35 Q -14 25 -3 5 Z" fill="#580f14" />
+    <path d="M 5 -12 Q 15 15 22 35 Q 14 25 3 5 Z" fill="#580f14" />
+    <circle cx="0" cy="-14" r="5.5" fill="#8f1922" />
+    <!-- Esferas Navideñas Rojas Opacas (2 unidades) -->
+    <!-- Esfera 1 -->
+    <circle cx="-18" cy="10" r="10" fill="#610c12" stroke="#2b0306" stroke-width="1" />
+    <ellipse cx="-20" cy="7" rx="3.5" ry="2" fill="#9e1b24" opacity="0.7" />
+    <!-- Esfera 2 -->
+    <circle cx="16" cy="16" r="8.5" fill="#54090f" stroke="#240204" stroke-width="1" />
+    <ellipse cx="14" cy="13" rx="2.5" ry="1.5" fill="#85141c" opacity="0.6" />
+  </g>
+
+  <!-- Suelo de Comedor Argentino (Mosaico Calcareo Tradicional en Penumbra) -->
+  <g id="bg-floor">
+    <path d="M 0 780 L 720 780 L 720 1280 L 0 1280 Z" fill="url(#grad-floor)" />
+    <!-- Trama de junta de baldosas en fuga oblicua -->
+    <path d="M -100 1280 L 260 780 M 120 1280 L 330 780 M 340 1280 L 400 780 M 560 1280 L 470 780 M 780 1280 L 540 780" stroke="#080c10" stroke-width="2.5" />
+    <path d="M 0 840 L 720 840 M 0 920 L 720 920 M 0 1020 L 720 1020 M 0 1140 L 720 1140" stroke="#080c10" stroke-width="2.5" />
+  </g>
+
+
+  <!-- ================= CAPA 2: PERSONAJES (Sujetos en tercio superior / medio) ================= -->
+
+  <!-- ====== PERSONAJE 1: EL VIUDO (Izquierda, 70 años, suéter gris) ====== -->
+  <g id="char-widower">
+    <!-- Silueta Corporal / Espalda y Pecho -->
+    <path d="M 80 680 C 75 580, 110 460, 165 440 C 200 425, 255 435, 275 465 C 295 495, 310 570, 315 680 Z" fill="url(#grad-man-sweater)" />
+    
+    <!-- Brazo y Hombro Izquierdo en Sombra Fría Profunda -->
+    <path d="M 80 680 C 85 580, 105 500, 145 460 C 130 520, 115 600, 105 680 Z" fill="#141a22" />
+    
+    <!-- Pliegues y Textura de Lana Tejida del Suéter Gris -->
+    <!-- Cuello Redondo Clásico -->
+    <path d="M 195 442 C 215 456, 245 454, 260 438 C 248 450, 210 452, 195 442 Z" fill="#1c232c" stroke="#4f5d6f" stroke-width="3" />
+    <path d="M 200 448 C 220 460, 240 458, 255 444" fill="none" stroke="#68788d" stroke-width="1.5" stroke-dasharray="2,2" />
+    
+    <!-- Arrugas de la tela bajo iluminación lateral de la vela -->
+    <path d="M 235 460 Q 255 520, 290 570" fill="none" stroke="#485566" stroke-width="3.5" opacity="0.6" />
+    <path d="M 220 490 Q 240 540, 270 590" fill="none" stroke="#252d37" stroke-width="4" />
+    <path d="M 265 520 Q 285 570, 305 630" fill="none" stroke="#e09438" stroke-width="1.8" opacity="0.4" /> <!-- Brillo vela -->
+
+    <!-- Cuello Humano Anciano Enjuto y Tendones -->
+    <path d="M 208 444 L 210 395 C 225 396, 242 393, 248 440 Z" fill="#302927" />
+    <path d="M 230 405 Q 236 422, 238 442" stroke="#dca163" stroke-width="1.8" opacity="0.6" fill="none" />
+    <path d="M 215 410 Q 218 425, 215 440" stroke="#1d1b22" stroke-width="2" fill="none" />
+
+    <!-- Cabeza y Rasgos Faciales Realistas (70 años, demacrado, mirada fija vacía) -->
+    <!-- Contorno Cabeza e Iluminación de Tez -->
+    <path d="M 175 355 C 170 310, 190 270, 230 268 C 275 266, 292 300, 285 345 C 280 375, 265 405, 238 408 C 205 410, 178 390, 175 355 Z" fill="#2d292a" />
+    <!-- Iluminación cálida suave de la vela sobre el perfil derecho de la cara del viudo -->
+    <path d="M 232 270 C 265 272, 284 300, 280 342 C 276 372, 262 398, 238 406 C 248 390, 255 350, 248 315 C 244 292, 235 278, 232 270 Z" fill="#674632" opacity="0.8" />
+    <path d="M 252 295 C 274 318, 272 355, 264 380 C 267 362, 268 335, 256 312 Z" fill="#c47a38" opacity="0.85" />
+
+    <!-- Oreja Izquierda con detalle de cartílago -->
+    <path d="M 186 338 C 180 334, 176 345, 178 358 C 180 368, 187 372, 192 365" fill="#3b2b29" stroke="#1d1516" stroke-width="1.5" />
+
+    <!-- Pelo Blanco Corto de Anciano (Entradas pronunciadas, textura realista) -->
+    <!-- Masa base del cabello -->
+    <path d="M 175 330 C 170 310, 180 272, 222 266 C 255 262, 280 275, 284 302 C 275 292, 260 286, 252 290 C 240 295, 238 308, 225 305 C 205 302, 195 320, 175 330 Z" fill="#4b5563" />
+    <path d="M 176 324 C 178 295, 202 268, 232 266 C 262 264, 278 282, 282 305 C 275 288, 255 276, 234 276 C 204 276, 185 298, 176 324 Z" fill="#e2e8f0" opacity="0.85" />
+    <!-- Mechones sutiles pelo blanco -->
+    <path d="M 190 285 Q 210 274, 235 275 M 245 278 Q 265 285, 275 302 M 180 315 Q 188 295, 205 285" fill="none" stroke="#cbd5e1" stroke-width="1.2" stroke-linecap="round" />
+
+    <!-- Ojo Hundido con Ojeras y Párpados Caídos -->
+    <ellipse cx="250" cy="326" rx="9" ry="6" fill="#130e0e" />
+    <path d="M 242 324 Q 250 320, 258 322" stroke="#87532a" stroke-width="2" fill="none" /> <!-- Párpado superior bañado en luz tenue -->
+    <circle cx="251" cy="325" r="2.8" fill="#1c1615" />
+    <circle cx="252" cy="324" r="0.9" fill="#ffd599" /> <!-- Reflejo vela en pupila -->
+    <path d="M 240 334 C 245 338, 256 338, 262 332" fill="none" stroke="#1d1617" stroke-width="1.5" /> <!-- Ojera profunda -->
+
+    <!-- Ceja Grisacea Arqueada y Angustiada -->
+    <path d="M 240 316 Q 252 312, 264 316" fill="none" stroke="#cbd5e1" stroke-width="2.5" stroke-linecap="round" opacity="0.9" />
+
+    <!-- Nariz Aguileña Madura con Sombra Proyectada -->
+    <path d="M 264 315 L 273 344 L 263 352" fill="none" stroke="#663e22" stroke-width="2.5" stroke-linejoin="round" />
+    <polygon points="266,322 274,344 266,348 261,335" fill="#ab6a35" opacity="0.5" />
+    <ellipse cx="264" cy="350" rx="3" ry="2" fill="#150f0f" />
+
+    <!-- Bigote Blanco Espeso Tradicional Argentino -->
+    <path d="M 248 368 C 255 360, 270 358, 278 368 C 274 374, 264 376, 258 373 C 254 376, 246 374, 248 368 Z" fill="#94a3b8" />
+    <path d="M 252 368 C 258 362, 269 361, 277 368 C 272 372, 264 373, 258 371 C 255 373, 250 371, 252 368 Z" fill="#f1f5f9" opacity="0.9" />
+    <path d="M 260 365 L 262 374 M 266 364 L 270 372 M 272 366 L 276 371" stroke="#ffffff" stroke-width="0.8" />
+
+    <!-- Boca Abatida y Arrugas Peribucales Profundas -->
+    <path d="M 252 379 Q 258 382, 266 379" stroke="#1c1212" stroke-width="2" fill="none" />
+    <path d="M 248 362 Q 244 380, 248 395" fill="none" stroke="#1d1617" stroke-width="1.5" />
+    <!-- Arrugas de la Frente -->
+    <path d="M 235 292 Q 250 290, 260 295 M 238 300 Q 252 298, 262 303" fill="none" stroke="#4a3223" stroke-width="1.2" opacity="0.7" />
+
+    <!-- Mano Envejecida y Nudosa del Viudo sobre el Mantel -->
+    <!-- Brazo descendiendo hacia la mesa -->
+    <path d="M 265 610 Q 285 640, 290 685 L 245 685 Q 240 645, 235 610 Z" fill="#242c37" />
+    <g id="widower-hand" transform="translate(260, 680)">
+      <!-- Carpo y Nudillos con venas marcadas -->
+      <path d="M 0 10 C 5 -2, 35 -2, 42 12 C 40 28, 5 32, 0 10 Z" fill="#422f27" />
+      <path d="M 12 5 Q 20 2, 28 6" stroke="#c07d40" stroke-width="2" fill="none" opacity="0.7" />
+      <!-- Dedos apoyados rígidos sobre la mesa -->
+      <!-- Índice -->
+      <path d="M 32 8 C 45 9, 58 14, 62 20 C 58 24, 45 20, 32 16" fill="#5c3c2e" stroke="#1c1310" stroke-width="1.2" />
+      <path d="M 36 9 C 46 11, 55 15, 60 19" stroke="#d58c49" stroke-width="1.5" fill="none" opacity="0.8" />
+      <!-- Mayor -->
+      <path d="M 30 15 C 45 17, 56 22, 59 28 C 52 32, 42 27, 28 22" fill="#4d3226" stroke="#1a110e" stroke-width="1.2" />
+      <!-- Anular y Meñique en penumbra -->
+      <path d="M 24 22 C 36 26, 48 32, 48 38 C 42 41, 32 35, 20 28" fill="#38241b" />
+      <!-- Anillo de bodas envejecido (oro gastado en vela) -->
+      <ellipse cx="28" cy="24" rx="2.5" ry="4" fill="#d4881e" stroke="#683d06" stroke-width="0.8" />
+    </g>
+  </g>
+
+  <!-- ====== PERSONAJE 2: LA HIJA (Derecha, 40 años, tapado rojo oscuro) ====== -->
+  <g id="char-daughter">
+    <!-- Silueta Corporal / Tapado Rojo Elegante y Severo -->
+    <path d="M 405 680 C 410 570, 430 480, 465 445 C 500 425, 560 425, 595 450 C 640 480, 660 580, 665 680 Z" fill="url(#grad-coat-red)" />
+
+    <!-- Parte Iluminada del Abrigo por la Vela (Lado Izquierdo del Personaje) -->
+    <path d="M 405 680 C 410 570, 430 480, 465 445 C 480 435, 510 435, 520 460 C 495 510, 475 590, 465 680 Z" fill="url(#grad-coat-lit)" />
+
+    <!-- Cuello y Solapas Cruzadas del Abrigo Rojo Grueso -->
+    <path d="M 490 435 L 530 520 L 485 540 L 460 445 Z" fill="#691017" stroke="#2a0407" stroke-width="2" />
+    <path d="M 540 435 L 500 545 L 535 565 L 575 450 Z" fill="#42080d" stroke="#1f0204" stroke-width="2" />
+    <!-- Costura y pliegues marcados del tapado -->
+    <path d="M 465 520 Q 430 570, 415 670" stroke="#1d0305" stroke-width="3.5" fill="none" />
+    <path d="M 520 560 L 525 680" stroke="#190204" stroke-width="3" fill="none" />
+    <!-- Botones oscuros aterciopelados -->
+    <circle cx="516" cy="580" r="5" fill="#180204" stroke="#440a0f" stroke-width="1.5" />
+    <circle cx="519" cy="630" r="5" fill="#180204" stroke="#33060a" stroke-width="1.5" />
+
+    <!-- Cuello Pálido Femenino y Rigidez Cadavérica / Inquietante -->
+    <path d="M 495 435 L 498 385 C 512 385, 530 385, 538 435 Z" fill="#2d2b2f" />
+    <path d="M 496 400 C 506 405, 512 425, 514 438" stroke="#ba8258" stroke-width="2.5" fill="none" opacity="0.75" />
+
+    <!-- Cabeza y Cabello (40 años, pelo castaño recogido hacia atrás de forma severa) -->
+    <!-- Rodete / Pelo Atado Detrás -->
+    <ellipse cx="572" cy="335" rx="18" ry="24" fill="#16100d" stroke="#0b0807" stroke-width="2" />
+    <path d="M 568 315 C 585 320, 588 348, 570 358" stroke="#36251d" stroke-width="2" fill="none" />
+
+    <!-- Rostro: Perfil 3/4 hacia la luz -->
+    <path d="M 470 345 C 466 312, 482 278, 515 272 C 555 268, 574 300, 568 345 C 562 382, 542 402, 518 404 C 485 404, 472 380, 470 345 Z" fill="#242125" />
+    
+    <!-- Modelado de Tez con Luz Vela vs Penumbra Frialdad de Ultratumba -->
+    <path d="M 470 345 C 468 318, 485 280, 516 274 C 532 274, 538 290, 535 320 C 530 365, 512 400, 498 402 C 480 398, 472 375, 470 345 Z" fill="#6d4837" opacity="0.6" />
+    <path d="M 472 335 C 472 310, 485 285, 506 278 C 508 300, 502 335, 492 370 C 482 390, 475 372, 472 335 Z" fill="#bc7d49" opacity="0.8" />
+
+    <!-- Cabello Castaño Oscuro Ceñido y Fino -->
+    <path d="M 480 315 C 485 285, 512 270, 545 274 C 564 278, 568 292, 570 315 C 558 300, 542 295, 524 296 C 504 298, 490 305, 480 315 Z" fill="#241914" />
+    <path d="M 495 285 Q 525 278, 555 288" fill="none" stroke="#4a3529" stroke-width="2" opacity="0.8" />
+    <path d="M 515 282 Q 542 284, 562 300" fill="none" stroke="#634737" stroke-width="1.2" opacity="0.6" />
+
+    <!-- Ojos Femeninos Grandes, Tristes, Sin Parpadear (Expresión de Horror Psicológico) -->
+    <!-- Cuenca del Ojo Izquierdo (hacia el espectador/vela) -->
+    <ellipse cx="488" cy="330" rx="8.5" ry="5.5" fill="#140e0f" />
+    <path d="M 480 328 Q 488 322, 497 326" stroke="#965f37" stroke-width="2" fill="none" />
+    <circle cx="488" cy="330" r="3.2" fill="#1b1514" />
+    <ellipse cx="487" cy="330" rx="1.5" ry="2" fill="#3d2a20" /> <!-- Iris castaño -->
+    <circle cx="486.5" cy="329" r="0.9" fill="#fff3c4" /> <!-- Brillo puntual de vela -->
+    <path d="M 480 338 C 485 342, 494 341, 498 337" fill="none" stroke="#1e1315" stroke-width="1.5" /> <!-- Sombra inferior -->
+
+    <!-- Ceja Castaña Delgada Curva Femenina -->
+    <path d="M 480 320 C 486 316, 494 316, 500 320" fill="none" stroke="#3b271d" stroke-width="2" stroke-linecap="round" />
+
+    <!-- Nariz Fina Recta y Pómulo -->
+    <path d="M 480 326 L 474 348 L 482 354" fill="none" stroke="#754325" stroke-width="2" stroke-linejoin="round" />
+    <polygon points="480,332 475,348 480,351 484,338" fill="#c9824c" opacity="0.75" />
+
+    <!-- Labios Cerrados con Tensión y Rictus Doloroso -->
+    <path d="M 480 372 C 486 370, 495 371, 502 374" fill="none" stroke="#5a221f" stroke-width="2.5" />
+    <path d="M 482 376 C 488 379, 495 379, 500 376" fill="none" stroke="#3b1110" stroke-width="1.8" />
+
+    <!-- Manos Femeninas Pálidas Cruzadas Inmóviles (40 años) -->
+    <!-- Brazo izquierdo en ángulo hacia la mesa -->
+    <path d="M 465 620 Q 455 650, 450 685 L 490 685 Q 498 650, 505 620 Z" fill="#3b070b" />
+    <g id="daughter-hands" transform="translate(435, 680)">
+      <!-- Manos entrelazadas en postura de rigidez funeraria -->
+      <path d="M 10 10 C 15 -2, 45 -4, 50 12 C 48 26, 12 30, 10 10 Z" fill="#3b2b2b" />
+      <!-- Dedos delgados y pálidos iluminados por el candil -->
+      <path d="M 12 8 C 5 12, -8 18, -15 25 C -12 29, 2 24, 15 17" fill="#694337" stroke="#1d1211" stroke-width="1.2" />
+      <path d="M 12 8 C 5 11, -5 16, -12 24" stroke="#d58b52" stroke-width="1.6" fill="none" opacity="0.85" />
+      <!-- Segundo dedo cruzado -->
+      <path d="M 18 14 C 10 18, -2 24, -8 32 C -4 35, 8 30, 20 22" fill="#52332a" stroke="#190e0e" stroke-width="1.2" />
+      <path d="M 16 15 C 8 19, 0 24, -5 31" stroke="#a66336" stroke-width="1.3" fill="none" opacity="0.7" />
+    </g>
+  </g>
+
+
+  <!-- ================= CAPA 3: LA MESA EN PICADO (45 GRADOS) ================= -->
+  <!-- Tablero y Mantel en perspectiva descendente marcada -->
+  <g id="dining-table">
+    <!-- Sombra propia bajo la tabla de la mesa sobre el suelo -->
+    <polygon points="120,720 600,720 690,920 30,920" fill="#040609" opacity="0.9" />
+
+    <!-- Superficie Superior de la Mesa (Mantel Gris en Picado a 45 grados) -->
+    <!-- Polígono plano que genera el ángulo en picado -->
+    <polygon points="150,670 570,670 685,930 35,930" fill="url(#grad-tablecloth)" stroke="#1a2027" stroke-width="2" />
+
+    <!-- Iluminación Radial Específica Sobre el Centro del Mantel Generada por la Vela -->
+    <ellipse cx="360" cy="745" rx="260" ry="110" fill="url(#grad-candle-light)" opacity="0.65" />
+
+    <!-- Textura y Caídas de Fieltro / Pliegues del Mantel Gris -->
+    <path d="M 150 670 L 35 930 L 35 1010 L 150 750 Z" fill="#181e26" />
+    <path d="M 570 670 L 685 930 L 685 1010 L 570 750 Z" fill="#13181f" />
+    <path d="M 35 930 L 685 930 L 685 980 L 35 980 Z" fill="#10151c" />
+
+    <!-- Pliegues en diagonal del planchado del mantel -->
+    <line x1="220" y1="675" x2="160" y2="925" stroke="#4f5b6b" stroke-width="1.2" opacity="0.4" />
+    <line x1="500" y1="675" x2="560" y2="925" stroke="#252d37" stroke-width="1.5" opacity="0.5" />
+    <line x1="360" y1="675" x2="360" y2="925" stroke="#566577" stroke-width="1.2" opacity="0.3" />
+
+    <!-- ====== VAJILLA 1: PLATO DEL VIUDO (Izquierda, perspectiva elíptica 45°) ====== -->
+    <g id="plate-widower" transform="translate(195, 760)">
+      <!-- Sombra arrojada del plato -->
+      <ellipse cx="0" cy="12" rx="68" ry="34" fill="#0c1016" filter="url(#f-shadow-blur)" opacity="0.8" />
+      <!-- Plato de Loza Blanca Tradicional Base -->
+      <ellipse cx="0" cy="8" rx="65" ry="32" fill="#bcc3cb" stroke="#687585" stroke-width="1.5" />
+      <ellipse cx="0" cy="6" rx="64" ry="30" fill="#e9edf2" />
+      <!-- Borde Rojo Navideño Solicitado (Línea Fina y Elegante) -->
+      <ellipse cx="0" cy="6" rx="58" ry="27" fill="none" stroke="#9e1b24" stroke-width="3" />
+      <ellipse cx="0" cy="6" rx="54" ry="25" fill="none" stroke="#630a10" stroke-width="0.8" />
+      <!-- Pozo Interior Hondo del Plato Vacío (Tristeza / Hambre) -->
+      <ellipse cx="0" cy="6" rx="42" ry="19" fill="#cad2db" />
+      <ellipse cx="2" cy="7" rx="38" ry="17" fill="#dfdetails" fill-opacity="0.2" />
+      <!-- Reflejo cálido de la vela en el borde esmaltado interior -->
+      <path d="M 15 -10 C 35 -10, 48 5, 45 15" stroke="#fed89f" stroke-width="2" fill="none" opacity="0.85" />
+
+      <!-- Cubiertos Antiguos de Plata / Alpaca Gastada -->
+      <!-- Tenedor (Izquierda del plato) -->
+      <g transform="translate(-80, -20) rotate(-6)">
+        <path d="M 0 0 L 5 45 L 3 55 L -2 55 L -4 45 Z" fill="#697686" stroke="#28303a" stroke-width="1" />
+        <!-- Dientes -->
+        <path d="M -3 0 L -3 14 M 0 0 L 0 14 M 3 0 L 3 14" stroke="#a2afbe" stroke-width="1.2" />
+        <line x1="2" y1="12" x2="4" y2="48" stroke="#fcd394" stroke-width="1" opacity="0.6" /> <!-- Brillo vela -->
+      </g>
+      <!-- Cuchillo (Derecha del plato hacia la vela) -->
+      <g transform="translate(76, -18) rotate(4)">
+        <path d="M 0 0 C 4 10, 5 35, 3 55 L -1 55 C -2 35, 0 10, 0 0 Z" fill="#8895a5" stroke="#28303a" stroke-width="1" />
+        <!-- Hoja afilada y lomo -->
+        <path d="M 1 0 C 4 10, 4 28, 2 38" fill="none" stroke="#fce0b1" stroke-width="1.5" opacity="0.8" />
+        <rect x="-1" y="38" width="4" height="20" fill="#394451" />
+      </g>
+    </g>
+
+    <!-- ====== VAJILLA 2: PLATO DE LA HIJA (Derecha, perspectiva elíptica 45°) ====== -->
+    <g id="plate-daughter" transform="translate(525, 760)">
+      <!-- Sombra arrojada del plato -->
+      <ellipse cx="0" cy="12" rx="68" ry="34" fill="#0c1016" filter="url(#f-shadow-blur)" opacity="0.8" />
+      <!-- Plato de Loza Blanca Base -->
+      <ellipse cx="0" cy="8" rx="65" ry="32" fill="#abb3bd" stroke="#5d6876" stroke-width="1.5" />
+      <ellipse cx="0" cy="6" rx="64" ry="30" fill="#dee3e9" />
+      <!-- Borde Rojo Navideño Solicitado -->
+      <ellipse cx="0" cy="6" rx="58" ry="27" fill="none" stroke="#9e1b24" stroke-width="3" />
+      <ellipse cx="0" cy="6" rx="54" ry="25" fill="none" stroke="#630a10" stroke-width="0.8" />
+      <!-- Pozo Interior Hondo Limpio y Vacío -->
+      <ellipse cx="0" cy="6" rx="42" ry="19" fill="#b9c2cc" />
+      <!-- Reflejo vela en el borde izquierdo esmaltado -->
+      <path d="M -45 15 C -48 5, -35 -10, -15 -10" stroke="#fed89f" stroke-width="2.2" fill="none" opacity="0.85" />
+
+      <!-- Cubiertos Antiguos -->
+      <!-- Tenedor (Izquierda) -->
+      <g transform="translate(-76, -18) rotate(-4)">
+        <path d="M 0 0 L 5 45 L 3 55 L -2 55 L -4 45 Z" fill="#8895a5" stroke="#28303a" stroke-width="1" />
+        <path d="M -3 0 L -3 14 M 0 0 L 0 14 M 3 0 L 3 14" stroke="#d0dbe6" stroke-width="1.2" />
+        <line x1="-1" y1="4" x2="1" y2="45" stroke="#fcd394" stroke-width="1.2" opacity="0.7" />
+      </g>
+      <!-- Cuchillo (Derecha) -->
+      <g transform="translate(80, -20) rotate(6)">
+        <path d="M 0 0 C 4 10, 5 35, 3 55 L -1 55 C -2 35, 0 10, 0 0 Z" fill="#697686" stroke="#28303a" stroke-width="1" />
+        <rect x="-1" y="38" width="4" height="20" fill="#394451" />
+      </g>
+    </g>
+
+
+    <!-- ====== ELEMENTO CENTRAL: LA VELA (ÚNICO FOCO DE LUZ DRAMÁTICO) ====== -->
+    <g id="candle-center" transform="translate(360, 695)">
+      <!-- Gran Sombra Base Candil -->
+      <ellipse cx="0" cy="45" rx="36" ry="16" fill="#05070a" filter="url(#f-shadow-blur)" />
+
+      <!-- Palmatoria / Candelabro Antiguo de Bronce Oscurecido -->
+      <!-- Platillo base del candelabro -->
+      <ellipse cx="0" cy="42" rx="28" ry="12" fill="#2d2319" stroke="#120c07" stroke-width="1.5" />
+      <ellipse cx="0" cy="40" rx="24" ry="9" fill="#4d3b28" />
+      <ellipse cx="0" cy="39" rx="22" ry="7" fill="#7a5d3c" />
+      <ellipse cx="0" cy="38" rx="14" ry="4" fill="#b08754" /> <!-- Brillo metálico -->
+
+      <!-- Asa Curva del Candelabro de Época Porteña -->
+      <path d="M 22 38 C 40 38, 44 24, 30 18 C 24 15, 20 22, 22 28" fill="none" stroke="#523d29" stroke-width="3.5" stroke-linecap="round" />
+      <path d="M 22 38 C 36 38, 40 26, 29 20" fill="none" stroke="#caa065" stroke-width="1" opacity="0.7" />
+
+      <!-- Fuste / Cuello Central del Bronce -->
+      <path d="M -6 38 L -5 18 L 5 18 L 6 38 Z" fill="#3a2c1d" stroke="#171009" stroke-width="1" />
+      <ellipse cx="0" cy="18" rx="7" ry="2.5" fill="#694f33" />
+
+      <!-- Cuerpo Cilindrico de la Vela de Cebo Blanco Amarillento Gastado -->
+      <path d="M -7 18 L -6 -40 L 6 -40 L 7 18 Z" fill="#eae3cb" stroke="#6b6452" stroke-width="1" />
+      <!-- Relieve Iluminado de la Cera -->
+      <path d="M -6 -40 L 0 -40 L 1 18 L -6 18 Z" fill="#ffffff" opacity="0.6" />
+      <ellipse cx="0" cy="-40" rx="6" ry="2.5" fill="#cfc5a7" stroke="#8a8067" stroke-width="0.8" />
+
+      <!-- Chorretones Macabros de Cera Derretida -->
+      <path d="M -7 -25 C -5 -20, -4 -15, -6 -8 C -7 -3, -4 0, -4 6 L -7 6 Z" fill="#ffffff" opacity="0.85" />
+      <path d="M 6 -32 C 8 -22, 5 -18, 7 -5 L 6 -5 Z" fill="#dfd6bc" />
+      <circle cx="-5" cy="8" r="1.5" fill="#fdfcf7" />
+
+      <!-- Pabilo / Mecha Retorcida con Carbón -->
+      <path d="M 0 -41 Q 2 -48, -1 -54" fill="none" stroke="#261b14" stroke-width="2" stroke-linecap="round" />
+
+      <!-- Brillo Halo Envolvente (Filtro Gaussiano Expansivo) -->
+      <circle cx="0" cy="-56" r="60" fill="url(#grad-candle-core)" filter="url(#f-glow)" opacity="0.85" />
+      <circle cx="0" cy="-56" r="120" fill="url(#grad-candle-core)" filter="url(#f-candle-spread)" opacity="0.45" />
+
+      <!-- Llama de la Vela Anatomía Precisa y Viva -->
+      <!-- Núcleo Azulado Transparente en la Base -->
+      <ellipse cx="0" cy="-52" rx="3" ry="2" fill="#30649c" opacity="0.8" />
+      <!-- Cuerpo Ígneo Naranja Vibrante -->
+      <path d="M 0 -76 C 7 -68, 8 -56, 4 -50 C 0 -46, -4 -46, -4 -50 C -8 -56, -7 -68, 0 -76 Z" fill="#ff7a00" />
+      <!-- Interior Amarillo Fúlgido -->
+      <path d="M 0 -72 C 4 -66, 5 -57, 2 -51 C 0 -48, -2 -48, -2 -51 C -5 -57, -4 -66, 0 -72 Z" fill="#ffea79" />
+      <!-- Corazón Blanco Incandescente -->
+      <ellipse cx="0" cy="-56" rx="2" ry="6" fill="#ffffff" />
+
+      <!-- Hilo Sutil de Humo Negro Disipándose Verticalmente -->
+      <path d="M -1 -76 Q -5 -95, 3 -115 Q 12 -135, 2 -155" fill="none" stroke="#222026" stroke-width="1.8" opacity="0.4" stroke-linecap="round" filter="url(#f-shadow-blur)" />
+    </g>
+  </g>
+
+
+  <!-- ================= CAPA 4: TERCIO INFERIOR DESPEJADO Y NIEBLA ================= -->
+  <!-- Espacio inferior intencionalmente despejado para composición claustrofóbica / cinematográfica -->
+  <g id="foreground-atmosphere">
+    <!-- Caída dramática del mantel hacia el abismo inferior -->
+    <path d="M 35 980 L 685 980 L 685 1060 C 500 1100, 220 1100, 35 1060 Z" fill="#080b0f" opacity="0.95" />
+    <line x1="35" y1="980" x2="685" y2="980" stroke="#000000" stroke-width="3" />
+
+    <!-- Capas de Niebla Fría Espectral Arrastrándose por el Suelo Porteño -->
+    <!-- Banco de niebla 1 (Medio-bajo) -->
+    <path d="M -50 1100 Q 140 1020, 360 1080 Q 580 1140, 780 1040 L 780 1280 L -50 1280 Z" fill="#141c26" opacity="0.3" filter="url(#f-fog-soft)" />
+
+    <!-- Banco de niebla 2 (Inferior denso) -->
+    <path d="M -80 1180 Q 180 1240, 420 1150 Q 620 1090, 800 1190 L 800 1280 L -80 1280 Z" fill="#1a2533" opacity="0.35" filter="url(#f-fog-soft)" />
+
+    <!-- Hilutas tenues de bruma flotante a la altura de la mesa -->
+    <ellipse cx="360" cy="980" rx="300" ry="25" fill="#243345" opacity="0.15" filter="url(#f-fog-soft)" />
+    <ellipse cx="200" cy="1120" rx="180" ry="35" fill="#304257" opacity="0.12" filter="url(#f-fog-soft)" />
+    <ellipse cx="540" cy="1150" rx="200" ry="30" fill="#223142" opacity="0.14" filter="url(#f-fog-soft)" />
+
+    <!-- Sombra de la propia mesa cubriendo casi todo el tercio inferior -->
+    <rect x="0" y="1040" width="720" height="240" fill="#020406" opacity="0.6" />
+  </g>
+
+
+  <!-- ================= CAPA 5: EFECTOS CINEMATOGRÁFICOS Y VIÑETAJE ================= -->
+  <!-- Viñeta Gradual Intensa de Bordes (Lente de Cine de Terror Clásico) -->
+  <rect id="cinema-vignette" x="0" y="0" width="720" height="1280" fill="url(#grad-vignette)" pointer-events="none" />
+
+  <!-- Enfriamiento General Periférico (Desaturación Azulada en los Bordes) -->
+  <path d="M 0 0 L 720 0 L 720 1280 L 0 1280 Z" fill="#09131d" opacity="0.22" mix-blend-mode="multiply" pointer-events="none" />
+
+  <!-- Grano Fílmico Sutil Cinematográfico en Capa Vectorial de Ruido -->
+  <g id="cinematic-grain" opacity="0.04" stroke="#ffffff" stroke-width="0.6" pointer-events="none">
+    <line x1="50" y1="120" x2="52" y2="120" />
+    <line x1="180" y1="340" x2="181" y2="340" />
+    <line x1="320" y1="210" x2="322" y2="210" />
+    <line x1="620" y1="480" x2="621" y2="480" />
+    <line x1="120" y1="890" x2="122" y2="890" />
+    <line x1="450" y1="920" x2="451" y2="920" />
+    <line x1="280" y1="1180" x2="282" y2="1180" />
+    <line x1="670" y1="1050" x2="671" y2="1050" />
+    <line x1="90" y1="620" x2="92" y2="620" />
+    <line x1="540" y1="150" x2="542" y2="150" />
+  </g>
+</svg>

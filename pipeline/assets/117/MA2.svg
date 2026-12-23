@@ -1,0 +1,60 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="candleLight" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#ffcc00" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#2c3e50" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="fogginess"><feGaussianBlur stdDeviation="2"/></filter>
+  </defs>
+
+  <!-- Fondo: Pared y Azulejos -->
+  <rect x="0" y="0" width="720" height="1280" fill="#2c3e50"/>
+  <g id="wall-details">
+    <rect x="0" y="800" width="720" height="480" fill="#34495e"/>
+    <path d="M0 800h720v50H0z" fill="#2c3e50" stroke="#1a252f" stroke-width="2"/>
+  </g>
+
+  <!-- Capa 3: Arbol de Navidad (Fondo) -->
+  <g id="christmas-tree" transform="translate(450, 300)">
+    <path d="M0 400L100 0L200 400z" fill="#1b2631"/>
+    <circle cx="100" cy="50" r="15" fill="#c0392b"/>
+    <circle cx="50" cy="250" r="15" fill="#c0392b"/>
+    <circle cx="150" cy="200" r="15" fill="#c0392b"/>
+  </g>
+
+  <!-- Capa 2: Mesa y Personajes -->
+  <g id="scene-mid">
+    <rect x="100" y="600" width="520" height="20" fill="#5d4037"/>
+    <rect x="120" y="620" width="20" height="150" fill="#3e2723"/>
+    <rect x="580" y="620" width="20" height="150" fill="#3e2723"/>
+
+    <!-- Viudo -->
+    <g id="widower" transform="translate(150, 450)">
+      <ellipse cx="50" cy="50" rx="40" ry="50" fill="#bdc3c7"/>
+      <rect x="20" y="100" width="60" height="150" fill="#7f8c8d"/>
+      <circle cx="50" cy="40" r="25" fill="#ecf0f1"/>
+      <rect x="40" y="30" width="20" height="5" fill="#bdc3c7"/>
+    </g>
+
+    <!-- Hija -->
+    <g id="daughter" transform="translate(400, 400)">
+      <rect x="0" y="100" width="80" height="250" fill="#960018"/>
+      <circle cx="40" cy="50" r="30" fill="#ecf0f1"/>
+      <rect x="10" y="20" width="60" height="10" fill="#4a235a"/>
+    </g>
+  </g>
+
+  <!-- Capa 1: Mesa, Vela y Primer plano -->
+  <g id="foreground">
+    <circle cx="360" cy="580" r="120" fill="url(#candleLight)" filter="url(#fogginess)"/>
+    <rect x="355" y="550" width="10" height="40" fill="#f1c40f"/>
+    <ellipse cx="360" cy="590" rx="30" ry="10" fill="#e67e22"/>
+    
+    <!-- Platos -->
+    <ellipse cx="200" cy="590" rx="50" ry="15" fill="#ecf0f1"/>
+    <ellipse cx="520" cy="590" rx="50" ry="15" fill="#ecf0f1"/>
+  </g>
+
+  <!-- Niebla y Sombra dramatica -->
+  <rect x="0" y="0" width="720" height="1280" fill="url(#candleLight)" opacity="0.3"/>
+</svg>

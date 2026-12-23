@@ -1,0 +1,48 @@
+<svg viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="candleLight" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#FFD700" stop-opacity="0.8"/>
+      <stop offset="40%" stop-color="#FF4500" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="fBlur"><feGaussianBlur stdDeviation="4"/></filter>
+    <linearGradient id="wallGradient" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a202c"/><stop offset="100%" stop-color="#2d3748"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Fondo: Pared y Azulejos -->
+  <rect width="720" height="1280" fill="url(#wallGradient)"/>
+  <path d="M0 800h720v480H0z" fill="#1a1a1a"/>
+  <g id="tiles" opacity="0.3" stroke="#4a5568" stroke-width="2">
+    <path d="M0 800h720M0 900h720M0 1000h720M0 1100h720"/>
+  </g>
+
+  <!-- Arbol de Navidad (Capa fondo) -->
+  <g id="tree" transform="translate(500, 300)">
+    <path d="M0 400 L60 400 L40 300 L80 300 L30 200 L60 200 L0 50 L-60 200 L-30 200 L-80 300 L-40 300 L-60 400 Z" fill="#064e3b"/>
+    <circle cx="0" cy="250" r="15" fill="#b91c1c"/>
+    <circle cx="40" cy="350" r="15" fill="#b91c1c"/>
+  </g>
+
+  <!-- Mesa y Sillas (Capa media) -->
+  <rect id="table" x="100" y="650" width="520" height="40" fill="#3c2f2f"/>
+  <rect id="emptyChair" x="150" y="690" width="80" height="150" fill="#2d2d2d" rx="10"/>
+
+  <!-- Hija (Sujeto principal) -->
+  <g id="daughter" transform="translate(450, 450)">
+    <path id="coat" d="M0 0 L100 0 L120 200 L-20 200 Z" fill="#7f1d1d"/>
+    <circle id="head" cx="40" cy="-50" r="40" fill="#d1d5db"/>
+    <path id="hair" d="M10 -60 A40 40 0 0 1 70 -60 L40 -20 Z" fill="#3d2b1f"/>
+    <path id="arm" d="M80 50 L140 100" stroke="#7f1d1d" stroke-width="20" stroke-linecap="round"/>
+  </g>
+
+  <!-- Vela e Iluminación (Foco principal) -->
+  <g id="candleArea">
+    <rect x="350" y="620" width="20" height="30" fill="#fef3c7"/>
+    <circle cx="360" cy="610" r="120" fill="url(#candleLight)" filter="url(#fBlur)"/>
+  </g>
+
+  <!-- Niebla Atmosferica -->
+  <rect width="720" height="1280" fill="#94a3b8" opacity="0.15" filter="url(#fBlur)"/>
+</svg>
