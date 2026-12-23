@@ -379,6 +379,63 @@ def _paste_par(cv, lim, par, fxe):
     cv.paste(b, (dx - int(lim.width * 0.06), -int(lim.height * 0.06)), b)
 
 
+
+_CLOUD = []
+
+
+def _hh(i, k=1):
+    return ((i * 2654435761 + k * 40503) & 0xFFFFFFFF) / 4294967296.0
+
+
+def _fx(cv, esc, lt, stage):
+    import math as _m
+    d = ImageDraw.Draw(cv); W_, H_ = cv.size
+    for e in esc.get("fx", []):
+        if e["st"] != stage: continue
+        k = e["t"]
+        if k == "snow":
+            for i in range(e.get("n", 70)):
+                sp = 70 + _hh(i, 2) * 120; sz = 2 + int(_hh(i, 3) * 5); x = (_hh(i, 1) * W_ + _m.sin(lt * 1.1 + i) * 28) % W_; y = (_hh(i, 4) * H_ + lt * sp) % H_
+                c = 215 + int(_hh(i, 5) * 40); d.ellipse([x, y, x + sz, y + sz], fill=(c, c, 255))
+        elif k == "twinkle":
+            bx = e["box"]
+            for i in range(e.get("n", 40)):
+                x = bx[0] + _hh(i, 1) * (bx[2] - bx[0]); y = bx[1] + _hh(i, 2) * (bx[3] - bx[1]); b = 0.5 + 0.5 * _m.sin(lt * (1.3 + _hh(i, 3) * 2.5) + i * 1.9)
+                c = int(110 + 140 * b); d.ellipse([x, y, x + 3, y + 3], fill=(c, c, 255))
+                if b > 0.9: d.line([x - 6, y + 1, x + 9, y + 1], fill=(c, c, 255), width=1); d.line([x + 1, y - 6, x + 1, y + 9], fill=(c, c, 255), width=1)
+        elif k == "blink":
+            for i, (x, y, col) in enumerate(e["pts"]):
+                b = 0.25 + 0.75 * (0.5 + 0.5 * _m.sin(lt * e.get("hz", 1) * 6.283 + i * 1.7)); c = tuple(int(v * b) for v in col)
+                d.ellipse([x - 16, y - 16, x + 16, y + 16], fill=tuple(int(v * b * .35) for v in col)); d.ellipse([x - 8, y - 8, x + 8, y + 8], fill=c)
+        elif k == "fly":
+            bx = e["box"]
+            for i in range(e.get("n", 12)):
+                x = bx[0] + (_hh(i, 1) * (bx[2] - bx[0]) + _m.sin(lt * .5 + i) * 90) % (bx[2] - bx[0]); y = bx[1] + (_hh(i, 2) * (bx[3] - bx[1]) + _m.cos(lt * .4 + i * 2) * 60) % (bx[3] - bx[1])
+                b = max(0.0, _m.sin(lt * 1.6 + i * 2.3)); b = b * b
+                if b > 0.05: d.ellipse([x - 12, y - 12, x + 12, y + 12], fill=(int(60 * b), int(70 * b), int(10 * b))); d.ellipse([x - 4, y - 4, x + 4, y + 4], fill=(int(230 * b + 20), int(255 * b + 20), int(120 * b)))
+        elif k == "owl":
+            ph = (lt + e["x"] * .01) % 4.2
+            if ph < 3.9:
+                for dx in (-22, 22): d.ellipse([e["x"] + dx - 11, e["y"] - 11, e["x"] + dx + 11, e["y"] + 11], fill=(255, 214, 70)); d.ellipse([e["x"] + dx - 4, e["y"] - 6, e["x"] + dx + 4, e["y"] + 6], fill=(10, 8, 6))
+        elif k == "leaves":
+            for i in range(e.get("n", 14)):
+                x = (_hh(i, 1) * W_ - lt * (90 + _hh(i, 2) * 90)) % W_; y = (_hh(i, 3) * H_ * .5 + 700 + _m.sin(lt * 2 + i) * 60 + lt * 25 * _hh(i, 4)) % H_; a = lt * 4 + i
+                d.polygon([(x + _m.cos(a) * 9, y + _m.sin(a) * 5), (x - _m.cos(a) * 9, y - _m.sin(a) * 5), (x + 2, y + 6)], fill=(70 + int(_hh(i, 5) * 50), 44, 24))
+        elif k == "cloud":
+            if not _CLOUD:
+                c_ = Image.new("L", (520, 160), 0); ImageDraw.Draw(c_).ellipse([40, 50, 480, 120], fill=235); ImageDraw.Draw(c_).ellipse([120, 20, 320, 110], fill=235); _CLOUD.append(c_.filter(ImageFilter.GaussianBlur(14)))
+            cx = e["x"] - 520 + ((lt * 38 + e["x"] * .3) % 1040); cv.paste((22, 26, 58), (int(cx), int(e["y"] - 70)), _CLOUD[0].point(lambda v: int(v * .8)))
+        elif k == "motes":
+            bx = e["box"]
+            for i in range(e.get("n", 20)):
+                x = bx[0] + (_hh(i, 1) * (bx[2] - bx[0]) + _m.sin(lt * .6 + i) * 30) % (bx[2] - bx[0]); y = bx[3] - (_hh(i, 2) * (bx[3] - bx[1]) + lt * (12 + _hh(i, 3) * 20)) % (bx[3] - bx[1])
+                b = 0.4 + 0.6 * _m.sin(lt * 1.4 + i); b = max(0.15, b); c = int(255 * b); d.ellipse([x, y, x + 4, y + 4], fill=(c, int(c * .92), int(c * .7)))
+        elif k == "drop":
+            kk = int(lt * 13); r_ = (_hh(kk, 7))
+            dk = 0.62 if r_ > e.get("rate", 0.88) else (0.12 if r_ > 0.78 else 0.0); dk += 0.05 * _m.sin(lt * 47)
+            if dk > 0.03: cv.paste((0, 0, 0), (0, 0, W_, H_), Image.new("L", (W_, H_), int(255 * min(0.8, dk))))
+
+
 def _layers_scene(ep, spec, seed):
     z0, z1 = spec.get("z", [1.0, 1.1]); (fx0, fy0), (fx1, fy1) = spec.get("f", [[0.5, 0.5], [0.5, 0.5]]); hand = spec.get("hand", 0.3)
     CW, CH = int(W * 1.5), int(H * 1.5)
@@ -403,6 +460,7 @@ def _layers_scene(ep, spec, seed):
             _rig = _R; esc = _E.build(spec["esc"]); luz, dirx = esc["luz"]; fxe = fx + 0.015 * math.sin(lt * 0.9 + seed)
             cv = Image.new("RGB", (CW, CH), (8, 10, 22))
             for lim, par in esc["back"]: _paste_par(cv, lim, par, fxe)
+            _fx(cv, esc, lt, "pre")
             for (sx_, sy_, sw_) in esc.get("sh", []):
                 sh_ = _GL.setdefault(("sh", sw_), _mk_sh(sw_)); cv.paste((4, 6, 16), (int(sx_ - sw_ / 2), int(sy_ - sw_ * 0.11)), sh_)
         if luz and _luz is None: _load_luz()
@@ -471,9 +529,10 @@ def _layers_scene(ep, spec, seed):
                 b2 = b2.rotate(r, resample=Image.BICUBIC, expand=True) if r else b2
                 cv.paste(b2, (int(px * CW - b2.width / 2), int(py * CH - b2.height / 2)), b2)
         if esc:
+            _fx(cv, esc, lt, "post")
             for gl in esc["glows"]:
                 gs = int(gl["r"] * CW * 2); gi = _GL.setdefault((gs, gl["c"]), _mk_glow(gs, gl["c"]))
-                fk = 1 + 0.07 * math.sin(lt * 13 + gl["flick"] * 2.1) + 0.04 * math.sin(lt * 29 + gl["flick"])
+                fk = 1 + 0.07 * math.sin(lt * 13 + gl["flick"] * 2.1) + 0.04 * math.sin(lt * 29 + gl["flick"]) - (0.45 if gl["flick"] >= 2 and _hh(int(lt * 11), gl["flick"]) > 0.9 else 0.0) + 0.05 * math.sin(lt * 3.1)
                 al_ = gi.getchannel("A").point(lambda v, a=gl["a"] / 255.0 * fk: int(min(255, v * a)))
                 cv.paste(gi.convert("RGB"), (int(gl["x"] * CW - gs / 2), int(gl["y"] * CH - gs / 2)), al_)
             if esc.get("fog"):

@@ -135,6 +135,12 @@
   {
    "line": 0,
    "word": 0,
+   "type": "whoosh",
+   "gain": 0.45
+  },
+  {
+   "line": 0,
+   "word": 0,
    "type": "sub",
    "gain": 0.5
   },

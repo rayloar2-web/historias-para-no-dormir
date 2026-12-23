@@ -1,35 +1,37 @@
-{
- "score": 6,
- "ok": false,
- "issues": [
-  {
-   "t": "00:00",
-   "type": "ritmo",
-   "severity": "alta",
-   "detail": "El gancho inicial es demasiado lento y no genera suficiente intriga visual o sonora.",
-   "fix": "Acelerar la entrada de texto y añadir un efecto de sonido de suspenso más marcado al inicio."
-  },
-  {
-   "t": "00:05",
-   "type": "animacion_robotica",
-   "severity": "media",
-   "detail": "Los movimientos de los personajes son muy rígidos y lineales.",
-   "fix": "Aplicar curvas de easing (suavizado) a las animaciones de los personajes para que se sientan más orgánicas."
-  },
-  {
-   "t": "00:12",
-   "type": "escena_estatica",
-   "severity": "media",
-   "detail": "La escena de la abuela es demasiado estática, lo que reduce el dinamismo del video.",
-   "fix": "Añadir un ligero movimiento de cámara (zoom lento o paneo) para mantener la atención visual."
-  },
-  {
-   "t": "00:22",
-   "type": "sync",
-   "severity": "baja",
-   "detail": "La sincronización entre el texto 'tarde' y el audio es ligeramente imprecisa.",
-   "fix": "Ajustar el frame de entrada del texto para que coincida exactamente con el inicio de la palabra hablada."
-  }
- ],
- "summary": "El video tiene una buena premisa de terror, pero sufre de animaciones rígidas y falta de dinamismo visual. Se requiere mejorar el ritmo de edición y aplicar técnicas de movimiento de cámara para retener a la audiencia."
-}
+[
+ {
+  "score": 7,
+  "ok": false,
+  "issues": [
+   {
+    "t": "00:00",
+    "type": "ritmo",
+    "severity": "media",
+    "detail": "El gancho inicial es un poco lento y la transición de texto es estática.",
+    "fix": "Añadir un ligero zoom in o movimiento de cámara para aumentar la tensión desde el segundo 0."
+   },
+   {
+    "t": "00:05",
+    "type": "escena_estatica",
+    "severity": "baja",
+    "detail": "El personaje del carnicero permanece estático mientras se narra.",
+    "fix": "Añadir un ligero balanceo o parpadeo al personaje para mantener el dinamismo."
+   },
+   {
+    "t": "00:15",
+    "type": "texto_ilegible",
+    "severity": "media",
+    "detail": "El texto se superpone con elementos visuales oscuros, dificultando la lectura.",
+    "fix": "Añadir un borde negro o una sombra paralela más pronunciada al texto para mejorar el contraste."
+   },
+   {
+    "t": "00:30",
+    "type": "animacion_robotica",
+    "severity": "baja",
+    "detail": "El movimiento del gancho es lineal y poco natural.",
+    "fix": "Aplicar una curva de easing (ease-in-out) para que el movimiento sea más fluido."
+   }
+  ],
+  "summary": "El video tiene una narrativa sólida y un estilo visual coherente, pero carece de dinamismo en las animaciones y legibilidad en los subtítulos. Se requiere mejorar el contraste del texto y añadir micro-movimientos para evitar la sensación de estática."
+ }
+]

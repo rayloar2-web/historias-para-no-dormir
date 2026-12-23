@@ -256,3 +256,29 @@ def calle_auto():
     for x in (680, 920): d.ellipse([x - 62, 1210, x + 62, 1334], fill=(16, 18, 28, 255)); d.ellipse([x - 28, 1244, x + 28, 1300], fill=(120, 122, 140, 255))
     d.ellipse([1000, 1110, 1040, 1150], fill=(255, 224, 140, 255)); L["back"].append((car, 1.0)); L["sh"] = []; return L
 BUILD["calle_auto"] = calle_auto
+
+
+# ---------- vida: efectos animados por escenario (los dibuja el motor, ver _fx en scenes_extra2.py) ----------
+def _tree_pts(n=16, seed=3):
+    r = random.Random(seed); out = []
+    for _ in range(n):
+        y = r.randint(930, 1290); w = max(20, (y - 850) * .5); x = 900 + r.randint(-int(w), int(w)); out.append((x, y, r.choice([(255, 80, 90), (255, 214, 90), (120, 200, 255), (160, 255, 160)])))
+    return out
+FX = {
+ "calle": [dict(t="twinkle", st="pre", n=40, box=(0, 0, 1080, 700)), dict(t="cloud", st="pre", x=810, y=320), dict(t="snow", st="post", n=70)],
+ "casa": [dict(t="blink", st="pre", pts=_tree_pts(), hz=.8), dict(t="motes", st="post", n=26, box=(40, 700, 520, 1500)), dict(t="cloud", st="pre", x=820, y=420)],
+ "pasillo": [dict(t="drop", st="post")],
+ "hospital": [dict(t="drop", st="post")],
+ "bosque": [dict(t="fly", st="pre", n=14, box=(0, 760, 1080, 1500)), dict(t="owl", st="pre", x=170, y=720), dict(t="leaves", st="post", n=16), dict(t="cloud", st="pre", x=820, y=300)],
+ "plaza": [dict(t="twinkle", st="pre", n=40, box=(0, 0, 1080, 650)), dict(t="snow", st="post", n=80), dict(t="cloud", st="pre", x=620, y=270)],
+ "azotea": [dict(t="twinkle", st="pre", n=50, box=(0, 0, 1080, 800)), dict(t="snow", st="post", n=60), dict(t="cloud", st="pre", x=260, y=300)],
+ "dormitorio": [dict(t="cloud", st="pre", x=880, y=420), dict(t="motes", st="post", n=20, box=(600, 700, 1000, 1400))],
+ "iglesia": [dict(t="motes", st="post", n=30, box=(200, 300, 900, 1400))],
+ "sotano": [dict(t="motes", st="post", n=24, box=(300, 300, 800, 1400)), dict(t="drop", st="post", rate=.93)],
+ "cocina": [dict(t="drop", st="post", rate=.95), dict(t="motes", st="post", n=18, box=(300, 420, 780, 1300))],
+ "tienda": [dict(t="drop", st="post", rate=.94)],
+ "calle_auto": [dict(t="twinkle", st="pre", n=40, box=(0, 0, 1080, 700)), dict(t="cloud", st="pre", x=810, y=320), dict(t="snow", st="post", n=70)],
+}
+_b = build
+def build(name):
+    L = _b(name); L["fx"] = FX.get(name, []); return L

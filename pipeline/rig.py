@@ -101,6 +101,8 @@ def pose(name, t, anim="idle", speed=1.0, flip=False, mouth=None, blink=True, no
         ImageDraw.Draw(hd, "RGBA").ellipse([360 - 26 + hx, 358 + dy - 2, 360 + 26 + hx, 358 + dy + op], fill=(70, 16, 28, 255), outline=(16, 19, 31, 255), width=5)
     if not nohead: out.alpha_composite(_rot(hd, a["head"], NECK))
     out.alpha_composite(_rot(parts["armFront"], a["armF"], SH["front"], hx, dy))
+    lean = {"walk": 3.0, "scared": -4 + 2.5 * math.sin(ph * 6), "creep": 5.0 + 1.5 * math.sin(ph), "reach": 2.0 * math.sin(ph / 2)}.get(anim, 1.4 * math.sin(2 * math.pi * t / 3.4))   # peso del cuerpo: inclinacion alrededor de los pies
+    out = out.rotate(lean, center=(360, 1180), resample=Image.BICUBIC)
     if name == "C_NENA":   # aura: borde de luz fria/roja para que se despegue del fondo
         from PIL import ImageFilter
         al = out.getchannel("A").filter(ImageFilter.GaussianBlur(26)).point(lambda v: int(v * .75)); au = Image.new("RGBA", out.size, (120, 90, 220, 0) if name == "C_SOMBRA" else (200, 200, 255, 0)); au.putalpha(al)
