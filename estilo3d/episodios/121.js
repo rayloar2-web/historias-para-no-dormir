@@ -22,6 +22,8 @@ export default async function (T) {
   const huellas = rastro(sc);
   const mesita = mesaBaja(sc, [0.2, 0, 4.6]);
   const fono = await telefono(sc, '/build/121/foto.jpg');
+  // lentes en el dorso: que se lea como teléfono visto de atrás
+  for (const y of [0.45, 0.3]) mesh(new THREE.CircleGeometry(0.055, 24), new THREE.MeshStandardMaterial({ color: 0x6a7a90, metalness: 0.8, roughness: 0.2 }), [0.16, y, -0.047], fono, { r: [0, Math.PI, 0], cast: false });
 
   // parpadeo determinista sobre la apertura que pida cada toma
   let parpadear; // se arma abajo, cuando ya están las tomas
@@ -33,7 +35,7 @@ export default async function (T) {
     pu.g.visible = n1.g.visible = n2.g.visible = true; bp.ver(false); bn.ver(false); bt.ver(false); pu.brazos[1].ver(true); regaloG.visible = false; mesita.visible = false; fono.visible = false; huellas.forEach(h => h.visible = false);
     pu.g.position.set(0, 0, 2.0); pu.g.rotation.set(0, Math.PI, 0); pu.cab.rotation.set(0, 0, 0); pu.torso.rotation.set(0, 0, 0); pu.torso.position.y = 0.78 + Math.sin(t * 2.3) * 0.006; pu.cara('neutra'); pu.reposo();
     for (const [n, p, yaw, y0] of [[n1, N1, 0.16, 0.9], [n2, N2, -0.16, 1.15]]) { n.g.position.set(...p); n.g.rotation.set(0, yaw, 0); n.cab.rotation.set(0, 0, 0); n.torso.rotation.set(0, 0, 0); n.torso.position.y = y0 + Math.sin(t * 1.9 + yaw * 9) * 0.012; n.reposo(); n.ojos.forEach(o => { o.mirar(0, 0); }); }
-    n1.sacarBarba(true); n1.estirar(0, 0); n1.barba.rotation.set(0, 0, 0); n1.correr(0); n1.ojos.forEach(o => o.abrir(0.92)); n2.sonreir(0); n2.barba.position.set(0, 0, 0);  n1.cinturon(true); n2.cinturon(true); n1.ojos.forEach(o => o.abrir(0.92)); pu.g.scale.setScalar(1);
+    n1.sacarBarba(true); n1.estirar(0, 0); n1.barba.rotation.set(0, 0, 0); n1.correr(0); n1.ojos.forEach(o => o.abrir(0.92)); n2.sonreir(0); n2.barba.position.set(0, 0, 0); n2.barba.scale.set(1, 1, 1); fono.rotation.order = 'XYZ'; gordos(bp.mano, 1); gordos(n1.brazos[1].mano, 1); n1.brazos[1].mano.g.scale.setScalar(1.05);  n1.cinturon(true); n2.cinturon(true); n1.ojos.forEach(o => o.abrir(0.92)); pu.g.scale.setScalar(1);
   };
   const nums = () => [{ tipo: 'num', txt: '1', at: mundo(n1.cab, [-0.95, 0.55, 0.3]) }, { tipo: 'num', txt: '2', at: mundo(n2.cab, [0.95, 0.55, 0.3]) }];
 
@@ -47,7 +49,7 @@ export default async function (T) {
     { id: 'a1a', en: [1, 0], cam: [{ p: [0, 3.6, 7.5], l: [0, 5.3, -5], f: 40 }, { p: [0, 4.0, 5.8], l: [0, 5.55, -5], f: 40 }], pose: () => { pu.g.visible = n1.g.visible = n2.g.visible = false; return { ov: [] }; } },
     { id: 'a1b', en: [1, 4], cam: [{ p: [0.3, 2.5, 10.2], l: [-0.1, 1.95, 2.8], f: 34 }, { p: [0.1, 2.45, 9.4], l: [-0.1, 2.0, 2.8], f: 34 }], foto: 0.8, pose: ({ t, k }) => { regaloG.visible = true; n1.g.visible = n2.g.visible = false; const sube = suave2(0.05, 0.6, k); pu.g.position.set(-0.1, lerp(-0.75, 0.02, sube), 2.45); pu.g.rotation.y = 0; pu.cara('curiosa', [0.25 * Math.sin(k * 6), 0]); pu.cab.rotation.set(0, 0, 0.14 * sube);
       pu.brazos.forEach((b, i) => b.poner(local(pu.torso, [-0.1 + (i ? 0.52 : -0.52), 1.76 + 0.0, 2.95]), { curva: 0.9, codo: [(i ? 1 : -1) * 0.25, -0.2, 0], dir: [0, -0.15, 1] })); return { ov: [], sub: 0.74 }; } },
-    { id: 'a1c', en: [1, 9], cam: [{ p: [1.0, 1.4, 9.6], l: [1.55, 3.0, -2.4], f: 44 }, { p: [1.1, 1.5, 8.8], l: [1.6, 3.05, -2.4], f: 44 }], pose: ({ t, T }) => { pu.g.visible = false; n1.g.position.set(0.35, 0, -2.4); n2.g.position.set(2.75, 0, -2.2); n1.g.rotation.y = 0.05; n2.g.rotation.y = -0.1; const tf = T(1, 11), d = t - tf, fl = d > -0.05 ? Math.max(0, 1 - d / 0.7) * (d < 0.12 ? 1 : 0.75) : 0; return { ov: [], frontal: 0.08 + 0.3 * suave(tf, tf + 0.1, t), destello: fl }; } },
+    { id: 'a1c', en: [1, 9], cam: [{ p: [1.0, 1.4, 9.6], l: [1.55, 3.0, -2.4], f: 44 }, { p: [1.1, 1.5, 8.8], l: [1.6, 3.05, -2.4], f: 44 }], pose: ({ t, T }) => { pu.g.visible = false; n1.g.position.set(0.35, 0, -2.4); n2.g.position.set(2.75, 0, -2.2); n1.g.rotation.y = 0.05; n2.g.rotation.y = -0.1; const tf = T(1, 11) - 0.04, sube = suave(tf, tf + 5 / 24, t), fl = 0.75 * sube * Math.max(0, 1 - Math.max(0, t - tf - 5 / 24) / 0.6); return { ov: [], frontal: 0.08 + 0.3 * sube, destello: fl }; } },
     { id: 'a2a', en: [2, 0], cam: [{ p: [0, 3.0, 10.4], l: [0, 2.95, 0], f: 44 }, { p: [0, 2.95, 9.7], l: [0, 2.92, 0], f: 44 }], foto: 0.9, pose: ({ t, k }) => { pu.g.visible = false; const e = ant(0.05, 0.9, k);
       for (const [n, s] of [[n1, -1], [n2, 1]]) { n.g.position.set(s * 1.3, 0, -0.2); n.g.rotation.y = -s * 0.2; n.cab.rotation.set(0.16 * e, 0, -s * 0.09 * e); n.torso.rotation.x = 0.1 * e; n.ojos.forEach(o => o.mirar(0, -0.2)); }
       for (const [b, n, s] of [[n1.brazos[1], n1, -1], [n2.brazos[0], n2, 1]]) b.poner(local(n.torso, V(s * 0.95, 1.6, 0.9).lerp(V(s * 0.6, 1.85, 2.0), e)), { curva: 0.14, giro: Math.PI, codo: [s * 0.25, -0.35, -0.1], dir: [-s * 0.12, -0.5, 0.86] });
@@ -66,9 +68,10 @@ export default async function (T) {
     { id: 'a7b', en: [7, 4], cam: [{ p: [-0.45, 3.0, 4.1], l: [-1.3, 2.8, -0.2], f: 34 }, { p: [-0.6, 2.95, 3.5], l: [-1.3, 2.8, -0.2], f: 34 }], pose: ({ k }) => { pu.g.visible = n2.g.visible = false; n1.g.rotation.y = -0.72; n1.cab.rotation.z = 0.06 * ant(0.1, 0.7, k); return { ov: [], sub: 0.8, luzCara: { p: [1, 3.6, 3.5], a: [-1.2, 2.8, 0], i: 14 }, apert: 2 }; } },
     { id: 'a8a', en: [8, 0], cam: [{ p: [0.7, 2.5, 6.4], l: [1.6, 2.8, 0], f: 36 }, { p: [0.85, 2.45, 5.8], l: [1.6, 2.75, 0], f: 36 }], foto: 0.8, pose: ({ t, k }) => { pu.g.visible = n1.g.visible = false; const llega = suave2(0.0, 0.3, k), tira = suave2(0.36, 0.56, k) - 0.35 * suave2(0.6, 0.72, k) + 0.35 * suave2(0.74, 0.88, k);
       n2.torso.position.y = 1.15 - 0.15 * llega - 0.3 * tira; n2.torso.rotation.x = 0.2 * tira; n2.cab.rotation.x = 0.28 * tira;
-      const m = mundo(n2.c, [0.1, -1.55, 1.25]); suelto(bp, [0.1, 0.5, 2.4], [lerp(0.6, m.x, llega), lerp(1.2, m.y, llega), lerp(2.4, m.z, llega)], { r: 0.16, curva: 0.95, codo: [-0.2, -0.3, 0.2], dir: [0.25, 0.75, -0.6] });
+      const est = 1 + 0.24 * tira; n2.barba.scale.y = est; gordos(bp.mano, 1.35);
+      const m = mundo(n2.c, [-0.18, -0.74 * est, 1.55]); suelto(bp, [0.1, 0.5, 2.4], [lerp(0.6, m.x, llega), lerp(1.2, m.y, llega), lerp(2.4, m.z, llega)], { r: 0.16, curva: lerp(0.3, 1.45, suave2(0.25, 0.36, k)), giro: 1.57, codo: [-0.3, -0.35, 0.2], dir: [0.9, 0.35, -0.25] });
       return { ov: [{ tipo: 'num', txt: '2', at: mundo(n2.cab, [1.0, 0.9, 0.3]) }], luzCara: { p: [-0.5, 3.5, 4.5], a: [1.6, 2.8, 0.3], i: 18 } }; } },
-    { id: 'a8b', en: [8, 6], cam: [{ p: [1.5, 3.55, 3.9], l: [1.65, 3.6, -0.2], f: 32 }, { p: [1.57, 3.56, 3.1], l: [1.65, 3.62, -0.2], f: 32 }], foto: 0.85, pose: ({ t, T }) => { pu.g.visible = n1.g.visible = false; const a = suave2(T(8, 8) - 0.05, T(8, 8) + 0.25, t); n2.g.rotation.y = -0.03; n2.ojos.forEach(o => { o.abrir(lerp(0.55, 1.2, a)); o.mirar(0, -0.1); }); return { ov: [], sub: 0.78, luzCara: { p: [1.6, 2.2, 3.6], a: [1.65, 3.6, 0], i: 6 + 8 * a } }; } },
+    { id: 'a8b', en: [8, 6], cam: [{ p: [1.5, 3.55, 3.9], l: [1.65, 3.6, -0.2], f: 32 }, { p: [1.57, 3.56, 3.1], l: [1.65, 3.62, -0.2], f: 32 }], foto: 0.85, pose: ({ t, T }) => { pu.g.visible = n1.g.visible = false; const a = suave2(T(8, 10) - 0.08, T(8, 10) + 0.22, t); n2.g.rotation.y = -0.03; n2.ojos.forEach(o => { o.abrir(lerp(1.02, 1.2, a)); o.mirar(0, -0.1); }); return { ov: [], sub: 0.78, luzCara: { p: [1.6, 2.2, 3.6], a: [1.65, 3.6, 0], i: 6 + 8 * a } }; } },
     { id: 'a9a', en: [9, 0], cam: [{ p: [-0.8, 2.6, 5.8], l: [-1.45, 2.7, -0.2], f: 36 }, { p: [-0.9, 2.62, 5.3], l: [-1.45, 2.7, -0.2], f: 36 }], foto: 0.6, pose: ({ t, T }) => { pu.g.visible = n2.g.visible = false; const salto = T(9, 5), tira = suave2(0.1, salto, t), d = Math.max(0, t - salto); n1.cab.rotation.set(0.1 * tira * (d ? Math.exp(-d * 5) : 1), 0, 0);
       if (!d) n1.estirar(0.75 * tira, 0.3 * tira); else { n1.estirar(0.75 + d * 5, 0.3 + d * 1.2); n1.barba.rotation.z = d * 2.5; if (d > 0.3) n1.sacarBarba(false); }
       const m = mundo(n1.c, [0, -1.25 - (d ? 0.75 + d * 5 : 0.75 * tira), 1.2 + (d ? 0.3 + d * 1.2 : 0.3 * tira)]); suelto(bp, [-0.3, 0.2, 2.6], [m.x, m.y, m.z], { curva: 0.95, codo: [0.3, -0.3, 0.2], dir: [-0.2, 0.7, -0.65] });
@@ -88,11 +91,14 @@ export default async function (T) {
       pu.g.position.set(-0.55, 0, 2.6); pu.g.rotation.y = 0.05; pu.cara(gira > 0.6 ? 'sorpresa' : 'curiosa', [lerp(-0.4, 0.45, clamp(gira)), -0.25 * clamp(gira)]); pu.cab.rotation.set(0.2 * gira, lerp(-0.75, 0.6, gira), 0);
       return { ov: [], sub: 0.3, expo: 0.92, azul: suave(tr + 0.15, tr + 1.1, t), luzCara: { p: [-1.5, 4, 7], a: [0, 1.6, 3], i: 12, color: 0xa8c0ff }, borde: [{ p: [0.65, 1.9, 4.0], i: t > tr ? 3.5 : 0, color: 0x9fd0ff }], apert: 1.2 }; } },
     { id: 'a11a', en: [11, 0], cam: [{ p: [0, 3.1, 8.6], l: [0, 3.05, 5], f: 30 }, { p: [0, 3.08, 7.9], l: [0, 3.05, 5], f: 30 }], pose: ({ t }) => { pu.g.visible = false; fono.visible = true; fono.position.set(0, 2.98, 5); fono.rotation.set(0, 0.06 * Math.sin(t * 1.4), 0.014 * Math.sin(t * 34)); fono.scale.setScalar(1.45); return { ov: [], azul: 1, sub: 0.8, apert: 3, expo: 0.62 }; } },
-    { id: 'a11b', en: [11, 3], cam: [{ p: [0.4, 2.2, 8.4], l: [0.16, 1.92, 2], f: 34 }, { p: [0.3, 2.15, 7.6], l: [0.16, 1.94, 2], f: 34 }], foto: 0.8, pose: ({ k }) => { pu.g.rotation.y = 0; pu.cara('sorpresa', [-0.25 * suave2(0.4, 0.7, k), 0.0]); pu.cab.rotation.z = -0.07 * ant(0.1, 0.6, k); n1.g.visible = n2.g.visible = false; fono.visible = true; fono.position.set(0.68, 2.12, 2.42); fono.rotation.set(0, -0.55, -0.2); fono.scale.setScalar(0.55);
-      pu.brazos[1].ver(false); bt.ver(true); bt.poner(local(pu.torso, [0.74, 1.86, 2.42]), { curva: [0.2, 0.35, 0.3], codo: [0.3, -0.25, 0.15], dir: [-0.2, 0.9, 0] }); bt.mano.g.scale.set(0.74, 0.95, 0.62); gordos(bt.mano, 1.4); gordos(bn.mano, 1.3);
-      // la mano del 1 entra lento y se apoya en el hombro, en línea con la manga
-      const a = suave2(0.02, 0.8, k); suelto(bn, [-2.9, 2.3, 1.75], [lerp(-1.3, -0.58, a), lerp(1.95, 1.67, a), lerp(2.15, 2.22, a)], { curva: [0.15, 0.4, 0.45], codo: [0, 0.14, -0.05] });
-      return { ov: [], azul: 1, sub: 0.78, expo: 0.66, luzCara: { p: [-0.6, 3.0, 6], a: [0.05, 2.15, 2], i: 16, color: 0xc4d4ff }, borde: [{ p: [1.05, 2.2, 2.7], i: 0.7, color: 0x9fd8ff }] }; } },
+    { id: 'a11b', en: [11, 3], cam: [{ p: [0.15, 2.4, 9.7], l: [-0.12, 2.05, 1.8], f: 34 }, { p: [0.1, 2.35, 8.9], l: [-0.1, 2.05, 1.8], f: 34 }], foto: 0.8, pose: ({ k }) => { pu.g.rotation.y = 0; pu.cara('sorpresa', [-0.25 * suave2(0.4, 0.7, k), 0.0]); pu.cab.rotation.z = -0.05 * ant(0.1, 0.6, k); n2.g.visible = false;
+      // teléfono pegado a la oreja, delante del pelo; pantalla hacia la mejilla
+      fono.visible = true; fono.position.set(0.66, 2.13, 2.36); fono.rotation.order = 'ZYX'; fono.rotation.set(0, -2.25, -0.3); fono.scale.setScalar(0.6);
+      pu.brazos[1].ver(false); bt.ver(true); bt.poner(local(pu.torso, [0.86, 1.98, 2.42]), { curva: [0.25, 0.8, 1.1], giro: -1.57, codo: [0.3, -0.3, 0.15], dir: [-0.85, 0.5, 0] }); bt.mano.g.scale.setScalar(0.74); gordos(bt.mano, 1.4);
+      // el 1 detrás del hombro, en penumbra: barba y traje; su mano baja y se apoya
+      const a = suave2(0.02, 0.8, k); n1.g.position.set(-1.68, -0.45, 0.5); n1.g.rotation.y = 0.28; n1.cab.rotation.set(0.12, 0.1, -0.06); gordos(n1.brazos[1].mano, 1.2);
+      n1.brazos[1].poner(local(n1.torso, [lerp(-0.62, -0.34, a), lerp(1.78, 1.56, a), lerp(1.95, 2.12, a)]), { curva: 0.45, giro: 1.3, codo: [0.1, -0.12, 0.2], dir: [1, -0.3, 0.25] }); n1.brazos[1].mano.g.scale.setScalar(0.95);
+      return { ov: [], azul: 1, sub: 0.78, expo: 0.66, luzCara: { p: [-0.6, 3.0, 6], a: [0.05, 2.15, 2], i: 16, color: 0xc4d4ff }, borde: [{ p: [0.5, 2.15, 2.3], i: 0.7, color: 0x9fd8ff }, { p: [-2.6, 3.4, 1.2], i: 4 }] }; } },
     { id: 'a12', en: [12, 0], cam: [{ p: [-1.3, 0.55, 3.8], l: [-1.4, 0.3, -0.3], f: 38 }, { p: [-1.45, 2.95, 4.5], l: [-1.53, 2.86, -0.3], f: 38 }], foto: 0.97, pose: ({ t }) => { pu.g.visible = n2.g.visible = false; n1.sacarBarba(false); n1.g.rotation.y = 0.04; n1.ojos.forEach(o => o.abrir(0.95));
       const a = suave2(1.12, 1.45, t), fuera = suave2(1.35, 1.72, t); n1.correr(a, fuera); n1.cab.rotation.z = -0.07 * ant(1.12, 1.9, t);
       return { ov: [], azul: 1, sub: 0.82, subHasta: 1.5, expo: 0.72, luzCara: { p: [-1.2, 2.2, 4.2], a: [-1.53, lerp(0.3, 2.9, suave2(0.08, 1.12, t)), 0], i: 12, color: 0xbcccff }, borde: [{ p: [-3.0, 3.6, 0.6], i: 11 * suave(0.6, 1.3, t) }, { p: [-0.1, 3.3, 0.6], i: 11 * suave(0.6, 1.3, t) }], apert: 1.5 }; } },
@@ -114,7 +120,7 @@ export default async function (T) {
     const l = camara(cam, q.cam, e);
     base(q.final ? 0 : tg); sc.updateMatrixWorld(true);
     const o = q.pose({ t, k, d, T: Tr });
-    if (!q.final) parpadear(tg, q.id === 'a6a' ? 2 : -1);
+    if (!q.final) parpadear(tg, q.id === 'a6a' || q.id === 'a8b' ? 2 : -1);
     set.estado(q.final ? lerp(tg, 0, suave(d - 0.5, d - 0.05, t)) : tg, o);
     return { ...o, id: q.id, foco: cam.position.distanceTo(l), apert: o.apert ?? 2.5, expo: o.expo ?? 0.82, bloom: 0.12 };
   } };

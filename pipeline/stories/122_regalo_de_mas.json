@@ -1,0 +1,133 @@
+{
+ "title": "Un REGALO se tragó a mi perro y nadie lo recuerda. ¿Cuántos éramos? | Terror navideño #shorts",
+ "hook": [
+  "¿QUÉ",
+  "PERRO?"
+ ],
+ "style": "clean",
+ "pad": 0.12,
+ "lead": 0.0,
+ "tail": 0.12,
+ "hard_cut": true,
+ "directed": true,
+ "keywords": [
+  "REGALO",
+  "TRAGARSE",
+  "PERRO",
+  "COCO",
+  "TOMI",
+  "PAPÁ",
+  "CERRÓ",
+  "CAMBIÓ",
+  "NADA",
+  "TRES",
+  "LLAVE",
+  "ENTENDÍ",
+  "NOSOTROS",
+  "MÍ",
+  "ADENTRO",
+  "TODOS",
+  "CUÁNTOS",
+  "NÚMERO"
+ ],
+ "scare_line": 12,
+ "sfx": {
+  "rain": false,
+  "subbass": 12
+ },
+ "bed_gain": 0.2,
+ "voice_gain": 1.5,
+ "engine": "vidiq",
+ "voice_dir": "pipeline/voice/122",
+ "voice_tempo": 1.25,
+ "audio": "soft",
+ "max_pause": {
+  "0": 0.3,
+  "1": 0.3,
+  "2": 0.3,
+  "3": 0.3,
+  "4": 0.3,
+  "5": 0.3,
+  "6": 0.3,
+  "7": 0.3,
+  "8": 0.3,
+  "9": 0.3,
+  "10": 0.3,
+  "11": 0.3,
+  "12": 0.3,
+  "13": 0.3
+ },
+ "lines": [
+  "Un regalo acaba de tragarse a mi perro. Y nadie me cree.",
+  "Ya habíamos abierto todos los regalos. Pero abajo del árbol quedaba uno más.",
+  "La etiqueta decía: para Coco. Coco metió el hocico, y la tapa se cerró.",
+  "¡Mamá, el regalo se comió a Coco! Y mamá me dijo: ¿qué perro?",
+  "Miré la foto de la pared. Coco ya no estaba.",
+  "Y la etiqueta cambió sola. Ahora decía: para Tomi.",
+  "Tomi es mi hermano. Corrí a su cuarto. No había cama. No había nada.",
+  "Volví a mirar la foto. Quedábamos tres. Y la etiqueta decía: para papá.",
+  "Encerré el regalo en el ropero, con llave. Bajé, y estaba otra vez abajo del árbol.",
+  "Mamá, ¿y papá? Me miró raro. Siempre fuimos vos y yo.",
+  "Ahí entendí. No era un regalo para nosotros. El regalo éramos nosotros.",
+  "La etiqueta cambió de nuevo. Para mí.",
+  "Y desde adentro, me llamaron todos.",
+  "¿Cuántos éramos en la foto? Comentame el número. Y dale me gusta, antes de que te olvides que,"
+ ],
+ "gaps": {
+  "2": 0.3,
+  "10": 0.3,
+  "11": 0.4,
+  "12": 1.3
+ },
+ "cues": [
+  {
+   "type": "tap",
+   "line": 2,
+   "word": 12,
+   "gain": 0.35
+  },
+  {
+   "type": "sub",
+   "line": 2,
+   "word": 12,
+   "dt": 0.05,
+   "gain": 0.5
+  },
+  {
+   "type": "whoosh",
+   "line": 5,
+   "word": 2,
+   "gain": 0.22
+  },
+  {
+   "type": "whoosh",
+   "line": 7,
+   "word": 9,
+   "gain": 0.22
+  },
+  {
+   "type": "tap",
+   "line": 8,
+   "word": 6,
+   "gain": 0.3
+  },
+  {
+   "type": "clin",
+   "line": 8,
+   "word": 13,
+   "gain": 0.15
+  },
+  {
+   "type": "whoosh",
+   "line": 11,
+   "word": 2,
+   "gain": 0.25
+  },
+  {
+   "type": "sub",
+   "line": 12,
+   "word": 0,
+   "gain": 0.5
+  }
+ ]
+}
