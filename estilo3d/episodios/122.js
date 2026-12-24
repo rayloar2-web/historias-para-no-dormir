@@ -388,7 +388,7 @@ export default async function (T) {
         const mano = V(0, 2.04, 1.12);
         ma.brazos.forEach((b, i) => { const s = i ? 1 : -1; b.poner(local(ma.torso, mano.clone().add(V(s * 0.57, -0.08, 0))), { curva: 1.0, codo: [s * 0.2, -0.25, -0.1], dir: [-s * 0.95, 0, 0.3] }); });
         et(0, 2.14, 1.24, 0.52, 0.04 * Math.sin(Math.min(t, fin) * 2)); tag.nombre('PULGA');
-        return azulFrio({ sub: 0.8, subHasta: fin + 0.08, expo: 0.9, luzCara: { p: [-1.4, 3.6, 5.5], a: [0, 2.8, 0.3], i: 20, color: 0xd0d8ff }, borde: [{ p: [2.4, 3.8, -0.8], i: 9 }, { p: [-2.4, 3.2, -0.6], i: 7, color: 0xff8a50 }] });
+        return azulFrio({ sub: 0.63, subHasta: fin + 0.08, expo: 0.9, luzCara: { p: [-1.4, 3.6, 5.5], a: [0, 2.8, 0.3], i: 20, color: 0xd0d8ff }, borde: [{ p: [2.4, 3.8, -0.8], i: 9 }, { p: [-2.4, 3.2, -0.6], i: 7, color: 0xff8a50 }] });
       } },
 
     // otra vez normal y tierna: el moño es la pista
