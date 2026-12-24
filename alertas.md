@@ -13,3 +13,6 @@
 - 013 "Reflejo" (3:15, NO LE SONRÍAS): 1.000 vistas AVISADO 2026-12-23 (1.264 vistas, 17 likes, 4 subs, ret 41,5%). Ilustraciones Gemini + voz Francisco.
 - 014 "Ascensor" (3:33, NO BAJES): 1.000 vistas AVISADO 2026-12-23 (1.263 vistas, 23 likes, 2 subs). Total subs ~49. Próximos hitos: 5.000 vistas, 100 subs.
 - 015 "Te llaman por tu nombre desde afuera" (NO RESPONDAS, voz local): 100 vistas AVISADO 2026-12-24 (278 vistas, 2 likes, ret 36%). Próximo hito: 500.
+- 116 "Pasos en el techo" (NO SALGAS): 1.000 vistas AVISADO 2026-12-24 (~1.200 vistas, 2 comentarios). Próximo: 5.000.
+- 120 "¿Quién sobra?" (5 sospechosos): 1.000 vistas AVISADO 2026-12-24 (1.171 vistas en 22 h, 15 likes, 1 comentario). Próximo: 5.000.
+- 015 "Te llaman por tu nombre desde afuera": 500 vistas AVISADO 2026-12-24 (688 vistas). Próximo: 1.000.

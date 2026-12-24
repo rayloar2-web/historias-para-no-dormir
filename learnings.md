@@ -115,3 +115,12 @@ Título fórmula "Si a las H:MM <situación concreta>, NO <acción>" + serie de 
 - 015 voz desde afuera (primera voz local): 278v, ret 36,3%, 2 likes, menos de 48 h: dato parcial, no concluir. 116 aún sin datos.
 - Casi todos frenan cerca de 1.100-1.500 vistas y hay 2 comentarios en total: el problema a probar es la interacción. 120 (elegí un número / en qué segundo) y 121 (¿uno o dos?) son la prueba; comparar comentarios por vista contra 0,01% histórico tras 48 h.
 - Hito 2026-12-24: 015 pasó 100 vistas (278 en <48 h, 2 likes, ret 36%). Primer video con voz local; arranque más lento que 013/014, dato parcial.
+
+## Análisis 2026-12-24 (página pública de YouTube 22:14Z; Windsor solo tiene datos hasta el 21/12, sin retención de 116 y 120)
+- 120 ¿Quién sobra?: 1.171 vistas en 22 h, 15 likes (1,3%), 1 comentario de espectador ("Hay algo abajo de la mesa") + 1 respuesta. 116 techo: ~1.200 vistas, 2 comentarios de espectadores. 015 voz desde afuera: 688.
+- Interacción: 3 comentarios de espectadores en 2 videos contra 2 en los 15 anteriores. Señal buena pero chica. El del 120 comentó la PISTA ESCONDIDA, no el número del sospechoso: lo que se descubre mirando da más que hablar que elegir. Seguir poniendo algo escondido por episodio.
+- Techo: casi todos paran en 1.100-1.500 vistas y casi todo llega el primer día (014: 1.263 el primer día, 14 el segundo). Con retención de 25% o de 50% el techo es parecido. Falta retención y likes bien por encima, no más días de espera.
+- 015 fue lento el primer día (278) y siguió sumando después: un arranque flojo no es definitivo.
+- 118 no aparece público (bien). El canal ya se llama "Cuentos Que Muerden"; usuario todavía @HistoriasDeMedianoche2. 47 subs.
+- Primeros datos del estilo 3D (121): publica 2026-12-25T00:00Z, mirar a las 24 y 48 h.
+- Hitos: 116 y 120 pasaron 1.000 vistas; 015 pasó 500.
