@@ -225,15 +225,17 @@ export function coco() {
   const negro = new THREE.MeshPhysicalMaterial({ color: 0x140c0a, roughness: 0.3, clearcoat: 0.8 });
   // patas
   const delanteras = grupo(null, g); // se ocultan cuando el pecho ya está dentro de una boca
+  const traseras = []; // bisagra en la cadera (para patalear)
   for (const s of [-1, 1]) for (const [z, atras] of [[0.34, false], [-0.56, true]]) {
-    const pata = atras ? g : delanteras;
+    let pata = delanteras;
+    if (atras) { const bis = grupo([s * 0.24, 0.78, -0.5], g); pata = grupo([-s * 0.24, -0.78, 0.5], bis); traseras.push(bis); }
     const pts = atras ? [V(s * 0.24, 0.8, z + 0.05), V(s * 0.3, 0.46, z + 0.08), V(s * 0.28, 0.26, z - 0.1), V(s * 0.28, 0.08, z - 0.02)] : [V(s * 0.23, 0.78, z), V(s * 0.24, 0.42, z + 0.02), V(s * 0.25, 0.08, z + 0.05)];
     mesh(tubo(pts, t => 0.16 - 0.075 * t, 24, 16), canela, null, pata);
     const cv = new THREE.CatmullRomCurve3(pts), P = [];
     for (let i = 0; i < 80; i++) { const t = R() * 0.82, a = R() * 6.283, p = cv.getPointAt(t), o = V(Math.cos(a), 0, Math.sin(a)).multiplyScalar(0.16 - 0.075 * t); P.push([[p.clone().addScaledVector(o, 0.65), p.clone().add(o).add(V(0, -0.05, 0)), p.clone().addScaledVector(o, 1.1).add(V(0, -0.11 - R() * 0.04, 0))], 0.026]); }
     mechones(P, pc, pata);
     mesh(esculpir(esfera(0.13, 32, 20), p => { p.y *= 0.68; p.z *= 1.3; if (p.z > 0.06) p.z *= 1 - 0.12 * Math.abs(Math.sin(p.x * 50)); }), crema, [s * (atras ? 0.28 : 0.25), 0.085, z + (atras ? 0.05 : 0.12)], pata);
-    if (atras) { elip(g, canela, [s * 0.24, 0.73, z + 0.06], [0.16, 0.27, 0.25]); pelaje(g, pc, [s * 0.24, 0.73, z + 0.06], [0.16, 0.27, 0.25], 90, [0, -1, -0.5], 0.17, 0.032, R, u => u.x * s > 0 || u.z < 0); }
+    if (atras) { elip(pata, canela, [s * 0.24, 0.73, z + 0.06], [0.16, 0.27, 0.25]); pelaje(pata, pc, [s * 0.24, 0.73, z + 0.06], [0.16, 0.27, 0.25], 90, [0, -1, -0.5], 0.17, 0.032, R, u => u.x * s > 0 || u.z < 0); }
   }
   // cuerpo (se infla al respirar)
   const torso = grupo([0, 0.82, -0.12], g);
@@ -310,8 +312,8 @@ export function coco() {
     cj.forEach(q => q.position.y = 0.15 + (n === 'alerta' ? 0.04 : n === 'contento' ? 0.018 : 0));
     c.rotation.z = n === 'contento' ? -0.1 : 0; oArr.rotation.z = n === 'alerta' ? 0.14 : 0; oCai.rotation.z = n === 'alerta' ? -0.14 : 0;
   };
-  const reposo = () => { olfatear(0); menear(0, 0); };
+  const reposo = () => { olfatear(0); menear(0, 0); traseras.forEach(p => p.rotation.x = 0); };
   const respirar = t => { const s = Math.sin(t * (2.6 + 4 * ab) + 0.4); torso.scale.set(1 + 0.014 * s, 1 + 0.018 * s, 1); };
   cara(); reposo();
-  return { g, torso, cab, c, cuello: cue, cola, mandibula: mand, cara, boca, olfatear, menear, reposo, ojos, respirar, delanteras };
+  return { g, torso, cab, c, cuello: cue, cola, mandibula: mand, cara, boca, olfatear, menear, reposo, ojos, respirar, delanteras, traseras };
 }

@@ -38,8 +38,10 @@ export function cajaViva() {
   // tapa: bisagra atrás arriba
   const tapa = grupo([0, H, -D / 2 - 0.04], cuerpo), zc = D / 2 + 0.04, Lf = D + 0.08;
   mesh(caja(W + 0.16, 0.36, D + 0.16, 0.06, 0.7), pr, [0, 0.07, zc], tapa);
-  mesh(new THREE.PlaneGeometry(W + 0.04, D + 0.04), NEGRO, [0, -0.114, zc], tapa, { r: [Math.PI / 2, 0, 0], cast: false });
-  mesh(caja(0.2, 0.37, D + 0.19, 0.01), oro, [0, 0.074, zc], tapa); mesh(caja(W + 0.19, 0.37, 0.2, 0.01), oro, [0, 0.072, zc], tapa);
+  mesh(new THREE.PlaneGeometry(W + 0.04, D + 0.04), NEGRO, [0, -0.13, zc], tapa, { r: [Math.PI / 2, 0, 0], cast: false });
+  // cinta solo por fuera (arriba y cantos): nada corre por debajo, así no asoman rayas dentro de la boca
+  mesh(caja(0.2, 0.03, D + 0.19, 0.01), oro, [0, 0.245, zc], tapa); mesh(caja(W + 0.19, 0.03, 0.2, 0.01), oro, [0, 0.243, zc], tapa);
+  for (const k of [-1, 1]) { mesh(caja(0.2, 0.37, 0.025, 0.008), oro, [0, 0.074, zc + k * (D / 2 + 0.083)], tapa); mesh(caja(0.025, 0.37, 0.2, 0.008), oro, [k * (W / 2 + 0.083), 0.072, zc], tapa); }
   // moño
   const nudo = grupo([0, 0.3, zc], tapa);
   for (const k of [-1, 1]) {
@@ -68,7 +70,7 @@ export function cajaViva() {
   const blanco = new THREE.MeshBasicMaterial({ color: new THREE.Color(3.2, 3.2, 3), fog: false });
   const pares = [-1, 1].map(s => { const o = grupo([s * 0.27, H + 0.4, 0.05], cuerpo, [0, 0, s * 0.14]); mesh(esfera(0.085, 24, 16), blanco, null, o, { s: [1.15, 0.8, 0.45], cast: false }); mesh(esfera(0.024, 10, 8), NEGRO, [-s * 0.015, -0.008, 0.042], o, { s: [1, 1.25, 0.4], cast: false }); return o; });
 
-  let ap = 0, ko = null, kd = null;
+  let ap = 0, ko = null, kd = null, sube = 0;
   const aplicar = () => {
     const a = ap * 1.15, abierta = ap > 0.015;
     tapa.rotation.x = -a;
@@ -77,15 +79,25 @@ export function cajaViva() {
     const d = (kd ?? 1) * Math.min(1, Math.sin(a) * Lf / 1.45);
     for (const q of piezas) { q.visible = abierta && d > 0.01; q.scale.set(1, Math.max(d, 0.01), 1); }
     const o = (ko ?? 1) * (abierta ? 1 : 0), alto = Math.min(0.52, Math.tan(a) * (0.05 + D / 2) * 0.5);
-    for (const q of pares) { q.visible = o > 0.01; q.position.y = H + Math.max(0.07, alto); q.scale.set(1, Math.max(0.05, o) * (0.45 + 0.55 * suave(0.05, 0.6, ap)), 1); }
+    for (const q of pares) { q.visible = o > 0.01; q.position.y = H + Math.max(0.07, alto) + sube; q.scale.set(1, Math.max(0.05, o) * (0.45 + 0.55 * suave(0.05, 0.6, ap)), 1); }
   };
   const abrir = (k) => { ap = clamp(k); aplicar(); };
   const ojos = (k) => { ko = clamp(k, 0, 1.4); aplicar(); };
   const dientes = (k) => { kd = clamp(k, 0, 1.4); aplicar(); };
   const respirar = (t) => { const s = Math.sin(t * 2.1); cuerpo.scale.set(1 + 0.012 * s, 1 - 0.01 * s, 1 + 0.012 * s); };
   const crecer = (k) => g.scale.setScalar(1 + 0.35 * k);
+  const subirOjos = (dy) => { sube = dy; aplicar(); };
+  // apertura mínima (0..1) para que la tapa se apoye sobre obj sin atravesarlo
+  const apoyar = (obj) => {
+    g.updateMatrixWorld(true); obj.updateMatrixWorld(true);
+    const inv = cuerpo.matrixWorld.clone().invert(), M = new THREE.Matrix4(), v = new THREE.Vector3(), Lf = D + 0.08; let a = 0;
+    obj.traverseVisible(m => { if (!m.isMesh) return; const p = m.geometry.attributes.position; M.multiplyMatrices(inv, m.matrixWorld);
+      for (let i = 0; i < p.count; i += 3) { v.fromBufferAttribute(p, i).applyMatrix4(M); if (Math.abs(v.x) > W / 2 + 0.08) continue;
+        const dy = v.y - H, dz = v.z + D / 2 + 0.04, r = Math.hypot(dy, dz); if (dz > 0 && r > 0.35 && r < Lf + 0.1) a = Math.max(a, Math.atan2(dy, dz) + Math.asin(0.13 / r)); } });
+    return clamp(a / 1.15);
+  };
   abrir(0);
-  return { g, tapa, nudo, abrir, ojos, dientes, respirar, crecer };
+  return { g, tapa, nudo, abrir, ojos, dientes, respirar, crecer, apoyar, subirOjos };
 }
 
 /** Correa roja de perro. poner(a,b,{tension 0..1, piso}) en coords del padre; a = mano (con lazo), b = dentro de la caja.

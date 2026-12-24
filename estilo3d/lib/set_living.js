@@ -60,16 +60,17 @@ export function living(sc) {
   const flash = direccional(sc, 0xdfe8ff, 0, [-1, 5, 6], [1.5, 2.5, -2.5]);
   const calido = new THREE.Color(0x9a90b8), frio = new THREE.Color(0x3a58c0);
   // estado(t, {azul 0..1, frontal 0..1, destello 0..1, luzCara:{p,a,i}})
-  const estado = (t, { azul = 0, frontal = 1, destello = 0, luzCara = null, borde = null } = {}) => {
-    const c = 1 - azul, f = 1 + 0.12 * Math.sin(t * 9) * Math.sin(t * 5.3) + 0.05 * Math.sin(t * 23);
-    const { col, fuerza } = fuegos(t); vent.color.copy(col); vent.intensity = 5 + 30 * fuerza * (1 + azul * 0.3);
+  const estado = (t, { azul = 0, frontal = 1, destello = 0, luzCara = null, borde = null, fiesta = 1, estable = false } = {}) => {
+    const c = 1 - azul, f = estable ? 1 + 0.03 * Math.sin(t * 5.3) : 1 + 0.12 * Math.sin(t * 9) * Math.sin(t * 5.3) + 0.05 * Math.sin(t * 23);
+    const { col, fuerza } = fuegos(t); vent.color.copy(col); vent.intensity = (5 + 30 * fuerza * (1 + azul * 0.3)) * fiesta;
+    if (estable) { vent.color.set(0x3a6ae0); vent.intensity = 40 * fiesta; }   // azul frío parejo, sin fuegos sobre el cuarto
     amb.color.copy(calido).lerp(frio, azul); amb.intensity = lerp(0.7, 0.45, azul) * (0.3 + 0.7 * frontal);
     key.intensity = 70 * c * frontal; frente.intensity = lerp(0.85, 0.12, azul) * frontal; contra.intensity = lerp(1.0, 1.5, azul);
     fuego.intensity = lerp(38, 18, azul) * f; fp.intensity = lerp(16, 9, azul) * f; ch.brasas.forEach(([m, v, fz]) => m.emissiveIntensity = v * (0.7 + 0.3 * Math.sin(t * 5 + fz)) * lerp(1, 0.55, azul));
     llamas.forEach((l, i) => { l.scale.set(1, (0.7 + 0.45 * Math.sin(t * 11 + i * 2.1) * Math.sin(t * 7 + i)) * lerp(1, 0.25, azul) + 0.1, 1); });
-    arbol.luces.forEach((l, i) => l.m.emissiveIntensity = 5.5 * (0.55 + 0.45 * Math.sin(t * 4.5 + l.f)) * c);
-    arbol2.luces.forEach((l, i) => l.m.emissiveIntensity = 5 * (0.55 + 0.45 * Math.sin(t * 5.5 + l.f)) * c);
-    lt.forEach((l, i) => l.intensity = 9 * (0.7 + 0.3 * Math.sin(t * 4 + i * 2)) * c);
+    arbol.luces.forEach((l, i) => l.m.emissiveIntensity = 5.5 * (0.55 + 0.45 * Math.sin(t * 4.5 + l.f)) * c * lerp(1, fiesta, 0.5));
+    arbol2.luces.forEach((l, i) => l.m.emissiveIntensity = 5 * (0.55 + 0.45 * Math.sin(t * 5.5 + l.f)) * c * lerp(1, fiesta, 0.5));
+    lt.forEach((l, i) => l.intensity = 9 * (0.7 + 0.3 * Math.sin(t * 4 + i * 2)) * c * fiesta);
     flash.intensity = 5 * destello;
     if (luzCara) { cara.position.set(...luzCara.p); cara.target.position.set(...luzCara.a); cara.intensity = luzCara.i; cara.color.set(luzCara.color ?? 0xffd0a8); } else cara.intensity = 0;
     bordes.forEach((l, i) => { const b = borde && borde[i]; l.intensity = b ? b.i : 0; if (b) { l.position.set(...b.p); l.color.set(b.color ?? 0x8ab4ff); } });

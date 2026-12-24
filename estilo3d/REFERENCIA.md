@@ -79,7 +79,7 @@ Punto de vista (sin probar): p=ojos (Pulga y2.2), ocultar al dueño.
 - Segunda mitad con luz pareja/plana: desde el giro `azul:1`, expo .62–.75, luzCara fría (0xbcccff/0xc4d4ff) y `borde`, distinta por toma.
 - `--uno` sin `--tomas` borra build/N/uno; sin ambos borra build/N/cuadros. Abre 3 navegadores (`--procesos 2`).
 ## caja_viva.js (122; todo mira a +z)
-- `cajaViva()` → `{g,abrir(0..1),ojos(k),dientes(k),respirar(t),crecer(k),tapa,nudo}`: alto ≈2.75 (borde y1.7), ancho 1.95, origen en el piso. Llamar abrir() cada cuadro. `correa()` → `{g,poner(a,b,{tension 0..1,piso}),cortar(k)}`: a=mano (lazo), b=en la caja (local y≈1.75, z≤.6).
+- `cajaViva()` → `{g,abrir(0..1),ojos(k),dientes(k),respirar(t),crecer(k),tapa,nudo}`: alto ≈2.75 (borde y1.7), ancho 1.95, origen en el piso. Llamar abrir() cada cuadro. `correa()` → `{g,poner(a,b,{tension 0..1,piso}),cortar(k)}`: a=mano (lazo), b=en la caja (local y≈1.75, z≤.6). `apoyar(obj)` → apertura mínima para que la tapa apoye sin atravesar; `subirOjos(dy)`. `coco().traseras` = patas traseras con bisagra; `living().estado({fiesta 0..1, estable})` baja fuegos/árbol (1 = como siempre).
 - `etiqueta(nombre)` → `{g,nombre(n),morph(de,a,k),balanceo(rad)}`: 1.9×1.3, origen arriba del cordón (cuelga .3–1.5 hacia abajo); COCO, TOMI, PAPÁ, PULGA.
 - `fotoFamilia()` → `{g,estado(n,k)}`: marco 3.7×2.6, origen al centro; n 5|4(sin Coco)|3(sin Tomi)|2(sin papá)|1(solo Pulga)|0; k comprime al siguiente en irse.
 - `mediaPie(parent, color, detalle?)` (lib/props_ep.js): media con silueta (caña, talón, punta); origen en el puño, pie hacia +x.
