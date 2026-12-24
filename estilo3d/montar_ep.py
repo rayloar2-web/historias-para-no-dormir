@@ -38,7 +38,7 @@ def cartel(img, o, t):
     elif tp == "check":
         r = 85 * pop(o.get("desde", 1)); d.ellipse([x - r, y - r, x + r, y + r], fill=(40, 190, 80), outline=(255, 255, 255), width=10); d.line([(x - r * .5, y), (x - r * .12, y + r * .4), (x + r * .52, y - r * .38)], fill=(255, 255, 255), width=int(r * .24), joint="curve")
     elif tp == "globo":
-        s = pop(o.get("desde", 1)); w2, h2 = 215 * s, 90 * s; d.polygon([(x + 40, y + h2 - 6), (x + 150, y + h2 + 75), (x + 130, y + h2 - 6)], fill=(255, 255, 255)); d.rounded_rectangle([x - w2, y - h2, x + w2, y + h2], radius=60, fill=(255, 255, 255), outline=(20, 12, 8), width=9); d.text((x, y), o["txt"], font=F(int(80 * s)), fill=(20, 12, 8), anchor="mm")
+        s = pop(o.get("desde", 1)); w2, h2 = 215 * s, 90 * s; d.polygon([(x + 40, y + h2 - 6), (x + 150, y + h2 + 75), (x + 130, y + h2 - 6)], fill=(255, 255, 255)); d.rounded_rectangle([x - w2, y - h2, x + w2, y + h2], radius=60, fill=(255, 255, 255), outline=(20, 12, 8), width=9); d.text((x, y), o["txt"], font=F(int(s * min(80, 80 * 380 / d.textlength(o["txt"], font=F(80))))), fill=(20, 12, 8), anchor="mm")
     elif tp == "duda":
         texto(d, (x, y), "?", F(int(210 * pop(o.get("desde", 1)))), (255, 214, 30), 12)
     elif tp == "grande":

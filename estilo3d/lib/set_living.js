@@ -76,5 +76,5 @@ export function living(sc) {
     min.rotation.z = -0.02 * Math.floor(t % 2);
     nieve(t + 30, 0.25); pol(t);
   };
-  return { estado, tren, arbol };
+  return { estado, tren, arbol, arbol2, perchero: per };
 }

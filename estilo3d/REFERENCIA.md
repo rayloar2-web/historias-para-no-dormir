@@ -38,7 +38,7 @@ Comunes: `{g,torso,cab,brazos[0 = -x, 1 = +x],reposo(),ojos}`.
   `tomi()` ≈3.1, ojos y≈2.45 · neutra|risa|asustado. `coco()` perro ≈1.8 con orejas, largo ≈2 · neutra|contento (boca abierta)|alerta; `boca(0..1)`, `olfatear(k,t)` 0..1 hocico al piso, `menear(t,k)` cola; `reposo()` cierra cola/cuello. `brazos` (no Coco) como los de reparto.
 
 Demo (personajes.js): `nene()` alto 3.7, cab y2.72, torso.y 1.0, `{g,torso,cab,ojos,linterna}` · `figura()` 6.45, `{g,cab,brazos(rotation),ojos,sonrisa,doblar(0..~.7)}` · `santa()` 6.1, cab y5, `{g,cab,ojos,brazos(rotation)}` · `mano(mat,{tam,largo,garra,liso})` → `{g,dedos,curvar(i 0..4(pulgar),rad)}` (dedos +z, curvan a -y).
-## Set living(scene) (set_living.js) → `{estado(t,o), tren, arbol:{g,luces}}`
+## Set living(scene) (set_living.js) → `{estado(t,o), tren, arbol:{g,luces}, arbol2, perchero}`
 Pared z=-5.1, zócalo y≤1.55, alfombra 9×7 en 0,0 (y .015).
 Árbol [3.35,0,-3.5] alto 7 (2 superpuestos; `arbol.g` es uno). Chimenea [-3.45,0,-4.35] ancho 3.7, repisa y3.2. Ventana con fuegos [0,4.35,-4.85] 2.7×3.1, cortinas x±2. Reloj (12) [0,7.15,-4.85] r.76. Perchero MAMÁ/PULGA/PAPÁ [-2.36,6,-3.85] (x±.76). Cuadro [2.55,6.9,-4.9]. Tren [-3.3,0,1.6]. Regalos x 1.9..4.3, z -1.6..-3.3, y uno en [-3.9,0,-.8]. NO hay sillón (solo en escenas/e3.js).
 Luces del árbol: `arbol.luces[i].m.emissiveIntensity` (tras estado).
