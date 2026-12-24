@@ -10,6 +10,8 @@ Te dan el número N y la etapa. Leé el plan `estilo3d/episodios/N.md` y mirá:
 - etapa "hoja": `estilo3d/build/N/hoja.jpg`
 - etapa "final": `estilo3d/build/N/final.jpg`. Además sacá, con `python3 pipeline/hoja.py videos/N_*_3d.mp4 estilo3d/build/N/rev.png t1 t2 ...` (6 por fila, tiempos en segundos), dos tandas de 18 cuadros: los primeros 4 s, el susto o giro, y las tomas donde algo se mueve o se transforma, para juzgar la continuidad.
 
+**Caras en serie (el usuario lo marcó y el revisor no lo vio):** armá una tira solo con las caras de cada personaje, toma por toma, y miralas juntas. Es MEDIO o GRAVE si la boca queda abierta más de 0,7 s sin estar hablando, si dos tomas seguidas tienen la misma cara, si alguien habla sin mover la boca, o si la emoción no es la de la frase. Lo mismo con defectos que se repiten en todo el video: se ven en la serie, no en un cuadro suelto.
+
 Compará cada toma con lo que dice la voz en ese momento. Buscá: cara tapada o cortada, ojos cerrados en un momento clave, manos sueltas o deformes, cosas atravesadas o flotando, pista que no se entiende, subtítulo o cartel encima de lo importante o encimado con otro, toma demasiado oscura, piel o luz que cambia sin motivo, encuadre vacío, salto raro entre cuadros.
 
 Sé concreto y no inventes: si dudás, mirá el cuadro más grande antes de anotarlo. Lo que está bien no se menciona.
