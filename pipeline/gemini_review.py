@@ -28,7 +28,7 @@ def main():
     story = ''
     if '--story' in sys.argv:
         j = json.load(open(sys.argv[sys.argv.index('--story') + 1]))
-        story = '\nGuion (linea -> escena):\n' + '\n'.join('%d. [%s] %s' % (i, s, l) for i, (l, s) in enumerate(zip(j['lines'], j['scenes'])))
+        story = '\nGuion (linea -> escena):\n' + '\n'.join('%d. [%s] %s' % (i, s, l) for i, (l, s) in enumerate(zip(j['lines'], j.get('scenes') or ['3D'] * len(j['lines']))))
     c = genai.Client(api_key=key)
     f = c.files.upload(file=path)
     while getattr(f.state, 'name', str(f.state)) == 'PROCESSING':

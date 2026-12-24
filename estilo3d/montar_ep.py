@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""python3 montar_ep.py N [--hoja]   carteles + subtítulos + pista de audio del respaldo -> videos/N_*_3d.mp4"""
+"""python3 montar_ep.py N [--hoja]   carteles + subtítulos + pista de audio (build/N/audio.wav, la hace ep.py tiempos) -> videos/N_*_3d.mp4"""
 import json, os, sys, glob, subprocess
 from PIL import Image, ImageDraw, ImageFont
 AQUI = os.path.dirname(os.path.abspath(__file__)); RAIZ = os.path.dirname(AQUI); N = sys.argv[1]; B = f"{AQUI}/build/{N}"
@@ -70,7 +70,7 @@ if "--hoja" in sys.argv:
         img, m = componer(f); img = img.resize((360, 640), Image.LANCZOS); d = ImageDraw.Draw(img); d.rectangle([0, 0, 76, 30], fill=(0, 0, 0)); d.text((6, 4), m["id"], font=F(20), fill=(0, 255, 160)); S.paste(img, ((i % cols) * 360, (i // cols) * 640))
     S.save(B + "/hoja.png"); print(B + "/hoja.png", len(fs))
 else:
-    fs = sorted(glob.glob(B + "/cuadros/*.jpg")); src = sorted(glob.glob(f"{RAIZ}/videos/{N}_*.mp4")); src = [s for s in src if not s.endswith("_3d.mp4")][0]; out = f"{RAIZ}/videos/{N}_{os.path.basename(src).split('_', 1)[1][:-4]}_3d.mp4"
-    p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", src, "-map", "0:v", "-map", "1:a", "-r", "30", "-t", "%.3f" % T["total"], "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-maxrate", "6M", "-bufsize", "12M", "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
+    fs = sorted(glob.glob(B + "/cuadros/*.jpg")); src = B + "/audio.wav"; out = f"{RAIZ}/videos/{os.path.basename(glob.glob(f'{RAIZ}/pipeline/stories/{N}_*.json')[0])[:-5]}_3d.mp4"
+    p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", src, "-map", "0:v", "-map", "1:a", "-r", str(FPS), "-t", "%.3f" % T["total"], "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-maxrate", "6M", "-bufsize", "12M", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
     for f in fs: p.stdin.write(componer(f)[0].tobytes())
     p.stdin.close(); assert p.wait() == 0; print(out, len(fs), "cuadros")
