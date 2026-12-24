@@ -14,6 +14,9 @@ for li in T["lineas"]:
         cur.append((w, a, b))
         if len(cur) == 3 or w[-1] in ".,?:!" or sum(len(c[0]) for c in cur) > 13: bloques.append(cur); cur = []
     if cur: bloques.append(cur)
+# un solo subtítulo a la vez: cada bloque termina antes de que entre el siguiente
+ventanas = [(c[0][1] - 0.03, min(c[-1][2] + 0.45, bloques[i + 1][0][1] - 0.03 if i + 1 < len(bloques) else 1e9)) for i, c in enumerate(bloques)]
+assert all(a < b for a, b in ventanas) and all(ventanas[i][1] <= ventanas[i + 1][0] + 1e-9 for i in range(len(ventanas) - 1)), "subtítulos superpuestos"
 def texto(d, xy, s, f, col, borde=10, anchor="mm"):
     x, y = xy
     d.text((x + 5, y + 8), s, font=f, fill=(0, 0, 0, 150), stroke_width=borde + 1, stroke_fill=(0, 0, 0, 150), anchor=anchor)
@@ -42,8 +45,7 @@ def cartel(img, o, t):
         texto(d, (W / 2, 290), o["txt"], F(175), (255, 214, 30), 15)
 def subtitulo(img, t, cy):
     for i, c in enumerate(bloques):
-        fin = min(c[-1][2] + 0.45, bloques[i + 1][0][1] if i + 1 < len(bloques) else 1e9)
-        if not c[0][1] - 0.03 <= t < fin: continue
+        if not ventanas[i][0] <= t < ventanas[i][1]: continue
         ws = [w.upper().strip(".,") for w, _, _ in c]; act = max([k for k, x in enumerate(c) if t >= x[1]] or [0])
         d = ImageDraw.Draw(img, "RGBA"); f = F(88); sp = d.textlength(" ", font=f); filas = [[]]; an = 0
         for k, w in enumerate(ws):
@@ -55,6 +57,7 @@ def subtitulo(img, t, cy):
             for k in fila:
                 col = (255, 66, 54) if limpio(ws[k]) in CLAVES else (255, 222, 40) if k == act else (255, 255, 255)
                 texto(d, (x, y), ws[k], f, col, 10, "lm"); x += d.textlength(ws[k], font=f) + sp
+        return
 def componer(jpg):
     meta = json.load(open(jpg[:-3] + "json")); t = meta["t"]
     img = Image.open(jpg).convert("RGB").resize((W, H), Image.LANCZOS)

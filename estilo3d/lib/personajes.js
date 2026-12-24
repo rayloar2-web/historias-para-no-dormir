@@ -93,10 +93,10 @@ export function cabezaNena() {
 }
 
 // mano: dedos hacia +z, se curvan hacia -y
-export function mano(mat, { tam = 1, largo = 1, garra = false } = {}) {
+export function mano(mat, { tam = 1, largo = 1, garra = false, liso = false } = {}) {
   const g = new THREE.Group(), dedos = [];
   mesh(esculpir(esfera(1, 32, 24), p => { p.x *= 0.2; p.y *= 0.085; p.z *= 0.22; p.x *= 1 + p.z * 0.8; }), mat, [0, 0, 0.12], g);
-  const falange = (L, r0, r1) => { const geo = tubo([V(0, 0, 0), V(0, 0, L / 2), V(0, 0, L)], t => (r0 + (r1 - r0) * t) * (1 - 0.14 * Math.sin(t * Math.PI)), 10, 10); return mergeGeometries([geo, esfera(r0 * 1.04, 12, 10), esfera(r1 * 1.02, 12, 10).translate(0, 0, L)]); };
+  const falange = (L, r0, r1) => { const geo = tubo([V(0, 0, 0), V(0, 0, L / 2), V(0, 0, L)], t => (r0 + (r1 - r0) * t) * (liso ? 1 : 1 - 0.14 * Math.sin(t * Math.PI)), 10, 10); return mergeGeometries([geo, esfera(r0 * (liso ? 0.99 : 1.04), 12, 10), esfera(r1 * (liso ? 0.99 : 1.02), 12, 10).translate(0, 0, L)]); };
   const defs = [[-0.135, 0.15, 0.055, -0.1], [-0.047, 0.175, 0.058, -0.03], [0.042, 0.168, 0.056, 0.04], [0.128, 0.13, 0.049, 0.13], [-0.19, 0.12, 0.066, -0.75]];
   defs.forEach(([x, l, r, ab], i) => {
     const raiz = grupo([x, 0, i === 4 ? 0.06 : 0.27], g); raiz.rotation.y = ab; const ch = []; let par = raiz, rad = r;

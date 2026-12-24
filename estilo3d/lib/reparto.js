@@ -11,9 +11,9 @@ export function terciopelo(base, brilloC) {
   return new THREE.MeshPhysicalMaterial({ map: t, roughness: 0.9, sheen: 1, sheenRoughness: 0.28, sheenColor: new THREE.Color(brilloC), side: THREE.DoubleSide, shadowSide: THREE.BackSide });
 }
 // brazo dinámico: la manga se reconstruye para que la mano SIEMPRE llegue al objetivo
-export function brazo(torso, hombro, { r = 0.2, mat, piel, puno = null, tam = 1 }) {
+export function brazo(torso, hombro, { r = 0.2, mat, piel, puno = null, tam = 1, liso = false }) {
   const manga = mesh(new THREE.BufferGeometry(), mat, null, torso); manga.frustumCulled = false;
-  const m = mano(piel, { tam }); torso.add(m.g);
+  const m = mano(piel, { tam, liso }); torso.add(m.g);
   const aro = puno ? mesh(new THREE.TorusGeometry(r * 0.72, r * 0.3, 12, 32), puno, null, torso) : null;
   const H = V(...hombro); let prev = '';
   const poner = (fin, { codo = [Math.sign(hombro[0]) * 0.35, -0.1, -0.15], curva = 0.35, giro = 0, dir = null } = {}) => {
