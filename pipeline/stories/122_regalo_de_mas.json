@@ -1,5 +1,5 @@
 {
- "title": "Un REGALO se tragó a mi perro y nadie lo recuerda. ¿Cuántos éramos? | Terror navideño #shorts",
+ "title": "Un REGALO se tragó a mi perro y mamá me dijo: ¿quién es Coco? | Terror navideño #shorts",
  "hook": [
   "¿QUIÉN ES",
   "COCO?"
@@ -22,13 +22,13 @@
   "NADA",
   "TRES",
   "LLAVE",
-  "ENTENDÍ",
-  "NOSOTROS",
-  "MÍ",
   "ADENTRO",
-  "TODOS",
-  "CUÁNTOS",
-  "NÚMERO"
+  "MAMÁ",
+  "GRITÓ",
+  "SONRIÓ",
+  "VOS",
+  "SEGUNDO",
+  "LADO"
  ],
  "scare_line": 12,
  "sfx": {
@@ -68,10 +68,10 @@
   "Volví a mirar la foto. Quedábamos tres. Y la etiqueta decía: para papá.",
   "Encerré el regalo en el ropero, con llave. Bajé, y estaba otra vez abajo del árbol.",
   "Mamá, ¿y papá? Me miró raro. Siempre fuimos vos y yo.",
-  "Ahí entendí. No era un regalo para nosotros. El regalo éramos nosotros.",
-  "La etiqueta cambió de nuevo. Para mí.",
-  "Y desde adentro, me llamaron todos.",
-  "¿Cuántos éramos en la foto? Comentame el número. Y dale me gusta, antes de que te olvides que,"
+  "Miré la foto. Mamá tampoco estaba. Y la tenía al lado.",
+  "Y desde adentro del regalo, gritó mamá: ¡esa no soy yo!",
+  "Me di vuelta. La otra me sonrió: abrilo, es para vos.",
+  "¿En qué segundo dejó de ser mamá? Comentá abajo. Y dale me gusta, antes de que te olvides que,"
  ],
  "gaps": {
   "2": 0.3,
@@ -125,34 +125,48 @@
   },
   {
    "type": "whoosh",
+   "line": 10,
+   "word": 3,
+   "gain": 0.22
+  },
+  {
+   "type": "tap",
    "line": 11,
-   "word": 2,
-   "gain": 0.25
+   "word": 1,
+   "gain": 0.35
+  },
+  {
+   "type": "sub",
+   "line": 11,
+   "word": 7,
+   "gain": 0.4
   },
   {
    "type": "sub",
    "line": 12,
-   "word": 0,
+   "word": 6,
    "gain": 0.5
   }
  ],
  "voz": {
+  "0": {
+   "seed": 3
+  },
   "3": {
    "seed": 11,
    "texto": "¡Mamá, el regalo se comió a Coco! Y mamá me dijo... ¿Quién es Coco?"
   },
-  "10": {
-   "speed": 0.92
+  "11": {
+   "seed": 11,
+   "texto": "Y desde adentro del regalo, gritó mamá... ¡Esa no soy yo!"
   },
   "12": {
-   "speed": 0.9,
-   "seed": 7
+   "seed": 7,
+   "speed": 0.92,
+   "texto": "Me di vuelta. La otra me sonrió... Abrilo, es para vos."
   },
   "13": {
    "seed": 7
-  },
-  "0": {
-   "seed": 3
   }
  },
  "tempo_linea": {

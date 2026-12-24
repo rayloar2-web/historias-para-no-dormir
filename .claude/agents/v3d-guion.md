@@ -24,7 +24,7 @@ Hacé una tabla mental de nombres, cantidades, objetos y lugares, línea por lí
 - El título, el texto en pantalla (`hook`), los globos y la voz dicen lo mismo.
 
 ## 3. Oído
-Leé cada línea en voz alta: se dice de una sola respiración, sin trabalenguas ni palabras que un argentino no usaría. "Dale me gusta", nunca "like". Voseo parejo.
+Leé cada línea en voz alta: se dice de una sola respiración, sin trabalenguas ni palabras que un argentino no usaría. "Dale me gusta", nunca "like"; "comentá abajo", no "comentame" (la voz dice "coméntame"). Voseo parejo.
 
 ## 4. Efecto
 Cada línea agrega algo nuevo; si se puede borrar sin perder nada, proponé borrarla. El giro se entiende a la primera, y hay una pista justa antes. La pregunta final se contesta con una palabra o un número, y la respuesta se puede ver en el video. Última línea + primera, de corrido, suenan naturales. Total de 150 a 170 palabras.
