@@ -2,7 +2,7 @@
 import { THREE, V, mesh, grupo, tubo, esfera, torno, esculpir, paramet, gauss, azar, clamp, mergeGeometries, caja, suave } from './base.js';
 import { arcilla, fieltro, tela, brillo, metal, textura, madera } from './materiales.js';
 
-const pelos = (color, rough = 0.5) => new THREE.MeshPhysicalMaterial({ color, roughness: rough, sheen: 0.6, sheenRoughness: 0.4, sheenColor: new THREE.Color(color).multiplyScalar(2.5),
+export const pelos = (color, rough = 0.5) => new THREE.MeshPhysicalMaterial({ color, roughness: rough, sheen: 0.6, sheenRoughness: 0.4, sheenColor: new THREE.Color(color).multiplyScalar(2.5),
   bumpMap: textura(128, 128, (g) => { g.fillStyle = '#888'; g.fillRect(0, 0, 128, 128); for (let x = 0; x < 128; x += 3) { g.fillStyle = x % 2 ? '#222' : '#ddd'; g.fillRect(x, 0, 1.6, 128); } }, false), bumpScale: 1.6 });
 
 function colorear(geo, base, manchas) {
@@ -60,15 +60,15 @@ export function ojo(r, matPiel, { iris = '#3b2416', negro = false, pestanas = tr
 function o_piel(m) { return m.userData.piel || '#e8b898'; }
 export function matPiel(color) { const m = arcilla(0xffffff, { vc: true, bump: 1.1 }); m.userData.piel = color; return m; }
 function cejas(cab, color, y, z, ang, gr = 0.028) {
-  const m = pelos(color); for (const s of [-1, 1]) mesh(tubo([V(s * 0.17, y - ang, z + 0.03), V(s * 0.36, y + 0.05, z), V(s * 0.56, y - 0.04, z - 0.14)], t => gr * (0.5 + Math.sin(t * Math.PI)), 16, 8), m, null, cab);
+  const m = pelos(color); return [-1, 1].map(s => mesh(tubo([V(s * 0.17, y - ang, z + 0.03), V(s * 0.36, y + 0.05, z), V(s * 0.56, y - 0.04, z - 0.14)], t => gr * (0.5 + Math.sin(t * Math.PI)), 16, 8), m, null, cab));
 }
 // mechón sobre la superficie: lista de [azimut, altura(polar), radio]
 const sph = (az, pol, r) => V(Math.sin(pol) * Math.sin(az) * r, Math.cos(pol) * r, Math.sin(pol) * Math.cos(az) * r);
-function mechones(lista, mat, parent, gr) {
+export function mechones(lista, mat, parent, gr) {
   const geos = lista.map(([pts, g]) => tubo(pts.map(p => Array.isArray(p) ? sph(...p) : p), t => (g || gr) * Math.min(1, (1 - t) * 1.8 + 0.06) * (0.6 + 0.4 * Math.min(1, t * 4)), 22, 8, 0.6));
   return mesh(mergeGeometries(geos), mat, null, parent);
 }
-function casquete(mat, parent, lim = 0.45) {
+export function casquete(mat, parent, lim = 0.45) {
   const g = esfera(1.035, 64, 48); esculpir(g, p => { if (p.z > 0.2 && p.y < lim + 0.25 * (1 - p.z) || p.y < -0.55) p.multiplyScalar(0.86); });
   mesh(g, mat, null, parent);
 }
@@ -77,8 +77,8 @@ export function cabezaNena() {
   const R = azar(11), piel = '#edbb9c', mp = matPiel(piel), g = new THREE.Group();
   mesh(cabezaBase(piel), mp, null, g);
   const ojos = [-1, 1].map(s => { const o = ojo(0.228, mp, { iris: '#4a2c18' }); o.g.position.set(s * 0.37, -0.005, 0.73); o.g.rotation.y = s * 0.08; g.add(o.g); return o; });
-  cejas(g, 0x3a1d12, 0.33, 0.93, -0.05);
-  mesh(tubo([V(-0.11, -0.525, 0.885), V(0, -0.5, 0.9), V(0.11, -0.525, 0.885)], 0.022, 12, 8), arcilla('#a9545a'), null, g);
+  const cj = cejas(g, 0x3a1d12, 0.33, 0.93, -0.05);
+  const boca = mesh(tubo([V(-0.11, -0.525, 0.885), V(0, -0.5, 0.9), V(0.11, -0.525, 0.885)], 0.022, 12, 8), arcilla('#a9545a'), null, g);
   const mh = pelos(0x3b1b10); casquete(mh, g, 0.55);
   const L = [];
   for (let i = 0; i < 46; i++) { const s = i % 2 ? 1 : -1, az = s * (0.9 + R() * 2.3); L.push([[[az * 0.3, 0.08, 1.05], [az * 0.8, 0.8, 1.1 + R() * 0.07], [az, 1.6, 1.13 + R() * 0.08], [az * (1 + R() * 0.06), 2.25, 1.14 + R() * 0.14], [az * 0.97, 2.55 + R() * 0.25, 1.1 + R() * 0.3]], 0.085 + R() * 0.05]); }
@@ -89,7 +89,7 @@ export function cabezaNena() {
   const lazo = fieltro('#a8242c'); const hg = grupo([0.66, 0.66, 0.68], g, [-0.4, 0.6, -0.5]);
   for (const s of [-1, 1]) mesh(esculpir(esfera(0.15, 24, 16), p => { p.x *= 1.3; p.z *= 0.4; p.y *= 0.3 + Math.abs(p.x) * 3; }), lazo, [s * 0.16, 0, 0], hg);
   mesh(esfera(0.06, 16, 12), lazo, null, hg);
-  return { g, ojos };
+  return { g, ojos, cejas: cj, boca };
 }
 
 // mano: dedos hacia +z, se curvan hacia -y

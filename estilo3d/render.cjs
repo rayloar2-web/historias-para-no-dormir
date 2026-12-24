@@ -2,7 +2,7 @@
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
 const raiz = __dirname, FPS = 24;
 const HTML = `<!doctype html><body style="margin:0"><script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script><script type="module" src="/lib/motor.js"></script>`;
-const srv = http.createServer((q, r) => { if (q.url === '/') { r.setHeader('content-type', 'text/html'); return r.end(HTML); } r.setHeader('content-type', 'text/javascript'); fs.createReadStream(path.join(raiz, q.url)).on('error', () => { r.statusCode = 404; r.end(); }).pipe(r); });
+const srv = http.createServer((q, r) => { if (q.url === '/') { r.setHeader('content-type', 'text/html'); return r.end(HTML); } r.setHeader('content-type', q.url.endsWith('.jpg') ? 'image/jpeg' : q.url.endsWith('.json') ? 'application/json' : 'text/javascript'); fs.createReadStream(path.join(raiz, q.url)).on('error', () => { r.statusCode = 404; r.end(); }).pipe(r); });
 const tiempos = () => { try { return JSON.parse(fs.readFileSync(path.join(raiz, 'build/tiempos.json'))); } catch { return { dur: [5, 5, 5], marcas: [{}, {}, {}] }; } };
 async function abrir(puerto) {
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
@@ -12,7 +12,8 @@ async function abrir(puerto) {
 const guardar = (fn, url) => fs.writeFileSync(fn, Buffer.from(url.slice(url.indexOf(',') + 1), 'base64'));
 srv.listen(0, async () => {
   const puerto = srv.address().port, [modo, a, b, c] = process.argv.slice(2), { dur: D, marcas: M } = tiempos();
-  if (modo === 'foto') {
+  if (modo === 'ep') await require('./render_ep.cjs')({ N: a, args: process.argv.slice(4), abrir, guardar, puerto, raiz, fs, FPS });
+  else if (modo === 'foto') {
     const out = c || path.join(raiz, 'build/fotos'); fs.mkdirSync(out, { recursive: true });
     const { b: br, p } = await abrir(puerto); let t0 = Date.now();
     await p.evaluate(([n, d, m]) => window.preparar(n, d, m), [+a, D[a - 1], M[a - 1]]); console.log('armado s', (Date.now() - t0) / 1000);
