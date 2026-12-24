@@ -7,7 +7,7 @@ sp = importlib.util.spec_from_file_location("voz", RAIZ + "/pipeline/voz.py"); v
 t, lineas, ini = S.get("lead", 0.35), [], []
 for i, texto in enumerate(S["lines"]):
     f = f"{B}/l{i}.wav"
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", f"{RAIZ}/{S['voice_dir']}/l{i}.mp3", "-af", f"atempo={S['voice_tempo']}", "-ar", "24000", "-ac", "1", f], check=True)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", f"{RAIZ}/{S['voice_dir']}/l{i}.mp3", "-af", f"atempo={S.get('tempo_linea', {}).get(str(i), S['voice_tempo'])}", "-ar", "24000", "-ac", "1", f], check=True)
     d, seg = voz.voz_segmentos(f, S.get("max_pause", {}).get(str(i)))
     ini.append(t); lineas.append([(w, round(t + a, 3), round(t + b, 3)) for w, a, b in voz.alinear(texto.split(), seg, d)])
     fin = t + d; t = fin + S.get("pad", 0.15) + S.get("gaps", {}).get(str(i), 0)

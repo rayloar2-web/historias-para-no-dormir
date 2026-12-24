@@ -93,7 +93,7 @@ for i, t in enumerate(LINES):
     words = t.split()
     if VIDIQ:
         src = os.path.join(REPO, STORY["voice_dir"], "l%d.mp3" % i)
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-af", "atempo=%s" % STORY.get("voice_tempo", 0.9), "-ar", "24000", "-ac", "1", f"l{i}.wav"], check=True)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-af", "atempo=%s" % STORY.get("tempo_linea", {}).get(str(i), STORY.get("voice_tempo", 0.9)), "-ar", "24000", "-ac", "1", f"l{i}.wav"], check=True)
         d, _vz = _voz.voz_segmentos(f"l{i}.wav", STORY.get("max_pause", {}).get(str(i)))
         durs.append(d); wtimes.append(_voz.alinear(words, _vz, d)); continue
     else:
