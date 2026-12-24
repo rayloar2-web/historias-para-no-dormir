@@ -24,4 +24,4 @@
 
 | 118 | NO SALUDES (Feliz Navidad → bola de árbol; fórmula del viral) | SUBIDO privado, id jf0kIOg7GSg; el usuario lo reemplaza a mano por el 120 el 23/12 (confirmar si le sacó la programación); Gemini 6-8 (usuario aprobó subir) |
 | 120 | Alguien en la mesa NO es humano (¿QUIÉN SOBRA?; juego de 5 sospechosos, el impostor es el narrador) | Uno de estos cinco no es humano | LISTO v2 (algo asoma bajo el mantel en los segundos 7, 19 y 31; pregunta final por el segundo), sin subir: 54,6 s, Gemini 9 (3.5-flash-lite) / 8 (3.1-flash-lite). El usuario lo sube A MANO el 23/12 (sale 21:00 ARG) en lugar del 118: NO volver a subirlo |
-| 121 | Hay dos Papá Noel en mi casa (¿cuál es mi papá, 1 o 2?; giro: ninguno, papá llama desde la ruta) | ¿CUÁL ES MI PAPÁ? | LISTO: 52,1 s, Gemini 9 (3.5-flash-lite) / 8 (3.1-flash-lite). Subir desde 2026-12-24 08:00Z, publica 2026-12-25T00:00Z |
+| 121 | Hay dos Papá Noel en mi casa (¿cuál es mi papá, 1 o 2?; giro: ninguno, papá llama desde la ruta) | ¿CUÁL ES MI PAPÁ? | 2D listo como RESPALDO (Gemini 9/8); se rehace en 3D: videos/121_dos_papa_noel_3d.mp4. Subir el 3D 2026-12-24 14:30Z, publica 2026-12-25T00:00Z |
