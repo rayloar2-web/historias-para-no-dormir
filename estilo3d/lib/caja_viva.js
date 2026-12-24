@@ -16,11 +16,21 @@ function papelRegalo() {
 }
 
 // diente de papel rasgado: base en y=0, punta hacia +y
-function diente(w, h, R) {
+export function diente(w, h, R) {
   const s = new THREE.Shape(), sesgo = (R() - 0.5) * w * 0.9;
   s.moveTo(-w / 2, -0.03); s.lineTo(-w * 0.33 + (R() - .5) * w * .2 + sesgo * .3, h * 0.36); s.lineTo(-w * 0.2 + sesgo * .5, h * 0.44); s.lineTo(sesgo, h);
   s.lineTo(w * 0.12 + sesgo * .6, h * 0.62); s.lineTo(w * 0.27 + sesgo * .4, h * 0.55); s.lineTo(w * 0.3, h * 0.24); s.lineTo(w / 2, -0.03); s.closePath();
   return new THREE.ExtrudeGeometry(s, { depth: 0.012, bevelEnabled: false });
+}
+
+// oro y lazos del moño de la caja: los reutiliza el moño del rodete de la impostora
+export const oroMono = () => new THREE.MeshPhysicalMaterial({ color: 0xd9a22c, metalness: 0.55, roughness: 0.34, clearcoat: 0.4, emissive: 0x2a1c02, side: THREE.DoubleSide });
+export function lazosMono(nudo, oro) {
+  for (const k of [-1, 1]) {
+    mesh(tubo([V(0, 0, 0), V(k * 0.28, 0.42, 0.02), V(k * 0.68, 0.38, 0), V(k * 0.62, 0.06, 0.02), V(k * 0.08, 0.02, 0)], 0.16, 60, 14, 0.28), oro, null, nudo, { r: [0.25, 0, 0] });
+    mesh(tubo([V(0, 0.02, 0), V(k * 0.18, 0.27, -0.25), V(k * 0.4, 0.2, -0.48), V(k * 0.22, 0.01, -0.22), V(0, 0, 0)], 0.1, 40, 10, 0.3), oro, null, nudo);
+  }
+  mesh(esfera(0.17, 24, 16), oro, [0, 0.08, 0], nudo, { s: [1, 0.85, 1] });
 }
 
 /** Regalo-criatura. Alto total ≈2.75 (Pulga 2.9), ancho 1.95, mira a +z, origen en el piso.
@@ -28,7 +38,7 @@ function diente(w, h, R) {
 export function cajaViva() {
   const W = 1.9, D = 1.6, H = 1.7, R = azar(122);
   const g = new THREE.Group(), cuerpo = grupo(null, g), pr = papelRegalo();
-  const oro = new THREE.MeshPhysicalMaterial({ color: 0xd9a22c, metalness: 0.55, roughness: 0.34, clearcoat: 0.4, emissive: 0x2a1c02, side: THREE.DoubleSide });
+  const oro = oroMono();
   // cuerpo hueco: cuatro paredes + forro negro
   for (const s of [-1, 1]) { mesh(caja(W, H, 0.09, 0.035, 0.7), pr, [0, H / 2, s * (D / 2 - 0.045)], cuerpo); mesh(caja(0.09, H, D - 0.16, 0.035, 0.7), pr, [s * (W / 2 - 0.045), H / 2, 0], cuerpo); }
   const piso = new THREE.PlaneGeometry(W - 0.18, D - 0.18);
@@ -44,12 +54,10 @@ export function cajaViva() {
   for (const k of [-1, 1]) { mesh(caja(0.2, 0.37, 0.025, 0.008), oro, [0, 0.074, zc + k * (D / 2 + 0.083)], tapa); mesh(caja(0.025, 0.37, 0.2, 0.008), oro, [k * (W / 2 + 0.083), 0.072, zc], tapa); }
   // moño
   const nudo = grupo([0, 0.3, zc], tapa);
+  lazosMono(nudo, oro);
   for (const k of [-1, 1]) {
-    mesh(tubo([V(0, 0, 0), V(k * 0.28, 0.42, 0.02), V(k * 0.68, 0.38, 0), V(k * 0.62, 0.06, 0.02), V(k * 0.08, 0.02, 0)], 0.16, 60, 14, 0.28), oro, null, nudo, { r: [0.25, 0, 0] });
-    mesh(tubo([V(0, 0.02, 0), V(k * 0.18, 0.27, -0.25), V(k * 0.4, 0.2, -0.48), V(k * 0.22, 0.01, -0.22), V(0, 0, 0)], 0.1, 40, 10, 0.3), oro, null, nudo);
     mesh(tubo([V(0, 0.04, 0.04), V(k * 0.3, 0.04, 0.45), V(k * 0.46, -0.02, D / 2 + 0.06), V(k * 0.54, -0.34, D / 2 + 0.12)], 0.12, 36, 10, 0.18), oro, null, nudo);
   }
-  mesh(esfera(0.17, 24, 16), oro, [0, 0.08, 0], nudo, { s: [1, 0.85, 1] });
 
   // paredes negras de la boca (cuñas laterales que siguen a la tapa)
   const cunas = [-1, 1].map(s => { const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(9), 3)); const m = mesh(geo, NEGRO, null, cuerpo, { cast: false }); m.frustumCulled = false; return { s, geo }; });
@@ -70,14 +78,14 @@ export function cajaViva() {
   const blanco = new THREE.MeshBasicMaterial({ color: new THREE.Color(3.2, 3.2, 3), fog: false });
   const pares = [-1, 1].map(s => { const o = grupo([s * 0.27, H + 0.4, 0.05], cuerpo, [0, 0, s * 0.14]); mesh(esfera(0.085, 24, 16), blanco, null, o, { s: [1.15, 0.8, 0.45], cast: false }); mesh(esfera(0.024, 10, 8), NEGRO, [-s * 0.015, -0.008, 0.042], o, { s: [1, 1.25, 0.4], cast: false }); return o; });
 
-  let ap = 0, ko = null, kd = null, sube = 0;
+  let ap = 0, ko = null, kd = null, sube = 0, hueco = null;
   const aplicar = () => {
     const a = ap * 1.15, abierta = ap > 0.015;
     tapa.rotation.x = -a;
     const zf = -D / 2 - 0.04 + Math.cos(a) * Lf, yf = H - 0.1 + Math.sin(a) * Lf;
     for (const { s, geo } of cunas) { const x = s * (W / 2 - 0.02), p = geo.attributes.position; p.setXYZ(0, x, H - 0.05, -D / 2); p.setXYZ(1, x, H - 0.05, D / 2 - 0.03); p.setXYZ(2, x, yf, zf); p.needsUpdate = true; geo.computeBoundingSphere(); }
     const d = (kd ?? 1) * Math.min(1, Math.sin(a) * Lf / 1.45);
-    for (const q of piezas) { q.visible = abierta && d > 0.01; q.scale.set(1, Math.max(d, 0.01), 1); }
+    for (const q of piezas) { q.visible = abierta && d > 0.01 && !(hueco && q.parent === cuerpo && q.position.z > D / 2 - 0.1 && Math.abs(q.position.x - hueco[0]) < hueco[1]); q.scale.set(1, Math.max(d, 0.01), 1); }
     const o = (ko ?? 1) * (abierta ? 1 : 0), alto = Math.min(0.52, Math.tan(a) * (0.05 + D / 2) * 0.5);
     for (const q of pares) { q.visible = o > 0.01; q.position.y = H + Math.max(0.07, alto) + sube; q.scale.set(1, Math.max(0.05, o) * (0.45 + 0.55 * suave(0.05, 0.6, ap)), 1); }
   };
@@ -86,6 +94,7 @@ export function cajaViva() {
   const dientes = (k) => { kd = clamp(k, 0, 1.4); aplicar(); };
   const respirar = (t) => { const s = Math.sin(t * 2.1); cuerpo.scale.set(1 + 0.012 * s, 1 - 0.01 * s, 1 + 0.012 * s); };
   const crecer = (k) => g.scale.setScalar(1 + 0.35 * k);
+  const paso = (x, medio) => { hueco = x == null ? null : [x, medio]; aplicar(); };   // sin dientes de abajo adelante en x±medio
   const subirOjos = (dy) => { sube = dy; aplicar(); };
   // apertura mínima (0..1) para que la tapa se apoye sobre obj sin atravesarlo
   const apoyar = (obj) => {
@@ -97,7 +106,7 @@ export function cajaViva() {
     return clamp(a / 1.15);
   };
   abrir(0);
-  return { g, tapa, nudo, abrir, ojos, dientes, respirar, crecer, apoyar, subirOjos };
+  return { g, tapa, nudo, abrir, ojos, dientes, respirar, crecer, apoyar, subirOjos, paso };
 }
 
 /** Correa roja de perro. poner(a,b,{tension 0..1, piso}) en coords del padre; a = mano (con lazo), b = dentro de la caja.

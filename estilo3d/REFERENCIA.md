@@ -83,3 +83,5 @@ Punto de vista (sin probar): p=ojos (Pulga y2.2), ocultar al dueño.
 - `etiqueta(nombre)` → `{g,nombre(n),morph(de,a,k),balanceo(rad)}`: 1.9×1.3, origen arriba del cordón (cuelga .3–1.5 hacia abajo); COCO, TOMI, PAPÁ, PULGA.
 - `fotoFamilia()` → `{g,estado(n,k)}`: marco 3.7×2.6, origen al centro; n 5|4(sin Coco)|3(sin Tomi)|2(sin papá)|1(solo Pulga)|0; k comprime al siguiente en irse.
 - `mediaPie(parent, color, detalle?)` (lib/props_ep.js): media con silueta (caña, talón, punta); origen en el puño, pie hacia +x.
+- `mama().mono.visible=true`: moño dorado del regalo en el rodete (apagado por defecto; `caja_viva.js` exporta `oroMono, lazosMono, diente`).
+- `mama().cara('impostora',[0,0],k)`: k 0..1 estira la sonrisa hasta la boca de la caja (dientes de papel, ancho de cara) y ojos blancos; `cara('terror')` ojos enormes y boca en grito.

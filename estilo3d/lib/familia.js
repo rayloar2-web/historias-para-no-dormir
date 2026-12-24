@@ -1,8 +1,9 @@
 // la familia de Pulga: mamá, papá de civil, Tomi (8 años) y Coco (perro). Misma escala que reparto.js
-import { THREE, V, mesh, grupo, tubo, esfera, torno, caja, esculpir, azar, clamp, lerp } from './base.js';
+import { THREE, V, mesh, grupo, tubo, esfera, torno, caja, esculpir, azar, clamp, lerp, suave } from './base.js';
 import { arcilla, fieltro, tela, metal, textura } from './materiales.js';
 import { cabezaBase, ojo, matPiel, mechones, pelos, casquete } from './personajes.js';
 import { brazo, noel1 } from './reparto.js';
+import { diente, oroMono, lazosMono } from './caja_viva.js';
 
 const PIEL = '#edbb9c';
 const sph = (az, pol, r) => V(Math.sin(pol) * Math.sin(az) * r, Math.cos(pol) * r, Math.sin(pol) * Math.cos(az) * r);
@@ -59,6 +60,35 @@ function sueter(torso, perfil, mat, achatar = 0.72) {
 const hombros = (torso, x, y, r, mat) => { for (const s of [-1, 1]) mesh(esfera(r, 28, 18), mat, [s * x, y, 0], torso, { s: [1.05, 0.95, 0.9] }); };
 const respira = (torso, y0, w, amp, fase) => t => { torso.position.y = y0 + Math.sin(t * w + fase) * amp; };
 
+// boca de la impostora: la sonrisa se estira (k 0..1) hasta el ancho de la cara, con dientes de papel rasgado
+function bocaImpostora(c) {
+  const g = grupo(null, c), N = 32, M = 7, R = azar(122);
+  const forma = (u, k) => { const w = lerp(0.25, 0.8, k), a = -0.57 + lerp(0, 0.1, k), top = a + lerp(0.1, 0.22, k) * u * u, bot = a - 0.36 * k + lerp(0.1, 0.58, k) * u * u; return [u * w, top, Math.min(top, bot)]; };
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array((N + 1) * (M + 1) * 3), 3));
+  const idx = []; for (let i = 0; i < N; i++) for (let j = 0; j < M; j++) { const a = i * (M + 1) + j, b = a + M + 1; idx.push(a, a + 1, b, b, a + 1, b + 1); } geo.setIndex(idx);
+  mesh(geo, new THREE.MeshBasicMaterial({ color: 0x050001, side: THREE.DoubleSide }), null, g, { cast: false }).frustumCulled = false;
+  const lin = arcilla('#7a1a1a', { rough: 0.5 }), labios = [0, 1].map(() => mesh(new THREE.BufferGeometry(), lin, null, g, { cast: false }));
+  const papelD = new THREE.MeshStandardMaterial({ color: 0xf3ead6, roughness: 0.8, emissive: 0x57503f, side: THREE.DoubleSide });
+  const rojo = new THREE.MeshStandardMaterial({ color: 0x9c1018, roughness: 0.6, side: THREE.DoubleSide });
+  const piezas = [];
+  for (const [n, arriba] of [[11, true], [10, false]]) for (let i = 0; i < n; i++) {
+    const u = -0.9 + 1.8 * (i + 0.5) / n, w = 1.6 / n * (0.85 + R() * 0.4), h = (i % 2 ? 0.55 + R() * 0.3 : 0.85 + R() * 0.35) * (arriba ? 0.2 : 0.17), d = grupo(null, g), e = grupo(null, d);
+    mesh(diente(w, h, R), papelD, null, e, { cast: false }); mesh(diente(w * 1.12, h * 0.2, R), rojo, [0, 0, -0.008], e, { cast: false }); e.rotation.z = arriba ? Math.PI : 0;
+    piezas.push({ d, u, arriba });
+  }
+  let prev = -1;
+  const abrir = (k) => {
+    k = clamp(k); g.visible = true; if (Math.abs(k - prev) < 0.002) return; prev = k;
+    const p = geo.attributes.position;
+    for (let i = 0; i <= N; i++) { const [x, t, b] = forma(i / N * 2 - 1, k); for (let j = 0; j <= M; j++) p.setXYZ(i * (M + 1) + j, ...cara3(x, lerp(t, b, j / M), 0.03).toArray()); }
+    p.needsUpdate = true;
+    labios.forEach((m, j) => { m.geometry.dispose(); const pts = [...Array(17)].map((_, i) => { const [x, t, b] = forma(i / 8 - 1, k); return cara3(x, j ? b : t, 0.04); }); m.geometry = tubo(pts, s => 0.016 + 0.018 * Math.sin(s * Math.PI), 48, 8); });
+    const sale = suave(0.15, 0.9, k);
+    for (const { d, u, arriba } of piezas) { const [x, t, b] = forma(u, k), y = arriba ? t : b, q = cara3(x, y, 0.055); d.position.copy(q); d.quaternion.setFromUnitVectors(V(0, 0, 1), V(q.x * 0.86, q.y * 0.5, q.z).normalize()); d.visible = sale > 0.01; d.scale.set(1, Math.max(0.01, sale * Math.min(1, (t - b) / 0.2)), 1); }
+  };
+  return { g, abrir };
+}
+
 // ---------- mamá ----------
 export function mama() {
   const g = new THREE.Group(), R = azar(91), mpl = arcilla(PIEL);
@@ -96,8 +126,14 @@ export function mama() {
   const rl = []; for (let i = 0; i < 26; i++) { const a0 = R() * 6.28, lat = R() * 2.4 - 1.2; const pt = k => V(Math.cos(lat + k * 0.2) * Math.cos(a0 + k), Math.sin(lat + k * 0.2), Math.cos(lat + k * 0.2) * Math.sin(a0 + k)).multiplyScalar(0.46); rl.push([[pt(0), pt(0.8), pt(1.6), pt(2.4)], 0.07]); }
   mechones(rl, mh, rod);
   mesh(new THREE.TorusGeometry(0.34, 0.07, 10, 32), fieltro('#a8242c'), [0, -0.24, 0.12], rod, { r: [1.0, 0, 0] });
+  // moño dorado (la pista de la impostora): el mismo del regalo, sobre el rodete. Apagado por defecto
+  const mono = grupo([0, 1.4, -0.42], c, [-0.12, 0, 0]); mono.scale.setScalar(0.95); lazosMono(mono, oroMono()); mono.visible = false;
   // bocas
-  const b = { neutra: curva(0.14, -0.53, 0.015, 0.028, labio(), c), sonrisa: curva(0.25, -0.57, 0.1, 0.032, labio(), c),
+  const imp = bocaImpostora(c);
+  // ojos blancos de adentro de la caja: se abren estirándose sobre los ojos
+  const blanco = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.6, 2.6, 2.45) }), negro = new THREE.MeshBasicMaterial({ color: 0x000000 });
+  const blancos = [-1, 1].map(s => { const o = grupo([s * 0.36, 0, 0.985], c, [0, s * 0.3, s * 0.12]); mesh(esfera(0.2, 32, 20), blanco, null, o, { s: [1.1, 0.8, 0.28], cast: false }); mesh(esfera(0.04, 12, 8), negro, [-s * 0.03, -0.015, 0.062], o, { s: [1, 1.2, 0.5], cast: false }); o.visible = false; return o; });
+  const b = { grito: bocaO(c, -0.6, 0.19), neutra: curva(0.14, -0.53, 0.015, 0.028, labio(), c), sonrisa: curva(0.25, -0.57, 0.1, 0.032, labio(), c),
     confundida: linea([cara3(-0.14, -0.55), cara3(-0.05, -0.51), cara3(0.05, -0.54), cara3(0.15, -0.48)], 0.028, labio(), c),
     quieta: curva(0.34, -0.57, 0.15, 0.034, labio(), c),
     fija: curva(0.5, -0.56, 0.23, 0.042, labio('#6e1e1c'), c) };
@@ -113,15 +149,19 @@ export function mama() {
   mesh(new THREE.TorusGeometry(0.162, 0.014, 8, 40), arcilla('#f0e8d8'), [0, 0.24, 0], taza, { r: [Math.PI / 2, 0, 0] });
   const reposo = () => { taza.visible = true; mat.forEach((br, i) => { const s = i ? 1 : -1; br.poner([s * 0.23, 0.46, 0.59], { curva: 0.5, codo: [s * 0.3, -0.3, -0.1], dir: [-s * 0.45, 0.02, 0.9], giro: -s * 1.45 }); }); };
   const sinTaza = () => { taza.visible = false; mat.forEach((br, i) => { const s = i ? 1 : -1; br.poner([s * 0.66, -0.12, 0.1], { curva: 0.45, codo: [s * 0.12, 0, -0.08] }); }); };
-  // caras: neutra, sonrisa, confundida, quieta (sonrisa demasiado quieta: ignora la mirada)
-  const cara = (n = 'neutra', mira = [0, 0]) => {
-    const A = { neutra: [1, [0, 0], [0, 0], 0], sonrisa: [0.85, [0.03, 0.03], [-0.06, -0.06], 0], confundida: [1.02, [0.13, -0.035], [0.05, 0.22], 0.12], quieta: [1.14, [0.05, 0.05], [0, 0], 0], fija: [1.38, [0.09, 0.09], [0, 0], 0] }[n];
-    const m = n === 'quieta' || n === 'fija' ? [0, 0] : mira;
+  // caras: neutra, sonrisa, confundida, quieta, fija, terror, impostora (k 0..1: de sonrisa tierna a boca de la caja)
+  const cara = (n = 'neutra', mira = [0, 0], k = 1) => {
+    const e = n === 'impostora' ? clamp(k) : 0, ojosK = suave(0.1, 0.85, e);
+    blancos.forEach(o => { o.visible = ojosK > 0.01; o.scale.set(lerp(0.55, 1, ojosK), Math.max(0.02, ojosK), 1); });
+    imp.g.visible = false;
+    const A = { neutra: [1, [0, 0], [0, 0], 0], sonrisa: [0.85, [0.03, 0.03], [-0.06, -0.06], 0], confundida: [1.02, [0.13, -0.035], [0.05, 0.22], 0.12], quieta: [1.14, [0.05, 0.05], [0, 0], 0], fija: [1.38, [0.09, 0.09], [0, 0], 0], terror: [1.4, [0.17, 0.17], [-0.32, -0.32], 0], impostora: [lerp(1.05, 1.3, e), [lerp(0.03, 0.1, e), lerp(0.03, 0.1, e)], [-0.06, -0.06], 0] }[n];
+    const m = n === 'quieta' || n === 'fija' || n === 'impostora' ? [0, 0] : mira;
     ojos.forEach(o => { o.abrir(A[0]); o.mirar(m[0], m[1]); }); cj(A[1], A[2]); c.rotation.z = A[3];
-    for (const k in b) b[k].visible = k === n;
+    for (const q in b) b[q].visible = q === (n === 'terror' ? 'grito' : n);
+    if (n === 'impostora') imp.abrir(e);
   };
   cara(); reposo();
-  return { g, torso, cab, c, brazos: mat, reposo, sinTaza, taza, cara, ojos, respirar: respira(torso, 1.75, 2.0, 0.008, 1.3) };
+  return { g, torso, cab, c, brazos: mat, mono, reposo, sinTaza, taza, cara, ojos, respirar: respira(torso, 1.75, 2.0, 0.008, 1.3) };
 }
 
 // ---------- papá de civil: la cabeza de noel1 sin gorro ni barba ----------
