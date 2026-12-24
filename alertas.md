@@ -12,3 +12,4 @@
 - 012 "Foto tuya durmiendo" (4:13, NO LA ABRAS): 1.000 vistas AVISADO 2026-12-20 (1.187 vistas, 31 likes, 10 subs, 1 comentario). Total subs ~42. Próximos hitos: 5.000 vistas, 100 subs.
 - 013 "Reflejo" (3:15, NO LE SONRÍAS): 1.000 vistas AVISADO 2026-12-23 (1.264 vistas, 17 likes, 4 subs, ret 41,5%). Ilustraciones Gemini + voz Francisco.
 - 014 "Ascensor" (3:33, NO BAJES): 1.000 vistas AVISADO 2026-12-23 (1.263 vistas, 23 likes, 2 subs). Total subs ~49. Próximos hitos: 5.000 vistas, 100 subs.
+- 015 "Te llaman por tu nombre desde afuera" (NO RESPONDAS, voz local): 100 vistas AVISADO 2026-12-24 (278 vistas, 2 likes, ret 36%). Próximo hito: 500.

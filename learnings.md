@@ -114,3 +114,4 @@ Título fórmula "Si a las H:MM <situación concreta>, NO <acción>" + serie de 
 - 014 ascensor: 1.277v, 23 likes, 2 subs, ret 44,5%, 500 min (el que más minutos suma). 013 reflejo: ret 40,8%. 012 foto: ret 45,5%, 11 subs. 010 plata: ret 50,4%.
 - 015 voz desde afuera (primera voz local): 278v, ret 36,3%, 2 likes, menos de 48 h: dato parcial, no concluir. 116 aún sin datos.
 - Casi todos frenan cerca de 1.100-1.500 vistas y hay 2 comentarios en total: el problema a probar es la interacción. 120 (elegí un número / en qué segundo) y 121 (¿uno o dos?) son la prueba; comparar comentarios por vista contra 0,01% histórico tras 48 h.
+- Hito 2026-12-24: 015 pasó 100 vistas (278 en <48 h, 2 likes, ret 36%). Primer video con voz local; arranque más lento que 013/014, dato parcial.
