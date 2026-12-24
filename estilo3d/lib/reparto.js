@@ -10,21 +10,38 @@ export function terciopelo(base, brilloC) {
   t.repeat.set(3, 2);
   return new THREE.MeshPhysicalMaterial({ map: t, roughness: 0.9, sheen: 1, sheenRoughness: 0.28, sheenColor: new THREE.Color(brilloC), side: THREE.DoubleSide, shadowSide: THREE.BackSide });
 }
+// codo de verdad (opción `doblez`, apagada por defecto): dos tramos de largo fijo, el codo sale hacia donde apunta `codo`
+function codoReal(H, F, C, hint, doblez, r) {
+  const u = F.clone().sub(H), d = u.length() || 1e-4; u.divideScalar(d);
+  const a = (doblez === true ? H.distanceTo(C) + C.distanceTo(F) : Math.max(doblez, d * 1.02)) / 2;
+  const n = hint.clone().addScaledVector(u, -hint.dot(u)); if (n.lengthSq() < 1e-6) n.set(0, -1, 0).addScaledVector(u, u.y);
+  return H.clone().add(F).multiplyScalar(0.5).addScaledVector(n.normalize(), clamp(Math.sqrt(Math.max(0, a * a - d * d / 4)), r * 0.3, a * 0.8));
+}
+function mangaDoblada(H, E, F, r) {
+  const k = clamp(r * 1.3 / Math.max(0.05, H.distanceTo(E)), 0.15, 0.45), A = E.clone().lerp(H, k), B = E.clone().lerp(F, k);
+  const pts = [H, H.clone().lerp(A, 0.5), A];
+  for (const t of [0.25, 0.5, 0.75]) pts.push(A.clone().multiplyScalar((1 - t) ** 2).addScaledVector(E, 2 * t * (1 - t)).addScaledVector(B, t * t));
+  pts.push(B, B.clone().lerp(F, 0.5), F);
+  const g = x => Math.exp(-x * x);
+  return tubo(pts, t => r * (1.05 - 0.35 * t) * (1 + 0.1 * g((t - 0.5) / 0.09) - 0.1 * g((t - 0.5) / 0.022)), 48, 16);
+}
 // brazo dinámico: la manga se reconstruye para que la mano SIEMPRE llegue al objetivo
 export function brazo(torso, hombro, { r = 0.2, mat, piel, puno = null, tam = 1, liso = false }) {
   const manga = mesh(new THREE.BufferGeometry(), mat, null, torso); manga.frustumCulled = false;
   const m = mano(piel, { tam, liso }); torso.add(m.g);
   const aro = puno ? mesh(new THREE.TorusGeometry(r * 0.72, r * 0.3, 12, 32), puno, null, torso) : null;
   const H = V(...hombro); let prev = '';
-  const poner = (fin, { codo = [Math.sign(hombro[0]) * 0.35, -0.1, -0.15], curva = 0.35, giro = 0, dir = null } = {}) => {
-    const F = Array.isArray(fin) ? V(...fin) : fin.clone(); const key = F.toArray().join() + codo.join() + curva + giro; if (key === prev) return; prev = key;
-    const C = H.clone().lerp(F, 0.5).add(V(...codo)); const d = dir ? V(...dir).normalize() : F.clone().sub(C).normalize();
-    manga.geometry.dispose(); manga.geometry = tubo([H, C, F], t => r * (1.05 - 0.35 * t) + r * 0.05 * Math.sin(t * 19), 26, 16);
+  const poner = (fin, { codo = [Math.sign(hombro[0]) * 0.35, -0.1, -0.15], curva = 0.35, giro = 0, dir = null, doblez = false, indice = null } = {}) => {
+    const F = Array.isArray(fin) ? V(...fin) : fin.clone(); api.F = F; api.args = [F, { codo, curva, giro, dir, doblez, indice }]; const key = F.toArray().join() + codo.join() + curva + giro + (doblez ? 'd' + doblez : '') + (indice === null ? '' : 'i' + indice); if (key === prev) return; prev = key;
+    const C = H.clone().lerp(F, 0.5).add(V(...codo)), E = doblez ? codoReal(H, F, C, V(...codo), doblez, r) : C; const d = dir ? V(...dir).normalize() : F.clone().sub(E).normalize();
+    manga.geometry.dispose(); manga.geometry = doblez ? mangaDoblada(H, E, F, r) : tubo([H, C, F], t => r * (1.05 - 0.35 * t) + r * 0.05 * Math.sin(t * 19), 26, 16);
     m.g.position.copy(F).addScaledVector(d, -0.05 * tam); m.g.quaternion.setFromUnitVectors(V(0, 0, 1), d); m.g.rotateZ(giro);
     if (aro) { aro.position.copy(F).addScaledVector(d, -r * 0.3); aro.quaternion.setFromUnitVectors(V(0, 0, 1), d); }
     for (let i = 0; i < 5; i++) m.curvar(i, curva);
+    if (indice !== null) m.curvar(1, indice);
   };
-  return { poner, mano: m, H, ver: v => { manga.visible = m.g.visible = v; if (aro) aro.visible = v; } };
+  const api = { poner, mano: m, H, F: null, ver: v => { manga.visible = m.g.visible = v; if (aro) aro.visible = v; } };
+  return api;
 }
 // objetivo en coordenadas de mundo -> locales del torso
 export const local = (obj, w) => { obj.updateWorldMatrix(true, false); return obj.worldToLocal(Array.isArray(w) ? V(...w) : w.clone()); };
@@ -60,7 +77,7 @@ export function pulga() {
     sonr.visible = n === 'aliviada'; cerr.forEach(c => c.visible = n === 'aliviada'); cn.boca.visible = n === 'neutra';
   };
   cara(); reposo();
-  return g.pj = { nombre: 'pulga', g, torso, cab, brazos, cara, reposo, ojos: cn.ojos, pies, cejas: cn.cejas };
+  return g.pj = { nombre: 'pulga', g, torso, cab, brazos, cara, reposo, ojos: cn.ojos, pies, cejas: cn.cejas, c: cn.g, bocas: [bocaO, sonr, cn.boca], felices: cerr };
 }
 
 // algodón: montón de copos

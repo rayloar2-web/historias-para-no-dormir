@@ -32,3 +32,11 @@ Leé solo: el plan `episodios/N.md`, la sección "Movimiento" de `REFERENCIA.md`
 No toques `pipeline/`, `videos/`, `.env` ni otros episodios; sin commit ni subidas. Una mejora reutilizable va en `lib/movimiento.js` más una línea en `REFERENCIA.md`, sin cambiar lo que ya usan otros episodios.
 
 Informe final, máximo 8 líneas: tomas animadas y qué cambió en cada una, fluidez antes y después, qué sigue flojo con su id. No pegues código.
+
+## Caras (obligatorio; lo marcó el usuario: "la niña siempre está con la boca abierta")
+Usá `lib/caras.js` (`caraEn`, `hablar`, `rostro`; ejemplos en REFERENCIA.md, "Caras"). No uses la `cara()` vieja en episodios nuevos.
+- Antes de animar, escribí una emoción por toma según lo que pasa y lo que dice la voz. Dos tomas seguidas nunca llevan la misma cara.
+- La boca abierta dura menos de 0,7 s (sorpresa, grito), salvo que el personaje esté hablando. El miedo sostenido va con labios apretados, cejas de pena y ojos grandes.
+- Si un personaje dice algo, mueve los labios con sus palabras (`hablar`) y nadie más los mueve. La narración en pasado no mueve la boca.
+- Cada cambio de cara tiene causa: primero los ojos, después las cejas, al final la boca. Parpadeo antes de un giro de cabeza, nunca en el momento clave.
+- Una criatura asusta más cuanto menos mueve la cara.

@@ -97,3 +97,8 @@ Punto de vista (sin probar): p=ojos (Pulga y2.2), ocultar al dueño.
 - `gestoCara(pj,t,[[t0,cara],[t1,cara,mira]])` cambio de cara en 5 cuadros — `gestoCara(pu, t, [[0,'neutra'], [1.1,'sorpresa']])`
 - `mirarA(pj,punto,k)` ojos primero, cabeza después (tras gestoCara) — `mirarA(ma, [-4,3,3], pista(t, [[.8,0], [1.9,1]]))`
 - Medir sin renderizar: `python3 ep.py fluidez N [a6a,a9b]` (tirones, temblor, congelados, patinaje, todo junto). Demo: `episodios/demo_mov.js` + `python3 montar_demo.py`.
+- **Caras (lib/caras.js)** REGLA: boca abierta = golpe < 0,7 s (sorpresa, grito) o está hablando; miedo sostenido con boca CERRADA; dos tomas seguidas nunca con la misma cara.
+- Caras: `[pu, ma].forEach(rostro)` ANTES de `parpadeo()`; `caraEn(pu, t, [[0,'preocupada'], [1.1,'sorpresa',{dur:.16}], [1.6,'miedo']], {mira:[.2,0]})` (boca 1-2 cuadros después que ojos).
+- Caras Pulga: neutra sonrisa risa preocupada miedo trago esfuerzo sorpresa bocanada grito puchero desconfiada alivio aliviada · mamá: neutra sonrisa confundida tierna fija terror (impostora: `cara('impostora',…)`).
+- Caras, hablar: después de la cara, `hablar(pu, tg, T, linea, palabraDesde, palabraHasta, {fuerza})` (tg global; 1 normal, 1.6 grito, 0.4 casi sin mover). Lámina: `node render.cjs ep _caras --uno && python3 caras_lamina.py`.
+- Puños agarrando algo: ver `punos()` en episodios/122.js (curva `[1.45,1.6,1.5]`, giro ∓1.5, mano a 0.9).

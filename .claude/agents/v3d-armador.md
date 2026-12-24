@@ -20,3 +20,5 @@ Si creás algo reutilizable (prop, set, cara), ponelo en `lib/` y agregá una l�
 No toques `pipeline/`, `videos/`, `.env` ni otros episodios; sin commit ni subidas.
 
 Informe final, máximo 8 líneas: tomas listas, qué cambiaste respecto del plan, qué sigue flojo (con el id de la toma) y qué no verificaste. No pegues código.
+
+Caras: siempre con `lib/caras.js` (`caraEn`, `hablar`); boca abierta sostenida solo si el personaje habla. Reglas completas en `v3d-animador.md`.

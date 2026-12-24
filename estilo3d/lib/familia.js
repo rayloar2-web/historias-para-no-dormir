@@ -161,7 +161,7 @@ export function mama() {
     if (n === 'impostora') imp.abrir(e);
   };
   cara(); reposo();
-  return g.pj = { nombre: 'mama', pies, cejas: cj, g, torso, cab, c, brazos: mat, mono, reposo, sinTaza, taza, cara, ojos, respirar: respira(torso, 1.75, 2.0, 0.008, 1.3) };
+  return g.pj = { nombre: 'mama', bocas: b, pies, cejas: cj, g, torso, cab, c, brazos: mat, mono, reposo, sinTaza, taza, cara, ojos, respirar: respira(torso, 1.75, 2.0, 0.008, 1.3) };
 }
 
 // ---------- papá de civil: la cabeza de noel1 sin gorro ni barba ----------
@@ -201,7 +201,7 @@ export function papa() {
     n.sonrisa.visible = dientes.visible = son; neutra.visible = !son;
   };
   cara(); reposo();
-  return g.pj = { nombre: 'papa', pies, g, torso, cab, c, brazos, reposo, cara, ojos: n.ojos, lentes: n.lentes, bigote: n.bigote, respirar: respira(torso, 1.6, 1.8, 0.01, 2.6) };
+  return g.pj = { nombre: 'papa', bocas: [n.sonrisa, dientes, neutra], pies, g, torso, cab, c, brazos, reposo, cara, ojos: n.ojos, lentes: n.lentes, bigote: n.bigote, respirar: respira(torso, 1.6, 1.8, 0.01, 2.6) };
 }
 
 // ---------- Tomi ----------
@@ -242,7 +242,7 @@ export function tomi() {
     bn.visible = n === 'neutra'; br.visible = n === 'risa'; bo.visible = n === 'asustado'; fe.forEach(f => f.visible = n === 'risa');
   };
   cara(); reposo();
-  return g.pj = { nombre: 'tomi', pies, cejas: cj, g, torso, cab, c, brazos, reposo, cara, ojos, respirar: respira(torso, 0.95, 2.4, 0.007, 0.7) };
+  return g.pj = { nombre: 'tomi', bocas: [bn, br, bo], felices: fe, pies, cejas: cj, g, torso, cab, c, brazos, reposo, cara, ojos, respirar: respira(torso, 0.95, 2.4, 0.007, 0.7) };
 }
 
 // ---------- Coco ----------
