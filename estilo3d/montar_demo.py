@@ -4,6 +4,9 @@
 import glob, json, os, subprocess, sys
 from PIL import Image, ImageDraw, ImageFont
 B = os.path.dirname(os.path.abspath(__file__)) + "/build/demo_mov"; FPS, W, H = 24, 540, 960
+if "--mov2" in sys.argv:   # demo_mov2: las cuatro situaciones seguidas, sin comparación
+    d = os.path.dirname(B) + "/demo_mov2"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-i", d + "/cuadros/%05d.jpg", "-c:v", "libx264", "-crf", "19", "-pix_fmt", "yuv420p", "-movflags", "+faststart", d + "/demo.mp4"], check=True); print(d + "/demo.mp4"); sys.exit()
 F = lambda s: ImageFont.truetype("/usr/share/fonts/opentype/inter/Inter-Black.otf", s)
 por = {}
 for f in sorted(glob.glob(B + "/cuadros/*.jpg")): por.setdefault(json.load(open(f[:-3] + "json"))["id"], []).append(f)
