@@ -5,7 +5,7 @@ Requiere: `npm i` (three), Playwright preinstalado, ffmpeg, numpy, Pillow.
 Antes: `pipeline/stories/N_*.json` + voz en `pipeline/voice/N/`, y el video 2D `videos/N_*.mp4` (de él se copia la pista de audio con efectos).
 
     python3 preparar_ep.py N                     # tiempos por palabra -> build/N/tiempos.json
-    # escribir episodios/N.js (copiar 121.js: lista de tomas)
+    # escribir episodios/N.js (copiar episodios/_plantilla.js; API en REFERENCIA.md)
     node render.cjs ep N --uno                   # un cuadro por toma
     python3 montar_ep.py N --hoja                # hoja -> build/N/hoja.png (mirarla y corregir)
     python3 mirar.py N a3a,a9c                   # algunas tomas más grandes -> build/N/mirar.png
@@ -26,9 +26,9 @@ En `--tomas` no cambies cortes: la numeración de cuadros depende de tiempos.jso
   `brazo()` (manga que siempre llega a la mano), `terciopelo()`.
 - Personajes de la demo (`lib/personajes.js`): nena, nene, figura encapuchada, santa; piezas: cabezaBase, ojo, mano, mechones, casquete.
 - Sets (`lib/set_living.js`): `living(scene)` de Nochebuena (árbol, chimenea, ventana con fuegos, reloj a las 12, perchero MAMÁ/PULGA/PAPÁ, regalos, tren, nieve).
-  Cuarto, pasillo y exterior de la demo: `escenas/e1-e3.js`.
+  `lib/set_cuarto.js`, `lib/set_pasillo.js`; living de la demo: `escenas/e3.js`. Ayudas de episodio: `lib/episodio.js`.
 - Props (`lib/props.js`): velador, peluche, bloques, tren, libro, marco, ventana, cortina, puerta, regalo, árbol, media, chimenea, pata, pilar.
-  En `episodios/121.js`: huellas de bota, mesita y teléfono con pantalla (moverlos a lib si se repiten).
+  `lib/props_ep.js`: huellas de bota, mesita, teléfono con pantalla y su mano.
 - `foto` del padre para la pantalla: `node reparto.cjs` y copiar `build/reparto/16.jpg` a `build/N/foto.jpg`.
 
 ## Demo original

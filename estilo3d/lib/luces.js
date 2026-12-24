@@ -31,3 +31,14 @@ export function polvo(sc, n, min, max, color = 0xffdcb0, tam = 0.025, seed = 3) 
   p.userData.noZ = true; p.frustumCulled = false; sc.add(p);
   return (t, caer = 0) => { const a = g.attributes.position; base.forEach((b, i) => { let y = b[1] + Math.sin(t * 0.3 * b[4] + b[3]) * 0.15 - caer * t * b[4]; if (caer) y = min[1] + ((((y - min[1]) % (max[1] - min[1])) + (max[1] - min[1])) % (max[1] - min[1])); a.setXYZ(i, b[0] + Math.sin(t * 0.22 * b[4] + b[3]) * 0.18, y, b[2] + Math.cos(t * 0.17 * b[4] + b[3] * 2) * 0.15); }); a.needsUpdate = true; };
 }
+// luces que pide cada toma: luzCara {p,a,i,color}, borde [{p,i,color}] (máx 2), destello 0..1. Devuelve aplicar(o)
+export function lucesDeToma(sc) {
+  const cara = foco(sc, 0xffd0a8, 0, [0, 5, 6], [0, 3, 0], { ang: 0.3, pen: 1, dist: 20, decay: 1.2 });
+  const bordes = [0, 1].map(() => punto(sc, 0x8ab4ff, 0, [0, -5, 0], 7));
+  const flash = direccional(sc, 0xdfe8ff, 0, [-1, 5, 6], [1.5, 2.5, -2.5]);
+  return ({ luzCara = null, borde = null, destello = 0 } = {}) => {
+    flash.intensity = 5 * destello;
+    if (luzCara) { cara.position.set(...luzCara.p); cara.target.position.set(...luzCara.a); cara.intensity = luzCara.i; cara.color.set(luzCara.color ?? 0xffd0a8); } else cara.intensity = 0;
+    bordes.forEach((l, i) => { const b = borde && borde[i]; l.intensity = b ? b.i : 0; if (b) { l.position.set(...b.p); l.color.set(b.color ?? 0x8ab4ff); } });
+  };
+}

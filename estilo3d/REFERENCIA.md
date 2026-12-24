@@ -1,0 +1,77 @@
+# REFERENCIA (no hace falta leer lib/). Copiar `episodios/_plantilla.js`.
+y arriba, piso y=0, cámara en +z; rad. Personajes en reposo miran a +z ; de espaldas `g.rotation.y=Math.PI`.
+## Episodio (contrato)
+`export default async function(T)` → `{scene,camera,tomas,cuadro(i,tGlobal)}`. T=`{total,lineas:[[[palabra,t0,t1]]],claves,gancho:[l1,l2]}`.
+Toma `{id,en:[línea,palabra],cam:[A,B],foto:0..1 (cuadro de --uno, def .6),pose({t,k,d,T})}`; t s en la toma, k 0..1, d duración, `T(l,w,fin)` s de una palabra relativo a la toma.
+Crear objetos una vez; `base()` restablece cada cuadro y `pose` modifica (sin Math.random).
+### Lo que puede devolver pose()
+- `ov` carteles[] · `sub` 0..1 altura subtítulo (def .7; usado .3–.82) · `subHasta` s de la toma: lo oculta.
+- `azul` 0..1 noche (living: apaga árbol y luz principal, baja fuego) · `frontal` 0..1 (def 1; .08 casi oscuro) · `destello` 0..1 flash frío.
+- `luzCara {p,a,i,color=0xffd0a8}` foco angosto p→a; i 6–40 (110 picado al piso).
+- `borde [{p,i,color=0x8ab4ff}]` máx 2 contraluces; i .7–11, alcance 7.
+- `expo` def .82 living (noche .62–.72, máx 1.2); ≈1.3 cuarto/pasillo.
+- `apert` def 2.5 desenfoque (.8 nítido, 4.5 muy borroso). 
+
+ov: `{tipo:'num',txt,at}` (círculo amarillo) · `{tipo:'gancho'}` (T.gancho, arriba) · `{tipo:'carta',l1,l2}` (arriba) · `{tipo:'grande',txt}` (arriba) · `{tipo:'check',at,desde}` · `{tipo:'globo',txt,at,desde}` · `{tipo:'duda',at,desde}`. `at`=Vector3 mundo (usar `mundo(obj,[x,y,z] local)`); `desde`=segundos desde que apareció (rebote .16 s).
+## lib/episodio.js
+- `cortes(T,tomas)` pone t0/t1; devuelve W(l,w,fin).
+- `camara(cam,[{p,l,f},{p,l,f}],e)` → punto mirado; f=fov vertical. `avance(k)` ease sin frenar.
+- `ant(a,b,t)` gesto 0→1 con anticipación y rebote (~-.1..1.1). `mundo(obj,v)`.
+- `suelto(brazo,hombro,hasta,opts)` mano que entra en cuadro (mundo).
+- `parpadeo(T,tomas,[[pj,periodo,fase,radioOjo]])` → `f(tg,saltar=índice)`; llamar DESPUÉS de pose. radioOjo dibuja pestañas (Noel1 .17, Noel2 .14, Pulga 0). No parpadea en cortes ni en claves.
+base.js: `THREE,V,mesh(geo,mat,[pos],padre,{r,s,cast}),grupo(pos,padre,rot),clamp,lerp,suave(a,b,x),suave2,azar(seed),caja,esfera,torno,tubo,esculpir`.
+## Reparto (lib/reparto.js): nombre → devuelve
+`ojo`: `.abrir(k)` 0 cerrado,1 abierto,1.2 enorme; `.mirar(yaw,pitch)` ±.6; yaw+ → +x, pitch+ → arriba. `cab.rotation.x`+ agacha la cabeza.
+| | alto (escala 1) | cabeza y / ojos y,z | torso.y reposo | hombro (torso) | piel |
+|-|-|-|-|-|-|
+| pulga() | 2.9, ancho ±.75 | 2.2 / 2.2, .46 | .78 | ±.26,.66,0 | #edbb9c |
+| noel1() | 4.45, ±1.7 (usar 0.9) | 3.4 / 3.41, .67 | .9 | ±.78,1.45,0 | #dca184 |
+| noel2() | 5.25, ±2.1 (usar 0.92) | 4.2 / 4.22, .75 | 1.152 | ±.98,1.88,0 | #dca184 |
+Comunes: `{g,torso,cab,brazos[0 = -x, 1 = +x],reposo(),ojos}`.
+- pulga (nena pijama): `cara(n='neutra',[yaw,pitch])`: neutra|curiosa|asustada|aliviada(ojos cerrados, sonríe)|sorpresa. Ojos solo vía cara().
+- noel1 (papá disfrazado, zapatillas azules): `c,pies, barba, estirar(dy,dz)` (tira barba, ≈0..1), `sacarBarba(bool visible), correr(k 0..1 careta corrida → cara falsa,fuera 0..1), sinGorro(v), cinturon(v), bigote,sonrisa,lentes`.
+- noel2 (alto, botas con barro, barba gris): `c,pies,barba, sonreir(k 0..1)`, `cinturon(v)`; ojos en reposo .8.
+- `brazo(padre,hombro,{r=.2,mat,piel,puno=null,tam=1,liso=false})` → `{poner,mano,H,ver(v)}`. `poner(fin,{codo=[±.35,-.1,-.15],curva=.35 (rad o [3]),giro=0,dir=null})`: fin en coords del padre (`local(torso,[mundo])`, reparto.js). La manga siempre llega. Caché por fin+codo+curva+giro: cambiar solo dir o H no redibuja.
+- Materiales (materiales.js; `terciopelo(c,brillo)` en reparto): `tela(c,{rep,patron:'lunares'|'rayas'|'cuadros'|'flores',p2})`, `arcilla(c)`, `fieltro(c)`, `madera(c,{tablas,rep})`, `papel(c,dibujo)`, `pintura(c)`, `metal(c)`, `brillo(c,i)`, `textura(w,h,fn(ctx))`.
+
+Demo (personajes.js): `nene()` alto 3.7, cab y2.72, torso.y 1.0, `{g,torso,cab,ojos,linterna}` · `figura()` 6.45, `{g,cab,brazos(rotation),ojos,sonrisa,doblar(0..~.7)}` · `santa()` 6.1, cab y5, `{g,cab,ojos,brazos(rotation)}` · `mano(mat,{tam,largo,garra,liso})` → `{g,dedos,curvar(i 0..4(pulgar),rad)}` (dedos +z, curvan a -y).
+## Set living(scene) (set_living.js) → `{estado(t,o), tren, arbol:{g,luces}}`
+Pared z=-5.1, zócalo y≤1.55, alfombra 9×7 en 0,0 (y .015).
+Árbol [3.35,0,-3.5] alto 7 (2 superpuestos; `arbol.g` es uno). Chimenea [-3.45,0,-4.35] ancho 3.7, repisa y3.2. Ventana con fuegos [0,4.35,-4.85] 2.7×3.1, cortinas x±2. Reloj (12) [0,7.15,-4.85] r.76. Perchero MAMÁ/PULGA/PAPÁ [-2.36,6,-3.85] (x±.76). Cuadro [2.55,6.9,-4.9]. Tren [-3.3,0,1.6]. Regalos x 1.9..4.3, z -1.6..-3.3, y uno en [-3.9,0,-.8]. NO hay sillón (solo en escenas/e3.js).
+Luces del árbol: `arbol.luces[i].m.emissiveIntensity` (tras estado).
+## Set cuarto (set_cuarto.js): `cuarto(sc,{ocupante({taparHasta,borde})})` → `{estado,borde,taparHasta}`
+estado: `abajo` 0..1 (luz bajo la cama), `rasante` 0..1 (piso), luzCara, borde, destello (sin azul/frontal).
+Pared z=-4.7. Cama x±1.62, pies z.35, cabecera -3.95, colcha y2.46; almohada [0,3,-3.45]; hueco negro [0,.95,-2] 3.4×1.9. Mesa de luz+velador [-2.28,0,-2.55] (tapa y2.57). Peluche [1.08,2.55,-1.65]. Ventana luna [1.45,5,-4.45]. Nena sentada: cabeza ≈[0,3.74,-2.15] escala .66 (llamar taparHasta() en ocupante).
+Cámara: p[.45,4.35,4.55] l[-.12,3.52,-2.2] f44 → p[.3,1.75,5.9] l[.08,1.3,-.2] f48.
+## Set pasillo (set_pasillo.js): `pasillo(sc)` → `{estado,lamparas[5]:{bulbo,l,h}}`
+estado: `on` 0..1 (0 apagón), `primera` factor lámpara cercana, `ventana` brillo fondo (1.5; .1 silueta), luzCara, borde, destello.
+x±2.45, fondo z=-29 con ventanal [0,4,-28.7], vigas y8.3. Lámparas x-1.3 y5.75, z -.5,-7,-13.5,-20,-26. Mesita [1.95,0,-.9] y1.65.
+`apagones(t,[seg,...],largo=.24)` → {on,fase}. `figuraEnFase(figura(),fase 0..3)` → [x,z] (CERCA: z -17,-10.5,-5.2,-.55); agregar `fig.g` a la escena.
+Cám. p[.55,3.62,6.1] l[.02,2.6,-5] f48.
+## Props
+props.js (p=padre): `velador(p,pos)`, `peluche(p,pos,color)`, `bloques(p,[[x,y,z,ry,letra]])`, `tren(p,pos,ry)`, `libro(p,pos,ry,color)`, `marco(p,pos,w,h,seed,rz,ry)`, `ventana(p,pos,w,h,tex,mat,brillo)`, `cortina(p,pos,ancho,alto,mat,±1)`, `puerta(p,pos,ry,color,abierta)`, `regalo(p,pos,[w,h,d],ry,color,cinta0x)`, `arbol(p,pos,alto)`→{g,luces}, `media(p,pos,color,rz)`, `chimenea(p,pos)`→{g,brasas}, `pata(h,mat)`.
+props_ep.js: `huellas(sc,ruta=[[x,z]..],n=12,{sep=.25,tam=[.5,1],y=.04})`→grupos[n] · `mesita(sc,pos)` 1.9×1.3, tapa y1.12 · `await telefono(sc,urlFoto|null,{nombre:'PAPÁ',estado})`→grupo .62×1.2, pantalla +z (acostado rotation.x=-PI/2+.06, y=1.2; foto: /build/N/foto.jpg) · `manoTelefono(torso,{mat,puno,hombro,piel})`→brazo (ocultar el brazo normal: brazos[1].ver(false)) · `gordos(mano,k≈1.3)`.
+luces.js: `foco(sc,color,i,pos,obj,{ang,pen,dist,decay,sombra})`, `punto(sc,color,i,pos,dist)`, `direccional(sc,color,i,pos,obj)`, `haz(sc,de,a,r0,r1,color,op)`, `polvo(sc,n,min,max)`→f(t), `lucesDeToma(sc)`→f(o).
+## Cámaras de 121 (Pulga [0,0,2]; Noel1 [-1.55,0,-.4] ×.9; Noel2 [1.65,0,-.4] ×.92)
+| toma | p→l f | luzCara p/a/i |
+|-|-|-|
+| general de tres (Pulga de espaldas) | [0,2.25,14.6]→[0,2.95,0] 38 | — |
+| dos Noel medio | [0,3,10.4]→[0,2.95,0] 44 | [0,4.2,7.5]/[0,2.4,.8]/34 |
+| cara Pulga (rot.y=0) | [0,2.35,6.6]→[0,2.1,2] 33 | [-2,3.5,6]/[0,2.2,2]/22 |
+| cara Noel1 | [-1.2,3.1,4.6]→[-1.53,3,-.3] 34 | [-3,4,4]/[-1.5,3,0]/14 |
+| cara Noel2 | [1.5,3.55,3.9]→[1.65,3.6,-.2] 32 | [1.6,2.2,3.6]/[1.65,3.6,0]/8 |
+| ras del piso, pies (cinturon(false), g.rotation.y=.8) | [.6,.5,5.6]→[-.7,.34,-.3] 36 | [-.3,1.8,3]/[-1.3,.2,0]/10, apert 1.2 |
+| contrapicado desde la altura de la nena (ocultar Pulga) | N1 [-.9,1.5,5.2]→[-1.5,3,-.3] 34 · N2 [1.1,1.9,6]→[1.65,3.75,-.3] 36 | [-3,3,4]/[-1.5,3,0]/25 |
+| picado (huellas) | [-.5,12.2,5.6]→[-.85,0,-1.25] 44 | [.5,9,3]/[-1,0,-.8]/110, color 0xfff0dc |
+| reloj | [0,3.6,7.5]→[0,5.3,-5] 40 | — |
+B = A ~10 % más cerca.
+Punto de vista (sin probar): p=ojos (Pulga y2.2), ocultar al dueño.
+## Errores ya cometidos → arreglo
+- Piel distinta entre cara y mano suelta: mismo hex en cara, manos y brazos de cada personaje (tabla); ambos Noel iguales.
+- Dedos como alambres / huecos de noche: `liso:true`, `gordos(mano,1.3–1.4)`, piel con `emissive` 0x4a271c, relleno de palma (manoTelefono ya lo trae).
+- Parpadeo sobre palabra clave o corte: usar `parpadeo()`.
+- Mano flotando sin manga: siempre `brazo()` con hombro FUERA de cuadro (`suelto`).
+- Dos carteles encimados: un solo cartel superior por toma (gancho/carta/grande comparten zona); num/globo lejos del subtítulo; gancho solo t<2.3.
+- Huellas ilegibles: y≥.04 (sobre alfombra), picado, luzCara fuerte, aparecer una a una (`h.visible`, scale 1.3→1).
+- Segunda mitad con luz pareja/plana: desde el giro `azul:1`, expo .62–.75, luzCara fría (0xbcccff/0xc4d4ff) y `borde`, distinta por toma.
+- `--uno` sin `--tomas` borra build/N/uno; sin ambos borra build/N/cuadros. Abre 3 navegadores (`--procesos 2`).

@@ -1,9 +1,11 @@
 // Episodio 121: DOS PAPÁ NOEL. Lista de tomas (desde [línea, palabra], cámara de→a, poses, luces, carteles)
-import { THREE, V, mesh, grupo, caja, tubo, esfera, suave, suave2, lerp, clamp, azar } from '../lib/base.js';
-import { tela, arcilla, fieltro, madera, pintura, textura } from '../lib/materiales.js';
+import { THREE, V, mesh, grupo, suave, suave2, lerp, clamp } from '../lib/base.js';
+import { tela, arcilla, fieltro } from '../lib/materiales.js';
 import { living } from '../lib/set_living.js';
 import { pulga, noel1, noel2, brazo, local } from '../lib/reparto.js';
 import * as P from '../lib/props.js';
+import { huellas as rastro, mesita as mesaBaja, telefono, manoTelefono, gordos } from '../lib/props_ep.js';
+import { ant, mundo, suelto, cortes, camara, avance, parpadeo } from '../lib/episodio.js';
 
 export default async function (T) {
   const sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(40, 9 / 16, 0.1, 80);
@@ -14,45 +16,16 @@ export default async function (T) {
   const bp = brazo(sc, [0, -5, 0], { r: 0.16, mat: pj, piel: arcilla('#edbb9c'), puno: tela('#e8e0d0', { rep: 1 }), tam: 0.95 });
   const bn = brazo(sc, [0, -5, 0], { r: 0.24, mat: fieltro('#c4141c'), piel: arcilla('#dca184'), puno: fieltro('#f0ebe0'), tam: 0.85, liso: true });
   // mano del teléfono: dedos redondos, piel de Pulga con luz propia
-  const pielT = arcilla('#edbb9c'); pielT.emissive.set(0x4a271c);
-  const bt = brazo(pu.torso, [0.26, 0.66, 0], { r: 0.13, mat: pj, piel: pielT, puno: tela('#e8e0d0', { rep: 1 }), tam: 0.62, liso: true });
-  // relleno de puño: sin huecos entre falanges
-  mesh(esfera(1, 32, 20), pielT, [0, -0.04, 0.27], bt.mano.g, { s: [0.21, 0.11, 0.2] });
-  const suelto = (b, desde, hasta, o) => { b.H.set(...desde); b.ver(true); b.poner(hasta, o); };
+  const bt = manoTelefono(pu.torso, { mat: pj });
   // regalo gigante, huellas, mesita y teléfono
   const regaloG = P.regalo(sc, [-0.1, 0, 3.2], [1.5, 1.7, 1.0], 0.08, '#c02430', 0xe8c040);
-  const hTex = textura(256, 512, (c) => { const R = azar(3); c.clearRect(0, 0, 256, 512); c.fillStyle = '#050302';
-    const planta = () => { c.beginPath(); c.moveTo(120, 12); c.bezierCurveTo(215, 14, 244, 110, 226, 190); c.bezierCurveTo(212, 245, 188, 270, 186, 322); c.lineTo(76, 322); c.bezierCurveTo(78, 265, 34, 230, 30, 160); c.bezierCurveTo(26, 70, 60, 14, 120, 12); c.fill(); };
-    const taco = () => { c.beginPath(); c.moveTo(72, 362); c.lineTo(188, 362); c.bezierCurveTo(208, 430, 190, 500, 130, 500); c.bezierCurveTo(68, 500, 54, 430, 72, 362); c.fill(); };
-    planta(); taco(); c.globalCompositeOperation = 'destination-out'; c.lineWidth = 13; c.strokeStyle = '#000';
-    for (let y = 62; y < 320; y += 44) { c.beginPath(); for (let x = 20; x <= 240; x += 30) c[x === 20 ? 'moveTo' : 'lineTo'](x, y + ((x / 30) % 2 ? 20 : 0)); c.stroke(); }
-    for (let y = 394; y < 480; y += 34) c.fillRect(20, y, 220, 11);
-    c.globalCompositeOperation = 'source-over'; c.fillStyle = '#0a0604'; for (let i = 0; i < 90; i++) { const a = R() * 6.283, d = 0.9 + R() * 0.25; c.beginPath(); c.arc(128 + Math.cos(a) * 105 * d, 250 + Math.sin(a) * 240 * d, 1 + R() * R() * 8, 0, 7); c.fill(); } });
-  const hm = new THREE.MeshStandardMaterial({ map: hTex, transparent: true, roughness: 0.3, depthWrite: false });
-  const ruta = new THREE.CatmullRomCurve3([V(-3.35, 0, -3.5), V(-2.7, 0, -2.2), V(-1.5, 0, -0.7), V(-0.3, 0, 0.7), V(0.8, 0, 0.9), V(1.45, 0, 0.45)]);
-  const huellas = [...Array(12)].map((_, i) => { const u = i / 11, p = ruta.getPointAt(u), t = ruta.getTangentAt(u), s = i % 2 ? 1 : -1; const g = grupo([p.x - t.z * 0.25 * s, 0.04, p.z + t.x * 0.25 * s], sc, [0, Math.atan2(t.x, t.z), 0]); mesh(new THREE.PlaneGeometry(0.5, 1.0), hm, null, g, { r: [-Math.PI / 2, 0, Math.PI], s: [s, 1, 1], cast: false }); return g; });
-  const mesita = grupo([0.2, 0, 4.6], sc), mm = madera('#7a4a24');
-  mesh(caja(1.9, 0.14, 1.3, 0.06), mm, [0, 1.05, 0], mesita); for (const x of [-0.8, 0.8]) for (const z of [-0.5, 0.5]) mesh(P.pata(1.0, mm), mm, [x, 0, z], mesita);
-  const foto = await new THREE.TextureLoader().loadAsync('/build/121/foto.jpg'); foto.colorSpace = THREE.SRGBColorSpace;
-  const pant = textura(512, 1024, (c) => { const g = c.createLinearGradient(0, 0, 0, 1024); g.addColorStop(0, '#123a58'); g.addColorStop(1, '#06121e'); c.fillStyle = g; c.fillRect(0, 0, 512, 1024); c.textAlign = 'center'; c.fillStyle = '#fff'; c.font = 'bold 132px sans-serif'; c.fillText('PAPÁ', 256, 175); c.font = '50px sans-serif'; c.fillStyle = '#9fe0b0'; c.fillText('llamando…', 256, 250);
-    c.save(); c.beginPath(); c.arc(256, 500, 190, 0, 7); c.clip(); const im = foto.image; c.drawImage(im, im.width * 0.13, im.height * 0.2, im.width * 0.74, im.width * 0.74, 66, 310, 380, 380); c.restore(); c.strokeStyle = '#ffd060'; c.lineWidth = 10; c.beginPath(); c.arc(256, 500, 192, 0, 7); c.stroke();
-    for (const [x, col] of [[140, '#e0323c'], [372, '#2fbf5a']]) { c.fillStyle = col; c.beginPath(); c.arc(x, 870, 74, 0, 7); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 22; c.lineCap = 'round'; c.beginPath(); c.arc(x, x < 256 ? 900 : 852, 36, x < 256 ? 3.5 : 0.4, x < 256 ? 5.9 : 2.0); c.stroke(); } });
-  const hacerFono = () => { const g = new THREE.Group(); mesh(caja(0.62, 1.2, 0.09, 0.04), new THREE.MeshPhysicalMaterial({ color: 0x14141a, roughness: 0.3, metalness: 0.5 }), null, g); mesh(new THREE.PlaneGeometry(0.56, 1.13), new THREE.MeshBasicMaterial({ map: pant, color: new THREE.Color(1.15, 1.15, 1.15), fog: false }), [0, 0, 0.048], g, { cast: false }); sc.add(g); return g; };
-  const fono = hacerFono();
+  const huellas = rastro(sc);
+  const mesita = mesaBaja(sc, [0.2, 0, 4.6]);
+  const fono = await telefono(sc, '/build/121/foto.jpg');
 
   // parpadeo determinista sobre la apertura que pida cada toma
-  const parpados = [[pu, 2.9, 0.7], [n1, 3.4, 2.1], [n2, 4.1, 1.3]].map(([q, per, fase]) => ({ per, fase, ojos: q.ojos.map(o => { const real0 = o.abrir, r = { 2.9: 0, 3.4: 0.17, 4.1: 0.14 }[per];
-    // párpado cerrado con línea de pestañas (los Noel no tienen)
-    const linea = r && mesh(tubo([V(-r * 0.8, r * 0.05, r * 0.82), V(0, -r * 0.2, r * 1.16), V(r * 0.8, r * 0.05, r * 0.82)], r * 0.07, 16, 6), new THREE.MeshStandardMaterial({ color: 0x1a0d08 }), null, o.g);
-    const real = k => { real0(k); if (linea) linea.visible = k < 0.2; }, e = { k: 1, real }; o.abrir = k => { e.k = k; real(k); }; return e; }) }));
-  const DUR = 0.15, limpia = w => w.replace(/[.,:¿?¡!“”]/g, '').toUpperCase();
-  let vedado = null; // [desde, hasta] donde no se parpadea
-  const zonas = () => vedado || (vedado = [...tomas.map(q => [q.t0 - 0.15, q.t0 + 0.15]), ...T.lineas.flat().filter(w => T.claves.includes(limpia(w[0]))).map(w => [w[1] - 0.05, w[2] + 0.05])]);
-  const parpadear = (t, id) => parpados.forEach((p, n) => { if (n === 2 && id === 'a6a') return; const ini = t - ((t + p.fase) % p.per), u = (t - ini) / DUR; if (u >= 1 || zonas().some(([a, b]) => ini < b && ini + DUR > a)) return; const c = Math.sin(u * Math.PI); p.ojos.forEach(e => e.real(e.k * (1 - c))); });
-  // entra con anticipación, se pasa un poco y asienta
-  const ant = (a, b, t) => { const x = clamp((t - a) / (b - a)), s = 1.9; return x < .5 ? (4 * x * x * ((s + 1) * 2 * x - s)) / 2 : ((2 * x - 2) ** 2 * ((s + 1) * (x * 2 - 2) + s) + 2) / 2; };
-
-  const gordos = (m, k) => m.dedos.forEach(d => d[0].parent.scale.set(k, k, 1));
+  let parpadear; // se arma abajo, cuando ya están las tomas
+  const ojosDe = [[pu, 2.9, 0.7], [n1, 3.4, 2.1, 0.17], [n2, 4.1, 1.3, 0.14]];
 
   // ---------- estado base: todo se fija en cada cuadro ----------
   const N1 = [-1.55, 0, -0.4], N2 = [1.65, 0, -0.4];
@@ -62,7 +35,6 @@ export default async function (T) {
     for (const [n, p, yaw, y0] of [[n1, N1, 0.16, 0.9], [n2, N2, -0.16, 1.15]]) { n.g.position.set(...p); n.g.rotation.set(0, yaw, 0); n.cab.rotation.set(0, 0, 0); n.torso.rotation.set(0, 0, 0); n.torso.position.y = y0 + Math.sin(t * 1.9 + yaw * 9) * 0.012; n.reposo(); n.ojos.forEach(o => { o.mirar(0, 0); }); }
     n1.sacarBarba(true); n1.estirar(0, 0); n1.barba.rotation.set(0, 0, 0); n1.correr(0); n1.ojos.forEach(o => o.abrir(0.92)); n2.sonreir(0); n2.barba.position.set(0, 0, 0);  n1.cinturon(true); n2.cinturon(true); n1.ojos.forEach(o => o.abrir(0.92)); pu.g.scale.setScalar(1);
   };
-  const mundo = (o, v = [0, 0, 0]) => { o.updateWorldMatrix(true, false); return V(...v).applyMatrix4(o.matrixWorld); };
   const nums = () => [{ tipo: 'num', txt: '1', at: mundo(n1.cab, [-0.95, 0.55, 0.3]) }, { tipo: 'num', txt: '2', at: mundo(n2.cab, [0.95, 0.55, 0.3]) }];
 
   // ---------- tomas ----------
@@ -129,21 +101,20 @@ export default async function (T) {
     { id: 'a13b', en: [13, 14], cam: null, foto: 0.95, pose: ({ t, d }) => { general(0, 0, 0); return { ov: nums() }; } },
   ];
   // tiempos de corte
-  const W = (l, w, fin) => T.lineas[l][w][fin ? 2 : 1];
-  tomas.forEach((q, i) => { q.t0 = i ? W(...q.en) - 0.06 : 0; }); tomas.forEach((q, i) => { q.t1 = i + 1 < tomas.length ? tomas[i + 1].t0 : T.total; });
+  const W = cortes(T, tomas);
+  parpadear = parpadeo(T, tomas, ojosDe);
   // vuelta exacta al encuadre inicial (loop)
   const ult = tomas.at(-1); ult.cam = [{ p: [0, 2.2, 15.4], l: [0, 2.95, 0], f: 38 }, C0]; ult.final = true;
 
-  const lp = (a, b, k) => a.map((v, i) => lerp(v, b[i], k));
   return { scene: sc, camera: cam, tomas, cuadro(i, tg) {
     const q = tomas[i], d = q.t1 - q.t0, t = tg - q.t0, k = clamp(t / d);
     const Tr = (l, w, fin) => W(l, w, fin) - q.t0;
     // la cámara nunca se detiene: ease suave con un resto de velocidad
-    let e = q.final ? suave2(0, 1, clamp(t / (d - 1 / 30))) : q.id === 'a12' ? suave2(0.08, 1.12, t) + 0.035 * clamp((t - 1.12) / (d - 1.12)) : 0.65 * k + 0.35 * k * k * (3 - 2 * k);
-    const [A, B] = q.cam; cam.position.set(...lp(A.p, B.p, e)); const l = V(...lp(A.l, B.l, e)); cam.fov = lerp(A.f, B.f, e); cam.lookAt(l);
+    let e = q.final ? suave2(0, 1, clamp(t / (d - 1 / 30))) : q.id === 'a12' ? suave2(0.08, 1.12, t) + 0.035 * clamp((t - 1.12) / (d - 1.12)) : avance(k);
+    const l = camara(cam, q.cam, e);
     base(q.final ? 0 : tg); sc.updateMatrixWorld(true);
     const o = q.pose({ t, k, d, T: Tr });
-    if (!q.final) parpadear(tg, q.id);
+    if (!q.final) parpadear(tg, q.id === 'a6a' ? 2 : -1);
     set.estado(q.final ? lerp(tg, 0, suave(d - 0.5, d - 0.05, t)) : tg, o);
     return { ...o, id: q.id, foco: cam.position.distanceTo(l), apert: o.apert ?? 2.5, expo: o.expo ?? 0.82, bloom: 0.12 };
   } };
