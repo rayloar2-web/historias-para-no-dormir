@@ -34,6 +34,9 @@ Comunes: `{g,torso,cab,brazos[0 = -x, 1 = +x],reposo(),ojos}`.
 - `brazo(padre,hombro,{r=.2,mat,piel,puno=null,tam=1,liso=false})` → `{poner,mano,H,ver(v)}`. `poner(fin,{codo=[±.35,-.1,-.15],curva=.35 (rad o [3]),giro=0,dir=null})`: fin en coords del padre (`local(torso,[mundo])`, reparto.js). La manga siempre llega. Caché por fin+codo+curva+giro: cambiar solo dir o H no redibuja.
 - Materiales (materiales.js; `terciopelo(c,brillo)` en reparto): `tela(c,{rep,patron:'lunares'|'rayas'|'cuadros'|'flores',p2})`, `arcilla(c)`, `fieltro(c)`, `madera(c,{tablas,rep})`, `papel(c,dibujo)`, `pintura(c)`, `metal(c)`, `brillo(c,i)`, `textura(w,h,fn(ctx))`.
 
+- **Familia (lib/familia.js)**, miran +z, todos `{g,torso,cab,ojos,reposo(),cara(n,[yaw,pitch]),respirar(t)}` (`ojos` sirve para `parpadeo`, radioOjo 0): `mama()` alto ≈3.9, ojos y≈3.2 · neutra|sonrisa|confundida|quieta; `reposo()` sostiene `taza`, `sinTaza()`. `papa()` ≈4.2, ojos y≈3.4 (cara de noel1) · neutra|sonrisa; `lentes,bigote`.
+  `tomi()` ≈3.1, ojos y≈2.45 · neutra|risa|asustado. `coco()` perro ≈1.8 con orejas, largo ≈2 · neutra|contento (boca abierta)|alerta; `boca(0..1)`, `olfatear(k,t)` 0..1 hocico al piso, `menear(t,k)` cola; `reposo()` cierra cola/cuello. `brazos` (no Coco) como los de reparto.
+
 Demo (personajes.js): `nene()` alto 3.7, cab y2.72, torso.y 1.0, `{g,torso,cab,ojos,linterna}` · `figura()` 6.45, `{g,cab,brazos(rotation),ojos,sonrisa,doblar(0..~.7)}` · `santa()` 6.1, cab y5, `{g,cab,ojos,brazos(rotation)}` · `mano(mat,{tam,largo,garra,liso})` → `{g,dedos,curvar(i 0..4(pulgar),rad)}` (dedos +z, curvan a -y).
 ## Set living(scene) (set_living.js) → `{estado(t,o), tren, arbol:{g,luces}}`
 Pared z=-5.1, zócalo y≤1.55, alfombra 9×7 en 0,0 (y .015).
@@ -75,3 +78,7 @@ Punto de vista (sin probar): p=ojos (Pulga y2.2), ocultar al dueño.
 - Huellas ilegibles: y≥.04 (sobre alfombra), picado, luzCara fuerte, aparecer una a una (`h.visible`, scale 1.3→1).
 - Segunda mitad con luz pareja/plana: desde el giro `azul:1`, expo .62–.75, luzCara fría (0xbcccff/0xc4d4ff) y `borde`, distinta por toma.
 - `--uno` sin `--tomas` borra build/N/uno; sin ambos borra build/N/cuadros. Abre 3 navegadores (`--procesos 2`).
+## caja_viva.js (122; todo mira a +z)
+- `cajaViva()` → `{g,abrir(0..1),ojos(k),dientes(k),respirar(t),crecer(k),tapa,nudo}`: alto ≈2.75 (borde y1.7), ancho 1.95, origen en el piso. Llamar abrir() cada cuadro. `correa()` → `{g,poner(a,b,{tension 0..1,piso}),cortar(k)}`: a=mano (lazo), b=en la caja (local y≈1.75, z≤.6).
+- `etiqueta(nombre)` → `{g,nombre(n),morph(de,a,k),balanceo(rad)}`: 1.9×1.3, origen arriba del cordón (cuelga .3–1.5 hacia abajo); COCO, TOMI, PAPÁ, PULGA.
+- `fotoFamilia()` → `{g,estado(n,k)}`: marco 3.7×2.6, origen al centro; n 5|4(sin Coco)|3(sin Tomi)|2(sin papá)|1(solo Pulga)|0; k comprime al siguiente en irse.
