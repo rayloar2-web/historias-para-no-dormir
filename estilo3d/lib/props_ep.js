@@ -1,7 +1,7 @@
 // props de episodio: huellas de bota, mesita, teléfono con pantalla y mano que lo sostiene
 // OJO: materiales.js usa un azar global: el ORDEN en que se crean cambia el grano de las texturas.
 import { THREE, V, mesh, grupo, caja, esfera, azar } from './base.js';
-import { arcilla, tela, madera, textura } from './materiales.js';
+import { arcilla, tela, madera, textura, fieltro } from './materiales.js';
 import { brazo } from './reparto.js';
 import { pata } from './props.js';
 
@@ -45,4 +45,16 @@ export function manoTelefono(torso, { mat, puno = null, hombro = [0.26, 0.66, 0]
   // relleno de puño: sin huecos entre falanges
   mesh(esfera(1, 32, 20), pielT, [0, -0.04, 0.27], bt.mano.g, { s: [0.21, 0.11, 0.2] });
   return bt;
+}
+
+// media de silueta inconfundible (caña, talón, pie y punta); origen en el centro del puño, pie hacia +x
+export function mediaPie(parent, color, detalle = '#e8e0cc') {
+  const g = new THREE.Group(); parent.add(g);
+  const pieza = (dibujo, mat, prof, z) => { const s = new THREE.Shape(); dibujo(s); const geo = new THREE.ExtrudeGeometry(s, { depth: prof, bevelEnabled: true, bevelSize: 0.035, bevelThickness: 0.035, bevelSegments: 4, curveSegments: 24 }); geo.translate(0, 0, z - prof / 2); const m = new THREE.Mesh(geo, mat); m.castShadow = m.receiveShadow = true; g.add(m); };
+  const lana = fieltro(color), claro = fieltro(detalle);
+  pieza(s => { s.moveTo(-0.16, 0); s.lineTo(0.16, 0); s.lineTo(0.15, -0.5); s.quadraticCurveTo(0.16, -0.62, 0.3, -0.65); s.lineTo(0.46, -0.69); s.bezierCurveTo(0.66, -0.74, 0.64, -0.99, 0.42, -0.99); s.lineTo(0.02, -0.97); s.bezierCurveTo(-0.24, -0.96, -0.25, -0.74, -0.17, -0.62); s.lineTo(-0.16, 0); }, lana, 0.1, 0);
+  pieza(s => { s.moveTo(-0.18, -0.66); s.quadraticCurveTo(0.08, -0.74, 0.04, -0.96); s.bezierCurveTo(-0.22, -0.97, -0.26, -0.78, -0.18, -0.66); }, claro, 0.12, 0);
+  pieza(s => { s.moveTo(0.42, -0.69); s.bezierCurveTo(0.66, -0.74, 0.64, -0.99, 0.42, -0.99); s.quadraticCurveTo(0.34, -0.83, 0.42, -0.69); }, claro, 0.12, 0);
+  pieza(s => { s.moveTo(-0.18, 0.06); s.lineTo(0.18, 0.06); s.lineTo(0.175, -0.13); s.lineTo(-0.175, -0.13); s.lineTo(-0.18, 0.06); }, claro, 0.13, 0);
+  return g;
 }

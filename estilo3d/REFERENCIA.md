@@ -82,3 +82,4 @@ Punto de vista (sin probar): p=ojos (Pulga y2.2), ocultar al dueño.
 - `cajaViva()` → `{g,abrir(0..1),ojos(k),dientes(k),respirar(t),crecer(k),tapa,nudo}`: alto ≈2.75 (borde y1.7), ancho 1.95, origen en el piso. Llamar abrir() cada cuadro. `correa()` → `{g,poner(a,b,{tension 0..1,piso}),cortar(k)}`: a=mano (lazo), b=en la caja (local y≈1.75, z≤.6).
 - `etiqueta(nombre)` → `{g,nombre(n),morph(de,a,k),balanceo(rad)}`: 1.9×1.3, origen arriba del cordón (cuelga .3–1.5 hacia abajo); COCO, TOMI, PAPÁ, PULGA.
 - `fotoFamilia()` → `{g,estado(n,k)}`: marco 3.7×2.6, origen al centro; n 5|4(sin Coco)|3(sin Tomi)|2(sin papá)|1(solo Pulga)|0; k comprime al siguiente en irse.
+- `mediaPie(parent, color, detalle?)` (lib/props_ep.js): media con silueta (caña, talón, punta); origen en el puño, pie hacia +x.

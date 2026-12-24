@@ -189,7 +189,7 @@ export function etiqueta(inicial = 'COCO') {
 function dibujarFoto(c, est) {
   const R = azar(5);
   const bg = c.createLinearGradient(0, 0, 0, 704); bg.addColorStop(0, '#2c5868'); bg.addColorStop(1, '#173440'); c.fillStyle = bg; c.fillRect(0, 0, 1024, 704);
-  const luz = c.createRadialGradient(512, 280, 40, 512, 300, 560); luz.addColorStop(0, 'rgba(255,225,170,.4)'); luz.addColorStop(1, 'rgba(255,225,170,0)'); c.fillStyle = luz; c.fillRect(0, 0, 1024, 704);
+  const luz = c.createRadialGradient(512, 280, 40, 512, 300, 560); luz.addColorStop(0, 'rgba(255,225,170,.4)'); luz.addColorStop(1, 'rgba(255,225,170,0)'); c.fillStyle = luz; if (Object.values(est).some(s => s > 0.12)) c.fillRect(0, 0, 1024, 704); // vacía: sin brillo central
   c.fillStyle = '#5a3522'; c.fillRect(0, 630, 1024, 74); c.fillStyle = 'rgba(0,0,0,.25)'; c.fillRect(0, 630, 1024, 8);
   for (let i = 0; i < 1600; i++) { c.fillStyle = `rgba(${R() < .5 ? '0,0,0' : '255,240,220'},${R() * .07})`; c.fillRect(R() * 1024, R() * 704, 3 + R() * 6, 2 + R() * 4); }
   const tinta = '#1c100c';
@@ -232,8 +232,8 @@ function dibujarFoto(c, est) {
       linea([[0, -178], [0, -166]], tinta, 5); elipse(0, -153, 14, 13, '#d86a70'); }],
   };
   for (const [nom, [x, pinta]] of Object.entries(FIG)) {
-    const s = est[nom] ?? 1; if (s <= 0.02) continue;
-    c.save(); c.translate(x, 640);
+    const s = est[nom] ?? 1; if (s <= 0.12) continue;
+    c.save(); c.globalAlpha = Math.min(1, (s - 0.12) * 2.2); c.translate(x, 640);
     // compresión hacia el centro de la figura
     const mitad = nom === 'coco' ? 130 : nom === 'mama' || nom === 'papa' ? 270 : 170;
     c.translate(0, -mitad); c.scale(Math.pow(s, 1.5), lerp(0.35, 1, s)); c.translate(0, mitad); pinta(); c.restore();
@@ -250,7 +250,7 @@ export function fotoFamilia(n0 = 5) {
   for (const s of [-1, 1]) { mesh(caja(0.2, H + 0.36, 0.2, 0.07), m, [s * (W / 2 + 0.09), 0, 0.02], g); mesh(caja(W + 0.38, 0.2, 0.2, 0.07), m, [0, s * (H / 2 + 0.09), 0.02], g);
     mesh(caja(0.06, H, 0.1, 0.02), m2, [s * (W / 2 - 0.02), 0, 0.03], g); mesh(caja(W, 0.06, 0.1, 0.02), m2, [0, s * (H / 2 - 0.02), 0.03], g); }
   for (const x of [-1, 1]) for (const y of [-1, 1]) mesh(esfera(0.09, 20, 14), metal(), [x * (W / 2 + 0.09), y * (H / 2 + 0.09), 0.13], g, { s: [1, 1, 0.6] });
-  mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshStandardMaterial({ map: tx, emissiveMap: tx, emissive: 0x555555, roughness: 0.75 }), [0, 0, 0.012], g, { cast: false });
+  mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshBasicMaterial({ map: tx, color: 0xd6c2a4 }), [0, 0, 0.012], g, { cast: false });
   const ORDEN = ['coco', 'tomi', 'papa', 'mama', 'pulga']; let clave = '';
   const estado = (n, k = 0) => {
     const nueva = n + ':' + clamp(k).toFixed(3); if (nueva === clave) return; clave = nueva;
