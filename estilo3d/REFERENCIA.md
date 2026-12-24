@@ -85,3 +85,5 @@ Punto de vista (sin probar): p=ojos (Pulga y2.2), ocultar al dueño.
 - `mediaPie(parent, color, detalle?)` (lib/props_ep.js): media con silueta (caña, talón, punta); origen en el puño, pie hacia +x.
 - `mama().mono.visible=true`: moño dorado del regalo en el rodete (apagado por defecto; `caja_viva.js` exporta `oroMono, lazosMono, diente`).
 - `mama().cara('impostora',[0,0],k)`: k 0..1 estira la sonrisa hasta la boca de la caja (dientes de papel, ancho de cara) y ojos blancos; `cara('terror')` ojos enormes y boca en grito.
+## libro_vivo.js (foto de perfil; mira a +z)
+- `libroVivo()` → `{g,sup,inf,abrir(k 0..1),ojos(k 0..1.4),mirar(vMundo)}`: libro-boca bordó, lomo a la izquierda, ancho 2.9, fondo 1.85, origen al fondo y centro de altura; alto .9 cerrado, ≈2 abierto. Girar y≈+.4 y mirar desde arriba ≈.36 rad. Foto/banner: `node marca.cjs`.
