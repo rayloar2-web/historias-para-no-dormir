@@ -1,0 +1,17 @@
+{
+ "style": "clean",
+ "voice_tempo": 1.25,
+ "voice_gain": 1.5,
+ "title": "demo 3D",
+ "hook": [
+  "DEMO",
+  "3D"
+ ],
+ "voice_dir": "pipeline/voice/demo3d",
+ "lines": [
+  "Hay alguien abajo de tu cama. ¿Te levantás, o te quedás quieta?",
+  "Cada vez que la luz parpadea, está más cerca.",
+  "Papá Noel ya dejó los regalos. ¿Y por qué no se va?"
+ ],
+ "scenes": []
+}
