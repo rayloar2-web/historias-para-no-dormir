@@ -19,6 +19,21 @@ window.reparto = async (lista) => { const E2 = (await import('../episodios/hoja_
 // ---------- episodios por tomas ----------
 let EP;
 window.prepararEp = async (n) => { const T = await (await fetch(`/build/${n}/tiempos.json`)).json(); EP = await (await import(`../episodios/${n}.js`)).default(T); return EP.tomas.map(q => ({ id: q.id, t0: q.t0, t1: q.t1, foto: q.foto ?? 0.6 })); };
+// solo la pose (sin dibujar): posiciones en mundo de cada personaje visible y de la cámara, cuadro por cuadro
+const nombres = new Map(), red = v => [+v.x.toFixed(4), +v.y.toFixed(4), +v.z.toFixed(4)];
+const nombrar = o => { if (!nombres.has(o)) { const n = [...nombres.values()].filter(x => x.replace(/\d*$/, '') === o.pj.nombre.replace(/\d*$/, '')).length; nombres.set(o, o.pj.nombre + (n ? '_' + (n + 1) : '')); } return nombres.get(o); };
+window.medirEp = (lista) => lista.map(({ i, t }) => {
+  EP.cuadro(i, t); const sc = EP.scene; sc.updateMatrixWorld(true); EP.camera.updateMatrixWorld();
+  const pjs = {}, P = (o, v = [0, 0, 0]) => red(new THREE.Vector3(...v).applyMatrix4(o.matrixWorld));
+  const ver = (o) => { if (!o.visible) return; if (o.pj) { const j = o.pj, d = {};
+      d.cab = P(j.cab, j.nombre === 'coco' ? [0, 0.15, 0.4] : [0, 0.5, 0.45]); d.torso = P(j.torso, [0, 0.5, 0]);
+      (j.brazos || []).forEach((b, k) => { if (b.mano.g.visible) d['mano_' + (k ? 'd' : 'i')] = P(b.mano.g, [0, 0, 0.15]); });
+      (j.pies || []).forEach((p, k) => { d['pie_' + (k ? 'd' : 'i')] = P(p); });
+      d.esc = +o.scale.y.toFixed(3);
+      pjs[nombrar(o)] = d; }
+    o.children.forEach(ver); };
+  ver(sc); return { t, id: EP.tomas[i].id, cam: red(EP.camera.position), pj: pjs };
+});
 window.cuadroEp = (i, t, g) => {
   const o = EP.cuadro(i, t); EP.camera.updateProjectionMatrix(); EP.scene.updateMatrixWorld(true); EP.camera.updateMatrixWorld();
   post(EP.scene, EP.camera, { ...o, cuadro: g });

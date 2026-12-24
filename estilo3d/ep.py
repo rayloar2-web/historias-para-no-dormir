@@ -2,6 +2,7 @@
 """Un solo comando por paso; salida corta (el detalle va a estilo3d/build/N/*.log).
   ep.py voz N                 voz local de cada línea + transcripción (solo muestra las líneas que no coinciden)
   ep.py tiempos N             audio final con efectos + tiempos por palabra (no hace falta el video 2D)
+  ep.py fluidez N [a3,a7]     movimiento sin renderizar: tirones, temblor, partes congeladas, pies que patinan, sin arrastre
   ep.py hoja N [a3,a7]        un cuadro por toma (o solo esas) -> build/N/hoja.jpg o mirar.png
   ep.py render N [a3,a7]      cuadros (todos o solo esas tomas) + montaje -> videos/N_*_3d.mp4
   ep.py revisar N             medidas técnicas, saltos, hoja del MP4 final (final.jpg) y nota de 2 modelos Gemini
@@ -11,6 +12,12 @@ from concurrent.futures import ThreadPoolExecutor
 if len(sys.argv) < 3: sys.exit(__doc__)
 A = os.path.dirname(os.path.abspath(__file__)); R = os.path.dirname(A); paso, N = sys.argv[1:3]
 tomas = sys.argv[3] if len(sys.argv) > 3 else None
+def fluidez():   # no necesita historia: sirve también para demos
+    os.makedirs(f"{A}/build/{N}", exist_ok=True)
+    r = subprocess.run(["node", "render.cjs", "ep", N, "--medir"], cwd=A, capture_output=True, text=True)
+    if r.returncode or "medidos" not in r.stdout or "ERR" in r.stdout: sys.exit("FALLÓ medir:\n" + (r.stdout + r.stderr)[-1500:])
+    subprocess.run(["python3", "fluidez.py", N] + ([tomas] if tomas else []), cwd=A, check=True)
+if paso == "fluidez": fluidez(); sys.exit()
 hist = glob.glob(f"{R}/pipeline/stories/{N}_*.json")
 if len(hist) != 1: sys.exit(f"se esperaba una historia {N}_*.json y hay {len(hist)}")
 hist = hist[0]; S = json.load(open(hist)); B = f"{A}/build/{N}"; os.makedirs(B, exist_ok=True)

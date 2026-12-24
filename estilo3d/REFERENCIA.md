@@ -87,3 +87,13 @@ Punto de vista (sin probar): p=ojos (Pulga y2.2), ocultar al dueño.
 - `mama().cara('impostora',[0,0],k)`: k 0..1 estira la sonrisa hasta la boca de la caja (dientes de papel, ancho de cara) y ojos blancos; `cara('terror')` ojos enormes y boca en grito.
 ## libro_vivo.js (foto de perfil; mira a +z)
 - `libroVivo()` → `{g,sup,inf,abrir(k 0..1),ojos(k 0..1.4),mirar(vMundo)}`: libro-boca bordó, lomo a la izquierda, ancho 2.9, fondo 1.85, origen al fondo y centro de altura; alto .9 cerrado, ≈2 abierto. Girar y≈+.4 y mirar desde arriba ≈.36 rad. Foto/banner: `node marca.cjs`.
+## Movimiento (lib/movimiento.js; todo función pura de t; en base() llamar reposo()/sinTaza() a cada personaje ANTES)
+- `pista(t,[[t0,v0],[t1,v1]])` curva sin tirones (número o arreglo) — `x = pista(t, [[0, -2], [.6, 0], [1.4, 1]])`
+- `resorte(t,t0,{rebote,dur})` 0→1 con rebote — `cab.rotation.z = .2 * resorte(t, .8, {rebote: .2})`
+- `sigue(fn,t,retraso,blando)` arrastre (cabeza/manos después del torso) — `cab.rotation.x += sigue(giro, t, .1, .1)`
+- `articular(pj)` piernas separadas con rodilla (pulga, tomi, mama, papa; no sobre piernas reagrupadas como en 122) — `const pu = articular(pulga())`
+- `caminar(pj,t,{desde,hasta,t0,t1,zancada,brio})` anda/corre sin patinar y frena — `caminar(pu, t, {desde: [0,0,-4], hasta: [0,0,1], t0: .1, t1: 2})`
+- `vivo(pj,t,{semilla,cuanto})` respira, pesa, cabecea lento — `vivo(ma, t, {semilla: 5})` (en toda toma quieta)
+- `gestoCara(pj,t,[[t0,cara],[t1,cara,mira]])` cambio de cara en 5 cuadros — `gestoCara(pu, t, [[0,'neutra'], [1.1,'sorpresa']])`
+- `mirarA(pj,punto,k)` ojos primero, cabeza después (tras gestoCara) — `mirarA(ma, [-4,3,3], pista(t, [[.8,0], [1.9,1]]))`
+- Medir sin renderizar: `python3 ep.py fluidez N [a6a,a9b]` (tirones, temblor, congelados, patinaje, todo junto). Demo: `episodios/demo_mov.js` + `python3 montar_demo.py`.

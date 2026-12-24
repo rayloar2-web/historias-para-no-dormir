@@ -32,10 +32,10 @@ export const local = (obj, w) => { obj.updateWorldMatrix(true, false); return ob
 export function pulga() {
   const g = new THREE.Group(), piel = '#edbb9c', mpl = arcilla(piel);
   const pj = tela('#7fc4ac', { patron: 'lunares', p2: '#f2eee0', rep: 2 }), blanco = tela('#e8e0d0', { rep: 1 });
-  const pant = fieltro('#d8808e');
+  const pant = fieltro('#d8808e'), pies = [];
   for (const s of [-1, 1]) {
     mesh(tubo([V(s * 0.17, 0.82, 0), V(s * 0.19, 0.45, 0.02), V(s * 0.2, 0.16, 0)], t => 0.17 - 0.035 * t, 20, 16), pj, null, g);
-    const p = grupo([s * 0.21, 0.1, 0.07], g, [0, s * 0.12, 0]);
+    const p = grupo([s * 0.21, 0.1, 0.07], g, [0, s * 0.12, 0]); pies.push(p);
     mesh(esculpir(esfera(0.17, 32, 20), q => { q.z *= 1.45; q.y *= 0.68; }), pant, null, p); mesh(new THREE.TorusGeometry(0.11, 0.045, 10, 24), blanco, [0, 0.08, -0.03], p, { r: [Math.PI / 2, 0, 0] });
     mesh(esfera(0.065, 16, 12), blanco, [0, 0.08, 0.2], p);
   }
@@ -60,7 +60,7 @@ export function pulga() {
     sonr.visible = n === 'aliviada'; cerr.forEach(c => c.visible = n === 'aliviada'); cn.boca.visible = n === 'neutra';
   };
   cara(); reposo();
-  return { g, torso, cab, brazos, cara, reposo, ojos: cn.ojos };
+  return g.pj = { nombre: 'pulga', g, torso, cab, brazos, cara, reposo, ojos: cn.ojos, pies, cejas: cn.cejas };
 }
 
 // algodón: montón de copos
@@ -185,7 +185,7 @@ export function noel1() {
   // k: 0 = papá, 1 = careta corrida
   const correr = (k, fuera = 0) => { careta.position.set(k * 0.92 + fuera * 3.0, -k * 0.34 - fuera * 1.3, k * 0.28); careta.rotation.set(0, k * 0.22 + fuera * 0.4, -k * 0.38 - fuera * 0.8); careta.scale.set(1 - 0.24 * k, 1 - 0.05 * k, 1 - 0.1 * k); falsa.visible = k > 0.01; };
   correr(0); reposo();
-  return { g, torso, cab, c, pies, brazos, reposo, ojos, barba, estirar, sacarBarba, correr, bigote, sonrisa, lentes, sinGorro, cinturon };
+  return g.pj = { nombre: 'noel1', g, torso, cab, c, pies, brazos, reposo, ojos, barba, estirar, sacarBarba, correr, bigote, sonrisa, lentes, sinGorro, cinturon };
 }
 export function noel2() {
   const g = new THREE.Group(), R = azar(33), piel = '#dca184';
@@ -213,5 +213,5 @@ export function noel2() {
   gorro(c, bordo, pielB, -0.1, -1);
   const sonreir = k => { boca.scale.set(0.8 + 0.5 * k, 1 + 0.9 * k, 1); boca.position.y = -0.56 + 0.02 * k; ojos.forEach(o => o.abrir(0.8 - 0.1 * k)); };
   sonreir(0); reposo();
-  return { g, torso, cab, c, pies, brazos, reposo, ojos, barba, sonreir, cinturon };
+  return g.pj = { nombre: 'noel2', g, torso, cab, c, pies, brazos, reposo, ojos, barba, sonreir, cinturon };
 }

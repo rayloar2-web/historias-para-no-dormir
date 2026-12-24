@@ -1,6 +1,6 @@
 ---
 name: video-3d
-description: Produce de punta a punta un episodio 3D (muñecos, cuento oscuro) del canal de terror "No mires atrás" con agentes especializados y el mínimo de tokens. Usar siempre que haya que crear, corregir, revisar o subir un video del canal en estilo 3D, o cuando se dispare la tarea del episodio diario, aunque no se nombre la skill.
+description: Produce de punta a punta un episodio 3D (muñecos, cuento oscuro) del canal de terror "Cuentos Que Muerden" con agentes especializados y el mínimo de tokens. Usar siempre que haya que crear, corregir, revisar o subir un video del canal en estilo 3D, o cuando se dispare la tarea del episodio diario, aunque no se nombre la skill.
 ---
 # Episodio 3D con equipo de agentes
 
@@ -22,6 +22,7 @@ Reparto: **vos (Opus) dirigís y decidís**; los agentes Sonnet leen, programan 
 2. **Plan (vos):** `estilo3d/episodios/N.md`, máximo 60 líneas: personajes y set (mirá la lista en `estilo3d/REFERENCIA.md`), luz por tramo y una línea por toma: `a4b | "huellas" | qué se ve, encuadre, qué se mueve, cartel`. Si falta un personaje o lugar, lanzá uno o dos `v3d-utilero` en paralelo con la voz.
 3. **Voz y sonido:** `v3d-voz` ("Episodio N") en segundo plano (~25 min). Dirige cada línea según guion y plan, y deja audio y tiempos listos (`build/N/`). El armador puede empezar por sets y encuadres, pero los cortes necesitan `tiempos.json`.
 4. **Armar:** `v3d-armador` ("Episodio N, plan en estilo3d/episodios/N.md").
+   **Animar:** `v3d-animador` ("Episodio N") sobre lo que dejó el armador: peso, arrastre, pasos y gestos, medido con `ep.py fluidez N` (no renderiza).
 5. **Revisar hoja:** `v3d-revisor` ("N, etapa hoja"). Mandá al armador lo GRAVE y MEDIO en una tanda.
 6. **Render:** `python3 estilo3d/ep.py render N` en segundo plano (~15 min). Para corregir después: `render N a4b,a12`, solo esas tomas.
 7. **Revisión final, en paralelo:** `python3 estilo3d/ep.py revisar N` y `v3d-revisor` ("N, etapa final"; pedile que compare el primer cuadro con el último). Mirá `final.jpg`. Los "saltos" pueden ser destellos: confirmalos con el revisor.

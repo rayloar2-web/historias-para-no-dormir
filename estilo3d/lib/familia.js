@@ -94,10 +94,10 @@ export function mama() {
   const g = new THREE.Group(), R = azar(91), mpl = arcilla(PIEL);
   g.scale.setScalar(0.95);
   const mostaza = punto('#c99521', { rep: [1.4, 1] }), canale = tela('#a87a18', { rep: 2 });
-  const pollera = tela('#5a2f3c', { patron: 'cuadros', p2: '#b98a4a', rep: 2 }), media = fieltro('#4a3834'), pant = fieltro('#8a2f34');
+  const pollera = tela('#5a2f3c', { patron: 'cuadros', p2: '#b98a4a', rep: 2 }), media = fieltro('#4a3834'), pant = fieltro('#8a2f34'), pies = [];
   for (const s of [-1, 1]) {
     mesh(tubo([V(s * 0.19, 1.1, 0), V(s * 0.2, 0.55, 0.01), V(s * 0.21, 0.13, 0)], t => 0.14 - 0.045 * t, 20, 16), media, null, g);
-    const p = grupo([s * 0.22, 0.1, 0.08], g, [0, s * 0.12, 0]);
+    const p = grupo([s * 0.22, 0.1, 0.08], g, [0, s * 0.12, 0]); pies.push(p);
     mesh(esculpir(esfera(0.17, 32, 20), q => { q.z *= 1.55; q.y *= 0.62; }), pant, null, p);
     mesh(new THREE.TorusGeometry(0.1, 0.04, 10, 24), fieltro('#d8c6a8'), [0, 0.08, -0.04], p, { r: [Math.PI / 2, 0, 0] });
   }
@@ -161,7 +161,7 @@ export function mama() {
     if (n === 'impostora') imp.abrir(e);
   };
   cara(); reposo();
-  return { g, torso, cab, c, brazos: mat, mono, reposo, sinTaza, taza, cara, ojos, respirar: respira(torso, 1.75, 2.0, 0.008, 1.3) };
+  return g.pj = { nombre: 'mama', pies, cejas: cj, g, torso, cab, c, brazos: mat, mono, reposo, sinTaza, taza, cara, ojos, respirar: respira(torso, 1.75, 2.0, 0.008, 1.3) };
 }
 
 // ---------- papá de civil: la cabeza de noel1 sin gorro ni barba ----------
@@ -173,10 +173,10 @@ export function papa() {
     c.strokeStyle = '#efe7d2'; c.lineWidth = 7; for (let i = 0; i < 12; i++) { const x = 42 + i * 85.33; for (let k = 0; k < 4; k++) { const a = k * Math.PI / 4; c.beginPath(); c.moveTo(x - Math.cos(a) * 30, 432 - Math.sin(a) * 30); c.lineTo(x + Math.cos(a) * 30, 432 + Math.sin(a) * 30); c.stroke(); } }
     c.fillStyle = '#e8dfc8'; for (let i = 0; i < 24; i++) { const x = i * 42.7; c.beginPath(); c.moveTo(x, 340); c.lineTo(x + 21, 310); c.lineTo(x + 42.7, 340); c.fill(); c.beginPath(); c.moveTo(x, 522); c.lineTo(x + 21, 552); c.lineTo(x + 42.7, 522); c.fill(); }
   } });
-  const canale = tela('#17472c', { rep: 2 }), pant = fieltro('#4a4038'), cinto = arcilla('#2a1a10'), mpl = arcilla('#dca184');
+  const canale = tela('#17472c', { rep: 2 }), pant = fieltro('#4a4038'), cinto = arcilla('#2a1a10'), mpl = arcilla('#dca184'), pies = [];
   for (const s of [-1, 1]) {
     mesh(tubo([V(s * 0.25, 1.62, 0), V(s * 0.28, 0.85, 0.02), V(s * 0.3, 0.2, 0)], t => 0.27 - 0.09 * t + 0.008 * Math.sin(t * 25), 30, 18), pant, null, g);
-    const p = grupo([s * 0.31, 0.13, 0.12], g, [0, s * 0.14, 0]);
+    const p = grupo([s * 0.31, 0.13, 0.12], g, [0, s * 0.14, 0]); pies.push(p);
     mesh(esculpir(esfera(0.23, 32, 20), q => { q.z *= 1.55; q.y *= 0.6; }), fieltro('#6a3a22'), null, p);
     mesh(new THREE.TorusGeometry(0.15, 0.055, 10, 24), fieltro('#d8c6a8'), [0, 0.11, -0.08], p, { r: [Math.PI / 2, 0, 0] });
   }
@@ -201,17 +201,17 @@ export function papa() {
     n.sonrisa.visible = dientes.visible = son; neutra.visible = !son;
   };
   cara(); reposo();
-  return { g, torso, cab, c, brazos, reposo, cara, ojos: n.ojos, lentes: n.lentes, bigote: n.bigote, respirar: respira(torso, 1.6, 1.8, 0.01, 2.6) };
+  return g.pj = { nombre: 'papa', pies, g, torso, cab, c, brazos, reposo, cara, ojos: n.ojos, lentes: n.lentes, bigote: n.bigote, respirar: respira(torso, 1.6, 1.8, 0.01, 2.6) };
 }
 
 // ---------- Tomi ----------
 export function tomi() {
   const g = new THREE.Group(), R = azar(23), mpl = arcilla(PIEL);
-  const pj = tela('#35579a', { patron: 'rayas', p2: '#cfd8ea', rep: 1 }), vivo = tela('#e8e0d0', { rep: 1 }), boton = arcilla('#e8e0d0', { rough: 0.4 });
+  const pj = tela('#35579a', { patron: 'rayas', p2: '#cfd8ea', rep: 1 }), vivo = tela('#e8e0d0', { rep: 1 }), boton = arcilla('#e8e0d0', { rough: 0.4 }), pies = [];
   for (const s of [-1, 1]) {
     mesh(tubo([V(s * 0.17, 0.98, 0), V(s * 0.2, 0.55, 0.025), V(s * 0.22, 0.17, 0)], t => 0.175 - 0.035 * t + 0.015 * Math.sin(t * 17), 30, 18), pj, null, g);
     mesh(new THREE.TorusGeometry(0.11, 0.035, 10, 28), vivo, [s * 0.22, 0.18, 0], g, { r: [Math.PI / 2, 0, 0] });
-    const pie = grupo([s * 0.24, 0.085, 0.09], g, [0, s * 0.18, 0]);
+    const pie = grupo([s * 0.24, 0.085, 0.09], g, [0, s * 0.18, 0]); pies.push(pie);
     mesh(esculpir(esfera(0.14, 32, 20), p => { p.z *= 1.55; p.y *= 0.62; }), mpl, null, pie);
     for (let i = 0; i < 4; i++) mesh(esfera(0.04 - i * 0.004, 12, 8), mpl, [s * (i * 0.06 - 0.085), -0.03, 0.2 - i * 0.012], pie);
   }
@@ -242,7 +242,7 @@ export function tomi() {
     bn.visible = n === 'neutra'; br.visible = n === 'risa'; bo.visible = n === 'asustado'; fe.forEach(f => f.visible = n === 'risa');
   };
   cara(); reposo();
-  return { g, torso, cab, c, brazos, reposo, cara, ojos, respirar: respira(torso, 0.95, 2.4, 0.007, 0.7) };
+  return g.pj = { nombre: 'tomi', pies, cejas: cj, g, torso, cab, c, brazos, reposo, cara, ojos, respirar: respira(torso, 0.95, 2.4, 0.007, 0.7) };
 }
 
 // ---------- Coco ----------
@@ -355,5 +355,5 @@ export function coco() {
   const reposo = () => { olfatear(0); menear(0, 0); traseras.forEach(p => p.rotation.x = 0); };
   const respirar = t => { const s = Math.sin(t * (2.6 + 4 * ab) + 0.4); torso.scale.set(1 + 0.014 * s, 1 + 0.018 * s, 1); };
   cara(); reposo();
-  return { g, torso, cab, c, cuello: cue, cola, mandibula: mand, cara, boca, olfatear, menear, reposo, ojos, respirar, delanteras, traseras };
+  return g.pj = { nombre: 'coco', g, torso, cab, c, cuello: cue, cola, mandibula: mand, cara, boca, olfatear, menear, reposo, ojos, respirar, delanteras, traseras };
 }

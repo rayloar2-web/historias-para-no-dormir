@@ -1,6 +1,12 @@
 // node render.cjs ep <N> [--uno] [--tomas a4,a7] [--procesos 3]   (cargado desde render.cjs)
 module.exports = async ({ N, args, abrir, guardar, puerto, raiz, fs, FPS }) => {
   const B = `${raiz}/build/${N}`, uno = args.includes('--uno'), val = f => args.includes(f) ? args[args.indexOf(f) + 1] : null;
+  if (args.includes('--medir')) {
+    const { b, p } = await abrir(puerto), t0 = Date.now(), tomas = await p.evaluate(n => window.prepararEp(n), N), total = JSON.parse(fs.readFileSync(`${B}/tiempos.json`)).total;
+    const lista = []; for (let g = 0; g < Math.ceil(total * FPS - 1e-6); g++) { const t = g / FPS; let i = tomas.findIndex(q => t < q.t1); lista.push({ i: i < 0 ? tomas.length - 1 : i, t }); }
+    const cuadros = await p.evaluate(l => window.medirEp(l), lista); await b.close();
+    fs.writeFileSync(`${B}/movimiento.json`, JSON.stringify({ fps: FPS, cuadros })); console.log(`medidos ${cuadros.length} cuadros en ${((Date.now() - t0) / 1000).toFixed(0)} s`); return;
+  }
   const sel = val('--tomas') && val('--tomas').split(','), n = +(val('--procesos') || 3);
   const dir = `${B}/${uno ? 'uno' : 'cuadros'}`; fs.mkdirSync(dir, { recursive: true }); if (!sel && !val('--cuadros')) { fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true }); }
   const total = JSON.parse(fs.readFileSync(`${B}/tiempos.json`)).total, t0 = Date.now(); let hechos = 0, lista;
