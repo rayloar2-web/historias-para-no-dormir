@@ -249,6 +249,7 @@ export function vivo(pj, t, { semilla = 1, cuanto = 1 } = {}) {
 }
 
 // cambia de cara en 5 cuadros: párpados, cejas y mirada se mezclan, la cabeza se comprime y la boca cambia en el medio
+// Pulga, mamá, papá y Tomi: usar caraEn (caras.js). gestoCara queda para Papá Noel y episodios viejos.
 export function gestoCara(pj, t, claves, dur = 0.21) {
   limpiable(pj); conCara(pj);
   let i = 0; while (i + 1 < claves.length && t >= claves[i + 1][0]) i++;
@@ -291,7 +292,7 @@ export function senalar(pj, t, punto, t0, { brazo: cual = null, mira = true, has
   pj.torso.rotation.x += -0.05 * junta + 0.07 * resorte(t, t0 + 0.2, { rebote: 0.2, dur: 0.7 }) * suelta;
 }
 // paso atrás del susto desde t0 (~0.6 s): el cuerpo salta hacia atrás, un pie y después el otro, manos al pecho.
-// Llamar después de colocar al personaje (corre g hacia atrás); la cara va aparte con gestoCara
+// Llamar después de colocar al personaje (corre g hacia atrás); la cara va aparte con caraEn de caras.js
 export function retroceder(pj, t, t0, { paso = 0.45 } = {}) {
   articular(pj); soltar(pj);
   const sc = pj.g.scale.x, leg = pj.patas[0].largo * sc, ry = pj.g.rotation.y;

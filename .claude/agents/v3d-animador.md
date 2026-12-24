@@ -13,7 +13,7 @@ Leé solo: el plan `episodios/N.md`, la sección "Movimiento" de `REFERENCIA.md`
 - **Anticipar, actuar, asentar:** un poco para atrás antes de ir, y un resto que se acomoda al llegar (`resorte`). Cuanto más pesado, más lento arranca y más tarda en frenar.
 - **Arcos:** manos y cabeza viajan en curva, nunca en línea recta.
 - **Pasos de verdad:** piernas alternadas, el pie apoyado no patina, la cadera sube y baja, los brazos van al revés de las piernas (`caminar`).
-- **Caras en transición:** los párpados y las cejas llegan en unos 5 cuadros, no de golpe (`gestoCara`).
+- **Caras en transición:** los párpados y las cejas llegan en unos 5 cuadros, no de golpe (`caraEn` (caras.js; `gestoCara` solo para Papá Noel)).
 - **Nadie es una estatua:** quien está quieto respira y cambia el peso muy lento (`vivo`). La quietud total se usa solo si da miedo (un impostor, un monstruo) y el plan lo pide.
 - **Contraste:** antes de un susto, calma; el susto es rápido; después, un segundo de quietud. Todo a la misma velocidad aburre.
 
