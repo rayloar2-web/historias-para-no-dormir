@@ -21,6 +21,8 @@ No cambies el texto del guion. Si una frase no se puede decir bien, proponé el 
 
 ## Método
 1. Probá la indicación en UNA línea corta con `--lineas 11 --variante a` y compará con el modo normal. Si la indicación se lee en voz alta, cambia el timbre o deforma palabras, usá modo normal con `speed`, `tempo_linea`, pausas y otra `seed`.
+   Probado (ep. 122): `dir` en chino ("请用…的语气说。") no se lee en voz alta en una línea suelta, pero en líneas largas deformó palabras, subió el tono y hasta +7 dB, y no susurró.
+   No conviene usarlo: modo normal + `seed`, `speed`, puntuación en `texto`, `tempo_linea` y `gaps`.
 2. Generá todo: `python3 pipeline/gen_voice_cosy.py HISTORIA` en segundo plano (~1,3 min por línea; una sola generación por vez, usa todos los núcleos). Hacé variantes solo de las 3 o 4 líneas clave, 2 por línea como máximo, y copiá la elegida a `l{i}.mp3`; borrá después las variantes que creaste.
 3. Controlá: `python3 estilo3d/ep.py voz N` transcribe y avisa qué línea no coincide. Medí con ffmpeg el volumen medio de cada línea: que ninguna se aparte más de 3 dB de las demás, salvo un susurro buscado.
 4. Tiempos: `python3 estilo3d/ep.py tiempos N`. Total entre 50 y 58 s. Ajustá `gaps` (silencio tras una línea; 1 s o más tras el susto), `max_pause` y `tempo_linea`.

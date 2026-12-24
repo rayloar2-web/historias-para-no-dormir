@@ -44,7 +44,9 @@ def voz():
 
 def tiempos():
     w = f"{B}/audio_work"
-    correr("audio", ["python3", "-I", R + "/pipeline/make_video.py", hist, B + "/x.mp4", w], R, {"SOLO_TIEMPOS": "1"})
+    aux = f"{B}/{os.path.basename(hist)}"   # el motor 2D exige escenas: relleno solo en la copia
+    json.dump({**S, "scenes": S.get("scenes") or ["negro"] * len(S["lines"]), "allow_legacy": True, "sub_cy": S.get("sub_cy", 985)}, open(aux, "w"), ensure_ascii=False)
+    correr("audio", ["python3", "-I", R + "/pipeline/make_video.py", aux, B + "/x.mp4", w], R, {"SOLO_TIEMPOS": "1"})
     shutil.copy(w + "/audio.wav", B + "/audio.wav"); print(correr("tiempos", ["python3", "preparar_ep.py", N]).strip())
     T = json.load(open(B + "/tiempos.json"))
     if not 50 <= T["total"] <= 58: print("OJO: fuera de 50-58 s")
