@@ -1,8 +1,8 @@
 {
  "title": "Un REGALO se tragó a mi perro y nadie lo recuerda. ¿Cuántos éramos? | Terror navideño #shorts",
  "hook": [
-  "¿QUÉ",
-  "PERRO?"
+  "¿QUIÉN ES",
+  "COCO?"
  ],
  "style": "clean",
  "pad": 0.12,
@@ -61,7 +61,7 @@
   "Un regalo acaba de tragarse a mi perro. Y nadie me cree.",
   "Ya habíamos abierto todos los regalos. Pero abajo del árbol quedaba uno más.",
   "La etiqueta decía: para Coco. Coco metió el hocico, y la tapa se cerró.",
-  "¡Mamá, el regalo se comió a Coco! Y mamá me dijo: ¿qué perro?",
+  "¡Mamá, el regalo se comió a Coco! Y mamá me dijo: ¿quién es Coco?",
   "Miré la foto de la pared. Coco ya no estaba.",
   "Y la etiqueta cambió sola. Ahora decía: para Tomi.",
   "Tomi es mi hermano. Corrí a su cuarto. No había cama. No había nada.",
@@ -139,7 +139,7 @@
  "voz": {
   "3": {
    "seed": 11,
-   "texto": "¡Mamá, el regalo se comió a Coco! Y mamá me dijo... ¿Qué perro?"
+   "texto": "¡Mamá, el regalo se comió a Coco! Y mamá me dijo... ¿Quién es Coco?"
   },
   "10": {
    "speed": 0.92

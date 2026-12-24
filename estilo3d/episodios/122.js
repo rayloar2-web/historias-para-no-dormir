@@ -220,7 +220,7 @@ export default async function (T) {
         ma.g.visible = true; ma.g.position.set(0.15, 0, 0); ma.g.rotation.y = -0.12;
         ma.cara(t > q - 0.1 ? 'confundida' : 'sonrisa', [0, -0.08]); ma.cab.rotation.set(0.04, 0, 0.14 * ant(q - 0.15, q + 0.3, t));
         caj(-2.6, 0, -0.5, 0, 0.4);
-        return { ov: t > q ? [{ tipo: 'globo', txt: '¿Qué perro?', at: mundo(ma.g, [0.1, 4.65, 0.2]), desde: t - q }] : [], sub: 0.8, luzCara: { p: [-2, 4.5, 6], a: [0.1, 3, 0], i: 20 } };
+        return { ov: t > q ? [{ tipo: 'globo', txt: '¿Quién es Coco?', at: mundo(ma.g, [0.1, 4.65, 0.2]), desde: t - q }] : [], sub: 0.8, luzCara: { p: [-2, 4.5, 6], a: [0.1, 3, 0], i: 20 } };
       } },
 
     { id: 'a4', en: [4, 0], cam: fotoCam(0, 4.75, 13.4, 0, 4.75, 12.2), foto: 0.3,
