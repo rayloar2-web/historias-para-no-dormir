@@ -124,3 +124,9 @@ Título fórmula "Si a las H:MM <situación concreta>, NO <acción>" + serie de 
 - 118 no aparece público (bien). El canal ya se llama "Cuentos Que Muerden"; usuario todavía @HistoriasDeMedianoche2. 47 subs.
 - Primeros datos del estilo 3D (121): publica 2026-12-25T00:00Z, mirar a las 24 y 48 h.
 - Hitos: 116 y 120 pasaron 1.000 vistas; 015 pasó 500.
+
+## 2026-12-25: el 121 no se repartió (problema de distribución, no de retención)
+- 121 (3D, Papá Noel): 4 vistas a las 6 h. 120: 640 vistas a 1 h 10, 1.138 a las 4 h (vidIQ por hora). Con 4 vistas nadie juzgó gancho ni animación.
+- Descartado con datos públicos: es público, "family safe" (sin restricción de edad visible), 9:16, 52 s, subido por la misma vía que 116 (1.200 vistas).
+- Hipótesis SIN confirmar: (1) falla general: hilo de la ayuda de YouTube con ~276 canales sin reparto en Shorts desde el 2/12/2026, sin respuesta oficial; (2) muñecos + Papá Noel + terror se confunde con contenido infantil (política de seguridad infantil: "adult themes in family content"); (3) Nochebuena a las 21:00; (4) cambio de nombre y foto el mismo día.
+- Prueba: el 122 (mismo estilo) sale el 26/12 00:00Z con aviso "terror para adultos, no es contenido infantil". Menos de 50 vistas en la primera hora y media = problema de canal o estilo.
