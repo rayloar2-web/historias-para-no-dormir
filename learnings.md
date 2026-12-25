@@ -130,3 +130,8 @@ Título fórmula "Si a las H:MM <situación concreta>, NO <acción>" + serie de 
 - Descartado con datos públicos: es público, "family safe" (sin restricción de edad visible), 9:16, 52 s, subido por la misma vía que 116 (1.200 vistas).
 - Hipótesis SIN confirmar: (1) falla general: hilo de la ayuda de YouTube con ~276 canales sin reparto en Shorts desde el 2/12/2026, sin respuesta oficial; (2) muñecos + Papá Noel + terror se confunde con contenido infantil (política de seguridad infantil: "adult themes in family content"); (3) Nochebuena a las 21:00; (4) cambio de nombre y foto el mismo día.
 - Prueba: el 122 (mismo estilo) sale el 26/12 00:00Z con aviso "terror para adultos, no es contenido infantil". Menos de 50 vistas en la primera hora y media = problema de canal o estilo.
+
+### 2026-12-25 (tarde): capturas de Studio del 121 y aviso oficial
+- Studio a las 14 h: 2 vistas (lo habitual: unas 970), 50% canal y 50% búsqueda, **0 del feed de Shorts**. El usuario revisó que figura "no es para niños" y cambió la descripción del canal.
+- YouTube reconoció el 20-21/12 un fallo de Shorts con 0 vistas y lo marcó resuelto el 21/12 (support.google.com/youtube/thread/482113939). Después siguen los reportes: Tt Projekt tiene Shorts trabados desde la noche del 24/12 (antes 1.100-1.800, ahora 9 y 5), y @HiddenFateCinema (IA, no infantil) tiene 0 del feed.
+- Conclusión: lo más probable es ese fallo, sin confirmar para nuestro canal. En contra: el 116 y el 120 salieron bien después del 21/12. No sacar conclusiones del estilo 3D con el 121.
