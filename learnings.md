@@ -135,3 +135,10 @@ Título fórmula "Si a las H:MM <situación concreta>, NO <acción>" + serie de 
 - Studio a las 14 h: 2 vistas (lo habitual: unas 970), 50% canal y 50% búsqueda, **0 del feed de Shorts**. El usuario revisó que figura "no es para niños" y cambió la descripción del canal.
 - YouTube reconoció el 20-21/12 un fallo de Shorts con 0 vistas y lo marcó resuelto el 21/12 (support.google.com/youtube/thread/482113939). Después siguen los reportes: Tt Projekt tiene Shorts trabados desde la noche del 24/12 (antes 1.100-1.800, ahora 9 y 5), y @HiddenFateCinema (IA, no infantil) tiene 0 del feed.
 - Conclusión: lo más probable es ese fallo, sin confirmar para nuestro canal. En contra: el 116 y el 120 salieron bien después del 21/12. No sacar conclusiones del estilo 3D con el 121.
+
+## Análisis 2026-12-25 (Windsor hasta el 23/12)
+- **120 ¿Quién sobra?: 67,7% de retención el primer día (1.164 vistas), la mejor del canal**; antes 010 con 50,5% y 116 con 52,0% y 48,2% (días 1 y 2). 015: 36,3 / 46,3 / 54,6%. Es un solo día y un solo video.
+- El 120 pide MIRAR para resolver algo desde el segundo 0 (buscar al intruso) y tiene pista escondida. Explicación probable, no probada. Repetir esa mecánica en 123.
+- Aun con 67,7% frenó en 1.186 vistas y 1,3% de me gusta: la retención sola no rompió el techo. Falta interacción.
+- Ojo: duración media de Windsor (45,9 s) dividida por 67,65% daría un video de 68 s y el archivo dura 54,6 s. Comparar porcentajes entre videos, no convertirlos a segundos.
+- 121: 2 vistas, sin datos útiles. El resto del canal casi no sumó vistas hoy.
