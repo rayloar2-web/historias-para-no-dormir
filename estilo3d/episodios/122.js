@@ -378,32 +378,57 @@ export default async function (T) {
 
     { id: 'a8a', en: [8, 0], cam: [{ p: [1.3, 3.9, 10.0], l: [0.15, 1.6, -0.6], f: 38 }, { p: [0.8, 3.4, 8.6], l: [0.05, 1.75, -1.0], f: 38 }], esc: 'rop', foto: 0.3,
       pose: ({ t }) => {
-        // empuja en tres envites (hasta 1.3 s) -> cierra las puertas (1.35-1.85 s) -> llave con la muñeca
-        const bz = pista(t, [[0.12, 0.8], [0.45, 0.12, -0.4], [0.6, 0.06, -0.2], [0.9, -0.7, -0.5], [1.03, -0.78, -0.3], [1.3, -1.7]]);
-        const cierra = suave(1.35, 1.85, t), atras = suave(1.3, 1.55, t), llega = suave(1.75, 2.0, t), gira = pista(t, [[1.98, 0], [2.06, -0.18, 0], [2.24, 1.05, 0], [2.32, 1]]);
-        const envite = pulso(t, 0.08, 0.55) + pulso(t, 0.55, 1.0) + pulso(t, 0.98, 1.4);
+        // empuja la caja (hasta 1.2 s) -> se aparta del recorrido de las puertas -> las cierra con las manos desde afuera -> llave con la muñeca
+        const caminoCaja = tt => pista(tt, [[0.1, 0.8, 0], [0.45, 0.16, -1.6], [0.62, -0.06, -1.3], [0.9, -0.74, -2.2], [1.02, -0.98, -1.9], [1.3, -1.7, 0]]);
+        const bz = caminoCaja(t);
+        const cierraEn = tt => suave(1.45, 1.93, tt), anguloEn = tt => 2.0 * (1 - cierraEn(tt));
+        const cierra = cierraEn(t), ang = anguloEn(t), llega = suave(1.78, 2.05, t), gira = pista(t, [[1.98, 0], [2.06, -0.18, 0], [2.24, 1.05, 0], [2.32, 1]]);
+        const envite = pulso(t, 0.1, 0.65) + pulso(t, 0.65, 1.2);
         boxR.g.position.set(-0.1, 0, bz); boxR.g.scale.setScalar(0.85); boxR.abrir(0); boxR.respirar(t);
-        boxR.g.rotation.x = -0.035 * envite * (1 - suave(1.25, 1.4, t));      // la caja cede: se cabecea con cada envite
-        hojas.forEach(({ h, s }) => h.rotation.y = s * 2.0 * (1 - cierra));
+        boxR.g.rotation.x = -0.022 * envite * (1 - suave(1.1, 1.25, t));      // la caja cede: se cabecea con cada envite
+        hojas.forEach(({ h, s }) => h.rotation.y = s * ang);
         llave.visible = llega > 0.5; llave.rotation.z = -1.5 * gira;
-        const x = lerp(lerp(0.9, 1.0, atras), 1.14, llega), z = lerp(lerp(bz + 1.5, 0.12, atras), 0.05, llega);
-        const ry = lerp(Math.PI + 0.7, 3.78, atras);
+        // recorrido del cuerpo: detrás de la caja -> atrás y al centro (fuera de las hojas) -> sigue a las hojas -> a la llave
+        const cuerpo = tt => {
+          const sale = suave(1.14, 1.62, tt), th = anguloEn(tt), lg = suave(1.74, 2.18, tt);
+          const x = lerp(lerp(0.88, 0.34, sale), 1.02, lg);
+          const sigue = lerp(0.6 + 0.85 * Math.sin(Math.min(th, 1.45)), 0.36, suave(1.85, 2.05, tt));
+          const z = lerp(caminoCaja(tt) + 1.73, sigue, sale);
+          const ry = lerp(lerp(Math.PI + 0.75, Math.PI, sale), 3.78, lg);
+          return { x, z, ry };
+        };
+        const { x, z, ry } = cuerpo(t);
         puR.g.position.set(x, 0, z); puR.g.rotation.y = ry;
-        // pasos empujando: el pie apoyado queda donde está mientras avanza la cadera (hacia -z)
-        const H = 0.8 - bz, paso = 2.5 / 3, pie = i => { const u = H / paso + i * 0.5, n = Math.floor(u), f = u - n, s = suave(0, 1, (f - 0.62) / 0.38); return { d: -(f - s) * paso, a: f > 0.62 ? 0.14 * Math.sin(Math.PI * s) : 0 }; };
-        const p0 = pie(0), p1 = pie(1), junta = suave(1.3, 1.6, t), d0 = (p0.d + 0.3) * (1 - junta), d1 = (p1.d + 0.3) * (1 - junta), c = -Math.cos(ry), sn = Math.sin(ry);
-        piernasEn(puR, -0.13 * (1 - junta) - 0.04 * envite * (1 - junta), [d0 * c + 0.05 * junta, d1 * c - 0.05 * junta], [p0.a * (1 - junta) + 0.13 * pulso(t, 1.32, 1.56), p1.a * (1 - junta) + 0.13 * pulso(t, 1.52, 1.78)]);
-        puR.patas.forEach((p, i) => p.pie.position.x += (i ? d1 : d0) * sn);
-        puR.torso.rotation.set(0.22 + 0.09 * envite - 0.18 * atras, -0.1 * (1 - atras), 0);
-        puR.cab.rotation.set(-0.16 - 0.05 * envite, lerp(-1.0, 1.25, suave(1.3, 1.7, t)), 0); caraEn(puR, t, [[0, 'esfuerzo'], [1.92, 'alivio']], { mira: [0.25, 0] });
-        arrastrar(puR, t, { av: tt => pista(tt, [[0.12, 0], [0.45, 0.68], [0.6, 0.74], [0.9, 1.5], [1.03, 1.58], [1.3, 2.5]]) * 0.5 });
+        // pasos: cada pie queda clavado donde pisa; solo se mueve cuando se levanta
+        const nominal = (i, tt) => { const c = cuerpo(tt), lx = i ? 0.21 : -0.21, lz = 0.04 + (i ? -0.1 : 0.1) * (1 - suave(1.2, 1.5, tt)); return [c.x + lx * Math.cos(c.ry) + lz * Math.sin(c.ry), c.z - lx * Math.sin(c.ry) + lz * Math.cos(c.ry)]; };
+        const pasos = [[[0.18, 0.36, 0.54], [0.44, 0.62, 0.8], [0.72, 0.9, 1.04], [0.98, 1.12, 1.18], [1.14, 1.3, 1.38], [1.38, 1.54, 1.62], [1.6, 1.74, 1.76], [1.8, 1.94, 1.97], [2.02, 2.16, 2.3]], [[0.3, 0.49, 0.66], [0.58, 0.76, 0.92], [0.86, 1.02, 1.14], [1.08, 1.22, 1.28], [1.26, 1.42, 1.5], [1.49, 1.65, 1.7], [1.72, 1.86, 1.88], [1.91, 2.05, 2.09], [2.12, 2.24, 2.3]]];
+        const pies = pasos.map((l, i) => { let p = nominal(i, 0), alto = 0;
+          for (const [a, b, meta] of l) { if (t <= a) break; const q = nominal(i, meta), u = suave(a, b, t); if (t < b) alto = 0.17 * Math.sin(Math.PI * clamp((t - a) / (b - a))) ** 2; p = [lerp(p[0], q[0], u), lerp(p[1], q[1], u)]; }
+          return { x: p[0] - x, z: p[1] - z, alto }; });
+        const esc = puR.g.scale.x, adelante = pies.map(p => (p.x * Math.sin(ry) + p.z * Math.cos(ry)) / esc), costado = pies.map(p => (p.x * Math.cos(ry) - p.z * Math.sin(ry)) / esc);
+        const empuja = 1 - suave(1.15, 1.45, t);
+        // la cadera baja lo justo para que la pierna llegue al pie (nunca se despega) y se abre hacia el costado
+        const ladoR = costado.map((c, i) => c - (i ? 0.21 : -0.21)), L = puR.patas[0].largo;
+        const llegaPie = Math.min(...pies.map((p, i) => p.alto / esc + Math.sqrt(Math.max(0.12, L * L - adelante[i] ** 2 - ladoR[i] ** 2)) - L));
+        const dy = Math.min(-0.11 * empuja - 0.02 * envite - 0.02, llegaPie);
+        puR.g.position.y += dy * esc;
+        puR.patas.forEach((p, i) => { const alto = pies[i].alto / esc, h = L - alto + dy, hp = Math.hypot(h, ladoR[i]);
+          p.cadera.rotation.order = 'ZXY'; p.poner(adelante[i], alto - (hp - h), 0, dy);      // la pierna se abre de costado y el tobillo queda dentro del pie
+          p.cadera.rotation.z = Math.atan2(ladoR[i], h); p.pie.position.x = costado[i]; p.pie.position.y += hp - h; });
+        puR.torso.rotation.set(0.04 + 0.2 * empuja + 0.035 * envite, -0.08 * empuja, 0);
+        puR.cab.rotation.set(-0.12 * empuja, lerp(1.38, 1.25, suave(1.8, 2.05, t)), 0); caraEn(puR, t, [[0, 'esfuerzo'], [1.92, 'alivio']], { mira: [0.25, 0] });
+        arrastrar(puR, t, { av: tt => pista(tt, [[0.12, 0], [0.6, 0.6], [1.2, 1.3]]) * 0.4 });
         puR.g.updateMatrixWorld(true);
         const hombro = (i) => puR.torso.localToWorld(V((i ? 1 : -1) * 0.26, 0.66, 0));
         const dirT = (w) => w.clone().applyQuaternion(puR.torso.getWorldQuaternion(new THREE.Quaternion()).invert()).toArray();
         [0, 1].forEach(i => {
-          const enTapa = V(i ? -0.05 : 0.5, i ? 1.0 : 0.9, bz + 0.73), puerta = V(i ? 0.42 : 0.9, 1.55, -0.45);
-          const fin = enTapa.lerp(puerta, atras); if (i && llega > 0) fin.lerp(llave.position.clone().add(V(0.02, -0.02, 0.16)), llega);
-          const h = hombro(i), dv = fin.clone().sub(h); if (atras > 0 && dv.length() > 0.9) fin.copy(h).add(dv.setLength(lerp(dv.length(), 0.9, atras)));
+          const s = i ? -1 : 1, th = Math.min(ang, 1.25);                    // mano 0: hoja derecha; mano 1: hoja izquierda
+          const enCaja = V(i ? 0.08 : 0.44, i ? 0.98 : 0.86, bz + 0.85);
+          const lista = V(x + s * 0.45, 1.35, z - 0.5);
+          const enHoja = V(s * (1.3 - 1.15 * Math.cos(th)) + s * 0.25 * Math.sin(th), 1.6, -0.62 + 1.15 * Math.sin(th) + 0.32 * Math.cos(th));
+          const fin = enCaja.lerp(lista, suave(1.18, 1.42, t)).lerp(enHoja, suave(1.54, 1.74, t));
+          if (i && llega > 0) fin.lerp(llave.position.clone().add(V(0.02, -0.02, 0.16)), llega);
+          const h = hombro(i), dv = fin.clone().sub(h), tope = lerp(1.15, 0.9, llega); if (dv.length() > tope) fin.copy(h).add(dv.setLength(tope));
           const enLlave = i ? llega : 0;
           puR.brazos[i].poner(local(puR.torso, fin), { curva: lerp(0.12, 0.9, enLlave), codo: [(i ? 1 : -1) * 0.2, -0.16, 0], dir: dirT(V(0, 1, -0.25).lerp(V(0, 0, -1), enLlave).normalize()), giro: enLlave * (0.4 - 1.9 * gira) }); });
         return { sub: 0.8, expo: 1.2 };
