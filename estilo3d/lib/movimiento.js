@@ -52,13 +52,13 @@ export function inercia(fn, t, { f = 1.4, z = 0.4 } = {}) {
 const tope = (x, m) => m * Math.tanh(x / m);
 function soltar0(pj) {
   pj.sueltos?.forEach(q => { q.o.position.copy(q.p); q.o.quaternion.copy(q.q); });
-  pj.faldear?.(0, 0); if (pj.panzear) { pj.pz = [0, 0]; pj.panzear(0, 0); }
+  pj.faldear?.(0, 0); pj.botas = null; if (pj.panzear) { pj.pz = [0, 0]; pj.panzear(0, 0); }
 }
 // guarda el reposo de una geometría y devuelve una función que la deforma
 function blanda(mallas, peso) {
   const M = mallas.map(m => ({ p: m.geometry.attributes.position, base: m.geometry.attributes.position.array.slice() })); let previo = '';
-  return (a, b, fn) => { const key = a || b ? a.toFixed(4) + ',' + b.toFixed(4) : ''; if (key === previo) return; previo = key;
-    M.forEach(({ p, base }) => { for (let i = 0; i < p.count; i++) { const x = base[i * 3], y = base[i * 3 + 1], z = base[i * 3 + 2], d = fn(a, b, peso(x, y, z)); p.setXYZ(i, x + d[0], y + d[1], z + d[2]); } p.needsUpdate = true; }); };
+  return (a, b, fn, mas = null, clave = '') => { const key = (a || b ? a.toFixed(4) + ',' + b.toFixed(4) : '') + clave; if (key === previo) return; previo = key;
+    M.forEach(({ p, base }) => { for (let i = 0; i < p.count; i++) { const x = base[i * 3], y = base[i * 3 + 1], z = base[i * 3 + 2], d = fn(a, b, peso(x, y, z)), e = mas?.(x, y, z); p.setXYZ(i, x + d[0], y + d[1] + (e ? e[0] : 0), z + d[2] + (e ? e[1] : 0)); } p.needsUpdate = true; }); };
 }
 // la falda se queda atrás y se asienta, y las rodillas la empujan (no la atraviesan)
 function telaFalda(pj, m) {
@@ -89,7 +89,11 @@ function soltar(pj) {
     const peso = (x, y, z) => Math.exp(-(((y - 0.62 * alto) / (0.5 * alto)) ** 2)) * suave(-0.1, 0.7 * k, z) * Math.exp(-((x / (0.85 * k)) ** 4));
     const cosas = pj.torso.children.filter(o => o.isMesh && o.frustumCulled), quietas = cosas.filter(o => o.position.lengthSq() < 1e-6), sueltas = cosas.filter(o => o.position.lengthSq() >= 1e-6 && Math.abs(o.position.x) < 0.6 * k);
     const d = blanda(quietas, peso), p0 = sueltas.map(o => o.position.clone());
-    pj.panzear = (dy, dz) => { d(dy, dz, (a, b, w) => [0, a * w, b * w]); sueltas.forEach((o, i) => { const w = peso(p0[i].x, p0[i].y, p0[i].z); o.position.set(p0[i].x, p0[i].y + dy * w, p0[i].z + dz * w); }); };
+    // el ruedo cede delante de la bota (pj.botas = tobillos en coordenadas del torso) para que no lo atraviese
+    const cede = (x, y, z) => { if (z <= 0 || y > 0.7) return null; let e = 0;
+      for (const q of pj.botas) e = Math.hypot(e, Math.max(0, q.z + 0.66 - z) * Math.exp(-(((x - q.x) / 0.75) ** 2)));
+      if (e <= 0) return null; e *= suave(0.7, 0.1, y); return [0.35 * e, e]; };
+    pj.panzear = (dy, dz) => { d(dy, dz, (a, b, w) => [0, a * w, b * w], pj.botas ? cede : null, pj.botas ? pj.botas.map(q => q.x.toFixed(3) + ' ' + q.z.toFixed(3)).join() : ''); sueltas.forEach((o, i) => { const w = peso(p0[i].x, p0[i].y, p0[i].z); o.position.set(p0[i].x, p0[i].y + dy * w, p0[i].z + dz * w); }); };
   }
   pj.sueltos = L; return pj;
 }
@@ -211,16 +215,19 @@ export function caminar(pj, t, { desde, hasta, t0 = 0, t1 = 2, zancada = null, b
   pj.cab.rotation.y += -giro(t - 0.08) * 0.09; pj.cab.rotation.z += -giro(t - 0.13) * 0.05;
   // bamboleo pesado: el cuerpo se va sobre el pie que apoya
   const bal = tt => gordo ? sigue(u => Math.cos(Math.PI * fase(u) / L) * marcha(u), tt, 0, 0.16) : 0;
-  if (gordo) { pj.torso.position.x -= 0.09 * bal(t); pj.torso.rotation.z += 0.06 * bal(t); pj.cab.rotation.z -= 0.045 * bal(t - 0.12); }
+  if (gordo) { pj.torso.position.x -= 0.21 * bal(t); pj.torso.rotation.z += 0.11 * bal(t); pj.cab.rotation.z -= 0.075 * bal(t - 0.12); }
   const activo = marcha(t - 0.07);
   if (!(pj.taza && pj.taza.visible) && (activo > 0.001 || pj.codo || golpe)) pj.brazos.forEach((b, i) => {
     const l = i ? 1 : -1, v0 = pj.manos0[i], n = v0.length(), c = br * activo, v = v0.clone().lerp(V(v0.x + l * n * 0.1, -n * 0.5, n * 0.06), c);
-    const ang = l * Math.sin(Math.PI * fase(t - 0.05) / L) * (gordo ? 0.24 : lerp(0.4, 1.0, br)) * activo - 0.1 * c - golpe * 1.6 * pasaDeLargo(t - 0.12, t1), X = V(1, 0, 0);
+    // el antebrazo va suavizado; la mano se queda atrás en la muñeca (~2-3 cuadros) y asienta
+    const braceo = u => l * Math.sin(Math.PI * fase(u - 0.05) / L) * (gordo ? 0.21 : lerp(0.4, 1.0, br)) * marcha(u - 0.07) - 0.1 * br * marcha(u - 0.07) - golpe * 1.6 * pasaDeLargo(u - 0.12, t1);
+    const liso = u => sigue(braceo, u, 0, gordo ? 0.2 : lerp(0.16, 0.06, br)), ang = liso(t), muneca = tope(inercia(liso, t, { f: 1.9, z: 0.55 }) * 1.6, 0.4), X = V(1, 0, 0);
     v.applyAxisAngle(X, ang);
-    const codo = V(l * (gordo ? 0.3 : 0.12), -0.02 - 0.16 * c, (gordo ? -0.14 : -0.08) - 0.2 * c), dm = v.clone().multiplyScalar(0.5).sub(codo).normalize().lerp(V(0, -0.15, 1).applyAxisAngle(X, ang), c);   // corriendo, el antebrazo apunta adelante
+    const codo = V(l * (gordo ? 0.3 : pj.codo ? 0.06 : 0.12), -0.02 - 0.16 * c, (gordo ? -0.14 : pj.codo ? -0.16 : -0.08) - 0.2 * c), dm = v.clone().multiplyScalar(0.5).sub(codo).normalize().lerp(V(0, -0.15, 1).applyAxisAngle(X, ang), c);   // corriendo, el antebrazo apunta adelante
     if (pj.codo) codo.applyAxisAngle(X, ang);
-    b.poner(b.H.clone().add(v), { curva: 0.45 + 0.4 * c, codo: codo.toArray(), dir: pj.codo && !c ? null : dm.toArray(), doblez: pj.codo ? n * 1.05 : false });
+    b.poner(b.H.clone().add(v), { curva: 0.45 + 0.4 * c, codo: codo.toArray(), dir: pj.codo && !c ? null : dm.toArray(), doblez: pj.codo ? n * (gordo ? 1.05 : 1.03) : false, muneca });
   });
+  if (pj.nombre === 'noel2') { pj.g.updateMatrixWorld(true); pj.botas = pj.pies.map(q => pj.torso.worldToLocal(q.getWorldPosition(V()))); }
   const altoCab = (pj.cab.position.y + 0.3) * sc;
   arrastrar(pj, t, { av: tt => s(tt) + torso(tt) * altoCab, alto: alturaDe, lado: tt => 0.07 * giro(tt - 0.1) });
   return { s: sN, v: vel(t), dir: pj.g.rotation.y };

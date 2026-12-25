@@ -33,8 +33,11 @@ for tid, idx in tomas.items():
                 X = np.array([C[i]["pj"][pj][p] for i in tr]); v = np.diff(X, axis=0) * FPS; sp = np.linalg.norm(v, axis=1)
                 ts = lambda k: C[tr[k]]["t"] - t0
                 if p.startswith("pie"):
-                    plano = np.linalg.norm(v[:, [0, 2]], axis=1); suelo = X[:, 1] < PISO.get(pj.split("_")[0], 0.1) * C[tr[0]]["pj"][pj]["esc"] + 0.05
+                    plano = np.linalg.norm(v[:, [0, 2]], axis=1); piso = PISO.get(pj.split("_")[0], 0.1) * C[tr[0]]["pj"][pj]["esc"]
+                    # quien levanta poco el pie (Papá Noel pesado): "apoyado" es pegado al piso y sin subir ni bajar
+                    alza = X[:, 1].max() - piso; bajo = alza < 0.15; suelo = X[:, 1] < piso + (0.2 * max(alza, 0) + 0.004 if bajo else 0.05)
                     ap = suelo[:-1] & suelo[1:]
+                    if bajo: ap &= np.abs(v[:, 1]) < 0.2
                     mal = ap & (plano > PATINA)
                     if mal.sum() >= 3: malos["patina"][p] = (ts(int(np.argmax(mal))), float(plano[mal].sum() / FPS))
                 else:

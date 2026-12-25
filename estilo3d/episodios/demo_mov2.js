@@ -6,6 +6,7 @@ import { pasillo } from '../lib/set_pasillo.js';
 import { pulga, noel2 } from '../lib/reparto.js';
 import { mama, coco } from '../lib/familia.js';
 import { pista, caminar, trotar, vivo, gestoCara, mirarA, senalar, retroceder } from '../lib/movimiento.js';
+import { rostro, caraEn } from '../lib/caras.js';
 
 export default async function () {
   const sc = new THREE.Scene(), scP = new THREE.Scene(), cam = new THREE.PerspectiveCamera(40, 9 / 16, 0.1, 80);
@@ -13,6 +14,7 @@ export default async function () {
   const pas = pasillo(scP);
   const no = noel2(), co = coco(), ma = mama(), pu = pulga();
   ma.codo = pu.codo = no.codo = true;
+  [ma, pu].forEach(rostro);
   const todos = [no, co, ma, pu];
   const base = () => todos.forEach(p => {
     p.g.visible = false; p.g.position.set(0, 0, 0); p.g.rotation.set(0, 0, 0);
@@ -34,13 +36,14 @@ export default async function () {
     } },
     mama: { sc, p: [0.6, 2.8, 8.6], l: [-0.1, 1.6, -0.4], f: 36, o: { sub: 0.8, expo: 1.0, luzCara: { p: [-1.5, 4, 6], a: [0, 2, 0], i: 24 } }, pose: t => {
       ma.g.visible = true;
-      gestoCara(ma, t, [[0, 'neutra'], [1.6, 'sonrisa']]);
+      caraEn(ma, t, [[0, 'neutra'], [1.6, 'sonrisa']]);
       caminar(ma, t, { desde: [-0.9, 0, -1.3], hasta: [0.35, 0, 0.6], t0: 0.05, t1: 1.45 });
       vivo(ma, t, { semilla: 5, cuanto: suave(1.45, 1.9, t) });
     } },
     pulga: { sc, p: [0.3, 2.2, 7.0], l: [0.15, 1.4, 0.8], f: 36, o: { sub: 0.8, expo: 0.95, luzCara: { p: [-1.5, 3.5, 6], a: [0, 1.8, 1], i: 20 } }, pose: t => {
       pu.g.visible = true; pu.g.position.set(-0.2, 0, 1.3); pu.g.rotation.y = 0.25;
-      gestoCara(pu, t, [[0, 'neutra'], [0.2, 'curiosa'], [1.12, 'asustada']]);
+      // señala preocupada con la boca cerrada; susto < 0,5 s y miedo de labios apretados
+      caraEn(pu, t, [[0, 'neutra'], [0.2, 'preocupada'], [1.12, 'sorpresa', { dur: 0.16 }], [1.42, 'miedo', { dur: 0.16 }]]);
       vivo(pu, t, { semilla: 9, cuanto: 0.7 });
       senalar(pu, t, [1.8, 1.9, 3.4], 0.15, { hasta: 1.1 });
       retroceder(pu, t, 1.1);

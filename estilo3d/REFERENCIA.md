@@ -100,6 +100,7 @@ Punto de vista (sin probar): p=ojos (Pulga y2.2), ocultar al dueño.
 - Papá Noel (noel1/noel2) sirve en `caminar` (pesado y ancho; panza y barba llegan después), `vivo`, `mirarA` y `gestoCara` (neutra, sonrisa, sorpresa, serio)
 - Coco: `trotar(co,t,{desde,hasta,t0,t1})`; `vivo` le menea la cola y lo hace olfatear
 - `pj.codo = true` dobla la manga en el codo (apagado por defecto). Pelo, moño, barba y falda de mamá arrastran solos en `caminar`/`retroceder`
+- Codo redondo: `pj.codo = true` (o `brazo.poner(fin, {doblez: largo})`); `muneca` (radianes) gira la mano en la muñeca, `caminar` ya la arrastra. En `caminar`, el ruedo de noel2 cede ante las botas
 - `senalar(pj,t,punto,t0,{hasta})` y `retroceder(pj,t,t0)` (después de colocarlo; la cara va con `gestoCara`). Demo: `demo_mov2.js` + `montar_demo.py --mov2`
 - **Caras (lib/caras.js)** REGLA: boca abierta = golpe < 0,7 s (sorpresa, grito) o está hablando; miedo sostenido con boca CERRADA; dos tomas seguidas nunca con la misma cara.
 - Caras: `[pu, ma].forEach(rostro)` ANTES de `parpadeo()`; `caraEn(pu, t, [[0,'preocupada'], [1.1,'sorpresa',{dur:.16}], [1.6,'miedo']], {mira:[.2,0]})` (boca 1-2 cuadros después que ojos).
