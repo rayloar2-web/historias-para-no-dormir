@@ -1,0 +1,184 @@
+{
+ "title": "El Silbón: si lo oís LEJOS, ya está en tu puerta | Leyenda de terror #shorts",
+ "hook": [
+  "¿CERCA",
+  "O LEJOS?"
+ ],
+ "style": "clean",
+ "pad": 0.12,
+ "lead": 0.0,
+ "tail": 0.12,
+ "hard_cut": true,
+ "directed": true,
+ "keywords": [
+  "CERCA",
+  "LEJOS",
+  "CORRÉ",
+  "SILBÓN",
+  "HUESOS",
+  "PERRO",
+  "COCO",
+  "ACÁ",
+  "CONTAR",
+  "DESPIERTA",
+  "CINCO",
+  "FALTA",
+  "LADRÁ",
+  "HUESO",
+  "BOCA"
+ ],
+ "scare_line": 11,
+ "sfx": {
+  "rain": false,
+  "subbass": 11
+ },
+ "bed_gain": 0.2,
+ "voice_gain": 1.5,
+ "engine": "vidiq",
+ "voice_dir": "pipeline/voice/124",
+ "voice_tempo": 1.25,
+ "audio": "soft",
+ "max_pause": {
+  "0": 0.3,
+  "1": 0.3,
+  "2": 0.3,
+  "3": 0.3,
+  "4": 0.3,
+  "5": 0.3,
+  "6": 0.3,
+  "7": 0.3,
+  "8": 0.3,
+  "9": 0.3,
+  "10": 0.3,
+  "11": 0.3,
+  "12": 0.3
+ },
+ "lines": [
+  "Si lo oís cerca, tranquilo. Si lo oís lejos, corré.",
+  "Llanos de Venezuela. Pulga oyó siete notas subiendo, pegadas a la ventana, y se rió.",
+  "Es El Silbón. Cuentan que mató a su papá y carga sus huesos en una bolsa.",
+  "Su abuelo lo azotó y le echó un perro. Desde entonces, los perros lo aterran.",
+  "El silbido volvió, bajito, lejísimos. Pulga gritó: ¡Coco, está acá!",
+  "Coco ladró como loco, y los pasos se alejaron. Salvados.",
+  "Pero algo se sentó en la puerta, volcó la bolsa y empezó a contar.",
+  "Si nadie lo escucha contar, al amanecer alguien de la casa no despierta.",
+  "Así que Pulga contó con él. Doscientos tres, doscientos cuatro, doscientos cinco.",
+  "Ahí paró. Me falta uno, dijo. Y el silbido sonó lejísimos.",
+  "¡Ladrá, Coco! Pero Coco no podía.",
+  "Tenía un hueso en la boca. El que había traído a la tarde.",
+  "¿Vos se lo devolvés o no? Comentá sí o no, dale me gusta, porque"
+ ],
+ "gaps": {
+  "0": 1.4,
+  "3": 1.2,
+  "6": 0.4,
+  "9": 1.8,
+  "10": 0.4
+ },
+ "cues": [
+  {
+   "type": "silbido",
+   "line": 0,
+   "word": 9,
+   "dt": 0.1,
+   "gain": 0.6,
+   "dist": 0
+  },
+  {
+   "type": "silbido",
+   "line": 3,
+   "word": 14,
+   "dt": 0.1,
+   "gain": 0.25,
+   "dist": 1
+  },
+  {
+   "type": "silbido",
+   "line": 9,
+   "word": 11,
+   "dt": 0.2,
+   "gain": 0.1,
+   "dist": 2
+  },
+  {
+   "type": "tap",
+   "line": 6,
+   "word": 3,
+   "gain": 0.45
+  },
+  {
+   "type": "sub",
+   "line": 6,
+   "word": 11,
+   "gain": 0.4
+  },
+  {
+   "type": "clin",
+   "line": 8,
+   "word": 6,
+   "gain": 0.15
+  },
+  {
+   "type": "clin",
+   "line": 8,
+   "word": 8,
+   "gain": 0.15
+  },
+  {
+   "type": "clin",
+   "line": 8,
+   "word": 10,
+   "gain": 0.15
+  },
+  {
+   "type": "sub",
+   "line": 11,
+   "word": 5,
+   "gain": 0.5
+  }
+ ],
+ "tempo_linea": {
+  "12": 1.2
+ },
+ "voz": {
+  "0": {
+   "seed": 7
+  },
+  "1": {
+   "seed": 7
+  },
+  "2": {
+   "seed": 7
+  },
+  "3": {
+   "seed": 7
+  },
+  "4": {
+   "seed": 7
+  },
+  "5": {
+   "seed": 7
+  },
+  "6": {
+   "seed": 7
+  },
+  "7": {
+   "seed": 7
+  },
+  "8": {
+   "seed": 7
+  },
+  "9": {
+   "seed": 7
+  },
+  "10": {
+   "seed": 7
+  },
+  "11": {
+   "seed": 7
+  },
+  "12": {
+   "seed": 7
+  }
+ }
+}

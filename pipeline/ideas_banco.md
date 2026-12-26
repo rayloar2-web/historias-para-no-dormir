@@ -64,3 +64,93 @@ Texto en pantalla: ¿DE QUIÉN ES LA MANO?
 11. Otro clic. En la foto se veía el espejo del placard, y quién sacaba.
 12. Era yo. Con los ojos cerrados. Y la mano de atrás me guiaba el dedo.
 13. ¿Cuántos dedos tiene esa mano? Comentá el número, dale me gusta, porque anoche,
+
+
+## 124 El Silbón · guiones que no ganaron (actas en estilo3d/build/guion/124_acta1.md y 124_acta2.md; A original retiene 8,0 y 7,1; el pulido ganó con 7,6)
+Texto en pantalla: ¿CERCA O LEJOS?
+1. Si el silbido suena cerca, tranquilo. Si suena lejos, corré.
+2. En el llano venezolano, Pulga oyó siete notas subiendo, pegadas a la ventana. Se rió: está lejos.
+3. Cuentan que es El Silbón: un muchacho que mató a su padre.
+4. Su abuelo lo azotó, le puso ají en las heridas y le soltó un perro.
+5. Desde entonces camina, altísimo, con los huesos del padre en una bolsa.
+6. El silbido volvió, bajito, lejísimos. Pulga gritó: ¡Coco, está acá!
+7. Coco ladró, porque a El Silbón lo espantan los perros. Los pasos se fueron.
+8. Pero volvió, se sentó en la puerta y empezó a contar huesos.
+9. Si nadie lo escucha contar, al amanecer alguien no despierta. Pulga contó con él.
+10. Coco dejó de ladrar. El silbido sonó más lejos que nunca.
+11. El Silbón dijo: me falta uno. Pulga miró a Coco.
+12. Coco no podía ladrar: tenía la boca llena desde la tarde.
+13. ¿Vos se lo devolvés o no? Comentá abajo y dale me gusta, porque
+---
+Texto en pantalla: CONTÁ CON ELLA
+1. Alguien cuenta huesos en la puerta. Contalos, porque nadie puede dormirse.
+2. Pulga estaba sola con su perro Coco en un rancho del llano.
+3. Primero oyó siete notas que subían, casi en la oreja. Todavía estaba lejos.
+4. Después sonaron apenas, lejísimos. Pulga gritó: ¡ya llegó!
+5. Cuentan que El Silbón fue un muchacho que mató a su papá.
+6. El abuelo lo azotó, le puso ají y le echó un perro. Ahora carga esos huesos.
+7. Si alguien lo oye contar, se va. Si nadie escucha, alguien de la casa no despierta.
+8. Pero Coco ladraba tanto que no se oía ni un número.
+9. Si lo callaba, El Silbón entraba: los ladridos son lo único que lo frena.
+10. Pulga le tapó el hocico y contó: ciento noventa y nueve, doscientos.
+11. Afuera, una voz finita preguntó: ¿por qué dejó de ladrar? Y la puerta se abrió.
+12. Doscientos uno, dijo Pulga. El huesito estaba en el plato de Coco.
+13. ¿Vos callás al perro o lo dejás ladrar? Comentá y dale me gusta, porque
+---
+Texto en pantalla: BUSCALO
+1. El Silbón ya está en esta imagen. Buscalo antes que Pulga.
+2. Cuentan en Venezuela que mide como seis metros y silba siete notas que suben.
+3. Pulga las oyó fuertes, al oído, y siguió mateando en el rancho.
+4. Fue el muchacho que mató a su padre. El abuelo lo castigó con látigo, ají y perros.
+5. Por eso arrastra una bolsa de huesos y persigue a borrachos y mujeriegos.
+6. El silbido volvió, chiquito, desde la otra punta del llano. Pulga soltó el mate.
+7. ¡Coco, adentro! Pero Coco le gruñía al techo del rancho.
+8. Faltaba un ají de la ristra, el látigo no estaba y Coco se escondió.
+9. El rancho tenía cuatro horcones cuando empezó la noche. Ahora tiene seis.
+10. Dos de ellos se doblaron en las rodillas.
+11. Pulga silbó las siete notas al revés, y algo arriba dijo: gracias.
+12. ¿En qué segundo lo viste? Comentá abajo, dale me gusta, y antes de dormir,
+---
+Texto en pantalla: NO SILBES
+1. Coco se fue detrás de un silbido que sonaba lejísimos.
+2. Pulga sabía lo que eso significa, y salió corriendo a buscarlo de noche.
+3. Su abuela le había contado: es El Silbón, un alma que no descansa.
+4. En vida mató a su papá, y su abuelo lo azotó y le frotó ají.
+5. Desde entonces carga los huesos en una bolsa y silba subiendo la escala.
+6. En el pastizal, Pulga encontró la bolsa abierta. Adentro algo se movía.
+7. Ahí el silbido le reventó el oído. Respiró: está lejos. Tiene tiempo.
+8. Sacó a Coco de la bolsa y volvieron al rancho. Trabó la puerta.
+9. El silbido sonó apenitas. ¡Está acá!, gritó. Coco no ladró.
+10. Coco movió la cola, se sentó frente a ella y silbó. Do, re, mi.
+11. Afuera, rasguñando la puerta, alguien ladraba desesperado.
+12. ¿Le abrís o no? Comentá sí o no, dale me gusta, porque esa noche,
+---
+Texto en pantalla: AJÍ, LÁTIGO O PERRO
+1. Tenés tres cosas para espantarlo, y una no funciona esta noche.
+2. Ají, látigo y perro: Pulga los juntó cuando oyó silbar pegado a la puerta.
+3. El abuelo le dijo tranquila: si suena cerca, El Silbón anda lejos.
+4. Fue un muchacho que mató a su padre; ese abuelo lo azotó y le echó perros.
+5. Ahora anda de noche, flaco y altísimo, cargando los huesos.
+6. El abuelo se durmió. Entonces el silbido sonó apenas, allá en el horizonte.
+7. ¡Abuelo, está acá! El abuelo no se movió. Afuera empezaron a contar huesos.
+8. Pulga hizo sonar el látigo, y se le rompió.
+9. Tiró el ají, y una mano larguísima lo agarró en el aire.
+10. Quedaba Coco. Pero Coco dormía patas arriba, con la panza llena de asado.
+11. Pulga se puso en cuatro patas y ladró ella. Del otro lado, alguien ladró también.
+12. ¿Vos con qué te defendés? Comentá ají, látigo o perro, dale me gusta, porque
+---
+### B pulido (retiene 6,5)
+Texto en pantalla: CONTÁ CON ELLA
+1. Alguien cuenta huesos en tu puerta. No te duermas: contalos.
+2. Pulga y su perro Coco estaban solos en un rancho del llano.
+3. Primero oyeron siete notas que subían, casi en la oreja. Pulga ni se movió.
+4. Después sonaron apenas, lejísimos. Pulga gritó: ¡ya llegó!
+5. Es El Silbón. Cuentan que mató a su papá y carga sus huesos.
+6. Lo espanta un perro, y Coco ladraba como loco.
+7. Pero si nadie lo oye contar, alguien de la casa no despierta.
+8. Y con esos ladridos no se oía ni un número.
+9. Pulga le tapó el hocico y contó: doscientos tres, doscientos cuatro.
+10. Afuera, una voz preguntó: ¿por qué se calló el perro? Y la puerta se abrió.
+11. Doscientos cinco. Me falta uno, dijo El Silbón.
+12. Estaba en el plato de Coco.
+13. ¿Vos callás al perro o lo dejás ladrar? Comentá, dale me gusta, porque
