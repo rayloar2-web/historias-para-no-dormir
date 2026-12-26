@@ -152,3 +152,4 @@ Título fórmula "Si a las H:MM <situación concreta>, NO <acción>" + serie de 
 - Prueba con 6 guiones publicados, dos pasadas. RETIENE (promedio) contra retención real: 120 8,4/67,7% · 013 7,6/41,5% · 010 7,2/50,5% · 012 6,6/47,5% · 011 6,5/33,7% · 009 5,9/25%. Acertó el mejor y los dos peores; confundió el orden de los del medio.
 - Límites: solo 6 videos, con distinto estilo, voz y duración. Sirve para ordenar y descartar, no para predecir vistas. Sumar cada episodio nuevo a la prueba.
 - Dónde se van: en la unión de dos cuentos (009), en listas de reglas (011, 012), en chistes sueltos (120, línea 7).
+- 122 a las 3 h 23: 812 vistas, 13 me gusta (1,6%), 0 comentarios. La pregunta "¿en qué segundo dejó de ser mamá?" todavía no generó respuestas. Gancho: objeto que traga a la mascota y nadie cree.
