@@ -154,3 +154,11 @@ Título fórmula "Si a las H:MM <situación concreta>, NO <acción>" + serie de 
 - Dónde se van: en la unión de dos cuentos (009), en listas de reglas (011, 012), en chistes sueltos (120, línea 7).
 - 122 a las 3 h 23: 812 vistas, 13 me gusta (1,6%), 0 comentarios. La pregunta "¿en qué segundo dejó de ser mamá?" todavía no generó respuestas. Gancho: objeto que traga a la mascota y nadie cree.
 - 122 a las 9 h 23: 1.069 vistas, 12 me gusta (1,1%), 0 comentarios. Primer 3D que pasa 1.000, en línea con los planos (120: 1.138 a las 4 h). Interacción floja: contar segundos cuesta; en 123 se prueba elegir entre dos palabras.
+
+## Serie LEYENDAS con Pulga y Coco (pedido del usuario, 2026-12-26)
+- El usuario pidió videos de leyendas (El Silbón y otras) que expliquen quién es y qué hace, con el mismo estilo 3D y con Pulga y su perro Coco de protagonistas.
+- Formato: narra la voz del canal en tercera persona (es de hombre; Pulga no narra). Pulga y Coco VIVEN el encuentro y en el medio se explica: quién era, qué hace, cómo se reconoce, cómo se salva uno. Nada de lección quieta: cada dato aparece porque está pasando.
+- Datos de la leyenda verificados en dos fuentes antes de escribir; decir "cuentan" y respetar el país de origen. No inventar datos como tradición.
+- Tarea para el público: aplicar la regla de la leyenda (El Silbón: si el silbido suena cerca, está lejos; si suena lejos, está al lado). Pregunta: ¿de qué país o provincia sos y cómo la cuentan ahí?
+- Descripción con "para adultos, no es contenido infantil"; nunca mostrar daño a Pulga ni a Coco.
+- Candidatas: El Silbón, La Llorona, El Pombero, La Luz Mala, El Lobizón, La Viuda, El Familiar, La Patasola, El Cadejo, La Ciguapa.
