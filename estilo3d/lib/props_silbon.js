@@ -15,15 +15,15 @@ export function hueso({ largo = 0.62, r = 0.085, mat = matHueso() } = {}) {
 }
 
 // fila: n huesos cada `paso` en x, con UN lugar vacío (índice `hueco`). Huesos a lo largo de z, origen en el piso, centro de la fila
-export function filaHuesos({ n = 9, paso = 0.36, hueco = 6, largo = 0.62 } = {}) {
-  const g = new THREE.Group(), R = azar(204), huesos = [], lugares = n + 1, x = i => (i - (lugares - 1) / 2) * paso;
+export function filaHuesos({ n = 9, paso = 0.36, hueco = 6, largo = 0.62, ancho = 1 } = {}) {
+  const g = new THREE.Group(), R = azar(204), huesos = [], lugares = n + ancho, x = i => (i - (lugares - 1) / 2) * paso;
   for (let i = 0; i < lugares; i++) {
-    if (i === hueco) continue;
+    if (i >= hueco && i < hueco + ancho) continue;
     const h = hueso({ largo }); h.position.set(x(i), 0.085, (R() - 0.5) * 0.05); h.rotation.y = Math.PI / 2 + (R() - 0.5) * 0.12; g.add(h); huesos.push(h);
   }
   // k 0..n: cuántos huesos hay puestos (el que entra baja apenas)
   const poner = (k = n) => huesos.forEach((h, i) => { const a = clamp(k - i); h.visible = a > 0.001; h.position.y = 0.085 + 0.25 * (1 - suave(0, 1, a)); });
-  return { g, huesos, poner, hueco: new THREE.Vector3(x(hueco), 0.085, 0), x };
+  return { g, huesos, poner, hueco: new THREE.Vector3(x(hueco + (ancho - 1) / 2), 0.085, 0), x };
 }
 
 // huesos que entran rodando desde -z (debajo de la puerta) y quedan quietos. rodar(k) 0..1

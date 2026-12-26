@@ -92,7 +92,16 @@ export function rancho(sc) {
   mesh(tubo([V(DW - 0.28, 2.35, 0.08), V(DW - 0.24, 2.3, 0.2), V(DW - 0.28, 2.02, 0.2), V(DW - 0.3, 1.98, 0.08)], 0.035, 24, 8), mfe, null, puerta);
   // rendijas de luna entre tablas
   const mren = luzM({ color: 0x86b4ff, opacity: 1 });
-  for (let i = 1; i < 6; i++) { const r = mesh(new THREE.PlaneGeometry(0.03, AH * (0.55 + R() * 0.42)), mren, [W * i, REN + AH * (0.3 + R() * 0.25) + 0.3, 0.064], puerta, { cast: false, recv: false }); r.userData.noZ = true; }
+  const rens = [];
+  for (let i = 1; i < 6; i++) { const r = mesh(new THREE.PlaneGeometry(0.03, AH * (0.55 + R() * 0.42)), mren, [W * i, REN + AH * (0.3 + R() * 0.25) + 0.3, 0.064], puerta, { cast: false, recv: false }); r.userData.noZ = true; rens.push({ r, y: r.position.y, h: r.geometry.parameters.height }); }
+  // sombra de algo enorme que se sienta: baja sobre las tablas tapando las rendijas de arriba hacia abajo (estado: baja 0..1)
+  const tbj = textura(128, 256, (c) => { c.filter = 'blur(5px)'; c.fillStyle = '#010208'; c.beginPath(); c.moveTo(-10, -10); c.lineTo(138, -10); c.lineTo(138, 205); c.quadraticCurveTo(64, 285, -10, 205); c.fill(); });
+  const sbj = mesh(new THREE.PlaneGeometry(DW - 0.1, 1), basico({ map: tbj, transparent: true, opacity: 0.6, depthWrite: false }), [DW / 2, 0, 0.175], puerta, { cast: false, recv: false }); sbj.userData.noZ = true;
+  const tps = textura(256, 256, (c) => { c.filter = 'blur(14px)'; c.fillStyle = '#010207'; c.beginPath(); c.ellipse(128, 40, 108, 170, 0, 0, 7); c.fill(); });
+  const piso = mesh(new THREE.PlaneGeometry(2.9, 1.9), basico({ map: tps, transparent: true, depthWrite: false, opacity: 0 }), [DX, 0.02, PZ + 0.8], sc, { r: [-Math.PI / 2, 0, 0], cast: false, recv: false }); piso.userData.noZ = true;
+  const bajar = (k) => { const yc = lerp(5.2, 0, k ?? 0), techo = REN + AH;
+    rens.forEach(({ r, y, h }) => { const d = (r.position.x - DW / 2) / (DW / 2), bot = y - h / 2, v = k === undefined ? h : clamp(yc + 1.1 * d * d - bot, 0, h); r.visible = v > 0.01; r.scale.set(k === undefined ? 1 : 2.4, v / h, 1); r.position.y = bot + v / 2; });
+    const alto = techo - yc; sbj.visible = k > 0.001 && alto > 0.02; sbj.scale.y = Math.max(0.02, alto); sbj.position.y = techo - alto / 2; };
   // luz fría detrás de la puerta
   const tfr = textura(128, 256, (c) => { const g = c.createLinearGradient(0, 0, 0, 256); g.addColorStop(0, '#1c3468'); g.addColorStop(.75, '#4a7cc0'); g.addColorStop(.9, '#8cb4e8'); g.addColorStop(1, '#4a70a8'); c.fillStyle = g; c.fillRect(0, 0, 128, 256); });
   const mfr = basico({ map: tfr });
@@ -164,7 +173,8 @@ export function rancho(sc) {
 
   // estado(t,{farol 0..1, azul 0..1, vaho 0..1, rendija 0..1, llama 0..1 acostada, puerta 0..1 abierta, tapa 0..1 algo del otro lado, lisa bool, luzCara, borde, destello})
   const estado = (t, o = {}) => {
-    const { azul = 0, vaho: vh = 0, rendija = 1, llama: ac = 0, puerta: ab = 0, tapa = 0, lisa = false } = o;
+    const { azul = 0, vaho: vh = 0, rendija = 1, llama: ac = 0, puerta: ab = 0, tapa = 0, lisa = false, baja, vahoZ = PZ - 0.13 } = o;
+    bajar(baja); vaho.position.z = vahoZ; piso.material.opacity = baja === undefined ? 0 : 0.85 * tapa; piso.visible = piso.material.opacity > 0.005; piso.scale.set(0.6 + 0.4 * tapa, 0.3 + 0.7 * tapa, 1);
     const far = o.farol ?? lerp(1, 0.35, azul);
     const f = 1 + 0.07 * Math.sin(t * 8.3) + 0.045 * Math.sin(t * 13.7 + 1) + 0.03 * Math.sin(t * 3.9);
     luzF.intensity = 9 * far * f * (1 - ac * 0.35); luzS.intensity = 17 * far * f * (1 - ac * 0.35);

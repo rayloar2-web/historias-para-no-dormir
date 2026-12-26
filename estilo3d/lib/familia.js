@@ -343,7 +343,7 @@ export function coco() {
   linea([V(0, 0.05, 0.04), V(0, 0.15, 0.045), V(0, 0.23, 0.07)], 0.032, arcilla('#d8907a'), pa);
   hoja(grupo(null, oCai, [-0.12, -0.15, -0.3]), 0.15, 0.44, false, 0.08);
   let ab = 0;
-  const boca = k => { ab = k; mand.rotation.x = 0.55 * k; dentro.visible = fondo.visible = k > 0.08; };
+  const boca = (k, lengua = true) => { ab = k; mand.rotation.x = 0.55 * k; dentro.visible = fondo.visible = k > 0.08; dentro.children[1].visible = lengua; };
   // k 0..1: baja la cabeza hasta oler el piso
   let sent = 0, husm = 0;
   const olfatear = (k, t = 0) => { husm = k; cue.rotation.x = 1.55 * k; cue.position.y = 0.92 + 0.14 * sent - 0.15 * k; cab.rotation.x = -0.72 * k + 0.05 * k * Math.sin(t * 17); };

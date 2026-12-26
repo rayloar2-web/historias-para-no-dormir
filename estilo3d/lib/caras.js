@@ -27,6 +27,10 @@ const pulgaE = {
   desconfiada: E({ sup: 0.76, inf: 0.4, cs: [-0.03, 0.11], ci: [-0.22, 0.05], w: 0.13, cv: -0.012, tor: 0.04, ap: 0.6 }),
   alivio: E({ sup: 0, feliz: 1, inf: 0.2, cs: 0.05, ci: 0.2, w: 0.15, cv: 0.045, mej: 0.4 }),
   aliviada: E({ sup: 0.95, inf: 0.15, cs: 0.035, ci: 0.12, w: 0.17, cv: 0.055, mej: 0.5 }),
+  concentrada: E({ sup: 0.86, inf: 0.12, cs: -0.01, ci: -0.14, w: 0.11, cv: -0.008 }),
+  enormes: E({ sup: 1.36, cs: 0.1, ci: 0.42, w: 0.085, cv: -0.018, ap: 1, y: -0.02 }),
+  alarido: E({ sup: 1.2, cs: 0.11, ci: 0.36, w: 0.22, cv: -0.012, ab: 0.37, de: 0.3, le: 0.5, y: -0.04 }),
+  atonita: E({ sup: 1.3, cs: 0.14, ci: 0.16, w: 0.1, cv: -0.01, ap: 0.8 }),
 };
 const comun = { neutra: E({ w: 0.14 }), sonrisa: E({ sup: 0.88, w: 0.25, cv: 0.077, y: 0.015, cs: 0.03, ci: 0.06, mej: 0.4 }) };
 // para personajes de otros archivos: pj.expresiones (hechas con expresion()), pj.boca0, pj.labio, pj.sinMejillas

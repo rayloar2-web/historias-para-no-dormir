@@ -176,7 +176,7 @@ export function silbon() {
   const correa = mesh(new THREE.BufferGeometry(), M.saco, null, g); correa.frustumCulled = false;
   const caen = [[0.2, 2.1, 0.3], [-0.35, 2.5, -0.5], [0.75, 2.45, 0.9], [-0.15, 1.85, 1.2], [0.55, 2.95, -0.2], [-0.6, 3.0, 0.5]].map(([x, z, ry]) => { const h = hueso(); g.add(h); return { h, fin: V(x, 0.09, z), ry }; });
 
-  const E = { paso: 0, andar: 0, agache: 0, sienta: 0, doblar: 0, mano: 0, silba: 0, volca: 0, t: 0, saco: 1 };
+  const E = { paso: 0, andar: 0, agache: 0, sienta: 0, doblar: 0, mano: 0, silba: 0, volca: 0, t: 0, saco: 1, vaiven: 0 };
   const pie = (k, desfase) => {   // [z, altura] del tobillo respecto de la cadera; apoyado retrocede parejo (no patina)
     const c = (((k + desfase) % 2) + 2) % 2, u = c % 1, Z = PASO;
     if (c < 1) return [Z / 2 - Z * u, 0];
@@ -189,7 +189,7 @@ export function silbon() {
     const volca = E.volca, ag = Math.max(E.agache, 0.95 * suave(0, 0.55, volca)), si = suave(0, 1, E.sienta), an = E.andar * (1 - si), mk = suave(0, 1, E.mano);
     const aire = Math.sin(E.t * 1.5), dur = an * Math.cos(PI * (E.paso % 1)) ** 2;
     const a1 = 0.14 + 0.2 * E.doblar + 0.42 * ag - 0.02 * si, a2 = 0.24 + 0.22 * E.doblar + 0.3 * ag + 0.06 * si + 0.014 * aire;
-    cadera.position.set(0.06 * an * Math.sin(PI * E.paso), lerp(CADERA - 1.0 * ag - 0.11 * dur, 0.55, si), -0.35 * ag * (1 - si) - 0.3 * si);
+    cadera.position.set((0.06 + 0.08 * E.vaiven) * an * Math.sin(PI * E.paso), lerp(CADERA - 1.0 * ag - (0.11 + 0.1 * E.vaiven) * dur, 0.55, si), -0.35 * ag * (1 - si) - 0.3 * si);
     lomo.rotation.set(a1 + 0.03 * an * Math.sin(2 * PI * E.paso - 0.8), 0.06 * an * Math.sin(PI * E.paso), 0.03 * an * Math.sin(PI * E.paso - 0.4));
     pecho.rotation.set(a2, -0.07 * an * Math.sin(PI * E.paso), 0); pecho.scale.set(1 + 0.022 * aire, 1 + 0.012 * aire, 1 + 0.035 * aire);
     cuello.rotation.x = -0.05 * E.silba;
@@ -213,7 +213,8 @@ export function silbon() {
     const centro = H1.clone().add(V(0.82, -0.72 + 0.05 * an * Math.cos(2 * PI * E.paso), -0.55)).lerp(V(1.65, 0.82, 0.05), si);
     const frente = V(0.45, 1.85 - 0.25 * si, 1.45);
     centro.lerp(frente, v1); centro.y += 0.7 * Math.sin(PI * v1); centro.x += 0.6 * Math.sin(PI * v1);
-    bolsa.position.copy(centro); bolsa.rotation.set(lerp(0.12, 2.55, v2), 0, lerp(-0.28, -0.1, v2) + 0.28 * si * (1 - v2) + 0.03 * an * Math.sin(PI * E.paso - 1));
+    bolsa.position.copy(centro); bolsa.rotation.set(lerp(0.12, 2.55, v2), 0, lerp(-0.28, -0.1, v2) + 0.28 * si * (1 - v2) + (0.03 + 0.13 * E.vaiven) * an * Math.sin(PI * E.paso - 1));
+    bolsa.rotation.x += 0.09 * E.vaiven * an * Math.sin(2 * PI * E.paso - 1.4); bolsa.position.x += 0.1 * E.vaiven * an * Math.sin(PI * E.paso - 1);
     bolsa.visible = !!E.saco; bolsa.updateMatrix();
     const nudo = V(0, 0.66, 0).applyMatrix4(bolsa.matrix), culo = V(0, -0.45, -0.3).applyMatrix4(bolsa.matrix);
     // brazos
@@ -255,9 +256,9 @@ export function silbon() {
     pasos: (t) => api.caminar(t / SEG_PASO),
     agachar: set('agache'), sentar: set('sienta'), doblar: set('doblar'), silbar: set('silba'), mano: set('mano'), volcar: set('volca'),
     saco: (v = true) => { E.saco = v ? 1 : 0; aplicar(); },
-    respirar: set('t'),
+    respirar: set('t'), vaiven: set('vaiven'),
     borde: (k = 1) => { M.uBorde.value = k; },
-    reposo: () => { Object.assign(E, { paso: 0, andar: 0, agache: 0, sienta: 0, doblar: 0, mano: 0, silba: 0, volca: 0, t: 0, saco: 1 }); M.uBorde.value = 1; aplicar(); },
+    reposo: () => { Object.assign(E, { paso: 0, andar: 0, agache: 0, sienta: 0, doblar: 0, mano: 0, silba: 0, volca: 0, t: 0, saco: 1, vaiven: 0 }); M.uBorde.value = 1; aplicar(); },
   };
   g.pj = { nombre: 'silbon', g, cab: C.cab, torso: pecho, reposo: api.reposo };
   aplicar();
@@ -278,11 +279,12 @@ export function ala() {
 }
 
 // mano larga con antebrazo que nace bajo la puerta (a6b..a12a). Origen = donde sale, piso y=0, dedos hacia +z
-export function manoSilbon({ tam = 0.8, largo = 2.5 } = {}) {
+export function manoSilbon({ tam = 0.8, largo = 2.5, dedos = 2 } = {}) {
   const g = new THREE.Group(), M = materiales(), todo = grupo(null, g);
   const brazo = miembro(M.piel, todo, largo, 0.11, 0.055, 0.004);
-  const m = mano(M.piel, { tam, largo: 2, liso: true }); todo.add(m.g);
-  const E = { salir: 1, golpe: 0, palma: 0, mover: 0, t: 0 };
+  const m = mano(M.piel, { tam, largo: dedos, liso: true }); todo.add(m.g);
+  const abre0 = m.dedos.map(d => d[0].parent.rotation.y);
+  const E = { salir: 1, golpe: 0, palma: 0, mover: 0, t: 0, abre: null, solo: 0 };
   const aplicar = () => {
     const k = suave(0, 1, E.salir), p = suave(0, 1, E.palma), z = lerp(0.05, largo, k);
     todo.visible = E.salir > 0.001;
@@ -291,12 +293,13 @@ export function manoSilbon({ tam = 0.8, largo = 2.5 } = {}) {
     m.g.position.copy(W); m.g.rotation.set(0.16 * (1 - p) - 0.06 * p, 0, PI * p, 'YXZ');
     for (let i = 0; i < 5; i++) {
       const onda = E.mover * 0.22 * Math.sin(E.t * 3.1 - i * 1.3), g1 = i === 1 ? -0.75 * E.golpe : 0;   // índice que se levanta y golpea
-      const c = lerp(i === 4 ? 0.18 : 0.27, 0.07, p) + onda; m.curvar(i, [c * 0.6 + g1, c, c * 1.15]);
+      const c = lerp(i === 4 ? 0.18 : 0.27, 0.07, p) + onda; const x = E.abre === null ? 0 : 1 - suave(0, 1, clamp(E.abre * 1.5 - (i === 4 ? 0.5 : i * 0.12))); const r = i === 1 ? -0.12 * E.solo : 0.55 * E.solo; m.curvar(i, [c * 0.6 + g1 + 0.7 * x + r * 0.4, c + 0.8 * x + r, c * 1.15 + 0.8 * x + r]);
+      m.dedos[i][0].parent.rotation.y = abre0[i] * (E.abre === null ? 1 : lerp(0.25, 1.5, suave(0, 1, E.abre)));
     }
   };
   const set = n => (k = 1) => { E[n] = k; aplicar(); };
   g.pj = { nombre: 'manoSilbon', g };
   aplicar();
   // salir(k) entra/se retira · golpecito(k) 0..1 índice en alto (volver a 0 = golpea) · palma(k) palma arriba · acomodar(t,k) dedos que trabajan
-  return { g, mano: m, salir: set('salir'), golpecito: set('golpe'), palma: set('palma'), acomodar: (t, k = 1) => { E.t = t; E.mover = k; aplicar(); }, borde: k => { M.uBorde.value = k; } };
+  return { g, mano: m, solo: set('solo'), abrir: set('abre'), salir: set('salir'), golpecito: set('golpe'), palma: set('palma'), acomodar: (t, k = 1) => { E.t = t; E.mover = k; aplicar(); }, borde: k => { M.uBorde.value = k; } };
 }
