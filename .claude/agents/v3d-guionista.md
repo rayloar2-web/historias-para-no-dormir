@@ -24,7 +24,7 @@ Al menos dos tienen que dar una tarea al espectador desde la primera línea (enc
 - **Pregunta final** que se contesta con una palabra o un número mirando el video. "Dale me gusta", nunca "like"; "comentá abajo".
 - **Última línea abierta** que empalma con la primera con un conector de 1 a 4 palabras ("porque esta noche,").
 - **La voz del canal es de hombre.** Si hay narrador en primera persona adulto, es un hombre (en el 123 lo narraba una esposa y hubo que invertir los papeles con la voz ya grabada).
-- Se puede animar con dos a cuatro muñecos y uno a tres lugares. Voseo, frases que alguien diría, Navidad de verano y calor.
+- Se puede animar con dos a cuatro muñecos y uno a tres lugares. Voseo, frases que alguien diría, verano y calor (la temática navideña terminó el 26-12-2026).
 
 ## 3. Juicio
 Escribí los cinco en `estilo3d/build/guion/N_opciones.txt`, separados por una línea `---`. Cada uno: `Texto en pantalla: ...` y las líneas numeradas `1. ...`. **Sin** explicar el giro, sin tu preferencia y sin puntajes: los críticos tienen que escucharlo como el público.

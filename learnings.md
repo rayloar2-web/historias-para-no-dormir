@@ -156,6 +156,7 @@ Título fórmula "Si a las H:MM <situación concreta>, NO <acción>" + serie de 
 - 122 a las 9 h 23: 1.069 vistas, 12 me gusta (1,1%), 0 comentarios. Primer 3D que pasa 1.000, en línea con los planos (120: 1.138 a las 4 h). Interacción floja: contar segundos cuesta; en 123 se prueba elegir entre dos palabras.
 
 ## Serie LEYENDAS con Pulga y Coco (pedido del usuario, 2026-12-26)
+- **El usuario confirmó el 26/12 ("si, navidad ya paso"): desde el 124 (El Silbón, sale 2026-12-28T00:00Z) no hay más temática navideña.**
 - El usuario pidió videos de leyendas (El Silbón y otras) que expliquen quién es y qué hace, con el mismo estilo 3D y con Pulga y su perro Coco de protagonistas.
 - Formato: narra la voz del canal en tercera persona (es de hombre; Pulga no narra). Pulga y Coco VIVEN el encuentro y en el medio se explica: quién era, qué hace, cómo se reconoce, cómo se salva uno. Nada de lección quieta: cada dato aparece porque está pasando.
 - Datos de la leyenda verificados en dos fuentes antes de escribir; decir "cuentan" y respetar el país de origen. No inventar datos como tradición.
