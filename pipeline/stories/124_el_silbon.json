@@ -142,7 +142,9 @@
  },
  "voz": {
   "0": {
-   "seed": 7
+   "seed": 7,
+   "speed": 1.06,
+   "texto": "¡Si lo oís cerca, tranquilo! Si lo oís lejos... ¡corré!"
   },
   "1": {
    "seed": 7
@@ -178,7 +180,8 @@
    "seed": 7
   },
   "12": {
-   "seed": 7
+   "seed": 7,
+   "speed": 0.95
   }
  }
 }

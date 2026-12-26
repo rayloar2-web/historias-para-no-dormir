@@ -4,6 +4,7 @@ import { arcilla, fieltro, tela, metal, textura } from './materiales.js';
 import { cabezaBase, ojo, matPiel, mechones, pelos, casquete } from './personajes.js';
 import { brazo, noel1 } from './reparto.js';
 import { diente, oroMono, lazosMono } from './caja_viva.js';
+import { hueso as huesoMalla } from './props_silbon.js';
 
 const PIEL = '#edbb9c';
 const sph = (az, pol, r) => V(Math.sin(pol) * Math.sin(az) * r, Math.cos(pol) * r, Math.sin(pol) * Math.cos(az) * r);
@@ -266,6 +267,7 @@ export function coco() {
   // patas
   const delanteras = grupo(null, g); // se ocultan cuando el pecho ya está dentro de una boca
   const traseras = []; // bisagra en la cadera (para patalear)
+  const sentables = []; // para sentado(): bisagra trasera y su patita
   for (const s of [-1, 1]) for (const [z, atras] of [[0.34, false], [-0.56, true]]) {
     let pata = delanteras;
     if (atras) { const bis = grupo([s * 0.24, 0.78, -0.5], g); pata = grupo([-s * 0.24, -0.78, 0.5], bis); traseras.push(bis); }
@@ -274,7 +276,8 @@ export function coco() {
     const cv = new THREE.CatmullRomCurve3(pts), P = [];
     for (let i = 0; i < 80; i++) { const t = R() * 0.82, a = R() * 6.283, p = cv.getPointAt(t), o = V(Math.cos(a), 0, Math.sin(a)).multiplyScalar(0.16 - 0.075 * t); P.push([[p.clone().addScaledVector(o, 0.65), p.clone().add(o).add(V(0, -0.05, 0)), p.clone().addScaledVector(o, 1.1).add(V(0, -0.11 - R() * 0.04, 0))], 0.026]); }
     mechones(P, pc, pata);
-    mesh(esculpir(esfera(0.13, 32, 20), p => { p.y *= 0.68; p.z *= 1.3; if (p.z > 0.06) p.z *= 1 - 0.12 * Math.abs(Math.sin(p.x * 50)); }), crema, [s * (atras ? 0.28 : 0.25), 0.085, z + (atras ? 0.05 : 0.12)], pata);
+    const patita = mesh(esculpir(esfera(0.13, 32, 20), p => { p.y *= 0.68; p.z *= 1.3; if (p.z > 0.06) p.z *= 1 - 0.12 * Math.abs(Math.sin(p.x * 50)); }), crema, [s * (atras ? 0.28 : 0.25), 0.085, z + (atras ? 0.05 : 0.12)], pata);
+    if (atras) sentables.push({ s, bis: traseras.at(-1), patita });
     if (atras) { elip(pata, canela, [s * 0.24, 0.73, z + 0.06], [0.16, 0.27, 0.25]); pelaje(pata, pc, [s * 0.24, 0.73, z + 0.06], [0.16, 0.27, 0.25], 90, [0, -1, -0.5], 0.17, 0.032, R, u => u.x * s > 0 || u.z < 0); }
   }
   // cuerpo (se infla al respirar)
@@ -342,7 +345,8 @@ export function coco() {
   let ab = 0;
   const boca = k => { ab = k; mand.rotation.x = 0.55 * k; dentro.visible = fondo.visible = k > 0.08; };
   // k 0..1: baja la cabeza hasta oler el piso
-  const olfatear = (k, t = 0) => { cue.rotation.x = 1.55 * k; cue.position.y = 0.92 - 0.15 * k; cab.rotation.x = -0.72 * k + 0.05 * k * Math.sin(t * 17); };
+  let sent = 0, husm = 0;
+  const olfatear = (k, t = 0) => { husm = k; cue.rotation.x = 1.55 * k; cue.position.y = 0.92 + 0.14 * sent - 0.15 * k; cab.rotation.x = -0.72 * k + 0.05 * k * Math.sin(t * 17); };
   // t s, k amplitud: menea la cola
   const menear = (t, k = 1) => { cola.rotation.set(0, Math.sin(t * 11) * 0.25 * k, Math.sin(t * 11) * 0.6 * k); };
   // caras: neutra, contento (boca abierta), alerta
@@ -352,8 +356,25 @@ export function coco() {
     cj.forEach(q => q.position.y = 0.15 + (n === 'alerta' ? 0.04 : n === 'contento' ? 0.018 : 0));
     c.rotation.z = n === 'contento' ? -0.1 : 0; oArr.rotation.z = n === 'alerta' ? 0.14 : 0; oCai.rotation.z = n === 'alerta' ? -0.14 : 0;
   };
-  const reposo = () => { olfatear(0); menear(0, 0); traseras.forEach(p => p.rotation.x = 0); };
+  // k 0..1: cadera al piso, pecho alzado, patas traseras dobladas (llamar después de reposo/olfatear/vivo)
+  const sentado = (k = 1) => {
+    sent = k; torso.rotation.x = -0.62 * k; torso.position.y = 0.82 - 0.24 * k; torso.position.z = -0.12 + 0.02 * k;
+    cue.position.y = 0.92 + 0.14 * k - 0.15 * husm; cue.position.z = 0.3 - 0.07 * k;
+    for (const { s, bis, patita } of sentables) { bis.position.set(s * (0.24 + 0.09 * k), 0.78 - 0.5 * k, -0.5 + 0.02 * k); bis.rotation.x = -1.36 * k; patita.rotation.x = 1.36 * k; }
+  };
+  // k -1 gachas (las dos caen a los costados) .. 0 como son .. 1 paradas. Llamar DESPUÉS de cara()
+  const orejas = (k = 0) => {
+    const g_ = Math.max(0, -k), a = Math.max(0, k);
+    oArr.rotation.set(-0.55 * g_, 0, -1.55 * g_ + 0.16 * a); oCai.rotation.set(-0.6 * g_, 0, 0.28 * g_ - 0.55 * a);
+  };
+  // hueso(v): atravesado en la boca (hueso de perro, se lee de frente). Se crea la primera vez
+  let hu = null;
+  const conHueso = (v = true) => {
+    if (!hu) { if (!v) return null; hu = huesoMalla({ largo: 0.66, r: 0.085 }); hu.position.set(0, -0.155, 0.5); hu.rotation.set(Math.PI / 2, 0, 0.07); c.add(hu); }
+    hu.visible = !!v; return hu;
+  };
+  const reposo = () => { olfatear(0); menear(0, 0); traseras.forEach(p => p.rotation.x = 0); sentado(0); oArr.rotation.x = oCai.rotation.x = 0; };
   const respirar = t => { const s = Math.sin(t * (2.6 + 4 * ab) + 0.4); torso.scale.set(1 + 0.014 * s, 1 + 0.018 * s, 1); };
   cara(); reposo();
-  return g.pj = { nombre: 'coco', g, torso, cab, c, cuello: cue, cola, mandibula: mand, cara, boca, olfatear, menear, reposo, ojos, respirar, delanteras, traseras };
+  return g.pj = { nombre: 'coco', g, torso, cab, c, cuello: cue, cola, mandibula: mand, cara, boca, olfatear, menear, reposo, ojos, respirar, delanteras, traseras, sentado, orejas, hueso: conHueso };
 }
