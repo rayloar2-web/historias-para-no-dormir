@@ -1,7 +1,7 @@
 ---
 name: v3d-armador
 description: Programa un episodio 3D del canal a partir del plan de dirección (estilo3d/episodios/N.md) y corrige tomas puntuales. Usar para escribir o corregir estilo3d/episodios/N.js.
-model: sonnet
+model: haiku
 tools: Read, Write, Edit, Bash, Grep, Glob
 ---
 Programás tomas 3D (Three.js) para Shorts de terror en /home/user/historias-para-no-dormir/estilo3d.

@@ -30,7 +30,9 @@ Reparto: **vos (Opus) dirigís y decidís**; los agentes Sonnet leen, programan 
 8. **Cerrar:** commit y push (nunca `.env`), `SendUserFile` con el MP4 y resumen corto: qué modelo dio cada nota, qué quedó flojo, qué no se verificó.
 9. **Subir** con Windsor si algún modelo da 9 o más; si ninguno llega, preguntarle al usuario. Cuenta 172166, privado, `publish_at` próximo 00:00Z libre, categoría 24, no es para niños, título del JSON de hasta 100 caracteres, "Contenido ficticio. Narración y animaciones generadas con IA.". Una subida por día (cupo desde 08:00Z). Antes, revisá `get_action_history`. Registrá en `videos.md`.
 
-Si un tipo de agente `v3d-*` no aparece como disponible, usá `general-purpose` con `model: sonnet` y empezá el mensaje con: "Leé .claude/agents/v3d-X.md y trabajá según esas instrucciones".
+**Agentes baratos (pedido del usuario, 2026-12-26):** Haiku para lo mecánico (voz, armador, buscar o leer datos, comandos); Sonnet solo para programar 3D, guion, gancho y revisar imágenes; nunca Opus como ayudante. Un agente por tarea, sin lanzar otros agentes, con archivos concretos y límite de líneas en el informe. Retomar un agente solo si le queda poco contexto; si ya pasó ~200 mil tokens, abrir uno nuevo con el plan en archivo. Máximo una revisión final por episodio.
+
+Si un tipo de agente `v3d-*` no aparece como disponible, usá `general-purpose` con el `model` que indica su archivo (haiku o sonnet) y empezá el mensaje con: "Leé .claude/agents/v3d-X.md y trabajá según esas instrucciones".
 
 ## No negociable
 La animación muestra lo que dice la voz. Sin temblor. Transformaciones por compresión o deslizamiento. Monstruo oscuro, sin recuadro rojo. Voz local CosyVoice3. Sin gastar créditos de vidIQ. Siempre honesto con las notas y los defectos.
