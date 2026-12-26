@@ -142,3 +142,7 @@ Título fórmula "Si a las H:MM <situación concreta>, NO <acción>" + serie de 
 - Aun con 67,7% frenó en 1.186 vistas y 1,3% de me gusta: la retención sola no rompió el techo. Falta interacción.
 - Ojo: duración media de Windsor (45,9 s) dividida por 67,65% daría un video de 68 s y el archivo dura 54,6 s. Comparar porcentajes entre videos, no convertirlos a segundos.
 - 121: 2 vistas, sin datos útiles. El resto del canal casi no sumó vistas hoy.
+
+### 2026-12-26 01:20Z: el 122 SÍ se reparte
+- 122 (3D, regalo): 233 vistas y 7 me gusta (3,0%) a 1 h 20. El 120 tenía 640 a 1 h 10: arranca más lento, pero hay reparto. El 121 sigue en 2.
+- Descartado: que YouTube no reparta nada con el estilo 3D, el canal nuevo o el horario de las 21. El 121 fue un caso puntual; el fallo de Shorts del 24/12 sigue siendo lo más probable, sin confirmar. También cambiaron la descripción del canal y la aclaración "para adultos": no se puede separar su efecto; mantener ambas.

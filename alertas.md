@@ -16,3 +16,4 @@
 - 116 "Pasos en el techo" (NO SALGAS): 1.000 vistas AVISADO 2026-12-24 (~1.200 vistas, 2 comentarios). Próximo: 5.000.
 - 120 "¿Quién sobra?" (5 sospechosos): 1.000 vistas AVISADO 2026-12-24 (1.171 vistas en 22 h, 15 likes, 1 comentario). Próximo: 5.000.
 - 015 "Te llaman por tu nombre desde afuera": 500 vistas AVISADO 2026-12-24 (688 vistas). Próximo: 1.000.
+- 2026-12-26 01:20Z: 122 «Un REGALO se tragó a mi perro» (ajhrNxUOJic) pasó 100 vistas (233, 7 me gusta).
