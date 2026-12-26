@@ -6,6 +6,7 @@ import { silbon, ala, manoSilbon } from '../lib/silbon.js';
 import { filaHuesos, huesosRodando, cartelNumero, sombraChina, hueso } from '../lib/props_silbon.js';
 import { pulga } from '../lib/reparto.js';
 import { coco } from '../lib/familia.js';
+import { textura } from '../lib/materiales.js';
 import { cortes, camara, avance, parpadeo, ant, mundo } from '../lib/episodio.js';
 import { rostro, caraEn, hablar } from '../lib/caras.js';
 import { pista, resorte, vivo, articular } from '../lib/movimiento.js';
@@ -53,27 +54,57 @@ export default async function (T) {
   const enVidrio = (t, x, y, s = 0.9, z = -3.55) => { al.g.visible = true; al.g.position.set(x, y, z); al.g.scale.set(s, s, s * 0.3); al.respirar(t); al.borde(0.55); };
   const luzPu = (p, a, i = 12, color = 0xffc090) => ({ p, a, i, color });
 
-  // cuadro de apertura y cierre (u<0 al final para empalmar)
+  // cuadro de apertura y cierre (u = tiempo global; u<0 al final para empalmar)
   const A0 = [{ p: [-0.5, 2.7, 8], l: [-0.62, 2.12, -2.5], f: 31 }, { p: [-0.55, 2.68, 7.6], l: [-0.62, 2.12, -2.5], f: 30.6 }];
-  const apertura = (u, cara = 'preocupada') => {
-    ponerPu(-1.65, -2.2, 1.2); pu.cab.rotation.z = -0.2; pu.cab.rotation.x = 0.02; vivo(pu, u, { semilla: 2, cuanto: 0.5 });
-    const mira = pista(u, [[0, 0], [0.5, 0], [0.9, 1]]); pu.cab.rotation.y -= 0.3 * mira;
-    const arrima = pista(u, [[-1.4, 0], [1.3, 1]]); pu.g.position.z -= 0.1 * arrima; pu.torso.rotation.z -= 0.11 * arrima; pu.cab.rotation.z -= 0.08 * arrima;
-    caraEn(pu, u, [[-9, cara]], { mira: [-0.55 * mira, 0.05] });
-    ponerCo(0.28, -1.75, -0.42, { t: u, mira: [0.1, 0] });
-    return { expo: 1.0, sub: 0.8, apert: 1.2, viento: 2.6, luzCara: luzPu([-0.2, 4, 3], [-1.0, 2.1, -2], 11), borde: [{ p: [-2.2, 3.4, -2.6], i: 5 }] };
+  // el Silbón en la ventana: sube en a12b, está en el cuadro 0, se agacha bajo el marco (cerca..tranquilo), vuelve más pegado (lejos) y se inclina (corré)
+  const vigia = u => {
+    const y = pista(u, [[-1.5, 0.1], [-0.12, 3.05], [0.3, 3.05], [0.82, 0.1], [1.84, 0.1], [2.38, 3.02]]), cerca = u > 1.2 ? 1 : 0, inclina = pista(u, [[2.45, 0], [3.05, 1]]), sigue = pista(u, [[3.0, 0], [4.7, 1]]);
+    al.g.visible = true; al.g.position.set(-0.76 - 0.34 * inclina, y - 0.18 * inclina, -3.55 + 0.1 * cerca); const s = 0.85 + 0.15 * cerca + 0.05 * sigue;
+    al.g.scale.set(s, s, s * 0.3); al.g.rotation.z = 0.27 * inclina + 0.05 * sigue; al.cab.rotation.x += 0.12 * inclina; al.respirar(u); al.borde(0.2);
   };
+  const apertura = u => {
+    const gira = pista(u, [[0.36, 0], [0.9, 1], [1.3, 1], [1.82, 0]]);   // se da vuelta a mirar: ya no hay nadie
+    const salto = (a, b) => Math.sin(PI * clamp((u - a) / (b - a)));   // saltito en cada giro: los pies no patinan
+    ponerPu(-1.62, -1.1, lerp(1.2, 2.3, gira), 0.11 * (salto(0.36, 0.9) + salto(1.3, 1.82))); pu.cab.rotation.z = -0.14 * (1 - gira); pu.cab.rotation.x = 0.02; vivo(pu, u, { semilla: 2, cuanto: 0.5 });
+    pu.cab.rotation.y += 0.15 * gira + 0.55 * (pista(u + 0.13, [[0.36, 0], [0.9, 1], [1.3, 1], [1.82, 0]]) - gira);   // la cabeza va adelante del cuerpo
+    caraEn(pu, u, [[-9, 'preocupada'], [1.3, 'aliviada', { dur: 0.3 }]], { mira: [lerp(0.35, -0.1, gira), 0.05] });
+    ponerCo(0.28, -1.75, -0.42, { t: u, mira: [0.1, 0] }); vigia(u);
+    return { expo: 1.0, sub: 0.8, apert: 1.0, viento: 2.6, luzCara: luzPu([-0.2, 4, 3], [-1.0, 2.1, -1.5], 11), borde: [{ p: [-2.2, 3.4, -2.6], i: 5 }] };
+  };
+  // pasto que se abre al paso de algo (a1b) y sombra del ala entrando por el borde del muro
+  const matas = new THREE.Group(); ex.add(matas);
+  const mmata = new THREE.MeshStandardMaterial({ color: 0xc4e8b4, emissive: 0x24483a, roughness: 0.85 });
+  const gbri = new THREE.ConeGeometry(0.04, 1, 4); gbri.translate(0, 0.5, 0);
+  const tufos = Array.from({ length: 54 }, (_, i) => { const g = new THREE.Group(), r = n => (Math.sin((i + 1) * 12.9898 + n * 78.233) * 43758.5453 % 1 + 1) % 1;
+    for (let j = 0; j < 9; j++) { const b = new THREE.Mesh(gbri, mmata); b.rotation.set((r(j) - .5) * .5, 0, (j - 4) * .1 + (r(j + 9) - .5) * .2); b.scale.set(1.3, (0.85 + 0.55 * r(j + 20)), 1.3); b.position.x = (r(j + 30) - .5) * .12; g.add(b); }
+    const x = -4.0 + (i % 18) * 0.2 + (r(1) - .5) * .12, z = 2.3 + Math.floor(i / 18) * 0.42 + (r(2) - .5) * .2; g.position.set(x, 0, z); g.scale.setScalar(0.95 + 0.3 * r(3)); matas.add(g); return { g, x, z }; });
+  const tsom = textura(256, 746, c => { c.filter = 'blur(2px)'; c.fillStyle = '#070512';
+    c.beginPath(); c.moveTo(66, 190); c.quadraticCurveTo(70, 82, 98, 80); c.quadraticCurveTo(126, 108, 154, 80); c.quadraticCurveTo(182, 84, 188, 190); c.closePath(); c.fill();   // copa hundida
+    c.beginPath(); c.moveTo(4, 222); c.quadraticCurveTo(40, 172, 126, 176); c.quadraticCurveTo(215, 172, 250, 218); c.quadraticCurveTo(190, 204, 126, 212); c.quadraticCurveTo(60, 206, 4, 222); c.closePath(); c.fill();   // ala ancha
+    c.beginPath(); c.moveTo(96, 205); c.lineTo(156, 205); c.lineTo(166, 232); c.lineTo(140, 270); c.lineTo(138, 318); c.lineTo(112, 318); c.lineTo(108, 262); c.closePath(); c.fill();   // cara flaca, pera y cuello largo
+    // hombros en punta, bolsa al costado y jirones
+    c.beginPath(); c.moveTo(112, 310); c.lineTo(72, 322); c.quadraticCurveTo(2, 300, 0, 400); c.lineTo(14, 480); c.lineTo(0, 540); c.lineTo(34, 510); c.lineTo(48, 746); c.lineTo(186, 746); c.lineTo(192, 520); c.lineTo(222, 560); c.lineTo(212, 470); c.lineTo(240, 488); c.lineTo(214, 346); c.lineTo(138, 310); c.closePath(); c.fill(); });
+  tsom.wrapS = tsom.wrapT = THREE.ClampToEdgeWrapping;
+  const somala = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 3.35), new THREE.MeshBasicMaterial({ map: tsom, transparent: true, opacity: 0.85, depthWrite: false }));
+  somala.position.set(-2.1, 1.675, 1.775); ex.add(somala);
 
   const tomas = [
-    { id: 'a0', en: [0, 0], foto: 0.6, cam: A0, pose: ({ t }) => ({ ...apertura(t), ov: t < 2.3 ? [{ tipo: 'gancho' }] : [] }) },
-    // la sombra altísima cruza despacio por detrás del vidrio
+    { id: 'a0', en: [0, 0], foto: 0.05, cam: A0, pose: ({ tg }) => ({ ...apertura(tg), u: tg, ov: tg < 2.3 ? [{ tipo: 'gancho' }] : [] }) },
+    // "lejos": vuelve a subir, más pegado al vidrio, y en "corré" se le inclina encima
     { id: 'a0b', en: [0, 5], foto: 0.75, cam: [A0[1], { p: [-0.65, 2.7, 7.0], l: [-0.68, 2.3, -2.5], f: 30 }],
-      pose: ({ t, tg, d, T }) => { const o = apertura(T(0, 5) + 1.6 + t, 'neutra'); const k = clamp(t / d), c = 0.55 * k + 0.45 * suave(0, 1, k); enVidrio(t, lerp(-2.9, -0.45, c), 3.02 + 0.07 * Math.abs(Math.sin(c * PI * 2.5)), 0.92); al.g.rotation.z = 0.05 * Math.sin(c * PI * 2.5); return { ...o, ov: tg < 2.3 ? [{ tipo: 'gancho' }] : [] }; } },
-    { id: 'a1a', en: [1, 0], ext: true, cam: [{ p: [0.6, 2.6, 17], l: [0, 3.5, 0], f: 40 }, { p: [0.2, 2.5, 15.6], l: [-0.1, 3.4, 0], f: 40 }],
-      pose: () => ({ expo: 0.95, sub: 0.8, apert: 0.6, viento: 1.2 }) },
+      pose: ({ tg }) => ({ ...apertura(tg), u: tg, ov: tg < 2.3 ? [{ tipo: 'gancho' }] : [] }) },
+    // cerca se oye: está LEJOS, chico y clarísimo contra la luna, viniendo para el rancho
+    { id: 'a1a', en: [1, 0], ext: true, foto: 0.6, cam: [{ p: [-3.5, 2.4, 19], l: [-3.7, 4.0, 0], f: 40 }, { p: [-3.4, 2.4, 17.6], l: [-3.5, 3.9, 0], f: 40 }],
+      pose: ({ t }) => { const S = 0.95, ry = 1.15; sil.g.visible = true; sil.reposo(); const dz = sil.caminar(0.25 + t / 0.85) * S; sil.respirar(t); sil.vaiven(1); sil.borde(0.3); sil.g.scale.setScalar(S); sil.g.rotation.y = ry; sil.g.position.set(-7.4 + Math.sin(ry) * dz, 0, -20 + Math.cos(ry) * dz);
+        campo.luna.position.set(-7.6, 5.6, -31); campo.luna.scale.setScalar(2.5);
+        return { expo: 0.95, sub: 0.8, apert: 0.4, viento: 1.2 }; } },
     // silbido FUERTE: afuera no hay nadie
-    { id: 'a1b', en: [1, 5], ext: true, cam: [{ p: [-4.2, 2.3, 9], l: [-2.4, 2.1, 0], f: 36 }, { p: [1.0, 2.3, 9], l: [-0.2, 2.1, 0], f: 36 }],
-      pose: () => ({ expo: 0.95, sub: 0.8, apert: 0.8, viento: 2.2, silueta: false }) },
+    { id: 'a1b', en: [1, 5], ext: true, foto: 0.7, cam: [{ p: [-2.9, 2.3, 10.2], l: [-2.25, 2.0, 0], f: 36 }, { p: [-1.75, 2.2, 7.4], l: [-1.65, 1.95, 0], f: 36 }],
+      pose: ({ t, k }) => { matas.visible = somala.visible = true;
+        const cx = lerp(-3.05, -1.75, suave(0, 1, k)), abre = pista(t, [[0.05, 0], [0.55, 1]]);
+        tufos.forEach(q => { const dx = q.x - cx, peso = Math.exp(-((dx / 0.8) ** 4)); q.g.scale.y = (1 - 0.82 * Math.exp(-((dx / 0.45) ** 4)) * abre); q.g.rotation.z = -Math.tanh(dx * 5) * 1.25 * peso * abre + 0.07 * Math.sin(t * 2.2 - q.x * 1.4 - q.z); q.g.rotation.x = 0.25 * peso * abre; });
+        tsom.offset.x = pista(t, [[0.1, 0.95], [0.9, 0.36], [1.9, 0.04]]);
+        return { expo: 0.95, sub: 0.8, apert: 0.8, viento: 2.2, silueta: false }; } },
     { id: 'a1c', en: [1, 11], foto: 0.75, cam: [{ p: [0.6, 2.5, 3.4], l: [-1.25, 2.25, -2.2], f: 32 }, { p: [0.45, 2.5, 3.0], l: [-1.25, 2.25, -2.2], f: 32 }],
       pose: ({ t, T }) => { const r = T(1, 13) - 0.1, k = resorte(t, r, { rebote: 0.25 }); const gira = pista(t, [[r - 0.45, 0], [r + 0.1, 1]]); ponerPu(-1.55, -2.0, lerp(1.2, 0.45, gira), 0.06 * Math.sin(PI * gira)); pu.cab.rotation.z = -0.2 * (1 - k) + 0.1 * k; vivo(pu, t, { semilla: 4 });
         caraEn(pu, t, [[0, 'desconfiada'], [r, 'risa'], [r + 0.66, 'sonrisa']], { mira: [0.1, 0] });
@@ -208,12 +239,12 @@ export default async function (T) {
         return { expo: 1.05, sub: 0.82, azul: 0.85, apert: 1.8, foco: cam.position.distanceTo(V(0.3, 1.65, -1.1)), luzCara: luzPu([1.2, 3, 1], [0.2, 1.6, -1.3], 9, 0xffd0a8), borde: [{ p: [-1.2, 2.6, -2], i: 5 }] }; } },
     // la mano abierta frente a Coco: ¿se lo devolvés?
     { id: 'a12a', en: [12, 0], foto: 0.6, cam: [{ p: [0.2, 3.35, 6.3], l: [0.0, 1.2, -1.5], f: 33 }, { p: [0.18, 3.25, 5.9], l: [0.0, 1.2, -1.5], f: 33 }],
-      pose: ({ t }) => { ponerCo(-0.68, -1.35, 0.55, { t, orejas: -0.8, mira: [0.2, 0] }); co.cab.rotation.y += -0.15;
-        ofrece.salir(pista(t, [[0, 0.75], [0.6, 1]])); ofrece.palma(1); ofrece.abrir(pista(t, [[0.15, 0], [1.6, 0.85]])); ofrece.g.position.set(2.3, 0.12, -0.25); ofrece.g.rotation.y = -1.66; ofrece.g.rotation.z = -0.55; ofrece.borde(3.2);
+      pose: ({ t, k }) => { ponerCo(-0.68, -1.35, 0.55, { t, orejas: -0.8, mira: [0.2, 0] }); co.cab.rotation.y += -0.15;
+        ofrece.salir(pista(t, [[0, 0.75], [0.6, 1]])); ofrece.palma(1); ofrece.abrir(pista(t, [[0.15, 0], [1.6, 0.85]])); ofrece.g.position.set(lerp(2.85, 1.9, k), 0.12, -0.25); ofrece.g.rotation.y = -1.66; ofrece.g.rotation.z = -0.55; ofrece.borde(3.2);
         ponerPu(0.55, -2.25, -0.45); vivo(pu, t, { semilla: 14, cuanto: 0.5 }); const m = pista(t, [[0.9, 0], [1.3, 1], [2.3, 1], [2.7, 0]]); pu.cab.rotation.x = 0.08; pu.cab.rotation.y += -0.1 * m;
         caraEn(pu, t, [[0, 'atonita']], { mira: [lerp(-0.2, -0.55, m), lerp(-0.3, -0.05, m)] });
         return { ov: [{ tipo: 'carta', l1: '¿SE LO DEVOLVÉS?', l2: 'SÍ / NO' }], expo: 1.05, sub: 0.81, azul: 0.8, apert: 0.9, foco: 7, luzCara: luzPu([0.6, 3.8, 2.4], [-0.3, 1.8, -1.4], 10, 0xffd0a8), borde: [{ p: [1.4, 2.2, -0.6], i: 4 }] }; } },
-    { id: 'a12b', en: [12, 10], cam: [{ p: [-0.45, 2.72, 8.4], l: [-0.62, 2.12, -2.5], f: 31.4 }, A0[0]], pose: ({ t, d }) => ({ ...apertura(t - d), ov: [], u: t - d }) },
+    { id: 'a12b', en: [12, 10], foto: 0.7, cam: [{ p: [-0.45, 2.72, 8.4], l: [-0.62, 2.12, -2.5], f: 31.4 }, A0[0]], pose: ({ t, d }) => ({ ...apertura(t - d), ov: [], u: t - d }) },
   ];
   const TT = T;
   const W = cortes(T, tomas);
@@ -224,7 +255,7 @@ export default async function (T) {
 
   let escena = sc;
   const base = () => {
-    pu.g.visible = co.g.visible = false; lejos.g.visible = al.g.visible = sil.g.visible = false; al.silbar(0);
+    pu.g.visible = co.g.visible = false; lejos.g.visible = al.g.visible = sil.g.visible = false; al.silbar(0); al.g.rotation.set(0, 0, 0); al.cab.rotation.x = 0.14; sil.g.scale.setScalar(1); matas.visible = somala.visible = false;
     pu.g.scale.setScalar(1); pu.cab.rotation.set(0, 0, 0); pu.cab.scale.set(1, 1, 1); pu.torso.rotation.set(0, 0, 0); pu.torso.position.set(0, 0.78, 0); pu.torso.scale.set(1, 1, 1); pu.cara('neutra'); pu.reposo(); patas(0, 0);
     co.reposo(); co.g.position.set(0, 0, 0); co.cab.rotation.set(0, 0, 0); co.torso.rotation.z = 0; co.cara(); co.hueso(false);
     [...manos, ofrece].forEach(m => { m.g.scale.set(1, 1, 1); m.g.rotation.set(0, 0, 0); m.golpecito(0); m.palma(0); m.acomodar(0, 0); m.salir(0); });
