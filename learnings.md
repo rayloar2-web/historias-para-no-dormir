@@ -146,3 +146,9 @@ Título fórmula "Si a las H:MM <situación concreta>, NO <acción>" + serie de 
 ### 2026-12-26 01:20Z: el 122 SÍ se reparte
 - 122 (3D, regalo): 233 vistas y 7 me gusta (3,0%) a 1 h 20. El 120 tenía 640 a 1 h 10: arranca más lento, pero hay reparto. El 121 sigue en 2.
 - Descartado: que YouTube no reparta nada con el estilo 3D, el canal nuevo o el horario de las 21. El 121 fue un caso puntual; el fallo de Shorts del 24/12 sigue siendo lo más probable, sin confirmar. También cambiaron la descripción del canal y la aclaración "para adultos": no se puede separar su efecto; mantener ambas.
+
+## 2026-12-26: tribunal de guiones, prueba a ciegas
+- Pedido del usuario: muchos guiones distintos y que el juicio separe al que retiene del que solo atrae a simple vista. `tribunal.py --guion` + agente `v3d-guionista`.
+- Prueba con 6 guiones publicados, dos pasadas. RETIENE (promedio) contra retención real: 120 8,4/67,7% · 013 7,6/41,5% · 010 7,2/50,5% · 012 6,6/47,5% · 011 6,5/33,7% · 009 5,9/25%. Acertó el mejor y los dos peores; confundió el orden de los del medio.
+- Límites: solo 6 videos, con distinto estilo, voz y duración. Sirve para ordenar y descartar, no para predecir vistas. Sumar cada episodio nuevo a la prueba.
+- Dónde se van: en la unión de dos cuentos (009), en listas de reglas (011, 012), en chistes sueltos (120, línea 7).
