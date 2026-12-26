@@ -36,22 +36,22 @@
  "voice_gain": 1.5,
  "engine": "vidiq",
  "voice_dir": "pipeline/voice/124",
- "voice_tempo": 1.25,
+ "voice_tempo": 1.3,
  "audio": "soft",
  "max_pause": {
-  "0": 0.3,
-  "1": 0.3,
-  "2": 0.3,
-  "3": 0.3,
-  "4": 0.3,
-  "5": 0.3,
-  "6": 0.3,
-  "7": 0.3,
-  "8": 0.3,
-  "9": 0.3,
-  "10": 0.3,
-  "11": 0.3,
-  "12": 0.3
+  "0": 0.24,
+  "1": 0.24,
+  "2": 0.24,
+  "3": 0.24,
+  "4": 0.24,
+  "5": 0.24,
+  "6": 0.24,
+  "7": 0.24,
+  "8": 0.24,
+  "9": 0.15,
+  "10": 0.24,
+  "11": 0.24,
+  "12": 0.24
  },
  "lines": [
   "Si lo oís cerca, tranquilo. Si lo oís lejos, corré.",
@@ -63,24 +63,25 @@
   "Pero algo se sentó en la puerta, volcó la bolsa y empezó a contar.",
   "Si nadie lo escucha contar, al amanecer alguien de la casa no despierta.",
   "Así que Pulga contó con él. Doscientos tres, doscientos cuatro, doscientos cinco.",
-  "Ahí paró. Me falta uno, dijo. Y el silbido sonó lejísimos.",
+  "Ahí paró. Dijo: me falta uno. Y el silbido sonó lejísimos.",
   "¡Ladrá, Coco! Pero Coco no podía.",
   "Tenía un hueso en la boca. El que había traído a la tarde.",
   "¿Vos se lo devolvés o no? Comentá sí o no, dale me gusta, porque"
  ],
  "gaps": {
-  "0": 1.4,
-  "3": 1.2,
-  "6": 0.4,
-  "9": 1.8,
-  "10": 0.4
+  "0": 1.42,
+  "3": 1.6,
+  "6": 0.3,
+  "9": 1.608,
+  "10": 0.3,
+  "11": 0.25
  },
  "cues": [
   {
    "type": "silbido",
    "line": 0,
    "word": 9,
-   "dt": 0.1,
+   "dt": 0.647,
    "gain": 0.6,
    "dist": 0
   },
@@ -88,16 +89,16 @@
    "type": "silbido",
    "line": 3,
    "word": 14,
-   "dt": 0.1,
-   "gain": 0.25,
+   "dt": 0.539,
+   "gain": 0.355,
    "dist": 1
   },
   {
    "type": "silbido",
    "line": 9,
-   "word": 11,
-   "dt": 0.2,
-   "gain": 0.1,
+   "word": 10,
+   "dt": 0.691,
+   "gain": 0.2,
    "dist": 2
   },
   {
@@ -135,10 +136,36 @@
    "line": 11,
    "word": 5,
    "gain": 0.5
+  },
+  {
+   "type": "ladrido",
+   "line": 5,
+   "word": 1,
+   "dt": 0.011,
+   "gain": 0.4,
+   "var": 0
+  },
+  {
+   "type": "ladrido",
+   "line": 5,
+   "word": 1,
+   "dt": 0.361,
+   "gain": 0.4,
+   "var": 1
+  },
+  {
+   "type": "ladrido",
+   "line": 5,
+   "word": 1,
+   "dt": 0.711,
+   "gain": 0.4,
+   "var": 2
   }
  ],
  "tempo_linea": {
-  "12": 1.2
+  "11": 1.25,
+  "12": 1.191,
+  "9": 1.291
  },
  "voz": {
   "0": {
@@ -171,7 +198,7 @@
    "seed": 7
   },
   "9": {
-   "seed": 7
+   "seed": 11
   },
   "10": {
    "seed": 7
@@ -180,8 +207,8 @@
    "seed": 7
   },
   "12": {
-   "seed": 7,
-   "speed": 0.95
+   "seed": 23,
+   "speed": 0.92
   }
  }
 }

@@ -184,6 +184,68 @@ def wr(path, x):
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
         w.writeframes((x * 32767).astype("<i2").tobytes())
 # --- cues puntuales por (linea, palabra): se suman a music compensando bed_gain ---
+# --- silbido de El Silbon: siete notas que suben, silbado por una persona. Va en pista aparte (ni bed_gain ni recorte en music.wav) ---
+def _silbido(dist=0):
+    """dist 0 cerca (nitido, casi al oido), 1 lejos (sin agudos, campo abierto), 2 lejisimos. Pico 1.0."""
+    rs = np.random.RandomState(124)   # misma toma en las tres distancias
+    durs_ = (0.19, 0.15, 0.17, 0.155, 0.19, 0.18, 0.37); L = int(sum(durs_) * SR); u = np.arange(L) / SR
+    midi = (84, 86, 88, 89, 91, 93, 95)                      # do re mi fa sol la si (do6)
+    cents = (-12, 6, -8, 9, -5, 7, -10)                      # afinacion humana
+    b = np.concatenate([[0], np.cumsum(durs_)]); pit = np.zeros(L); amp = np.zeros(L)
+    for k, d in enumerate(durs_):
+        m = (u >= b[k]) & (u < b[k + 1] if k < 6 else True); v = u[m] - b[k]
+        pit[m] = midi[k] + cents[k] / 100 - (1.8 if k == 0 else 0.6) * np.exp(-v / (0.05 if k == 0 else 0.028))   # ataca desde abajo
+        amp[m] = (0.45 + 0.55 * np.clip(v / 0.035, 0, 1)) * (1 - 0.35 * np.clip((v - d + 0.03) / 0.03, 0, 1)) * (0.82 + 0.03 * k)
+    def _suave(x, seg):   # media movil: portamento y ruido lento
+        h = np.hanning(max(3, int(seg * SR))); h /= h.sum(); r_ = len(h)
+        return np.convolve(np.pad(x, r_, mode="edge"), h, "same")[r_:-r_]
+    pit = _suave(pit, 0.16)
+    vib = (0.35 + 0.30 * np.clip((u - b[6] - 0.05) / 0.15, 0, 1)) * np.sin(2 * np.pi * np.cumsum(5.6 + 0.5 * np.sin(2.3 * u)) / SR)
+    jit = _suave(rs.randn(L), 0.03); jit *= 0.10 / (jit.std() + 1e-9)
+    f = 440 * 2 ** ((pit + vib + jit - 69) / 12); ph_ = 2 * np.pi * np.cumsum(f) / SR
+    trem = _suave(rs.randn(L), 0.04); trem *= 0.12 / (trem.std() + 1e-9)
+    env = _suave(amp, 0.012) * (1 + trem) * np.clip(u / 0.05, 0, 1) * np.clip((u[-1] - u) / 0.16, 0, 1)
+    tono = np.sin(ph_) + 0.012 * np.sin(2 * ph_)
+    nb = _suave(rs.randn(L), 0.006); nb /= nb.std() + 1e-9               # aire pegado a la nota
+    aire = nb * np.sin(ph_ + 1.3) * 0.10 + _bp_noise(L, 900, 6000, 125) * 0.04
+    x = (tono + aire * (1.0 if dist == 0 else 0.85)) * env
+    if dist: x += _bp_noise(L, 350, 1500, 126) * env * 0.11     # soplo grave: sigue siendo una boca, no un pajaro
+    cola = (0.10, 0.25, 0.25)[dist]; x = np.concatenate([x, np.zeros(int(cola * SR))]); M = len(x)
+    wet, fc = ((0.05, 7000), (0.22, 2700), (0.38, 2300))[dist]
+    ti = np.arange(int(0.6 * SR)) / SR
+    ir = rs.randn(len(ti)) * np.exp(-ti / 0.16) * (ti > 0.03); ir *= 0.5 / np.sqrt(np.sum(ir ** 2))
+    for d_, g_ in ((0.11, 0.55), (0.23, 0.35), (0.37, 0.22)): ir[int(d_ * SR)] += g_ * (1.6 if dist else 1.0)   # rebotes de campo abierto
+    N_ = 1 << int(np.ceil(np.log2(M + len(ir))))
+    x = x + wet * np.fft.irfft(np.fft.rfft(x, N_) * np.fft.rfft(ir, N_), N_)[:M]
+    fr = np.fft.rfftfreq(N_, 1 / SR)
+    x = np.fft.irfft(np.fft.rfft(x, N_) / np.sqrt(1 + (fr / fc) ** (6 if dist == 0 else 4)), N_)[:M]
+    x *= np.clip((M - np.arange(M)) / (0.12 * SR), 0, 1)
+    return x / np.abs(x).max()
+def _ladrido(var=0):
+    """Ladrido de perro mediano, ronco, en una pieza: fuente con aspereza + formantes que se abren y cierran. Pico 1.0."""
+    rs = np.random.RandomState(300 + var); dur = (0.27, 0.25, 0.30)[var % 3]; alt = (1.0, 1.07, 0.94)[var % 3]
+    L = int(dur * SR); u = np.arange(L) / SR; k = u / dur
+    f0 = alt * np.interp(k, [0, 0.18, 0.45, 1], [320, 540, 470, 260])
+    f0 *= 1 + 0.04 * np.convolve(rs.randn(L), np.ones(60) / 60, "same") * 7     # voz ronca
+    ph_ = np.cumsum(f0) / SR
+    src = 2 * (ph_ % 1) - 1
+    src *= 1 + 0.40 * np.sign(np.sin(np.pi * ph_))                              # subarmonico: gruñido
+    src += rs.randn(L) * 0.3                                                       # ronquera
+    y = np.zeros(L)
+    for pts, bw, g in (((420, 800, 700, 420), 160, 1.0), ((950, 1500, 1300, 900), 260, 0.8), ((2300, 2800, 2600, 2200), 500, 0.3)):
+        fc = alt * np.interp(k, [0, 0.25, 0.6, 1], pts); r = math.exp(-math.pi * bw / SR); c = 2 * r * np.cos(2 * np.pi * fc / SR)
+        y1 = y2 = 0.0
+        for i in range(L):
+            v = (1 - r) * src[i] + c[i] * y1 - r * r * y2; y2, y1 = y1, v; y[i] += g * v
+    env = np.interp(k, [0, 0.12, 0.45, 0.75, 1], [0, 1, 0.9, 0.4, 0])
+    x = np.tanh(1.6 * y / np.abs(y).max()) * env
+    x += 0.25 * np.sin(2 * np.pi * ph_) * env                # cuerpo (pecho)
+    x = np.concatenate([x, np.zeros(int(0.14 * SR))]); seco = x.copy()
+    for d_, g_ in ((0.017, 0.32), (0.029, 0.24), (0.043, 0.17), (0.067, 0.1)):   # eco corto de pieza
+        o = int(d_ * SR); x[o:] += g_ * seco[:-o]
+    x *= np.clip((len(x) - np.arange(len(x))) / (0.05 * SR), 0, 1)
+    return x / np.abs(x).max()
+silb = np.zeros(n)
 def _cue(kind, t0, g):
     L = int(0.9 * SR); u = np.arange(L) / SR; rs = np.random.RandomState(int(t0 * 100) % 999)
     if kind == "clin":
@@ -202,14 +264,19 @@ def _cue(kind, t0, g):
     if 0 <= o < n: music[o:o + L] += (x * g / STORY.get("bed_gain", 0.4))[: n - o]
 for _c in STORY.get("cues", []):
     _wt = wtimes[_c["line"]]; _w = _wt[min(_c.get("word", 0), len(_wt) - 1)]
-    _cue(_c["type"], starts[_c["line"]] + _w[1] + _c.get("dt", 0.0), _c.get("gain", 0.3))
+    _t0 = starts[_c["line"]] + _w[1] + _c.get("dt", 0.0)
+    if _c["type"] == "silbido": _put(silb, _silbido(int(_c.get("dist", 0))), _t0, _c.get("gain", 0.6) * 0.6); continue   # gain*0.6 = pico final
+    if _c["type"] == "ladrido": _put(silb, _ladrido(int(_c.get("var", 0))), _t0, _c.get("gain", 0.3) * 0.6); continue
+    _cue(_c["type"], _t0, _c.get("gain", 0.3))
 wr("voice_raw.wav", voice * 0.95); wr("music.wav", music * 0.9)
 SOFT = STORY.get("audio") == "soft"
 VF_SOFT = "[0]highpass=f=70,lowpass=f=7800,equalizer=f=3500:t=q:w=1.2:g=-3,acompressor=threshold=0.08:ratio=2,volume=%s[v];" % STORY.get("voice_gain", 1.5)
+HAY_SILB = bool(silb.any())
+if HAY_SILB: wr("silbido.wav", silb)
 VF = VF_SOFT if SOFT else ("[0]highpass=f=90,lowpass=f=9000,acompressor=threshold=0.05:ratio=3,aecho=0.8:0.7:90:0.18,volume=%s[v];" % STORY.get("voice_gain", 1.7 if STORY.get("style") == "analog" else 1.4) if KOKORO else "[0]highpass=f=140,lowpass=f=5200,acompressor=threshold=0.05:ratio=4,aecho=0.8:0.6:70|140:0.28|0.14,volume=1.5[v];")
-subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", "voice_raw.wav", "-i", "music.wav", "-filter_complex",
+subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", "voice_raw.wav", "-i", "music.wav", *(["-i", "silbido.wav"] if HAY_SILB else []), "-filter_complex",
                 VF +
-                "[1]volume=%.2f[m];[v][m]amix=inputs=2:normalize=0,afade=t=out:st=%.2f:d=%.2f,alimiter=limit=0.95[a]" % (STORY.get("bed_gain", 0.4 if STORY.get("style") == "analog" else 0.8), TOTAL - (0.03 if STORY.get("hard_cut") else 0.4), 0.03 if STORY.get("hard_cut") else 0.4),
+                "[1]volume=%.2f[m];[v][m]%samix=inputs=%d:normalize=0,afade=t=out:st=%.2f:d=%.2f,alimiter=limit=0.95[a]" % (STORY.get("bed_gain", 0.4 if STORY.get("style") == "analog" else 0.8), "[2]" if HAY_SILB else "", 3 if HAY_SILB else 2, TOTAL - (0.03 if STORY.get("hard_cut") else 0.4), 0.03 if STORY.get("hard_cut") else 0.4),
                 "-map", "[a]", "-ar", "44100", "audio.wav"], check=True)
 
 # --- subtitle chunks ---
