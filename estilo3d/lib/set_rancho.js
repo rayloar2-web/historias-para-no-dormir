@@ -49,7 +49,7 @@ export function rancho(sc) {
     // horizonte, matas y una palma lejana
     c.fillStyle = '#1c3a58'; c.fillRect(0, Y(1.85), 1408, 896);
     for (let x = 0; x < 1408; x += 16) { c.beginPath(); c.arc(x, Y(1.85) + r() * 6, 7 + r() * r() * 26, 0, 7); c.fill(); }
-    const px = X(0.05), py = Y(3.3); c.strokeStyle = '#122840'; c.lineCap = 'round'; c.lineWidth = 9; c.beginPath(); c.moveTo(px + 12, Y(1.8)); c.quadraticCurveTo(px + 10, py + 50, px, py); c.stroke();
+    const px = X(0.75), py = Y(3.3); c.strokeStyle = '#122840'; c.lineCap = 'round'; c.lineWidth = 9; c.beginPath(); c.moveTo(px + 12, Y(1.8)); c.quadraticCurveTo(px + 10, py + 50, px, py); c.stroke();
     for (let i = 0; i < 9; i++) { const a = -3.3 + i * .44, q = u => [px + Math.cos(a) * 70 * u, py + Math.sin(a) * 55 * u + 34 * u * u - 12 * Math.sin(u * 3)]; c.lineWidth = 3; c.beginPath(); c.moveTo(px, py); for (let u = .1; u <= 1; u += .1) c.lineTo(...q(u)); c.stroke(); c.lineWidth = 2; for (let u = .12; u < 1; u += .07) for (const s of [-1, 1]) { const [x, y] = q(u), [x2, y2] = q(u + .1); c.beginPath(); c.moveTo(x, y); c.lineTo(x2 + s * 4, y2 + 8 + 8 * Math.sin(u * 3) + s * 4); c.stroke(); } }
     c.lineWidth = 2; for (let i = 0; i < 2600; i++) { const x = r() * 1408, y = Y(1.8) + r() * 260; c.strokeStyle = r() < .5 ? '#2c5470' : '#10263c'; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + 2, y - 14, x + 8, y - 20 - r() * 14); c.stroke(); }
     h = c.createLinearGradient(0, Y(2.4), 0, Y(1.2)); h.addColorStop(0, 'rgba(150,190,240,0)'); h.addColorStop(.5, 'rgba(150,190,240,.3)'); h.addColorStop(1, 'rgba(150,190,240,0)'); c.fillStyle = h; c.fillRect(0, Y(2.4), 1408, Y(1.2) - Y(2.4));
@@ -173,7 +173,7 @@ export function rancho(sc) {
 
   // estado(t,{farol 0..1, azul 0..1, vaho 0..1, rendija 0..1, llama 0..1 acostada, puerta 0..1 abierta, tapa 0..1 algo del otro lado, lisa bool, luzCara, borde, destello})
   const estado = (t, o = {}) => {
-    const { azul = 0, vaho: vh = 0, rendija = 1, llama: ac = 0, puerta: ab = 0, tapa = 0, lisa = false, baja, vahoZ = PZ - 0.13 } = o;
+    const { azul = 0, vaho: vh = 0, rendija = 1, llama: ac = 0, puerta: ab = 0, tapa = 0, lisa = false, baja, vahoZ = PZ - 0.13, viento = 1 } = o;
     bajar(baja); vaho.position.z = vahoZ; piso.material.opacity = baja === undefined ? 0 : 0.85 * tapa; piso.visible = piso.material.opacity > 0.005; piso.scale.set(0.6 + 0.4 * tapa, 0.3 + 0.7 * tapa, 1);
     const far = o.farol ?? lerp(1, 0.35, azul);
     const f = 1 + 0.07 * Math.sin(t * 8.3) + 0.045 * Math.sin(t * 13.7 + 1) + 0.03 * Math.sin(t * 3.9);
@@ -190,7 +190,7 @@ export function rancho(sc) {
     mren.opacity = 0.85 * luz; mren.visible = luz > 0.01; mch[0].opacity = 0.6 * rendija * (1 - tapa); mch[1].opacity = 0.6 * rendija * tapa; luzRen.intensity = 5 * luz + 4 * ab;
     mfr.color.setScalar(lerp(0.12, 1.0, rendija)); msuelo.color.set(0x3c5c90).multiplyScalar(lerp(0.12, 1, rendija) * (1 - 0.75 * tapa));
     tapaM.visible = tapa > 0.005; tapaM.material.opacity = clamp(tapa * 1.5); tapaM.position.y = lerp(1.8, 0.75, suave(0, 1, tapa));
-    hierba.tic(t, 1.4); alto.tic(t + 1.3, 1.2); matas.position.x = -1.1 + 0.035 * Math.sin(t * 0.9); pol(t); toma(o);
+    hierba.tic(t, 1.4 * viento); alto.tic(t + 1.3, 1.2 * viento); matas.position.x = -1.1 + 0.035 * Math.sin(t * 0.9); pol(t); toma(o);
   };
   estado(0);
   return { estado, VENTANA: [WX, WY, PZ], PUERTA: [DX, 0, PZ], FAROL: [-3.1, 1.2, -1.6], puerta, ventana, vidrio, afuera, mesaFarol, farol, ristra, tinaja, chinchorro: chin };

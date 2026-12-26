@@ -279,11 +279,15 @@ export function ala() {
 }
 
 // mano larga con antebrazo que nace bajo la puerta (a6b..a12a). Origen = donde sale, piso y=0, dedos hacia +z
-export function manoSilbon({ tam = 0.8, largo = 2.5, dedos = 2 } = {}) {
+export function manoSilbon({ tam = 0.8, largo = 2.5, dedos = 2, gruesa = false } = {}) {
   const g = new THREE.Group(), M = materiales(), todo = grupo(null, g);
   const brazo = miembro(M.piel, todo, largo, 0.11, 0.055, 0.004);
   const m = mano(M.piel, { tam, largo: dedos, liso: true }); todo.add(m.g);
   const abre0 = m.dedos.map(d => d[0].parent.rotation.y);
+  if (gruesa) {
+    m.dedos.forEach((d, i) => { const r = [0.055, 0.058, 0.056, 0.049, 0.066][i], l = d[0].userData.L; mesh(tubo([V(0, 0, -0.1), V(0, 0, l * 0.2), V(0, 0, l * 0.75)], t => r * (1.6 - 0.7 * t), 12, 12), M.piel, null, d[0]); });
+    mesh(tubo([V(0.02, 0, -0.02), V(-0.1, 0, 0.02), V(-0.2, 0, 0.07)], t => 0.11 - 0.025 * t, 12, 12), M.piel, null, m.g);   // membrana y monte del pulgar
+  }
   const E = { salir: 1, golpe: 0, palma: 0, mover: 0, t: 0, abre: null, solo: 0 };
   const aplicar = () => {
     const k = suave(0, 1, E.salir), p = suave(0, 1, E.palma), z = lerp(0.05, largo, k);

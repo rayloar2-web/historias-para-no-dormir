@@ -20,7 +20,7 @@ export default async function (T) {
   const sil = silbon(); ex.add(sil.g);
   const lejos = silbon(); sc.add(lejos.g);
   const al = ala(); sc.add(al.g);
-  const manos = [0, 1].map(() => manoSilbon()), ofrece = manoSilbon({ tam: 1.1, largo: 1.5, dedos: 2.0 }); sc.add(manos[0].g, manos[1].g, ofrece.g); [...manos, ofrece].forEach(m => m.g.pj = null);   // sin cabeza: que `ep.py fluidez` no las mida
+  const manos = [0, 1].map(() => manoSilbon()), ofrece = manoSilbon({ tam: 1.1, largo: 1.5, dedos: 2.0, gruesa: true }); sc.add(manos[0].g, manos[1].g, ofrece.g); [...manos, ofrece].forEach(m => m.g.pj = null);   // sin cabeza: que `ep.py fluidez` no las mida
 
   // huesos en la puerta
   const fila = filaHuesos({ ancho: 2 }); sc.add(fila.g); fila.g.position.set(1.57, 0, -1.6);
@@ -35,10 +35,12 @@ export default async function (T) {
   const chinas = { padre: sombraChina('padre'), hijo: sombraChina('hijo'), abuelo: sombraChina('abuelo'), aji: sombraChina('aji'), perro: sombraChina('perro'), flaca: sombraChina('flaca') };
   Object.values(chinas).forEach(c => sc.add(c.g));
   const sombra = (n, x, y, s, t, f = 0) => { set.ristra.visible = false; const c = chinas[n]; c.g.visible = true; c.opacidad(1); // balanceo suave de la llama
-    c.g.position.set(x + 0.025 * Math.sin(t * 2.1 + f) + 0.012 * Math.sin(t * 5.3), y, -2.988); c.g.rotation.z = 0.012 * Math.sin(t * 1.7 + f); c.g.scale.set(s, s * (1 + 0.012 * Math.sin(t * 3.4 + f)), 1); return c; };
+    c.g.position.set(x + 0.06 * Math.sin(t * 1.9 + f) + 0.012 * Math.sin(t * 4.3), y, -2.988); c.g.rotation.z = 0.035 * Math.sin(t * 1.9 + f - 0.7); c.g.scale.set(s * (1 - 0.012 * Math.sin(t * 2.8 + f)), s * (1 + 0.025 * Math.sin(t * 2.8 + f)), 1); return c; };
 
   // ---------- poses ----------
   const PI = Math.PI;
+  const acecho = (t, k) => { lejos.g.visible = true; lejos.reposo(); lejos.respirar(t); lejos.doblar(0.1 + 0.8 * k); lejos.agachar(0.02 + 0.38 * k); lejos.vaiven(1); lejos.borde(1.25);
+    lejos.g.scale.setScalar(0.72); lejos.g.rotation.set(0.05 * k, 0.78, -0.05 * k); lejos.g.position.set(-2.2, 0, -2.25); };
   const patas = (z = 0, dy = 0) => pu.patas.forEach(p => p.poner(z, 0, 0, dy));
   const ponerPu = (x, z, ry, y = 0) => { pu.g.visible = true; pu.g.position.set(x, y, z); pu.g.rotation.set(0, ry, 0); };
   const sentadaPiso = (x, z, ry) => { ponerPu(x, z, ry, -0.46); patas(0.66, -0.46); };
@@ -56,9 +58,10 @@ export default async function (T) {
   const apertura = (u, cara = 'preocupada') => {
     ponerPu(-1.65, -2.2, 1.2); pu.cab.rotation.z = -0.2; pu.cab.rotation.x = 0.02; vivo(pu, u, { semilla: 2, cuanto: 0.5 });
     const mira = pista(u, [[0, 0], [0.5, 0], [0.9, 1]]); pu.cab.rotation.y -= 0.3 * mira;
+    const arrima = pista(u, [[-1.4, 0], [1.3, 1]]); pu.g.position.z -= 0.1 * arrima; pu.torso.rotation.z -= 0.11 * arrima; pu.cab.rotation.z -= 0.08 * arrima;
     caraEn(pu, u, [[-9, cara]], { mira: [-0.55 * mira, 0.05] });
     ponerCo(0.28, -1.75, -0.42, { t: u, mira: [0.1, 0] });
-    return { expo: 1.0, sub: 0.8, apert: 1.2, luzCara: luzPu([-0.2, 4, 3], [-1.0, 2.1, -2], 11), borde: [{ p: [-2.2, 3.4, -2.6], i: 5 }] };
+    return { expo: 1.0, sub: 0.8, apert: 1.2, viento: 2.6, luzCara: luzPu([-0.2, 4, 3], [-1.0, 2.1, -2], 11), borde: [{ p: [-2.2, 3.4, -2.6], i: 5 }] };
   };
 
   const tomas = [
@@ -85,31 +88,34 @@ export default async function (T) {
     // sombras chinas: el hijo, el padre que ya no está, la bolsa
     { id: 'a2b', en: [2, 5], foto: 0.85, cam: [{ p: [-0.5, 2.75, 5.6], l: [-0.1, 2.55, -3], f: 36 }, { p: [-0.25, 2.75, 5.0], l: [0.0, 2.55, -3], f: 36 }],
       pose: ({ t, T }) => { const papa = Math.max(T(2, 8), 0.45), carga = Math.max(T(2, 10), 1.0);
-        const p = sombra('padre', -0.85, 1.05, 0.92, t); p.opacidad(1 - suave(papa, papa + 0.45, t));
-        const h = sombra('hijo', 0.25, 1.05, 0.92, t, 2); h.bolsa(t > carga - 0.06);
-        ponerPu(-0.72, -0.35, 1.12, -0.45); pu.cab.rotation.set(-0.14, 0.12, 0); vivo(pu, t, { semilla: 7, cuanto: 0.6 }); caraEn(pu, t, [[0, 'preocupada']], { mira: [0.62, 0.3] });
+        const p = sombra('padre', -0.85, 1.05, 0.92, t); p.opacidad(1 - suave(papa, papa + 0.6, t)); p.g.position.y += 0.14 * suave(papa, papa + 0.6, t);
+        const h = sombra('hijo', 0.25, 1.05, 0.92, t, 2); h.bolsa(t > carga - 0.06); h.g.rotation.z += -0.1 * resorte(t, carga, { rebote: 0.3, dur: 0.6 });
+        ponerPu(-0.72, -0.35, 1.12, -0.45); pu.cab.rotation.set(-0.14, 0.12, 0); vivo(pu, t, { semilla: 7, cuanto: 0.6 }); caraEn(pu, t, [[0, 'preocupada']], { mira: [0.12, 0.25] });
         return { expo: 0.95, sub: 0.82, lisa: true, apert: 0.9, foco: 8.2, farol: 0.9, luzCara: luzPu([0.6, 3, 2], [-0.9, 2, -0.35], 8) }; } },
     { id: 'a3a', en: [3, 0], cam: [{ p: [0.4, 2.8, 5.2], l: [0.1, 2.7, -3], f: 37 }, { p: [0.15, 2.8, 4.7], l: [0.05, 2.7, -3], f: 37 }],
-      pose: ({ t, T }) => { const a = sombra('abuelo', -0.7, 1.1, 0.98, t); a.alzar(pista(t, [[0, 0.3], [T(3, 3) - 0.35, 0.25], [T(3, 3) + 0.05, 1.05], [T(3, 3) + 1.2, 0.92]]));
+      pose: ({ t, T }) => { const a = sombra('abuelo', -0.7, 1.1, 0.98, t); a.alzar(pista(t, [[0, 0.3], [T(3, 3) - 0.3, 0.18], [T(3, 3) + 0.25, 1.05], [T(3, 3) + 0.65, 0.88], [T(3, 3) + 1.2, 0.95]])); a.g.rotation.z += pista(t, [[0, 0], [T(3, 3) - 0.25, 0.06], [T(3, 3) + 0.3, -0.07], [T(3, 3) + 0.9, 0]]);
         sombra('aji', 0.62, 2.0, 1.05, t, 1.4);
-        ponerPu(0.72, -0.35, -1.12, -0.47); pu.cab.rotation.set(-0.14, -0.12, 0); set.mesaFarol.position.set(-1.05, -0.05, -1.4); vivo(pu, t, { semilla: 8, cuanto: 0.6 }); caraEn(pu, t, [[0, 'trago']], { mira: [-0.62, 0.3] });
+        ponerPu(0.72, -0.35, -1.12, -0.47); pu.cab.rotation.set(-0.14, -0.12, 0); set.mesaFarol.position.set(-1.05, -0.05, -1.4); vivo(pu, t, { semilla: 8, cuanto: 0.6 }); caraEn(pu, t, [[0, 'trago']], { mira: [-0.12, 0.25] });
         return { expo: 0.95, sub: 0.82, lisa: true, apert: 0.9, foco: 7.8, farol: 0.55, luzCara: luzPu([-0.6, 3, 2], [0.95, 2, -0.35], 8) }; } },
     // le echó un perro: ladra y la flaca huye. Abajo, Coco con su hueso mira
     { id: 'a3b', en: [3, 7], foto: 0.4, cam: [{ p: [0.1, 2.3, 6], l: [0.05, 2.15, -3], f: 36 }, { p: [0.1, 2.3, 5.4], l: [0.05, 2.15, -3], f: 36 }],
-      pose: ({ t, T }) => { const lad = t > 0.15 ? Math.abs(Math.sin((t - 0.15) * 9)) * (t < 1.2 ? 1 : 0.5) : 0;
-        sombra('perro', -0.72, 1.55, 0.85, t).ladrar(lad); sombra('flaca', 0.45, 1.5, 0.85, t, 2).huir(pista(t, [[0.25, 0], [1.9, 0.75]]));
+      pose: ({ t, T }) => { const lad = t > 0.15 ? Math.sin((t - 0.15) * 7) ** 2 * (1 - 0.5 * suave(1.0, 1.5, t)) : 0;
+        const pe = sombra('perro', -0.72, 1.55, 0.85, t); pe.ladrar(lad); pe.g.position.x += 0.07 * lad; pe.g.rotation.z += -0.06 * lad; const fl = sombra('flaca', 0.45, 1.5, 0.85, t, 2), h = pista(t, [[0.25, 0], [0.8, 0.2], [1.9, 0.75]]); fl.huir(h); fl.g.position.y += 0.08 * Math.sin(t * 6) ** 2 * suave(0.3, 0.7, t); fl.g.rotation.z += -0.08 * suave(0.2, 0.8, t);
         ponerCo(0.6, 0.4, -1.75, { t, orejas: 0.7 }); co.cab.rotation.y += -0.2; co.cab.rotation.x += -0.1;
         return { expo: 1.0, sub: 0.13, lisa: true, apert: 0.9, foco: 8, luzCara: luzPu([-2.5, 2.5, 2.5], [0.5, 1.3, 0.55], 10) }; } },
     // silbido BAJITO: sombra pegada al vidrio, se empaña. Pulga de espaldas
     { id: 'a4a', en: [3, 14], tras: true, cam: [{ p: [-0.35, 2.6, 7.2], l: [-0.95, 2.4, -2.5], f: 33 }, { p: [-0.5, 2.6, 6.3], l: [-1.0, 2.45, -2.5], f: 33 }],
-      pose: ({ t }) => { const k = pista(t, [[0, 0], [0.55, 1]]); enVidrio(t, -0.55, lerp(2.2, 3.0, k), 0.84, -3.45); al.silbar(0.8);
+      pose: ({ t }) => { const k = pista(t, [[0, 0], [0.55, 1]]); enVidrio(t, -0.5, lerp(2.3, 3.12, k), 0.68, -3.45); al.silbar(0.8);
         ponerPu(-1.55, -1.6, -0.45); vivo(pu, t, { semilla: 9, cuanto: 0.5 }); caraEn(pu, t, [[0, 'sonrisa'], [0.3, 'neutra', { dur: 0.55 }], [0.95, 'preocupada', { dur: 0.35 }], [1.45, 'miedo', { dur: 0.3 }]], { mira: [-0.5, 0] });
         ponerCo(0.22, -1.6, -0.45, { t, orejas: pista(t, [[0.1, 0], [0.4, 1]]), cara: t > 0.3 ? 'alerta' : 'neutra' });
         return { expo: 1.0, sub: 0.8, vaho: 0.85 * suave(0.3, 1.8, t), vahoZ: -3.85, apert: 1.2, azul: 0.35, luzCara: luzPu([-0.3, 3.6, 2.5], [-1.6, 2.2, -1.5], 11) }; } },
-    { id: 'a4b', en: [4, 5], foto: 0.75, cam: [{ p: [-0.75, 2.45, 3.9], l: [-1.3, 2.45, -2.3], f: 32 }, { p: [-0.85, 2.45, 3.5], l: [-1.32, 2.45, -2.3], f: 32 }],
-      pose: ({ t, tg, T }) => { enVidrio(tg, -0.7, 3.32, 0.92, -3.45);
+    { id: 'a4b', en: [4, 5], foto: 0.75, cam: [{ p: [-0.6, 2.5, 5.3], l: [-1.05, 2.55, -2.3], f: 32 }, { p: [-0.65, 2.5, 4.95], l: [-1.07, 2.55, -2.3], f: 32 }],
+      pose: ({ t, tg, T }) => { enVidrio(tg, -0.48, 3.2, 0.56, -3.45);
         const g = T(4, 7); ponerPu(-1.55, -1.5, 0.15, 0.02 * Math.sin(t * 20) * 0); pu.cab.rotation.x = -0.1 * suave(g - 0.1, g + 0.15, t); vivo(pu, t, { semilla: 3, cuanto: 0.4 });
-        caraEn(pu, t, [[0, 'miedo'], [g - 0.04, 'grito', { dur: 0.14 }], [T(4, 9, 1) + 0.05, 'miedo']]); hablar(pu, tg, TT, 4, 7, 9, { fuerza: 1.6 });
+        caraEn(pu, t, [[0, 'miedo'], [g - 0.04, 'alarido', { dur: 0.14 }], [T(4, 9, 1) + 0.05, 'miedo']]);
+        { const { P, mira } = pu.actual, k = suave(g - 0.05, g + 0.1, t) * (1 - suave(T(4, 9, 1), T(4, 9, 1) + 0.15, t));   // ojos y boca bien abiertos; la boca marca las sílabas
+          const cierra = [T(4, 8) - 0.02, T(4, 9) - 0.02].reduce((s, c) => Math.max(s, Math.exp(-(((t - c) / 0.05) ** 2))), 0);
+          pu.rostro.aplicar({ ...P, sup: P.sup + 0.18 * k, ab: P.ab * (1 - 0.5 * cierra * k), w: P.w + 0.015 * k }, mira); }
         const gk = pista(t, [[g - 0.3, 0], [g - 0.12, -0.25], [g + 0.14, 1], [g + 0.6, 0.55]]); pu.torso.position.y += 0.06 * gk; pu.torso.rotation.x += 0.07 * gk; pu.cab.rotation.x += 0.06 * gk;
         brazoPu(0, [-0.42, 0.2 + 0.18 * gk, 0.2]); brazoPu(1, [0.42, 0.2 + 0.18 * gk, 0.2]);
         return { expo: 1.0, sub: 0.8, azul: 0.35, vaho: 0.85, vahoZ: -3.85, apert: 1.4, luzCara: luzPu([-0.2, 3.8, 1.8], [-1.55, 2.4, -1.5], 12) }; } },
@@ -120,12 +126,12 @@ export default async function (T) {
         ponerCo(0.4, -1.55, -0.5, { t: 0, sienta: para, orejas: -0.62 - 0.2 * lad, cara: 'alerta', mira: [-0.2, 0.1], hueso: t < suelta }); if (t >= suelta) co.boca(0.75 * lad, false);
         co.cab.rotation.y += -0.18; co.cab.rotation.x += -0.04 - 0.2 * lad; co.cab.rotation.z += 0.12 * lad; co.torso.rotation.x += -0.1 * lad; co.g.position.x -= 0.13 * lad; co.g.position.y = 0.11 * lad; co.g.position.z -= 0.06 * lad; co.menear(0, 0);
         if (t >= suelta) { const u = t - suelta, y0 = 1.3, caida = Math.min(u / 0.42, 1), reb = u > 0.42 && u < 0.72 ? 0.2 * Math.sin((u - 0.42) / 0.3 * PI) : 0;
-          suelto.visible = true; suelto.position.set(lerp(0.1, 0.62, caida), lerp(y0, 0.09, caida * caida) + reb, lerp(-1.0, -0.6, caida)); suelto.rotation.set(0, lerp(-0.2, 0.55, caida), (1 - caida) * 1.2); }
+          suelto.visible = true; suelto.position.set(lerp(-0.02, 0.28, caida), lerp(y0, 0.09, caida * caida) + reb, lerp(-0.6, -0.5, caida)); suelto.rotation.set(0, lerp(-0.2, 0.55, caida), (1 - caida) * 1.2); }
         return { expo: 1.05, sub: 0.82, azul: 0.3, apert: 1.6, luzCara: luzPu([1.8, 3.2, 1.5], [0.2, 1.2, -1.4], 10), borde: [{ p: [-1, 3, -2.5], i: 6 }] }; } },
     // los pasos se alejan: patas larguísimas que se achican en el llano. Salvados
     { id: 'a5b', en: [5, 4], foto: 0.65, cam: [{ p: [-0.45, 3.4, 7.6], l: [-0.75, 1.85, -3], f: 35 }, { p: [-0.5, 3.35, 7.2], l: [-0.75, 1.85, -3], f: 35 }],
-      pose: ({ t, T }) => { const k = clamp(t / 2.6); lejos.g.visible = true; lejos.reposo(); lejos.caminar(0.25 + t / 1.3); lejos.respirar(t); lejos.vaiven(1); lejos.borde(1.4);
-        lejos.g.scale.setScalar(lerp(0.52, 0.3, k)); lejos.g.rotation.y = PI - 0.5; lejos.g.position.set(lerp(-0.6, -0.05, k), lerp(0.25, 1.15, k), lerp(-4.3, -5.5, k));
+      pose: ({ t, T }) => { const fin = T(5, 9) - 0.05, k = clamp(t / fin); lejos.g.visible = t < fin; lejos.reposo(); lejos.caminar(0.25 + t / 0.65); lejos.respirar(t); lejos.vaiven(1); lejos.borde(1.4);
+        lejos.g.scale.setScalar(lerp(0.5, 0.13, suave(0, 1, k * 0.9 + 0.05))); lejos.g.rotation.y = PI - 0.95; lejos.g.position.set(lerp(-0.75, 0.95, k), lerp(0.3, 1.75, k), lerp(-4.3, -5.7, k));
         const s = T(5, 9); ponerPu(-1.65, -1.4, 0.35); vivo(pu, t, { semilla: 6 }); caraEn(pu, t, [[0, 'preocupada'], [s - 0.1, 'aliviada']], { mira: [0.1, 0] });
         ponerCo(0.2, -1.4, -0.35, { t, sienta: pista(t, [[s - 0.3, 0], [s + 0.2, 1]]), hueso: false, orejas: 0.3, cara: t > s ? 'contento' : 'alerta' }); co.menear(t, 0.45 + 0.55 * suave(s, s + 0.4, t));
         suelto.visible = true; suelto.position.set(-0.62, 0.09, -2.6); suelto.rotation.set(0, 0.35, 0);
@@ -133,7 +139,7 @@ export default async function (T) {
     // algo se sienta en la puerta
     { id: 'a6a', en: [6, 0], foto: 0.8, cam: [{ p: [1.4, 2.2, 6.4], l: [1.7, 1.65, -3], f: 36 }, { p: [1.6, 1.9, 5.4], l: [1.8, 1.35, -3], f: 36 }],
       pose: ({ t, T }) => { const s = T(6, 3); const baja = pista(t, [[s - 0.45, 0], [s + 0.1, 0.45], [s + 0.55, 1.0]]), tapa = pista(t, [[s + 0.1, 0], [s + 0.55, 0.95], [s + 0.75, 1]]);
-        ponerCo(0.7, -1.7, 1.5, { t, sienta: 1, hueso: false, cara: 'alerta', orejas: -0.55 - 0.4 * suave(s, s + 0.4, t) }); co.cab.rotation.y += -0.6; co.cab.rotation.x += 0.2;
+        ponerCo(0.7, -1.7, 1.5, { t, sienta: 1, hueso: false, cara: 'alerta', orejas: -0.8 - 0.2 * suave(s, s + 0.4, t) }); co.serio(); co.boca(0); co.cab.rotation.y += -0.6; co.cab.rotation.x += 0.2;
         suelto.visible = true; suelto.position.set(1.35, 0.09, -1.4); suelto.rotation.set(0, 0.25, 0);
         return { expo: 1.1, sub: 0.82, azul: 1, tapa, baja, apert: 0.8, foco: 8.4, borde: [{ p: [0.6, 3, -1.8], i: 6 }] }; } },
     // vuelca la bolsa: huesos ruedan bajo la puerta, asoman dedos
@@ -146,7 +152,7 @@ export default async function (T) {
     { id: 'a7', en: [7, 0], foto: 0.65, cam: [{ p: [1.7, 2.6, 6.0], l: [0.25, 1.05, -1.5], f: 35 }, { p: [1.45, 2.45, 5.3], l: [0.15, 1.08, -1.5], f: 35 }],
       pose: ({ t, T }) => { sentadaPiso(-0.55, -1.35, 0.8); vivo(pu, t, { semilla: 11, cuanto: 0.5 }); brazoPu(0, [-0.3, 0.02, 0.25]); brazoPu(1, [0.3, 0.02, 0.25]);
         const n = pista(t, [[T(7, 6) - 0.1, 0], [T(7, 6) + 0.4, 1]]); caraEn(pu, t, [[0, 'trago'], [T(7, 11), 'puchero']], { mira: [0.35 - 0.6 * n, -0.15] }); pu.cab.rotation.y += 0.12 - 0.3 * n;
-        ponerCo(0.65, -0.9, 0.35, { t, hueso: false, orejas: -0.5 }); co.cab.rotation.y += 0.5;
+        ponerCo(0.65, -0.9, 0.35, { t, hueso: false, orejas: -1 }); co.serio(); co.boca(0); co.cab.rotation.y += 0.5;
         suelto.visible = true; suelto.position.set(0.3, 0.09, 0.05); suelto.rotation.y = 0.4;
         fila.g.visible = true; fila.poner(pista(t, [[0, 2], [2.8, 6]]));
         const m = manos[0]; m.salir(0.45); m.g.position.set(2.2, 0, -3.3); m.g.rotation.y = 0.12 * Math.sin(t * 2.2); m.acomodar(t, 0.7); m.golpecito(0.5 + 0.5 * Math.sin(t * 4.4)); m.borde(1.6);
@@ -157,11 +163,11 @@ export default async function (T) {
         caraEn(pu, t, [[0, 'concentrada']], { mira: [0.4, -0.2] });
         { const { P, mira } = pu.actual; pu.rostro.aplicar({ ...P, ab: 0.075 * Math.sin(PI * 1.8 * t) ** 2 }, mira); }   // cuenta moviendo los labios
         const g = pista(t, [[0.22, 0], [0.62, 1], [0.8, 1], [1.2, 0]]), tiene = t > 0.78;
-        ponerCo(0.4, -1.45, -0.3, { t, sienta: 1 - g * 0.9, hueso: tiene, orejas: -0.4 }); co.olfatear(g * 0.75); if (tiene) co.boca(0.07);
+        ponerCo(0.4, -1.45, -0.3, { t, sienta: 1 - g * 0.9, hueso: tiene, orejas: -0.95 }); co.serio(); co.olfatear(g * 0.75); if (tiene) co.boca(0.07);
         if (!tiene) { suelto.visible = true; suelto.position.set(0.18, 0.09, -0.55); suelto.rotation.y = -0.2; }
         return { expo: 1.05, sub: 0.82, azul: 1, apert: 1.6, foco: 6, luzCara: luzPu([0.6, 3.2, 1.2], [-0.9, 1.8, -0.9], 10, 0xffd0a8), borde: [{ p: [1.2, 2.4, -2.6], i: 6 }] }; } },
     // cada número apoya un hueso y aparece su cartelito
-    { id: 'a8b', en: [8, 6], foto: 0.95, cam: [{ p: [2.5, 3.5, 1.9], l: [2.9, 0.05, -1.45], f: 34 }, { p: [2.65, 3.3, 1.7], l: [2.98, 0.05, -1.45], f: 34 }],
+    { id: 'a8b', en: [8, 6], foto: 0.95, cam: [{ p: [2.3, 4.15, 2.55], l: [2.85, 0.05, -1.45], f: 34 }, { p: [2.72, 3.05, 1.45], l: [3.0, 0.05, -1.45], f: 34 }],
       pose: ({ t, T }) => { const cuando = [6, 8, 10].map(w => T(8, w)); fila.g.visible = true;
         fila.poner(6 + cuando.reduce((s, c) => s + suave(c - 0.14, c + 0.04, t), 0));
         cuando.forEach((c, j) => { const u = clamp((t - c + 0.2) / 0.22), r = clamp((t - c - 0.02) / 0.2); fila.huesos[6 + j].visible = t > c - 0.2; fila.huesos[6 + j].position.y = 0.085 + 0.45 * (1 - u * u) + 0.11 * Math.sin(PI * r); });
@@ -179,33 +185,32 @@ export default async function (T) {
         const llega = 1 - suave(0, fr, t); m.g.position.set(marca.position.x + 0.06 - punta.x + 0.55 * llega, 0.05 - punta.y + 0.14 * llega, marca.position.z - punta.z - 0.1 * llega);
         return { expo: 1.2, sub: 0.19, azul: 1, apert: 0.9, tapa: 0.7, luzCara: luzPu([1.4, 2.8, 0.2], [2.1, 0, -1.6], 6, 0xffd8b0) }; } },
     // silbido lejísimos: plano quieto; el ala ya está ADENTRO, detrás de Pulga
-    { id: 'a9b', en: [9, 6], foto: 0.9, cam: [{ p: [0.5, 2.4, 5.4], l: [-0.8, 2.15, -2], f: 40 }, { p: [0.45, 2.38, 5.1], l: [-0.8, 2.15, -2], f: 40 }],
-      pose: ({ t, d }) => { sentadaPiso(-1.05, -0.85, 0.15); vivo(pu, t, { semilla: 13, cuanto: 0.4 }); brazoPu(0, [-0.3, 0.02, 0.25]); brazoPu(1, [0.3, 0.02, 0.25]);
+    { id: 'a9b', en: [9, 6], foto: 0.9, cam: [{ p: [0.6, 2.9, 8.4], l: [-0.85, 2.3, -2], f: 36 }, { p: [0.55, 2.85, 7.8], l: [-0.85, 2.3, -2], f: 36 }],
+      pose: ({ t, d }) => { sentadaPiso(-0.6, -0.75, 0.15); vivo(pu, t, { semilla: 13, cuanto: 0.4 }); brazoPu(0, [-0.3, 0.02, 0.25]); brazoPu(1, [0.3, 0.02, 0.25]);
         caraEn(pu, t, [[0, 'enormes']], { mira: [pista(t, [[0, 0.62], [d * 0.3, 0.62], [d * 0.5, -0.1], [d * 0.62, 0.3], [d * 0.85, -0.6]]), pista(t, [[0, 0], [d * 0.5, -0.12]])] });
-        ponerCo(0.25, -1.15, -0.25, { t, orejas: -0.6 });
-        const k = pista(t, [[0, 0.15], [d, 1]]); lejos.g.visible = true; lejos.reposo(); lejos.respirar(t); lejos.doblar(0.15 + 0.6 * k); lejos.agachar(0.05 + 0.22 * k); lejos.borde(1.15);
-        lejos.g.scale.setScalar(0.72); lejos.g.rotation.y = 0.12; lejos.g.position.set(-1.45, 0, -2.5);
-        set.mesaFarol.position.set(0.52, 1.1, -2.55);
+        ponerCo(0.55, -1.15, -0.3, { t, orejas: -0.6 });
+        const u = clamp(t / d); acecho(t, 0.6 * u + 0.4 * suave(0, 1, u));
+        set.mesaFarol.position.set(0.85, 1.0, -2.55);
         const m = manos[0]; m.salir(pista(t, [[0.1, 0.7], [1.1, 0]])); m.g.position.set(2.1, 0, -3.35); m.g.rotation.y = 0;
-        return { expo: 1.05, sub: 0.82, azul: 0.85, farol: 0.75, llama: pista(t, [[0.2, 0], [d * 0.75, 1]]), apert: 0.9, foco: 6.4, luzCara: luzPu([0.6, 3, 2], [-1, 1.7, -0.8], 8, 0xffd0a8), borde: [{ p: [-0.4, 4.4, -1.6], i: 5 }] }; } },
+        return { expo: 1.05, sub: 0.82, azul: 0.85, farol: 0.75, llama: pista(t, [[0.2, 0], [d * 0.75, 1]]), apert: 0.9, foco: 9, luzCara: luzPu([0.6, 3, 2], [-1, 1.7, -0.8], 8, 0xffd0a8), borde: [{ p: [-0.4, 4.4, -1.6], i: 5 }] }; } },
     // ¡Ladrá, Coco!
-    { id: 'a10', en: [10, 0], foto: 0.4, cam: [{ p: [0.6, 2.2, 4.6], l: [-0.4, 1.85, -1.8], f: 33 }, { p: [0.55, 2.15, 4.1], l: [-0.38, 1.82, -1.8], f: 33 }],
-      pose: ({ t, tg, T }) => { const giro = pista(t, [[0, -1.5], [0.1, -1.62], [0.45, 0.62], [0.65, 0.5]]); ponerPu(-1.0, -1.35, giro, 0.16 * Math.sin(PI * clamp((t - 0.1) / 0.36))); pu.cab.rotation.x = 0.1; pu.cab.rotation.y = pista(t, [[0.2, 0], [0.6, -0.15]]);
+    { id: 'a10', en: [10, 0], foto: 0.4, cam: [{ p: [0.6, 2.7, 7.4], l: [-0.85, 2.3, -2], f: 35 }, { p: [0.55, 2.65, 6.9], l: [-0.85, 2.28, -2], f: 35 }],
+      pose: ({ t, tg, T }) => { const giro = pista(t, [[0, 0.15], [0.12, 0.02], [0.45, 0.85], [0.7, 0.62]]); ponerPu(-0.6, -1.0, giro, 0.16 * Math.sin(PI * clamp((t - 0.1) / 0.36))); pu.cab.rotation.x = 0.1; pu.cab.rotation.y = pista(t, [[0.2, 0], [0.6, -0.15]]);
         caraEn(pu, t, [[0, 'enormes'], [0.2, 'alarido', { dur: 0.14 }], [0.85, 'puchero']], { mira: [0.2, -0.15] });
         brazoPu(1, [0.5, 0.38, 0.42], 0.15);
-        ponerCo(0.18, -1.45, -0.1, { t, orejas: -0.8 });
-        al.g.visible = true; al.g.position.set(-1.72, pista(t, [[0, 3.3], [1.5, 3.15]]), -2.5); al.g.scale.set(0.72, 0.72, 0.35); al.respirar(t); al.borde(1.6);   // sigue adentro
+        ponerCo(0.55, -1.15, -0.3, { t, orejas: -0.8 });
+        acecho(tg, 1);   // sigue adentro, donde quedó
         return { expo: 1.05, sub: 0.82, azul: 0.9, apert: 1.1, luzCara: luzPu([0.4, 3.6, 2], [-0.6, 2, -1.3], 11, 0xffd0a8), borde: [{ p: [-2, 3.4, -2.4], i: 6 }] }; } },
     // Coco: tenía un hueso en la boca. Detrás, el ala dentro de la pieza
     { id: 'a11', en: [11, 0], foto: 0.7, cam: [{ p: [1.4, 1.95, 2.8], l: [-0.05, 1.72, -1.7], f: 31 }, { p: [1.12, 1.86, 2.1], l: [-0.05, 1.7, -1.7], f: 31 }],
       pose: ({ t, T }) => { const o = pista(t, [[0.15, 0], [0.85, -1]]); ponerCo(0.1, -1.55, 0.36, { t, orejas: o, mira: [0, pista(t, [[0.8, -0.55], [1.25, 0.18]])] }); co.cab.rotation.x += pista(t, [[0, 0.1], [0.8, 0.24], [1.5, -0.03]]); co.cab.rotation.z = pista(t, [[T(11, 5), 0], [T(11, 5) + 0.8, 0.09]]);
-        al.g.visible = true; al.g.position.set(-0.42, pista(t, [[0, 3.9], [T(11, 5) + 0.25, 2.62], [T(11, 5) + 2, 2.5]]), -2.7); al.g.scale.set(0.84, 0.84, 0.32); al.respirar(t); al.borde(2);
+        al.g.visible = true; al.g.position.set(-0.42, pista(t, [[0, 3.0], [T(11, 5) + 0.25, 2.55], [T(11, 5) + 2, 2.42]]), -2.7); al.g.scale.set(0.84, 0.84, 0.32); al.respirar(t); al.borde(0.12);
         return { expo: 1.05, sub: 0.82, azul: 0.85, apert: 1.8, foco: cam.position.distanceTo(V(0.3, 1.65, -1.1)), luzCara: luzPu([1.2, 3, 1], [0.2, 1.6, -1.3], 9, 0xffd0a8), borde: [{ p: [-1.2, 2.6, -2], i: 5 }] }; } },
     // la mano abierta frente a Coco: ¿se lo devolvés?
     { id: 'a12a', en: [12, 0], foto: 0.6, cam: [{ p: [0.2, 3.35, 6.3], l: [0.0, 1.2, -1.5], f: 33 }, { p: [0.18, 3.25, 5.9], l: [0.0, 1.2, -1.5], f: 33 }],
       pose: ({ t }) => { ponerCo(-0.68, -1.35, 0.55, { t, orejas: -0.8, mira: [0.2, 0] }); co.cab.rotation.y += -0.15;
         ofrece.salir(pista(t, [[0, 0.75], [0.6, 1]])); ofrece.palma(1); ofrece.abrir(pista(t, [[0.15, 0], [1.6, 0.85]])); ofrece.g.position.set(2.3, 0.12, -0.25); ofrece.g.rotation.y = -1.66; ofrece.g.rotation.z = -0.55; ofrece.borde(3.2);
-        ponerPu(0.85, -2.25, -0.45); vivo(pu, t, { semilla: 14, cuanto: 0.5 }); const m = pista(t, [[0.9, 0], [1.3, 1], [2.3, 1], [2.7, 0]]); pu.cab.rotation.x = 0.08; pu.cab.rotation.y += -0.1 * m;
+        ponerPu(0.55, -2.25, -0.45); vivo(pu, t, { semilla: 14, cuanto: 0.5 }); const m = pista(t, [[0.9, 0], [1.3, 1], [2.3, 1], [2.7, 0]]); pu.cab.rotation.x = 0.08; pu.cab.rotation.y += -0.1 * m;
         caraEn(pu, t, [[0, 'atonita']], { mira: [lerp(-0.2, -0.55, m), lerp(-0.3, -0.05, m)] });
         return { ov: [{ tipo: 'carta', l1: '¿SE LO DEVOLVÉS?', l2: 'SÍ / NO' }], expo: 1.05, sub: 0.81, azul: 0.8, apert: 0.9, foco: 7, luzCara: luzPu([0.6, 3.8, 2.4], [-0.3, 1.8, -1.4], 10, 0xffd0a8), borde: [{ p: [1.4, 2.2, -0.6], i: 4 }] }; } },
     { id: 'a12b', en: [12, 10], cam: [{ p: [-0.45, 2.72, 8.4], l: [-0.62, 2.12, -2.5], f: 31.4 }, A0[0]], pose: ({ t, d }) => ({ ...apertura(t - d), ov: [], u: t - d }) },
@@ -236,7 +241,7 @@ export default async function (T) {
     const v = o.u ?? tg;
     if (pu.g.visible) { pu.torso.position.x += 0.02 * Math.sin(v * 1.35); pu.torso.rotation.z += 0.022 * Math.sin(v * 1.05 + 1); pu.torso.scale.z *= 1 + 0.02 * Math.sin(v * 1.9); pu.cab.rotation.x += 0.03 * Math.sin(v * 1.7 + 0.5); pu.cab.rotation.y += 0.05 * Math.sin(v * 0.95 + 2); }
     if (co.g.visible) { co.cab.rotation.y += 0.08 * Math.sin(v * 1.2 + 0.7); co.cab.rotation.x += 0.035 * Math.sin(v * 1.85); co.torso.rotation.z += 0.022 * Math.sin(v * 1.1); }
-    if (!['a2b', 'a3a', 'a4a', 'a7', 'a12b'].includes(q.id)) parpadear(tg);
+    if (!['a2b', 'a3a', 'a4a', 'a4b', 'a7', 'a12b'].includes(q.id)) parpadear(tg);
     (q.ext ? campo : set).estado(o.u ?? tg, o);
     return { ov: [], ...o, id: q.id, foco: o.foco ?? cam.position.distanceTo(l), apert: o.apert ?? 1.6, expo: o.expo ?? 1, bloom: 0.1 };
   } };

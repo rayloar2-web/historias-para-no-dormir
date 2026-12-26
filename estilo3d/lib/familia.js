@@ -315,7 +315,9 @@ export function coco() {
   for (const s of [-1, 1]) for (let i = 0; i < 3; i++) mesh(esfera(0.009, 8, 6), oscuro(), [s * (0.05 + i * 0.033), -0.09 - (i % 2) * 0.02, 0.565 - i * 0.025], c);
   const lin = oscuro(), comisura = s => [V(0, -0.075, 0.585), V(0, -0.14, 0.572), V(s * 0.08, -0.165, 0.53), V(s * 0.15, -0.135, 0.43)];
   linea([V(0, -0.06, 0.59), V(0, -0.11, 0.59), V(0, -0.145, 0.565)], 0.01, lin, c);
-  for (const s of [-1, 1]) linea(comisura(s).slice(1), 0.011, lin, c);
+  const sonrie = [-1, 1].map(s => linea(comisura(s).slice(1), 0.011, lin, c));
+  const serias = [-1, 1].map(s => { const m = linea([V(0, -0.142, 0.578), V(s * 0.075, -0.14, 0.545), V(s * 0.15, -0.168, 0.435)], 0.012, lin, c); m.visible = false; return m; });
+  const serio = (v = true) => { sonrie.forEach(m => m.visible = !v); serias.forEach(m => m.visible = v); };
   const mand = grupo([0, -0.14, 0.18], c);
   mesh(esculpir(esfera(1, 32, 20), p => { p.x *= 0.14; p.y *= p.y > 0 ? 0.025 : 0.075; p.z *= 0.2; }), crema, [0, -0.015, 0.15], mand);
   const dentro = grupo(null, mand);
@@ -351,7 +353,7 @@ export function coco() {
   const menear = (t, k = 1) => { cola.rotation.set(0, Math.sin(t * 11) * 0.25 * k, Math.sin(t * 11) * 0.6 * k); };
   // caras: neutra, contento (boca abierta), alerta
   const cara = (n = 'neutra', mira = [0, 0]) => {
-    boca(n === 'contento' ? 1 : 0);
+    serio(false); boca(n === 'contento' ? 1 : 0);
     ojos.forEach(o => { o.abrir(n === 'alerta' ? 1.2 : n === 'contento' ? 0.9 : 1); o.mirar(mira[0], mira[1]); });
     cj.forEach(q => q.position.y = 0.15 + (n === 'alerta' ? 0.04 : n === 'contento' ? 0.018 : 0));
     c.rotation.z = n === 'contento' ? -0.1 : 0; oArr.rotation.z = n === 'alerta' ? 0.14 : 0; oCai.rotation.z = n === 'alerta' ? -0.14 : 0;
@@ -376,5 +378,5 @@ export function coco() {
   const reposo = () => { olfatear(0); menear(0, 0); traseras.forEach(p => p.rotation.x = 0); sentado(0); oArr.rotation.x = oCai.rotation.x = 0; };
   const respirar = t => { const s = Math.sin(t * (2.6 + 4 * ab) + 0.4); torso.scale.set(1 + 0.014 * s, 1 + 0.018 * s, 1); };
   cara(); reposo();
-  return g.pj = { nombre: 'coco', g, torso, cab, c, cuello: cue, cola, mandibula: mand, cara, boca, olfatear, menear, reposo, ojos, respirar, delanteras, traseras, sentado, orejas, hueso: conHueso };
+  return g.pj = { nombre: 'coco', g, torso, cab, c, cuello: cue, cola, mandibula: mand, cara, boca, olfatear, menear, reposo, ojos, respirar, delanteras, traseras, sentado, orejas, serio, hueso: conHueso };
 }
