@@ -44,3 +44,5 @@ Cómo leerlo (probado a ciegas el 26/12/2026 con seis guiones ya publicados; pus
 ## Respuesta (máximo 40 líneas)
 Primero, la tabla de los cinco: `letra | premisa en 10 palabras | atrae | retiene | llegan al final | veredicto (retiene / fachada / floja)`.
 Después: el guion ganador entero con líneas numeradas, el giro en una frase, la pista y lo escondido, personajes y lugares, por qué retiene según el juez (con el modelo), el punto débil que queda, el segundo en dos líneas y las rutas de las actas. No escribas el JSON ni edites otros archivos.
+
+**Regla con datos del 122 (Studio, 26/12: 42 % deslizó):** amenaza grande y en movimiento desde el cuadro 0; en los segundos 3-8 está prohibido volver atrás o dar contexto tranquilo (nada de "ya habíamos…"): la segunda línea sube la amenaza y el contexto se cuela dentro de ella. Pedido final corto, con algo pasando en pantalla.

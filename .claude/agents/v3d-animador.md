@@ -40,3 +40,5 @@ Usá `lib/caras.js` (`caraEn`, `hablar`, `rostro`; ejemplos en REFERENCIA.md, "C
 - Si un personaje dice algo, mueve los labios con sus palabras (`hablar`) y nadie más los mueve. La narración en pasado no mueve la boca.
 - Cada cambio de cara tiene causa: primero los ojos, después las cejas, al final la boca. Parpadeo antes de un giro de cabeza, nunca en el momento clave.
 - Una criatura asusta más cuanto menos mueve la cara.
+
+**Regla con datos del 122 (Studio, 26/12: 42 % deslizó):** amenaza grande y en movimiento desde el cuadro 0; en los segundos 3-8 está prohibido volver atrás o dar contexto tranquilo (nada de "ya habíamos…"): la segunda línea sube la amenaza y el contexto se cuela dentro de ella. Pedido final corto, con algo pasando en pantalla.

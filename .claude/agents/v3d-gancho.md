@@ -46,3 +46,5 @@ Por qué funciona / por qué no: lo que decidió el juez y qué crítico lo conv
 Arreglo del juez: cómo quedó aplicado
 ```
 Después el segundo en votos, en 3 líneas, y la ruta del acta.
+
+**Regla con datos del 122 (Studio, 26/12: 42 % deslizó):** amenaza grande y en movimiento desde el cuadro 0; en los segundos 3-8 está prohibido volver atrás o dar contexto tranquilo (nada de "ya habíamos…"): la segunda línea sube la amenaza y el contexto se cuela dentro de ella. Pedido final corto, con algo pasando en pantalla.
