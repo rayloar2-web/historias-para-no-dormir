@@ -59,6 +59,13 @@ export function rancho(sc) {
   mesh(new THREE.PlaneGeometry(16, 3), new THREE.MeshStandardMaterial({ color: 0x1c3038, roughness: 1 }), [0, -0.012, -4.6], afuera, { r: [-Math.PI / 2, 0, 0], cast: false });
   const hierba = pasto(afuera, 230, (r) => { const x = -5.5 + r() * 9; if (x > 0.6 && x < 3.6) return null; return [x, -5.8 + r() * 1.6, 0.9 + r() * 0.9]; }, { emisivo: 0x16343c });
 
+  // capa cercana: matas y pasto alto recortados (parallax contra el telón) que se mecen
+  const tmat = textura(1024, 256, (c) => { const r = azar(23); c.fillStyle = c.strokeStyle = '#0a1a2c'; c.lineCap = 'round';
+    for (let x = 0; x < 1040; x += 22) { c.beginPath(); c.arc(x, 236 - r() * 18, 16 + r() * r() * 44, 0, 7); c.fill(); } c.fillRect(0, 232, 1024, 24);
+    for (let i = 0; i < 520; i++) { const x = r() * 1024, h = 40 + r() * 110; c.lineWidth = 1.5 + r() * 2.5; c.beginPath(); c.moveTo(x, 236); c.quadraticCurveTo(x, 236 - h * .7, x + (r() - .3) * 34, 236 - h); c.stroke(); } });
+  const matas = mesh(new THREE.PlaneGeometry(8, 2), basico({ map: tmat, transparent: true, alphaTest: 0.3 }), [-1.1, 0.85, -4.5], afuera, { cast: false, recv: false });
+  const alto = pasto(afuera, 26, (r) => [-3.2 + r() * 3.8, -4.1 - r() * 0.3, 1.7 + r() * 0.5], { seed: 31, emisivo: 0x1c3c48 });
+
   // ---------- ventana con reja de madera ----------
   const mmar = madera('#6e4226', { rug: 0.65 });
   const ventana = grupo(null, sc);
@@ -113,10 +120,10 @@ export function rancho(sc) {
   const vid = mesh(torno([[0.13, 0.2], [0.185, 0.32], [0.18, 0.44], [0.13, 0.57]], 32), luzM({ color: 0xff9a40, opacity: 0.22, side: THREE.DoubleSide }), null, farol, { cast: false, recv: false });
   const llamaG = grupo([0, 0.25, 0], farol), mll = basico({ color: new THREE.Color(2.2, 1.05, 0.25) });
   const gota = (r, h) => esculpir(esfera(r, 20, 16), p => { const k = p.y / r; if (k > 0) { p.x *= 1 - k * 0.8; p.z *= 1 - k * 0.8; p.y *= h; } p.y += r; });
-  const llama = mesh(gota(0.065, 2.4), mll, null, llamaG, { cast: false, recv: false });
-  mesh(gota(0.03, 1.8), basico({ color: new THREE.Color(3, 2.8, 2.2) }), [0, 0.004, 0.05], llamaG, { cast: false, recv: false });
+  const llama = mesh(gota(0.052, 3.6), mll, null, llamaG, { cast: false, recv: false });
+  mesh(gota(0.022, 2.8), basico({ color: new THREE.Color(3, 2.8, 2.2) }), [0, 0.004, 0.05], llamaG, { cast: false, recv: false });
   const th = textura(128, 128, (c) => { const g = c.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, 'rgba(255,190,90,.9)'); g.addColorStop(.3, 'rgba(255,140,50,.3)'); g.addColorStop(1, 'rgba(255,100,20,0)'); c.fillStyle = g; c.fillRect(0, 0, 128, 128); });
-  const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: th, blending: THREE.AdditiveBlending, depthWrite: false, fog: false })); halo.position.y = 0.38; halo.scale.setScalar(1.5); halo.userData.noZ = true; farol.add(halo);
+  const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: th, blending: THREE.AdditiveBlending, depthWrite: false, fog: false })); halo.position.y = 0.38; halo.scale.set(1.0, 1.25, 1); halo.userData.noZ = true; farol.add(halo);
   const luzF = new THREE.PointLight(0xffa452, 0, 16, 1.35); luzF.position.set(0.12, 0.62, 0.3); farol.add(luzF);
   const luzS = new THREE.SpotLight(0xffac60, 0, 16, 1.15, 0.8, 1.1); luzS.position.set(0.3, 0.75, 0.35); luzS.target.position.set(3.4, -0.3, -0.2); farol.add(luzS, luzS.target);
   luzS.castShadow = true; luzS.shadow.mapSize.set(1024, 1024); luzS.shadow.bias = -0.0008; luzS.shadow.normalBias = 0.03; luzS.shadow.camera.near = 0.2;
@@ -161,8 +168,8 @@ export function rancho(sc) {
     const far = o.farol ?? lerp(1, 0.35, azul);
     const f = 1 + 0.07 * Math.sin(t * 8.3) + 0.045 * Math.sin(t * 13.7 + 1) + 0.03 * Math.sin(t * 3.9);
     luzF.intensity = 9 * far * f * (1 - ac * 0.35); luzS.intensity = 17 * far * f * (1 - ac * 0.35);
-    llama.scale.set(1 + 0.08 * Math.sin(t * 11), (1 + 0.14 * Math.sin(t * 9.4) + 0.08 * Math.sin(t * 17)) * (1 - ac * 0.3), 1);
-    llamaG.rotation.z = -ac * 1.35 + Math.sin(t * 6.1) * (0.06 + ac * 0.1); llamaG.visible = far > 0.02;
+    llama.scale.set(1 + 0.04 * Math.sin(t * 11), (1 + 0.07 * Math.sin(t * 9.4) + 0.04 * Math.sin(t * 17)) * (1 - ac * 0.3), 1);
+    llamaG.rotation.z = -ac * 1.35 + Math.sin(t * 6.1) * (0.035 + ac * 0.1); llamaG.visible = far > 0.02;
     halo.material.opacity = 0.75 * far * f; vid.material.opacity = 0.22 * far * f;
     hemi.color.copy(C(0xc89c80, 0x6a86d0, azul)); hemi.groundColor.copy(C(0x3a2418, 0x141828, azul)); hemi.intensity = lerp(0.9, 1.0, azul);
     relleno_.color.copy(C(0xffc498, 0x8aa8f0, azul)); relleno_.intensity = lerp(0.75, 0.65, azul); luna.intensity = lerp(0.35, 0.75, azul);
@@ -173,7 +180,7 @@ export function rancho(sc) {
     mren.opacity = 0.85 * luz; mren.visible = luz > 0.01; mch[0].opacity = 0.6 * rendija * (1 - tapa); mch[1].opacity = 0.6 * rendija * tapa; luzRen.intensity = 5 * luz + 4 * ab;
     mfr.color.setScalar(lerp(0.12, 1.0, rendija)); msuelo.color.set(0x3c5c90).multiplyScalar(lerp(0.12, 1, rendija) * (1 - 0.75 * tapa));
     tapaM.visible = tapa > 0.005; tapaM.material.opacity = clamp(tapa * 1.5); tapaM.position.y = lerp(1.8, 0.75, suave(0, 1, tapa));
-    hierba.tic(t, 1); pol(t); toma(o);
+    hierba.tic(t, 1.4); alto.tic(t + 1.3, 1.2); matas.position.x = -1.1 + 0.035 * Math.sin(t * 0.9); pol(t); toma(o);
   };
   estado(0);
   return { estado, VENTANA: [WX, WY, PZ], PUERTA: [DX, 0, PZ], FAROL: [-3.1, 1.2, -1.6], puerta, ventana, vidrio, afuera, mesaFarol, farol, ristra, tinaja, chinchorro: chin };
