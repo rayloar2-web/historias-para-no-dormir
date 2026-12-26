@@ -19,7 +19,7 @@ export default async function (T) {
   const h = el.pj, c = e1.pj, p = e2.pj;
   const cel = celular123(); sc.add(cel.g);
   // manos sueltas de él para los primeros planos del celular
-  const piel = arcilla('#d39b7a');
+  const piel = h.brazos[0].mano.g.children[0].material;   // exactamente la piel de él
   const manos = [0, 1].map(() => brazo(sc, [0, 0, 0], { r: 0.13, mat: piel, piel, tam: 1.06, liso: true }));
   // reloj que él le pone a ellas (a1a, a5) y reloj de la mano de abajo
   const rj = relojMano({ r: c.brazos[0].radioMuneca * 1.14, chico: 0.42 }); rj.g.position.z = -0.09;
@@ -27,6 +27,16 @@ export default async function (T) {
   rj.luz.color.set(0xdfe8ff);   // el verde es solo del reloj de abajo de la cama
   const rl = relojMano({ r: larga.radioMuneca + 0.016 }); larga.muneca.add(rl.g);
   const relleno = punto(sc, 0xbfdcff, 0, [0, -9, 0], 7);
+  const rampa = (w, h2, paradas) => { const c = document.createElement('canvas'); c.width = w; c.height = h2; const x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, h2); paradas.forEach(([u, v]) => g.addColorStop(u, `rgb(${v},${v},${v})`)); x.fillStyle = g; x.fillRect(0, 0, w, h2); return new THREE.CanvasTexture(c); };
+  const sombraPiso = new THREE.Mesh(new THREE.PlaneGeometry(6.6, 4.6), new THREE.MeshLambertMaterial({ color: 0x030405, transparent: true, depthWrite: false, alphaMap: rampa(4, 256, [[0, 255], [0.82, 255], [1, 0]]) }));
+  sombraPiso.rotation.x = -Math.PI / 2; sombraPiso.position.set(0, 0.022, 0.9); sombraPiso.visible = false; sc.add(sombraPiso);
+  const velo = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 1.5), new THREE.MeshBasicMaterial({ color: 0x000000, fog: false, transparent: true, depthWrite: false }));
+  velo.position.set(0, 0.7, -1.36); velo.visible = false; sc.add(velo);
+  const sombraMano = [];
+  larga.traverse(o => { if (o.isMesh && !sombraMano.some(q => q.m === o.material)) { let p = o, delReloj = false; while (p) { if (p === larga.muneca) delReloj = true; p = p.parent; } if (!delReloj) sombraMano.push({ m: o.material, c: o.material.color.clone(), sh: o.material.sheen || 0, bm: o.material.bumpScale }); } });
+  const carne = larga.children[0].children.filter(o => o !== larga.muneca);
+  // 0 = la mano no existe en la oscuridad; 1 = a plena luz del reloj
+  const revelar = k => { carne.forEach(o => o.visible = k > 0.01); sombraMano.forEach(q => { q.m.color.copy(q.c).multiplyScalar(k); q.m.specularIntensity = k; if (q.sh) q.m.sheen = q.sh * k; q.m.clearcoat = q.m.clearcoat ? 0.6 * Math.max(k, 0.01) : 0; }); };
   [el, e1, e2].forEach(q => rostro(q.pj));
   // índice de una palabra de la línea (por si la voz nueva corre los índices)
   const ix = (l, w, def) => { const i = T.lineas[l].findIndex(x => x[0].toLowerCase().replace(/[^a-záéíóúñ]/g, '') === w); return i < 0 ? def : i; };
@@ -47,11 +57,11 @@ export default async function (T) {
   const primerPlano = (d, fx, fy, wf, nombre, o = {}, giro = 0) => {
     const h = 2 * d * Math.tan(cam.fov * Math.PI / 360), s = wf * h * 9 / 16 / 0.78;
     cel.g.visible = true; cel.g.position.copy(enCam(d, fx, fy)); cel.g.quaternion.copy(cam.quaternion); cel.g.rotateZ(giro); cel.g.rotateX(-0.04); cel.g.scale.setScalar(s);
-    cel.pantalla(nombre, o); cel.luz.color.set(0x9fd0ff); cel.luz.intensity *= 0.55;
+    cel.pantalla(nombre, o); cel.luz.color.set(0xd8e6ff); cel.luz.intensity *= 0.4;
     cel.g.updateMatrixWorld(true);
     const P = (x, y, z) => cel.g.localToWorld(V(x, y, z)), D = (x, y, z) => V(x, y, z).applyQuaternion(cel.g.quaternion).toArray();
     manos.forEach((m, i) => { const k = i ? 1 : -1; m.ver(true); m.mano.g.scale.setScalar(s); m.H.copy(P(k * 1.0, -2.6, -0.5));
-      m.poner(P(k * 0.47, -0.66, -0.14), { dir: D(-k * 0.28, 1, 0.12), curva: 0.55, giro: k * 1.35, codo: [k * 0.25 * s, -0.1, 0] }); });
+      m.poner(P(k * 0.53, -0.72, -0.15), { dir: D(-k * 0.2, 1, 0.1), curva: 0.55, giro: k * 1.35, codo: [k * 0.25 * s, -0.1, 0] }); });
   };
   // celular en la mano de él (plano medio): pantalla hacia su cara
   const enMano = (pos, incl = -0.55, nombre = 'CHAT', o = { n: 0 }) => {
@@ -80,6 +90,16 @@ export default async function (T) {
   const WRIST = V(0.18, 2.38, 1.68);
   const brazoAfuera = (w = WRIST) => { brazoA(c, 0, w, { dir: [-0.9, -0.12, 0.35], dorso: [0, 0.55, 0.83], codo: [-0.35, -0.2, 0.25], curva: 0.28 }); c.brazos[0].marca(true); };
 
+  // abajo de la cama: k = cuánto salió la mano, luz = reloj 0..1, ver = cuánto la descubre la luz verde
+  const abajo = (t, k, luz, ver) => {
+    larga.visible = true; larga.position.set(0.3, 0, 1.0); larga.rotation.y = 0.3; larga.scale.setScalar(0.95); larga.salir(k); revelar(ver);
+    rl.g.visible = luz > 0.005; rl.g.rotation.set(0.6, 0, 0.35); rl.g.scale.setScalar(1.3);
+    rl.pantalla(luz > 0.005 ? 'verde' : 'apagado', { t, luz: clamp(luz) }); rl.luz.intensity = luz * lerp(0.3, 2.3, ver); rl.luz.distance = lerp(1.2, 2.2, ver);
+    sombraPiso.visible = velo.visible = true; velo.material.opacity = 1;
+    relleno.color.set(0x40ff90); relleno.position.set(0.9, 0.55, 3.0); relleno.intensity = 1.6 * ver * clamp(luz);
+    return { expo: 1.15, sub: 0.82, fondo: false, brillo: 0, apert: 0.7, pies: 0 };
+  };
+
   // cuadro de apertura y de cierre (u<0 al final para empalmar)
   const A0 = [{ p: [0.7, 5.1, 9.0], l: [0.82, 3.05, 0.1], f: 33 }, { p: [0.72, 5.0, 8.5], l: [0.84, 3.03, 0.1], f: 33 }];
   const apertura = (u) => {
@@ -103,7 +123,8 @@ export default async function (T) {
       pose: ({ t }) => {
         dormida(t + 3); brazoAfuera();
         primerPlano(4.2, 0.45, 0.47 - 0.008 * t, 0.6, 'CORRIENDO', { t }, 0.03);
-        return { ov: t + tomas[1].t0 < 2.3 ? [{ tipo: 'gancho' }] : [], sub: 0.82, expo: 1.0, foco: 4.2, apert: 2.6, luzCara: { p: [2, 5.5, 4], a: [1.6, 2.6, 0.3], i: 24, color: 0xbfdcff } };
+        relleno.color.set(0xe4dcf0); relleno.position.copy(enCam(3.2, 0.3, 0.78)); relleno.intensity = 1.1;
+        return { ov: [], sub: 0.82, expo: 1.0, foco: 4.2, apert: 2.6, luzCara: { p: [2, 5.5, 4], a: [1.6, 2.6, 0.3], i: 24, color: 0xbfdcff } };
       } },
 
     // recuerdo: él le pone el reloj a ella (la ella de antes, ni pálida ni transpirada)
@@ -127,7 +148,7 @@ export default async function (T) {
       pose: ({ t }) => {
         dormida(t); brazoAfuera(); sentado(t);
         const pos = V(-0.23, 3.15, 0.2); sostener(pos); enMano(pos, -0.55, 'MAPA', { punto: 0, t });
-        h.cab.rotation.x += 0.2; caraEn(h, t, [[0, 'neutra'], [0.45, 'desconfiada']], { mira: [0, -0.22] });
+        h.cab.rotation.x += 0.06; caraEn(h, t, [[0, 'neutra'], [0.45, 'preocupada']], { mira: [0, -0.13] });
         return { expo: 1.05, luzCara: { p: [-1.4, 3.7, 3], a: [-0.2, 4.05, -0.7], i: 14, color: 0xbfdcff }, borde: [{ p: [2.4, 5, 0.6], i: 4 }] };
       } },
 
@@ -189,7 +210,7 @@ export default async function (T) {
         ponerReloj(c, 0, t > 1.0 ? 'pulso' : 'apagado', { n: '--', t, luz: 0.3 }); rj.g.scale.setScalar(1.25); rj.luz.intensity *= 0.15;
         c.g.updateMatrixWorld(true); const m = mundoDe(c.brazos[0].muneca);
         [0, 1].forEach(i => { const s = i ? 1 : -1; brazoA(h, i, [m.x + s * lerp(0.6, 0.27, k), m.y + 0.03 + 0.02 * Math.sin(t * 7 + i), m.z - 0.2], { dir: [-s * 0.9, -0.3, 0.4], dorso: [0, 1, 0.2], curva: 0.7, codo: [s * 0.3, 0.05, 0] }); });
-        h.cab.rotation.x += 0.2; h.cab.rotation.y += 0.15; caraEn(h, t, [[0, 'desconfiada']], { mira: [0.1, -0.4] });
+        h.cab.rotation.x += 0.02; h.cab.rotation.y += 0.15; caraEn(h, t, [[0, 'preocupada']], { mira: [0.1, -0.17] });
         return { expo: 1.05, luzCara: { p: [-1, 5, 4.6], a: [0.3, 3.0, 0.6], i: 20, color: 0xc4dcff }, borde: [{ p: [3.2, 4.6, 1.5], i: 4 }], brillo: 0.3 };
       } },
 
@@ -215,16 +236,16 @@ export default async function (T) {
       } },
 
     // tres golpes secos: la puerta salta hacia adelante y se frena; la cámara acusa cada uno
-    { id: 'a7a', en: [7, 0], foto: 0.8, cam: [{ p: [-3.5, 3.5, 5.0], l: [-4.55, 1.95, -4.0], f: 38 }, { p: [-3.6, 3.35, 4.4], l: [-4.55, 1.9, -4.0], f: 38 }],
+    { id: 'a7a', en: [7, 0], foto: 0.8, cam: [{ p: [-3.5, 3.6, 5.8], l: [-4.55, 3.3, -4.0], f: 45 }, { p: [-3.6, 3.45, 5.2], l: [-4.55, 3.22, -4.0], f: 45 }],
       pose: ({ t }) => {
         const g = golpes(t, [0.03, 0.27, 0.52]);
         cam.position.z -= g < 0 ? 0 : 0.14 * Math.exp(-g * 14) * suave(0, 0.04, g);
-        return { expo: 1.5, sub: 0.66, pies: 1, luzPasillo: 1, golpe: g, apert: 0.9, luzCara: { p: [-1.6, 5.4, 1.5], a: [-4.6, 2.8, -4.2], i: 34, color: 0xc4d8ff }, borde: [{ p: [-6.4, 4.2, -2.6], i: 5 }] };
+        return { expo: 1.5, sub: 0.115, pies: 1, luzPasillo: 1, golpe: g, apert: 0.9, luzCara: { p: [-1.6, 5.4, 1.5], a: [-4.6, 2.8, -4.2], i: 34, color: 0xc4d8ff }, borde: [{ p: [-6.4, 4.2, -2.6], i: 5 }] };
       } },
 
-    { id: 'a7b', en: [7, 1], foto: 0.8, cam: [{ p: [-3.3, 4.7, 6.6], l: [-0.4, 3.35, 0], f: 32 }, { p: [-3.0, 4.6, 6.1], l: [-0.45, 3.4, 0.1], f: 32 }],
+    { id: 'a7b', en: [7, 1], foto: 0.8, cam: [{ p: [-0.85, 4.9, 8.8], l: [0.62, 3.15, 0.2], f: 41 }, { p: [-0.7, 4.8, 8.3], l: [0.62, 3.15, 0.25], f: 40 }],
       pose: ({ t }) => {
-        dormida(t, { z: -0.2 }); sentado(t * 0.3, { x: -1.0, z: 1.1, ry: -0.5 });
+        dormida(t, { z: 0.65 }); sentado(t * 0.3, { x: -0.38, z: -0.35, ry: -0.5 });
         h.torso.rotation.x -= 0.04; h.cab.rotation.y += pista(t, [[0, 0], [0.4, -0.55]]);
         caraEn(h, t, [[0, 'sorpresa'], [0.6, 'miedo']], { mira: [-0.4, 0] });
         return { expo: 1.05, pies: 1, luzPasillo: 0.8, golpe: t + 1.0, luzCara: { p: [-3.5, 5.5, 4], a: [-0.8, 3.9, 0.8], i: 18, color: 0xc4dcff }, borde: [{ p: [-3, 3, -2], i: 5, color: 0xffa860 }], relleno: [[1.6, 4.0, 1.4], 4] };
@@ -241,30 +262,28 @@ export default async function (T) {
       } },
 
     // la mano de ELLA se cierra sobre la muñeca de ÉL y tira; él se echa atrás y no se suelta
-    { id: 'a8b', en: [8, ix(8, 'me', 8)], foto: 0.85, cam: [{ p: [0.55, 4.3, 8.4], l: [0.44, 2.72, 0.6], f: 36 }, { p: [0.5, 4.2, 7.9], l: [0.44, 2.72, 0.65], f: 35 }],
-      pose: ({ t }) => {
-        dormida(t); sentado(t, { x: -0.55, z: -0.25 });
-        const cierra = suave(0.02, 0.2, t);
-        // tirón seco hacia ella, él recupera, segundo tirón más corto
-        const tira = pista(t, [[0, 0], [0.22, 0], [0.42, 1], [0.95, 0.15], [1.25, 0.7], [1.8, 0.25], [2.6, 0.45]]);
-        const atras = pista(t, [[0, 0], [0.32, -0.3], [0.85, 1], [1.3, 0.55], [1.9, 0.9]]);
-        const w = V(0.12 + 0.26 * tira - 0.14 * atras, 3.22 - 0.12 * tira + 0.08 * atras, 1.45 + 0.2 * tira - 0.1 * atras);
-        h.torso.rotation.z += 0.14 * atras - 0.07 * tira; h.torso.rotation.x += 0.1 * tira - 0.12 * atras;
-        // su mano sigue de largo, abierta: no agarra nada
-        brazoA(h, 1, w, { dir: [0.9, -0.3, 0.3], dorso: [0, 1, 0.3], curva: 0.1, codo: [0.1, -0.35, 0] });
-        [0, 1, 2, 3, 4].forEach(i => h.brazos[1].mano.curvar(i, 0.12 + 0.2 * atras * (i % 2)));
+    { id: 'a8b', en: [8, ix(8, 'me', 8)], foto: 0.85, cam: [{ p: [1.15, 4.3, 8.5], l: [1.02, 2.75, 0.6], f: 36 }, { p: [1.12, 4.2, 8.0], l: [1.02, 2.75, 0.65], f: 35.5 }],
+      pose: ({ t, T: W }) => {
+        dormida(t); sentado(t, { x: -0.3, z: -0.25 });
+        const g = W(8, ix(8, 'agarró', 9)), cierra = suave(g - 0.12, g + 0.04, t);
+        // tirón seco hacia ella en "agarró"; él recupera y ella lo vuelve a atraer
+        const tira = pista(t, [[0, 0], [g - 0.02, 0], [g + 0.2, 1], [g + 0.75, 0.35], [g + 1.15, 0.75], [g + 1.7, 0.45]]);
+        const atras = pista(t, [[0, 0], [g + 0.04, -0.25], [g + 0.6, 1], [g + 1.15, 0.65], [g + 1.7, 0.95]]);
+        const w = V(0.34 + 0.3 * tira - 0.14 * atras, 3.18 - 0.14 * tira + 0.08 * atras, 1.45 + 0.18 * tira - 0.08 * atras);
+        h.torso.rotation.z += 0.2 * atras - 0.09 * tira; h.torso.rotation.x += 0.08 * tira - 0.2 * atras;
+        brazoA(h, 1, w, { dir: [0.95, -0.2, 0.2], dorso: [0, 0.3, 1], curva: 0.1, codo: [0.1, -0.35, 0] });
+        [0, 1, 2, 3, 4].forEach(i => h.brazos[1].mano.curvar(i, 0.35 + 0.25 * atras));
         el.updateMatrixWorld(true);
         const m = mundoDe(h.brazos[1].muneca);
-        // la de ella llega desde su hombro y abraza la muñeca por arriba
-        const br = c.brazos[0]; br.mano.g.scale.setScalar(1.0);
-        // la palma llega por detrás y arriba; los dedos pasan por encima y cuelgan por delante de su muñeca
-        brazoA(c, 0, V(m.x - 0.02, m.y + 0.12, m.z - 0.17), { dir: [-0.12, -0.12, 1], dorso: [0, 1, 0.12], curva: 0.2, codo: [-0.25, -0.1, 0.3] });
-        [0, 1, 2, 3].forEach(i => br.mano.curvar(i, [lerp(0.15, 0.55, cierra), lerp(0.15, 1.25, cierra), lerp(0.1, 1.2, cierra)])); br.mano.curvar(4, lerp(0.1, 0.8, cierra));
-        c.cab.rotation.x -= 0.06 * tira; c.cab.rotation.z += 0.05 * tira;
-        caraEn(h, t, [[0, 'sorpresa'], [0.5, 'miedo']], { mira: [0.4, -0.3] }); h.cab.rotation.y += 0.45 - 0.08 * atras; h.cab.rotation.x += 0.12 - 0.08 * atras;
-        caraEn(c, t, [[0, 'fijo']], { mira: [-0.2, 0.15] }); hablar(c, t + tomas[idx('a8b')].t0, T, 8, ix(8, 'no', 11), ix(8, 'abras', 13), { fuerza: 1.4 });
+        // la de ella rodea la muñeca: palma por detrás y arriba, dedos por delante y para abajo, pulgar por abajo
+        const br = c.brazos[0]; br.mano.g.scale.setScalar(0.76);
+        brazoA(c, 0, V(m.x - 0.13, m.y + 0.115, m.z - 0.15), { dir: [0, -0.08, 1], dorso: [0, 1, 0.08], curva: 0.2, codo: [-0.2, 0, 0.25] });
+        [0, 1, 2, 3].forEach(i => br.mano.curvar(i, [lerp(0.15, 0.95, cierra), lerp(0.15, 1.55, cierra), lerp(0.1, 1.45, cierra)])); br.mano.curvar(4, lerp(0.1, 1.0, cierra));
+        c.cab.rotation.x -= 0.05 * tira; c.cab.rotation.z += 0.05 * tira;
+        caraEn(h, t, [[0, 'neutra'], [g + 0.02, 'sorpresa', { dur: 0.14 }], [g + 0.62, 'miedo']], { mira: [0.4, -0.22] }); h.cab.rotation.y += 0.45 - 0.08 * atras; h.cab.rotation.x += 0.1 - 0.1 * atras;
+        caraEn(c, t, [[0, 'fijo']], { mira: [-0.2, 0.15] }); hablar(c, t + tomas[idx('a8b')].t0, T, 8, ix(8, 'no', 11), ix(8, 'abras', 13), { fuerza: 1.5 });
         larga.visible = true; larga.position.set(1.55, 0, 0.35); larga.scale.setScalar(0.5); larga.puntas(1); rl.g.visible = false;
-        return { expo: 1.05, pies: 1, luzPasillo: 0.8, brillo: 0.1, brilloEn: [1.58, 0.03, 0.4], sub: 0.72, luzCara: { p: [-0.6, 5.6, 4.6], a: [0.8, 3.0, 0.5], i: 20, color: 0xc4dcff }, borde: [{ p: [3.2, 4.6, 1.5], i: 4 }] };
+        return { expo: 1.05, pies: 1, luzPasillo: 0.8, brillo: 0.1, brilloEn: [1.58, 0.03, 0.4], sub: 0.73, luzCara: { p: [-0.4, 5.6, 4.6], a: [1.1, 3.0, 0.5], i: 20, color: 0xc4dcff }, borde: [{ p: [3.2, 4.6, 1.5], i: 4 }] };
       } },
 
     { id: 'a9a', en: [9, 0], foto: 0.6, cam: camCara(-0.62),
@@ -278,21 +297,21 @@ export default async function (T) {
       } },
 
     // la mano en el picaporte durante toda la frase; abre recién en "Abrí"
-    { id: 'a9b', en: [9, ix(9, 'una', 6)], foto: 0.45, cam: [{ p: [-4.7, 3.9, 2.5], l: [-3.12, 2.85, -4.0], f: 38 }, { p: [-4.6, 3.85, 1.8], l: [-3.25, 2.85, -4.0], f: 38 }],
+    { id: 'a9b', en: [9, ix(9, 'una', 6)], foto: 0.45, cam: [{ p: [-2.75, 3.9, 2.9], l: [-3.65, 2.75, -4.0], f: 40 }, { p: [-2.8, 3.85, 2.3], l: [-3.72, 2.75, -4.0], f: 40 }],
       pose: ({ t, d, T: W }) => {
-        el.visible = true; h.dePie(); PE.position.set(-2.72, 0, -3.1); PE.rotation.set(0, Math.PI + 0.12, 0); vivo(h, t, { semilla: 3, cuanto: 0.4 });
-        const abre = W(9, ix(9, 'abrí', 11)), ab = pista(t, [[abre, 0], [Math.max(d * 0.98, abre + 0.5), 0.85]]);
-        e2.visible = true; p.dePie(); P2.position.set(-3.85, 0, -5.75); P2.rotation.set(0, 0.1, 0); caraEn(p, t, [[0, 'miedo']]); p.respirar(t);
-        h.cab.rotation.x += 0.08 * suave(0, 0.5, t) - 0.1 * suave(abre - 0.15, abre + 0.2, t); h.cab.rotation.y += pista(t, [[0.5, 0], [1.0, 0.14], [abre, 0]]);
-        h.torso.rotation.x += 0.05 * suave(0.1, 0.6, t) - 0.11 * suave(abre, abre + 0.5, t);
-        return { expo: 1.05, luzCara: { p: [-1.8, 4.6, -0.5], a: [-3.6, 2.8, -4.1], i: 14, color: 0xd4e4ff }, sub: 0.8, puerta: ab, pies: 1, luzPasillo: 1, apert: 1.1, despues: () => {
+        el.visible = true; h.dePie(); PE.position.set(-2.52, 0, -3.14); PE.rotation.set(0, Math.PI + 0.06, 0); vivo(h, t, { semilla: 3, cuanto: 0.4 });
+        // la hoja arranca apenas antes de "Abrí", acelera y frena sola, y termina abierta del todo dentro de la toma
+        const abre = W(9, ix(9, 'abrí', 11)), ini = abre - 0.55, fin = Math.min(d - 0.04, abre + 0.55), ab = suave(ini, fin, t);
+        e2.visible = true; p.dePie(); P2.position.set(-4.75, 0, -5.45); P2.rotation.set(0, 0.22, 0); caraEn(p, t, [[0, 'miedo']]); p.respirar(t);
+        h.cab.rotation.x += 0.08 * suave(0, 0.5, t) - 0.1 * suave(ini, abre + 0.2, t);
+        h.torso.rotation.x += 0.05 * suave(0.1, 0.6, t) - 0.1 * suave(ini, fin, t);
+        return { expo: 1.05, luzCara: { p: [-3.4, 4.6, -1.0], a: [-4.75, 2.8, -5.4], i: 16, color: 0xd4e4ff }, sub: 0.8, puerta: ab, pies: 1, luzPasillo: 1, apert: 0.8, despues: () => {
           set.puerta.updateMatrixWorld(true); const pomo = set.puerta.children[0].localToWorld(V(2.0, 2.6, 0.22));
-          // va al picaporte, se frena, se arrepiente un poco, lo agarra; recién en "Abrí" tira
-          const suelta = suave(0.1, 0.85, ab), agarre = suave(abre - 0.3, abre - 0.05, t);
-          const ir = pista(t, [[0, 0], [0.55, 0.82], [Math.max(0.85, abre - 0.55), 0.6], [abre - 0.08, 1]]);
-          const R = V(-2.35, 2.25, -3.3), M = V(pomo.x + 0.03, 2.62, pomo.z + 0.14), Q = R.clone().lerp(M, ir); Q.y += 0.14 * Math.sin(Math.PI * clamp(ir)); Q.lerp(V(-2.6, 2.3, -3.45), suelta);
-          brazoA(h, 1, Q, { dir: [-0.3, 0.05, -1], dorso: [1, 0.3, 0], curva: 1.1, codo: [0.35, -0.2, 0] });
-          const curva = lerp(0.25, 1.1, agarre); [0, 1, 2, 3, 4].forEach(i => h.brazos[1].mano.curvar(i, curva + (1 - agarre) * 0.12 * i * 0.5));
+          // va al picaporte, lo agarra cerrando la mano y lo suelta cuando la hoja ya se fue
+          const agarre = suave(0.3, 0.6, t), ir = pista(t, [[0, 0], [0.55, 1]]), suelta = suave(0.08, 1, ab);
+          const R = V(-3.3, 2.2, -3.3), M = V(pomo.x + 0.14, pomo.y - 0.03, pomo.z + 0.2), Q = R.clone().lerp(M, ir); Q.y += 0.12 * Math.sin(Math.PI * clamp(ir)); Q.lerp(V(-3.15, 1.9, -3.2), suelta);
+          brazoA(h, 1, Q, { dir: [-0.85, 0, -0.5], dorso: [-0.3, 0.8, 0.5], curva: 1.1, codo: [0.08, -0.55, 0.05] });
+          const curva = lerp(0.3, 1.25, agarre) - 0.8 * suelta; [0, 1, 2, 3, 4].forEach(i => h.brazos[1].mano.curvar(i, curva));
         }, borde: [{ p: [-2.2, 4.5, -1], i: 3 }] };
       } },
 
@@ -300,9 +319,12 @@ export default async function (T) {
       pose: ({ t }) => {
         e2.visible = true; p.dePie(); P2.position.set(-4.45, 0, -4.0); P2.rotation.set(0, 0.2, 0); vivo(p, t, { semilla: 6, cuanto: 0.3 }); p.respirar(t, 0.4);
         // boqueadas parejas y hondas (~0.8 por segundo): suben rápido, bajan más lento
-        const f = t * 5.0, b = 0.5 - 0.5 * Math.cos(f + 0.45 * Math.sin(f));
-        p.torso.position.y += 0.075 * b; p.torso.scale.x *= 1 + 0.06 * b; p.torso.scale.z *= 1 + 0.09 * b; p.torso.rotation.x -= 0.04 * b; p.cab.rotation.x -= 0.035 * b;
-        p.brazos.forEach((br, i) => { const s = i ? 1 : -1; br.poner([s * (0.46 + 0.04 * b), -0.1 + 0.03 * b, 0.24], { codo: [s * (0.16 + 0.05 * b), 0, -0.1], curva: 0.5 }); });
+        const f = t * 3.6, b = 0.5 - 0.5 * Math.cos(f + 0.4 * Math.sin(f));
+        // los hombros suben (la cabeza casi no): se ve que le cuesta respirar
+        p.torso.position.y += 0.13 * b; p.cab.position.y -= 0.085 * b; p.torso.scale.x *= 1 + 0.07 * b; p.torso.scale.z *= 1 + 0.07 * b; p.cab.rotation.x -= 0.025 * b;
+        // brazos cruzados, abrazándose: cada mano agarra el brazo del otro lado
+        p.brazos[0].poner([0.3, 0.6 + 0.02 * b, 0.31], { codo: [-0.3, -0.36, 0.2], dir: [0.9, 0.3, -0.3], dorso: [0, 0, 1], curva: 0.55 });
+        p.brazos[1].poner([-0.3, 0.46 + 0.02 * b, 0.4], { codo: [0.3, -0.38, 0.22], dir: [-0.9, 0.3, -0.3], dorso: [0, 0, 1], curva: 0.55 });
         p.cab.rotation.x += 0.06; caraEn(p, t, [[0, 'miedo']], { mira: [0.1, -0.05] });
         return { expo: 0.86, puerta: 1, luzPasillo: 0.75, apert: 1.6, sub: 0.8, luzCara: { p: [-2.6, 4.4, 0], a: [-4.45, 3.2, -4], i: 12, color: 0xd4e4ff }, borde: [{ p: [-5.6, 4.4, -4.6], i: 6, color: 0xffa860 }] };
       } },
@@ -317,30 +339,35 @@ export default async function (T) {
         p.cab.rotation.x += 0.1 - 0.07 * peso; p.cab.rotation.z += 0.06 * peso;
         caraEn(p, t, [[0, 'preocupada']], { mira: [0.1, -0.05] });
         // atrás, la de la cama se incorpora: mismo rostro, pálida
-        const s = suave(W(10, 7) - 0.45, W(10, 7) + 0.25, t);
+        const s = pista(t, [[0, 0], [W(10, 7) - 0.5, 0], [W(10, 7) + 0.4, 1]]);
         e1.visible = true;
-        P1.position.set(-1.33, 0.25, 0.6); P1.rotation.set(0, -0.15, 0); c.sentadoCama({ alto: 2.15 }); c.torso.rotation.x = lerp(-0.6, 0.05, s);
+        P1.position.set(lerp(-0.9, -1.19, s), lerp(-0.45, 0.22, s), 0.6); P1.rotation.set(0, -0.2, 0); c.sentadoCama({ alto: 2.15 }); c.torso.rotation.x = lerp(-0.75, 0.05, s); c.torso.rotation.z = lerp(-0.25, 0, s);
         caraEn(c, t, [[0, 'abiertos'], [W(10, 7), 'fijo']], { mira: [-0.25, 0] });
         return { expo: 1.05, puerta: 1, luzPasillo: 0.8, tapa: 0.3, apert: 0.55, foco: 3.2, sub: 0.83, luzCara: { p: [-3.2, 4.8, 8], a: [-1.9, 2.9, 4.0], i: 14, color: 0xd4e4ff }, borde: [{ p: [-4, 4.5, 2.5], i: 5, color: 0xffa860 }], relleno: [[0.4, 4.6, 2.4], 10] };
       } },
 
-    { id: 'a11a', en: [11, 0], foto: 0.85, cam: [{ p: [0.3, 2.1, 6.8], l: [0.35, 0.6, 0.6], f: 32 }, { p: [0.35, 1.95, 5.8], l: [0.4, 0.55, 0.6], f: 32 }],
+    // abajo de la cama no se ve NADA; en "vibró" se prende solo el reloj, flotando
+    { id: 'a11a', en: [11, 0], foto: 0.85, cam: [{ p: [0.4, 2.15, 7.0], l: [0.4, 0.55, 0.9], f: 34 }, { p: [0.4, 2.1, 6.4], l: [0.4, 0.5, 1.1], f: 33 }],
       pose: ({ t, T: W }) => {
-        larga.visible = true; larga.position.set(0.6, 0, 0.75); larga.rotation.y = 0.65; larga.salir(0.3); rl.g.visible = true; rl.g.rotation.set(0.45, 0, 0.6); rl.g.scale.setScalar(1.15);
-        const u = t - W(11, 3), vib = u < 0 ? 0 : (u % 0.55 < 0.36 ? 1 : 0.12);
-        rl.pantalla(u < 0 ? 'apagado' : 'verde', { t, luz: vib });
-        return { expo: 2.15, sub: 0.79, brillo: 0.12 + 0.35 * vib, apert: 1.0, borde: [{ p: [0.6, 1.1, -1.6], i: 4, color: 0x8ab4ff }] };
+        const u = t - W(11, 3);
+        // dos pulsos suaves y queda encendido (así lo toma la toma siguiente)
+        const luz = u <= 0 ? 0 : u < 0.99 ? (u < 0.33 ? 0.5 - 0.5 * Math.cos(u * Math.PI / 0.33) : 0.6 + 0.4 * Math.cos((u - 0.33) * Math.PI * 2 / 0.66)) : lerp(1, 0.75, suave(0.99, 1.3, u));
+        return abajo(t, 0.3, luz, 0);
       } },
 
-    { id: 'a11b', en: [11, ix(11, 'puesto', 8)], foto: 0.95, cam: [{ p: [0.4, 2.5, 8.8], l: [0.4, 0.8, 0.4], f: 34 }, { p: [0.4, 2.3, 8.0], l: [0.42, 0.7, 0.5], f: 34 }],
+    // el reloj avanza hacia nosotros y recién ahí la luz verde descubre los dedos
+    { id: 'a11b', en: [11, ix(11, 'puesto', 8)], foto: 0.95, cam: [{ p: [0.4, 2.1, 6.4], l: [0.4, 0.5, 1.1], f: 33 }, { p: [0.45, 2.05, 5.5], l: [0.45, 0.35, 1.75], f: 33 }],
       pose: ({ t, d }) => {
-        larga.visible = true; larga.position.set(0.0, 0, 1.05); larga.rotation.y = 0.65; larga.salir(pista(t, [[0, 0.3], [d * 0.3, 0.53], [d * 0.38, 0.55], [d * 0.47, 0.66], [d * 0.53, 0.665], [d * 0.62, 0.77], [d * 0.68, 0.775], [d * 0.77, 0.88], [d * 0.82, 0.885], [d * 0.93, 1]])); larga.scale.setScalar(0.85); rl.g.visible = true; rl.g.rotation.set(0.45, 0, 0.6); rl.g.scale.setScalar(1.2);
-        rl.pantalla('verde', { t, luz: 0.75 + 0.25 * Math.sin(t * 5) });
-        // detrás de la cama, de pie: las dos ellas descalzas y él (solo los pies)
+        const k = pista(t, [[0, 0.3], [d * 0.22, 0.48], [d * 0.36, 0.55], [d * 0.46, 0.66], [d * 0.56, 0.77], [d * 0.66, 0.88], [d * 0.8, 1]]);
+        const ver = suave(0.02, d * 0.42, t);
+        const o = abajo(t + 2, k, 0.75 + 0.25 * suave(0, d * 0.5, t) + 0.08 * Math.sin(t * 4), ver);
+        // detrás de la cama, de pie: las dos ellas descalzas y él (apenas los pies, que van apareciendo)
         el.visible = e1.visible = e2.visible = true; h.dePie(); c.dePie(); p.dePie();
         for (const q of [h, c, p]) q.torso.visible = false;
-        PE.position.set(0.4, 0, -1.9); el.scale.setScalar(1.3); P1.position.set(1.75, 0, -2.0); P2.position.set(-0.75, 0, -2.0); PE.rotation.set(0, 0, 0); P1.rotation.set(0, -0.15, 0); P2.rotation.set(0, 0.15, 0);
-        return { expo: 1.15, sub: 0.82, fondo: false, brillo: 0.4, apert: 0.7, puerta: 1, luzPasillo: 1, relleno: [[0.4, 1.0, -0.7], 6], luzCara: { p: [2.5, 2.5, 4.5], a: [0.4, 0.2, 1.6], i: 12, color: 0xc8dcff }, borde: [{ p: [0.4, 1.0, -3.2], i: 8, color: 0x8ab4ff }] };
+        PE.position.set(0.4, 0, -1.9); el.scale.setScalar(1.3); P1.position.set(1.55, 0, -2.0); P2.position.set(-0.75, 0, -2.0); PE.rotation.set(0, 0, 0); P1.rotation.set(0, -0.15, 0); P2.rotation.set(0, 0.15, 0);
+        velo.material.opacity = lerp(1, 0.3, suave(d * 0.15, d * 0.7, t));
+        const pies = suave(d * 0.1, d * 0.7, t);
+        return { ...o, sub: 0.12, puerta: 1, luzPasillo: pies, borde: [{ p: [0.4, 1.0, -3.2], i: 7 * pies, color: 0x8ab4ff }] };
       } },
 
     // las dos ellas le tienden la mano con la misma pose, una de cada lado
@@ -371,8 +398,8 @@ export default async function (T) {
 
   const base = (t) => {
     el.visible = e1.visible = e2.visible = false; [el, e1, e2].forEach(g => { g.position.set(0, 0, 0); g.rotation.set(0, 0, 0); g.scale.setScalar(1); }); larga.visible = false; larga.scale.setScalar(1); larga.rotation.y = 0; cel.g.visible = false; cel.pantalla('APAGADA');
-    manos.forEach(m => m.ver(false)); relleno.intensity = 0; p.agitar(1); c.brazos[0].mano.g.scale.setScalar(0.6);
-    for (const q of [h, c, p]) { q.torso.visible = true; q.torso.rotation.set(0, 0, 0); q.torso.position.x = 0; q.torso.position.y = q === h ? 1.85 : 1.75; q.torso.scale.set(1, 1, 1); q.cab.rotation.set(0, 0, 0); q.brazos.forEach(br => br.marca(false)); }
+    manos.forEach(m => m.ver(false)); relleno.intensity = 0; relleno.color.set(0xbfdcff); sombraPiso.visible = velo.visible = false; revelar(1); p.agitar(1); c.brazos[0].mano.g.scale.setScalar(0.6);
+    for (const q of [h, c, p]) { q.torso.visible = true; q.torso.rotation.set(0, 0, 0); q.torso.position.x = 0; q.cab.position.y = q === h ? 1.72 : 1.55; q.torso.position.y = q === h ? 1.85 : 1.75; q.torso.scale.set(1, 1, 1); q.cab.rotation.set(0, 0, 0); q.brazos.forEach(br => br.marca(false)); }
     rj.g.visible = false; rl.g.rotation.set(0, 0, 0); rj.g.scale.setScalar(1); rj.pantalla('apagado'); rl.g.scale.setScalar(1); rl.pantalla('apagado');
   };
   return { scene: sc, camera: cam, tomas, cuadro(i, tg) {
@@ -396,7 +423,7 @@ export default async function (T) {
       q.cab.rotation.x += 0.03 * a * Math.sin(te * 1.6 + f * 2); q.cab.rotation.z += 0.022 * a * Math.sin(te * 1.1 + f);
     });
     sc.updateMatrixWorld(true);
-    parpadear(te);
+    parpadear(te, q.id === 'a8b' ? 1 : q.id === 'a9b' ? 2 : -1);   // no parpadean justo en el agarre ni al aparecer
     return { ...o, id: q.id, foco: o.foco ?? cam.position.distanceTo(l), apert: o.apert ?? 2.2, expo: o.expo ?? 1.0, bloom: 0.12 };
   } };
 }
