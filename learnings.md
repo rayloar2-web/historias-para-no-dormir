@@ -153,3 +153,4 @@ Título fórmula "Si a las H:MM <situación concreta>, NO <acción>" + serie de 
 - Límites: solo 6 videos, con distinto estilo, voz y duración. Sirve para ordenar y descartar, no para predecir vistas. Sumar cada episodio nuevo a la prueba.
 - Dónde se van: en la unión de dos cuentos (009), en listas de reglas (011, 012), en chistes sueltos (120, línea 7).
 - 122 a las 3 h 23: 812 vistas, 13 me gusta (1,6%), 0 comentarios. La pregunta "¿en qué segundo dejó de ser mamá?" todavía no generó respuestas. Gancho: objeto que traga a la mascota y nadie cree.
+- 122 a las 9 h 23: 1.069 vistas, 12 me gusta (1,1%), 0 comentarios. Primer 3D que pasa 1.000, en línea con los planos (120: 1.138 a las 4 h). Interacción floja: contar segundos cuesta; en 123 se prueba elegir entre dos palabras.
