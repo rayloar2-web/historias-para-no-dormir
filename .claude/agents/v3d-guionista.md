@@ -23,6 +23,7 @@ Al menos dos tienen que dar una tarea al espectador desde la primera línea (enc
 - **Algo escondido** que se pueda dibujar y que nadie nombre, para que lo señalen en los comentarios.
 - **Pregunta final** que se contesta con una palabra o un número mirando el video. "Dale me gusta", nunca "like"; "comentá abajo".
 - **Última línea abierta** que empalma con la primera con un conector de 1 a 4 palabras ("porque esta noche,").
+- **La voz del canal es de hombre.** Si hay narrador en primera persona adulto, es un hombre (en el 123 lo narraba una esposa y hubo que invertir los papeles con la voz ya grabada).
 - Se puede animar con dos a cuatro muñecos y uno a tres lugares. Voseo, frases que alguien diría, Navidad de verano y calor.
 
 ## 3. Juicio

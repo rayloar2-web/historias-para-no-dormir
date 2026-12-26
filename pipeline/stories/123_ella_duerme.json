@@ -1,0 +1,198 @@
+{
+ "title": "Mi mujer DUERME al lado mío, pero su reloj dice que está CORRIENDO | Terror navideño #shorts",
+ "hook": [
+  "ELLA DUERME",
+  "¿QUIÉN CORRE?"
+ ],
+ "style": "clean",
+ "pad": 0.12,
+ "lead": 0.0,
+ "tail": 0.12,
+ "hard_cut": true,
+ "directed": true,
+ "keywords": [
+  "DUERME",
+  "CORRIENDO",
+  "RELOJ",
+  "TRES",
+  "PATIO",
+  "MUÑECA",
+  "ABRIME",
+  "PULSO",
+  "CERO",
+  "PUERTA",
+  "GOLPEARON",
+  "ABRAS",
+  "CIENTO",
+  "OCHENTA",
+  "MUERTA",
+  "PELADAS",
+  "MANO",
+  "NINGUNA",
+  "CAMA"
+ ],
+ "scare_line": 11,
+ "sfx": {
+  "rain": false,
+  "subbass": 11
+ },
+ "bed_gain": 0.2,
+ "voice_gain": 1.5,
+ "engine": "vidiq",
+ "voice_dir": "pipeline/voice/123",
+ "voice_tempo": 1.25,
+ "audio": "soft",
+ "max_pause": {
+  "0": 0.3,
+  "1": 0.3,
+  "2": 0.3,
+  "3": 0.3,
+  "4": 0.3,
+  "5": 0.3,
+  "6": 0.3,
+  "7": 0.3,
+  "8": 0.3,
+  "9": 0.3,
+  "10": 0.3,
+  "11": 0.3,
+  "12": 0.3
+ },
+ "lines": [
+  "Mi mujer duerme al lado mío. Su reloj dice que está corriendo.",
+  "Se lo regalé ayer, por Navidad. En mi celular veo dónde está.",
+  "Tres de la mañana. El mapa la marcaba en el patio.",
+  "Le miré la muñeca a la que dormía. No tenía el reloj.",
+  "Le escribí al reloj: ¿dónde estás? Contestó: me dejaste afuera, abrime.",
+  "Le puse mi reloj a la de la cama. Pulso: cero.",
+  "El puntito se movió. Cocina. Pasillo. Puerta de la pieza.",
+  "Golpearon: abrí, amor, soy yo, hay algo en casa.",
+  "La de la cama abrió los ojos y me agarró fuerte: no le abras.",
+  "Afuera, el pulso marcaba ciento ochenta. Una muerta no se asusta. Abrí.",
+  "Entró mi mujer, temblando. Pero con las dos muñecas peladas.",
+  "Y el reloj vibró abajo de la cama, puesto en una mano que no era de ninguna.",
+  "¿Con quién te quedás? Comentá abajo: cama o puerta. Dale me gusta, porque esta noche,"
+ ],
+ "gaps": {
+  "3": 0.2,
+  "4": 0.3,
+  "5": 0.5,
+  "7": 0.2,
+  "8": 0.4,
+  "10": 0.4,
+  "11": 1.25
+ },
+ "cues": [
+  {
+   "type": "tap",
+   "line": 0,
+   "word": 6,
+   "gain": 0.25
+  },
+  {
+   "type": "ring",
+   "line": 4,
+   "word": 6,
+   "gain": 0.2
+  },
+  {
+   "type": "sub",
+   "line": 5,
+   "word": 9,
+   "gain": 0.45
+  },
+  {
+   "type": "clin",
+   "line": 6,
+   "word": 4,
+   "gain": 0.15
+  },
+  {
+   "type": "clin",
+   "line": 6,
+   "word": 5,
+   "gain": 0.15
+  },
+  {
+   "type": "clin",
+   "line": 6,
+   "word": 6,
+   "gain": 0.15
+  },
+  {
+   "type": "tap",
+   "line": 7,
+   "word": 0,
+   "gain": 0.45
+  },
+  {
+   "type": "sub",
+   "line": 8,
+   "word": 4,
+   "gain": 0.45
+  },
+  {
+   "type": "whoosh",
+   "line": 9,
+   "word": 11,
+   "gain": 0.22
+  },
+  {
+   "type": "ring",
+   "line": 11,
+   "word": 3,
+   "gain": 0.2
+  },
+  {
+   "type": "sub",
+   "line": 11,
+   "word": 10,
+   "gain": 0.5
+  }
+ ],
+ "tempo_linea": {
+  "8": 1.18,
+  "11": 1.15,
+  "12": 1.2
+ },
+ "voz": {
+  "0": {
+   "seed": 7
+  },
+  "1": {
+   "seed": 7
+  },
+  "2": {
+   "seed": 7
+  },
+  "3": {
+   "seed": 7
+  },
+  "4": {
+   "seed": 7
+  },
+  "5": {
+   "seed": 7
+  },
+  "6": {
+   "seed": 7
+  },
+  "7": {
+   "seed": 7
+  },
+  "8": {
+   "seed": 7
+  },
+  "9": {
+   "seed": 7
+  },
+  "10": {
+   "seed": 7
+  },
+  "11": {
+   "seed": 7
+  },
+  "12": {
+   "seed": 7
+  }
+ }
+}

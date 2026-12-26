@@ -28,7 +28,7 @@ def cartel(img, o, t):
     if tp == "num":
         d.ellipse([x - 62, y - 62, x + 62, y + 62], fill=(255, 214, 30), outline=(20, 12, 8), width=10); d.text((x, y + 2), o["txt"], font=F(86), fill=(20, 12, 8), anchor="mm")
     elif tp == "gancho":
-        texto(d, (W / 2, 185), T["gancho"][0], F(110), (255, 255, 255), 12); texto(d, (W / 2, 315), T["gancho"][1], F(138), (255, 56, 48), 13)
+        texto(d, (W / 2, 185), T["gancho"][0], F(110), (255, 255, 255), 12); texto(d, (W / 2, 315), T["gancho"][1], F(min(138, int(138 * (W - 70) / d.textlength(T["gancho"][1], font=F(138))))), (255, 56, 48), 13)
     elif tp == "carta":
         d.rounded_rectangle([140, 130, W - 140, 345], radius=30, fill=(255, 214, 30), outline=(20, 12, 8), width=10)
         d.text((W / 2, 188), o["l1"], font=F(54), fill=(160, 20, 20), anchor="mm")

@@ -29,6 +29,8 @@ const pulgaE = {
   aliviada: E({ sup: 0.95, inf: 0.15, cs: 0.035, ci: 0.12, w: 0.17, cv: 0.055, mej: 0.5 }),
 };
 const comun = { neutra: E({ w: 0.14 }), sonrisa: E({ sup: 0.88, w: 0.25, cv: 0.077, y: 0.015, cs: 0.03, ci: 0.06, mej: 0.4 }) };
+// para personajes de otros archivos: pj.expresiones (hechas con expresion()), pj.boca0, pj.labio, pj.sinMejillas
+export const expresion = E;
 const porPersonaje = {
   pulga: pulgaE,
   mama: { ...comun,
@@ -97,10 +99,10 @@ function boca(c, Z, y0, colorLabio) {
 // devuelve poner(expresion | params, { mira }) del personaje (se crea una sola vez; llamarlo antes de parpadeo())
 export function rostro(pj) {
   if (pj.rostro) return pj.rostro;
-  const quien = pj.nombre, exp = porPersonaje[quien], c = pj.c, cabeza = c.children[0].isMesh && c.children[0].geometry.index ? c.children[0].geometry : null;
-  const conMejillas = quien !== 'papa' && cabeza;
+  const quien = pj.nombre, exp = pj.expresiones || porPersonaje[quien], c = pj.c, cabeza = c.children[0].isMesh && c.children[0].geometry.index ? c.children[0].geometry : null;
+  const conMejillas = quien !== 'papa' && !pj.sinMejillas && cabeza;
   const Z = conMejillas ? superficie(cabeza) : (x, y) => 1.075 - x * x * 0.72 - (y + 0.58) * (y + 0.58) * 0.5;
-  const b = boca(c, Z, boca0[quien], quien === 'mama' ? '#8e2f30' : '#a9545a');
+  const b = boca(c, Z, pj.boca0 ?? boca0[quien], pj.labio || (quien === 'mama' ? '#8e2f30' : '#a9545a'));
   const orig = conMejillas ? cabeza.attributes.position.array.slice() : null; let mejPrev = 0;
   const mejillas = (k) => { if (!orig || k === mejPrev) return; mejPrev = k; const p = cabeza.attributes.position, v = V();
     for (let i = 0; i < p.count; i++) { v.set(orig[i * 3], orig[i * 3 + 1], orig[i * 3 + 2]);
