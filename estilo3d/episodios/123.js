@@ -30,13 +30,18 @@ export default async function (T) {
   const rampa = (w, h2, paradas) => { const c = document.createElement('canvas'); c.width = w; c.height = h2; const x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, h2); paradas.forEach(([u, v]) => g.addColorStop(u, `rgb(${v},${v},${v})`)); x.fillStyle = g; x.fillRect(0, 0, w, h2); return new THREE.CanvasTexture(c); };
   const sombraPiso = new THREE.Mesh(new THREE.PlaneGeometry(6.6, 4.6), new THREE.MeshLambertMaterial({ color: 0x030405, transparent: true, depthWrite: false, alphaMap: rampa(4, 256, [[0, 255], [0.82, 255], [1, 0]]) }));
   sombraPiso.rotation.x = -Math.PI / 2; sombraPiso.position.set(0, 0.022, 0.9); sombraPiso.visible = false; sc.add(sombraPiso);
-  const velo = new THREE.Mesh(new THREE.PlaneGeometry(5.6, 1.5), new THREE.MeshBasicMaterial({ color: 0x000000, fog: false, transparent: true, depthWrite: false }));
+  const lv = document.createElement('canvas'); lv.width = 512; lv.height = 192; const tv = new THREE.CanvasTexture(lv); let kv = -1;
+  const velo = new THREE.Mesh(new THREE.PlaneGeometry(6, 1.5), new THREE.MeshBasicMaterial({ color: 0x000000, fog: false, transparent: true, depthWrite: false, alphaMap: tv }));
   velo.position.set(0, 0.7, -1.36); velo.visible = false; sc.add(velo);
+  // k 0 = negro total; 1 = se adivina el hueco de los pies (mancha ovalada, sin ningún borde recto)
+  const abrirVelo = k => { const q = Math.round(k * 60); if (q === kv) return; kv = q; const x = lv.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = '#fff'; x.fillRect(0, 0, 512, 192);
+    x.translate((0.4 + 3) / 6 * 512, (1.45 - 0.46) / 1.5 * 192); x.scale(1.8 / 6 * 512, 0.45 / 1.5 * 192); const g = x.createRadialGradient(0, 0, 0, 0, 0, 1), a = q / 60;
+    [[0, 0.62], [0.35, 0.52], [0.65, 0.26], [0.85, 0.07], [1, 0]].forEach(([u, v]) => g.addColorStop(u, `rgba(0,0,0,${v * a})`)); x.fillStyle = g; x.beginPath(); x.arc(0, 0, 1, 0, 7); x.fill(); tv.needsUpdate = true; };
   const sombraMano = [];
   larga.traverse(o => { if (o.isMesh && !sombraMano.some(q => q.m === o.material)) { let p = o, delReloj = false; while (p) { if (p === larga.muneca) delReloj = true; p = p.parent; } if (!delReloj) sombraMano.push({ m: o.material, c: o.material.color.clone(), sh: o.material.sheen || 0, bm: o.material.bumpScale }); } });
   const carne = larga.children[0].children.filter(o => o !== larga.muneca);
   // 0 = la mano no existe en la oscuridad; 1 = a plena luz del reloj
-  const revelar = k => { carne.forEach(o => o.visible = k > 0.01); sombraMano.forEach(q => { q.m.color.copy(q.c).multiplyScalar(k); q.m.specularIntensity = k; if (q.sh) q.m.sheen = q.sh * k; q.m.clearcoat = q.m.clearcoat ? 0.6 * Math.max(k, 0.01) : 0; }); };
+  const revelar = k => { carne.forEach(o => o.visible = k > 0.001); const luz = 0.45 + 0.55 * k; sombraMano.forEach(q => { q.m.color.copy(q.c).multiplyScalar(luz); q.m.specularIntensity = luz; if (q.sh) q.m.sheen = q.sh * luz; q.m.emissive?.setRGB(0.004, 0.062, 0.027).multiplyScalar(k > 0.001 ? 1 - k : 0); }); };   // apenas asoma, ya se ve verde: nunca un recorte negro
   [el, e1, e2].forEach(q => rostro(q.pj));
   // índice de una palabra de la línea (por si la voz nueva corre los índices)
   const ix = (l, w, def) => { const i = T.lineas[l].findIndex(x => x[0].toLowerCase().replace(/[^a-záéíóúñ]/g, '') === w); return i < 0 ? def : i; };
@@ -90,12 +95,21 @@ export default async function (T) {
   const WRIST = V(0.18, 2.38, 1.68);
   const brazoAfuera = (w = WRIST) => { brazoA(c, 0, w, { dir: [-0.9, -0.12, 0.35], dorso: [0, 0.55, 0.83], codo: [-0.35, -0.2, 0.25], curva: 0.28 }); c.brazos[0].marca(true); };
 
+  // polvo que se desprende del marco con cada golpe y cae
+  const motas = (() => { const Q = n => { const v = Math.sin(n * 127.1 + 3.7) * 43758.5453; return v - Math.floor(v); };
+    const c = document.createElement('canvas'); c.width = c.height = 32; const x = c.getContext('2d'), gr = x.createRadialGradient(16, 16, 0, 16, 16, 16); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = gr; x.fillRect(0, 0, 32, 32);
+    return [0, 1, 2].map(j => { const base = [...Array(70)].map((_, i) => { const n = j * 100 + i; return [-4.6 + [-0.85, 0.15, 0.8][(i + j) % 3] + (Q(n) - 0.5) * (Q(n + 2) - 0.2) * 0.9, 5.5 + Q(n + 0.3) * 0.1, -3.88 + Q(n + 0.6) * 0.18, Q(n + 0.9), (Q(n + 1.3) - 0.5) * 0.25]; });
+      const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(210), 3));
+      const p = new THREE.Points(geo, new THREE.PointsMaterial({ map: new THREE.CanvasTexture(c), color: 0xbdb6a8, size: 0.055, transparent: true, depthWrite: false })); p.userData.noZ = true; p.frustumCulled = false; p.visible = false; sc.add(p); return { p, base }; }); })();
+  const caerPolvo = (t, lista) => motas.forEach(({ p, base }, j) => { const u = t - lista[j]; p.visible = u > 0 && u < 1.3; if (!p.visible) return; const a = p.geometry.attributes.position;
+    base.forEach((b, i) => { const v = Math.max(0, u - b[3] * 0.28); a.setXYZ(i, b[0] + b[4] * v, b[1] - (0.25 + 1.6 * b[3]) * v - 0.9 * v * v, b[2] + 0.12 * v); }); a.needsUpdate = true; p.material.opacity = 0.7 * suave(0, 0.08, u) * (1 - suave(0.6, 1.3, u)); });
+
   // abajo de la cama: k = cuánto salió la mano, luz = reloj 0..1, ver = cuánto la descubre la luz verde
   const abajo = (t, k, luz, ver) => {
     larga.visible = true; larga.position.set(0.3, 0, 1.0); larga.rotation.y = 0.3; larga.scale.setScalar(0.95); larga.salir(k); revelar(ver);
     rl.g.visible = luz > 0.005; rl.g.rotation.set(0.6, 0, 0.35); rl.g.scale.setScalar(1.3);
     rl.pantalla(luz > 0.005 ? 'verde' : 'apagado', { t, luz: clamp(luz) }); rl.luz.intensity = luz * lerp(0.3, 2.3, ver); rl.luz.distance = lerp(1.2, 2.2, ver);
-    sombraPiso.visible = velo.visible = true; velo.material.opacity = 1;
+    sombraPiso.visible = velo.visible = true; abrirVelo(0);
     relleno.color.set(0x40ff90); relleno.position.set(0.9, 0.55, 3.0); relleno.intensity = 1.6 * ver * clamp(luz);
     return { expo: 1.15, sub: 0.82, fondo: false, brillo: 0, apert: 0.7, pies: 0 };
   };
@@ -133,12 +147,13 @@ export default async function (T) {
         el.visible = e2.visible = true; h.dePie(); p.dePie(); p.agitar(0);
         P2.position.set(-2.65, 0, 2.7); P2.rotation.set(0, 0.5, 0); PE.position.set(-0.8, 0, 2.75); PE.rotation.set(0, -0.55, 0);
         vivo(h, t, { semilla: 3, cuanto: 0.7 }); vivo(p, t, { semilla: 8, cuanto: 0.6 });
-        const w = V(-1.82, 2.6, 3.35);
+        const llega = suave(0, 1.05, t), falta = 1 - llega, abrocha = suave(0.8, 1.15, t) * (1 - suave(1.45, 1.95, t));
+        const w = V(-1.82, 2.6 - 0.16 * falta, 3.35 - 0.08 * falta);
         brazoA(p, 1, w, { dir: [0.9, 0.1, 0.35], dorso: [0, 0.55, 0.83], codo: [0.2, -0.45, 0], curva: 0.45 });
         ponerReloj(p, 1, t > 0.8 ? 'pulso' : 'apagado', { n: 72, t, luz: 0.7 }); rj.g.scale.setScalar(1.35);
         p.g.updateMatrixWorld(true); const m = mundoDe(p.brazos[1].muneca);
-        brazoA(h, 1, [m.x + 0.07, m.y + 0.3, m.z + 0.02], { dir: [-0.4, -0.9, 0.1], dorso: [0, 0.3, 1], curva: 0.8, codo: [0.35, 0.05, 0.1] });
-        brazoA(h, 0, [m.x + 0.14, m.y - 0.32 - 0.06 * Math.sin(t * 5), m.z - 0.08], { dir: [-0.6, 0.8, 0], dorso: [0, -0.3, 1], curva: 0.8, codo: [-0.1, -0.35, 0.1] });
+        brazoA(h, 1, [m.x + 0.07 + 0.22 * falta, m.y + 0.3 + 0.2 * falta, m.z + 0.02], { dir: [-0.4, -0.9, 0.1], dorso: [0, 0.3, 1], curva: 0.8, codo: [0.35, 0.05, 0.1] });
+        brazoA(h, 0, [m.x + 0.14 + 0.26 * falta, m.y - 0.32 - 0.16 * falta - 0.045 * abrocha * Math.sin((t - 0.8) * 5), m.z - 0.08], { dir: [-0.6, 0.8, 0], dorso: [0, -0.3, 1], curva: 0.8, codo: [-0.1, -0.35, 0.1] });
         caraEn(h, t, [[0, 'sonrisa']], { mira: [-0.3, -0.25 + 0.3 * suave(1.0, 1.3, t)] }); caraEn(p, t, [[0, 'sonrisa']], { mira: [0.3, -0.2 + 0.2 * suave(1.1, 1.4, t)] });
         h.cab.rotation.x += 0.12 - 0.16 * suave(1.0, 1.4, t); p.cab.rotation.x += 0.1;
         return { calido: 1, sub: 0.79, expo: 0.95, luzCara: { p: [-0.5, 5, 8], a: [-1.8, 3.1, 2.7], i: 16, color: 0xffd6ac }, apert: 2.2 };
@@ -238,8 +253,11 @@ export default async function (T) {
     // tres golpes secos: la puerta salta hacia adelante y se frena; la cámara acusa cada uno
     { id: 'a7a', en: [7, 0], foto: 0.8, cam: [{ p: [-3.5, 3.6, 5.8], l: [-4.55, 3.3, -4.0], f: 45 }, { p: [-3.6, 3.45, 5.2], l: [-4.55, 3.22, -4.0], f: 45 }],
       pose: ({ t }) => {
-        const g = golpes(t, [0.03, 0.27, 0.52]);
-        cam.position.z -= g < 0 ? 0 : 0.14 * Math.exp(-g * 14) * suave(0, 0.04, g);
+        const lista = [0.03, 0.27, 0.52], g = golpes(t, lista);
+        // empujón mínimo: va, rebota una vez y queda quieta
+        const emp = g < 0 ? 0 : g < 0.13 ? Math.sin(Math.PI * g / 0.13) : g < 0.23 ? -0.25 * Math.sin(Math.PI * (g - 0.13) / 0.1) : 0;
+        cam.position.z -= 0.13 * emp;
+        caerPolvo(t, lista);
         return { expo: 1.5, sub: 0.115, pies: 1, luzPasillo: 1, golpe: g, apert: 0.9, luzCara: { p: [-1.6, 5.4, 1.5], a: [-4.6, 2.8, -4.2], i: 34, color: 0xc4d8ff }, borde: [{ p: [-6.4, 4.2, -2.6], i: 5 }] };
       } },
 
@@ -289,7 +307,7 @@ export default async function (T) {
     { id: 'a9a', en: [9, 0], foto: 0.6, cam: camCara(-0.62),
       pose: ({ t, T: W }) => {
         fondoCara(t); caraEn(c, t, [[0, 'abiertos']]);
-        primerPlano(3.9, 0.5, 0.535, 0.48, 'PULSO', { n: 180, t, lado: -1 }, 0.02);
+        primerPlano(3.9, 0.5, 0.625, 0.48, 'PULSO', { n: 180, t, lado: -1 }, 0.02);
         const w = W(9, ix(9, 'ciento', 4)), puerta = suave(w - 0.1, w + 0.25, t);
         h.cab.rotation.y += lerp(0.5, -0.5, puerta); h.cab.rotation.x += 0.08;
         caraEn(h, t, [[0, 'preocupada'], [w, 'desconfiada']], { mira: [lerp(0.35, -0.35, puerta), lerp(-0.2, 0, puerta)] });
@@ -358,16 +376,20 @@ export default async function (T) {
     // el reloj avanza hacia nosotros y recién ahí la luz verde descubre los dedos
     { id: 'a11b', en: [11, ix(11, 'puesto', 8)], foto: 0.95, cam: [{ p: [0.4, 2.1, 6.4], l: [0.4, 0.5, 1.1], f: 33 }, { p: [0.45, 2.05, 5.5], l: [0.45, 0.35, 1.75], f: 33 }],
       pose: ({ t, d }) => {
-        const k = pista(t, [[0, 0.3], [d * 0.22, 0.48], [d * 0.36, 0.55], [d * 0.46, 0.66], [d * 0.56, 0.77], [d * 0.66, 0.88], [d * 0.8, 1]]);
-        const ver = suave(0.02, d * 0.42, t);
-        const o = abajo(t + 2, k, 0.75 + 0.25 * suave(0, d * 0.5, t) + 0.08 * Math.sin(t * 4), ver);
+        const k = pista(t, [[0, 0.3], [0.64, 0.48], [1.05, 0.55], [1.34, 0.66], [1.64, 0.77], [1.93, 0.88], [2.34, 1]]);
+        const ver = suave(0.02, 1.23, t);
+        const o = abajo(t + 2, k, 0.75 + 0.25 * suave(0, 1.45, t) + 0.08 * Math.sin(t * 4), ver);
+        // apoya el último dedo, se queda quieta y recién después viene despacio hacia nosotros
+        const viene = suave(2.9, d + 0.25, t);
+        larga.position.z += 0.3 * viene; rl.luz.intensity *= 1 + 0.1 * viene; relleno.position.z += 0.3 * viene;
+        cam.position.z -= 0.32 * suave(2.5, d + 0.3, t);
         // detrás de la cama, de pie: las dos ellas descalzas y él (apenas los pies, que van apareciendo)
         el.visible = e1.visible = e2.visible = true; h.dePie(); c.dePie(); p.dePie();
         for (const q of [h, c, p]) q.torso.visible = false;
         PE.position.set(0.4, 0, -1.9); el.scale.setScalar(1.3); P1.position.set(1.55, 0, -2.0); P2.position.set(-0.75, 0, -2.0); PE.rotation.set(0, 0, 0); P1.rotation.set(0, -0.15, 0); P2.rotation.set(0, 0.15, 0);
-        velo.material.opacity = lerp(1, 0.3, suave(d * 0.15, d * 0.7, t));
-        const pies = suave(d * 0.1, d * 0.7, t);
-        return { ...o, sub: 0.12, puerta: 1, luzPasillo: pies, borde: [{ p: [0.4, 1.0, -3.2], i: 7 * pies, color: 0x8ab4ff }] };
+        abrirVelo(suave(0.4, 2.0, t));
+        const pies = suave(0.3, 2.0, t);
+        return { ...o, sub: 0.12, puerta: 1, luzPasillo: pies, borde: [{ p: [0.4, 1.0, -3.2], i: 5 * pies, color: 0x8ab4ff }] };
       } },
 
     // las dos ellas le tienden la mano con la misma pose, una de cada lado
@@ -398,7 +420,7 @@ export default async function (T) {
 
   const base = (t) => {
     el.visible = e1.visible = e2.visible = false; [el, e1, e2].forEach(g => { g.position.set(0, 0, 0); g.rotation.set(0, 0, 0); g.scale.setScalar(1); }); larga.visible = false; larga.scale.setScalar(1); larga.rotation.y = 0; cel.g.visible = false; cel.pantalla('APAGADA');
-    manos.forEach(m => m.ver(false)); relleno.intensity = 0; relleno.color.set(0xbfdcff); sombraPiso.visible = velo.visible = false; revelar(1); p.agitar(1); c.brazos[0].mano.g.scale.setScalar(0.6);
+    manos.forEach(m => m.ver(false)); relleno.intensity = 0; relleno.color.set(0xbfdcff); sombraPiso.visible = velo.visible = false; revelar(1); motas.forEach(q => q.p.visible = false); p.agitar(1); c.brazos[0].mano.g.scale.setScalar(0.6);
     for (const q of [h, c, p]) { q.torso.visible = true; q.torso.rotation.set(0, 0, 0); q.torso.position.x = 0; q.cab.position.y = q === h ? 1.72 : 1.55; q.torso.position.y = q === h ? 1.85 : 1.75; q.torso.scale.set(1, 1, 1); q.cab.rotation.set(0, 0, 0); q.brazos.forEach(br => br.marca(false)); }
     rj.g.visible = false; rl.g.rotation.set(0, 0, 0); rj.g.scale.setScalar(1); rj.pantalla('apagado'); rl.g.scale.setScalar(1); rl.pantalla('apagado');
   };
