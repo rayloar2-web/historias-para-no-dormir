@@ -35,7 +35,7 @@ def main():
         time.sleep(3); f = c.files.get(name=f.name)
     r = c.models.generate_content(model=MODEL, contents=[f, PROMPT + story],
         config=types.GenerateContentConfig(response_mime_type='application/json', temperature=0.2))
-    try: rep = json.loads(r.text)
+    try: rep = json.loads(r.text); rep = rep[0] if isinstance(rep, list) and rep else rep
     except Exception: rep = {'raw': r.text, 'ok': False, 'issues': []}
     out = os.path.splitext(path)[0] + '.review.json'
     json.dump(rep, open(out, 'w'), ensure_ascii=False, indent=1)
