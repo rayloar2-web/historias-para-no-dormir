@@ -163,3 +163,9 @@ Título fórmula "Si a las H:MM <situación concreta>, NO <acción>" + serie de 
 - Tarea para el público: aplicar la regla de la leyenda (El Silbón: si el silbido suena cerca, está lejos; si suena lejos, está al lado). Pregunta: ¿de qué país o provincia sos y cómo la cuentan ahí?
 - Descripción con "para adultos, no es contenido infantil"; nunca mostrar daño a Pulga ni a Coco.
 - Candidatas: El Silbón, La Llorona, El Pombero, La Luz Mala, El Lobizón, La Viuda, El Familiar, La Patasola, El Cadejo, La Ciguapa.
+
+## Análisis 2026-12-26 (Windsor: 18 videos, 18.033 vistas, 294 me gusta = 1,6 %, 6 comentarios; el 122 aún no figura ahí: 1.072 vistas públicas, 12 me gusta)
+- **Techo de ~1.100-1.500 vistas** en 14 de 18 videos, con retención entre 25 % y 67 %. El 120 confirma 67,4 % (récord, 1.195 vistas) y tampoco lo pasó: la retención sola no alcanza para que YouTube amplíe el reparto.
+- Hipótesis sin confirmar: falta gente que NO deslice en el primer segundo ("eligieron mirar" frente a "deslizaron", dato que Windsor no da y solo se ve en Studio) y falta interacción (me gusta 1,3 % en el 120).
+- Me gusta y suscriptores: el mejor sigue siendo el 012 (2,3 %, 11 subs), objeto cotidiano + amenaza personal. Comentarios: 116 y 120, 2 cada uno; con pregunta concreta.
+- Para los próximos: primer cuadro que se entienda sin sonido y con la amenaza ya a la vista; pregunta que se conteste con una palabra (124: SÍ/NO).
