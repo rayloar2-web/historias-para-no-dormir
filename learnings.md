@@ -169,3 +169,10 @@ Título fórmula "Si a las H:MM <situación concreta>, NO <acción>" + serie de 
 - Hipótesis sin confirmar: falta gente que NO deslice en el primer segundo ("eligieron mirar" frente a "deslizaron", dato que Windsor no da y solo se ve en Studio) y falta interacción (me gusta 1,3 % en el 120).
 - Me gusta y suscriptores: el mejor sigue siendo el 012 (2,3 %, 11 subs), objeto cotidiano + amenaza personal. Comentarios: 116 y 120, 2 cada uno; con pregunta concreta.
 - Para los próximos: primer cuadro que se entienda sin sonido y con la amenaza ya a la vista; pregunta que se conteste con una palabra (124: SÍ/NO).
+
+### Dato de Studio del 122 (captura del usuario, 26/12 20:23)
+- **58 % se quedó a mirar, 42 % deslizó**; 96 % de las vistas viene del feed de Shorts. Un solo video: falta comparar con otro del canal para saber si es bajo.
+- Curva (leída a ojo): arranca en ~120 %, cae a ~85 % entre los segundos 4 y 6, ~60 % hacia el 14, después casi plana en ~50 % hasta el 52 y baja a ~20 % en el cierre.
+- La caída fuerte coincide con el corte del 3,1: del monstruo comiendo al perro a la familia posando ("ya habíamos abierto todos los regalos"). La historia del medio retiene; el problema es el arranque y el salto a contexto.
+- La caída final empieza con el pedido de comentario y me gusta (53 s).
+- **Reglas:** (1) amenaza grande y en movimiento desde el cuadro 0; (2) prohibido volver atrás o poner contexto tranquilo en los segundos 3-8: la segunda toma tiene que subir la amenaza; (3) pedido final corto, con algo pasando en pantalla.
