@@ -176,7 +176,7 @@ export function silbon() {
   const correa = mesh(new THREE.BufferGeometry(), M.saco, null, g); correa.frustumCulled = false;
   const caen = [[0.2, 2.1, 0.3], [-0.35, 2.5, -0.5], [0.75, 2.45, 0.9], [-0.15, 1.85, 1.2], [0.55, 2.95, -0.2], [-0.6, 3.0, 0.5]].map(([x, z, ry]) => { const h = hueso(); g.add(h); return { h, fin: V(x, 0.09, z), ry }; });
 
-  const E = { paso: 0, andar: 0, agache: 0, sienta: 0, doblar: 0, mano: 0, silba: 0, volca: 0, t: 0, saco: 1, vaiven: 0 };
+  const E = { paso: 0, andar: 0, agache: 0, sienta: 0, doblar: 0, mano: 0, silba: 0, volca: 0, vierte: 0, t: 0, saco: 1, vaiven: 0 };
   const pie = (k, desfase) => {   // [z, altura] del tobillo respecto de la cadera; apoyado retrocede parejo (no patina)
     const c = (((k + desfase) % 2) + 2) % 2, u = c % 1, Z = PASO;
     if (c < 1) return [Z / 2 - Z * u, 0];
@@ -215,6 +215,9 @@ export function silbon() {
     centro.lerp(frente, v1); centro.y += 0.7 * Math.sin(PI * v1); centro.x += 0.6 * Math.sin(PI * v1);
     bolsa.position.copy(centro); bolsa.rotation.set(lerp(0.12, 2.55, v2), 0, lerp(-0.28, -0.1, v2) + 0.28 * si * (1 - v2) + (0.03 + 0.13 * E.vaiven) * an * Math.sin(PI * E.paso - 1));
     bolsa.rotation.x += 0.09 * E.vaiven * an * Math.sin(2 * PI * E.paso - 1.4); bolsa.position.x += 0.1 * E.vaiven * an * Math.sin(PI * E.paso - 1);
+    // verter: la bolsa sube al costado y se da vuelta, la mano la sostiene del fondo
+    const ve = suave(0, 1, E.vierte), giro = suave(0.3, 1, E.vierte);
+    bolsa.position.lerp(V(2.15, 2.55, 0.1), ve); bolsa.rotation.set(lerp(bolsa.rotation.x, 0, ve), 0, lerp(bolsa.rotation.z, -2.6, giro));
     bolsa.visible = !!E.saco; bolsa.updateMatrix();
     const nudo = V(0, 0.66, 0).applyMatrix4(bolsa.matrix), culo = V(0, -0.45, -0.3).applyMatrix4(bolsa.matrix);
     // brazos
@@ -223,6 +226,7 @@ export function silbon() {
       if (b.s > 0 && E.saco) {
         W = S.clone().add(V(0.3, -0.42, 0.66)).lerp(V(1.5, 1.72, 0.42), si).lerp(culo.clone().add(V(0.15, 0.1, 0)), v1);
         polo = V(1 - 0.5 * si, -0.5, -0.2 - 0.8 * si); dir = V(-0.25, 0.75, -0.6).lerp(V(0.55, -0.35, -0.6), si).normalize(); dorso = V(0.55, 0.35, 0.75); curva = 0.62;
+        W.lerp(V(0, -0.66, -0.12).applyMatrix4(bolsa.matrix), ve); polo.lerp(V(0.6, 0.5, -0.6), ve); dir.lerp(V(0.85, -0.3, 0.2), ve).normalize();
       } else {
         const balanceo = an * Math.cos(PI * E.paso) * (b.s < 0 ? -1 : 1) * 0.55;
         W = S.clone().add(V(b.s * 0.34, -3.12, 0.2 + balanceo)); W.y = Math.max(W.y, 1.0);
@@ -240,7 +244,7 @@ export function silbon() {
     });
     // tela que va del nudo del saco al puño, por encima del hombro
     correa.geometry.dispose();
-    correa.visible = !!E.saco && volca < 0.3;
+    correa.visible = !!E.saco && volca < 0.3 && E.vierte < 0.15;
     if (correa.visible) { const puno = brazos[1].m.g.position, alto = H1.clone().add(V(0.05, 0.28, -0.1)).lerp(puno.clone().lerp(nudo, 0.5), si);
       correa.geometry = tubo([nudo, alto, puno.clone()], t => 0.11 - 0.05 * t, 20, 10, 0.6); }
     // huesos que salen de la boca del saco (0.6..1)
@@ -254,11 +258,12 @@ export function silbon() {
     g, cab: C.cab, torso: pecho, brazos, bolsa, sombrero: C.sombrero,
     caminar: (k = 0) => { E.paso = k; E.andar = 1; aplicar(); return Math.max(0, k) * PASO; },
     pasos: (t) => api.caminar(t / SEG_PASO),
-    agachar: set('agache'), sentar: set('sienta'), doblar: set('doblar'), silbar: set('silba'), mano: set('mano'), volcar: set('volca'),
+    agachar: set('agache'), sentar: set('sienta'), doblar: set('doblar'), silbar: set('silba'), mano: set('mano'), volcar: set('volca'), verter: set('vierte'),
+    bocaBolsa: () => { g.updateMatrixWorld(true); return g.localToWorld(V(0, 0.75, 0).applyMatrix4(bolsa.matrix)); },
     saco: (v = true) => { E.saco = v ? 1 : 0; aplicar(); },
     respirar: set('t'), vaiven: set('vaiven'),
     borde: (k = 1) => { M.uBorde.value = k; },
-    reposo: () => { Object.assign(E, { paso: 0, andar: 0, agache: 0, sienta: 0, doblar: 0, mano: 0, silba: 0, volca: 0, t: 0, saco: 1, vaiven: 0 }); M.uBorde.value = 1; aplicar(); },
+    reposo: () => { Object.assign(E, { paso: 0, andar: 0, agache: 0, sienta: 0, doblar: 0, mano: 0, silba: 0, volca: 0, vierte: 0, t: 0, saco: 1, vaiven: 0 }); M.uBorde.value = 1; aplicar(); },
   };
   g.pj = { nombre: 'silbon', g, cab: C.cab, torso: pecho, reposo: api.reposo };
   aplicar();

@@ -332,7 +332,7 @@ function patasPerro(pj) {
   const atras = pj.traseras.map((q, k) => ({ q, s: k ? 1 : -1, z: -0.5, zf: -0.01, y: 0.78 }));
   const orejas = [[0.2, 1], [-0.27, -1]].map(([x, s]) => ({ o: pj.c.children.find(o => o.isGroup && Math.abs(o.position.x - x) < 0.01), s }));
   pj.cuatro = [...delante.map(p => ({ ...p, par: p.s < 0 ? 0 : 1 })), ...atras.map(p => ({ ...p, par: p.s < 0 ? 1 : 0 }))];
-  pj.orejas = orejas;
+  pj.orejasTrote = orejas;
   const antes = pj.reposo;
   pj.reposo = () => { antes(); pj.cuatro.forEach(p => { p.q.rotation.x = 0; p.q.scale.y = 1; }); orejas.forEach(e => e.o.rotation.x = 0); pj.cuello.rotation.x = 0; };
   return pj.cuatro;
@@ -356,6 +356,6 @@ export function trotar(pj, t, { desde, hasta, t0 = 0, t1 = 2, zancada = 0.5 }) {
   pj.cab.rotation.x += -0.1 * m - 0.12 * golpe(t - 0.16);
   const meneo = tt => Math.sin(tt * 2 * Math.PI * 1.6);
   pj.cola.rotation.set(tope(z * 2.2, 0.45) + tope(y * 2, 0.15), meneo(t) * 0.15, meneo(t - 0.07) * 0.38);
-  pj.orejas.forEach(({ o, s: l }) => o.rotation.x = tope(z * 1.6 * l, 0.35) + tope(y * 4 * l, 0.14));
+  pj.orejasTrote.forEach(({ o, s: l }) => o.rotation.x = tope(z * 1.6 * l, 0.35) + tope(y * 4 * l, 0.14));
   return { s: sN };
 }

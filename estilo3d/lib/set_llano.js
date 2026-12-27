@@ -68,7 +68,8 @@ export function pasto(parent, n, donde, { seed = 12, color = 0x9ac4a0, emisivo =
   return { m, tic: (t, v = 1) => { u.uT.value = t; u.uV.value = v; } };
 }
 
-export function llano(sc) {
+// {patio:true}: patio de tierra frente al rancho, camino, cerco, palmas, pasto en capas, árbol seco y cruz
+export function llano(sc, { patio = false } = {}) {
   sc.background = new THREE.Color(0x0c1a3c); sc.fog = new THREE.FogExp2(0x2c4a7c, 0.014);
   const R = azar(124);
   const basico = (o) => new THREE.MeshBasicMaterial({ fog: false, ...o });
@@ -89,9 +90,16 @@ export function llano(sc) {
   tierra.repeat.set(9, 9);
   mesh(new THREE.CircleGeometry(40, 64), new THREE.MeshStandardMaterial({ map: tierra, roughness: 1 }), [0, 0, 0], sc, { r: [-Math.PI / 2, 0, 0], cast: false });
   // matas y arbolitos lejanos en silueta (fondo)
+  const camino = z => 0.5 * Math.sin(z * 0.22) - 0.05 * z;
   const lejos = new THREE.MeshBasicMaterial({ color: 0x14264a });
   for (let i = 0; i < 46; i++) { const x = -34 + i * 1.5 + R() * 1.5, z = -27 - R() * 8, r = 0.5 + R() * R() * 1.7; mesh(esculpir(esfera(r, 18, 12), p => p.multiplyScalar(1 + .22 * Math.sin(p.x * 7) * Math.sin(p.y * 6 + p.z * 5))), lejos, [x, r * 0.35, z], sc, { s: [1.4, 0.8, 0.6], cast: false }); }
-  const hierba = pasto(sc, 5000, (r) => {
+  const hierba = pasto(sc, patio ? 6500 : 5000, (r) => {
+    if (patio) {
+      const cerca = r() < 0.6, x = cerca ? -9 + r() * 18 : -18 + r() * 36, z = cerca ? -7 + r() * 19 : -24 + r() * 37;
+      if (Math.abs(x) < 3.4 + 0.4 * Math.sin(z * 2.1) && z > 0.5) return Math.abs(x) > 1.15 && z > 8 && z < 10.5 && r() < 0.25 ? [x, z, 0.3 + r() * 0.3] : null;   // patio
+      if (Math.abs(x - camino(z)) < 0.75) return null;
+      return [x, z, z > -7 && z < 0.5 ? 0.9 + r() * 1.0 : 0.6 + r() * r() * 0.9];
+    }
     const cerca = r() < 0.55, x = cerca ? -9 + r() * 18 : -18 + r() * 36, z = cerca ? -7 + r() * 20 : -24 + r() * 37;
     if (Math.abs(x) < 3 && z > -2.3 && z < 2.6) return null;             // rancho
     const frente = x > -4 && x < 2.2 && z > 1.5;                          // corredor de cámara hacia la ventana
@@ -131,8 +139,12 @@ export function llano(sc) {
   const mmad = madera('#5a3620', { rug: 0.75 });
   for (const x of [-2.5, 2.5]) mesh(tubo([V(x, 0, 1.75), V(x, 3.55, 1.77)], 0.11, 10, 10), mmad, null, rancho);
   // puerta cerrada
-  for (let i = 0; i < 4; i++) mesh(caja(0.27, 2.55, 0.09, 0.025), mmad, [0.75 + i * 0.285, 1.28, 1.76], rancho);
-  for (const y of [0.5, 2.1]) mesh(caja(1.15, 0.14, 0.06, 0.02), mmad, [1.18, y, 1.83], rancho);
+  const puerta = grupo([0.615, 0, 1.79], rancho);
+  for (let i = 0; i < 4; i++) mesh(caja(0.27, 2.55, 0.09, 0.025), mmad, [0.135 + i * 0.285, 1.3, 0], puerta);
+  for (const y of [0.5, 2.1]) mesh(caja(1.15, 0.14, 0.06, 0.02), mmad, [0.565, y, 0.07], puerta);
+  const adentro = mesh(new THREE.PlaneGeometry(1.15, 2.55), basico({ color: new THREE.Color(0.75, 0.36, 0.13) }), [1.18, 1.3, 1.753], rancho, { cast: false, recv: false });
+  const raya = mesh(new THREE.PlaneGeometry(1.12, 0.07), basico({ color: new THREE.Color(2.6, 1.5, 0.6) }), [1.18, 0.035, 1.842], rancho, { cast: false, recv: false });
+  adentro.visible = raya.visible = false; adentro.userData.noZ = true;
   // ventana encendida (con o sin la siluetita de Pulga)
   const vidrio = sil => textura(256, 256, (c) => {
     const g = c.createRadialGradient(170, 170, 10, 128, 140, 210); g.addColorStop(0, '#ffe2a0'); g.addColorStop(.55, '#f0a048'); g.addColorStop(1, '#8a4418'); c.fillStyle = g; c.fillRect(0, 0, 256, 256);
@@ -152,6 +164,30 @@ export function llano(sc) {
   const charco = mesh(new THREE.PlaneGeometry(3, 3.2), mg, [-1, 0.04, 3.2], rancho, { r: [-Math.PI / 2, 0, 0], cast: false, recv: false });
   glow.userData.noZ = charco.userData.noZ = true;
   const luzV = punto(sc, 0xffa048, 0, [-1, 2, 2.7], 9);
+  // ---------- patio, camino, cerco, palmas, árbol seco y cruz ----------
+  let arbol = null, cruz = null;
+  if (patio) {
+    const td = textura(512, 512, (c) => { const r = azar(17); c.clearRect(0, 0, 512, 512); const g = c.createRadialGradient(256, 256, 120, 256, 256, 256); g.addColorStop(0, 'rgba(128,96,66,1)'); g.addColorStop(.72, 'rgba(112,86,60,.95)'); g.addColorStop(1, 'rgba(90,76,54,0)'); c.fillStyle = g; c.fillRect(0, 0, 512, 512);
+      for (let i = 0; i < 7000; i++) { const a = r() * 6.283, q = Math.sqrt(r()) * 215; c.fillStyle = `rgba(${r() < .5 ? '40,24,12' : '205,180,140'},${r() * .3})`; c.beginPath(); c.arc(256 + Math.cos(a) * q, 256 + Math.sin(a) * q, 0.6 + r() * r() * 2, 0, 7); c.fill(); }
+      c.strokeStyle = 'rgba(50,30,16,.35)'; c.lineWidth = 1; for (let i = 0; i < 160; i++) { let x = 80 + r() * 350, y = 80 + r() * 350; c.beginPath(); c.moveTo(x, y); for (let j = 0; j < 4; j++) c.lineTo(x += (r() - .5) * 22, y += (r() - .5) * 22); c.stroke(); } });
+    const mt = new THREE.MeshStandardMaterial({ map: td, transparent: true, roughness: 1, depthWrite: false });
+    mesh(new THREE.PlaneGeometry(9, 15), mt, [0, 0.008, 5], sc, { r: [-Math.PI / 2, 0, 0], cast: false });
+    for (let z = -1.5, i = 0; z > -26; z -= 1.5, i++) mesh(new THREE.PlaneGeometry(2.3, 2.6), mt, [camino(z), 0.012 + (i % 2) * 0.003, z], sc, { r: [-Math.PI / 2, 0, 0], cast: false });
+    const mc = madera('#6e4e34', { rug: 0.85 });
+    for (const [z0, paso] of [[-8, 1.7]]) for (let i = -9; i <= 9; i++) {
+      const x = camino(z0) + i * paso + (i < 0 ? -0.4 : 0.4); if (!i) continue;
+      mesh(tubo([V(x, 0, z0), V(x + (R() - .5) * .14, 1.0, z0), V(x + (R() - .5) * .2, 2.0, z0)], t => 0.13 - 0.04 * t, 8, 8), mc, null, sc);
+      if (Math.abs(i) < 9 && i !== -1) for (const y of [1.15, 1.75]) mesh(tubo([V(x, y, z0 + .1), V(x + paso / 2, y - 0.08 + (R() - .5) * .1, z0 + .1), V(x + paso, y, z0 + .1)], 0.05, 10, 6), mc, null, sc);
+    }
+    for (const [x, z, k] of [[-5.6, -13, 0.95], [7.5, -19, 1.1], [-10, -22, 0.8]]) { const p = palma.clone(); p.position.set(x, 0, z); p.scale.setScalar(k); p.rotation.y = x; sc.add(p); }
+    const ms = madera('#3c2c24', { rug: 0.9 });
+    arbol = grupo(null, sc); const rama = (a, b, c, r0) => mesh(tubo([V(...a), V(...b), V(...c)], t => r0 * (1 - 0.75 * t) + 0.015, 24, 10), ms, null, arbol);
+    rama([0, 0, 0], [0.15, 2.2, 0], [-0.1, 4.2, 0], 0.34); rama([0.1, 2.3, 0], [1.1, 3.3, 0.1], [1.5, 4.9, 0.1], 0.17); rama([0, 3.1, 0], [-1.0, 3.9, 0], [-1.5, 5.2, -0.1], 0.14); rama([-0.1, 4.1, 0], [0.4, 4.9, 0], [0.2, 5.9, 0], 0.09); rama([1.2, 3.6, 0.1], [1.9, 3.9, 0.1], [2.3, 3.7, 0.1], 0.07); rama([-1.05, 3.95, 0], [-1.8, 4.0, 0], [-2.1, 4.6, 0], 0.06);
+    cruz = grupo(null, sc);
+    mesh(caja(0.2, 2.1, 0.14, 0.03), mc, [0, 1.0, 0], cruz, { r: [0, 0, 0.04] }); mesh(caja(1.15, 0.19, 0.14, 0.03), mc, [-0.02, 1.55, 0.02], cruz, { r: [0, 0, -0.05] });
+    for (let i = 0; i < 7; i++) mesh(esculpir(esfera(0.2 + R() * 0.1, 14, 10), p => p.multiplyScalar(1 + 0.2 * Math.sin(p.x * 23) * Math.sin(p.z * 19))), ms, [-0.5 + i * 0.17, 0.08, 0.12 + R() * 0.25], cruz, { s: [1, 0.6, 1] });
+    arbol.visible = cruz.visible = false;
+  }
   // ---------- niebla en capas ----------
   const tn = textura(1024, 128, (c) => { const r = azar(9); for (let i = 0; i < 140; i++) { const x = r() * 1024, y = 80 + (r() - .5) * 40, w = 40 + r() * 100; for (const dx of [0, -1024, 1024]) { const g = c.createRadialGradient(x + dx, y, 0, x + dx, y, w); g.addColorStop(0, 'rgba(255,255,255,.11)'); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.save(); c.translate(x + dx, y); c.scale(1, .34); c.translate(-x - dx, -y); c.fillRect(x + dx - w, y - w, w * 2, w * 2); c.restore(); } } });
   const nieblas = [[-22, 4.6, 0.85], [-13, 3.0, 0.7], [-6, 2.0, 0.5], [6, 1.0, 0.2]].map(([z, h, op], i) => {
@@ -163,14 +199,26 @@ export function llano(sc) {
   const luci = []; for (let i = 0; i < 26; i++) { const m = brillo(0xc8ff60, 3), o = mesh(esfera(0.028, 8, 6), m, null, sc, { cast: false }); luci.push({ o, m, p: [-7 + R() * 14, 0.5 + R() * 2.2, -9 + R() * 14], f: R() * 6.28, v: 0.4 + R() * 0.6 }); }
   const pol = polvo(sc, 140, [-6, 0.3, -6], [6, 5, 8], 0xbcd4ff, 0.03);
   // ---------- luces ----------
-  sc.add(new THREE.HemisphereLight(0x86a8ee, 0x1c2a1c, 1.35));
+  const hemi = new THREE.HemisphereLight(0x86a8ee, 0x1c2a1c, 1.35); sc.add(hemi);
   const sol = direccional(sc, 0x9cc0ff, 1.7, [-6, 9, 7], [0, 1.5, -2]); sol.castShadow = true; sol.shadow.mapSize.set(1024, 1024); Object.assign(sol.shadow.camera, { left: -10, right: 10, top: 10, bottom: -6, near: 1, far: 34 }); sol.shadow.bias = -0.0008; sol.shadow.normalBias = 0.03;
-  direccional(sc, 0x6e96ff, 1.8, [-5, 13, -30], [0, 2, 0]);
+  const contra = direccional(sc, 0x6e96ff, 1.8, [-5, 13, -30], [0, 2, 0]);
+  const cieloRojo = textura(64, 1024, (c) => { const g = c.createLinearGradient(0, 0, 0, 1024); [[0, '#2a0c16'], [.28, '#6a1c1c'], [.42, '#b84420'], [.5, '#f49a44'], [.56, '#8a3a22'], [1, '#2a100c']].forEach(([a, k]) => g.addColorStop(a, k)); c.fillStyle = g; c.fillRect(0, 0, 64, 1024); });
+  const domo = sc.children.find(m => m.isMesh && m.geometry.parameters?.radius === 70), mluna = luna.children[0].material;
+  let rojo = false;
+  const ocaso = v => { if (v === rojo) return; rojo = v;
+    domo.material.map = v ? cieloRojo : cielo; sc.background.set(v ? 0x2a0c16 : 0x0c1a3c); sc.fog.color.set(v ? 0x8a3a24 : 0x2c4a7c);
+    hemi.color.set(v ? 0xd87850 : 0x86a8ee); hemi.groundColor.set(v ? 0x2c140c : 0x1c2a1c); sol.color.set(v ? 0xff9a5a : 0x9cc0ff); contra.color.set(v ? 0xff6a2a : 0x6e96ff);
+    mluna.color.setRGB(...(v ? [2.2, 0.9, 0.35] : [1.7, 1.75, 1.85])); halo.material.color.set(v ? 0xff7030 : 0xffffff);
+    hierba.m.material.color.set(v ? 0xd8904a : 0x9ac4a0); hierba.m.material.emissive.set(v ? 0x240a04 : 0x0c201e); lejos.color.set(v ? 0x3a1410 : 0x14264a);
+    nieblas.forEach(n => n.m.material.color.set(v ? 0xe0885a : 0x8fb4ea)); };
+  const ponerRancho = (x = 0, z = 0, ry = 0, k = 1) => { rancho.position.set(x, 0, z); rancho.rotation.y = ry; rancho.scale.setScalar(k); };
   const toma = lucesDeToma(sc);
 
   // estado(t,{viento 1, ventana 0..1 (def 1), silueta true, niebla 0..1 (def 1), luciernagas 0..1, luzCara, borde, destello})
   const estado = (t, o = {}) => {
-    const { viento = 1, ventana = 1, silueta = true, niebla = 1, luciernagas = 1 } = o;
+    const { viento = 1, ventana = 1, silueta = true, niebla = 1, luciernagas = 1, puerta: ab = 0, rendija = 0 } = o;
+    ocaso(!!o.ocaso); puerta.rotation.y = -1.9 * ab; adentro.visible = ab > 0.01; raya.visible = rendija > 0.01; raya.scale.x = rendija;
+    rancho.updateMatrixWorld(true); luzV.position.set(-1, 2, 2.7).applyMatrix4(rancho.matrixWorld);
     hierba.tic(t, viento);
     hojas.forEach(q => { q.h.rotation.z = Math.sin(t * 1.3 + q.f) * 0.05 * viento; q.h.rotation.y = q.a + Math.sin(t * 0.9 + q.f) * 0.035 * viento; });
     const f = 1 + 0.07 * Math.sin(t * 9.1) + 0.05 * Math.sin(t * 14.7) + 0.03 * Math.sin(t * 4.3);
@@ -180,5 +228,5 @@ export function llano(sc) {
     pol(t); toma(o);
   };
   estado(0);
-  return { estado, rancho, ventana: V(-1, 2, 1.8), palma, luna, hierba };
+  return { estado, rancho, ventana: V(-1, 2, 1.8), palma, luna, hierba, ponerRancho, arbol, cruz };
 }

@@ -1,5 +1,5 @@
 // props del 124: huesos tipo hueso de perro (limpios, sin gore), fila con hueco, cartelitos y sombras chinas
-import { THREE, mesh, grupo, tubo, esfera, clamp, lerp, suave, azar } from './base.js';
+import { THREE, mesh, grupo, tubo, esfera, paramet, clamp, lerp, suave, azar } from './base.js';
 import { arcilla, textura } from './materiales.js';
 
 let _mh;
@@ -157,4 +157,72 @@ export function sombraChina(tipo, { arma = 'vara', opacidad = 0.75 } = {}) {
   } else if (tipo === 'aji') M(0.9, 1.8, DIBUJOS.aji);
   api.opacidad = k => { g.traverse(m => { if (m.isMesh) { m.material.opacity = opacidad * k; m.material.alphaTest = 0.2 * k; } }); c.visible = k > 0.01; };
   return api;
+}
+
+// ---------- farol de mano: origen en el asa (se cuelga de la mano). encender(t) da luz de verdad ----------
+export function farolMano() {
+  const g = new THREE.Group(), c = grupo([0, -0.6, 0], g), mm = new THREE.MeshStandardMaterial({ color: 0x8a6a3a, metalness: 0.7, roughness: 0.4 });
+  mesh(new THREE.CylinderGeometry(0.15, 0.17, 0.08, 20), mm, [0, 0.04, 0], c); mesh(new THREE.ConeGeometry(0.17, 0.12, 20), mm, [0, 0.46, 0], c);
+  for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 + 0.6; mesh(tubo([[Math.cos(a) * 0.13, 0.08, Math.sin(a) * 0.13], [Math.cos(a) * 0.15, 0.25, Math.sin(a) * 0.15], [Math.cos(a) * 0.12, 0.42, Math.sin(a) * 0.12]], 0.012, 8, 6), mm, null, c, { cast: false }); }
+  mesh(new THREE.TorusGeometry(0.09, 0.012, 8, 24), mm, [0, 0.55, 0], c);
+  const llama = mesh(esfera(0.055, 14, 10), new THREE.MeshBasicMaterial({ color: new THREE.Color(3, 1.7, 0.5) }), [0, 0.22, 0], c, { cast: false, s: [1, 1.9, 1] });
+  mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.32, 20, 1, true), new THREE.MeshBasicMaterial({ color: 0xff9a40, transparent: true, opacity: 0.28, depthWrite: false }), [0, 0.25, 0], c, { cast: false, recv: false });
+  const luz = new THREE.PointLight(0xffa452, 0, 11, 1.4); luz.position.set(0.05, 0.3, 0.45); c.add(luz);
+  const encender = (t, k = 1) => { const f = 1 + 0.06 * Math.sin(t * 8.3) + 0.04 * Math.sin(t * 13.1); luz.intensity = 7 * k * f; llama.scale.y = 1.9 * (1 + 0.08 * Math.sin(t * 9.7)); g.rotation.z = 0.05 * Math.sin(t * 2.1); };
+  encender(0);
+  return { g, encender };
+}
+
+// ---------- figuras del recuerdo: siluetas con volumen (borde cálido propio) ----------
+export function matSilueta(borde = [0.42, 0.13, 0.04]) {
+  const m = new THREE.MeshStandardMaterial({ color: 0x0a0303, roughness: 1 });
+  m.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+    totalEmissiveRadiance += vec3(${borde.join(',')}) * pow(1.0 - abs(dot(normal, normalize(vViewPosition))), 3.4);`); };
+  m.customProgramCacheKey = () => 'silueta' + borde.join();
+  return m;
+}
+// alto ≈ 4.4 (abuelo) o 3.7 (joven de pie). rodillas 0..1 = de rodillas. brazo(i, [x,y,z]) lleva la mano (local del torso)
+// barba = abuelo (poncho con pliegues y flecos); sin sombrero = joven (camisa con cuello, pelo revuelto)
+export function figura({ alto = 1, barba = false, sombrero = true, rodillas = 0, mat = matSilueta() } = {}) {
+  const g = new THREE.Group(), cuerpo = grupo(null, g), k = alto, cad = 1.75 * k * (1 - 0.48 * rodillas);
+  for (const s of [-1, 1]) {
+    const x = s * 0.3 * k, pts = rodillas ? [[s * 0.2 * k, cad, -0.05], [x, 0.14, 0.5 * k + (s > 0 ? 0.14 : 0)], [x, 0.12, -0.65 * k]] : [[s * 0.2 * k, cad, 0], [s * 0.36 * k, cad / 2, 0.12 * k], [s * 0.45 * k, 0.12, 0]];
+    for (let j = 0; j < 2; j++) { const a = new THREE.Vector3(...pts[j]), b = new THREE.Vector3(...pts[j + 1]); mesh(tubo([a, a.clone().lerp(b, 0.5), b], t => (0.19 - 0.05 * j - 0.04 * t) * k, 16, 12), mat, null, cuerpo); }
+    mesh(esfera(0.14 * k, 14, 10), mat, pts[1], cuerpo);
+    mesh(esfera(0.17 * k, 16, 12), mat, [pts[2][0], 0.11, pts[2][2] + (rodillas ? -0.08 : 0.13)], cuerpo, { s: [0.9, 0.65, 1.8] });
+  }
+  const torso = grupo([0, cad, 0], cuerpo);
+  mesh(tubo([[0, -0.1, 0], [0, 0.6 * k, 0], [0, 1.3 * k, 0]], t => (0.24 + 0.1 * t) * k, 24, 20), mat, null, torso);
+  mesh(esfera(0.4 * k, 24, 16), mat, [0, 1.15 * k, 0], torso, { s: [1.2, 0.55, 0.7] });
+  mesh(new THREE.TorusGeometry(0.25 * k, 0.05 * k, 8, 24), mat, [0, 0.05, 0], torso, { r: [Math.PI / 2, 0, 0], s: [1, 0.75, 1] });   // cinturón
+  if (barba) {   // poncho: cae de los hombros en pliegues, borde en picos
+    const po = paramet((u, v) => { const a = u * Math.PI * 2, plie = 1 + 0.16 * v * Math.sin(a * 9), r = (0.2 + 0.68 * Math.pow(v, 0.7)) * k * plie; return new THREE.Vector3(Math.sin(a) * r, (1.5 - 1.25 * v - 0.3 * v * v * Math.abs(Math.cos(a * 2))) * k, Math.cos(a) * r * 0.62); }, 72, 12, 2, 1);
+    mesh(po, mat, null, torso).material.side = THREE.DoubleSide;
+    for (let i = 0; i < 26; i++) { const a = i / 26 * Math.PI * 2, r = 0.88 * k * (1 + 0.16 * Math.sin(a * 9)), y = (0.25 - 0.3 * Math.abs(Math.cos(a * 2))) * k; mesh(tubo([[Math.sin(a) * r, y, Math.cos(a) * r * 0.62], [Math.sin(a) * r * 1.03, y - 0.22 * k, Math.cos(a) * r * 0.64]], 0.018 * k, 2, 4), mat, null, torso); }
+  } else {   // camisa suelta: faldón arrugado y cuello abierto
+    mesh(paramet((u, v) => { const a = u * Math.PI * 2, r = (0.28 + 0.2 * v) * k * (1 + 0.13 * v * Math.sin(a * 7)); return new THREE.Vector3(Math.sin(a) * r, (0.55 - 0.75 * v) * k, Math.cos(a) * r * 0.7); }, 48, 6, 1, 1), mat, null, torso);
+    for (const s of [-1, 1]) mesh(new THREE.ConeGeometry(0.11 * k, 0.34 * k, 4), mat, [s * 0.18 * k, 1.42 * k, 0.16 * k], torso, { r: [0.5, 0, -s * 1.0] });
+  }
+  mesh(tubo([[0, 1.3 * k, 0], [0, 1.6 * k, 0.04]], 0.11 * k, 4, 10), mat, null, torso);
+  const cab = grupo([0, 1.82 * k, 0.05], torso);
+  mesh(esfera(0.3 * k, 24, 18), mat, null, cab, { s: [1, 1.12, 1] });
+  mesh(new THREE.ConeGeometry(0.07 * k, 0.2 * k, 10), mat, [0, -0.02, 0.33 * k], cab, { r: [Math.PI / 2, 0, 0] });   // nariz
+  if (barba) mesh(new THREE.ConeGeometry(0.2 * k, 0.6 * k, 14), mat, [0, -0.45 * k, 0.17 * k], cab, { r: [Math.PI - 0.3, 0, 0] });
+  if (sombrero) {   // ala ancha y ondulada, caída adelante
+    const ala_ = paramet((u, v) => { const a = u * Math.PI * 2, r = (0.28 + 0.58 * v) * k; return new THREE.Vector3(Math.sin(a) * r, (0.25 - 0.16 * v * v + 0.06 * v * Math.sin(a * 3)) * k, Math.cos(a) * r); }, 48, 6, 1, 1);
+    mesh(ala_, mat, null, cab).material.side = THREE.DoubleSide;
+    mesh(new THREE.TorusGeometry(0.86 * k, 0.028 * k, 6, 48), mat, [0, 0.09 * k, 0], cab, { r: [Math.PI / 2, 0, 0] });
+    mesh(new THREE.CylinderGeometry(0.22 * k, 0.32 * k, 0.38 * k, 24), mat, [0, 0.44 * k, 0], cab);
+  } else for (let i = 0; i < 16; i++) { const a = i * 0.55 - 4.2; mesh(new THREE.ConeGeometry(0.09 * k, 0.34 * k, 8), mat, [Math.sin(a) * 0.25 * k, (0.27 - 0.05 * (i % 3)) * k, Math.cos(a) * 0.24 * k - 0.05], cab, { r: [Math.cos(a) * 0.9, 0, -Math.sin(a) * 0.9] }); }
+  const brazos = [-1, 1].map(s => {
+    const H = new THREE.Vector3(s * 0.46 * k, 1.18 * k, 0), a = mesh(new THREE.BufferGeometry(), mat, null, torso), mano = grupo(null, torso);
+    mesh(esfera(0.11 * k, 14, 10), mat, null, mano, { s: [1, 1.2, 0.65] });
+    for (let j = 0; j < 4; j++) mesh(tubo([[(j - 1.5) * 0.055 * k, -0.07 * k, 0], [(j - 1.5) * 0.085 * k, -0.19 * k, 0.02], [(j - 1.5) * 0.095 * k, -0.27 * k, 0.07 * k]], 0.028 * k, 8, 6), mat, null, mano);
+    mesh(tubo([[-s * 0.07 * k, 0, 0], [-s * 0.17 * k, -0.06 * k, 0.04], [-s * 0.2 * k, -0.15 * k, 0.07]], 0.032 * k, 8, 6), mat, null, mano);
+    return { H, a, mano };
+  });
+  const firma = ['', ''];
+  const brazo = (i, p) => { const b = brazos[i], f = p.join(); if (f === firma[i]) return; firma[i] = f; const W = new THREE.Vector3(...p), codo = b.H.clone().lerp(W, 0.5); codo.x += (i ? 1 : -1) * 0.22 * k; codo.y -= 0.16 * k; b.a.geometry.dispose(); b.a.geometry = tubo([b.H, codo, W], t => (0.15 - 0.075 * t) * k, 24, 10); b.mano.position.copy(W); b.mano.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), W.clone().sub(codo).normalize()); };
+  brazo(0, [-0.65 * k, 0.1, 0.1]); brazo(1, [0.65 * k, 0.1, 0.1]);
+  return { g, torso, cab, brazo };
 }
