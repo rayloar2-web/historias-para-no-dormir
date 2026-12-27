@@ -32,7 +32,7 @@ window.medirEp = (lista) => lista.map(({ i, t }) => {
       d.esc = +o.scale.y.toFixed(3);
       pjs[nombrar(o)] = d; }
     o.children.forEach(ver); };
-  ver(sc); return { t, id: EP.tomas[i].id, cam: red(EP.camera.position), pj: pjs };
+  ver(sc); return { t, id: EP.tomas[i].id, cam: red(EP.camera.position), dir: red(EP.camera.getWorldDirection(new THREE.Vector3())), pj: pjs };
 });
 window.cuadroEp = (i, t, g) => {
   const o = EP.cuadro(i, t); EP.camera.updateProjectionMatrix(); EP.scene.updateMatrixWorld(true); EP.camera.updateMatrixWorld();

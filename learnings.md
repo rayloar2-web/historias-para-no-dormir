@@ -180,3 +180,7 @@ Título fórmula "Si a las H:MM <situación concreta>, NO <acción>" + serie de 
 - 123 «Ella duerme»: 71 vistas a las 3,4 h y 133 a las 6,4 h; el 122 tenía 812 a las 3,4 h. Reparto mucho más lento, causa sin confirmar (título con «navideño» después de Navidad, protagonista adulto, tema de pareja). Revisar «se quedaron a mirar» en Studio antes de concluir.
 - 123: título cambiado el 27/12 15:23Z («Terror navideño» por «Historia de terror»), con 179 vistas a las 12:23Z. Mirar si cambia el ritmo.
 - **125 El Cadejo:** retiene 7,2 en el tribunal. El arranque "Tres perros siguen a Pulga. Ella tiene uno solo" ganó a cuatro alternativas; las versiones con muchas vueltas (puente, pintura, cal) perdieron por confusas. El revisor cazó que el susto (los cascos) se veía 2 s antes de que la voz lo dijera: la revelación visual va EN la palabra, nunca antes.
+
+**REGLA DEL USUARIO (27/12/2026), obligatoria para todo episodio que se empiece desde el 29/12/2026 a las 12:00 de Argentina (15:00Z); no se aplica a los anteriores:**
+1. **Pasa algo cada 2 segundos.** Un suceso es un cambio que se entiende sin sonido: alguien aparece, ataca, cae, se da vuelta, encuentra, pierde o reacciona. Un corte solo, un parpadeo o respirar no cuentan.
+2. **La cámara siempre en movimiento**: avance, giro, seguimiento o paneo suave y con motivo, en todas las tomas y también en las pausas. Suave: sin sacudir ni vibrar (el usuario ya rechazó la "licuadora").

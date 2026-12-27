@@ -22,3 +22,8 @@ No toques `pipeline/`, `videos/`, `.env` ni otros episodios; sin commit ni subid
 Informe final, máximo 8 líneas: tomas listas, qué cambiaste respecto del plan, qué sigue flojo (con el id de la toma) y qué no verificaste. No pegues código.
 
 Caras: siempre con `lib/caras.js` (`caraEn`, `hablar`); boca abierta sostenida solo si el personaje habla. Reglas completas en `v3d-animador.md`.
+
+**REGLA DEL USUARIO (27/12/2026), obligatoria para todo episodio que se empiece desde el 29/12/2026 a las 12:00 de Argentina (15:00Z); no se aplica a los anteriores:**
+1. **Pasa algo cada 2 segundos.** Un suceso es un cambio que se entiende sin sonido: alguien aparece, ataca, cae, se da vuelta, encuentra, pierde o reacciona. Un corte solo, un parpadeo o respirar no cuentan.
+2. **La cámara siempre en movimiento**: avance, giro, seguimiento o paneo suave y con motivo, en todas las tomas y también en las pausas. Suave: sin sacudir ni vibrar (el usuario ya rechazó la "licuadora").
+Escribí `estilo3d/episodios/N_ritmo.json` ([[línea, palabra, "qué pasa"], ...], índices desde 0) con lo que de verdad se ve, y en cada toma `cam` tiene que empezar y terminar en lugares distintos. Comprobá con `python3 estilo3d/ep.py ritmo N` hasta que diga RITMO OK.

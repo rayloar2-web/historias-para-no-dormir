@@ -3,6 +3,7 @@
   ep.py voz N                 voz local de cada línea + transcripción (solo muestra las líneas que no coinciden)
   ep.py tiempos N             audio final con efectos + tiempos por palabra (no hace falta el video 2D)
   ep.py fluidez N [a3,a7]     movimiento sin renderizar: tirones, temblor, partes congeladas, pies que patinan, sin arrastre
+  ep.py ritmo N               regla del usuario: un suceso cada 2 s (episodios/N_ritmo.json) y cámara nunca quieta (mide de nuevo)
   ep.py hoja N [a3,a7]        un cuadro por toma (o solo esas) -> build/N/hoja.jpg o mirar.png
   ep.py render N [a3,a7]      cuadros (todos o solo esas tomas) + montaje -> videos/N_*_3d.mp4
   ep.py revisar N             medidas técnicas, saltos, hoja del MP4 final (final.jpg) y nota de 2 modelos Gemini
@@ -18,6 +19,10 @@ def fluidez():   # no necesita historia: sirve también para demos
     if r.returncode or "medidos" not in r.stdout or "ERR" in r.stdout: sys.exit("FALLÓ medir:\n" + (r.stdout + r.stderr)[-1500:])
     subprocess.run(["python3", "fluidez.py", N] + ([tomas] if tomas else []), cwd=A, check=True)
 if paso == "fluidez": fluidez(); sys.exit()
+if paso == "ritmo":
+    r = subprocess.run(["node", "render.cjs", "ep", N, "--medir"], cwd=A, capture_output=True, text=True)
+    if r.returncode or "medidos" not in r.stdout or "ERR" in r.stdout: sys.exit("FALLÓ medir:\n" + (r.stdout + r.stderr)[-1500:])
+    subprocess.run(["python3", "ritmo.py", N], cwd=A, check=True); sys.exit()
 hist = glob.glob(f"{R}/pipeline/stories/{N}_*.json")
 if len(hist) != 1: sys.exit(f"se esperaba una historia {N}_*.json y hay {len(hist)}")
 hist = hist[0]; S = json.load(open(hist)); B = f"{A}/build/{N}"; os.makedirs(B, exist_ok=True)

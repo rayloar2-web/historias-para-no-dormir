@@ -46,3 +46,8 @@ Primero, la tabla de los cinco: `letra | premisa en 10 palabras | atrae | retien
 Después: el guion ganador entero con líneas numeradas, el giro en una frase, la pista y lo escondido, personajes y lugares, por qué retiene según el juez (con el modelo), el punto débil que queda, el segundo en dos líneas y las rutas de las actas. No escribas el JSON ni edites otros archivos.
 
 **Regla con datos del 122 (Studio, 26/12: 42 % deslizó):** amenaza grande y en movimiento desde el cuadro 0; en los segundos 3-8 está prohibido volver atrás o dar contexto tranquilo (nada de "ya habíamos…"): la segunda línea sube la amenaza y el contexto se cuela dentro de ella. Pedido final corto, con algo pasando en pantalla.
+
+**REGLA DEL USUARIO (27/12/2026), obligatoria para todo episodio que se empiece desde el 29/12/2026 a las 12:00 de Argentina (15:00Z); no se aplica a los anteriores:**
+1. **Pasa algo cada 2 segundos.** Un suceso es un cambio que se entiende sin sonido: alguien aparece, ataca, cae, se da vuelta, encuentra, pierde o reacciona. Un corte solo, un parpadeo o respirar no cuentan.
+2. **La cámara siempre en movimiento**: avance, giro, seguimiento o paneo suave y con motivo, en todas las tomas y también en las pausas. Suave: sin sacudir ni vibrar (el usuario ya rechazó la "licuadora").
+En el guion: ninguna línea se queda explicando sin acción; marcá al costado qué se ve cada 2 s.
