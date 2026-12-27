@@ -245,6 +245,72 @@ def _ladrido(var=0):
         o = int(d_ * SR); x[o:] += g_ * seco[:-o]
     x *= np.clip((len(x) - np.arange(len(x))) / (0.05 * SR), 0, 1)
     return x / np.abs(x).max()
+def _filtro(x, lo, hi, orden=4):   # pasabanda suave (FFT)
+    N_ = 1 << int(np.ceil(np.log2(len(x) * 2))); fr = np.fft.rfftfreq(N_, 1 / SR)
+    h = 1 / np.sqrt(1 + (fr / hi) ** orden); h *= (fr / lo) ** (orden / 2) / np.sqrt(1 + (fr / lo) ** orden)
+    return np.fft.irfft(np.fft.rfft(x, N_) * h, N_)[:len(x)]
+def _aire(x, wet, cola, seed, decae=0.18):   # reverb corta al aire libre
+    rs = np.random.RandomState(seed); x = np.concatenate([x, np.zeros(int(cola * SR))]); ti = np.arange(int(0.6 * SR)) / SR
+    ir = rs.randn(len(ti)) * np.exp(-ti / decae) * (ti > 0.02); ir *= 1 / np.sqrt(np.sum(ir ** 2))
+    N_ = 1 << int(np.ceil(np.log2(len(x) + len(ir))))
+    y = x + wet * np.fft.irfft(np.fft.rfft(x, N_) * np.fft.rfft(ir, N_), N_)[:len(x)]
+    y *= np.clip((len(y) - np.arange(len(y))) / (0.1 * SR), 0, 1)
+    return y / (np.abs(y).max() + 1e-9)
+def _cadena(seed=0):
+    """Eslabones de hierro arrastrando por tierra, ~1,4 s: roce continuo y choques desordenados. Pico 1.0."""
+    rs = np.random.RandomState(500 + seed); L = int(1.4 * SR); u = np.arange(L) / SR
+    env = np.interp(u, [0, 0.12, 0.4, 0.62, 0.85, 1.15, 1.4], [0, 1, 0.55, 0.9, 0.5, 0.75, 0])
+    grano = np.abs(_filtro(rs.randn(L), 15, 90)); grano /= grano.mean() + 1e-9
+    x = _filtro(rs.randn(L), 300, 3000) * env * grano * 0.16                              # arena y piedritas
+    M = int(0.12 * SR); v = np.arange(M) / SR; p_ = env[:L - M] / env[:L - M].sum()
+    for t_ in rs.choice(L - M, 170, replace=False, p=p_):
+        base = rs.uniform(1100, 3200)                                                     # cada choque: parciales de hierro + chasquido
+        k = sum(np.sin(2 * np.pi * base * r_ * rs.uniform(0.97, 1.03) * v + rs.uniform(0, 6)) * a_ for r_, a_ in ((1, 1), (1.41, .8), (1.93, .6), (2.76, .4))) * np.exp(-v * rs.uniform(45, 110))
+        k[:200] += rs.randn(200) * np.exp(-v[:200] * 500) * 2.5
+        x[t_:t_ + M] += k * rs.uniform(0.02, 0.16) * np.minimum(1, v * 3000)
+    return _aire(_filtro(x, 350, 7000), 0.08, 0.15, 501)
+def _grunido(var=0):
+    """Gruñido grave de perro enorme, ~1 s: voz de pecho ronca (armonicos con formantes), traqueteo de garganta y aliento. Pico 1.0."""
+    rs = np.random.RandomState(600 + var); L = int(1.05 * SR); u = np.arange(L) / SR; k = u / u[-1]
+    def _lento(lo, hi): z = _filtro(rs.randn(L), lo, hi); return z / (z.std() + 1e-9)
+    f0 = np.interp(k, [0, 0.25, 0.65, 1], [78, 96, 90, 68]) * (1 + 0.035 * _lento(3, 25)) * (1 - 0.06 * var)
+    ph_ = 2 * np.pi * np.cumsum(f0) / SR; y = np.zeros(L)
+    for h in range(1, 34):
+        fh = h * f0.mean()
+        g = sum(a_ * np.exp(-((fh - fc) / bw) ** 2) for fc, bw, a_ in ((170, 130, 1.0), (500, 170, 0.8), (1050, 260, 0.45), (2300, 500, 0.12))) + 0.02
+        y += g * np.sin(h * ph_ + rs.uniform(0, 6) + 0.25 * np.sqrt(h) * _lento(5, 60))       # fase sucia: ronquera
+    rr = 2 * np.pi * np.cumsum(27 * (1 + 0.1 * _lento(1, 8))) / SR
+    am = 0.3 + 0.7 * (0.5 + 0.5 * np.sin(rr)) ** 1.6
+    y = y / np.abs(y).max() * am
+    y += _filtro(rs.randn(L), 300, 1800) * 0.07 * am                                          # aliento
+    y = np.tanh(2.0 * y) * np.interp(k, [0, 0.14, 0.4, 0.7, 0.88, 1], [0, 0.6, 1, 0.9, 0.45, 0])
+    return _aire(_filtro(y, 65, 2600), 0.08, 0.2, 601)
+def _cascos(piedra=False, n_=5, paso=0.17, seed=0):
+    """4 a 6 golpes huecos de casco (cloc-cloc); piedra=True suma el chasquido brillante contra el empedrado. Pico 1.0."""
+    rs = np.random.RandomState(700 + seed); ts = [0.0]
+    for i in range(n_ - 1): ts.append(ts[-1] + paso * (0.65 if i % 2 == 0 else 1.4) * rs.uniform(0.92, 1.08))
+    x = np.zeros(int((ts[-1] + 0.2) * SR)); M = int(0.14 * SR); v = np.arange(M) / SR
+    for i, t_ in enumerate(ts):
+        f = rs.uniform(360, 420) * (1.2 if i % 2 else 1.0)                               # caja hueca
+        g = np.sin(2 * np.pi * f * v) * np.exp(-v * 75) + 0.35 * np.sin(2 * np.pi * f * 1.62 * v) * np.exp(-v * 110)
+        g += _filtro(rs.randn(M), 400, 1800) * np.exp(-v * 90) * 1.3 + np.sin(2 * np.pi * 95 * v) * np.exp(-v * 32) * 1.1
+        if piedra: g += _filtro(rs.randn(M), 1800, 6000) * np.exp(-v * 250) * 1.8
+        g *= np.minimum(1, v * 2500); o = int(t_ * SR); x[o:o + M] += g[: len(x) - o] * rs.uniform(0.7, 1.0)
+    return _aire(x, 0.18 if piedra else 0.1, 0.25, 701, 0.1)
+def _agua(seed=0):
+    """Chapuzón grande (cuerpo que cae al arroyo) con cola de salpicones y gotas. Pico 1.0."""
+    rs = np.random.RandomState(800 + seed); L = int(1.8 * SR); u = np.arange(L) / SR
+    rug = 1 + 0.35 * np.clip(_filtro(rs.randn(L), 4, 14) * 6, -1, 1)                        # oleaje de la espuma
+    x = _filtro(rs.randn(L), 200, 2800) * np.minimum(1, u / 0.04) * np.exp(-u * 4.2) * rug * 1.2
+    x += _filtro(rs.randn(L), 40, 250) * np.exp(-u * 7) * 2.6                                # hundida
+    v_ = np.maximum(0, u - 0.18)
+    x += _filtro(rs.randn(L), 700, 4000) * np.minimum(1, v_ / 0.15) * np.exp(-v_ * 2.4) * 0.3 * rug    # agua que vuelve
+    for _ in range(140):
+        t_ = 0.12 + rs.exponential(0.4); d_ = rs.uniform(0.006, 0.022); M = int(d_ * SR); o = int(t_ * SR)
+        if o + M >= L: continue
+        v = np.arange(M) / SR; f = rs.uniform(300, 1400) * (1 + rs.uniform(0.5, 1.5) * v / d_)
+        x[o:o + M] += np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * v / d_) ** 2 * rs.uniform(0.05, 0.2) * np.exp(-t_ * 1.2)
+    return _aire(x, 0.1, 0.3, 801, 0.22)
 silb = np.zeros(n)
 def _cue(kind, t0, g):
     L = int(0.9 * SR); u = np.arange(L) / SR; rs = np.random.RandomState(int(t0 * 100) % 999)
@@ -266,7 +332,13 @@ for _c in STORY.get("cues", []):
     _wt = wtimes[_c["line"]]; _w = _wt[min(_c.get("word", 0), len(_wt) - 1)]
     _t0 = starts[_c["line"]] + _w[1] + _c.get("dt", 0.0)
     if _c["type"] == "silbido": _put(silb, _silbido(int(_c.get("dist", 0))), _t0, _c.get("gain", 0.6) * 0.6); continue   # gain*0.6 = pico final
-    if _c["type"] == "ladrido": _put(silb, _ladrido(int(_c.get("var", 0))), _t0, _c.get("gain", 0.3) * 0.6); continue
+    if _c["type"] == "ladrido":
+        _x = _ladrido(int(_c.get("var", 0)))
+        if _c.get("dist"): _x = _aire(_filtro(_x, 250, 1900), 0.55, 0.35, 310)   # lejos: sin agudos y con eco
+        _put(silb, _x, _t0, _c.get("gain", 0.3) * 0.6); continue
+    _fx = {"cadena": lambda: _cadena(int(_c.get("var", 0))), "grunido": lambda: _grunido(int(_c.get("var", 0))), "agua": lambda: _agua(int(_c.get("var", 0))),
+           "cascos": lambda: _cascos(bool(_c.get("piedra")), int(_c.get("n", 5)), float(_c.get("paso", 0.17)), int(_c.get("var", 0)))}.get(_c["type"])
+    if _fx: _put(silb, _fx(), _t0, _c.get("gain", 0.4) * 0.6); continue
     _cue(_c["type"], _t0, _c.get("gain", 0.3))
 wr("voice_raw.wav", voice * 0.95); wr("music.wav", music * 0.9)
 SOFT = STORY.get("audio") == "soft"

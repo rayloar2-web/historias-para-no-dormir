@@ -18,6 +18,7 @@ for i,t in enumerate(s['lines']):
     if o.get('dir'): ex+=['--mode','instruct','--instruction',o['dir']]
     if 'seed' in o: ex+=['--seed',str(o['seed'])]
     if 'speed' in o: ex+=['--speed',str(o['speed'])]
+    if os.environ.get('CV_THREADS'): ex+=['--threads',os.environ['CV_THREADS']]
     if os.path.exists(out) and os.path.getsize(out)>2000 and '--force' not in A and sel is None: continue
     subprocess.run([V+'/cosyvoice.cpp/build/bin/cosyvoice-cli','--cpu','--model',M+'/CosyVoice3-2512_Q8_0.gguf','--speech-tokenizer',M+'/frontend-onnx/speech_tokenizer_v3.int8.onnx','--campplus',M+'/frontend-onnx/campplus.int8.onnx','--prompt-audio',ref,'--prompt-text',rt,'--text',num(t),'--output',w]+ex,check=True,capture_output=True)
     subprocess.run(['ffmpeg','-loglevel','error','-y','-i',w,out],check=True); print(i,flush=True)
