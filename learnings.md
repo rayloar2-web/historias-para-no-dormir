@@ -177,3 +177,4 @@ Título fórmula "Si a las H:MM <situación concreta>, NO <acción>" + serie de 
 - La caída final empieza con el pedido de comentario y me gusta (53 s).
 - **Reglas:** (1) amenaza grande y en movimiento desde el cuadro 0; (2) prohibido volver atrás o poner contexto tranquilo en los segundos 3-8: la segunda toma tiene que subir la amenaza; (3) pedido final corto, con algo pasando en pantalla.
 - **Usuario 27/12: "estar siempre en la casa no se ve bien".** Alternar lugares en cada episodio: al menos la mitad de las tomas afuera o en escenarios distintos, según lo que cuenta el guion. La leyenda se muestra en su paisaje, no con sombras en la pared.
+- 123 «Ella duerme»: 71 vistas a las 3,4 h y 133 a las 6,4 h; el 122 tenía 812 a las 3,4 h. Reparto mucho más lento, causa sin confirmar (título con «navideño» después de Navidad, protagonista adulto, tema de pareja). Revisar «se quedaron a mirar» en Studio antes de concluir.
