@@ -20,3 +20,4 @@
 - 2026-12-26 03:23Z: 122 «Un REGALO se tragó a mi perro» pasó 500 vistas AVISADO (812, 13 me gusta, 0 comentarios). Próximo: 1.000.
 - 2026-12-26 09:23Z: 122 «Un REGALO se tragó a mi perro» pasó 1.000 vistas AVISADO (1.069, 12 me gusta, 0 comentarios). Próximo: 5.000.
 - 2026-12-27 06:23Z: 123 «Ella duerme, ¿quién corre?» (148dDrKXgM8) pasó 100 vistas AVISADO (133 a las 6,4 h). Próximo: 500.
+- 2026-12-27 18:23Z: 123 «Ella duerme, ¿quién corre?» pasó 500 y 1.000 vistas AVISADO (1.157, 23 me gusta). Próximo: 5.000.
