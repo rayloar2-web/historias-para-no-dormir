@@ -12,8 +12,8 @@ function materialPelo(color) {
   const blanco = color === 'blanco';
   const U = {
     uBarro: { value: 0 }, uBorde: { value: 1 },
-    uRim: { value: new THREE.Vector3(...(blanco ? [0.06, 0.12, 0.3] : [0.13, 0.23, 0.55])) },
-    uSombra: { value: new THREE.Vector3(...(blanco ? [0.008, 0.016, 0.042] : [0.002, 0.002, 0.008])) },
+    uRim: { value: new THREE.Vector3(...(blanco ? [0.14, 0.13, 0.11] : [0.12, 0.12, 0.13])) },
+    uSombra: { value: new THREE.Vector3(...(blanco ? [0.05, 0.04, 0.026] : [0.0008, 0.0007, 0.0007])) },
   };
   const m = new THREE.MeshStandardMaterial({ color: 0xffffff, vertexColors: true, roughness: 0.93, side: THREE.DoubleSide });
   m.onBeforeCompile = s => {
@@ -27,19 +27,19 @@ function materialPelo(color) {
       .replace('#include <color_fragment>', `#include <color_fragment>
         { float n = rb(vObj * 2.6) * 0.7 + rb(vObj * 7.0) * 0.3; mbarro = uBarro <= 0.0 ? 0.0 : clamp((uBarro * 1.35 - n) * 5.0, 0.0, 1.0);
           float chorro = rb(vec3(vObj.x * 11.0, vObj.y * 1.6, vObj.z * 11.0)), grumo = rb(vObj * 5.0);
-          vec3 lodo = mix(vec3(0.045, 0.019, 0.006), vec3(0.19, 0.092, 0.032), smoothstep(0.25, 0.8, chorro * 0.65 + grumo * 0.35)) * (0.7 + 0.5 * vPunta);
+          vec3 lodo = mix(vec3(0.13, 0.055, 0.017), vec3(0.42, 0.22, 0.085), smoothstep(0.25, 0.8, chorro * 0.65 + grumo * 0.35)) * (0.7 + 0.5 * vPunta);
           diffuseColor.rgb = mix(diffuseColor.rgb, lodo, mbarro); }`)
       .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
         roughnessFactor = mix(roughnessFactor, 0.4, mbarro);`)
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
         { float f = pow(1.0 - abs(dot(normal, normalize(vViewPosition))), 2.2);
-          f *= 0.12 + 0.88 * smoothstep(-0.4, 0.8, dot(normal, normalize(vec3(-0.45, 0.8, 0.1))));
-          totalEmissiveRadiance += mix(uSombra + uRim * f * uBorde, vec3(0.004, 0.003, 0.004) + vec3(0.05, 0.075, 0.14) * f * uBorde, mbarro); }`);
+          f = f * mix(1.0, f, 0.6) * 1.5; f *= 0.12 + 0.88 * smoothstep(-0.4, 0.8, dot(normal, normalize(vec3(-0.45, 0.8, 0.1))));
+          totalEmissiveRadiance += mix(uSombra + uRim * f * uBorde, diffuseColor.rgb * 0.14 + vec3(0.075, 0.045, 0.022) * f * uBorde, mbarro); }`);
   };
   m.customProgramCacheKey = () => 'cadejo';
   const T = blanco
-    ? { pelo: 0xd2c6a6, oscuro: 0xaaa08a, piel: 0xa89d86, cuero: 0x241c1c, casco: 0x2a2320 }
-    : { pelo: 0x1b1724, oscuro: 0x100d16, piel: 0x141119, cuero: 0x07050a, casco: 0x0c0a0c };
+    ? { pelo: 0xe2dcc8, oscuro: 0xbab19a, piel: 0xa89d86, cuero: 0x241c1c, casco: 0x2a2320 }
+    : { pelo: 0x0c0b0a, oscuro: 0x060505, piel: 0x090808, cuero: 0x040303, casco: 0x0a0908 };
   return { m, U, T };
 }
 
@@ -129,7 +129,7 @@ function tramo(parent, P, L, r0, r1, R, { n = 0, largo = 0.3, grosor = 0.05, has
 //      gruñir(k), ojos(b), cola(t), cadena(t), sacudir(k), barro(k,t), mechon(v), respirar(t), borde(k) }
 export function cadejo({ color = 'blanco' } = {}) {
   const P = materialPelo(color), R = azar(color === 'blanco' ? 125 : 126), g = new THREE.Group();
-  const gotas = [], matBarro = new THREE.MeshPhysicalMaterial({ color: 0x3f2410, roughness: 0.25, clearcoat: 0.7 });
+  const gotas = [], matBarro = new THREE.MeshPhysicalMaterial({ color: 0x8a5a30, emissive: 0x1a0e05, roughness: 0.22, clearcoat: 0.8 });
   const colgar = (parent, x, y, z, r, largo) => { const m = mesh(gota(r, largo), matBarro, [x, y, z], parent); gotas.push(m); return m; };
 
   // ----- tronco: pecho hondo, cintura fina, anca -----
@@ -278,11 +278,17 @@ export function cadejo({ color = 'blanco' } = {}) {
   const NE = 44, PASOE = 0.168, cadenaM = new THREE.InstancedMesh(eslabon, hierro, NE); cadenaM.castShadow = cadenaM.receiveShadow = true; cadenaM.frustumCulled = false; g.add(cadenaM);
   const anclaC = grupo([0, -0.24, 0.66], cuello);
 
+  // ----- plastas de barro pegadas (solo con barro) -----
+  const plastas = [];
+  [[pecho, [0, 0.05, 0.1], [0.66, 0.66, 0.7], 14], [anca, [0, 0.05, -0.1], [0.56, 0.54, 0.6], 8], [cuello, [0, 0.42, 0.36], [0.4, 0.5, 0.42], 8], [c, [0, 0.04, -0.06], [0.35, 0.34, 0.4], 5]].forEach(([padre, o, r, n]) => {
+    for (let i = 0; i < n; i++) { const a = -1.3 + R() * 2.6, b = -0.9 + R() * 1.8, nn = V(Math.sin(a) * Math.cos(b), Math.sin(b), Math.cos(a) * Math.cos(b) * (padre === c ? -1 : 1)).normalize();
+      const m = mesh(esfera(1, 12, 8), matBarro, [o[0] + nn.x * r[0] * 1.08, o[1] + nn.y * r[1] * 1.08, o[2] + nn.z * r[2] * 1.08], padre, { s: [0.06 + R() * 0.07, 0.04 + R() * 0.04, 0.05 + R() * 0.06] });
+      m.quaternion.setFromUnitVectors(V(0, 1, 0), nn); m.visible = false; plastas.push(m); } });
   // ----- gotas que caen -----
-  const caen = Array.from({ length: 16 }, (_, i) => mesh(gota(0.035, 0.14), matBarro, null, g));
+  const caen = Array.from({ length: 16 }, (_, i) => mesh(gota(0.06, 0.26), matBarro, null, g));
   const origen = caen.map(() => [(R() - 0.5) * 1.1, 1.6 + R() * 1.0, -1.7 + R() * 3.2, R()]);
 
-  const E0 = { modo: 0, k: 0, yaw: 0, pitch: 0, orejas: 0, mand: 0, grun: 0, brillo: 1, colaT: 0, cadT: 0, sac: 0, barro: 0, barroT: 0, mechon: 0, resp: 0 };
+  const E0 = { modo: 0, k: 0, yaw: 0, pitch: 0, orejas: 0, mand: 0, grun: 0, brillo: 1, colaT: 0, cadT: 0, sac: 0, barro: 0, barroT: 0, mechon: 0, resp: 0, gacha: 0 };
   const E = { ...E0 };
   let firma = '';
   // ciclo de una pata: [z relativo, altura, fase de vuelo 0..1] — apoyada retrocede exactamente S por ciclo (no patina)
@@ -309,12 +315,12 @@ export function cadejo({ color = 'blanco' } = {}) {
       cabeceo = -0.5 * pitch + 0.2 * agacha; estira = Math.sin(PI * vuelo);
     }
     const resp = Math.sin(E.resp * 1.9), sh = E.sac > 0 && E.sac < 1 ? Math.sin(PI * E.sac) ** 2 : 0, osc = sh * Math.sin(E.sac * PI * 10);
-    cuerpo.position.set(0, y + 0.012 * resp, -0.1); cuerpo.rotation.set(pitch, 0, 0.07 * osc);
+    cuerpo.position.set(modo ? 0 : 0.05 * Math.sin(E.resp * 1.1), y + (modo ? 0.012 : 0.022) * resp, -0.1); cuerpo.rotation.set(pitch, 0, 0.07 * osc);
     pecho.rotation.set(flex * 0.5, -0.04 * osc, 0.06 * osc); anca.rotation.set(-flex, 0.05 * osc, -0.09 * osc);
     pecho.scale.set(1 + 0.018 * resp, 1 + 0.012 * resp, 1);
     const gr = E.grun;
-    cuello.rotation.set(cabeceo * 0.6 + 0.28 * gr + 0.22 * estira - E.pitch * 0.35 - flex * 0.4, E.yaw * 0.45, 0.14 * osc);
-    cab.rotation.set(cabeceo * 0.4 - 0.1 * gr - 0.12 * estira - E.pitch * 0.65 - pitch * 0.5, E.yaw * 0.55, 0.22 * sh * Math.sin(E.sac * PI * 10 - 1.2));
+    cuello.rotation.set(cabeceo * 0.6 + 0.28 * gr + 0.22 * estira - E.pitch * 0.35 - flex * 0.4 + 0.85 * E.gacha, E.yaw * 0.45, 0.14 * osc);
+    cab.rotation.set(cabeceo * 0.4 - 0.1 * gr - 0.12 * estira - E.pitch * 0.65 - pitch * 0.5 - 0.6 * E.gacha, E.yaw * 0.55, 0.22 * sh * Math.sin(E.sac * PI * 10 - 1.2));
     melena.scale.set(1, 1 + 0.16 * gr, 1); melena.position.y = -0.1 * gr;
     // boca
     const abre = Math.max(E.mand, 0.24 * gr);
@@ -384,13 +390,14 @@ export function cadejo({ color = 'blanco' } = {}) {
     }
     cadenaM.instanceMatrix.needsUpdate = true;
     // barro
-    P.U.uBarro.value = E.barro; cuerno.color.copy(cuernoC).lerp(new THREE.Color(0x2e1a0a), E.barro * 0.8); hierro.color.set(0x6c6a70).lerp(new THREE.Color(0x3d2813), E.barro); hierro.roughness = 0.42 - 0.2 * E.barro;
+    P.U.uBarro.value = E.barro; cuerno.color.copy(cuernoC).lerp(new THREE.Color(0x6a4424), E.barro * 0.8); hierro.color.set(0x6c6a70).lerp(new THREE.Color(0x3d2813), E.barro); hierro.roughness = 0.42 - 0.2 * E.barro;
     gotas.forEach((m, i) => { const q = clamp(E.barro * 1.6 - 0.5 - (i % 7) * 0.02); m.visible = q > 0.01; m.scale.set(q, q * (1 + 0.18 * Math.sin(E.barroT * 2.4 + i * 1.9)), q); });
     caen.forEach((m, i) => {
       const [ox, oy, oz, fa] = origen[i], u = frac(E.barroT * 1.1 + fa);
       m.visible = E.barro > 0.5 && u < 0.75; const cae = u / 0.75; m.position.set(ox, Math.max(0.05, (oy + aire) * (1 - cae * cae)), oz); m.scale.set(1, 1 + cae, 1);
     });
     tufo.visible = !!E.mechon;
+    plastas.forEach(m => m.visible = E.barro > 0.5);
   };
   const set = n => (k = 1) => { E[n] = k; aplicar(); };
   const marcha = (modo, k) => { E.modo = modo; E.k = k; aplicar(); };
@@ -404,7 +411,7 @@ export function cadejo({ color = 'blanco' } = {}) {
     orejas: set('orejas'), mandibula: set('mand'), gruñir: set('grun'), ojos: set('brillo'), cola: set('colaT'), cadena: set('cadT'), sacudir: set('sac'), respirar: set('resp'),
     barro: (k = 1, t = 0) => { E.barro = clamp(k); E.barroT = t; aplicar(); },
     mechon: (v = true) => { E.mechon = v ? 1 : 0; aplicar(); },
-    borde: (k = 1) => { P.U.uBorde.value = k; },
+    borde: (k = 1) => { P.U.uBorde.value = k; }, agachar: set('gacha'),
   };
   g.pj = { nombre: 'cadejo', g, cab: c, torso: pecho, pies: api.pies, reposo: api.reposo };
   aplicar();
@@ -432,6 +439,26 @@ export function cascosSueltos() {
   }
   return { g };
 }
+
+// una pata (casco arriba) y la cola que se hunden en el arroyo (a5b)
+export function pataYCola() {
+  const R = azar(51), cuerno = new THREE.MeshPhysicalMaterial({ color: 0x1d1512, roughness: 0.25, clearcoat: 0.9, side: THREE.DoubleSide });
+  const lana = (parent, cv, rad, mat, piel, n, largo, grosor) => {
+    mesh(tubo(cv, t => rad(t), 24, 14), piel, null, parent);
+    const c = new THREE.CatmullRomCurve3(cv), M = [];
+    for (let i = 0; i < n; i++) { const t = R() * 0.92, a = R() * 6.283, p = c.getPointAt(t), o = V(Math.cos(a), 0, Math.sin(a)).multiplyScalar(rad(t));
+      M.push([[p.clone().add(o), p.clone().add(o.clone().multiplyScalar(1.7)).add(V(0, -largo * 0.5, 0)), p.clone().add(o.clone().multiplyScalar(1.9)).add(V(0, -largo * (0.8 + R() * 0.5), 0))], grosor]); }
+    mechones(M, mat, parent);
+  };
+  const pata = new THREE.Group(), cola = new THREE.Group();
+  lana(pata, [V(-0.45, -2, 0), V(-0.12, -0.9, 0), V(0, 0, 0)], t => lerp(0.3, 0.1, t), pelos(0xe2dcc8, 0.8), fieltro('#cfc6ae', { rep: 2 }), 200, 0.36, 0.045);
+  const casco = mesh(cascoGeo(1.75), cuerno, [0, 0.5, 0], pata); casco.rotation.x = PI;
+  lana(cola, [V(0.3, -1.8, 0), V(0, -0.7, 0), V(0.05, 0.3, 0), V(0.45, 0.95, 0), V(0.8, 0.75, 0)], t => lerp(0.2, 0.07, t), pelos(0x1a1614, 0.8), fieltro('#0e0c0b', { rep: 2 }), 260, 0.5, 0.05);
+  return { pata, cola };
+}
+
+// casco suelto para calzarle al falso Coco (tam 1 = como cascosSueltos)
+export function cascoPie(tam = 1) { return mesh(cascoGeo(tam), new THREE.MeshPhysicalMaterial({ color: 0x0b0809, roughness: 0.25, clearcoat: 0.9, clearcoatRoughness: 0.2, side: THREE.DoubleSide })); }
 
 // ---------- huella de casco partido: plana en y=0.02, punta hacia +z. tam 1 = cadejo (≈.45×.5); .55 = falso Coco ----------
 export function huellaCasco({ tam = 1, color = 0x1c1009, opacidad = 0.92 } = {}) {

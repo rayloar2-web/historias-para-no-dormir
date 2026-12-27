@@ -185,7 +185,7 @@ export function monte(sc) {
   const polA = polvo(A, 130, [-5, 0.3, -8], [5, 5, 10], 0xbcd4ff, 0.03);
 
   // =================== B: ARROYO ===================
-  const salp = { t0: null, p: V(0, 0, -1.8) }, burb = { k: 0, p: V(0, 0, -2) };
+  const salp = { t0: null, p: V(0, 0, -1.8), k: 1 }, burb = { k: 0, p: V(0, 0, -2) };
   let GANCHO, ramaG;
   const agua = new THREE.ShaderMaterial({
     uniforms: { uT: { value: 0 }, uLuna: { value: V() }, uNiebla: { value: new THREE.Color() }, uDens: { value: 0 }, uS: { value: new THREE.Vector3(0, -1.8, -1) }, uB: { value: new THREE.Vector3(0, -2, 0) }, uCalma: { value: 1 } },
@@ -203,14 +203,14 @@ export function monte(sc) {
         float fr = .04 + .96*pow(1.-clamp(dot(N,V_),0.,1.), 4.);
         vec3 cie = mix(vec3(.055,.11,.23), vec3(.008,.022,.065), smoothstep(.05,.8,Rf.y));
         cie = mix(vec3(.006,.012,.018), cie, smoothstep(.12,.34, Rf.y + .07*n(vec2(Rf.x*7.,2.))));
-        vec3 c = mix(vec3(.004,.014,.022), cie, clamp(fr*2.2+.12,0.,1.));
+        vec3 c = mix(vec3(.004,.014,.022), cie*.7, clamp(fr*2.2+.12,0.,1.));
         float m = max(dot(Rf,L),0.);
-        c += vec3(.75,.85,1.) * (pow(m,900.)*5. + pow(m,220.)*.35 + pow(m,30.)*.018);
+        c += vec3(.75,.85,1.) * (pow(m,900.)*2.4 + pow(m,220.)*.16 + pow(m,30.)*.009);
         float raya = n(vec2(p.x*.8 - uT*.9, p.y*5.)) * n(p*3.3 - vec2(uT*1.9,0.));
-        c += vec3(.14,.22,.34) * smoothstep(.5,.75,raya) * .28;
+        c += vec3(.14,.22,.34) * smoothstep(.5,.75,raya) * .13;
         float espuma = smoothstep(.35,.95,n(p*9. - vec2(uT*1.8,0.))) * (smoothstep(.55,1.15,p.y) + smoothstep(-4.9,-5.6,p.y));
-        c += vec3(.22,.3,.4) * espuma * .55;
-        if(uS.z>0.) { float d = distance(p,uS.xy); c += vec3(.35,.45,.55)*exp(-pow(d-uS.z*1.2,2.)*3.)*exp(-uS.z*1.6)*n(p*14.); }
+        c += vec3(.22,.3,.4) * espuma * .28;
+        if(uS.z>0.) { float d = distance(p,uS.xy); c += vec3(.18,.23,.28)*exp(-pow(d-uS.z*1.2,2.)*3.)*exp(-uS.z*1.6)*n(p*14.); }
         float f = 1. - exp(-uDens*uDens*dot(cameraPosition-w,cameraPosition-w));
         gl_FragColor = vec4(mix(c, uNiebla, f), 1.); }` });
   const { hierbaB, gotas, corona, chorro, pompas } = (() => {
@@ -253,14 +253,14 @@ export function monte(sc) {
     niebla(B, [[0, 6.6, -15, 5, 0.6], [0, 1.6, -7.6, 2.4, 0.4, 0, 40], [0, 0.35, -4.8, 0.9, 0.55, 0, 30]]);
     const hierbaB = hierbaEn(B, 1500, alturaB, r => { if (r() < 0.65) { const x = -18 + r() * 36, z = -20 + r() * 12; return [x, z, 0.35 + r() * 0.6]; } const x = (r() < .5 ? -1 : 1) * (3.4 + r() * 10), z = 1.7 + r() * 10; return [x, z, 0.3 + r() * 0.5]; }, 22);
     // salpicadura y burbujas
-    const mg = new THREE.MeshStandardMaterial({ color: 0xbfd8ff, emissive: 0x2a4470, roughness: 0.15, transparent: true, opacity: 0.85 });
-    const gotas = new THREE.InstancedMesh(esfera(0.04, 8, 6), mg, 260); gotas.frustumCulled = false; gotas.castShadow = false; B.add(gotas);
+    const mg = new THREE.MeshStandardMaterial({ color: 0xbfd8ff, emissive: 0x2a4470, roughness: 0.15, transparent: true, opacity: 0.42, depthWrite: false });
+    const gotas = new THREE.InstancedMesh(esfera(0.022, 8, 6), mg, 260); gotas.frustumCulled = false; gotas.castShadow = false; B.add(gotas);
     const velo = textura(256, 128, c => { const r = azar(12); c.clearRect(0, 0, 256, 128); for (let i = 0; i < 90; i++) { const x = r() * 256, h = 30 + r() * r() * 98, g = c.createLinearGradient(0, 128, 0, 128 - h); g.addColorStop(0, 'rgba(255,255,255,.75)'); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; const w = 2 + r() * 7; c.beginPath(); c.moveTo(x - w, 128); c.lineTo(x, 128 - h); c.lineTo(x + w, 128); c.fill(); } });
     const mv = () => new THREE.MeshBasicMaterial({ map: velo, color: 0x9cc0f0, transparent: true, depthWrite: false, side: THREE.DoubleSide });
     const cil = (r0, r1) => { const g = new THREE.CylinderGeometry(r1, r0, 1, 48, 1, true); g.translate(0, 0.5, 0); return g; };
     const corona = mesh(cil(0.8, 1.15), mv(), null, B, { cast: false, recv: false }), chorro = mesh(cil(0.28, 0.12), mv(), null, B, { cast: false, recv: false });
     corona.userData.noZ = chorro.userData.noZ = true;
-    const mp = new THREE.MeshPhysicalMaterial({ color: 0x8fb4e8, emissive: 0x14284a, roughness: 0.08, clearcoat: 1, transparent: true, opacity: 0.55 });
+    const mp = new THREE.MeshPhysicalMaterial({ color: 0x8fb4e8, emissive: 0x14284a, roughness: 0.08, clearcoat: 1, transparent: true, opacity: 0.32, depthWrite: false });
     const pompas = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 16, 8, 0, TAU, 0, PI / 2), mp, 40); pompas.frustumCulled = false; B.add(pompas);
     return { hierbaB, gotas, corona, chorro, pompas };
   })();
@@ -312,6 +312,7 @@ export function monte(sc) {
       g.updateMatrixWorld(true); ventanas.push(g.localToWorld(V(wx, wy, d / 2 + 0.7)));
     };
     casa(-5.0, 1.2, PI / 2 - 0.12, { i: 0, w: 3.8 }); casa(5.1, -3.6, -PI / 2 + 0.1, { i: 1 }); casa(-4.9, -7.6, PI / 2 - 0.3, { i: 2, w: 3, h: 2.5 }); casa(5.0, -12.2, -PI / 2 + 0.35, { i: 0, w: 3.2 }); casa(-5.4, -14, PI / 2 - 0.45, { i: 1, w: 3, h: 2.4 }); casa(5.3, 4.6, -PI / 2, { i: 2, w: 3.2, h: 2.5 });
+    casa(-5.1, -3.3, PI / 2 - 0.1, { i: 1, w: 3, h: 2.3 }); casa(5.2, -8, -PI / 2 + 0.2, { i: 2, w: 3, h: 2.6 }); casa(-5.2, 8.2, PI / 2, { i: 2, w: 3, h: 2.4 }); casa(5.4, 11, -PI / 2, { i: 0, w: 3.4, h: 2.4 }); casa(-6.6, -11, PI / 2 - 0.5, { i: 0, w: 2.8, h: 3 });
     // pueblo lejano (instanciado)
     const prisma = (() => { const s = new THREE.Shape(); s.moveTo(-0.62, 0); s.lineTo(0.62, 0); s.lineTo(0, 0.55); s.closePath(); const g = new THREE.ExtrudeGeometry(s, { depth: 1.16, bevelEnabled: false }); g.translate(0, 0, -0.58); return g; })();
     const cubo = new THREE.BoxGeometry(1, 1, 1); cubo.translate(0, 0.5, 0);
@@ -319,7 +320,7 @@ export function monte(sc) {
     for (let fila = 0; fila < 8; fila++) for (let i = 0; i < 15; i++) { const z = -18.5 - fila * 2.9 - R() * 1.4, x = -19 + i * 2.7 + rr(-.8, .8); if ((Math.abs(x) < 3.2 && z < -28 && z > -37) || (Math.abs(x) < 2.2 && z > -28)) continue;
       const w = rr(1.3, 2.3), h = rr(0.9, 1.6), d = rr(1.1, 1.7), y = yc(z) - 0.1, giro = R() < .6 ? 0 : PI / 2, ex = giro ? d : w, ez = giro ? w : d;
       muros.push({ p: [x, y, z], s: [ex, h, ez], c: rr(0.55, 1) }); techos.push({ p: [x, y + h, z], r: [0, giro, 0], s: [giro ? d : d, 1, w], c: rr(0.6, 1.1) });
-      for (let k = 0; k < 2; k++) if (R() < 0.62) vent.push({ p: [x + (k - 0.5) * ex * 0.45, y + h * 0.55, z + ez / 2 + 0.012], s: [rr(.22, .34), rr(.26, .4), 1] }); }
+      for (let k = 0; k < 2; k++) if (R() < 0.85) vent.push({ p: [x + (k - 0.5) * ex * 0.45, y + h * 0.55, z + ez / 2 + 0.012], s: [rr(.22, .34), rr(.26, .4), 1] }); }
     inst(C, cubo, std({ color: 0xc6cde0, emissive: 0x0a1020 }), muros); inst(C, prisma, std({ color: 0x8a4434, emissive: 0x100608 }), techos);
     inst(C, new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ color: new THREE.Color(2.0, 1.15, 0.42) }), vent);
     // iglesia con campanario
@@ -348,7 +349,7 @@ export function monte(sc) {
     for (let i = 0; i < 16; i++) { const x = -9 + i * 1.2 + rr(-.4, .4), z = rr(17.5, 20); pla.push({ p: [x, yc(z) - 0.2, z], r: [0, R() * TAU, 0], s: rr(1.1, 2.1), c: rr(0.55, 0.9) }); }
     inst(C, gPlanta, mPlantaOsc, pla.slice(46));
     bosque(C, arb, { hojas: 30 });
-    niebla(C, [[0, -3.4, -40, 5, 0.8, 0, 70], [0, -4.6, -27, 3, 0.5, 0, 50], [0, yc(-17) + 0.3, -17.5, 1.4, 0.25, 0, 30]]);
+    niebla(C, [[0, -0.5, -48, 9, 0.85, 0, 110], [0, 2.5, -56, 9, 0.7, 0, 130], [0, -3.4, -40, 5, 0.8, 0, 70], [0, -4.6, -27, 3, 0.5, 0, 50], [0, yc(-17) + 0.3, -17.5, 1.4, 0.25, 0, 30]]);
     const hierbaC = hierbaEn(C, 1500, (x, z) => yc(z), r => { const s = r() < .5 ? -1 : 1, z = -17 + r() * 35; return [s * (3.05 + r() * r() * 5), z, 0.15 + r() * 0.35]; }, 33);
     const lucesC = ventanas.slice(0, 4).map(v => punto(C, 0xffa048, 11, v.toArray(), 8));
     return { hierbaC, lucesC, matCampana: null };
@@ -377,16 +378,16 @@ export function monte(sc) {
     gotas.visible = corona.visible = chorro.visible = si; if (!si) return;
     const r = azar(555);
     for (let i = 0; i < 260; i++) { const a = r() * TAU, central = i % 5 === 0, q = central ? r() * 0.2 : 0.55 + r() * 0.3, vr = central ? r() * 0.7 : 0.5 + r() * 2.2, vy = central ? 4 + r() * 4 : 2.2 + r() * r() * 4.2, t0 = central ? 0.18 + r() * 0.15 : r() * 0.1, u = e - t0, y = vy * u - 6 * u * u;
-      const vive = u > 0 && y > 0; gm.position.set(salp.p.x + Math.cos(a) * (q + vr * u), vive ? y : -5, salp.p.z + Math.sin(a) * (q + vr * u)); const k = (0.45 + r() * r() * 1.4) * (1 - 0.3 * u); gm.scale.set(k, k * (1 + 0.5 * Math.min(1, Math.abs(vy - 12 * u) / 4)), k); gm.updateMatrix(); gotas.setMatrixAt(i, gm.matrix); }
+      const vive = u > 0 && y > 0; gm.position.set(salp.p.x + Math.cos(a) * (q + vr * u) * salp.k, vive ? y * (0.4 + 0.6 * salp.k) : -5, salp.p.z + Math.sin(a) * (q + vr * u) * salp.k); const k = (0.45 + r() * r() * 1.4) * (1 - 0.3 * u); gm.scale.set(k, k * (1 + 0.5 * Math.min(1, Math.abs(vy - 12 * u) / 4)), k); gm.updateMatrix(); gotas.setMatrixAt(i, gm.matrix); }
     gotas.instanceMatrix.needsUpdate = true;
     const c = clamp(e / 0.75), h = Math.sin(PI * c);
-    corona.position.copy(salp.p); corona.scale.set(0.6 + 1.1 * Math.sqrt(c), 1.5 * h + 0.01, 0.6 + 1.1 * Math.sqrt(c)); corona.material.opacity = 0.9 * (1 - c * c); corona.visible = c < 1;
-    const c2 = clamp((e - 0.2) / 0.8); chorro.position.copy(salp.p); chorro.scale.set(1.2, 2.4 * Math.sin(PI * c2) + 0.01, 1.2); chorro.material.opacity = 0.8 * (1 - c2); chorro.visible = c2 > 0 && c2 < 1;
+    corona.position.copy(salp.p); corona.scale.set((0.6 + 1.1 * Math.sqrt(c)) * salp.k, (1.5 * h + 0.01) * salp.k, (0.6 + 1.1 * Math.sqrt(c)) * salp.k); corona.material.opacity = 0.9 * (1 - c * c); corona.visible = c < 1;
+    const c2 = clamp((e - 0.2) / 0.8); chorro.position.copy(salp.p); chorro.scale.set(1.2 * salp.k, (2.4 * Math.sin(PI * c2) + 0.01) * (0.4 + 0.6 * salp.k), 1.2 * salp.k); chorro.material.opacity = 0.8 * (1 - c2); chorro.visible = c2 > 0 && c2 < 1;
   };
   const burbujeo = t => {
     pompas.visible = burb.k > 0.01; agua.uniforms.uB.value.set(burb.p.x, burb.p.z, burb.k); if (!pompas.visible) return;
     const r = azar(666);
-    for (let i = 0; i < 40; i++) { const a = r() * TAU, q = Math.sqrt(r()) * 0.75, per = 0.6 + r() * 0.8, u = (((t + r() * 9) % per) + per) % per / per, k = i < 40 * burb.k ? (0.03 + r() * r() * 0.13) * Math.min(1, u * 1.6) * (1 - suave(0.85, 1, u)) : 0;
+    for (let i = 0; i < 40; i++) { const a = r() * TAU, q = Math.sqrt(r()) * 0.75, per = 0.6 + r() * 0.8, u = (((t + r() * 9) % per) + per) % per / per, k = i < 40 * burb.k ? (0.02 + r() * r() * 0.08) * Math.min(1, u * 1.6) * (1 - suave(0.85, 1, u)) : 0;
       gm.position.set(burb.p.x + Math.cos(a) * q, 0.015, burb.p.z + Math.sin(a) * q); gm.scale.set(k + 1e-4, k + 1e-4, k + 1e-4); gm.updateMatrix(); pompas.setMatrixAt(i, gm.matrix); }
     pompas.instanceMatrix.needsUpdate = true;
   };
@@ -414,7 +415,7 @@ export function monte(sc) {
     toma(o);
   };
   // pedir antes de estado() en cada cuadro de la toma (solo arroyo)
-  const salpicar = (t0, pos) => { salp.t0 = t0; salp.p.set(...(pos || [0, 0, -1.8])); };
+  const salpicar = (t0, pos, k = 1) => { salp.t0 = t0; salp.k = k; salp.p.set(...(pos || [0, 0, -1.8])); };
   const burbujas = (k, pos) => { burb.k = clamp(k); burb.p.set(...(pos || [0, 0, -2])); };
   estado(0);
   return { estado, salpicar, burbujas, altura, caminoX, borde, gancho: GANCHO, rama: ramaG, luna, grupos: { camino: A, arroyo: B, bajada: C } };
