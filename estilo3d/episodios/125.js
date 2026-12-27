@@ -141,14 +141,14 @@ export default async function (T) {
         aliento(bl, 0, t); aliento(ne, 8, t);
         return { lugar: 'camino', expo: 1.15, apert: 0.6, niebla: 1.3, foco: 17, luna: [-30, 13, -12], luzCara: luzCara(8, 5, 8 + v * t, 9, [0.5, 2, 2 + v * t]), borde: [contraluz(-4, 6, -3 + v * t, 16), contraluz(-3, 5, 3 + v * t, 8)] }; } },
     // Es El Cadejo: contrapicado del blanco contra la luna, se pone entre ella y el monte
-    { id: 'a2a', en: [2, 0], foto: 0.75, cam: [{ p: [0.6, 1.25, 11.6], l: [0.1, 3.7, 0], f: 40 }, { p: [0.45, 1.15, 10.7], l: [0, 3.8, 0], f: 40 }],
+    { id: 'a2a', en: [2, 0], foto: 0.75, cam: [{ p: [0.6, 1.25, 11.6], l: [0.1, 3.7, 0], f: 40 }, { p: [0.2, 1.0, 9.0], l: [0, 4.0, 0], f: 40 }],
       pose: ({ t }) => { const z = pista(t, [[0, -2.0], [1.3, -0.9]]); const s = z + 2; bl.caminar(s / (PASO_CAMINA * E) + 0.1); lobo(bl, -0.55 + Math.sin(0.42) * s, -2.1 + Math.cos(0.42) * s, 0.42, t, { yaw: -0.25, pitch: pista(t, [[0.7, -0.45], [1.4, -0.25]]), orejas: 1 });
         ponerPu(1.5, 3.7, PI - 0.65); vivo(pu, t, { semilla: 6, cuanto: 0.5 }); const atras = suave(0.5, 1.2, t); pu.torso.rotation.x -= 0.09 * atras; pu.cab.rotation.x = -0.16 - 0.14 * atras; brazoPu(1, [0.42, 0.02, 0.1]); conFarol(t, 0.8);
         caraEn(pu, t, [[0, 'enormes']], { mira: [0, 0.3] }); aliento(bl, 0, t);
         const p = [0.5, 1.2, 11.2];
         return { lugar: 'camino', expo: 1.1, apert: 0.7, niebla: 1.0, foco: 10, luna: lunaTras(p, [-0.5, 6.0, 0.5]), lunaK: 1.5, marco: 0.6, luzCara: luzCara(3, 3.5, 7, 7, [-0.3, 4, 0]), borde: [contraluz(-3, 6, -2, 14), contraluz(2.6, 5, -1.5, 10)] }; } },
     // y el negro: sale de la sombra, tapa la luna; el farol baja y tiembla lento
-    { id: 'a2b', en: [2, 9], foto: 0.75, cam: [{ p: [0.5, 1.45, 11.6], l: [0, 3.3, 0], f: 40 }, { p: [0.45, 1.4, 11.1], l: [0, 3.4, 0], f: 40 }],
+    { id: 'a2b', en: [2, 9], foto: 0.75, cam: [{ p: [0.5, 1.45, 11.6], l: [0, 3.3, 0], f: 40 }, { p: [0.25, 1.2, 9.3], l: [0, 3.6, 0], f: 40 }],
       pose: ({ t, d }) => { const k = pista(t, [[0, 0], [Math.min(1.5, d - 0.2), 1]]), s = 4.4 * k; ne.caminar(s / (PASO_CAMINA * E)); lobo(ne, 0.45 + Math.sin(-0.1) * (s - 4.4), -5 + Math.cos(-0.1) * s, -0.1, t, { pitch: 0.1, grun: pista(t, [[0.7, 0], [1.3, 0.7]]), orejas: -0.3, ojos: lerp(0.5, 1.1, k) });
         ne.borde(lerp(0.15, 1.3, k));
         ponerPu(-1.2, 4.4, PI - 0.95); vivo(pu, t, { semilla: 7, cuanto: 0.4 }); pu.cab.rotation.x = -0.22; brazoPu(1, [0.42, 0.02, 0.1]);
