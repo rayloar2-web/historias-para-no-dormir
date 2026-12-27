@@ -6,6 +6,8 @@ description: Produce de punta a punta un episodio 3D (muñecos, cuento oscuro) d
 
 Reparto: **vos (Opus) dirigís y decidís**; los agentes Sonnet leen, programan y miran. Lo caro es arrastrar código e imágenes en contexto: por eso el plan va en un archivo, los comandos pasan por `estilo3d/ep.py` (salida corta) y cada agente arranca limpio.
 
+**DESDE EL 29/12/2026: serie "ELEGÍ"** (pedido del usuario): historias por partes en las que el público vota A o B en los comentarios y se hace la más votada. Leé `ELEGI.md` (en esta carpeta) antes del paso 1: cambia el calendario y el final de cada guion.
+
 ## Reglas de ahorro
 - No leas `lib/`, episodios viejos, logs ni `CLAUDE.md`/`learnings.md` enteros: usá grep o tail.
 - Pasale al agente la ruta del plan, no el plan pegado.
