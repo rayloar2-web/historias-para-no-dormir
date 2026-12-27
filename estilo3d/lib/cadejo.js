@@ -232,11 +232,20 @@ export function cadejo({ color = 'blanco' } = {}) {
     colgar(o, s * 0.1, 0.5, -0.04, 0.022, 0.16);
     return o;
   });
-  // mechón blanco que el barro no tapa (oreja -x): material propio
-  const tufo = grupo([-0.04, 0.34, 0.07], orejas[0]);
-  { const mb = new THREE.MeshStandardMaterial({ color: 0xe9e1c8, roughness: 0.9, emissive: 0x2c2b28, side: THREE.DoubleSide }), L = [];
-    for (let i = 0; i < 16; i++) { const q = mechon(V((R() - 0.5) * 0.13, R() * 0.16, 0), V(0, 0.2, 1).normalize(), V(-0.5 + R() * 0.4, -1, 0.2).normalize(), 0.24 + R() * 0.16, 0.034, R, 7, 5); L.push(q.geo); }
-    mesh(mergeGeometries(L), mb, null, tufo); }
+  // mechón blanco que el barro no tapa (oreja -x): mismo pelo de la oreja, pegado a ella, sin el barro (material propio)
+  const tufo = grupo(null, orejas[0]);
+  { for (let i = 0; i < 144; i++) R();          // consume lo mismo que antes: el resto del pelaje no cambia
+    const mb = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.93, emissive: 0x4a473c, side: THREE.DoubleSide }), R2 = azar(7), L = [];
+    for (let i = 0; i < 90; i++) { const v = 0.3 + R2() * 0.42, a = PI * (-0.12 + R2() * 0.95), w = 0.17 * Math.sin(PI * (0.18 + 0.82 * v)) ** 0.8 * (1 - v * 0.35), d = 0.075 * (1 - v) + 0.012, ca = Math.cos(a), sa = Math.sin(a);
+      const x = -ca * w, p = V(x - 0.1 * v * v, v * 0.72, sa * d * 0.8 - 0.12 * v * v), nn = V(-ca * 0.7, 0, Math.max(0.35, sa)).normalize();
+      const q = mechon(p, nn, V(-ca * 0.35 + (R2() - 0.5) * 0.3, 0.75 + R2() * 0.3, -0.25).normalize(), 0.09 + R2() * 0.09, 0.024, R2, 5, 4); L.push(vestir(q.geo, 0xeee8d6, 0.86 + R2() * 0.2, q.punta)); }
+    mesh(mergeGeometries(L), mb, null, tufo);
+    // barro corriéndose por el borde de la mancha: los mismos mechones, con barro, chorreados hacia abajo
+    const B = [];
+    for (let i = 0; i < 16; i++) { const arriba = i % 2, v = arriba ? 0.72 + R2() * 0.05 : 0.24 + R2() * 0.07, a = PI * (-0.1 + R2() * 0.9), w = 0.17 * Math.sin(PI * (0.18 + 0.82 * v)) ** 0.8 * (1 - v * 0.35), d = 0.075 * (1 - v) + 0.012, ca = Math.cos(a), sa = Math.sin(a);
+      B.push(mechon(V(-ca * w - 0.1 * v * v, v * 0.72, sa * d * 0.85 - 0.12 * v * v), V(-ca * 0.7, 0, Math.max(0.35, sa)).normalize(), V(-ca * 0.2, -1, 0).normalize(), 0.07 + R2() * 0.09, 0.022, R2, 5, 4).geo); }
+    mesh(mergeGeometries(B), matBarro, null, tufo);
+  }
   tufo.visible = false;
 
   // ----- cola larga de 6 tramos, penacho al final -----
