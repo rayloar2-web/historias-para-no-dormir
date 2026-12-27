@@ -9,7 +9,7 @@ import { coco } from '../lib/familia.js';
 import { textura } from '../lib/materiales.js';
 import { cortes, camara, avance, parpadeo, ant, mundo } from '../lib/episodio.js';
 import { rostro, caraEn, hablar } from '../lib/caras.js';
-import { pista, resorte, vivo, articular, caminar, trotar } from '../lib/movimiento.js';
+import { pista, sigue, resorte, vivo, articular, caminar, trotar } from '../lib/movimiento.js';
 
 export default async function (T) {
   const cam = new THREE.PerspectiveCamera(34, 9 / 16, 0.1, 140);
@@ -159,14 +159,14 @@ export default async function (T) {
         patio.cruz.visible = true; patio.cruz.position.set(1.7, 0, -5.5); patio.cruz.rotation.y = -0.15; patio.cruz.scale.setScalar(1.45); luna(-3.4, 11, 1.5);
         return { expo: 1.1, sub: 0.82, apert: 0.6, ventana: 0.5, viento: 1.5, borde: [{ p: [-3, 5, 1], i: 8 }, { p: [2.4, 2.6, -4], i: 6 }] }; } },
     // recuerdo (atardecer rojo): el abuelo con el rebenque en alto, él de rodillas, el perro tira de la soga. No hay golpe
-    { id: 'a3a', en: [3, 0], pa: true, foto: 0.65, cam: [{ p: [0.2, 1.8, 15.2], l: [0.15, 2.55, 1], f: 37.5 }, { p: [0.05, 1.7, 14.1], l: [0.1, 2.6, 1], f: 37.5 }],
+    { id: 'a3a', en: [3, 0], pa: true, foto: 0.65, cam: [{ p: [-0.35, 1.8, 15.4], l: [-0.4, 2.6, 1], f: 37.5 }, { p: [-0.55, 1.7, 14.6], l: [-0.6, 2.7, 1], f: 37.5 }],
       pose: ({ t, T }) => { enPatio(16, -12, -0.6, 1); patio.rancho.visible = false; patio.arbol.visible = true; patio.arbol.position.set(-1.7, 0, -0.4); luna(0.6, 5.2, 2.2);
-        const g = T(3, 3), alza = pista(t, [[0, 0.3], [0.2, 0.18], [g + 0.3, 1]]);   // toma impulso abajo y sube pesado
+        const g = T(3, 3), alzaDe = u => pista(u, [[0, 0.32], [0.24, 0.06], [g + 0.42, 1]]), alza = alzaDe(t), cuerpoA = alzaDe(t + 0.09), punta = sigue(alzaDe, t, 0.16, 0.12), arco = Math.sin(PI * alza);   // toma impulso abajo y sube pesado
         const tiembla = suave(g + 0.2, g + 0.45, t) * Math.sin((t - g) * 2 * PI * 1.8);   // en lo alto, le tiembla (lento)
         abuelo.g.visible = joven.g.visible = perro.g.visible = soga.visible = true;
-        abuelo.g.position.set(-1.15, 0, 1.6); abuelo.g.rotation.y = 0.95; abuelo.torso.rotation.x = 0.1 - 0.2 * alza; abuelo.torso.rotation.z = 0.05 * alza + 0.012 * tiembla; abuelo.cab.rotation.x = 0.18 * alza;
-        const M = [-0.85 - 0.05 * alza, lerp(0.55, 2.85, alza) + 0.06 * tiembla, lerp(0.7, 0.05, alza)]; abuelo.brazo(0, M); abuelo.brazo(1, [0.75, 0.5, 0.65]);
-        vara.geometry.dispose(); vara.geometry = tuboS([V(M[0], M[1] - 0.2, M[2] + 0.05), V(M[0], M[1] + 0.55, M[2] - 0.1), V(M[0] - 0.1, M[1] + 0.8, M[2] - 0.55), V(M[0] - 0.2, M[1] + 0.2 + 0.08 * tiembla, M[2] - 1.1)], 0.045);
+        abuelo.g.position.set(-1.15, 0, 1.6); abuelo.g.rotation.y = 0.95; abuelo.torso.rotation.set(0.24 - 0.42 * cuerpoA, 0.3 - 0.55 * cuerpoA, 0.12 * cuerpoA - 0.04 + 0.012 * tiembla); abuelo.cab.rotation.set(0.3 * punta - 0.06, 0.38 * punta - 0.2, 0);
+        const M = [-0.8 - 0.05 * alza - 0.3 * arco, lerp(0.55, 2.85, alza) + 0.06 * tiembla, lerp(0.7, 0.05, alza)]; abuelo.brazo(0, M); abuelo.brazo(1, [0.75, 0.5 + 0.35 * cuerpoA, 0.65 + 0.15 * arco]);
+        vara.geometry.dispose(); vara.geometry = tuboS([V(M[0], M[1] - 0.2, M[2] + 0.05), V(M[0], M[1] + 0.55, M[2] - 0.1), V(M[0] - 0.1, M[1] + 0.8 - 0.5 * (alza - punta), M[2] - 0.55), V(M[0] - 0.2, M[1] + 0.2 + 0.08 * tiembla - 1.5 * (alza - punta), M[2] - 1.1 - 0.5 * (alza - punta))], 0.045);
         joven.g.position.set(0.5, 0, 2.2); joven.g.rotation.y = -1.15; const enc = suave(g - 0.15, g + 0.4, t);
         joven.torso.rotation.x = 0.22 + 0.25 * enc + 0.02 * Math.sin(t * 2.2); joven.cab.rotation.x = 0.1 + 0.25 * enc;
         joven.brazo(0, [-0.45, lerp(0.2, 1.75, enc), lerp(0.55, 0.75, enc)]); joven.brazo(1, [0.45, lerp(0.2, 2.0, enc), lerp(0.55, 0.5, enc)]);
@@ -238,7 +238,7 @@ export default async function (T) {
         return { expo: 1.05, sub: 0.82, apert: 0.6, viento: 1.8, luzCara: luzPatio(0, 4.9, 12), borde: [{ p: [-2.2, 3.4, 3], i: 6 }] }; } },
     // algo se sienta en la puerta
     // algo se sienta en la puerta: de espaldas, larguísimo, rodillas por encima de los hombros
-    { id: 'a6a', en: [6, 0], pa: true, foto: 0.9, cam: [{ p: [1.3, 2.3, 14.0], l: [0.15, 2.45, 0], f: 36 }, { p: [1.0, 2.2, 12.6], l: [0.2, 2.25, 0], f: 36 }],
+    { id: 'a6a', en: [6, 0], pa: true, foto: 0.9, cam: [{ p: [1.3, 2.3, 14.0], l: [0.15, 2.45, 0], f: 36 }, { p: [0.8, 2.0, 11.0], l: [0.3, 2.1, 0], f: 36 }],
       pose: ({ t, tg, T }) => { enPatio(-1.7, -2, 0, 1.45); const s = T(6, 3), S = 0.85, ry = PI - 0.55;
         sil.reposo(); const k = pista(t, [[0, 0], [s + 0.15, 1.1]]), dz = sil.caminar(k) * S, total = 1.1 * 1.5 * S; sil.sentar(suave(s - 0.05, s + 0.8, t));
         silEn(0.55 - Math.sin(ry) * (total - dz), 0, 3.4 - Math.cos(ry) * (total - dz), ry, S, tg, 2.0); luna(-3.4, 10.5, 1.4);

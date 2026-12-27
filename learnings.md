@@ -176,3 +176,4 @@ Título fórmula "Si a las H:MM <situación concreta>, NO <acción>" + serie de 
 - La caída fuerte coincide con el corte del 3,1: del monstruo comiendo al perro a la familia posando ("ya habíamos abierto todos los regalos"). La historia del medio retiene; el problema es el arranque y el salto a contexto.
 - La caída final empieza con el pedido de comentario y me gusta (53 s).
 - **Reglas:** (1) amenaza grande y en movimiento desde el cuadro 0; (2) prohibido volver atrás o poner contexto tranquilo en los segundos 3-8: la segunda toma tiene que subir la amenaza; (3) pedido final corto, con algo pasando en pantalla.
+- **Usuario 27/12: "estar siempre en la casa no se ve bien".** Alternar lugares en cada episodio: al menos la mitad de las tomas afuera o en escenarios distintos, según lo que cuenta el guion. La leyenda se muestra en su paisaje, no con sombras en la pared.
