@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""python3 ritmo.py N — regla del usuario (vigente desde 29/12/2026 12:00 Argentina): pasa algo cada 2 s y la cámara nunca se queda quieta.
+"""python3 ritmo.py N — regla del usuario (vigente desde el 28/12/2026, episodio 126): pasa algo cada 2 s y la cámara nunca se queda quieta.
 Lee episodios/N_ritmo.json: [[línea, palabra, "qué pasa"], ...] (índices desde 0, un corte solo NO cuenta) y build/N/movimiento.json (lo escribe ep.py fluidez N)."""
 import json, os, sys
 import numpy as np

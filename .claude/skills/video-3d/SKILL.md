@@ -34,7 +34,7 @@ Reparto: **vos (Opus) dirigís y decidís**; los agentes Sonnet leen, programan 
 
 Si un tipo de agente `v3d-*` no aparece como disponible, usá `general-purpose` con el `model` que indica su archivo (haiku o sonnet) y empezá el mensaje con: "Leé .claude/agents/v3d-X.md y trabajá según esas instrucciones".
 
-**REGLA DEL USUARIO (27/12/2026), obligatoria para todo episodio que se empiece desde el 29/12/2026 a las 12:00 de Argentina (15:00Z); no se aplica a los anteriores:**
+**REGLA DEL USUARIO (27/12/2026), obligatoria para todo episodio que se empiece desde el 28/12/2026 (episodio 126 en adelante); no se aplica a los anteriores:**
 1. **Pasa algo cada 2 segundos.** Un suceso es un cambio que se entiende sin sonido: alguien aparece, ataca, cae, se da vuelta, encuentra, pierde o reacciona. Un corte solo, un parpadeo o respirar no cuentan.
 2. **La cámara siempre en movimiento**: avance, giro, seguimiento o paneo suave y con motivo, en todas las tomas y también en las pausas. Suave: sin sacudir ni vibrar (el usuario ya rechazó la "licuadora").
 El plan (paso 2) lista el suceso de cada tramo de 2 s; antes del render, `python3 estilo3d/ep.py ritmo N` tiene que decir RITMO OK. El control comprueba la lista y la cámara; que el suceso se vea de verdad lo confirma el revisor.

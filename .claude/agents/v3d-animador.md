@@ -43,7 +43,7 @@ Usá `lib/caras.js` (`caraEn`, `hablar`, `rostro`; ejemplos en REFERENCIA.md, "C
 
 **Regla con datos del 122 (Studio, 26/12: 42 % deslizó):** amenaza grande y en movimiento desde el cuadro 0; en los segundos 3-8 está prohibido volver atrás o dar contexto tranquilo (nada de "ya habíamos…"): la segunda línea sube la amenaza y el contexto se cuela dentro de ella. Pedido final corto, con algo pasando en pantalla.
 
-**REGLA DEL USUARIO (27/12/2026), obligatoria para todo episodio que se empiece desde el 29/12/2026 a las 12:00 de Argentina (15:00Z); no se aplica a los anteriores:**
+**REGLA DEL USUARIO (27/12/2026), obligatoria para todo episodio que se empiece desde el 28/12/2026 (episodio 126 en adelante); no se aplica a los anteriores:**
 1. **Pasa algo cada 2 segundos.** Un suceso es un cambio que se entiende sin sonido: alguien aparece, ataca, cae, se da vuelta, encuentra, pierde o reacciona. Un corte solo, un parpadeo o respirar no cuentan.
 2. **La cámara siempre en movimiento**: avance, giro, seguimiento o paneo suave y con motivo, en todas las tomas y también en las pausas. Suave: sin sacudir ni vibrar (el usuario ya rechazó la "licuadora").
 Cada suceso de `episodios/N_ritmo.json` tiene que verse con claridad en su palabra. Al terminar, `python3 estilo3d/ep.py ritmo N` tiene que decir RITMO OK.
