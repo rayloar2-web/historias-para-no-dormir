@@ -1,0 +1,120 @@
+{
+ "title": "El Cadejo: ¿el perro BLANCO o el NEGRO? Uno te pierde | Leyenda de terror #shorts",
+ "hook": [
+  "SOBRAN",
+  "DOS PERROS"
+ ],
+ "lines": [
+  "Tres perros siguen a Pulga. Ella tiene uno solo.",
+  "Los otros dos son enormes, arrastran cadenas, y ya le pisan los talones.",
+  "Es El Cadejo. Cuentan que el blanco te cuida, y el negro te pierde.",
+  "Y si le hablás, te volvés loco. Pulga se tapó la boca, y caminó para atrás.",
+  "El negro saltó. El blanco lo agarró en el aire. Y Coco se metió en el medio.",
+  "Rodaron los tres por la barranca, y se los tragó el arroyo.",
+  "Salieron dos. Uno, tapado de barro. El otro era Coco.",
+  "Pulga lo abrazó, y corrió con él hacia las luces del pueblo.",
+  "El del barro los corría, gruñendo, cada vez más cerca.",
+  "Entonces, desde el arroyo, oyó ladrar a Coco.",
+  "Bajó la vista. El que corría al lado suyo no tenía patas. Tenía cascos.",
+  "Y el del barro les cortó el paso, mostrando los dientes.",
+  "¿De qué color es el del barro? Comentá abajo y dale me gusta, porque esta noche,"
+ ],
+ "style": "clean",
+ "pad": 0.12,
+ "lead": 0.0,
+ "tail": 0.12,
+ "hard_cut": true,
+ "directed": true,
+ "keywords": [
+  "TRES",
+  "UNO",
+  "CADENAS",
+  "CADEJO",
+  "BLANCO",
+  "NEGRO",
+  "LOCO",
+  "COCO",
+  "ARROYO",
+  "DOS",
+  "BARRO",
+  "LADRAR",
+  "CASCOS",
+  "DIENTES",
+  "COLOR"
+ ],
+ "scare_line": 10,
+ "sfx": {
+  "rain": false,
+  "subbass": 10
+ },
+ "bed_gain": 0.2,
+ "voice_gain": 1.5,
+ "engine": "vidiq",
+ "voice_dir": "pipeline/voice/125",
+ "voice_tempo": 1.3,
+ "audio": "soft",
+ "max_pause": {
+  "0": 0.24,
+  "1": 0.24,
+  "2": 0.24,
+  "3": 0.24,
+  "4": 0.24,
+  "5": 0.24,
+  "6": 0.24,
+  "7": 0.24,
+  "8": 0.24,
+  "9": 0.24,
+  "10": 0.24,
+  "11": 0.24,
+  "12": 0.24
+ },
+ "gaps": {
+  "5": 1.0,
+  "6": 0.3,
+  "9": 1.2,
+  "10": 0.8,
+  "11": 0.5
+ },
+ "cues": [],
+ "voz": {
+  "0": {
+   "seed": 7
+  },
+  "1": {
+   "seed": 7
+  },
+  "2": {
+   "seed": 7
+  },
+  "3": {
+   "seed": 7
+  },
+  "4": {
+   "seed": 7
+  },
+  "5": {
+   "seed": 7
+  },
+  "6": {
+   "seed": 7
+  },
+  "7": {
+   "seed": 7
+  },
+  "8": {
+   "seed": 7
+  },
+  "9": {
+   "seed": 7
+  },
+  "10": {
+   "seed": 7
+  },
+  "11": {
+   "seed": 7
+  },
+  "12": {
+   "seed": 7
+  }
+ }
+}
