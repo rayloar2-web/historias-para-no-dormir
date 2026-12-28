@@ -1,0 +1,199 @@
+{
+ "title": "La Llorona DEJÓ de llorar: ¿a quién encontró? | Leyenda de terror #shorts",
+ "hook": [
+  "DEJÓ DE",
+  "LLORAR"
+ ],
+ "lines": [
+  "La Llorona dejó de llorar. ¿Por qué está sonriendo?",
+  "Sale del río chorreando y agarra a Pulga: ¡Hija, volviste!",
+  "Coco le muerde el vestido, pero ella los arrastra a los dos al agua.",
+  "Pulga se suelta, salta al bote con Coco y rema con las manos.",
+  "La mujer camina al lado, hundida hasta la cintura, y les frena el bote.",
+  "Cuentan que en ese río ahogó a sus hijos. Y a Pulga no la va a soltar.",
+  "¡No soy tu hija! La Llorona sonríe más, y le peina el pelo mojado.",
+  "Pulga se le escurre y trepa al puente. Atrás, las tablas se parten.",
+  "Pulga grita hacia el pueblo: ¡Mamá! ¡Mamá!",
+  "La Llorona ya no sonríe. Esa nena tiene mamá. Y rompe en llanto.",
+  "Se hunde de a poco, llorando, y Pulga llega a los brazos de su mamá.",
+  "Se abrazan fuerte. Y en el río, de golpe, el llanto se corta.",
+  "¿Quién falta en el abrazo? Comentá su nombre, porque esta noche,"
+ ],
+ "style": "clean",
+ "pad": 0.12,
+ "lead": 0.0,
+ "tail": 0.12,
+ "hard_cut": true,
+ "directed": true,
+ "keywords": [
+  "LLORONA",
+  "LLORAR",
+  "SONRIENDO",
+  "HIJA",
+  "COCO",
+  "BOTE",
+  "CINTURA",
+  "AHOGÓ",
+  "SUELTA",
+  "PUENTE",
+  "TABLAS",
+  "MAMÁ",
+  "LLANTO",
+  "CORTA",
+  "FALTA",
+  "NOMBRE"
+ ],
+ "scare_line": 11,
+ "sfx": {
+  "rain": false,
+  "subbass": 11
+ },
+ "bed_gain": 0.2,
+ "voice_gain": 1.5,
+ "engine": "vidiq",
+ "voice_dir": "pipeline/voice/126",
+ "voice_tempo": 1.3,
+ "audio": "soft",
+ "max_pause": {
+  "0": 0.24,
+  "1": 0.24,
+  "2": 0.24,
+  "3": 0.24,
+  "4": 0.24,
+  "5": 0.24,
+  "6": 0.24,
+  "7": 0.24,
+  "8": 0.24,
+  "9": 0.24,
+  "10": 0.24,
+  "11": 0.4,
+  "12": 0.24
+ },
+ "gaps": {
+  "1": 0.2,
+  "4": 0.3,
+  "8": 0.4,
+  "9": 0.4,
+  "11": 1.0,
+  "12": 0.0
+ },
+ "cues": [
+  {
+   "type": "agua",
+   "line": 1,
+   "word": 0,
+   "gain": 0.3
+  },
+  {
+   "type": "grunido",
+   "line": 2,
+   "word": 2,
+   "var": 1,
+   "gain": 0.3
+  },
+  {
+   "type": "agua",
+   "line": 2,
+   "word": 13,
+   "gain": 0.5
+  },
+  {
+   "type": "agua",
+   "line": 3,
+   "word": 9,
+   "var": 1,
+   "gain": 0.2
+  },
+  {
+   "type": "sub",
+   "line": 4,
+   "word": 11,
+   "gain": 0.35
+  },
+  {
+   "type": "ladrido",
+   "line": 6,
+   "word": 3,
+   "dist": 0,
+   "gain": 0.35
+  },
+  {
+   "type": "madera",
+   "line": 7,
+   "word": 10,
+   "gain": 0.5
+  },
+  {
+   "type": "llanto",
+   "line": 9,
+   "word": 12,
+   "hasta": [
+    11,
+    12
+   ],
+   "gain": 0.45,
+   "duck": 0.35,
+   "archivo": "pipeline/assets/sonidos/llanto_ay_mis_hijos.wav"
+  },
+  {
+   "type": "sub",
+   "line": 11,
+   "word": 12,
+   "gain": 0.22
+  },
+  {
+   "type": "ladrido",
+   "line": 11,
+   "word": 12,
+   "dt": 0.8,
+   "dist": 1,
+   "gain": 0.3
+  }
+ ],
+ "voz": {
+  "0": {
+   "seed": 7,
+   "speed": 1.06
+  },
+  "1": {
+   "seed": 7
+  },
+  "2": {
+   "seed": 7
+  },
+  "3": {
+   "seed": 7
+  },
+  "4": {
+   "seed": 7
+  },
+  "5": {
+   "seed": 7
+  },
+  "6": {
+   "seed": 7
+  },
+  "7": {
+   "seed": 7
+  },
+  "8": {
+   "seed": 7
+  },
+  "9": {
+   "seed": 7
+  },
+  "10": {
+   "seed": 7
+  },
+  "11": {
+   "seed": 7
+  },
+  "12": {
+   "seed": 7
+  }
+ },
+ "tempo_linea": {
+  "0": 1.3,
+  "11": 1.14
+ }
+}

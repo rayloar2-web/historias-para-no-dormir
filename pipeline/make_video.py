@@ -311,6 +311,84 @@ def _agua(seed=0):
         v = np.arange(M) / SR; f = rs.uniform(300, 1400) * (1 + rs.uniform(0.5, 1.5) * v / d_)
         x[o:o + M] += np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * v / d_) ** 2 * rs.uniform(0.05, 0.2) * np.exp(-t_ * 1.2)
     return _aire(x, 0.1, 0.3, 801, 0.22)
+def _llanto(dur=2.5, var=0):
+    """Mujer que llora lejos, junto al rio: lamentos que caen, sollozos entrecortados y tomas de aire. Dura exactamente `dur`: se corta en seco (40 ms), sin cola. Pico 1.0."""
+    rs = np.random.RandomState(900 + var); L = max(int(dur * SR), 1); T_ = L / SR + 4.0; M = int(T_ * SR); t = np.arange(M) / SR
+    f0 = np.full(M, 420.0); amp = np.zeros(M); ab = np.zeros(M); aire = np.zeros(M); insp = np.zeros(M)
+    def _nota(t0, d, pts, forma, g, voc):   # pts = contorno de tono (Hz); voc = de /u/ (0) a /a/ (1)
+        a, b = int(t0 * SR), min(M, int((t0 + d) * SR))
+        if b <= a: return
+        k = (t[a:b] - t0) / d
+        f0[a:b] = np.interp(k, np.linspace(0, 1, len(pts)), pts) * (1 + 0.07 * var)
+        amp[a:b] = g * np.interp(k, np.linspace(0, 1, len(forma)), forma); ab[a:b] = np.interp(k, np.linspace(0, 1, len(voc)), voc)
+    def _soplo(t0, d, g, dst):
+        a, b = int(t0 * SR), min(M, int((t0 + d) * SR))
+        if b > a: dst[a:b] = g * np.sin(np.pi * np.linspace(0, 1, b - a)) ** 1.5
+    t_, i = 0.03, 0
+    while t_ < dur:
+        alto = (500, 540, 470)[i % 3]; f = alto
+        _soplo(t_, 0.26, 1.2, insp); t_ += 0.27                                                       # toma aire temblando
+        for j in range((3, 4, 3)[i % 3]):                                                            # sollozo: ha-ha-haa cada vez mas bajo, con la voz que se quiebra
+            ds = rs.uniform(0.2, 0.3)
+            _soplo(t_, 0.08, 1.0, aire); t_ += 0.05
+            _nota(t_, ds, (f * 0.9, f * 1.18, f * 0.98, f * 0.86, f * 0.8), (0, 1, 0.55, 0.8, 0), 0.9 - 0.07 * j, (0.7, 1, 0.8, 0.5))
+            t_ += ds + rs.uniform(0.05, 0.11); f *= 0.92
+        _soplo(t_, 0.22, 1.0, insp); t_ += 0.25
+        d = (1.1, 1.3, 1.0)[i % 3] * rs.uniform(0.94, 1.06)                                          # lamento: "aaay" que sube, se quiebra y cae
+        _nota(t_, d, (alto * 0.85, alto * 1.12, alto * 1.05, alto * 1.14, alto * 0.95, alto * 0.82, alto * 0.64), (0, 0.8, 1, 0.45, 0.85, 0.5, 0), 1.0, (0.6, 1, 1, 0.7, 0.3, 0))
+        t_ += d + 0.18; i += 1
+    def _suave(x, seg):
+        h = np.hanning(max(3, int(seg * SR))); h /= h.sum(); r_ = len(h)
+        return np.convolve(np.pad(x, r_, mode="edge"), h, "same")[r_:-r_]
+    def _lento(lo, hi): z = _filtro(rs.randn(M), lo, hi); return z / (z.std() + 1e-9)
+    f0 = _suave(f0, 0.035); amp = _suave(amp, 0.02); ab = _suave(ab, 0.05)
+    vib = np.sin(2 * np.pi * np.cumsum(5.0 + 0.7 * np.sin(1.7 * t)) / SR)
+    tiembla = np.sin(2 * np.pi * np.cumsum(7.5 + 1.2 * _lento(0.5, 3)) / SR)
+    f0 = f0 * (1 + 0.012 * tiembla + 0.022 * vib * np.clip(_suave(amp, 0.25) * 1.5, 0, 1) + 0.008 * _lento(4, 30))       # vibrato lento y voz quebrada
+    ph_ = 2 * np.pi * np.cumsum(f0) / SR
+    fm = [(350 + 550 * ab, 100, 1.0), (800 + 580 * ab, 130, 0.9), (2850 + 0 * ab, 220, 0.4), (3600 + 0 * ab, 300, 0.12)]   # formantes /u/ -> /a/
+    y = np.zeros(M)
+    for h in range(1, 18):
+        fh = h * f0
+        g = sum(a_ / (1 + ((fh - fc) / bw) ** 2) for fc, bw, a_ in fm)
+        y += np.sin(h * ph_) * g * (fh < 7000) / h ** 0.7
+    y *= amp * (1 + 0.09 * _lento(3, 18) + 0.22 * tiembla)
+    ru = rs.randn(M)
+    boca = _filtro(ru, 600, 1400) * 1.0 + _filtro(ru, 2300, 3600) * 0.35
+    y += boca * amp * 0.09 * (0.6 + 0.4 * np.sin(ph_))                                                 # voz soplada
+    y += boca * aire * 0.14 + (_filtro(ru, 900, 2000) + 0.5 * _filtro(ru, 2500, 4200)) * insp * 0.13 * (1 + 0.45 * np.sin(2 * np.pi * 11 * t))
+    y = _filtro(y[:L], 220, 3600)
+    ti = np.arange(int(1.6 * SR)) / SR                                                                 # rio y monte: cola larga y opaca
+    ir = _filtro(rs.randn(len(ti)), 200, 2600) * np.exp(-ti / 0.42) * (ti > 0.05); ir *= 1 / np.sqrt(np.sum(ir ** 2))
+    for d_, g_ in ((0.13, 0.35), (0.29, 0.22)): ir[int(d_ * SR)] += g_
+    N_ = 1 << int(np.ceil(np.log2(L + len(ir))))
+    x = y + 0.32 * np.fft.irfft(np.fft.rfft(y, N_) * np.fft.rfft(ir, N_), N_)[:L]
+    agua = _filtro(rs.randn(L), 250, 1800) * (1 + 0.5 * np.clip(_filtro(rs.randn(L), 1, 6) * 12, -1, 1))
+    x += agua * np.abs(x).max() * 0.02
+    x *= np.minimum(1, np.arange(L) / (0.03 * SR)) * np.clip((L - 1 - np.arange(L)) / (0.04 * SR), 0, 1)
+    return x / (np.abs(x).max() + 1e-9)
+def _madera(var=0):
+    """Tablas que se parten: crujido que se acelera, tres golpes secos y astillas, ~0,7 s. Ruido resonado y muy amortiguado (sin notas que queden sonando). Pico 1.0."""
+    rs = np.random.RandomState(950 + var); L = int(0.72 * SR); x = np.zeros(L)
+    def _poner(o, k):
+        m = min(len(k), L - o)
+        if m > 0: x[o:o + m] += k[:m]
+    def _tabla(m, modos):   # respuesta de una tabla: ruido por bandas anchas, cada una con su caida
+        v = np.arange(m) / SR
+        return sum(_filtro(rs.randn(m), lo, hi) * np.exp(-v * c) * a_ for lo, hi, a_, c in modos) * np.minimum(1, v * 6000)
+    fibra = ((250, 600, 1.2, 150), (800, 1500, 1.0, 220), (1800, 3200, 0.45, 300))
+    t_, paso = 0.0, 0.042
+    while t_ < 0.19:                                                        # crujido: la fibra cede a tirones cada vez mas seguidos
+        _poner(int(t_ * SR), _tabla(int(0.03 * SR), fibra) * (0.35 + t_ * 2.2) * rs.uniform(0.6, 1.3)); t_ += paso * rs.uniform(0.5, 1.4); paso *= 0.8
+    for t0, g in ((0.2, 1.0), (0.34, 0.6), (0.49, 0.8)):
+        o = int(t0 * SR); m = int(0.14 * SR); v = np.arange(m) / SR
+        k = _tabla(m, ((80, 250, 3.2, 32), (250, 650, 2.4, 45), (650, 1500, 1.0, 75), (1500, 3500, 0.3, 140)))
+        k += np.sin(2 * np.pi * np.cumsum(90 + 120 * np.exp(-v * 60)) / SR) * np.exp(-v * 42) * 0.9
+        k[:int(0.006 * SR)] += rs.randn(int(0.006 * SR)) * 5.0                        # chasquido de la rotura
+        _poner(o, k * g)
+        for _ in range(11):                                                # astillas que saltan y caen
+            _poner(o + int(rs.uniform(0.008, 0.13) * SR), _tabla(int(0.012 * SR), fibra[1:]) * rs.uniform(0.06, 0.35) * g)
+    return _aire(_filtro(np.tanh(2.2 * x / np.abs(x).max()), 60, 5200), 0.1, 0.1, 951, 0.07)
 silb = np.zeros(n)
 def _cue(kind, t0, g):
     L = int(0.9 * SR); u = np.arange(L) / SR; rs = np.random.RandomState(int(t0 * 100) % 999)
@@ -336,8 +414,24 @@ for _c in STORY.get("cues", []):
         _x = _ladrido(int(_c.get("var", 0)))
         if _c.get("dist"): _x = _aire(_filtro(_x, 250, 1900), 0.55, 0.35, 310)   # lejos: sin agudos y con eco
         _put(silb, _x, _t0, _c.get("gain", 0.3) * 0.6); continue
+    if _c["type"] == "llanto":   # "hasta": [linea, palabra] -> se corta en seco ahi; "duck": cuanto baja mientras habla la voz
+        _d = 2.5
+        if "hasta" in _c:
+            _hl, _hw = _c["hasta"]; _d = starts[_hl] + wtimes[_hl][min(_hw, len(wtimes[_hl]) - 1)][1] + 0.15 - _t0
+        if _d <= 0.05: continue
+        if _c.get("archivo"):   # grabacion (mono, SR) en vez del sintetizado; con aire de rio
+            _r = subprocess.run(["ffmpeg", "-v", "error", "-i", os.path.join(REPO, _c["archivo"]), "-ar", str(SR), "-ac", "1", "-f", "f32le", "-"], capture_output=True, check=True).stdout
+            _x = _aire(_filtro(np.frombuffer(_r, "<f4").astype(float), 180, 4200), 0.6, 0.35, 310); _x = _x[:int(_d * SR)] / np.abs(_x).max() * 0.9
+            _f = min(int(0.04 * SR), len(_x)); _x[-_f:] *= np.linspace(1, 0, _f)
+        else: _x = _llanto(_d, int(_c.get("var", 0)))
+        _o = int(_t0 * SR); _v = voice[_o:_o + len(_x)]
+        if len(_v):
+            _h = np.ones(int(0.2 * SR)); _e = np.clip(np.convolve((np.abs(_v) > 0.02) * 1.0, _h / len(_h))[len(_h) // 2:][:len(_v)] * 1.5, 0, 1)
+            _x = _x[:len(_v)] * (1 - _c.get("duck", 0.35) * _e)
+        _put(silb, _x, _t0, _c.get("gain", 0.4) * 0.6); continue
     _fx = {"cadena": lambda: _cadena(int(_c.get("var", 0))), "grunido": lambda: _grunido(int(_c.get("var", 0))), "agua": lambda: _agua(int(_c.get("var", 0))),
-           "cascos": lambda: _cascos(bool(_c.get("piedra")), int(_c.get("n", 5)), float(_c.get("paso", 0.17)), int(_c.get("var", 0)))}.get(_c["type"])
+           "cascos": lambda: _cascos(bool(_c.get("piedra")), int(_c.get("n", 5)), float(_c.get("paso", 0.17)), int(_c.get("var", 0))),
+           "madera": lambda: _madera(int(_c.get("var", 0)))}.get(_c["type"])
     if _fx: _put(silb, _fx(), _t0, _c.get("gain", 0.4) * 0.6); continue
     _cue(_c["type"], _t0, _c.get("gain", 0.3))
 wr("voice_raw.wav", voice * 0.95); wr("music.wav", music * 0.9)
