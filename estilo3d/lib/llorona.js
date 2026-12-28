@@ -96,10 +96,10 @@ function cabeza(M, parent) {
   const boca = grupo(null, cab), piezas = [0, 1, 2].map((_, i) => mesh(new THREE.BufferGeometry(), i ? M.labio : M.fondo, null, boca, { cast: false }));
   const dientes = []; for (let i = 0; i < 22; i++) dientes.push(mesh(new THREE.ConeGeometry(0.014, 1, 6), M.diente, null, boca, { cast: false }));
   let kb = -1;
-  const sonreir = k => {
-    if (k === kb) return; kb = k;
+  const sonreir = (k, dientesK = 1) => {
+    const clave = k + '|' + dientesK; if (clave === kb) return; kb = clave;
     const q = clamp(-k);   // k<0: boca de llanto (abierta, comisuras caídas, sin dientes)
-    const w = lerp(0.2, 0.5, suave(0, 1, k)) + 0.08 * q, cur = lerp(-0.05, 0.2, suave(0.05, 1, k)) - 0.15 * q, abre = 0.15 * suave(0.2, 1, k) + 0.11 * q;
+    const w = lerp(0.2, 0.5, suave(0, 1, k)) + 0.08 * q, cur = lerp(-0.05, 0.2, suave(0.05, 1, k)) - 0.15 * q, abre = 0.15 * suave(0.2, 1, k) * dientesK + 0.11 * q;
     const sup = s => [s * w, -0.47 + cur * s * s + 0.012 * Math.cos(s * PI) * (1 - k)];
     const inf = s => { const [u, v] = sup(s); return [u, v - abre * (1 - s * s) * (1 - 0.15 * q) - 0.004]; };
     const linea = f => Array.from({ length: 13 }, (_, i) => { const [u, v] = f(i / 6 - 1); return enCara(u, v, 0.012); });
@@ -182,7 +182,7 @@ export function llorona() {
     return [A.clone().addScaledVector(d, a).addScaledVector(p, h), A.clone().addScaledVector(d, D)];
   }
 
-  const E0 = { t: 0, desliza: 0, vel: 0, llora: 0, yaw: 0, pitch: 0, sonrie: 0, abre: 0, agacha: 0, velo: 1, rodilla: 0, hunde: 0, b0: 0, b1: 0 };
+  const E0 = { t: 0, desliza: 0, vel: 0, llora: 0, yaw: 0, pitch: 0, sonrie: 0, dientes: 1, abre: 0, agacha: 0, velo: 1, rodilla: 0, hunde: 0, b0: 0, b1: 0 };
   const E = { ...E0 }, objetivo = [V(), V()];
   let firma = '';
   const aplicar = () => {
@@ -197,7 +197,7 @@ export function llorona() {
     pecho.rotation.set(0.12 * ll + 0.2 * ag + 0.04 * sollozo + 0.012 * Math.sin(t * 1.5), 0, 0); pecho.position.y = 0.55 + 0.05 * sollozo;
     cuello.rotation.set(-0.35 * ag + 0.22 * ll + 0.06 * ro, 0, 0);
     nuca.rotation.set(-(cintura.rotation.x + pecho.rotation.x) * 0.75 * (1 - ll * 0.45) + 0.05 * ll - E.pitch, E.yaw, 0.1 + 0.03 * Math.sin(t * 0.55) - 0.1 * ll, 'YXZ');
-    C.sonreir(E.sonrie);
+    C.sonreir(E.sonrie, E.dientes);
     cintura.updateMatrix(); pecho.updateMatrix(); cuello.updateMatrix(); nuca.updateMatrix(); C.cab.updateMatrix();
     const Mc = cintura.matrix, Mp = Mc.clone().multiply(pecho.matrix), Mh = Mp.clone().multiply(cuello.matrix).multiply(nuca.matrix).multiply(C.cab.matrix);
     const en = (x, y, z, m = Mp) => V(x, y, z).applyMatrix4(m);
@@ -287,7 +287,7 @@ export function llorona() {
     g, cab: C.cab, torso: pecho, brazos, ojos: C.ojos, reposo,
     respirar: set('t'),
     deslizar: (d = 0, v = 1) => { E.vel = clamp(v); return d; },
-    llorar: set('llora'), sonreir: set('sonrie'), abrirBrazos: set('abre'), agachar: set('agacha'), velo: set('velo'), arrodillar: set('rodilla'), hundir: set('hunde'),
+    llorar: set('llora'), sonreir: (k = 1, dientes = 1) => { E.sonrie = k; E.dientes = dientes; }, abrirBrazos: set('abre'), agachar: set('agacha'), velo: set('velo'), arrodillar: set('rodilla'), hundir: set('hunde'),
     mirar: (yaw = 0, pitch = 0) => { E.yaw = yaw; E.pitch = pitch; },
     estirarBrazo: (lado, obj, k = 1) => { const i = lado > 0 ? 1 : 0; objetivo[i].copy(Array.isArray(obj) ? V(...obj) : obj); E['b' + i] = k; },
     borde: (k = 1) => { M.uBorde.value = k; },
