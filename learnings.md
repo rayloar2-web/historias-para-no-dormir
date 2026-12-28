@@ -193,3 +193,4 @@ Título fórmula "Si a las H:MM <situación concreta>, NO <acción>" + serie de 
 - Los dos terminan en la misma zona de siempre (1.070-1.475) por caminos distintos: uno rápido y otro lento. La velocidad de arranque no anticipó el total.
 - **Las preguntas que piden buscar un segundo o elegir "cama o puerta" no trajeron comentarios.** La serie ELEGÍ tiene que pedir una sola letra, con las dos opciones en pantalla y una consecuencia real ("mañana pasa lo que gane").
 - **124 El Silbón (primera LEYENDA):** 876 vistas y 12 me gusta (1,4 %) a las 3,4 h; el 122 tenía 812 y el 123, 71 a la misma edad. Gancho: regla que contradice el sentido común (cerca/lejos) y amenaza desde el cuadro 0. Sin retención todavía; el 122 mostró que arrancar rápido no garantiza pasar de 1.500.
+- 124 El Silbón: 1.163 vistas a las 6,4 h (el 122 pasó las 1.000 cerca de las 9 h; el 123, a las 18 h). Me gusta 0,9 %, bajo: mucha llegada y poca reacción.
