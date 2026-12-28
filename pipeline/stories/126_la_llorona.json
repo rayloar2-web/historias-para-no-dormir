@@ -80,6 +80,19 @@
  "cues": [
   {
    "type": "agua",
+   "line": 0,
+   "word": 0,
+   "gain": 0.35,
+   "var": 1
+  },
+  {
+   "type": "sub",
+   "line": 0,
+   "word": 1,
+   "gain": 0.35
+  },
+  {
+   "type": "agua",
    "line": 1,
    "word": 0,
    "gain": 0.3

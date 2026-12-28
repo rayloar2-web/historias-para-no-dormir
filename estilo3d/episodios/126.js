@@ -70,11 +70,23 @@ export default async function (T) {
       const w = lerp(0.16, 0.62, Math.min(1, u * 2.2)) * (1 + (j % 4 ? 0 : 0.16 * Math.sin(i * 2.4 + j)));
       q.addScaledVector(ancho, v * w); q.z += 0.04 * Math.sin(u * 9 + j * 0.8); if (i === 16) q.addScaledVector(tg_, j % 2 ? -0.18 : 0.04); p.setXYZ(j * 17 + i, q.x, q.y, q.z); }
     p.needsUpdate = true; jg.computeVertexNormals(); jiron.visible = true; };
+  // jirón con la MISMA tela del vestido (a2a, a2b) y el colgajo que queda en la falda al rasgarse
+  const mJiron = jiron.material; let mVestido = null; L.g.traverse(m => { if (m.isMesh && m.geometry.attributes.position.count === 121 * 37 && !mVestido) mVestido = m.material; });
+  const colgajo = mesh(new THREE.PlaneGeometry(1, 1, 16, 4), mVestido, null, sc); colgajo.frustumCulled = false;
+  // tela angosta con pliegues entre A (vestido) y B (boca); tensa 0..1 = cuánto se estira (se afina y se endereza)
+  const estirar = (geo, A, B, a0, a1, tensa, t, desgarro = 0) => { const p = geo.attributes.position, d = V().subVectors(B, A).normalize(), lado = V().crossVectors(d, V(0, 0, 1)).normalize(), frente = V().crossVectors(lado, d).normalize();
+    for (let j = 0; j <= 4; j++) for (let i = 0; i <= 16; i++) { const u = i / 16, v = j / 4 - 0.5, q = A.clone().lerp(B, u), w = lerp(a0, a1, suave(0, 0.65, u)) * (1 - 0.35 * tensa * Math.sin(PI * u));
+      q.addScaledVector(lado, v * w * (1 + (j % 4 ? 0 : 0.14 * Math.sin(i * 2.3 + j)))); q.addScaledVector(frente, (j % 2 ? 0.085 : -0.03) * (0.5 + w) * (1 + 0.3 * Math.sin(u * 7 + t * 2)));
+      q.y -= (1 - tensa) * 0.45 * Math.sin(PI * u); if (i === 16 && desgarro) q.addScaledVector(d, j % 2 ? -0.2 * desgarro : 0.05); p.setXYZ(j * 17 + i, q.x, q.y, q.z); }
+    p.needsUpdate = true; geo.computeVertexNormals(); };
+  // estela del bote a la deriva (a7b)
+  const testela = textura(64, 256, c => { const r = azar(9); c.fillStyle = '#000'; c.fillRect(0, 0, 64, 256); for (let y = 0; y < 256; y += 9) { const a = (1 - y / 256) * (0.55 + 0.45 * r()); c.fillStyle = `rgba(255,255,255,${a})`; c.beginPath(); c.ellipse(32, y + 4, 8 + 22 * r(), 2.6, 0, 0, 7); c.fill(); } });
+  const estelas = Array.from({ length: 2 }, () => mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ color: 0xa9c6f5, transparent: true, opacity: 0.75, alphaMap: testela, depthWrite: false }), null, sc, { cast: false, recv: false }));
   const tsur = textura(64, 256, c => { const r = azar(31); c.fillStyle = '#000'; c.fillRect(0, 0, 64, 256); for (let y = 0; y < 256; y += 4) { const a = Math.min(1, y / 70, (256 - y) / 30); c.fillStyle = `rgba(255,255,255,${a * (0.5 + 0.5 * r())})`; c.fillRect(20 + 9 * r(), y, 14 + 12 * r(), 6); } });
-  const msurco = new THREE.MeshBasicMaterial({ color: 0x140d09, transparent: true, opacity: 0.75, alphaMap: tsur, depthWrite: false });
+  const msurco = new THREE.MeshBasicMaterial({ color: 0x07040a, transparent: true, opacity: 0.95, alphaMap: tsur, depthWrite: false });
   const surcos = Array.from({ length: 4 }, () => mesh(new THREE.PlaneGeometry(1, 1), msurco, null, sc, { cast: false, recv: false, r: [-PI / 2, 0, 0] }));
-  const thu = textura(64, 128, c => { c.fillStyle = '#000'; c.fillRect(0, 0, 64, 128); c.fillStyle = '#fff'; c.beginPath(); c.moveTo(8, 40); c.bezierCurveTo(8, -6, 56, -6, 56, 40); c.bezierCurveTo(56, 66, 49, 76, 50, 100); c.bezierCurveTo(52, 132, 12, 132, 14, 100); c.bezierCurveTo(15, 76, 8, 66, 8, 40); c.fill(); c.strokeStyle = '#444'; c.lineWidth = 5; for (let y = 22; y < 110; y += 17) { c.beginPath(); c.moveTo(14, y); c.lineTo(50, y); c.stroke(); } });
-  const huellas = Array.from({ length: 10 }, () => mesh(new THREE.PlaneGeometry(0.36, 0.72), new THREE.MeshBasicMaterial({ color: 0x140b07, alphaMap: thu, transparent: true, depthWrite: false }), null, sc, { cast: false, recv: false }));
+  const thu = textura(64, 128, c => { c.fillStyle = '#000'; c.fillRect(0, 0, 64, 128); c.fillStyle = '#fff'; c.beginPath(); c.ellipse(32, 64, 27, 56, 0, 0, 7); c.fill(); });
+  const huellas = Array.from({ length: 10 }, () => mesh(new THREE.PlaneGeometry(0.26, 0.43), new THREE.MeshBasicMaterial({ color: 0x140b07, alphaMap: thu, transparent: true, depthWrite: false }), null, sc, { cast: false, recv: false }));
   // reflejo de los dos chicos en el agua (a5a)
   const tref = textura(512, 640, c => { const forma = new OffscreenCanvas(512, 640).getContext('2d'); forma.fillStyle = '#fff';
     const chico = (x, k, nena) => { const c = forma; c.save(); c.translate(x, 600); c.scale(k, k); c.beginPath(); c.arc(0, -420, 48, 0, 7); c.fill(); c.fillRect(-12, -385, 24, 30);
@@ -167,49 +179,65 @@ export default async function (T) {
         chorrea(tg, 24, 0.7); farolLejos(0.72, 0.3, tg);
         return { lugar: 'orilla', expo: 1.2, apert: 1.0, luzCara: luz([1.2, 4.6, 8], [0, 3.2, 3], 8, 0xe4e8ff), borde: [rim([-4, 6, 0], 16), rim([4, 5, 0], 8)] }; } },
     // Coco muerde el vestido y tironea
-    { id: 'a2a', en: [2, 0], foto: 0.9, pose: ({ t, k, tg, at }) => { const m = at(2, 2), r = at(2, 4), salta = suave(W.t0 - 0.05, m + 0.12, tg), tira = sube(m + 0.15, tg, 0.6), roto = tg > r + 0.12;
+    { id: 'a2a', en: [2, 0], foto: 0.9, pose: ({ t, k, tg, at }) => { const m = at(2, 2), r = at(2, 4), salta = clamp((tg - W.t0 + 0.04) / (m + 0.06 - W.t0)), tira = suave(m + 0.08, r + 0.12, tg), roto = tg > r + 0.12;
         L.reposo(); L.respirar(tg); ponerL(-0.55, -0.15, 3.1 - 0.12 * t, 0.2); L.sonreir(1); L.agachar(0.22); L.mirar(0.3, -0.25); L.deslizar(0, 0.5);
         const px = -1.45, pz = 3.7 - 0.1 * t; ponerPu(px, 0, pz, 0.7); vivo(pu, tg, { semilla: 5, cuanto: 0.5 }); pu.torso.rotation.z -= 0.12; pu.cab.rotation.y += 0.25; caraEn(pu, t, [[0, 'miedo']], { mira: [0.3, -0.3] }); brazoPu(0, [-0.45, 0.2, 0.2]); brazoPu(1, [0.55, 0.45, 0.25]);
         L.estirarBrazo(-1, [px - 0.3, 1.4, pz - 0.05], 1);
-        const suelta_ = suave(r + 0.05, r + 0.4, tg), jx = lerp(2.7, 1.0, salta) + 0.5 * tira + 0.38 * suelta_, jz = lerp(4.9, 4.15, salta);
-        ponerCo(jx, 0.8 * Math.sin(PI * salta), jz, -PI * 0.54, { orejas: -0.6, menea: 0.2 }); co.boca(0.22, false); co.serio();
-        co.torso.rotation.x -= 0.14 * tira; co.cab.rotation.x += 0.22 * tira; co.cab.rotation.y += 0.1 * Math.sin(tg * 11) * tira; co.g.position.y -= 0.08 * tira;
+        // salto en arco hasta la falda, muerde y tironea hacia atrás con las patas clavadas (dos sacudones lentos)
+        const suelta_ = suave(r + 0.12, r + 0.5, tg), da = campana(r - 0.34, r - 0.02, tg), jx = lerp(2.6, 0.55, salta) + 0.95 * tira + 0.14 * da + 0.22 * suelta_, jz = lerp(5.0, 4.15, salta), clav = salta >= 1 ? sube(m + 0.06, tg, 0.2) * (1 - 0.6 * suelta_) : 0;
+        ponerCo(jx, 1.25 * Math.sin(PI * salta), jz, -PI * 0.54, { orejas: salta < 1 ? 0.7 : -0.6, menea: 0.2 }); co.boca(salta < 0.85 ? 0.85 : 0.22, false); co.serio();
+        // en el aire: nariz arriba y después abajo; clavado: pecho al piso, cola arriba
+        co.g.rotation.order = 'YXZ'; co.g.rotation.x = salta < 1 ? -0.55 * Math.cos(PI * salta) * Math.sin(PI * salta) - 0.15 * Math.sin(PI * salta) : 0.2 * clav + 0.05 * da;
+        co.traseras.forEach(q => q.rotation.x = salta < 1 ? 0.8 * Math.sin(PI * salta) : -0.2 * clav); co.cab.rotation.x += 0.12 * clav - 0.2 * da; co.g.position.y += 0.1 * clav; co.cab.rotation.z += 0.24 * clav * (1 - suelta_) * Math.sin((tg - m) * 10); co.torso.rotation.y += 0.1 * clav * (1 - suelta_) * Math.sin((tg - m) * 10 - 0.6);
         co.g.updateMatrixWorld(true); const boca = mundo(co.c, [0, -0.15, 0.55]); L.g.updateMatrixWorld(true);
-        const A = mundo(L.g, [-0.05, 1.8, 0.85]); if (tg > m - 0.05) { if (!roto) tirar(A, boca, 1.0, false); else colgar(boca.clone().add(V(0.03, 0.02, 0.05)), suelta_); }
-        C([0.9, 3.1, 15.2], [0.4, 2.8, 13.8], [-0.1, 2.75, 3.4], [0.05, 2.55, 3.6], k, 35);
+        const A = mundo(L.g, [-0.05, 2.3, 0.75]);
+        if (tg > m - 0.03) { jiron.material = mVestido; jiron.visible = true;
+          if (!roto) estirar(jg, A, boca, 0.95, 0.24, tira * (0.7 + 0.3 * sube(r - 0.2, tg, 0.2)), tg);
+          else { colgar(boca.clone().add(V(0.03, 0.02, 0.05)), suelta_); colgajo.visible = true; estirar(colgajo.geometry, A, A.clone().add(V(lerp(0.55, 0.08, suelta_), lerp(-0.25, -0.8, suelta_), 0.1)), 0.9, 0.35, 1 - suelta_, tg, 1); } }
+        C([1.0, 3.1, 15.4], [0.6, 2.8, 14.1], [0.1, 2.75, 3.4], [0.3, 2.55, 3.6], k, 35);
         chorrea(tg, 24); farolLejos(0.7, 0.45, tg);
         return { lugar: 'orilla', expo: 1.2, apert: 0.6, foco: 8.8, luzCara: luz([2.5, 4, 9], [0, 1.5, 4], 10, 0xffe2cc), borde: [rim([-4, 6, 0], 16), rim([4, 5, 1], 9)] }; } },
     // pero ella los arrastra al agua
-    { id: 'a2b', en: [2, 5], foto: 0.8, pose: ({ t, k, tg, at, d }) => { const a = at(2, 8), ag = at(2, 13), cae = sube(a, tg, 0.35);
-        const z = pista(tg, [[W.t0, 3.5], [a, 3.0], [ag, 0.8], [W.t1 + 0.3, 0.2]]), y = x => set.altura.orilla(x, z);
-        L.reposo(); L.respirar(tg); ponerL(0, -0.15, z - 1.0, 0); L.sonreir(1); L.agachar(0.25); L.deslizar(0, 0.9); L.mirar(0, -0.15);
-        const zp = z + 1.0; ponerPu(-0.85, set.altura.orilla(-0.85, zp) - 0.42 * cae, zp, 0.3); caraEn(pu, t, [[0, 'miedo'], [a - W.t0, 'enormes']]);
-        pu.torso.rotation.x -= 0.1 + 0.28 * cae; pu.cab.rotation.x += 0.1 * cae; pu.patas.forEach((p, i) => p.poner(lerp(0.25, 0.6, cae) + 0.05 * Math.sin(tg * 13 + i * 2), 0, 0, 0.3 * cae));
-        brazoPu(0, [-0.75, lerp(0.5, 0.75, cae), 0.25]); brazoPu(1, [0.65, 0.8, -0.1]);
-        L.estirarBrazo(1, [-0.55, set.altura.orilla(-0.85, zp) + 1.45 - 0.42 * cae, zp - 0.35], 1);
-        const zc = z + 1.4; ponerCo(0.95, set.altura.orilla(0.95, zc) + 0.02, zc, -PI * 0.85, { orejas: -0.8, menea: 0 }); co.sentado(cae); co.boca(0.22, false); co.serio(); co.cab.rotation.x += 0.2;
-        co.g.updateMatrixWorld(true); L.g.updateMatrixWorld(true); tirar(mundo(L.g, [0.7, 1.5, 0.6]), mundo(co.c, [0, -0.15, 0.55]), 0.6, false);
-        surcos.forEach((s, i) => { const x = [-1.05, -0.65, 0.75, 1.15][i], ini = i < 2 ? 4.5 : 4.9, fin = i < 2 ? zp : zc, largo = Math.max(0.01, ini - fin); s.visible = tg > a && fin > 2.2 - 3; const zm = Math.max(2.4, fin); s.position.set(x, 0.03, (ini + zm) / 2); s.scale.set(0.42, Math.max(0.01, ini - zm), 1); });
-        if (tg > ag - 0.02) set.salpicar(ag, [-0.1, 0, z + 0.7], 1.0);
-        C([3.6, 4.4, 14.4], [2.4, 3.9, 12.2], [-0.1, 2.5, 2.6], [0, 2.1, 1.4], k, 37);
+    { id: 'a2b', en: [2, 5], foto: 0.8, pose: ({ t, k, tg, at, d }) => { const a = at(2, 8), ag = at(2, 13), cae = sube(a - 0.06, tg, 0.24), bote_ = campana(a + 0.14, a + 0.42, tg);
+        const z = pista(tg, [[W.t0, 3.5], [a, 3.15], [ag, 0.85], [W.t1 + 0.3, 0.25]]), y = (x, zz) => set.altura.orilla(x, zz);
+        L.reposo(); L.respirar(tg); ponerL(0, -0.15, z - 1.15, 0.65); L.sonreir(1); L.agachar(0.42); L.deslizar(0, 0.9); L.mirar(-0.2, -0.2);
+        // Pulga: de frente a la que la arrastra (3/4 a cámara), cae sentada con las piernas adelante
+        const zp = z + 1.0, py = y(-0.55, zp) - 0.55 * cae + 0.09 * bote_; ponerPu(-0.55, py, zp, 2.15); caraEn(pu, t, [[0, 'miedo'], [a - W.t0, 'enormes']]);
+        pu.torso.rotation.x += 0.12 * (1 - cae) - 0.3 * cae; pu.cab.rotation.x += 0.12 * cae; pu.cab.rotation.y -= 0.3 * cae;
+        const paso = Math.sin(tg * 9) * (1 - cae); pu.patas.forEach((p, i) => p.poner(lerp(0.2 * (i ? 1 : -1) * paso, 0.62, cae), lerp(0, 0.55 + 0.04 * Math.sin(tg * 11 + i * 2), cae), 0.35 * cae));
+        brazoPu(0, [-0.6, lerp(0.4, 0.15, cae), 0.15]); brazoPu(1, [0.5, 0.82, 0.6]);
+        pu.g.updateMatrixWorld(true); const muneca = mundo(pu.brazos[1].mano.g); L.estirarBrazo(-1, muneca.clone().add(V(0.02, 0.06, -0.06)), 1);
+        const zc = z + 1.65; ponerCo(-2.15, y(-2.15, zc) + 0.02, zc, 2.45, { orejas: -0.8, menea: 0 }); co.sentado(cae); co.boca(0.22, false); co.serio(); co.cab.rotation.x += 0.15;
+        co.g.updateMatrixWorld(true); L.g.updateMatrixWorld(true); jiron.material = mVestido; jiron.visible = true; estirar(jg, mundo(L.g, [-0.5, 1.7, 0.6]), mundo(co.c, [0, -0.15, 0.55]), 0.75, 0.22, 1, tg);
+        surcos.forEach((s, i) => { const x = [-0.75, -0.35, -2.35, -1.95][i], ini = i < 2 ? 4.3 : 4.9, fin = Math.max(2.1, i < 2 ? zp : zc), largo = ini - fin; s.visible = tg > a && largo > 0.05; s.position.set(x, 0.035, (ini + fin) / 2); s.scale.set(0.5, Math.max(0.01, largo), 1); });
+        if (tg > ag - 0.04) set.salpicar(ag - 0.04, [-1.0, 0, 1.35], 1.7);
+        C([10.2, 5.6, 11.6], [9.0, 4.9, 8.6], [-0.45, 1.6, 3.6], [-0.45, 1.3, 2.0], k, 37);
         chorrea(tg, 20); farolLejos(0.7, 0.52, tg);
-        return { lugar: 'orilla', expo: 1.2, apert: 0.5, foco: 9, niebla: 0.8, luzCara: luz([2, 4.5, 8], [0, 1.5, 2], 10, 0xffe2cc), borde: [rim([-4, 6, -2], 18), rim([4, 5, -2], 10)] }; } },
+        return { lugar: 'orilla', expo: 1.2, apert: 0.5, foco: 13, niebla: 0.8, luna: [-30, 13, -16], luzCara: luz([6, 4.5, 4], [-0.6, 1.2, 2.5], 14, 0xffe2cc), borde: [rim([-5, 6, -2], 18), rim([-2, 5, 6], 10)] }; } },
     // se suelta y salta al bote
     { id: 'a3a', en: [3, 0], foto: 0.9, pose: ({ t, k, tg, at }) => { const su = at(3, 2), sa = at(3, 5), j = clamp((tg - (su + 0.16)) / (sa + 0.42 - su - 0.16)), cayo = sa + 0.42;
         barca = set.bote(0.75, -3, 0, 1.4);
-        L.reposo(); L.respirar(tg); ponerL(-1.75, -0.15, -3.4, 0.55); L.hundir(0.2); L.sonreir(lerp(1, 0.6, sube(su, tg))); L.agachar(0.2); L.mirar(0.2, -0.1);
-        const zafa = sube(su, tg), x0 = -0.75 + 0.25 * zafa; L.estirarBrazo(1, [-0.75 - 0.25 * zafa, 1.0 + 0.5 * zafa, -2.9], 1);
-        ponerPu(x0, -0.75, -2.8, PI / 2 - 0.4); vivo(pu, tg, { semilla: 6, cuanto: 0.4 }); pu.torso.rotation.z -= 0.14 * campana(su, su + 0.5, tg); pu.torso.rotation.x += 0.16 * campana(su + 0.05, su + 0.45, tg); pu.torso.rotation.x += 0.2 * zafa * (1 - j); caraEn(pu, t, [[0, 'miedo'], [su - W.t0, 'esfuerzo'], [cayo - W.t0, 'trago']]);
-        brazoPu(0, [-0.55, lerp(0.2, 0.9, zafa), 0.25]); brazoPu(1, [0.6, lerp(0.8, 0.5, zafa), 0.3]);
-        ponerCo(0.2, -0.6, -1.5, PI / 2, { orejas: -0.4 });
+        L.reposo(); L.respirar(tg); ponerL(-2.0, -0.15, -3.5, 0.75); L.hundir(0.2); L.sonreir(lerp(1, 0.6, sube(su, tg))); L.agachar(0.3); L.mirar(0.2, -0.1);
+        // tensa: la tiene de la muñeca; en "suelta" el tirón la zafa y la mano queda abierta atrás
+        const tensa = suave(W.t0, su - 0.02, tg), zafa = sube(su, tg, 0.18), x0 = -0.72 + 0.16 * tensa + 0.14 * zafa;
+        ponerPu(x0, -0.7, -2.8, 0.7); vivo(pu, tg, { semilla: 6, cuanto: 0.4 }); pu.torso.rotation.z -= 0.2 * tensa * (1 - zafa); pu.torso.rotation.x += 0.2 * zafa * (1 - j) + 0.16 * campana(su + 0.05, su + 0.45, tg); caraEn(pu, t, [[0, 'miedo'], [su - W.t0, 'esfuerzo'], [cayo - W.t0, 'trago']]);
+        brazoPu(0, [lerp(-1.05, -0.5, zafa), lerp(0.66, 0.8, zafa), lerp(0.05, 0.55, zafa)]); brazoPu(1, [0.6, lerp(0.3, 0.7, zafa), 0.35]);
+        pu.g.updateMatrixWorld(true); const muneca = mundo(pu.brazos[0].mano.g).add(V(-0.04, 0.05, 0));
+        const agarre = V(-1.5 + 0.16 * tensa, 0.72, -2.55);   // donde estaba la muñeca justo antes del tirón
+        const toma_ = muneca.clone().add(V(0.06, -0.2, 0.22));
+        L.estirarBrazo(-1, tg < su ? toma_ : toma_.lerp(agarre, zafa).add(V(-0.35 * zafa, 0.35 * zafa, 0)), 1);
+        L.brazos[0].m.g.scale.set(1.1, 0.95, 1.1);
+        ponerCo(-0.45, -0.7, -0.45, PI / 2, { orejas: -0.4 });
         const dip = tg > cayo ? 0.3 * Math.sin(Math.min(tg - cayo, 1.4) * 8) * Math.exp(-(tg - cayo) * 3) : 0;
         if (tg > cayo) set.salpicar(cayo, [0.75, 0, -2.4], 0.6);
         C([3.4, 4.0, 9.2], [2.2, 3.6, 8.0], [-0.55, 1.5, -3], [-0.15, 1.4, -3], k, 37);
         chorrea(tg, 20); farolLejos(0.68, 0.5, tg);
         return { lugar: 'orilla', expo: 1.2, apert: 0.6, foco: 10, niebla: 0.7, luzCara: luz([2.5, 4, 3], [0.3, 1.5, -3], 10, 0xffe2cc), borde: [rim([-4, 6, -6], 18), rim([4, 4, -5], 10)],
-          post: () => { barca.position.y -= dip; if (j > 0) { barca.updateMatrixWorld(true);
-              const p = barca.localToWorld(V(0, -0.28, -0.35)), a = V(x0, -0.75, -2.8); pu.g.position.lerpVectors(a, p, suave(0, 1, j)); pu.g.position.y += 1.3 * Math.sin(PI * suave(0, 1, j)) - 0.14 * campana(su + 0.02, su + 0.36, tg); pu.g.rotation.y = lerp(PI / 2 - 0.4, 0.25, suave(0, 1, j));
-              const q = barca.localToWorld(V(0.05, 0.1, 0.95)), b = V(0.2, -0.6, -1.5), jc = clamp((tg - (su + 0.25)) / (cayo - su - 0.25)); co.g.position.lerpVectors(b, q, suave(0, 1, jc)); co.g.position.y += 1.0 * Math.sin(PI * suave(0, 1, jc)); co.g.rotation.y = lerp(PI / 2, 0.55, suave(0, 1, jc)); co.cab.rotation.x -= 0.2 * campana(su + 0.2, cayo, tg); } } }; } },
+          post: () => { barca.position.y -= dip; barca.updateMatrixWorld(true);
+              if (j > 0) { const p = barca.localToWorld(V(0, -0.28, -0.35)), a = V(x0, -0.7, -2.8); pu.g.position.lerpVectors(a, p, suave(0, 1, j)); pu.g.position.y += 1.5 * Math.sin(PI * j); pu.g.rotation.y = lerp(0.7, 0.25, suave(0, 1, j)); }
+              // Coco: primero sube, recién después pasa la borda y cae adentro
+              const q = barca.localToWorld(V(0.02, 0.12, 0.75)), b = V(-0.45, -0.7, -0.45), jc = clamp((tg - (su + 0.2)) / (cayo - su - 0.2)), h = suave(0.25, 0.85, jc);
+              co.g.position.set(lerp(b.x, q.x, h), lerp(b.y, q.y, jc) + 2.1 * Math.sin(PI * jc), lerp(b.z, q.z, h)); co.g.rotation.y = lerp(PI / 2, 0.25, suave(0, 1, jc)); co.g.rotation.order = 'YXZ'; co.g.rotation.x = -0.3 * Math.sin(2 * PI * jc); co.traseras.forEach(r => r.rotation.x = 0.8 * Math.sin(PI * jc)); co.cab.rotation.x -= 0.2 * campana(su + 0.2, cayo, tg); } }; } },
     // rema con las manos, mira atrás: nadie
     { id: 'a3b', en: [3, 8], foto: 0.92, pose: ({ t, k, tg, at }) => { const re = at(3, 9), mi = at(3, 12), atras = sube(mi - 0.1, tg, 0.4), zb = -5 + 0.55 * t;
         barca = set.bote(0, zb, 0, 1.2); L.g.visible = false;
@@ -226,13 +254,13 @@ export default async function (T) {
     // camina al lado, hundida hasta la cintura
     { id: 'a4a', en: [4, 0], foto: 0.85, pose: ({ t, k, tg, at }) => { const ca = at(4, 2), ci = at(4, 8), mira = sube(ci - 0.05, tg, 0.4), xb = -0.2 + 0.2 * t;
         barca = set.bote(xb, -3, PI / 2, 1);
-        L.reposo(); L.respirar(tg); const lx = pista(tg, [[W.t0, -4.4], [ca, -3.0], [ca + 0.45, -1.7], [W.t1 + 0.2, -0.6]]);
-        ponerL(lx + 0.2 * t, -0.15, -5.2, PI / 2 - 0.8, 1.6); L.hundir(0.48); L.sonreir(1); L.mirar(-0.75 * mira + 0.5 * (1 - mira), -0.3 * mira); L.deslizar(0, 0.4);
+        L.reposo(); L.respirar(tg); const lx = pista(tg, [[W.t0, -4.2], [ca, -2.8], [ca + 0.45, -1.95], [W.t1 + 0.2, -1.55]]);
+        ponerL(lx + 0.14 * t, -0.15, -5.2, 0.3, 1.6); L.hundir(0.48); L.sonreir(1); L.velo(1); L.mirar(-0.35 * (1 - mira) + 0.42 * mira, -0.22 * mira); L.deslizar(0, 0.4);
         ponerPu(0, 0, 0, 0); vivo(pu, tg, { semilla: 8, cuanto: 0.4 }); caraEn(pu, t, [[0, 'trago'], [ci - W.t0, 'enormes']], { mira: [-0.3, 0.4] }); pu.cab.rotation.y -= 0.5 * sube(ca, tg, 0.5); pu.cab.rotation.x -= 0.2 * mira;
         brazoPu(0, [-0.45, 0.25, 0.3]); brazoPu(1, [0.45, 0.25, 0.3]);
         const lad = 0.8 * (campana(at(4, 5), at(4, 5) + 0.36, tg) + campana(at(4, 5) + 0.36, at(4, 5) + 0.72, tg)); ponerCo(0, 0, 0, 0, { orejas: -0.8 * mira + lad, menea: 0, ladra: lad });
         C([-0.6, 3.4, 10.4], [0.8, 3.1, 9.4], [xb - 0.5, 1.75, -3.6], [xb - 0.1, 1.8, -3.6], k, 39);
-        set.salpicar(W.t0 - 0.4, [lx + 0.2 * t, 0, -4.6], 0.5); chorrea(tg, 30);
+        set.salpicar(W.t0 - 0.4, [lx + 0.14 * t, 0, -4.6], 0.5); chorrea(tg, 30);
         farolLejos(0.66, 0.46, tg);
         return { lugar: 'orilla', expo: 1.2, apert: 0.4, foco: 12, niebla: 0.7, luna: [5, 12, -36], luzCara: luz([1, 4.5, 3], [0, 2.5, -4], 11, 0xdfe6ff), borde: [rim([-5, 6, -8], 18), rim([4, 6, -8], 14)],
           post: () => { enBote(pu.g, [0, -0.28, 0.15], -0.6); enBote(co.g, [0, 0.1, -1.05], -0.25); } }; } },
@@ -246,7 +274,7 @@ export default async function (T) {
         brazoPu(0, [-0.55, 0.45, 0.45]); brazoPu(1, [0.55, 0.45, 0.45]);
         ponerCo(0, 0, 0, 0, { orejas: -0.6 }); co.torso.rotation.x += 0.2 * lurch; co.cab.rotation.x += 0.35 * lurch;
         if (tg > fr + 0.12) set.salpicar(fr + 0.12, [xb + 1.9, 0, -2.7], 0.65);
-        C([4.4, 3.8, 7.6], [3.3, 3.3, 6.6], [0.3, 1.5, -3.3], [0.7, 1.4, -3.2], k, 39);
+        C([5.0, 4.0, 7.9], [2.2, 2.7, 4.6], [0.2, 1.5, -3.3], [0.9, 1.45, -3.2], k, 40);
         chorrea(tg, 30); farolLejos(-0.7, 0.45, tg);
         return { lugar: 'orilla', expo: 1.2, apert: 0.5, foco: 10, niebla: 0.7, luzCara: luz([3, 4, 2], [0.5, 1.5, -3], 10, 0xffe2cc), borde: [rim([-4, 6, -8], 16), rim([5, 6, -6], 14)],
           post: () => { enBote(pu.g, [0, -0.28, 0.35], -0.5, 0.12 * lurch); enBote(co.g, [0, 0.1, -1.05], 0.25); } }; } },
@@ -299,44 +327,50 @@ export default async function (T) {
         chorrea(tg, 16, 0.6);
         return { lugar: 'orilla', expo: 1.2, apert: 1.0, niebla: 0.8, luzCara: luz([-1.5, 3.6, 1.5], [0, 2, -3], 8, 0xe8e4ff), borde: [rim([-4, 5, -6], 12), rim([4, 5, -6], 14)] }; } },
     // se le escurre y trepa al puente
-    { id: 'a7a', en: [7, 0], foto: 0.5, pose: ({ t, k, tg, at }) => { const es = at(7, 3), tr = at(7, 5), sal = suave(es - 0.5, es + 0.08, tg), arr = suave(tr + 0.22, tr + 1.05, tg), mano_ = suave(es - 0.25, tr + 0.15, tg) * (1 - 0.5 * suave(tr + 0.75, tr + 1.1, tg));
-        const bx = pista(tg, [[W.t0, 2.2], [es - 0.35, 1.85], [es + 0.45, 0.8], [W.t1 + 0.9, 0.3]]), bz = pista(tg, [[W.t0, 1.0], [es - 0.35, 0.65], [es + 0.45, -0.3], [W.t1 + 0.9, -0.5]]);
+    { id: 'a7a', en: [7, 0], foto: 0.5, pose: ({ t, k, tg, at }) => { const es = at(7, 3), tr = at(7, 5), sal = suave(es - 0.55, es - 0.05, tg), arr = suave(tr + 0.2, tr + 0.92, tg), mano_ = suave(es - 0.5, es + 0.2, tg) * (1 - 0.5 * suave(tr + 0.75, tr + 1.1, tg));
+        const bx = pista(tg, [[W.t0, 2.2], [es - 0.45, 2.0], [es + 0.35, -0.1], [W.t1 + 0.9, -0.6]]), bz = pista(tg, [[W.t0, 1.0], [es - 0.45, 0.6], [es + 0.35, -1.2], [W.t1 + 0.9, -1.5]]);
         barca = set.bote(bx, bz, -PI / 2, 1);
         // Pulga: del bote al borde del tablero (x = 1.3) y arriba
-        const colg = V(1.68, -1.78, 0.9), alto = lerp(colg.y, -0.4, arr), px = lerp(colg.x, 0.85, suave(0.4, 1, arr));
-        L.reposo(); L.respirar(tg); ponerL(3.5 - 0.1 * t, -1.6, -1.1, -PI / 2 + 0.55, 1.3); L.hundir(0.46); L.sonreir(1); L.mirar(0.1, 0.25 * mano_); L.agachar(0.2 * mano_);
-        const pie = V(colg.x + 0.05, colg.y + 0.3 + 0.55 * arr, colg.z);
-        L.estirarBrazo(-1, V(3.6, -2.7, -0.2).lerp(pie.clone().add(V(-0.22, 0.2, 0.14)), mano_), 1);
+        const colg = V(1.66, -2.08, 0.9), alto = lerp(colg.y, -0.4, arr), px = lerp(colg.x, 0.85, suave(0.4, 1, arr));
+        const p1 = campana(es, es + 0.36, tg), p2 = campana(es + 0.38, es + 0.74, tg);   // las dos patadas
+        L.reposo(); L.respirar(tg); ponerL(3.6 - 0.1 * t, -1.6, -0.7, -PI / 2 + 0.55, 1.3); L.hundir(0.42); L.sonreir(1); L.mirar(0.1, 0.25 * mano_); L.agachar(0.2 * mano_);
+        const pie = V(colg.x + 0.55, -0.85 + 0.4 * arr, colg.z + 0.45);
+        L.estirarBrazo(-1, V(3.2, -1.9, -0.1).lerp(pie, mano_), 1);
+        L.brazos[0].m.g.scale.set(1.15, 1.0, 0.95);
         baranda.forEach(m => m.visible = false);
-        ponerPu(0, 0, 0, -PI / 2 + 0.75); caraEn(pu, t, [[0, 'miedo'], [tr - W.t0 - 0.05, 'esfuerzo']], { mira: [0.35, -0.45] });
-        pu.cab.rotation.y += 1.05 * sal * (1 - 0.6 * arr); pu.cab.rotation.x += 0.3 * sal * (1 - arr);
-        pu.torso.rotation.x += 0.75 * Math.sin(PI * arr) ** 2 + 0.2 * suave(0.55, 1, arr) + 0.1 * campana(es + 0.2, es + 0.6, tg);
-        const f = (tg - es) * 8.5, patea = sal * (1 - suave(0.55, 1, arr));
-        pu.patas.forEach((p, i) => p.poner(0.5 * Math.sin(f + i * PI) * patea, (0.24 + 0.22 * Math.sin(f + i * PI + 1.3)) * patea + 0.35 * campana(tr + 0.25, tr + 0.95, tg) * (i ? 1 : 0.4), 0.3 * patea, 0));
+        ponerPu(0, 0, 0, -PI / 2); caraEn(pu, t, [[0, 'miedo'], [tr - W.t0 - 0.05, 'esfuerzo']], { mira: [0.35, -0.45] });
+        pu.cab.rotation.y += 1.3 * sal * (1 - 0.6 * arr) * suave(es - 0.1, es + 0.3, tg); pu.cab.rotation.x += 0.2 * sal * (1 - arr);
+        pu.torso.rotation.x += 0.75 * Math.sin(PI * arr) ** 2 + 0.2 * suave(0.55, 1, arr) - 0.12 * (p1 + p2); pu.torso.rotation.z += 0.1 * (p1 - p2);
+        const cuelga = sal * (1 - suave(0.55, 1, arr));
+        pu.patas.forEach((p, i) => { const g_ = i ? p2 : p1; p.poner((0.1 - 0.8 * g_) * cuelga, (0.04 + 0.75 * g_) * cuelga + 0.35 * campana(tr + 0.25, tr + 0.95, tg) * (i ? 1 : 0.4), 0.3 * cuelga); });
+        if (p2 + p1 > 0) set.salpicar(tg < es + 0.55 ? es + 0.18 : es + 0.56, [1.9, 0, colg.z + 0.45], 0.22);
         ponerCo(0, 0, 0, 0, { orejas: -0.5 }); co.cab.rotation.x -= 0.25 * sal; co.cab.rotation.y += 0.7 * sal;
-        C([7.3, 1.8, 7.1], [6.4, 1.3, 6.4], [1.6, -0.55, 1.3], [1.15, 0.05, 1.35], k, 37);
+        C([8.4, 1.0, 4.9], [7.3, 0.7, 4.5], [1.5, -0.75, 0.75], [1.2, -0.3, 0.8], k, 37);
         chorrea(tg, 24); farolLejos(-0.55, 0.62, tg);
         return { lugar: 'puente', expo: 1.2, apert: 0.45, foco: 8.6, niebla: 0.6, luna: [-20, 12, -20], luzCara: luz([5, 3, 4], [1.5, -0.3, 0.9], 13, 0xffe2cc), borde: [rim([-2, 3, -4], 14), rim([6, 1, -3], 14)],
           post: () => { enBote(co.g, [0.05, 0.1, 0.3], 0.6); lunaEnCoco(11); barca.updateMatrixWorld(true);
-            const enb = barca.localToWorld(V(0, -0.28, -0.45)); pu.g.position.lerpVectors(enb, V(px, alto, colg.z), sal); pu.g.position.y += 0.55 * Math.sin(PI * sal);
-            pu.g.updateMatrixWorld(true); [-1, 1].forEach((s, i) => { const borde = V(lerp(1.3, 0.85, suave(0.5, 1, arr)), 0.08, colg.z + (i ? -1 : 1) * 0.55), libre = mundo(pu.torso, [s * 0.5, 0.45, 0.4]);
-              const q = enTorso(pu, libre.lerp(borde, sal)); pu.brazos[i].poner(q, { curva: 0.7, codo: [s * 0.32, -0.12, 0.05] }); }); } }; } },
+            // manga de la mano que persigue: la misma tela del vestido, desde el codo hasta la muñeca
+            L.g.updateMatrixWorld(true); const mu_ = mundo(L.brazos[0].m.g), de_ = L.brazos[0].m.g.getWorldDirection(V()); colgajo.visible = true; estirar(colgajo.geometry, mu_.clone().addScaledVector(de_, -2.1), mu_.clone().addScaledVector(de_, -0.05), 0.8, 0.5, 1, tg, 1);
+            const enb = barca.localToWorld(V(0, -0.28, -0.45)); pu.g.position.lerpVectors(enb, V(px, alto, colg.z), sal); pu.g.position.y += 0.55 * Math.sin(PI * sal) - 0.05 * (p1 + p2);
+            pu.g.updateMatrixWorld(true); [-1, 1].forEach((s, i) => { const borde = V(lerp(1.3, 0.85, suave(0.5, 1, arr)), 0.1, colg.z + (i ? -1 : 1) * 0.82), libre = mundo(pu.torso, [s * 0.5, 0.45, 0.4]);
+              const q = enTorso(pu, libre.lerp(borde, sal)); pu.brazos[i].poner(q, { curva: 0.9, codo: [s * 0.32, -0.12, 0.05] }); }); } }; } },
     // por el puente; las tablas se parten; abajo se aleja Coco
     { id: 'a7b', en: [7, 8], foto: 0.8, pose: ({ t, k, tg, at, d }) => { const ta = at(7, 10), pa = at(7, 12), pega = suave(ta - 0.25, ta + 0.28, tg);
-        const zp = -0.6 + 1.7 * t;
-        barca = set.bote(-1.62, 1.6 - 0.75 * t, PI + 0.55, 1);
+        const zp = -0.6 + 1.7 * t, bx = -4.1 - 0.2 * t, bz = -0.3 - 0.45 * t;
+        barca = set.bote(bx, bz, PI + 0.2, 1);
+        estelas.forEach((q, i) => { const s_ = i ? 1 : -1, giro = 0.26 + s_ * 0.22; q.visible = false; q.rotation.set(-PI / 2, 0, giro); q.position.set(bx + s_ * 0.45 + Math.sin(giro) * 1.7, -1.555, bz + 1.2 + Math.cos(giro) * 1.7); q.scale.set(0.42, 3.4, 1); });
         L.reposo(); L.respirar(tg); ponerL(0.35, -0.9, -4.6 + 0.7 * t, 0, 1.12); L.sonreir(1); L.agachar(0.2 + 0.25 * pega); L.deslizar(0, 0.7); L.abrirBrazos(0.35);
         L.estirarBrazo(1, [0.5, lerp(4.4, 0.0, pega), lerp(-2.6, -1.3, pega)], sube(ta - 0.3, tg, 0.3));
         ponerPu(0, 0, zp, 0); caminar(pu, tg, { desde: [-0.15, 0, -0.6], hasta: [-0.15, 0, -0.6 + 1.7 * 3.2], t0: W.t0 - 0.35, t1: W.t0 + 3.6, brio: 1, zancada: 0.95 }); caraEn(pu, t, [[0, 'miedo'], [pa - W.t0, 'enormes']]);
         const br = Math.sin(tg * 8); brazoPu(0, [-0.55, 0.3 + 0.2 * br, 0.1 + 0.35 * br]); brazoPu(1, [0.55, 0.3 - 0.2 * br, 0.1 - 0.35 * br]);
-        ponerCo(0, 0, 0, 0, { orejas: -0.4, mira: [0.0, 0.3] }); co.cab.rotation.x -= 0.25;
+        ponerCo(0, 0, 0, 0, { orejas: -0.4, mira: [0.0, 0.3], menea: 0 }); co.sentado(1); co.cab.rotation.x -= 0.12;
         const roto = tg > pa - 0.05; tablones.forEach(m => m.visible = !(roto && m.position.z > -2.4 && m.position.z < -0.9)); agujero.visible = roto; agujero.position.set(0, -0.13, -1.65);
         const u = tg - pa + 0.05; if (u > 0) astillas.forEach((q, i) => { const [a, b, c, e] = az[i]; q.visible = true; q.position.set((a - 0.5) * 2 + (a - 0.5) * 3.4 * u, 0.1 + (3 + 3.5 * b) * u - 7 * u * u, -1.6 + (c - 0.35) * 2.4 * u); q.rotation.set(e * 6 + u * 7 * (b - 0.5), c * 6, a * 6 + u * 6); });
         if (tg > pa + 0.35) set.salpicar(pa + 0.35, [1.9, 0, -1.6], 0.7);
-        C([1.5, 5.4, 11.6], [0.7, 5.0, 11.4], [-0.85, 0.85, 0], [-0.85, 1.05, 0.7], k, 43);
-        chorrea(tg, 30); farolLejos(0.66, 0.5, tg);
-        return { lugar: 'puente', expo: 1.25, apert: 0.35, foco: 10, niebla: 0.7, luna: [-6, 9, -38], luzCara: luz([1.5, 4, zp + 4.5], [0, 2, zp], 9, 0xffe2cc), borde: [rim([-4, 6, -7], 18), rim([4, 5, -6], 14)],
-          post: () => { enBote(co.g, [0, 0.12, 0.1], 0.3); co.g.scale.setScalar(1.3); lunaEnCoco(16); } }; } },
+        C([-0.9, 10.2, 13.6], [-1.7, 9.6, 13.0], [-2.2, 0.5, -0.2], [-2.25, 0.6, 0.4], k, 43);
+        chorrea(tg, 30); farolLejos(-0.45, 0.66, tg);
+        return { lugar: 'puente', expo: 1.5, apert: 0.2, foco: 16, niebla: 0.7, luna: [-6, 9, -38], luzCara: luz([1.5, 4, zp + 4.5], [0, 2, zp], 9, 0xffe2cc), borde: [rim([-4, 6, -7], 18), rim([4, 5, -6], 14)],
+          post: () => { enBote(co.g, [0, 0.14, 0.15], -2.35); co.g.scale.setScalar(1.3); lunaEnCoco(24); } }; } },
     // Pulga grita hacia el pueblo
     { id: 'a8a', en: [8, 0], foto: 0.85, pose: ({ t, k, tg, at }) => { const pal = r => T.lineas[8].flatMap((p, i) => r.test(p[0]) ? [i] : []), mamas = pal(/mam/i), gr = at(8, pal(/grita/i)[0]), m1 = at(8, mamas[0]), m2 = at(8, mamas[1]), boca = sube(gr - 0.1, tg, 0.35), sombra = suave(W.t0, m2 + 0.6, tg);
         tablones.forEach(m => m.visible = true);
@@ -379,17 +413,17 @@ export default async function (T) {
         return { lugar: 'orilla', expo: 1.2, apert: 0.4, foco: 10, niebla: 0.6, luna: [-3, 8, -34], luzCara: luz([-1.5, 4, 2], [0.4, 2, -2.6], 9, 0xd6e4ff), borde: [rim([-4, 5, -9], 16), rim([4, 5, -6], 14)],
           post: () => { enBote(co.g, [0, 0.14, 0.3], -2.3); co.g.scale.setScalar(1.35); lunaEnCoco(18); } }; } },
     // llega a los brazos de la mamá
-    { id: 'a10b', en: [10, 6], foto: 0.92, pose: ({ t, k, tg, at, d }) => { const ll = at(10, 8), br = at(10, 11), choca = suave(br - 0.38, br + 0.36, tg), baja = suave(ll - 0.15, ll + 0.4, tg), gira = suave(br + 0.05, W.t1 + 0.4, tg);
+    { id: 'a10b', en: [10, 6], foto: 0.92, pose: ({ t, k, tg, at, d }) => { const ll = at(10, 8), br = at(10, 11), choca = suave(br - 0.1, br + 0.3, tg), baja = suave(ll - 0.3, ll + 0.22, tg), gira = suave(br + 0.05, W.t1 + 0.4, tg);
         L.g.visible = false;
-        const post = abrazo(t, tg, { choca, baja, abre: sube(ll - 0.1, tg, 0.35) * (1 - choca), gira: -0.3 * gira, fuerte: 0, corre: { t0: W.t0 - 0.3, t1: br } });
+        const post = abrazo(t, tg, { choca, baja, abre: sube(ll - 0.2, tg, 0.36) * (1 - choca), gira: -0.3 * gira, fuerte: 0, atras: golpe(br, tg), corre: { t0: W.t0 - 0.12, t1: br } });
         caraEn(ma, t, [[0, 'confundida'], [ll - W.t0, 'tierna'], [br - W.t0 + 0.15, 'sonrisa']]);
         caraEn(pu, t, [[0, 'preocupada'], [br - W.t0, 'alivio']]);
         C([0.2, 3.3, 12.6], [0.7, 2.9, 9.8], [-0.35, 1.6, 1.2], [0.25, 1.85, 1.9], k, 34);
         return { lugar: 'pueblo', expo: 1.05, apert: 0.6, foco: 9.5, luzCara: luz([-1.5, 3.8, 7], [0.3, 2, 2], 8, 0xffd9b0), borde: [rim([3, 4, -1], 10, 0xffb060), rim([-4, 5, -1], 12)],
-          post: () => { post(); const cae = clamp((tg - ll) / 0.4); ma.g.updateMatrixWorld(true); if (tg <= ll) farol.g.position.copy(mundo(ma.brazos[1].mano.g)); else { farol.g.position.lerpVectors(V(1.9, 1.3, 2.4), V(2.0, 0.62, 2.7), cae * cae); farol.g.rotation.z = 0.25 * golpe(ll + 0.4, tg); } } }; } },
+          post: () => { post(); const cae = clamp((tg - ll) / 0.4); ma.g.updateMatrixWorld(true); if (tg <= ll) farol.g.position.copy(mundo(ma.brazos[1].mano.g)); else { farol.g.position.lerpVectors(V(1.45, 1.3, 2.9), V(1.18, 0.62, 3.3), cae * cae); farol.g.rotation.z = 0.25 * golpe(ll + 0.4, tg); } } }; } },
     // se abrazan fuerte: cámara detrás del hombro de la mamá
     { id: 'a11a', en: [11, 0], foto: 0.8, pose: ({ t, k, tg, at }) => { const fu = at(11, 2), aprieta = sube(fu - 0.05, tg, 0.45);
-        const post = abrazo(t, tg, { fuerte: aprieta }); caraEn(ma, t, [[0, 'sonrisa'], [fu - W.t0, 'tierna', { dur: 0.3 }]]); caraEn(pu, t, [[0, 'alivio']]);
+        const post = abrazo(t, tg, { fuerte: aprieta, sep: 1.8 }); caraEn(ma, t, [[0, 'sonrisa'], [fu - W.t0, 'tierna', { dur: 0.3 }]]); caraEn(pu, t, [[0, 'alivio']]);
         const a = lerp(-0.05, 0.65, avance(k)), r = lerp(7.6, 6.4, avance(k)), P = [0.2 + r * Math.sin(a), 3.3, 2 + r * Math.cos(a)];
         C(P, P, [0.2, 2.05, 2], [0.2, 2.05, 2], 0, 34);
         return { lugar: 'pueblo', luciernagas: 0, expo: 1.05, apert: 1.2, foco: r, post, luzCara: luz([-1.8, 3.6, 5.5], [0, 2.2, 2], 8, 0xffcf9a), borde: [rim([3, 4, -1], 12, 0xffa850), rim([-3, 4, 0], 8, 0xffa850)] }; } },
@@ -409,7 +443,7 @@ export default async function (T) {
         return { lugar: 'pueblo', post, luciernagas: 0, expo: 1.05, apert: 1.0, foco: 8.5, luzCara: luz([-2.5, 3.6, 5.5], [0, 2.2, 2], 8, 0xffd6a8), borde: [rim([3, 4, -1], 12, 0xffa850), rim([-3, 4, 0], 8)] }; } },
     // quién falta en el abrazo
     { id: 'a12a', en: [12, 0], foto: 0.93, pose: ({ t, k, tg, at }) => { const fa = at(12, 1), ab = at(12, 4), mira = sube(fa - 0.1, tg), solta = sube(ab - 0.05, tg, 0.7), post = abrazo(t, tg, { mira, solta }); caraEn(ma, t, [[0, 'sonrisa'], [ab - W.t0, 'confundida']]); caraEn(pu, t, [[0, 'atonita']], { mira: [-0.3 * mira, -0.3 * mira] });
-        huellas.forEach((q, i) => { const lado = i % 2 ? 1 : -1; q.visible = true; q.position.set(-0.75 - 0.27 * i + lado * 0.2, 0.05, 2.9 + 0.44 * i + lado * 0.05); q.rotation.set(-PI / 2, 0, 0.55); q.material.opacity = 0.9; });
+        huellas.forEach((q, i) => { const lado = i % 2 ? 1 : -1; q.visible = true; q.position.set(-0.75 - 0.27 * i + lado * 0.2, 0.05, 2.9 + 0.44 * i + lado * 0.05); q.rotation.set(-PI / 2, 0, 0.55); q.material.opacity = 0.72; });
         C([-1.0, 6.2, 10.2], [-1.3, 7.4, 12.2], [-0.45, 1.2, 2.6], [-0.55, 1.0, 2.9], k, 36);
         return { lugar: 'pueblo', post, luciernagas: 0, expo: 1.15, apert: 0.4, foco: 10, luzCara: luz([-2.2, 3.6, 7], [-0.6, 1.3, 3], 24, 0xffdcb8), borde: [rim([3, 4, -1], 10, 0xffa850), rim([-4, 3, 2], 10)] }; } },
     // Coco solo en el bote; detrás, ella se levanta
@@ -431,7 +465,7 @@ export default async function (T) {
   // abrazo en el pueblo (a10b-a12a): la mamá de rodillas y Pulga con la cara en su hombro, cabezas lado a lado.
   // fuerte = hunde la cara, mira = busca el hueco, solta = se separa, corre = {t0,t1} llega corriendo, baja = se arrodilla, abre = brazos abiertos.
   // Devuelve post(): los brazos se cierran en la espalda del otro cuando ya está todo colocado.
-  function abrazo(t, tg, { fuerte = 0, mira = 0, solta = 0, choca = 1, baja = 1, abre = 0, gira = 0, corre = null } = {}) {
+  function abrazo(t, tg, { fuerte = 0, mira = 0, solta = 0, choca = 1, baja = 1, abre = 0, gira = 0, corre = null, atras = 0, sep = 0 } = {}) {
     L.g.visible = false;
     const A = 0.7 + gira, d = V(-Math.sin(A), 0, -Math.cos(A)), lado = V(-Math.cos(A), 0, Math.sin(A));   // d: de la mamá a Pulga
     const M = V(0.35, 0, 2.0).addScaledVector(lado, -0.3).addScaledVector(d, -0.3);
@@ -441,12 +475,16 @@ export default async function (T) {
     ma.torso.rotation.x += 0.08 * baja + 0.05 * fuerte - 0.13 * campana(0.05, 1, choca) + 0.012 * Math.sin(tg * 2.3);
     ma.cab.rotation.z += (-0.1 - 0.07 * fuerte) * choca * (1 - solta); ma.cab.rotation.y += -0.25 * (1 - solta) * choca; ma.cab.rotation.x += 0.05 * fuerte + 0.02 * baja;
     const S = M.clone().addScaledVector(d, 1.35).addScaledVector(lado, 0.95); S.z = Math.max(S.z, 2.3);
+    ma.g.position.addScaledVector(d, -0.2 * atras); ma.torso.rotation.x -= 0.16 * atras;
+    ma.cab.rotation.z += 0.14 * sep;
     ponerPu(0, 0, 0, A);
-    if (corre) caminar(pu, tg, { desde: P.clone().addScaledVector(d, 2.7).toArray(), hasta: P.toArray(), t0: corre.t0, t1: corre.t1, brio: 1 });
+    if (corre) caminar(pu, tg, { desde: P.clone().addScaledVector(d, 4.2).toArray(), hasta: P.toArray(), t0: corre.t0, t1: corre.t1, brio: 1, zancada: 1.15 });
     else pu.g.position.lerpVectors(P, S, solta);
     pu.g.rotation.y = lerp(A, 0.15, solta); pu.g.position.y += (0.12 + 0.04 * fuerte) * choca * (1 - solta);
     if (!corre) vivo(pu, tg, { semilla: 14, cuanto: 0.3 });
     const pega = choca * (1 - solta);
+    pu.cab.rotation.z += 0.13 * sep; pu.cab.position.x -= 0.09 * sep; pu.cab.position.y -= 0.035 * sep;
+    const corriendo = corre ? 1 - choca : 0; pu.torso.rotation.x += 0.1 * corriendo;
     pu.torso.rotation.x += 0.1 * pega + 0.06 * fuerte; pu.torso.rotation.z -= 0.06 * pega;
     pu.cab.rotation.z -= (0.1 + 0.16 * fuerte) * pega * (1 - mira); pu.cab.rotation.x += (0.08 + 0.14 * fuerte) * pega + 0.34 * solta * mira; pu.cab.rotation.y += 0.1 * fuerte - 0.85 * mira * (1 - solta) - 0.35 * solta * mira;
     farol.g.visible = true; farol.encender(tg, corre ? 1 : 0.8); farol.g.position.set(2.0, 0.62, 2.7);
@@ -455,11 +493,12 @@ export default async function (T) {
       [-1, 1].forEach((s, i) => {
         // Pulga: manos en la espalda de la mamá
         const lejosPu = V(s * lerp(0.55, 0.45, solta), lerp(0.35, 0.02, solta), lerp(0.4, 0.1, solta)), enMa = enTorso(pu, mundo(ma.torso, i ? [0.52, 0.5, -0.32] : [0.02, 0.28, -0.46]));
+        if (corre) lejosPu.add(V(0, 0.08 * corriendo, s * 0.34 * Math.sin(tg * 11) * corriendo));
         pu.brazos[i].poner(lejosPu.lerp(enMa, pega), { curva: 0.6, codo: [s * lerp(0.2, 0.3, pega), -0.06, lerp(-0.05, 0.12, pega)] });
         // mamá: brazos abiertos -> cerrados en la espalda de Pulga
-        const bajo = V(s * 0.6, 0.05, 0.4), abierto = V(s * 1.1, 0.72, 0.5), cerrado = enTorso(ma, mundo(pu.torso, i ? [-0.16, lerp(0.5, 0.22, mira), -0.34] : [0.2, 0.2, -0.36]));
+        const bajo = V(s * 0.6, 0.05, 0.4), abierto = corre ? V(s * 1.3, 0.3, 0.3) : V(s * 1.1, 0.72, 0.5), cerrado = enTorso(ma, mundo(pu.torso, i ? [-0.16, lerp(0.32, 0.12, mira), -0.34] : [0.2, 0.2, -0.36]));
         const q = bajo.lerp(abierto, abre).lerp(cerrado, pega);
-        ma.brazos[i].poner(q, { curva: lerp(0.4, 0.65, pega), codo: [s * lerp(0.3, 0.55, pega), -0.15, lerp(-0.05, 0.25, pega)] });
+        ma.brazos[i].poner(q, { curva: lerp(0.4, 0.65, pega), codo: [s * lerp(0.3, 0.5, pega), lerp(-0.15, -0.6, pega * i), lerp(-0.05, 0.2, pega)] });
       });
     };
   }
@@ -473,11 +512,12 @@ export default async function (T) {
   const base = () => {
     pu.g.visible = co.g.visible = ma.g.visible = farol.g.visible = jiron.visible = reflejo.visible = casita.visible = agujero.visible = false; L.g.visible = false;
     L.reposo(); L.g.scale.setScalar(1); L.ojos.forEach(o => o.bola.position.x = 0);
-    pu.g.quaternion.identity(); co.g.scale.setScalar(1); ma.g.scale.setScalar(0.95); lomo.intensity = 0; pu.cab.rotation.set(0, 0, 0); pu.torso.rotation.set(0, 0, 0); pu.torso.position.set(0, 0.78, 0); pu.torso.scale.set(1, 1, 1); pu.cara('neutra'); pu.reposo(); pu.patas.forEach(p => p.poner(0, 0, 0, 0));
+    pu.g.quaternion.identity(); pu.cab.position.set(0, 1.42, 0.02); co.g.scale.setScalar(1); ma.g.scale.setScalar(0.95); lomo.intensity = 0; pu.cab.rotation.set(0, 0, 0); pu.torso.rotation.set(0, 0, 0); pu.torso.position.set(0, 0.78, 0); pu.torso.scale.set(1, 1, 1); pu.cara('neutra'); pu.reposo(); pu.patas.forEach(p => p.poner(0, 0, 0, 0));
     co.g.quaternion.identity(); co.reposo(); co.cuello.rotation.y = 0; co.cab.rotation.set(0, 0, 0); co.torso.rotation.set(0, 0, 0); co.cara();
     ma.g.quaternion.identity(); ma.cab.rotation.set(0, 0, 0); ma.torso.rotation.set(0, 0, 0); ma.torso.position.set(0, 1.75, 0); ma.torso.scale.set(1, 1, 1); ma.patas.forEach(p => p.poner(0, 0, 0, 0));
     farol.g.rotation.set(0, 0, 0);
-    [...lejos, ...gotas, ...burbujas, ...astillas, ...surcos, ...huellas].forEach(q => q.visible = false);
+    jiron.material = mJiron; colgajo.visible = false; L.brazos[0].m.g.scale.set(0.62, 0.55, 0.94); co.g.rotation.order = 'XYZ';
+    [...estelas, ...lejos, ...gotas, ...burbujas, ...astillas, ...surcos, ...huellas].forEach(q => q.visible = false);
     gotas.forEach(q => q.material = mAgua); tablones.forEach(m => m.visible = true); baranda.forEach(m => m.visible = true);
   };
 
