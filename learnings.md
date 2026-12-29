@@ -201,3 +201,10 @@ Título fórmula "Si a las H:MM <situación concreta>, NO <acción>" + serie de 
 
 ## 29/12/2026 · Formato A o B del nicho
 Investigado a pedido del usuario. Los tres que pegaron (62.247, 22.822 y 20.988 vistas) abren con una contradicción imposible sobre alguien querido y muestran las opciones 10 a 14 s. Detalle y reglas: `.claude/skills/video-3d/ELEGI.md`, MODELO DEL NICHO.
+
+## Análisis 2026-12-29 (22:13Z; Windsor tiene retención hasta el 27/12)
+- **123 Ella duerme: récord de retención del canal, 84,9 % en las 1.019 vistas del 27/12** (51,0 % en las 176 del primer día; promedio de Windsor 80,5 %, sin ponderar). 1.194 vistas, 22 me gusta (1,8 %), 3 suscriptores.
+- 124 El Silbón: 46,3 %, la más baja de los cuatro 3D con datos (120 67,3 · 122 56,9). 1.212 vistas, 11 me gusta (0,9 %), pero 6 suscriptores, el que más sumó de los 3D.
+- 125 El Cadejo: 15 vistas a las 22 h, igual que a las 6 h. No se reparte; no juzgar la historia por esto.
+- Lectura (pocos videos, no es prueba): retuvo más la contradicción imposible con alguien querido, en primera persona y con objetos de todos los días, que la leyenda explicada. Aplicar en ELEGÍ parte 2: abrir con la contradicción y meter la leyenda en una sola línea.
+- **Retener 85 % tampoco rompió el techo de ~1.200 vistas.** Faltan reacción y comentarios: 2 por video como mucho. Es lo que prueba la votación A/B.
