@@ -401,25 +401,26 @@ export function huellas(sc, puntos, { ver = 1, y = 0, tam = 1, sep = 0.2, mat } 
 
 // ---------- Coco embarrado: máscara de barro pegada al cuerpo (patas, panza, hocico, salpicones). El collar no se toca ----------
 // c = coco() de familia.js recién creado (en reposo). -> {poner(k 0 limpio .. 1 embarrado)}
-export function barroCoco(c) {
-  const uK = { value: 0 }, mats = new Map(), inv = new THREE.Matrix4(), v = V();
+// nivel 0 = como la lámina; 1 = patas, panza y hocico tapados (se lee en un celular)
+export function barroCoco(c, { nivel = 0 } = {}) {
+  const uK = { value: 0 }, uN = { value: nivel }, mats = new Map(), inv = new THREE.Matrix4(), v = V();
   c.reposo(); c.g.updateMatrixWorld(true); inv.copy(c.g.matrixWorld).invert();
   const esCollar = m => { const col = m.material.color; return col && ((col.getHex() === 0xc3161c) || m.material.metalness > 0.5); };
   const embarrar = m => {
     if (mats.has(m)) return mats.get(m);
     const n = m.clone(); n.userData = { ...m.userData };
     n.onBeforeCompile = s => {
-      s.uniforms.uBarro = uK;
+      s.uniforms.uBarro = uK; s.uniforms.uNivel = uN;
       s.vertexShader = 'attribute vec3 aCoco;\nvarying vec3 vCoco;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vCoco = aCoco;');
-      s.fragmentShader = `uniform float uBarro; varying vec3 vCoco;
+      s.fragmentShader = `uniform float uBarro, uNivel; varying vec3 vCoco;
         float bH(vec3 p){ p = fract(p*.3183099 + .1); p *= 17.; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
         float bN(vec3 p){ vec3 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(mix(bH(i),bH(i+vec3(1,0,0)),f.x),mix(bH(i+vec3(0,1,0)),bH(i+vec3(1,1,0)),f.x),f.y),mix(mix(bH(i+vec3(0,0,1)),bH(i+vec3(1,0,1)),f.x),mix(bH(i+vec3(0,1,1)),bH(i+vec3(1,1,1)),f.x),f.y),f.z); }
       ` + s.fragmentShader
         .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
           float bRu = bN(vCoco*9.)*.65 + bN(vCoco*27.)*.35;
-          float bBajo = smoothstep(-.06,.02, .66 + (bRu-.5)*.55 - vCoco.y);
-          float bHoc = smoothstep(-.02,.03, .25 + (bRu-.5)*.22 - distance(vCoco, vec3(0.,1.36,1.14)));
-          float bSal = smoothstep(.62,.66, bN(vCoco*7.3+11.)*.75 + bN(vCoco*23.)*.25) * (1.-smoothstep(.9,1.75,vCoco.y)*.75);
+          float bBajo = smoothstep(-.06,.02, .66 + .2*uNivel + (bRu-.5)*.55 - vCoco.y);
+          float bHoc = smoothstep(-.02,.03, .25 + .09*uNivel + (bRu-.5)*.22 - distance(vCoco, vec3(0.,1.36,1.14)));
+          float bSal = smoothstep(.62-.08*uNivel,.66-.08*uNivel, bN(vCoco*7.3+11.)*.75 + bN(vCoco*23.)*.25) * (1.-smoothstep(.9,1.75,vCoco.y)*.75);
           float bM = max(max(bBajo,bHoc),bSal) * step(.001,uBarro) * smoothstep(0.,.12, uBarro*1.12 - bRu);
           diffuseColor.rgb = mix(diffuseColor.rgb, mix(vec3(.028,.016,.009), vec3(.11,.067,.036), bN(vCoco*16.+3.)), bM);
           roughnessFactor = mix(roughnessFactor, .42, bM);`)
