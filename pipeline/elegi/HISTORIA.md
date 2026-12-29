@@ -1,0 +1,18 @@
+# Historia 1: LOS DOS COCOS (El Pombero) · 3 partes
+Episodio 127 = parte 1 (sale 2026-12-31T00:00Z). Verdad fija, no se dice hasta el final: **el LIMPIO es El Pombero, el EMBARRADO es Coco.** Pista escondida de la parte 1: en el charco, el limpio se refleja como un duende con sombrero.
+Pistas cruzadas: contra el embarrado, las huellas de pies descalzos detrás de él (Coco venía siguiendo el rastro del Pombero). Contra el limpio, sigue dormido con todo el ruido y la voz suena pegada al oído. Nunca aclararlas en la parte 1.
+
+## Tradición (dos fuentes: es.wikipedia.org/wiki/Pombero y portalguarani.com, versión de Dionisio González Torres)
+Duende guaraní (Paraguay, Argentina, sur de Brasil, sudeste de Bolivia); petiso, manos y pies peludos, no se le sienten los pasos; imita aves, silbidos y gritos de animales; se transforma en animal e induce a internarse en el monte (Wikipedia); pasa por el ojo de una cerradura; toca con la mano velluda y da escalofrío; se lo calma dejándole tabaco, miel o caña.
+Invención nuestra: que tome la forma de Coco, la voz, el reflejo del charco, el dilema.
+
+## Parte 2
+- **Gana A (casa, con el limpio):** arranca "Ganó la A" con la llave girando. Pulga queda encerrada con el limpio; el embarrado rasca la puerta y llora. El limpio se para en dos patas a oscuras, le pide miel con voz de hombre. La mano peluda aparece por el ojo de la cerradura... pero del lado de afuera. Opciones: A darle la miel / B abrirle al embarrado.
+- **Gana B (monte, con el embarrado):** arranca "Ganó la B" corriendo. El embarrado la guía; atrás, en la ventana de la casa, se prende la luz y Pulga se ve a sí misma saludando: ahora copió a Pulga y la mamá le abre. Opciones: A volver a la casa / B seguir a Coco hasta el rancho de la abuela.
+
+## Parte 3 (final)
+En las dos ramas: Pulga entiende que no se le gana, se le paga: deja tabaco y miel, como cuenta la tradición, y él devuelve lo que tomó. Coco vuelve entero. Último golpe: a la mañana la miel no está, y en el barro hay huellas chiquitas de pies descalzos al lado de la cama de Pulga, que salen y no entran. Nunca se lastima a Pulga ni a Coco.
+
+## Votos
+| Parte | Hora | A | B | Dudosos |
+|---|---|---|---|---|

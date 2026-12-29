@@ -37,9 +37,17 @@ window.medirEp = (lista) => lista.map(({ i, t }) => {
     o.children.forEach(ver); };
   ver(sc); return { t, id: EP.tomas[i].id, cam: red(EP.camera.position), dir: red(EP.camera.getWorldDirection(new THREE.Vector3())), pj: pjs };
 });
+const lz = document.createElement('canvas'); lz.width = W; lz.height = H; const g2 = lz.getContext('2d');
+const pasar = (o, g) => { if (!window.SIN_REALCE) realzar(EP.scene); EP.camera.updateProjectionMatrix(); EP.scene.updateMatrixWorld(true); EP.camera.updateMatrixWorld(); post(EP.scene, EP.camera, { ...o, cuadro: g }); };
 window.cuadroEp = (i, t, g) => {
-  const o = EP.cuadro(i, t); if (!window.SIN_REALCE) realzar(EP.scene); EP.camera.updateProjectionMatrix(); EP.scene.updateMatrixWorld(true); EP.camera.updateMatrixWorld();
-  post(EP.scene, EP.camera, { ...o, cuadro: g });
+  const o = EP.cuadro(i, t); pasar(o, g);
   const ov = (o.ov || []).map(a => { if (!a.at) return a; const p = a.at.clone().project(EP.camera); return { ...a, at: [(p.x + 1) / 2 * 1080, (1 - p.y) / 2 * 1920] }; });
-  return [r.domElement.toDataURL('image/jpeg', 0.95), { id: o.id, ov, sub: o.sub ?? 0.70, subHasta: o.subHasta == null ? null : EP.tomas[i].t0 + o.subHasta }];
+  let url;
+  // pantalla partida: o.mitadB = nombre en EP.mitades ({nombre: {pose}}, el episodio las devuelve y cuadro(i,tg,q) acepta esa q); arriba va la franja central (alto 1/2, `corte` .25) de esta toma y abajo la de la otra
+  if (o.mitadB) {
+    const c0 = o.corte ?? 0.25; g2.drawImage(r.domElement, 0, c0 * H, W, H / 2, 0, 0, W, H / 2);
+    const o2 = EP.cuadro(i, t, EP.mitades[o.mitadB]); pasar(o2, g);
+    g2.drawImage(r.domElement, 0, (o2.corte ?? 0.25) * H, W, H / 2, 0, H / 2, W, H / 2); url = lz.toDataURL('image/jpeg', 0.95);
+  } else url = r.domElement.toDataURL('image/jpeg', 0.95);
+  return [url, { id: o.id, ov, sub: o.sub ?? 0.70, subHasta: o.subHasta == null ? null : EP.tomas[i].t0 + o.subHasta }];
 };

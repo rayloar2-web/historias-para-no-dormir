@@ -1,0 +1,231 @@
+{
+ "title": "Tu perro duerme en tus brazos… ¿y quién ladra en el monte? 😨 ¿A o B? Parte 1 | Terror #shorts",
+ "hook": [
+  "¿CUÁL ES",
+  "COCO?"
+ ],
+ "lines": [
+  "Coco duerme en brazos de Pulga. ¿Y entonces quién ladra en el monte?",
+  "Sale otro Coco, corriendo, embarrado, con el mismo collar rojo.",
+  "Uno de los dos no es un perro. Y al final elegís vos.",
+  "El embarrado le tironea el pijama. El limpio sigue dormido.",
+  "Pulga llama: ¡Coco! Y los dos levantan la cabeza a la vez.",
+  "Cuentan que El Pombero, el duende peludo del monte, toma forma de animal para perderte.",
+  "Pulga alumbra el barro. Detrás del que llegó hay huellas de pies descalzos.",
+  "Entonces una voz de hombre le susurra al oído: Tengo hambre.",
+  "Se apaga el farol. Una mano peluda le agarra el brazo.",
+  "Vuelve la luz. Los dos Cocos la miran. Y los dos mueven la cola.",
+  "La A: entra a la casa con el limpio. Si es él, queda encerrada con él.",
+  "La B: corre al monte con el embarrado. Si es él, no vuelve más.",
+  "¿La A o la B? Comentá la letra. Lo que más se vote pasa en la parte dos."
+ ],
+ "style": "clean",
+ "pad": 0.12,
+ "lead": 0.0,
+ "tail": 1.0,
+ "hard_cut": true,
+ "directed": true,
+ "keywords": [
+  "COCO",
+  "LADRA",
+  "OTRO",
+  "PERRO",
+  "ELEGÍS",
+  "EMBARRADO",
+  "LIMPIO",
+  "POMBERO",
+  "PERDERTE",
+  "HUELLAS",
+  "DESCALZOS",
+  "HAMBRE",
+  "PELUDA",
+  "COLA",
+  "ENCERRADA",
+  "MONTE",
+  "LETRA"
+ ],
+ "scare_line": 8,
+ "sfx": {
+  "rain": false,
+  "subbass": 8
+ },
+ "bed_gain": 0.2,
+ "voice_gain": 1.5,
+ "engine": "vidiq",
+ "voice_dir": "pipeline/voice/127",
+ "voice_tempo": 1.2,
+ "audio": "soft",
+ "max_pause": {
+  "0": 0.24,
+  "1": 0.24,
+  "2": 0.24,
+  "3": 0.24,
+  "4": 0.24,
+  "5": 0.24,
+  "6": 0.24,
+  "7": 0.24,
+  "8": 0.24,
+  "9": 0.24,
+  "10": 0.24,
+  "11": 0.24,
+  "12": 0.24
+ },
+ "gaps": {
+  "4": 0.3,
+  "7": 0.35,
+  "8": 0.9,
+  "9": 0.3
+ },
+ "cues": [
+  {
+   "type": "ladrido",
+   "line": 0,
+   "word": 8,
+   "dist": 1,
+   "gain": 0.35
+  },
+  {
+   "type": "sub",
+   "line": 0,
+   "word": 1,
+   "gain": 0.3
+  },
+  {
+   "type": "agua",
+   "line": 1,
+   "word": 3,
+   "var": 1,
+   "gain": 0.3
+  },
+  {
+   "type": "ladrido",
+   "line": 3,
+   "word": 1,
+   "dist": 0,
+   "gain": 0.3
+  },
+  {
+   "type": "grunido",
+   "line": 4,
+   "word": 3,
+   "var": 1,
+   "gain": 0.25
+  },
+  {
+   "type": "sub",
+   "line": 5,
+   "word": 3,
+   "gain": 0.3
+  },
+  {
+   "type": "sub",
+   "line": 7,
+   "word": 9,
+   "gain": 0.35
+  },
+  {
+   "type": "tap",
+   "line": 8,
+   "word": 3,
+   "gain": 0.4
+  },
+  {
+   "type": "sub",
+   "line": 8,
+   "word": 6,
+   "gain": 0.4
+  },
+  {
+   "type": "madera",
+   "line": 10,
+   "word": 2,
+   "gain": 0.3
+  },
+  {
+   "type": "agua",
+   "line": 11,
+   "word": 2,
+   "var": 1,
+   "gain": 0.3
+  },
+  {
+   "type": "tap",
+   "line": 12,
+   "word": 0,
+   "dt": 0.0,
+   "gain": 0.22
+  },
+  {
+   "type": "tap",
+   "line": 12,
+   "word": 0,
+   "dt": 1.0,
+   "gain": 0.22
+  },
+  {
+   "type": "tap",
+   "line": 12,
+   "word": 0,
+   "dt": 2.0,
+   "gain": 0.22
+  },
+  {
+   "type": "tap",
+   "line": 12,
+   "word": 0,
+   "dt": 3.0,
+   "gain": 0.22
+  },
+  {
+   "type": "tap",
+   "line": 12,
+   "word": 0,
+   "dt": 4.0,
+   "gain": 0.22
+  }
+ ],
+ "voz": {
+  "0": {
+   "seed": 7
+  },
+  "1": {
+   "seed": 7
+  },
+  "2": {
+   "seed": 7
+  },
+  "3": {
+   "seed": 7
+  },
+  "4": {
+   "seed": 7
+  },
+  "5": {
+   "seed": 7
+  },
+  "6": {
+   "seed": 7
+  },
+  "7": {
+   "seed": 7
+  },
+  "8": {
+   "seed": 7
+  },
+  "9": {
+   "seed": 7
+  },
+  "10": {
+   "seed": 7
+  },
+  "11": {
+   "seed": 7
+  },
+  "12": {
+   "seed": 7
+  }
+ },
+ "tempo_linea": {
+  "0": 1.28
+ }
+}

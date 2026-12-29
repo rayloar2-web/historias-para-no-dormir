@@ -43,6 +43,24 @@ def cartel(img, o, t):
         texto(d, (x, y), "?", F(int(210 * pop(o.get("desde", 1)))), (255, 214, 30), 12)
     elif tp == "grande":
         texto(d, (W / 2, 290), o["txt"], F(175), (255, 214, 30), 15)
+    elif tp == "opciones": opciones(d, o, t)
+def opciones(d, o, t):   # pantalla partida A arriba / B abajo (motor: mitadB). activa 'A'|'B'|None, cuenta = segundos que faltan (5..0) o None, desde = s desde que apareció
+    act = o.get("activa"); e = o.get("desde", 9)
+    for k, y0, col in (("A", 0, (214, 40, 34)), ("B", H // 2, (30, 104, 226))):
+        if act and act != k: d.rectangle([0, y0, W, y0 + H // 2], fill=(4, 6, 14, 150))
+        if k == "B" and act == "A" and not o.get("verB"): continue
+        y = (150 if k == "A" else H // 2 + 95); f1 = F(74); t1, t2 = o[k.lower()], o["r" + k.lower()]
+        while d.textlength(t1, font=f1) > W - 330: f1 = F(f1.size - 3)
+        r = int(98 * (1 + (0.06 * abs(((t * 1.6) % 2) - 1) if not act or act == k else 0)))
+        d.rounded_rectangle([95, y - 62, W - 45, y + 88], radius=40, fill=(10, 10, 16, 225), outline=col, width=8)
+        d.text((262, y - 12), t1, font=f1, fill=(255, 255, 255), anchor="lm"); d.text((264, y + 50), t2, font=F(42), fill=(255, 214, 30), anchor="lm")
+        d.ellipse([140 - r, y + 12 - r, 140 + r, y + 12 + r], fill=col, outline=(255, 255, 255), width=9); d.text((140, y + 14), k, font=F(int(r * 1.35)), fill=(255, 255, 255), anchor="mm")
+    d.rectangle([0, H // 2 - 7, W, H // 2 + 7], fill=(255, 255, 255))
+    c = o.get("cuenta")
+    if c is not None:
+        x, y, r = W / 2, H / 2 - 60, 118; d.ellipse([x - r, y - r, x + r, y + r], fill=(10, 10, 16), outline=(90, 90, 100), width=16)
+        d.arc([x - r, y - r, x + r, y + r], -90, -90 + 360 * max(0, min(1, c / o.get("de", 5))), fill=(255, 214, 30), width=18)
+        n = max(1, int(c + 0.999)); fr = (n - c) if c > 0 else 1; d.text((x, y + 3), str(n), font=F(int(132 * (1.25 - 0.25 * min(1, fr / 0.2)))), fill=(255, 255, 255), anchor="mm")
 def subtitulo(img, t, cy):
     for i, c in enumerate(bloques):
         if not ventanas[i][0] <= t < ventanas[i][1]: continue

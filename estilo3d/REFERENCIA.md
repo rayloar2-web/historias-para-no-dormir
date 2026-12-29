@@ -153,3 +153,7 @@ Punto de vista (sin probar): p=ojos (Pulga y2.2), ocultar al dueño.
 - Ajustes por material en `userData`: `relieve` (0 a 1, ruido fino), `piel` (color: activa la luz que atraviesa la piel), `sss` (fuerza, 1), `contorno` (1.8), `sinRealce: true` para dejarlo afuera. Los `bumpMap` de canvas se convierten solos en mapas de normales.
 - `sueloReflejo(sc, { y, pos: [x, z], tam: [ancho, largo], fuerza: 0.9, charcos: 1, borroso: 0.25, color })` devuelve la malla (usar `.visible` por lugar). Charcos en calle o barro: charcos 1. Madera encerada o baldosa: charcos 0, borroso 0.6, fuerza 0.5. Uno visible a la vez: cada uno dibuja la escena de nuevo.
 - Con `SIN_REALCE=1 node render.cjs ...` se ve un episodio viejo como era. Comprobación: `ep.py tecnicas N`.
+
+## Pantalla de opciones A/B (serie ELEGÍ, desde el 127)
+- Partida: `pose()` devuelve `mitadB:'nombre'` y el episodio devuelve `mitades:{nombre:{pose}}` + `cuadro(i,tg,q=tomas[i])`. Arriba se ve la franja central de la toma (y 25 % a 75 % de su cuadro; se corre con `corte` 0..0.5), abajo la de la mitad B. En las dos se mueve la cámara. Cada mitad es apaisada (1080×960): encuadrar para eso. Libre de carteles: arriba de y 270 a 830, abajo de y 1180 a 1560.
+- Cartel: `ov:[{tipo:'opciones',a:'ENTRA A LA CASA',ra:'con el limpio',b:'CORRE AL MONTE',rb:'con el embarrado',activa:'A'|'B'|null,cuenta:segundos que faltan o null,de:5}]`. La inactiva se oscurece; con activa 'A' el cartel B no se muestra todavía (`verB:true` lo muestra). Con partida usar `subHasta:0`.
