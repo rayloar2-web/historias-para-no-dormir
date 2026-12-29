@@ -20,7 +20,7 @@ Reparto: **vos (Opus) dirigís y decidís**; los agentes Sonnet leen, programan 
 - No esperes activamente: los renders van en segundo plano.
 
 ## Pasos (N = número; ver `tail -3 videos.md`)
-1. **Encargo (vos)**, según el nicho (`grep -n "NICHO" learnings.md`): tema, fecha, límites y qué se quiere probar, en 3 líneas.
+1. **Encargo (vos)**, según el nicho (`grep -n "NICHO" learnings.md`): tema, fecha, límites y qué se quiere probar, en 3 líneas. El encargo dice también la historia completa con su verdad oculta, los lugares y qué se ve al principio y al final: con eso se arma la ficha que lee el juez del tribunal.
    **Guion:** `v3d-guionista` con ese encargo. Escribe cinco guiones distintos y los lleva a juicio (`estilo3d/tribunal.py --guion`: 10 críticos dicen en qué línea se irían, debaten, y un juez separa al que retiene del que es pura fachada). Leé vos el ganador entero antes de aceptarlo: si la historia no se entiende o la lógica falla, decidís vos, y lo decís. Guardá las buenas ideas de los perdedores en `pipeline/ideas_banco.md`.
    **Gancho y final:** `v3d-gancho` con el guion ganador, solo si el juez marcó flojo el principio o el final. Lleva 4 opciones a su propio tribunal. No cambies después la primera ni la última línea sin volver a leerlas de corrido.
    **JSON (vos):** `pipeline/stories/N_titulo.json` copiando la forma de `121_dos_papa_noel.json` (sin `scenes` ni `cuts`). `gaps` de 1 s o más tras el susto; `cues` para efectos puntuales (clin, sub, whoosh, ring, tap). La última toma repite el encuadre de la primera.

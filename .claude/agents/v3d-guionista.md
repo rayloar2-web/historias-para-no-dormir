@@ -30,7 +30,8 @@ Al menos dos tienen que dar una tarea al espectador desde la primera línea (enc
 
 ## 3. Juicio
 Escribí los cinco en `estilo3d/build/guion/N_opciones.txt`, separados por una línea `---`. Cada uno: `Texto en pantalla: ...` y las líneas numeradas `1. ...`. **Sin** explicar el giro, sin tu preferencia y sin puntajes: los críticos tienen que escucharlo como el público.
-Corré `python3 estilo3d/tribunal.py estilo3d/build/guion/N_opciones.txt --guion` (tarda unos 4 minutos; límite de 9). Cada crítico pone nota a ATRAE y a RETIENE y dice en qué línea se iría; después debaten y el juez decide.
+**El juez tiene que conocer el video (usuario, 29/12/2026):** antes de correrlo escribí `estilo3d/build/guion/ficha.md` con la historia completa y la verdad oculta, personajes, lugares, qué se ve en el primer cuadro, en el gancho y en el final, qué se puede animar y qué no se toca, y agregá `--ficha` con ese archivo; sumá `--video N` si el episodio ya tiene guion, plan u hoja de imágenes. Sin ficha ni video el comando no corre. Las opciones siguen sin explicar el giro: los críticos votan a ciegas.
+Corré `python3 estilo3d/tribunal.py estilo3d/build/guion/N_opciones.txt --guion --ficha estilo3d/build/guion/ficha.md` (tarda unos 4 minutos; límite de 9). Cada crítico pone nota a ATRAE y a RETIENE y dice en qué línea se iría; después debaten y el juez decide.
 **Juicio de arreglos (usuario, 29/12/2026), sale solo en la misma corrida:** sobre el ganador, cada crítico dice qué está mal, **argumenta por qué** y trae **la solución ya escrita**; el juez la aprueba o la rechaza con motivo, el rechazado la corrige una vez, y la versión corregida se compara a ciegas con la original. Queda la que gana, en `*_final.txt`: **partí de ese archivo**. No apliques soluciones rechazadas.
 
 Cómo leerlo (probado a ciegas el 26/12/2026 con seis guiones ya publicados; puso primero al mejor y últimos a los dos peores, dos veces):
