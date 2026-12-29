@@ -30,7 +30,8 @@ Al menos dos tienen que dar una tarea al espectador desde la primera línea (enc
 
 ## 3. Juicio
 Escribí los cinco en `estilo3d/build/guion/N_opciones.txt`, separados por una línea `---`. Cada uno: `Texto en pantalla: ...` y las líneas numeradas `1. ...`. **Sin** explicar el giro, sin tu preferencia y sin puntajes: los críticos tienen que escucharlo como el público.
-Corré `python3 estilo3d/tribunal.py estilo3d/build/guion/N_opciones.txt --guion` (límite de 5 minutos). Cada crítico pone nota a ATRAE y a RETIENE y dice en qué línea se iría; después debaten y el juez decide.
+Corré `python3 estilo3d/tribunal.py estilo3d/build/guion/N_opciones.txt --guion` (tarda unos 4 minutos; límite de 9). Cada crítico pone nota a ATRAE y a RETIENE y dice en qué línea se iría; después debaten y el juez decide.
+**Juicio de arreglos (usuario, 29/12/2026), sale solo en la misma corrida:** sobre el ganador, cada crítico dice qué está mal, **argumenta por qué** y trae **la solución ya escrita**; el juez la aprueba o la rechaza con motivo, el rechazado la corrige una vez, y la versión corregida se compara a ciegas con la original. Queda la que gana, en `*_final.txt`: **partí de ese archivo**. No apliques soluciones rechazadas.
 
 Cómo leerlo (probado a ciegas el 26/12/2026 con seis guiones ya publicados; puso primero al mejor y últimos a los dos peores, dos veces):
 - RETIENE 8,4 fue el video de 67,7%; entre 7 y 7,7, los de 41 a 50%; menos de 6,6 es zona de riesgo.
@@ -38,7 +39,7 @@ Cómo leerlo (probado a ciegas el 26/12/2026 con seis guiones ya publicados; pus
 - Ordena guiones, no predice vistas. No prometas números.
 
 ## 4. Pulir y volver a juicio
-1. Tomá el ganador. Reescribí su línea floja y todas las líneas donde se fueron dos críticos o más. Sumale lo que el juez propone robar solo si entra sin forzar.
+1. Tomá la versión de `*_final.txt`. Mirá si algo aprobado rompe un hecho, el giro o lo que se puede animar, y corregilo. Reescribí su línea floja y todas las líneas donde se fueron dos críticos o más. Sumale lo que el juez propone robar solo si entra sin forzar.
 2. Volvé al tribunal **una vez** con tres opciones: ganador original, ganador pulido y el segundo pulido. Si el pulido no supera al original, entregá el original.
 3. Si el juez dice NINGUNO o RETIENE queda debajo de 7,5 después de esa vuelta, no lo maquilles: decilo y proponé qué cambiar del encargo.
 4. Si contestan menos de 7 críticos, avisá que no hubo juicio. No lo inventes.

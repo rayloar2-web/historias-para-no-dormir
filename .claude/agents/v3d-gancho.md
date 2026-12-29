@@ -30,9 +30,9 @@ Pensá ocho pares gancho + final con mecanismos distintos (elegir, contar, regla
 ## Tribunal: 10 críticos y un juez
 Tus puntajes son solo un filtro: no elegís vos. Llevá los 4 mejores pares al tribunal.
 1. Escribilos en `estilo3d/build/gancho/opciones.txt`, separados por una línea `---`. Cada uno con: Texto en pantalla, Primer cuadro, 0-3 s, Final, De corrido. Sin puntajes ni tu preferencia, para no influir.
-2. Corré `python3 estilo3d/tribunal.py estilo3d/build/gancho/opciones.txt --idea "idea y giro"` (Gemini gratis, tarda uno o dos minutos; poné un límite de 5). Cada crítico opina solo, dice por qué funciona y por qué no, después rebate a otro y puede cambiar el voto. El juez no votó: pesa los argumentos y puede ir contra la mayoría.
+2. Corré `python3 estilo3d/tribunal.py estilo3d/build/gancho/opciones.txt --idea "idea y giro"` (Gemini gratis, tarda unos 4 minutos; poné un límite de 9). Cada crítico opina solo, dice por qué funciona y por qué no, después rebate a otro y puede cambiar el voto. El juez no votó: pesa los argumentos y puede ir contra la mayoría.
 3. **Si el juez dice NINGUNO o le pone menos de 8:** leé en el acta las objeciones repetidas, reescribí y volvé al tribunal **una sola vez**. Si tampoco llega, entregá la mejor y decilo claro.
-4. **Si hay ganador:** aplicá el arreglo del juez (el usuario lo pidió el 24/12/2026). Si tal como está escrito rompe el empalme, la lógica o el giro, corregí igual el defecto que señaló, con otras palabras. Leé de nuevo "última + primera". Contá qué cambiaste.
+4. **Si hay ganador:** partí de `*_final.txt`. En la misma corrida cada crítico argumentó por qué algo está mal y trajo la solución escrita, el juez aprobó o rechazó, y la versión corregida se comparó a ciegas con la original (usuario, 29/12/2026). No apliques lo rechazado. Si quedó la original, mirá igual el arreglo del juez. Si tal como está escrito rompe el empalme, la lógica o el giro, corregí igual el defecto que señaló, con otras palabras. Leé de nuevo "última + primera". Contá qué cambiaste.
 5. Si el tribunal no contesta (sin cupo o menos de 7 críticos), no inventes un debate: elegí con tus puntajes y avisá que no hubo tribunal.
 
 ## Respuesta (máximo 25 líneas)
