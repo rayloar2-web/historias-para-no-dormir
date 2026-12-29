@@ -35,3 +35,8 @@ Una línea por error, hasta 300 caracteres, regla general y no la anécdota. Si 
 - [utilero] Monstruo negro sin forma | sin luz de borde | silueta legible en negro, ojos y contorno.
 - [revisor] Dar por buena una hoja de cuadros sueltos | no muestra tirones ni reflejos que cambian | pedir tiras de cuadros seguidos en gancho, susto y final.
 - [revisor] Marcar como salto un destello buscado | no se leyó el plan | cruzar con el plan antes de marcar.
+- [armador] Cámara puesta dentro/detrás de la casa del patio y salió una pared | el rancho es caja cerrada con fondo en z -9 y la hoja de la puerta tapa el vano | cámara interior entre z -8.9 y -8.4 con f 62-66, puerta desde 1.15 rad y ocultar el fondo cálido (z -7.6)
+- [armador] Dedo que toca algo salió como puño | brazo.poner curva todos los dedos y cachea la pose, curvar() a mano no dura | usar brazo.poner(..., {curva:1.5, indice:0.05, dir})
+- [armador] Lengua o detalle en el hocico del Coco quedó escondido | el hocico llega más adelante de lo supuesto | en coords de coco().c el frente del hocico está en z≈0.5; probar con un cuadro antes
+- [animador] Paneo entre los dos perros pasó por la cara enorme de Pulga y el brazo tapó el arranque de un arco | la trayectoria no se revisó contra lo que hay en el medio | correr a Pulga atrás o el arco por delante y mirar tira de 6 cuadros de cada cámara que viaja
+- [armador] Hundir la manta del set patio/adentro no se veía o asomaba la sábana como almohada | había otra malla DoubleSide antes (el techo) y la sábana es una caja debajo | buscar la manta por 1681 vértices y hundir a la vez una sábana de malla fina
