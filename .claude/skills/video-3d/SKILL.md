@@ -40,6 +40,7 @@ Si un tipo de agente `v3d-*` no aparece como disponible, usá `general-purpose` 
 1. **Pasa algo cada 2 segundos.** Un suceso es un cambio que se entiende sin sonido: alguien aparece, ataca, cae, se da vuelta, encuentra, pierde o reacciona. Un corte solo, un parpadeo o respirar no cuentan.
 2. **La cámara siempre en movimiento**: avance, giro, seguimiento o paneo suave y con motivo, en todas las tomas y también en las pausas. Suave: sin sacudir ni vibrar (el usuario ya rechazó la "licuadora").
 El plan (paso 2) lista el suceso de cada tramo de 2 s; antes del render, `python3 estilo3d/ep.py ritmo N` tiene que decir RITMO OK. El control comprueba la lista y la cámara; que el suceso se vea de verdad lo confirma el revisor.
+Técnicas de imagen (usuario, 29/12/2026): después de la hoja, `python3 estilo3d/ep.py tecnicas N` tiene que decir TECNICAS OK. Lo que hay que poner a mano: un reflejo planar visible (`sueloReflejo`, ver REFERENCIA.md), `borde` y `apert`/`foco` en las tomas.
 
 ## No negociable
 La animación muestra lo que dice la voz. Sin temblor. Transformaciones por compresión o deslizamiento. Monstruo oscuro, sin recuadro rojo. Voz local CosyVoice3. Sin gastar créditos de vidIQ. Siempre honesto con las notas y los defectos.

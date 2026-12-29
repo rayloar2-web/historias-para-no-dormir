@@ -1,6 +1,9 @@
 // motor: crea el renderer, carga la escena y dibuja el instante t (determinista)
 import { THREE } from './base.js';
 import { crearPost } from './post.js';
+import { instalarRealce, realzar, informe } from './realce.js';
+if (!new URLSearchParams(location.search).has('sinRealce') && !window.SIN_REALCE) instalarRealce();
+window.tecnicas = () => informe();
 const W = 720, H = 1280;
 const r = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true });
 r.setSize(W, H); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap; document.body.append(r.domElement);
@@ -35,7 +38,7 @@ window.medirEp = (lista) => lista.map(({ i, t }) => {
   ver(sc); return { t, id: EP.tomas[i].id, cam: red(EP.camera.position), dir: red(EP.camera.getWorldDirection(new THREE.Vector3())), pj: pjs };
 });
 window.cuadroEp = (i, t, g) => {
-  const o = EP.cuadro(i, t); EP.camera.updateProjectionMatrix(); EP.scene.updateMatrixWorld(true); EP.camera.updateMatrixWorld();
+  const o = EP.cuadro(i, t); if (!window.SIN_REALCE) realzar(EP.scene); EP.camera.updateProjectionMatrix(); EP.scene.updateMatrixWorld(true); EP.camera.updateMatrixWorld();
   post(EP.scene, EP.camera, { ...o, cuadro: g });
   const ov = (o.ov || []).map(a => { if (!a.at) return a; const p = a.at.clone().project(EP.camera); return { ...a, at: [(p.x + 1) / 2 * 1080, (1 - p.y) / 2 * 1920] }; });
   return [r.domElement.toDataURL('image/jpeg', 0.95), { id: o.id, ov, sub: o.sub ?? 0.70, subHasta: o.subHasta == null ? null : EP.tomas[i].t0 + o.subHasta }];

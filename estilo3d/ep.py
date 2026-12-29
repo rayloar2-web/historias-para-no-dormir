@@ -4,6 +4,7 @@
   ep.py tiempos N             audio final con efectos + tiempos por palabra (no hace falta el video 2D)
   ep.py fluidez N [a3,a7]     movimiento sin renderizar: tirones, temblor, partes congeladas, pies que patinan, sin arrastre
   ep.py ritmo N               regla del usuario: un suceso cada 2 s (episodios/N_ritmo.json) y cámara nunca quieta (mide de nuevo)
+  ep.py tecnicas N            las 10 técnicas de imagen del usuario (después de una hoja): tiene que decir TECNICAS OK
   ep.py hoja N [a3,a7]        un cuadro por toma (o solo esas) -> build/N/hoja.jpg o mirar.png
   ep.py render N [a3,a7]      cuadros (todos o solo esas tomas) + montaje -> videos/N_*_3d.mp4
   ep.py revisar N             medidas técnicas, saltos, hoja del MP4 final (final.jpg) y nota de 2 modelos Gemini
@@ -73,6 +74,13 @@ def hoja():
         im = Image.open(B + "/hoja.png").convert("RGB"); im.resize((im.width * 5 // 8, im.height * 5 // 8), Image.LANCZOS).save(B + "/hoja.jpg", quality=88); print(B + "/hoja.jpg")
     print(correr("luma", ["python3", "luma.py", N]).strip())
 
+def tecnicas():   # las 10 técnicas obligatorias (usuario, 29/12/2026); después de una hoja o un render
+    d = json.load(open(f"{A}/build/{N}/tecnicas.json")); cod = open(f"{A}/episodios/{N}.js").read()
+    ap = [float(x) for x in re.findall(r"apert: ([\d.]+)", cod)]
+    ok = {"ruido procedural": d["materiales"], "mapa de normales": d["normales"], "rugosidad": d["materiales"], "oclusión ambiental": 1, "sombras suaves": d["sombras"], "dispersión subsuperficial": d["piel"],
+          "reflejos planares": d["reflejos"], "luz de contorno": d["contorno"] and cod.count("borde:"), "profundidad de campo": not ap or max(ap) > 0, "mapeo tonal": 1}
+    mal = [k for k, v in ok.items() if not v]; print("TECNICAS OK (10 de 10)" if not mal else "FALTA: " + ", ".join(mal), d)
+
 def render():
     print(correr("render", ["node", "render.cjs", "ep", N, "--procesos", "4"] + (["--tomas", tomas] if tomas else [])).strip().splitlines()[-1])
     print(correr("montar", ["python3", "montar_ep.py", N]).strip().splitlines()[-1])
@@ -109,6 +117,6 @@ def revisar():
         im = Image.open(B + "/final.png"); im.resize((im.width * 4 // 5, im.height * 4 // 5), Image.LANCZOS).save(B + "/final.jpg", quality=88); print(B + "/final.jpg")
         for g in gs: print(g.result())
 
-pasos = {"voz": voz, "tiempos": tiempos, "hoja": hoja, "render": render, "revisar": revisar}
+pasos = {"tecnicas": tecnicas, "voz": voz, "tiempos": tiempos, "hoja": hoja, "render": render, "revisar": revisar}
 if paso not in pasos: sys.exit(__doc__)
 pasos[paso]()

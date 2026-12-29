@@ -6,7 +6,7 @@ const srv = http.createServer((q, r) => { if (q.url === '/') { r.setHeader('cont
 const tiempos = () => { try { return JSON.parse(fs.readFileSync(path.join(raiz, 'build/tiempos.json'))); } catch { return { dur: [5, 5, 5], marcas: [{}, {}, {}] }; } };
 async function abrir(puerto) {
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-  const p = await b.newPage(); p.setDefaultTimeout(0); p.on('pageerror', e => console.log('ERR', e.message)); p.on('console', m => { if (m.type() !== 'log') console.log(m.text().slice(0, 300)); });
+  const p = await b.newPage(); p.setDefaultTimeout(0); if (process.env.SIN_REALCE) await p.addInitScript(() => { window.SIN_REALCE = true; }); p.on('pageerror', e => console.log('ERR', e.message)); p.on('console', m => { if (m.type() !== 'log') console.log(m.text().slice(0, 300)); });
   await p.goto(`http://localhost:${puerto}/`); await p.waitForFunction('window.listo', null, { timeout: 20000 }); return { b, p };
 }
 const guardar = (fn, url) => fs.writeFileSync(fn, Buffer.from(url.slice(url.indexOf(',') + 1), 'base64'));

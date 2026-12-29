@@ -148,3 +148,8 @@ Punto de vista (sin probar): p=ojos (Pulga y2.2), ocultar al dueño.
 - `rio(sc)` → `{estado,salpicar,bote,altura,agua,PUERTA,luna,grupos}`; cámara far ≥160, expo ≈1. `estado(t,{lugar:'orilla'|'puente'|'pueblo',viento,niebla,luciernagas,calma,luna,lunaK,luzCara,borde,destello})`.
 - orilla: caminar en z≥2.6 (y=0; `altura.orilla(x,z)`), agua y=-.15 en z -13..2; Llorona en g.y=-.15. puente: tablero y=0, x±1.3, z±7, agua y=-1.6. pueblo: camino en z, puerta iluminada en `PUERTA` ≈[2.2,0,-7.7].
 - Antes de estado() en cada cuadro: `salpicar(t0,[x,0,z],k)` · `bote(x,z,rot,balanceo)` → grupo (largo 3.8, proa +z, piso y≈.1 local); sin llamarlo no se ve.
+
+## Realce de imagen (`lib/realce.js`, desde el 127; se aplica solo a todo material)
+- Ajustes por material en `userData`: `relieve` (0 a 1, ruido fino), `piel` (color: activa la luz que atraviesa la piel), `sss` (fuerza, 1), `contorno` (1.8), `sinRealce: true` para dejarlo afuera. Los `bumpMap` de canvas se convierten solos en mapas de normales.
+- `sueloReflejo(sc, { y, pos: [x, z], tam: [ancho, largo], fuerza: 0.9, charcos: 1, borroso: 0.25, color })` devuelve la malla (usar `.visible` por lugar). Charcos en calle o barro: charcos 1. Madera encerada o baldosa: charcos 0, borroso 0.6, fuerza 0.5. Uno visible a la vez: cada uno dibuja la escena de nuevo.
+- Con `SIN_REALCE=1 node render.cjs ...` se ve un episodio viejo como era. Comprobación: `ep.py tecnicas N`.

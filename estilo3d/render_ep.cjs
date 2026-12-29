@@ -21,6 +21,7 @@ module.exports = async ({ N, args, abrir, guardar, puerto, raiz, fs, FPS }) => {
       const nom = `${dir}/${String(f.g).padStart(5, '0')}`; guardar(nom + '.jpg', url); fs.writeFileSync(nom + '.json', JSON.stringify({ ...meta, t: f.t }));
       if (++hechos % 96 === 0) console.log(hechos, '/', lista.length, ((Date.now() - t0) / 1000 / hechos).toFixed(2), 's/cuadro');
     }
+    if (!k) fs.writeFileSync(`${B}/tecnicas.json`, JSON.stringify(await p.evaluate(() => window.tecnicas())));
     await b.close();
   }));
   console.log(`listo ${hechos} cuadros en ${((Date.now() - t0) / 1000).toFixed(0)} s`);
