@@ -38,3 +38,5 @@ Referencias (vistas y comentarios al 29/12): Elige Tu Destino, GNTgzMLk5tM "Tu b
 **No copiar** sus historias (bebé y monitor, mamá y audio, mamá en el ropero). Se copia la estructura.
 **Qué no se comprobó:** su retención no es pública; la descripción visual viene de Gemini, no la miré yo.
 **Idea para la parte 1 (127):** "Coco duerme en sus brazos. ¿Quién ladra afuera?" Dos Cocos; la leyenda es El Pombero, que según la tradición imita sonidos de animales (verificar en 2 fuentes antes del guion; que tome la forma de Coco es invento nuestro y se presenta como tal).
+
+**Votos (29/12):** se cuentan YouTube + Instagram juntos (ver INSTAGRAM.md).

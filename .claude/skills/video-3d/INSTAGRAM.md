@@ -1,0 +1,6 @@
+# Instagram (@cuentosquemuerden, desde el 29/12/2026, pedido del usuario)
+- El mismo video de YouTube, todos los días a las 21:07 de Argentina (Instagram no deja programar: se publica en el momento, por eso hay una tarea diaria). Windsor, cuenta 17841479787686504. raylo.shop NO se usa.
+- `instagram_create_video_post`: `video_url` = https://raw.githubusercontent.com/rayloar2-web/historias-para-no-dormir/main/videos/ARCHIVO.mp4, `is_ai_generated: true`, `share_to_feed: true`, `thumb_offset` en ms de un cuadro con el gancho y la amenaza a la vista.
+- Epígrafe: primera línea = la contradicción o pregunta del título (sin #shorts); después la pregunta para comentar; "Historia de terror para adultos. Contenido ficticio. Narración y animaciones generadas con IA."; 3 a 5 etiquetas (#terror #leyendas #cuentosdeterror #historiasdeterror y el nombre de la leyenda). Sin enlaces (no se pueden tocar): "El canal completo está en YouTube: Cuentos Que Muerden".
+- Serie ELEGÍ: los votos de Instagram se suman a los de YouTube, uno por persona y por red. Leer los comentarios de las dos antes de contar.
+- Publicar UNA sola vez por episodio: mirar `IG:` en videos.md y `get_action_history` antes. Si la llamada da error o se corta, mirar primero si salió.
