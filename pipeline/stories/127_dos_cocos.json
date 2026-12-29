@@ -9,12 +9,19 @@
   "Sale otro Coco, corriendo, embarrado, con el mismo collar rojo.",
   "Uno de los dos no es un perro. Y al final elegís vos.",
   "El embarrado le tironea el pijama. El limpio sigue dormido.",
+  "Le toca el hocico al que tiene en brazos. Está helado, como el barro.",
   "Pulga llama: ¡Coco! Y los dos levantan la cabeza a la vez.",
+  "El embarrado gruñe. Coco nunca le gruñó a Pulga.",
+  "Pero no le gruñe a ella. Le gruñe al que tiene en brazos.",
   "Cuentan que El Pombero, el duende peludo del monte, toma forma de animal para perderte.",
   "Pulga alumbra el barro. Detrás del que llegó hay huellas de pies descalzos.",
+  "Y las huellas no terminan ahí. Siguen hasta la puerta de su casa.",
+  "Adentro, al lado de su cama, hay otra. Todavía está mojada.",
   "Entonces una voz de hombre le susurra al oído: Tengo hambre.",
+  "Pulga mira a uno. Mira al otro. Ninguno abrió la boca.",
   "Se apaga el farol. Una mano peluda le agarra el brazo.",
   "Vuelve la luz. Los dos Cocos la miran. Y los dos mueven la cola.",
+  "Pulga pregunta: ¿dónde está el hueso? El embarrado mira el monte. El limpio, la casa.",
   "La A: entra a la casa con el limpio. Si es él, queda encerrada con él.",
   "La B: corre al monte con el embarrado. Si es él, no vuelve más.",
   "¿La A o la B? Comentá la letra. Lo que más se vote pasa en la parte dos."
@@ -42,12 +49,20 @@
   "COLA",
   "ENCERRADA",
   "MONTE",
-  "LETRA"
+  "LETRA",
+  "HELADO",
+  "GRUÑE",
+  "BRAZOS",
+  "PUERTA",
+  "CAMA",
+  "MOJADA",
+  "NINGUNO",
+  "HUESO"
  ],
- "scare_line": 8,
+ "scare_line": 14,
  "sfx": {
   "rain": false,
-  "subbass": 8
+  "subbass": 14
  },
  "bed_gain": 0.2,
  "voice_gain": 1.5,
@@ -68,13 +83,25 @@
   "9": 0.24,
   "10": 0.24,
   "11": 0.24,
-  "12": 0.24
+  "12": 0.24,
+  "13": 0.24,
+  "14": 0.24,
+  "15": 0.24,
+  "16": 0.24,
+  "17": 0.24,
+  "18": 0.24,
+  "19": 0.24
  },
  "gaps": {
-  "4": 0.3,
-  "7": 0.35,
-  "8": 0.9,
-  "9": 0.3
+  "5": 0.3,
+  "12": 0.35,
+  "14": 0.9,
+  "15": 0.3,
+  "4": 0.15,
+  "7": 0.2,
+  "11": 0.35,
+  "13": 0.35,
+  "16": 0.25
  },
  "cues": [
   {
@@ -106,82 +133,114 @@
   },
   {
    "type": "grunido",
-   "line": 4,
+   "line": 5,
    "word": 3,
    "var": 1,
    "gain": 0.25
   },
   {
    "type": "sub",
-   "line": 5,
+   "line": 8,
    "word": 3,
    "gain": 0.3
   },
   {
    "type": "sub",
-   "line": 7,
+   "line": 12,
    "word": 9,
    "gain": 0.35
   },
   {
    "type": "tap",
-   "line": 8,
+   "line": 14,
    "word": 3,
    "gain": 0.4
   },
   {
    "type": "sub",
-   "line": 8,
+   "line": 14,
    "word": 6,
    "gain": 0.4
   },
   {
    "type": "madera",
-   "line": 10,
+   "line": 17,
    "word": 2,
    "gain": 0.3
   },
   {
    "type": "agua",
-   "line": 11,
+   "line": 18,
    "word": 2,
    "var": 1,
    "gain": 0.3
   },
   {
    "type": "tap",
-   "line": 12,
+   "line": 19,
    "word": 0,
    "dt": 0.0,
    "gain": 0.22
   },
   {
    "type": "tap",
-   "line": 12,
+   "line": 19,
    "word": 0,
    "dt": 1.0,
    "gain": 0.22
   },
   {
    "type": "tap",
-   "line": 12,
+   "line": 19,
    "word": 0,
    "dt": 2.0,
    "gain": 0.22
   },
   {
    "type": "tap",
-   "line": 12,
+   "line": 19,
    "word": 0,
    "dt": 3.0,
    "gain": 0.22
   },
   {
    "type": "tap",
-   "line": 12,
+   "line": 19,
    "word": 0,
    "dt": 4.0,
    "gain": 0.22
+  },
+  {
+   "type": "clin",
+   "line": 4,
+   "word": 13,
+   "gain": 0.2
+  },
+  {
+   "type": "grunido",
+   "line": 6,
+   "word": 1,
+   "var": 0,
+   "gain": 0.35
+  },
+  {
+   "type": "grunido",
+   "line": 7,
+   "word": 7,
+   "var": 1,
+   "gain": 0.35
+  },
+  {
+   "type": "sub",
+   "line": 11,
+   "word": 7,
+   "gain": 0.35
+  },
+  {
+   "type": "sub",
+   "line": 13,
+   "word": 7,
+   "gain": 0.3
   }
  ],
  "voz": {
@@ -223,9 +282,31 @@
   },
   "12": {
    "seed": 7
+  },
+  "13": {
+   "seed": 7
+  },
+  "14": {
+   "seed": 7
+  },
+  "15": {
+   "seed": 7
+  },
+  "16": {
+   "seed": 7
+  },
+  "17": {
+   "seed": 7
+  },
+  "18": {
+   "seed": 7
+  },
+  "19": {
+   "seed": 7
   }
  },
  "tempo_linea": {
   "0": 1.28
- }
+ },
+ "serie": "elegi"
 }

@@ -140,11 +140,11 @@ export default async function (T) {
     const q = H.clone().multiplyScalar((1 - u) ** 2).addScaledVector(c, 2 * u * (1 - u)).addScaledVector(F, u * u); pu.torso.updateWorldMatrix(true, false); return pu.torso.localToWorld(q); };
 
   // =================== mitades de la pantalla partida ===================
-  const PA = () => T.lineas[10][0][1] - 0.06, PB = () => T.lineas[11][0][1] - 0.06, PF = () => T.lineas[12][0][1] - 0.06;
+  const PA = () => T.lineas[17][0][1] - 0.06, PB = () => T.lineas[18][0][1] - 0.06, PF = () => T.lineas[19][0][1] - 0.06;
   // A: adentro de la casa
   function casa(tg) {
     truco = null; casaA.visible = true;
-    const entra = W(10, 2), cierra = W(10, 5), llav = W(10, 13), el = W(10, 15), fin = PF();
+    const entra = W(17, 2), cierra = W(17, 5), llav = W(17, 13), el = W(17, 15), fin = PF();
     if (tg < fin) {
       const cerr = suave(cierra - 0.15, cierra + 0.45, tg), t0 = PA();
       hoja.rotation.y = 1.9 * (1 - cerr); hoja.position.x = 2.64; llave.rotation.z = -1.9 * ant(llav - 0.1, llav + 0.4, tg); cerrojo.position.x = -1.2 + 0.36 * ant(llav + 0.1, llav + 0.45, tg);
@@ -176,7 +176,7 @@ export default async function (T) {
   // B: el monte
   function selva(tg) {
     truco = null; casaA.visible = false;
-    const t0 = PB(), fin = PF(), mon = W(11, 4), emb = W(11, 7), vuel = W(11, 12);
+    const t0 = PB(), fin = PF(), mon = W(18, 4), emb = W(18, 7), vuel = W(18, 12);
     if (tg >= t0 && tg < fin) {
       const u = tg - t0, z = -7.5 + 1.35 * u;
       ponerPu(0, 0, 0, 0); caminar(pu, tg, { desde: [0.45, 0, -8.6], hasta: [0.45, 0, -8.6 + 1.45 * (fin - t0 + 0.4)], t0: t0 - 0.3, t1: fin + 0.4, zancada: 1.0, brio: 0.75 });
@@ -297,7 +297,7 @@ export default async function (T) {
         C([0.75, 2.75, 9.7], [1.0, 2.95, 10.8], [0.35, 0.5, 3.6], [0.35, 0.45, 3.6], k, 29);
         return { lugar: 'patio', expo: 1.18, apert: 1.3, foco: cam.position.distanceTo(V(0.5, 1.2, 3.6)), sub: 0.58, luzCara: luz([2, 3.5, 7], [0.4, 1.1, 3.6], 7, 0xfff0e4), borde: [rim([-2.4, 2.6, 2], 14), rim([2.8, 1.4, 4.6], 9, 0xffb060)] }; } },
     // ¡Coco! contrapicado
-    { id: 'a4a', en: [4, 0], foto: 0.74, pose: ({ t, k, tg, at }) => { const co_ = at(4, 2);
+    { id: 'a4a', en: [5, 0], foto: 0.74, pose: ({ t, k, tg, at }) => { const co_ = at(5, 2);
         ponerPu(...P); vivo(pu, tg, { semilla: 9, cuanto: 0.4 });
         const toma_ = campana(co_ - 0.45, co_ - 0.02, tg), grita = sube(co_, tg, 0.14) * (1 - suave(co_ + 0.45, co_ + 0.75, tg));
         caraEn(pu, t, [[0, 'preocupada'], [co_ - 0.3 - W.t0, 'bocanada', { dur: 0.15 }], [co_ - 0.02 - W.t0, 'grito', { dur: 0.1 }], [co_ + 0.55 - W.t0, 'preocupada']]); 
@@ -306,7 +306,7 @@ export default async function (T) {
         C([1.7, 0.8, 8.2], [0.9, 0.9, 7.1], [0.3, 2.0, 3.1], [0.3, 2.05, 3.1], k, 38);
         return { lugar: 'patio', expo: 1.15, apert: 2.0, sub: 0.8, luzCara: luz([1.6, 1.2, 7], [0.3, 2.2, 3.2], 7, 0xffe8d8), borde: [rim([-2.4, 3.8, 1.2], 14), rim([2.8, 3.4, 1.4], 11, 0xffb060)] }; } },
     // los dos levantan la cabeza a la vez
-    { id: 'a4b', en: [4, 3], foto: 0.9, pose: ({ t, k, tg, at }) => { const lev = at(4, 6), vez = at(4, 11);
+    { id: 'a4b', en: [5, 3], foto: 0.9, pose: ({ t, k, tg, at }) => { const lev = at(5, 6), vez = at(5, 11);
         const a = ant(lev - 0.1, lev + 0.4, tg), inc = ant(vez - 0.12, vez + 0.3, tg);
         ponerPu(...P); vivo(pu, tg, { semilla: 10, cuanto: 0.4 }); caraEn(pu, t, [[0, 'preocupada'], [lev - W.t0 + 0.2, 'sorpresa', { dur: 0.15 }], [vez - W.t0 + 0.15, 'miedo']], { mira: [pista(tg - lev, [[0.2, -0.5], [0.5, 0.45], [0.9, -0.5]]), -0.4] }); pu.cab.rotation.x += 0.2;
         upa({ tg, duerme: 1 - sube(lev, tg, 0.2) }); poner(coB, -0.66, 0, 4.35, 0.38, tg); coB.sentado(1);
@@ -316,16 +316,16 @@ export default async function (T) {
         C([-0.15, 2.0, 10.3], [0.05, 1.8, 9.2], [0.02, 1.25, 3.6], [0.02, 1.3, 3.6], k, 33);
         return { lugar: 'patio', expo: 1.18, apert: 1.6, sub: 0.82, luzCara: luz([1, 3, 8], [0, 1.2, 3.8], 9, 0xf0ecff), borde: [rim([-2.8, 2.6, 2], 14), rim([2.8, 2.8, 2], 11, 0xffb060)] }; } },
     // el Pombero cruza en cuatro patas
-    { id: 'a5a', en: [5, 0], foto: 0.8, pose: ({ t, k, tg, d, at }) => { const du = at(5, 5), para = sube(du - 0.15, tg, 0.3);
+    { id: 'a5a', en: [8, 0], foto: 0.8, pose: ({ t, k, tg, d, at }) => { const du = at(8, 5), para = sube(du - 0.15, tg, 0.3);
         pom.g.visible = true; pom.reposo(); pom.respirar(tg); pom.agachar(1); pom.sonreir(0.55); pom.borde(1.7);
         const x = pista(tg, [[W.t0 - 0.3, -3.0], [du - 0.25, -0.55], [du + 0.15, -0.3], [du + 3, -0.2]]);
         pom.caminar(Math.max(0, (x + 3.0) / 0.62)); pom.g.scale.setScalar(0.95); pom.g.position.set(x, 0, -2.2); pom.g.rotation.y = PI / 2 - 0.15 - 0.5 * para;
         const m = ant(du - 0.1, du + 0.35, tg); pom.mirar(-0.95 * m, 0.1 * m); pom.ojos(lerp(0.35, 1.3, sube(du, tg, 0.25)));
-        verOjos(0, [2.0, 2.6, -7.5], sube(at(5, 7), tg, 0.3) * 0.9);
+        verOjos(0, [2.0, 2.6, -7.5], sube(at(8, 7), tg, 0.3) * 0.9);
         C([0.9, 1.6, 6.3], [-0.3, 1.45, 4.3], [-0.9, 1.25, -2.2], [-0.15, 1.15, -2.2], k, 38);
         return { lugar: 'monte', expo: 1.25, apert: 1.5, foco: cam.position.distanceTo(pom.g.position), niebla: 1.4, lunaK: 1.1, luzCara: luz([2, 3.5, 2], [x, 1, -2.2], 6, 0x9cc8ff), borde: [rim([x - 1.6, 2.8, -4.0], 24), rim([x + 2.0, 2.2, -3.4], 18)] }; } },
     // se achata y la sombra ya es de perro
-    { id: 'a5b', en: [5, 9], foto: 0.55, pose: ({ t, k, tg, at }) => { const ani = at(5, 12), per = at(5, 14);
+    { id: 'a5b', en: [8, 9], foto: 0.55, pose: ({ t, k, tg, at }) => { const ani = at(8, 12), per = at(8, 14);
         tronco.visible = true; const ap = sube(W.t0 + 0.1, tg, 0.5), est = ant(ani - 0.2, ani + 0.3, tg), hunde = suave(per - 0.1, per + 0.4, tg);
         pom.g.visible = hunde < 0.97; pom.reposo(); pom.respirar(tg); pom.sonreir(0.8); pom.agachar(0.6); pom.comprimir(clamp(0.82 * ap - 0.55 * est + 0.75 * hunde)); pom.ojos(1.2); pom.mirar(-0.2, 0.1); pom.borde(1.6);
         pom.g.scale.setScalar(0.82); pom.g.position.set(-0.75, -0.28 * hunde, -0.45); pom.g.rotation.y = 0.5;
@@ -335,7 +335,7 @@ export default async function (T) {
         C([-0.55, 2.0, 6.4], [0.15, 1.6, 5.3], [0.15, 1.15, -1.0], [0.08, 1.05, -1.0], k, 39);
         return { lugar: 'monte', expo: 1.2, apert: 1.4, niebla: 1.0, luzCara: luz([-2.5, 3.5, 3], [-1, 0.6, -0.5], 7, 0x9cc8ff), borde: [rim([-2.8, 2.2, -1.8], 18), rim([3.2, 2.6, 0.6], 10)] }; } },
     // alumbra el barro
-    { id: 'a6a', en: [6, 0], foto: 0.85, pose: ({ t, k, tg, at }) => { const alu = at(6, 1), bar = at(6, 3);
+    { id: 'a6a', en: [9, 0], foto: 0.85, pose: ({ t, k, tg, at }) => { const alu = at(9, 1), bar = at(9, 3);
         const baja = suave(W.t0, W.t0 + 0.62, tg), suelta = suave(W.t0 + 0.55, W.t0 + 0.9, tg), agacha = campana(W.t0, W.t0 + 1.0, tg), toma_ = suave(W.t0 + 0.1, alu + 0.05, tg), lleva = suave(alu, bar + 0.25, tg);
         ponerPu(...P, -0.25); vivo(pu, tg, { semilla: 11, cuanto: 0.4 });
         const dy = -0.3 * agacha - 0.05 * lleva; pu.g.position.y += dy; pu.patas.forEach(p => p.poner(0.02, 0, 0, dy));
@@ -356,7 +356,7 @@ export default async function (T) {
         C([0.45, 5.1, 13.2], [-0.3, 4.6, 12.0], [-0.25, 0.85, 3.5], [-0.45, 0.65, 3.65], k, 39);
         return { lugar: 'patio', expo: 1.05, apert: 1.3, farol: 0.55, sub: 0.84, luzCara: luz([h.x + 0.5, 3.5, h.z + 1.5], [h.x - 0.9, 0, 3.0], 12, 0xffc890), borde: [rim([-3.2, 2.8, 1.8], 12), rim([2.6, 3, 2], 10, 0xffb060)] }; } },
     // cenital por la fila de huellas hasta las patas
-    { id: 'a6b', en: [6, 4], foto: 0.85, pose: ({ t, k, tg, at }) => { const h0 = at(6, 9), desc = at(6, 12);
+    { id: 'a6b', en: [9, 4], foto: 0.85, pose: ({ t, k, tg, at }) => { const h0 = at(9, 9), desc = at(9, 12);
         const baja = ant(desc - 0.05, desc + 0.4, tg);
         poner(coB, EMB[0], 0, EMB[1], EMB[2], tg); coB.sentado(0.45); coB.cara('neutra', [-0.1, -0.2 * baja]); coB.orejas(-baja); coB.cuello.rotation.x = 0.35 * baja; coB.cab.rotation.x += 0.2 * baja;
         hu.g.visible = true; const n = lerp(1, RUTA.length, suave(W.t0 - 0.1, desc + 0.05, tg));
@@ -369,7 +369,7 @@ export default async function (T) {
         C([-2.8, 5.0, 3.9], [-1.35, 4.6, 4.95], [-3.3, 0, 3.05], [-1.95, 0.05, 4.15], k, 40);
         return { lugar: 'patio', expo: 1.05, apert: 0.7, farol: 0.55, sub: 0.84, luzCara: luz([lx - 0.2, 1.7, lz + 0.1], [lx - 0.2, 0, lz], 6, 0xffb070), borde: [rim([-3.6, 2.4, 3.6], 10), rim([0.4, 2.4, 5.4], 9, 0xffb060)] }; } },
     // una voz al oído
-    { id: 'a7a', en: [7, 0], foto: 0.8, pose: ({ t, k, tg, at }) => { const voz = at(7, 2), oido = at(7, 8);
+    { id: 'a7a', en: [12, 0], foto: 0.8, pose: ({ t, k, tg, at }) => { const voz = at(12, 2), oido = at(12, 8);
         const dura = ant(voz - 0.08, voz + 0.25, tg);
         susurro(tg, dura, 0.12 * suave(voz, oido + 0.4, tg));
         caraEn(pu, t, [[0, 'preocupada'], [voz - W.t0, 'sorpresa', { dur: 0.15 }], [voz - W.t0 + 0.55, 'miedo']], { mira: [pista(tg - oido, [[-0.3, 0], [0.0, -0.55], [0.3, -0.55], [0.55, 0.55], [0.9, 0.55]]), 0] });
@@ -377,7 +377,7 @@ export default async function (T) {
         C([-0.55, 2.15, 11.6], [0.5, 1.75, 10.4], [0.28, 1.05, 3.35], [0.28, 1.08, 3.35], k, 37);
         return { lugar: 'patio', expo: 1.12, apert: 1.6, farol: 0.6, sub: 0.84, luzCara: luz([1.2, 2.6, 7.5], [0.3, 1.2, 3.3], 7, 0xffe0c8), borde: [rim([-2.6, 2.6, 1.6], 14), rim([2.8, 2.4, 1.8], 11, 0xffb060)] }; } },
     // detalle: dos hocicos y un ojo; se le cae el farolito
-    { id: 'a7b', en: [7, 9], foto: 0.85, pose: ({ t, k, tg, at }) => { const ham = at(7, 10);
+    { id: 'a7b', en: [12, 9], foto: 0.85, pose: ({ t, k, tg, at }) => { const ham = at(12, 10);
         const cae = tg - ham;
         susurro(tg, 1, 0.12 + 0.88 * suave(W.t0, ham + 0.6, tg));
         caraEn(pu, t, [[0, 'miedo'], [ham - W.t0 + 0.1, 'sorpresa', { dur: 0.15 }]], { mira: [pista(t, [[0, 0.5], [0.3, -0.5], [0.8, 0]]), 0] });
@@ -386,7 +386,7 @@ export default async function (T) {
         C([0.55, 1.9, 10.6], [0.15, 1.55, 9.7], [0.3, 1.2, 3.35], [0.28, 1.02, 3.4], k, 35);
         return { lugar: 'patio', expo: 1.12, apert: 2.2, farol: 0.6, sub: 0.84, foco: cam.position.distanceTo(V(0.3, 1.4, 3.6)), luzCara: luz([1, 2.4, 7], [0.3, 1.3, 3.4], 5, 0xffe0c8), borde: [rim([-2.4, 2.2, 2], 12), rim([2.6, 2.0, 2], 10, 0xffb060)] }; } },
     // se apaga el farol
-    { id: 'a8a', en: [8, 0], foto: 0.85, pose: ({ t, k, tg, at }) => { const ap = at(8, 1), fa = at(8, 3);
+    { id: 'a8a', en: [14, 0], foto: 0.85, pose: ({ t, k, tg, at }) => { const ap = at(14, 1), fa = at(14, 3);
         const f = 1 - 0.85 * campana(ap - 0.1, ap + 0.18, tg) - suave(ap + 0.28, ap + 0.42, tg);
         const para = suave(W.t0 + 0.05, W.t0 + 0.9, tg), dy = -0.64 * (1 - para);
         const atr = 0.42 * (1 - para); ponerPu(P[0], dy, P[2] - atr); vivo(pu, tg, { semilla: 12, cuanto: 0.5 });
@@ -398,7 +398,7 @@ export default async function (T) {
         C([-0.9, 3.3, 14.2], [0.8, 3.0, 12.2], [0.4, 1.7, 1.5], [0.35, 1.55, 1.8], k, 36);
         return { lugar: 'patio', expo: 1.2, apert: 0.9, foco: cam.position.distanceTo(V(0.3, 1.8, 3.1)), farol: clamp(f), sub: 0.8, luzCara: luz([2.5, 4.5, 8], [0.3, 1.8, 3.2], 6 * (1 - 0.3 * suave(ap, ap + 0.4, tg)), 0xa8c8ff), borde: [rim([-2.2, 3.6, 1.2], 18), rim([2.8, 3.2, 1.4], 14)] }; } },
     // la mano peluda le agarra el brazo
-    { id: 'a8b', en: [8, 4], foto: 0.62, pose: ({ t, k, tg, at }) => { const man = at(8, 5), agarra = at(8, 8), brazo_ = T.lineas[8][10][2];
+    { id: 'a8b', en: [14, 4], foto: 0.62, pose: ({ t, k, tg, at }) => { const man = at(14, 5), agarra = at(14, 8), brazo_ = T.lineas[14][10][2];
         const entra = suave(man - 0.35, agarra - 0.02, tg), cierra = clamp((tg - agarra + 0.08) / 0.8);
         const ve = suave(agarra + 0.05, agarra + 0.55, tg), abre = suave(brazo_ - 0.05, brazo_ + 0.25, tg), prep = campana(brazo_ + 0.15, brazo_ + 0.55, tg), tira = suave(brazo_ + 0.35, brazo_ + 0.85, tg);
         // tira hacia atrás y al costado con los dos pies clavados (las rodillas y el torso hacen el trabajo)
@@ -418,7 +418,7 @@ export default async function (T) {
         C([-0.95, 2.1, 9.6], [-0.55, 2.0, 8.0], [-0.12, 1.55, 3.3], [-0.02, 1.66, 3.4], 0.75 * sigue_ + 0.25 * k, 36, 34);
         return { lugar: 'patio', expo: 1.3, apert: 1.4, farol: 0, sub: 0.84, foco: cam.position.distanceTo(foco_), luzCara: luz([1, 3.2, 7.5], [-0.1, 1.6, 3.2], 9, 0xc0d4ff), borde: [rim([-2.6, 3, 1.4], 30), rim([2.6, 2.8, 2], 14)] }; } },
     // vuelve la luz: nada, y los dos la miran
-    { id: 'a9', en: [9, 0], foto: 0.85, pose: ({ t, k, tg, at }) => { const luzT = at(9, 2), miran = at(9, 7), cola = at(9, 13);
+    { id: 'a9', en: [15, 0], foto: 0.85, pose: ({ t, k, tg, at }) => { const luzT = at(15, 2), miran = at(15, 7), cola = at(15, 13);
         const f = suave(luzT - 0.15, luzT + 0.12, tg);
         ponerPu(...P); vivo(pu, tg, { semilla: 14, cuanto: 0.5 });
         const gira = ant(miran - 0.12, miran + 0.3, tg), m = sube(cola, tg, 0.3);
@@ -434,11 +434,11 @@ export default async function (T) {
         cam.position.set(0.28 + Math.sin(a) * r, lerp(3.3, 3.9, k), 3.4 + Math.cos(a) * r); foco = V(0.28, 0.7, 3.8); cam.fov = 36; cam.lookAt(foco);
         return { lugar: 'patio', expo: 1.12, apert: 0.8, farol: f, sub: 0.135, luzCara: luz([2.2, 4, 7.5], [0.3, 1.5, 3.4], lerp(3, 8, f), 0xfff0e4), borde: [rim([-3, 3, 1.6], 14), rim([3.2, 2.6, 2], 11, 0xffb060)] }; } },
     // La A
-    { id: 'a10', en: [10, 0], foto: 0.85, pose: ({ tg }) => partida(tg, 'A') },
+    { id: 'a10', en: [17, 0], foto: 0.85, pose: ({ tg }) => partida(tg, 'A') },
     // La B
-    { id: 'a11', en: [11, 0], foto: 0.85, pose: ({ tg }) => partida(tg, 'B') },
+    { id: 'a11', en: [18, 0], foto: 0.85, pose: ({ tg }) => partida(tg, 'B') },
     // ¿La A o la B? cuenta regresiva hasta el último cuadro
-    { id: 'a12', en: [12, 0], foto: 0.93, pose: ({ tg, d }) => partida(tg, null, 5 * clamp(1 - (tg - PF()) / (T.total - PF() - 0.05))) },
+    { id: 'a12', en: [19, 0], foto: 0.93, pose: ({ tg, d }) => partida(tg, null, 5 * clamp(1 - (tg - PF()) / (T.total - PF() - 0.05))) },
   ];
 
   // Pulga agachada en el piso, un perro sentado a cada lado: los hocicos a la altura de sus orejas, nadie flota
