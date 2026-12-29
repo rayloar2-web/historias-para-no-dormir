@@ -58,7 +58,7 @@ def opciones(d, o, t):   # pantalla partida A arriba / B abajo (motor: mitadB). 
     d.rectangle([0, H // 2 - 7, W, H // 2 + 7], fill=(255, 255, 255))
     c = o.get("cuenta")
     if c is not None:
-        x, y, r = W / 2, H / 2 - 112, 104; d.ellipse([x - r, y - r, x + r, y + r], fill=(10, 10, 16), outline=(90, 90, 100), width=16)
+        x, y, r = W - 140, H / 2 - 122, 104; d.ellipse([x - r, y - r, x + r, y + r], fill=(10, 10, 16), outline=(90, 90, 100), width=16)
         d.arc([x - r, y - r, x + r, y + r], -90, -90 + 360 * max(0, min(1, c / o.get("de", 5))), fill=(255, 214, 30), width=18)
         n = max(1, int(c + 0.999)); fr = (n - c) if c > 0 else 1; d.text((x, y + 3), str(n), font=F(int(118 * (1.25 - 0.25 * min(1, fr / 0.2)))), fill=(255, 255, 255), anchor="mm")
 def subtitulo(img, t, cy):

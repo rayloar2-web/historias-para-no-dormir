@@ -65,6 +65,12 @@ export default async function (T) {
   const hu = huellas(sc, RUTA, { y: 0.03, tam: 0.8, sep: 0.15, barro: true });
   // dónde se sienta cada uno desde que Pulga baja al limpio
   const EMB = [-1.45, 4.55, -0.65], SIT = [0.94, 3.45, -0.6];
+  const filoL = []; coL.g.traverse(m => { if (m.isMesh && m.material.isMeshStandardMaterial) { const q = m.material.clone(); q.userData.contorno = 7; filoL.push([m, m.material, q]); } });
+  const filo = v => filoL.forEach(([m, a, b]) => { m.material = v ? b : a; });
+  const orejasDe = co => [0.2, -0.27].map(x => co.c.children.find(o => o.isGroup && Math.abs(o.position.x - x) < 0.01));
+  const cruz = set.grupos.adentro.children.filter(m => m.isMesh && Math.abs(m.position.x - 0.15) < 0.01 && m.position.y > 3);
+  // últimas dos huellas: llegan hasta las patas del embarrado (cenital)
+  const huF = huellas(sc, [[-2.1, 3.96], [-1.87, 4.2], [-1.62, 4.43]], { y: 0.03, tam: 0.8, sep: 0.13, barro: true }); huF.g.visible = false; huF.pasos[0].visible = false;
 
   // ---------- tela del pijama estirada ----------
   const mPant = pu.torso.children.find(m => m.isMesh && m.material.map).material;
@@ -144,18 +150,32 @@ export default async function (T) {
   const fondoCasa = set.grupos.patio.children.find(o => o.isMesh && Math.abs(o.position.z + 7.6) < 0.01);
   // huella mojada junto a la cama, gota y reflejo que pasa
   const moj = extra(grupo(null, sc)), PIE = [0.02, 0.075, -0.55];
-  const charquito = mesh(new THREE.CircleGeometry(0.5, 48), std({ color: 0x14303a, roughness: 0.04, metalness: 0.75, emissive: 0x061820, transparent: true, opacity: 0.7 }), [PIE[0], PIE[1] - 0.008, PIE[2]], moj, { r: [-PI / 2, 0, 0.6], s: [0.72, 1.05, 1], cast: false });
+  // charquito de borde irregular, apenas más oscuro que la estera
+  const tCharco = textura(256, 256, c => { const r = azar(1273); c.clearRect(0, 0, 256, 256); c.filter = 'blur(2px)'; c.fillStyle = '#fff'; c.beginPath();
+    for (let i = 0; i <= 22; i++) { const a = i / 22 * 6.283, q = i % 22 ? 66 + r() * 52 : 92, x = 128 + Math.cos(a) * q, y = 128 + Math.sin(a) * q; i ? c.quadraticCurveTo(128 + Math.cos(a - 0.14) * q * 1.08, 128 + Math.sin(a - 0.14) * q * 1.08, x, y) : c.moveTo(x, y); } c.fill();
+    for (const [x, y, q] of [[30, 66, 9], [222, 190, 12], [206, 48, 6]]) { c.beginPath(); c.arc(x, y, q, 0, 7); c.fill(); } });
+  const charquito = mesh(new THREE.PlaneGeometry(1, 1), std({ color: 0x120e08, alphaMap: tCharco, roughness: 0.12, metalness: 0.25, transparent: true, opacity: 0.55, depthWrite: false }), [PIE[0], PIE[1] - 0.008, PIE[2]], moj, { r: [-PI / 2, 0, 0.6], s: [0.72, 1.05, 1], cast: false });
+  charquito.userData.noZ = true;
   const huM = huellas(moj, [[PIE[0], PIE[2]]], { y: PIE[1], tam: 1, sep: 0, barro: true }); huM.pasos[0].rotation.y = -1.9;
   const tSombrero = textura(256, 256, c => { c.clearRect(0, 0, 256, 256); c.filter = 'blur(5px)'; c.fillStyle = '#010304'; const el = (x, y, a, b) => { c.beginPath(); c.ellipse(x, y, a, b, 0, 0, 7); c.fill(); }; el(128, 112, 108, 30); el(128, 88, 52, 42); el(128, 158, 48, 48); el(128, 240, 84, 46); c.filter = 'blur(1px)'; c.fillStyle = '#ffd860'; el(108, 148, 9, 6); el(150, 148, 9, 6); });
   const reflejado = mesh(new THREE.PlaneGeometry(0.62, 0.62), Object.assign(new THREE.MeshBasicMaterial({ map: tSombrero, transparent: true, depthWrite: false }), { userData: { sinRealce: true } }), null, moj, { r: [-PI / 2, 0, 0], cast: false, recv: false }); reflejado.userData.noZ = true; reflejado.renderOrder = 6;
-  const gota = extra(mesh(esfera(0.045, 16, 12), std({ color: 0xbfeaf4, emissive: 0x3a7a88, roughness: 0.1 }), null, sc, { cast: false }));
+  const gota = extra(mesh(esfera(0.052, 20, 16), std({ color: 0xbfeaf4, emissive: 0x16363e, roughness: 0.05, transparent: true, opacity: 0.55 }), null, sc, { cast: false }));
+  { const q = sprite(new THREE.Color(3, 3.4, 3.6), 1, gota); q.position.set(-0.018, 0.018, 0.05); q.scale.setScalar(0.05); }
+  // sombra de la vela que se estira por la pared
+  const tVela = textura(128, 512, c => { c.clearRect(0, 0, 128, 512); c.filter = 'blur(5px)'; c.fillStyle = '#000';
+    c.beginPath(); c.moveTo(20, 512); c.quadraticCurveTo(44, 330, 46, 180); c.lineTo(82, 180); c.quadraticCurveTo(84, 330, 108, 512); c.fill();
+    c.beginPath(); c.ellipse(64, 180, 20, 9, 0, 0, 7); c.fill(); c.beginPath(); c.moveTo(64, 12); c.quadraticCurveTo(112, 130, 64, 170); c.quadraticCurveTo(22, 130, 64, 12); c.fill(); });
+  const gVela = new THREE.PlaneGeometry(0.85, 2.6); gVela.translate(0, 1.3, 0);
+  const sombraV = extra(mesh(gVela, Object.assign(new THREE.MeshBasicMaterial({ map: tVela, transparent: true, depthWrite: false }), { userData: { sinRealce: true } }), [-0.5, 1.15, -3.165], sc, { cast: false, recv: false })); sombraV.userData.noZ = true;
   // la manta se hunde (como si alguien se sentara)
   const manta = set.grupos.adentro.children.find(o => o.isMesh && o.geometry.attributes.position.count === 1681); // la de rayas (41×41)
   const sabana = set.grupos.adentro.children.find(o => o.isMesh && o.geometry.attributes.position.count === 1764 && Math.abs(o.position.y - 1.08) < 0.01);
   const sab2 = mesh(new THREE.BoxGeometry(2.7, 0.4, 2.16, 48, 1, 40), sabana.material, sabana.position.toArray(), set.grupos.adentro);   // con malla fina arriba, para poder hundirla
-  const hondo = (x, z, k) => { const dx = x + 1.05, dz = z + 1.15, g = Math.exp(-(dx * dx / 0.16 + dz * dz / 0.22)), a = Math.hypot(dx, dz); return k * (0.36 * g - 0.055 * Math.sin(a * 14) * Math.exp(-a * 1.8)); };
+  const hondo = (x, z, k) => { const dx = x + 1.05, dz = z + 1.15, g = Math.exp(-(dx * dx / 0.16 + dz * dz / 0.22)); return k * 0.38 * g; };
+  for (const m of [manta, sab2]) { m.material = m.material.clone(); m.material.vertexColors = true; m.geometry.setAttribute('color', new THREE.BufferAttribute(new Float32Array(m.geometry.attributes.position.count * 3).fill(1), 3)); }
   const blandas = [manta, sab2].map(m => ({ m, p: m.geometry.attributes.position, o: m.geometry.attributes.position.array.slice() }));
-  const hundir = k => { sabana.visible = k <= 0; sab2.visible = k > 0; blandas.forEach(({ m, p, o }) => { p.array.set(o); if (k > 0) for (let i = 0; i < p.count; i++) if (m === manta || p.getY(i) > 0) p.setY(i, p.getY(i) - hondo(p.getX(i) + m.position.x, p.getZ(i) + m.position.z, k)); p.needsUpdate = true; if (k > 0 || m === manta) m.geometry.computeVertexNormals(); }); };
+  const hundir = k => { sabana.visible = k <= 0; sab2.visible = k > 0; blandas.forEach(({ m, p, o }) => { p.array.set(o); if (k > 0) for (let i = 0; i < p.count; i++) if (m === manta || p.getY(i) > 0) p.setY(i, p.getY(i) - hondo(p.getX(i) + m.position.x, p.getZ(i) + m.position.z, k)); p.needsUpdate = true;
+    const c = m.geometry.attributes.color; for (let i = 0; i < p.count; i++) { const h = 1 - 0.55 * clamp(hondo(p.getX(i) + m.position.x, p.getZ(i) + m.position.z, k) / 0.38); c.setXYZ(i, h, h, h); } c.needsUpdate = true; if (k > 0 || m === manta) m.geometry.computeVertexNormals(); }); };
   // lengua del limpio (relamida)
   const lengua = extra(mesh(esfera(1, 20, 14), std({ color: 0xe0727c, roughness: 0.35, emissive: 0x2a0a0c }), null, coL.c, { cast: false }));
   // UN ojo del limpio: amarillo, pupila en raya y un halo chico
@@ -199,7 +219,8 @@ export default async function (T) {
 
   // =================== mitades de la pantalla partida ===================
   const PA = () => T.lineas[17][0][1] - 0.06, PB = () => T.lineas[18][0][1] - 0.06, PF = () => T.lineas[19][0][1] - 0.06;
-  // A: adentro de la casa
+  // A: adentro de la casa. El limpio levanta la cabeza y la mira (ambiguo: sin brillo), más grande y con filo de luz
+  const mirala = k => { coL.g.scale.setScalar(0.84); filo(true); coL.cuello.rotation.x = lerp(coL.cuello.rotation.x, -0.15, k); coL.cuello.rotation.y -= 0.75 * k; coL.cab.rotation.y -= 1.55 * k; coL.cab.rotation.x -= 0.06 * k; coL.cab.rotation.z += 0.22 * k; coL.ojos.forEach(o => o.mirar(-0.35 * k, 0.45 * k)); };
   function casa(tg) {
     truco = null; casaA.visible = true;
     const entra = W(17, 2), cierra = W(17, 5), llav = W(17, 13), el = W(17, 15), fin = PF();
@@ -211,22 +232,20 @@ export default async function (T) {
       pu.g.rotation.y = lerp(pu.g.rotation.y, 0.12, suave(entra + 0.8, entra + 1.7, tg)); vivo(pu, tg, { semilla: 6, cuanto: 0.4 });
       const susto = sube(llav, tg, 0.2); caraEn(pu, tg - t0, [[0, 'preocupada'], [llav - t0, 'sorpresa', { dur: 0.15 }], [llav + 0.8 - t0, 'miedo']], { mira: [0.55 * susto * (1 - sube(el, tg)), 0.05] });
       pu.cab.rotation.y += 0.55 * susto * (1 - sube(el - 0.1, tg)); pu.cab.rotation.x += 0.08 * golpe(llav, tg);
-      const ab = sube(el, tg, 0.35); upa({ duerme: 1 - ab, tg });
-      // abre los ojos de espaldas a ella: la cabeza gira hacia la puerta del cuarto, ella no lo ve
-      coL.cab.rotation.y -= 1.05 * ab; coL.cuello.rotation.x *= 1 - 0.55 * ab; ojL.forEach(o => { o.visible = ab > 0.3; o.scale.setScalar(ant(el, el + 0.45, tg)); });
+      const ab = sube(el, tg, 0.35); upa({ duerme: 1 - ab, tg, baja: 0.32 }); mirala(ab);
       C([0.55, 2.55, 8.9], [0.45, 2.4, 7.7], [0.55, 1.95, -0.8], [0.45, 1.85, -0.6], (tg - t0) / (fin - t0 + 0.2), 36);
     } else {
       const u = tg - fin; hoja.rotation.y = 0; llave.rotation.z = 0; cerrojo.position.x = -1.2;
       ponerPu(0.35, 0, -1.75, 0.35); vivo(pu, tg, { semilla: 6, cuanto: 0.5 });
       const duda = pista(u, [[0, 0], [0.5, 1], [1.6, 1], [2.2, 0.55], [2.9, 1], [4, 0.9]]);
-      upa({ duerme: 0, manos: [true, false], tg }); coL.cab.rotation.y -= 0.9; coL.cab.rotation.x -= 0.35; coL.cuello.rotation.x = -0.15; coL.cara('neutra', [-0.3, 0.3]);
+      upa({ duerme: 0, manos: [true, false], tg, baja: 0.32 }); coL.cara('neutra'); mirala(1);
       // mano derecha en el cerrojo
       pu.g.updateMatrixWorld(true); const c = pu.torso.worldToLocal(V(1.22, 2.02 + 0.03 * Math.sin(u * 2), -2.6));
       brazoPu(1, [lerp(0.55, c.x, duda), lerp(0.2, c.y, duda), lerp(0.4, c.z, duda)], 0.5, [0.3, -0.15, 0.1]);
       caraEn(pu, u, [[0, 'preocupada'], [1.5, 'trago'], [2.4, 'preocupada'], [fin < tg ? T.total - fin - 0.8 : 9, 'miedo']], { mira: [pista(u, [[0, 0.5], [1.3, 0.5], [1.8, -0.35], [3.2, -0.35], [3.6, 0.3]]), -0.1] });
       pu.cab.rotation.y += pista(u, [[0, 0.3], [1.4, 0.3], [1.9, -0.25], [3.2, -0.25], [3.7, 0.15]]);
       const ult = sube(T.total - 1.45, tg, 0.45);
-      C([0.35, 2.5, 7.0], [0.55, 2.3, 6.2], [0.35, 1.95, -1.9], [0.4, 1.95, -1.9], u / (T.total - fin + 0.1), 36);
+      C([0.39, 2.5, 7.0], [0.61, 2.3, 6.2], [0.39, 1.95, -1.9], [0.46, 1.95, -1.9], u / (T.total - fin + 0.1), 36);
       ojosEnPantalla(0, -0.74, 0.1, cam.position.distanceTo(V(-0.6, 2.6, -2.45)), ult * 1.15);
     }
     return { lugar: 'adentro', expo: 0.95, apert: 1.0, corte: 0.22, luzCara: luz([-1.5, 3.8, 4], [0.3, 2, -0.8], 10, 0xffd8b0), borde: [rim([-2.6, 3.4, -2.2], 9, 0xffa850), rim([2.8, 3.6, -1.6], 9)] };
@@ -240,7 +259,7 @@ export default async function (T) {
       ponerPu(0, 0, 0, 0); caminar(pu, tg, { desde: [0.45, 0, -8.6], hasta: [0.45, 0, -8.6 + 1.45 * (fin - t0 + 0.4)], t0: t0 - 0.3, t1: fin + 0.4, zancada: 1.0, brio: 0.75 });
       caraEn(pu, u, [[0, 'preocupada'], [emb - t0, 'miedo'], [vuel - t0, 'sorpresa', { dur: 0.15 }]], { mira: [-0.2, -0.1] });
       const zz = pu.g.position.z;
-      coB.g.visible = true; trotar(coB, tg, { desde: [-0.5, 0, -7.1], hasta: [-0.5, 0, -7.1 + 1.45 * (fin - t0 + 0.4)], t0: t0 - 0.3, t1: fin + 0.4 }); coB.respirar(tg); coB.boca(0.35);
+      coB.g.visible = true; trotar(coB, tg, { desde: [-0.5, 0, -7.1], hasta: [-0.5, 0, -7.1 + 1.45 * (fin - t0 + 0.4)], t0: t0 - 0.3, t1: fin + 0.4 }); coB.respirar(tg); coB.boca(0.35); coB.g.scale.setScalar(0.86);
       const mira = ant(emb - 0.12, emb + 0.35, tg) * (1 - sube(vuel + 0.1, tg)); coB.cab.rotation.y += 2.0 * mira; coB.cuello.rotation.y = 0.5 * mira; coB.cab.rotation.z += 0.2 * mira; coB.cuello.rotation.x -= 0.2 * mira;
       const cierra = suave(vuel - 0.2, vuel + 0.5, tg);
       ramas.forEach((g, i) => { const s = i ? 1 : -1; g.visible = true; g.position.set(s * (2.0 + 1.8 * (1 - cierra)) + 0.1 * s, 0, zz - 2.2 - 0.6 * cierra); g.rotation.y = s * 0.55 * (1 - cierra); g.rotation.z = s * 0.06 * golpe(vuel + 0.5, tg); });
@@ -253,7 +272,7 @@ export default async function (T) {
       pu.cab.rotation.y += pista(u, [[0, -0.3], [1.6, -0.3], [2.2, 0.15], [3.1, -0.3]]);
       const ladra = campana(1.0, 1.45, u) + campana(2.6, 3.05, u) + (tg < t0 ? 0 : campana(4.0, 4.4, u));
       const va = tg < t0 ? 0 : pista(u, [[0, 0], [1, 0], [2, -0.35], [3, 0], [4, -0.2]]);
-      poner(coB, -0.62, 0, 0.1 + va, 0.35 - 0.3 * ladra, tg); coB.cara('neutra'); coB.boca(0.8 * ladra); coB.cab.rotation.x -= 0.35 * ladra; coB.g.position.y = 0.16 * ladra; coB.menear(tg, 0.5);
+      poner(coB, -0.66, 0, 0.1 + va, 0.35 - 0.3 * ladra, tg); coB.g.scale.setScalar(0.86); coB.cara('neutra'); coB.boca(0.8 * ladra); coB.cab.rotation.x -= 0.35 * ladra; coB.g.position.y = 0.16 * ladra; coB.menear(tg, 0.5);
       C([0.4, 2.25, 8.2], [-0.2, 2.0, 7.2], [0, 1.55, -0.6], [-0.05, 1.5, -0.5], u / 5.5, 46);
       if (tg >= fin) ojosEnPantalla(1, 0.74, 0.22, 8.6, ult * 1.6);
     }
@@ -418,29 +437,30 @@ export default async function (T) {
     // de los ojos del embarrado sube en arco por el pijama
     { id: 'b7a', en: [7, 0], foto: 0.4, pose: ({ t, k, tg, d, at }) => { const paso = at(7, 3), ella = at(7, 5);
         const av = suave(paso - 0.15, paso + 0.3, tg);
-        ponerPu(0.3, 0, 2.75, -0.15); vivo(pu, tg, { semilla: 24, cuanto: 0.3 }); caraEn(pu, t, [[0, 'preocupada']], { mira: [-0.45, -0.45] }); pu.cab.rotation.x += 0.14; upa({ tg });
-        poner(coB, -0.62, 0, 4.25 - 0.28 * av, 2.55, tg); gruñir(coB, 1, tg); coB.cab.rotation.y += 0.25 * suave(ella - 0.3, ella + 0.2, tg); coB.g.position.y += 0.07 * campana(paso - 0.15, paso + 0.3, tg);
+        // ella más atrás, a la derecha; él de tres cuartos a cámara, mirando de reojo hacia arriba
+        ponerPu(0.92, 0, 3.6, -0.55); vivo(pu, tg, { semilla: 24, cuanto: 0.3 }); caraEn(pu, t, [[0, 'preocupada']], { mira: [-0.45, -0.45] }); pu.cab.rotation.x += 0.14; upa({ tg });
+        poner(coB, -0.55 + 0.1 * av, 0, 4.15, 0.95, tg); gruñir(coB, 1, tg); barro.poner(0.5); coB.cab.rotation.y -= 0.45; coB.cab.rotation.x -= 0.2; coB.ojos.forEach(o => o.mirar(0.45, 0.4)); coB.g.position.y += 0.07 * campana(paso - 0.15, paso + 0.3, tg);
         truco_(tg, { sienta: 0, esc: 0.6 });
-        const u = suave(0.12, 1, clamp(t / d)) * 0.75 + 0.25 * k, pasa = suave(0, 1, u);
-        coB.g.updateMatrixWorld(true); const ojo_ = mundo(coB.c, [0, 0.04, 0.3]);
-        const p0 = V(1.25, 0.72, 4.45), pm = V(2.9, 1.6, 4.9), p1 = V(1.9, 2.7, 6.9), l0 = ojo_, l1 = V(0.3, 2.05, 3.0);
-        const bz = (a, m, b, q) => a.clone().multiplyScalar((1 - q) ** 2).addScaledVector(m, 2 * q * (1 - q)).addScaledVector(b, q * q);
-        cam.position.copy(bz(p0, pm, p1, pasa)); foco = bz(l0, V(0.1, 1.1, 3.5), l1, pasa); cam.fov = lerp(30, 34, pasa); cam.lookAt(foco);
-        return { lugar: 'patio', expo: 1.2, apert: 2.2, sub: 0.82, luzCara: luz([2.6, 3, 5.5], [0.1, 1.4, 3.5], 8, 0xfff0e4), borde: [rim([-2.6, 2.6, 3], 14), rim([2.6, 2.4, 1.6], 11, 0xffb060)] }; } },
+        coB.g.updateMatrixWorld(true); const h = mundo(coB.c, [0, -0.02, 0.33]);
+        const u = suave(0.14, 1, clamp(t / d)) * 0.85 + 0.15 * k, an = lerp(0.12, -0.5, u), r = lerp(1.75, 4.9, u);
+        const mira_ = h.clone().lerp(V(0.32, 1.48, 3.95), suave(0, 0.85, u));
+        cam.position.set(mira_.x + Math.sin(an) * r, lerp(h.y + 0.12, 3.6, u), mira_.z + Math.cos(an) * r); foco = mira_; cam.fov = lerp(30, 34, u); cam.lookAt(mira_);
+        const lejos = V(0.92, 1.7, 3.8);
+        return { lugar: 'patio', expo: 1.2, apert: lerp(3.0, 1.4, u), foco: lerp(cam.position.distanceTo(h), cam.position.distanceTo(lejos), suave(0.3, 0.9, u)), sub: 0.82, luzCara: luz([0.2, 2.6, 6.2], [-0.4, 1.0, 4.2], 9, 0xfff0e4), borde: [rim([-2.6, 2.6, 3], 14), rim([2.6, 2.4, 1.6], 11, 0xffb060)] }; } },
     // termina en el limpio dormido: abre UN ojo
     { id: 'b7b', en: [7, 6], foto: 0.86, pose: ({ t, k, tg, d, at }) => { const bra = at(7, 12), ore = at(7, 9);
-        // abre 0,4 s y lo cierra antes de que ella baje la vista
-        const a0 = bra - 0.12, abre = suave(a0, a0 + 0.07, tg) * (1 - suave(a0 + 0.36, a0 + 0.43, tg)), mira = suave(a0 + 0.45, a0 + 0.68, tg);
-        ponerPu(...P); vivo(pu, tg, { semilla: 25, cuanto: 0.2 }); caraEn(pu, t, [[0, 'neutra'], [a0 + 0.5 - W.t0, 'concentrada', { dur: 0.15 }]], { mira: [lerp(-0.5, 0.45, mira), lerp(-0.1, -0.5, mira)] });
-        pu.cab.rotation.y += lerp(-0.3, 0.15, mira); pu.cab.rotation.x += 0.02 + 0.2 * mira;
-        upa({ tg }); coL.cab.rotation.y -= 1.25; coL.cab.rotation.z -= 0.12;
+        // abre 0,4 s: la luz baja un poco para que el amarillo se lea
+        const a0 = bra - 0.12, abre = suave(a0, a0 + 0.06, tg) * (1 - suave(a0 + 0.36, a0 + 0.43, tg));
+        ponerPu(...P); vivo(pu, tg, { semilla: 25, cuanto: 0.2 }); caraEn(pu, t, [[0, 'neutra']], { mira: [-0.4, -0.3] }); pu.cab.rotation.x -= 0.12;
+        upa({ tg, baja: 0.34 }); coL.cab.rotation.y -= 1.25; coL.cab.rotation.z -= 0.12;
         orejaDe(coL).rotation.z += 0.5 * golpe(ore, tg);
-        ojoA.visible = abre > 0.05; ojoA.position.set(-0.135, 0.047, 0.335); ojoA.scale.set(1, clamp(abre), 1);
+        ojoA.visible = abre > 0.05; ojoA.position.set(-0.135, 0.047, 0.345); ojoA.scale.set(1.45, 1.45 * clamp(abre), 1.2);
         truco_(tg, { sienta: 0, esc: 0.6 });
-        pu.g.updateMatrixWorld(true); coL.g.updateMatrixWorld(true); const h = mundo(coL.c, [-0.06, 0.02, 0.3]);
+        pu.g.updateMatrixWorld(true); coL.g.updateMatrixWorld(true); const h = mundo(coL.c, [-0.03, 0, 0.25]);
         const e = suave(W.t0, bra - 0.3, tg) * 0.85 + 0.15 * k;
-        C([h.x + 1.3, h.y + 1.15, h.z + 4.2], [h.x + 0.2, h.y + 0.25, h.z + 2.95], [h.x - 0.12, h.y + 0.5, h.z - 0.2], [h.x - 0.2, h.y + 0.28, h.z], e, 30);
-        return { lugar: 'patio', expo: 1.1, apert: 2.4, foco: cam.position.distanceTo(h), sub: 0.82, luzCara: luz([h.x + 1.5, 3, h.z + 2.5], h.toArray(), 4, 0xc8dcff), borde: [rim([-2.2, 2.6, 2], 13), rim([2.8, 2.2, 3], 10, 0xffb060)] }; } },
+        // el borde de arriba queda en el mentón de ella: nunca media cara
+        C([h.x + 0.55, h.y + 0.05, h.z + 3.75], [h.x + 0.1, h.y - 0.05, h.z + 3.3], [h.x + 0.03, h.y - 0.34, h.z], [h.x, h.y - 0.3, h.z], e, 30);
+        return { lugar: 'patio', expo: 1.1 - 0.22 * abre, apert: 2.4, foco: cam.position.distanceTo(h), sub: 0.82, luzCara: luz([h.x + 1.5, 3, h.z + 2.5], h.toArray(), 4 - 1.5 * abre, 0xc8dcff), borde: [rim([-2.2, 2.6, 2], 13), rim([2.8, 2.2, 3], 10, 0xffb060)] }; } },
     // el Pombero cruza en cuatro patas
     { id: 'a5a', en: [8, 0], foto: 0.8, pose: ({ t, k, tg, d, at }) => { const du = at(8, 5), para = sube(du - 0.15, tg, 0.3);
         pom.g.visible = true; pom.reposo(); pom.respirar(tg); pom.agachar(1); pom.sonreir(0.55); pom.borde(1.7);
@@ -483,16 +503,18 @@ export default async function (T) {
         return { lugar: 'patio', expo: 1.05, apert: 1.3, farol: 0.55, sub: 0.84, luzCara: luz([h.x + 0.5, 3.5, h.z + 1.5], [h.x - 0.9, 0, 3.0], 12, 0xffc890), borde: [rim([-3.2, 2.8, 1.8], 12), rim([2.6, 3, 2], 10, 0xffb060)] }; } },
     // cenital por la fila de huellas hasta las patas
     { id: 'a6b', en: [9, 4], foto: 0.85, pose: ({ t, k, tg, at }) => { const h0 = at(9, 9), desc = at(9, 12);
-        const baja = ant(desc - 0.05, desc + 0.4, tg);
-        poner(coB, EMB[0], 0, EMB[1], EMB[2], tg); coB.sentado(0.45); coB.cara('neutra', [-0.1, -0.2 * baja]); coB.orejas(-baja); coB.cuello.rotation.x = 0.35 * baja; coB.cab.rotation.x += 0.2 * baja;
+        const baja = ant(desc - 0.05, desc + 0.3, tg);
+        // levanta la cara a cámara (orejas paradas) y las deja caer de golpe suave
+        poner(coB, EMB[0], 0, EMB[1], EMB[2], tg); coB.sentado(0.45); coB.cara('neutra', [0.1, 0.35]); coB.orejas(lerp(0.9, -1, baja)); coB.cuello.rotation.x = -0.15 + 0.1 * baja; coB.cab.rotation.x += -0.55 + 0.12 * baja; coB.cab.rotation.y += 0.25;
+        huF.g.visible = true; const nf = suave(desc - 0.45, desc - 0.05, tg) * 2; huF.pasos.forEach((p, i) => { if (!i) return; const u = clamp(nf - i + 1); p.visible = u > 0.01; p.scale.setScalar(0.8 * (1 + 0.2 * (1 - u))); p.luz(0.8 * u); });
         hu.g.visible = true; const n = lerp(1, RUTA.length, suave(W.t0 - 0.1, desc + 0.05, tg));
         // el farolito las recorre de a una: la que tiene la luz encima brilla más
         const foco_ = lerp(0, RUTA.length - 1, avance(clamp((tg - W.t0) / (desc + 0.4 - W.t0))));
         hu.pasos.forEach((p, i) => { const u = clamp(n - i); p.visible = u > 0; p.scale.setScalar(0.8 * (1 + 0.2 * (1 - u))); p.luz(u * (0.38 + 0.62 * Math.exp(-(((i - foco_) / 1.1) ** 2)))); });
         const j = Math.min(RUTA.length - 2, Math.floor(foco_)), f = foco_ - j, lx = lerp(RUTA[j][0], RUTA[j + 1][0], f), lz = lerp(RUTA[j][1], RUTA[j + 1][1], f);
-        ponerPu(...P, -0.5); vivo(pu, tg, { semilla: 11, cuanto: 0.4 }); caraEn(pu, t, [[0, 'miedo']], { mira: [-0.45, -0.45] }); brazoPu(0, [-0.8, 0.26, 0.75], 0.9, [-0.16, -0.04, 0.0]); conFarol(0, tg, 0.5);
-        poner(coL, SIT[0], 0, SIT[1], SIT[2], tg); coL.sentado(1);
-        C([-2.8, 5.0, 3.9], [-1.35, 4.6, 4.95], [-3.3, 0, 3.05], [-1.95, 0.05, 4.15], k, 40);
+        // solo huellas y perro (ella quedaba cortada en el borde). Orejas grandes: bien paradas y caen a los costados
+        const [o1, o2] = orejasDe(coB); o1.scale.setScalar(1.6); o2.scale.setScalar(1.45); o1.rotation.z = lerp(0.1, -2.1, clamp(baja)); o2.rotation.z = lerp(-2.3, 0.1, clamp(baja));
+        C([-2.8, 5.0, 3.9], [-0.52, 4.3, 7.0], [-3.3, 0, 3.05], [-1.44, 0.2, 4.15], k, 40);
         return { lugar: 'patio', expo: 1.05, apert: 0.7, farol: 0.55, sub: 0.84, luzCara: luz([lx - 0.2, 1.7, lz + 0.1], [lx - 0.2, 0, lz], 6, 0xffb070), borde: [rim([-3.6, 2.4, 3.6], 10), rim([0.4, 2.4, 5.4], 9, 0xffb060)] }; } },
     // el farolito sigue las huellas hacia la casa
     { id: 'b10a', en: [10, 0], foto: 0.85, pose: ({ t, k, tg, d, at }) => { const ter = at(10, 4), sig = at(10, 6);
@@ -502,34 +524,33 @@ export default async function (T) {
         caraEn(pu, t, [[0, 'concentrada'], [ter - W.t0 + 0.1, 'sorpresa', { dur: 0.2 }], [sig - W.t0 + 0.4, 'preocupada']], { mira: [-0.45, -0.45] }); pu.cab.rotation.x += 0.16; pu.cab.rotation.y -= 0.2;
         brazoPu(1, [0.64, 0.22, 0.7], 0.9, [0.16, -0.04, 0.0]); const h = conFarol(1, tg, 1.3);
         for (const [co, x, z, s] of [[coL, 1.4, 3.9, -1], [coB, -2.0, 4.0, 1]]) { poner(co, x, 0, z, PI - s * 0.5, tg); co.sentado(1); co.cara('alerta'); }
-        truco_(tg);
+        coB.g.visible = false; truco_(tg);
         C([-3.1, 2.3, 6.6], [-2.4, 2.0, 4.0], [0.25, 0.85, 1.2], [0.5, 0.85, -1.0], k, 46);
         return { lugar: 'patio', expo: 1.1, apert: 1.6, farol: 0.6, sub: 0.84, foco: cam.position.distanceTo(h), luzCara: luz([h.x - 0.6, 2.6, h.z + 0.6], [h.x - 0.5, 0, h.z - 0.8], 12, 0xffb870), borde: [rim([-3.2, 2.6, -0.5], 14), rim([2.8, 2.8, 1], 10, 0xffb060)] }; } },
     // desde adentro: la puerta se abre sola
     { id: 'b10b', en: [10, 6], foto: 0.85, pose: ({ t, k, tg, at }) => { const pue = at(10, 9), casa_ = at(10, 12);
-        const abre = 1.15 + 0.1 * suave(W.t0, pue - 0.2, tg) + 0.45 * ant(pue - 0.12, pue + 0.55, tg);
+        const abre = 1.4 + 0.06 * suave(W.t0, pue - 0.2, tg) + 0.42 * ant(pue - 0.12, pue + 0.55, tg);
         verHuellas(RUTA2.length, 0.9); frente.visible = true;
         ponerPu(0.55, 0, -0.5, PI + 0.15); vivo(pu, tg, { semilla: 27, cuanto: 0.5 }); caraEn(pu, t, [[0, 'preocupada'], [pue - W.t0 + 0.2, 'miedo']]); pu.torso.rotation.x -= 0.1 * golpe(pue + 0.2, tg);
         brazoPu(0, [-0.62, 0.2, 0.6], 0.9, [-0.16, -0.04, 0.0]); conFarol(0, tg, 1.0);
         for (const [co, x, z, s] of [[coL, 1.55, -0.2, -1], [coB, -0.4, -0.1, 1]]) { poner(co, x, 0, z, PI + s * 0.25, tg); co.sentado(1); co.cara('neutra', [0, 0.2]); co.cab.rotation.x -= 0.2 * suave(casa_ - 0.1, casa_ + 0.2, tg); co.cab.rotation.z += s * 0.3 * ant(casa_ - 0.1, casa_ + 0.25, tg); }
         truco_(tg);
         C([0.8, 2.9, -8.9], [0.92, 2.65, -8.4], [0.85, 0.9, -2.0], [0.88, 0.9, -2.0], k, 66, 62);
-        return { lugar: 'patio', expo: 0.92, apert: 1.0, farol: 0.6, puerta: clamp((abre - 1.15) * 1.9), sub: 0.84, despues: () => { hojaCasa.rotation.y = abre; fondoCasa.visible = false; }, foco: cam.position.distanceTo(V(0.6, 1.5, -0.5)), luzCara: luz([1.6, 4, -4.5], [0.5, 1.2, -0.3], 10, 0xdce8ff), borde: [rim([-2.4, 3.2, -2.4], 18), rim([3, 3, -2], 14, 0xffb060)] }; } },
+        return { lugar: 'patio', expo: 0.92, apert: 1.0, farol: 0.6, puerta: clamp((abre - 1.38) * 2.2), sub: 0.84, despues: () => { hojaCasa.rotation.y = abre; fondoCasa.visible = false; }, foco: cam.position.distanceTo(V(0.6, 1.5, -0.5)), luzCara: luz([1.6, 4, -4.5], [0.5, 1.2, -0.3], 10, 0xdce8ff), borde: [rim([-2.4, 3.2, -2.4], 18), rim([3, 3, -2], 14, 0xffb060)] }; } },
     // adentro: la cama vacía y otra huella
-    { id: 'b11a', en: [11, 0], foto: 0.9, pose: ({ t, k, tg, at }) => { const cama = at(11, 5), otra = at(11, 7);
-        const tiembla = campana(cama - 0.1, cama + 0.2, tg) * 0.55 + campana(cama + 0.25, cama + 0.55, tg) * 0.35;
-        const sale = ant(otra - 0.2, otra + 0.15, tg), baja = suave(W.t0 + 0.2, otra + 0.1, tg);
-        moj.visible = sale > 0.01; moj.scale.set(1, 1, 1); reflejado.visible = false; huM.pasos[0].visible = true; huM.pasos[0].scale.setScalar(1.25 * (1 + 0.3 * (1 - clamp(sale)))); huM.pasos[0].luz(0.9 * clamp(sale)); charquito.scale.set(0.72 * sale, 1.05 * sale, 1);
-        ondear(tg, otra, [PIE[0], 0.09, PIE[2]], 0.6);
+    { id: 'b11a', en: [11, 0], foto: 0.9, pose: ({ t, k, tg, at }) => { const lado = at(11, 2), cama = at(11, 5), otra = at(11, 7);
+        const tiembla = campana(lado - 0.12, lado + 0.4, tg) * 0.45 + campana(cama - 0.1, cama + 0.2, tg) * 0.55 + campana(cama + 0.25, cama + 0.55, tg) * 0.35;
+        const sale = ant(otra - 0.2, otra + 0.15, tg), baja = suave(W.t0 + 0.2, otra + 0.1, tg), estira = suave(lado - 0.15, lado + 0.75, tg);
+        cruz.forEach(m => m.visible = false); sombraV.visible = estira > 0.01; sombraV.scale.set(1.3 + 0.3 * estira, 0.3 + 1.05 * estira, 1); sombraV.rotation.z = 0.04 + 0.2 * estira; sombraV.material.opacity = 0.85 * suave(lado - 0.15, lado + 0.1, tg);
+        moj.visible = sale > 0.01; moj.scale.set(1, 1, 1); reflejado.visible = false; huM.pasos[0].visible = true; huM.pasos[0].scale.setScalar(1.25 * (1 + 0.3 * (1 - clamp(sale)))); huM.pasos[0].luz(0.9 * clamp(sale)); charquito.scale.set(0.72 * sale + 0.001, 1.05 * sale + 0.001, 1);
         C([1.3, 3.7, 4.6], [1.0, 3.0, 2.7], [-1.3, 1.75, -2.0], [-0.45, 0.45, -0.9], 0.85 * baja + 0.15 * k, 46);
         return { lugar: 'adentro', expo: 1.05, apert: 1.2, farol: 1 - tiembla, sub: 0.82, foco: cam.position.distanceTo(V(-0.8, 0.8, -1.2)), luzCara: luz([1.5, 3.4, 1.5], [-0.3, 0, -0.6], 8, 0xffd0a0), borde: [rim([-3.4, 3, 0.4], 10, 0x9cc8ff), rim([2.6, 2.6, -1.6], 10, 0xffa850)] }; } },
     // la huella mojada: una gota, un reflejo que pasa y la manta que se hunde
     { id: 'b11b', en: [11, 8], foto: 0.82, pose: ({ t, k, tg, at }) => { const est = at(11, 9), mo = at(11, 10);
-        moj.visible = true; charquito.scale.set(0.72, 1.05, 1); huM.pasos[0].visible = true; huM.pasos[0].scale.setScalar(1.25); huM.pasos[0].luz(0.85 + 0.15 * golpe(W.t0 + 0.4, tg));
+        const gt = 0.06 * golpe(W.t0 + 0.38, tg); moj.visible = true; charquito.scale.set(0.72 * (1 + gt), 1.05 * (1 + gt), 1); huM.pasos[0].visible = true; huM.pasos[0].scale.setScalar(1.25); huM.pasos[0].luz(0.85 + 0.15 * golpe(W.t0 + 0.4, tg));
         const cae = clamp((tg - W.t0) / 0.38); gota.visible = cae < 1; gota.position.set(PIE[0] + 0.06, 1.0 - 0.92 * cae * cae, PIE[2] + 0.1); gota.scale.set(1, 1 + 0.9 * cae, 1);
-        ondear(tg, W.t0 + 0.38, [PIE[0] + 0.06, 0.09, PIE[2] + 0.1], 0.5);
         const pasa = clamp((tg - est + 0.25) / 0.9); reflejado.visible = pasa > 0 && pasa < 1; reflejado.position.set(PIE[0] + 0.55 - 1.1 * pasa, 0.092, PIE[2] + 0.02); reflejado.material.opacity = 0.93 * Math.sin(PI * pasa) ** 0.5;
-        hundir(ant(mo - 0.15, mo + 0.3, tg));
+        hundir(suave(mo - 0.2, mo + 0.6, tg));
         C([2.2, 3.55, 1.6], [1.85, 3.2, 1.2], [-0.45, 0.55, -0.85], [-0.55, 0.65, -0.95], k, 50);
         manta.geometry.computeBoundingBox(); return { lugar: 'adentro', expo: 1.05, apert: 1.4, farol: 0.9, sub: 0.84, foco: cam.position.distanceTo(V(-0.35, 0.5, -0.85)), luzCara: luz([1, 2.6, 0.8], [-0.4, 0.5, -0.9], 6, 0xffd0a0), borde: [rim([-3, 2.6, 0.6], 12, 0x9cc8ff), rim([2.2, 1.6, -1.8], 12, 0xffa850)] }; } },
     // una voz al oído
@@ -561,14 +582,14 @@ export default async function (T) {
         return { lugar: 'patio', expo: 1.12, apert: 1.6, farol: 0.6, sub: 0.82, luzCara: luz([1.5, 3.6, 7.5], [0.3, 1.2, 3.3], 7, 0xffe0c8), borde: [rim([-2.8, 2.8, 1.4], 15), rim([2.8, 2.6, 1.6], 11, 0xffb060)] }; } },
     // ninguno abrió la boca
     { id: 'b13b', en: [13, 7], foto: 0.72, pose: ({ t, k, tg, at }) => { const nin = at(13, 7), boc = at(13, 10);
-        susurro(tg, 1, 0); coB.g.position.set(-0.8, 0, 3.75); coB.g.rotation.y = 0.3; coL.g.position.set(1.4, 0, 3.75); coL.g.rotation.y = -0.3; pu.g.position.z -= 1.05; caraEn(pu, t, [[0, 'trago']], { mira: [pista(tg - boc, [[-0.5, -0.55], [-0.1, 0.55]]), 0] });
+        susurro(tg, 1, 0); coB.g.position.set(-0.5, 0, 3.75); coB.g.rotation.y = 0.3; coL.g.position.set(1.1, 0, 3.75); coL.g.rotation.y = -0.3; pu.g.visible = false;   // solo hocicos: la cara de ella no se cruza
         coB.cab.rotation.y += 0.18 * ant(nin, nin + 0.35, tg);
         // el limpio se relame despacio
-        const u = clamp((tg - boc + 0.35) / 0.75); lengua.visible = u > 0 && u < 1; const sal = Math.sin(PI * u) ** 0.6;
+        const u = clamp((tg - boc + 0.12) / 0.72); lengua.visible = u > 0 && u < 1; const sal = Math.sin(PI * u) ** 0.6;
         lengua.position.set(lerp(-0.09, 0.09, suave(0, 1, u)), -0.108 + 0.03 * Math.sin(PI * u), 0.5 + 0.035 * sal); lengua.scale.set(0.062 * sal + 0.001, 0.042 * sal + 0.001, 0.06 * sal + 0.001);
         coL.cab.rotation.x -= 0.08 * sal;
         truco_(tg);
-        coB.g.updateMatrixWorld(true); coL.g.updateMatrixWorld(true); const a = mundo(coB.c, [0, -0.02, 0.36]), b = mundo(coL.c, [0, -0.02, 0.36]), q = suave(boc - 0.75, boc - 0.15, tg);
+        coB.g.updateMatrixWorld(true); coL.g.updateMatrixWorld(true); const a = mundo(coB.c, [0, -0.02, 0.36]), b = mundo(coL.c, [0, -0.02, 0.36]), q = suave(W.t0 + 0.08, boc + 0.08, tg);
         const m = a.clone().lerp(b, q);
         C([a.x + 0.3, a.y + 0.12, a.z + 2.5], [b.x - 0.3, b.y + 0.08, b.z + 2.3], [a.x, a.y, a.z], [b.x, b.y, b.z], 0.82 * q + 0.18 * k, 27);
         return { lugar: 'patio', expo: 1.1, apert: 3.0, farol: 0.6, sub: 0.82, foco: cam.position.distanceTo(m), luzCara: luz([0.3, 2.4, 7], m.toArray(), 5, 0xffe0c8), borde: [rim([-2.4, 2.4, 2], 12), rim([2.8, 2.2, 2], 10, 0xffb060)] }; } },
@@ -618,8 +639,8 @@ export default async function (T) {
           if (m > 0) co.cola.rotation.set(-1.0 * m, 0, 1.0 * Math.sin((tg - cola) * 8) * m); }
         trucoPom(tg, { agache: 0.3, sienta: 1, cabeza: 0.15, alto: 0, esc: 0.68 });
         const a = lerp(-0.18, 0.2, avance(k)), r = lerp(9.2, 10.4, avance(k));
-        cam.position.set(0.28 + Math.sin(a) * r, lerp(3.3, 3.9, k), 3.4 + Math.cos(a) * r); foco = V(0.28, 0.7, 3.8); cam.fov = 36; cam.lookAt(foco);
-        return { lugar: 'patio', expo: 1.12, apert: 0.8, farol: f, sub: 0.135, luzCara: luz([2.2, 4, 7.5], [0.3, 1.5, 3.4], lerp(3, 8, f), 0xfff0e4), borde: [rim([-3, 3, 1.6], 14), rim([3.2, 2.6, 2], 11, 0xffb060)] }; } },
+        cam.position.set(0.28 + Math.sin(a) * r, lerp(3.3, 3.9, k), 3.4 + Math.cos(a) * r); foco = V(0.28, 0.88, 3.8); cam.fov = 36; cam.lookAt(foco);
+        return { lugar: 'patio', expo: 1.12, apert: 0.8, farol: f, sub: 0.092, luzCara: luz([2.2, 4, 7.5], [0.3, 1.5, 3.4], lerp(3, 8, f), 0xfff0e4), borde: [rim([-3, 3, 1.6], 14), rim([3.2, 2.6, 2], 11, 0xffb060)] }; } },
     // ¿dónde está el hueso?
     { id: 'b16a', en: [16, 0], foto: 0.85, pose: ({ t, k, tg, at }) => { const pre = at(16, 1), hue = at(16, 5);
         const sube_ = ant(hue - 0.2, hue + 0.2, tg), h = clamp(sube_, -0.2, 1.2);
@@ -690,7 +711,7 @@ export default async function (T) {
     ramas.forEach(g => g.visible = false); sueltos.forEach(q => q.visible = false); sombras.forEach(q => q.visible = false);
     matas.forEach(m => { m.rotation.set(0, 0, 0); m.scale.setScalar(1); m.visible = true; });
     chapa.scale.setScalar(1);
-    extras.forEach(o => o.visible = false); coL.c.position.copy(cPos); hundir(0);
+    extras.forEach(o => o.visible = false); coL.c.position.copy(cPos); hundir(0); filo(false); orejasDe(coB).forEach(o => o.scale.setScalar(1)); cruz.forEach(m => m.visible = true); barro.poner(1); huF.g.visible = false;
   };
 
   return { scene: sc, camera: cam, tomas, mitades: { B: { pose: ({ tg }) => ({ ...selva(tg), mitad: true }) } }, cuadro(i, tg, q = tomas[i]) {
