@@ -8,6 +8,9 @@ Reparto: **vos (Opus) dirigís y decidís**; los agentes Sonnet leen, programan 
 
 **DESDE EL 29/12/2026: serie "ELEGÍ"** (pedido del usuario): historias por partes en las que el público vota A o B en los comentarios y se hace la más votada. Leé `ELEGI.md` (en esta carpeta) antes del paso 1: cambia el calendario y el final de cada guion.
 
+**MEMORIA DE ERRORES (usuario, 29/12/2026), también para vos que dirigís:** antes de empezar, `python3 estilo3d/ep.py errores direccion`. Cada agente lee los suyos al arrancar y guarda lo que corrigió al terminar (`aprender`). Cada vez que rechaces algo de un agente, lo marque Gemini o lo diga el usuario, guardalo en el rol que debió evitarlo. Si un error se repite, no alcanza con anotarlo: agregá un control a `ep.py control`. `control N` corre solo antes de la voz y frena el render.
+**DURACIÓN:** serie ELEGÍ, 80 a 100 s (`"serie": "elegi"` en el JSON); historias sueltas, 50 a 58 s.
+
 ## Reglas de ahorro
 - No leas `lib/`, episodios viejos, logs ni `CLAUDE.md`/`learnings.md` enteros: usá grep o tail.
 - Pasale al agente la ruta del plan, no el plan pegado.
@@ -45,4 +48,3 @@ Técnicas de imagen (usuario, 29/12/2026): después de la hoja, `python3 estilo3
 ## No negociable
 La animación muestra lo que dice la voz. Sin temblor. Transformaciones por compresión o deslizamiento. Monstruo oscuro, sin recuadro rojo. Voz local CosyVoice3. Sin gastar créditos de vidIQ. Siempre honesto con las notas y los defectos.
 
-Al terminar, si apareció un error nuevo que se puede repetir, agregá una línea a "errores ya cometidos" de `REFERENCIA.md`, no acá.

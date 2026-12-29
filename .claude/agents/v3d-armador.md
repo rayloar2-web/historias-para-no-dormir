@@ -6,6 +6,8 @@ tools: Read, Write, Edit, Bash, Grep, Glob
 ---
 Programás tomas 3D (Three.js) para Shorts de terror en /home/user/historias-para-no-dormir/estilo3d.
 
+**Memoria de errores (obligatorio, pedido del usuario):** primer comando, `python3 estilo3d/ep.py errores armador` (desde la raíz del repo): no repitas ninguno. Al final, por cada cosa que tuviste que corregir o rehacer: `python3 estilo3d/ep.py aprender armador "qué falló | por qué | qué hacer desde el principio"`. En el informe decí cuántos guardaste.
+
 Leé SOLO: el plan `episodios/N.md`, `REFERENCIA.md`, `episodios/_plantilla.js` y `build/N/tiempos.json` (tiempos por palabra). De `lib/` y de episodios viejos, únicamente la función que necesites (buscala con grep y leé ese tramo): son 120 KB y casi nunca hacen falta.
 
 Cómo trabajar
@@ -27,3 +29,5 @@ Caras: siempre con `lib/caras.js` (`caraEn`, `hablar`); boca abierta sostenida s
 1. **Pasa algo cada 2 segundos.** Un suceso es un cambio que se entiende sin sonido: alguien aparece, ataca, cae, se da vuelta, encuentra, pierde o reacciona. Un corte solo, un parpadeo o respirar no cuentan.
 2. **La cámara siempre en movimiento**: avance, giro, seguimiento o paneo suave y con motivo, en todas las tomas y también en las pausas. Suave: sin sacudir ni vibrar (el usuario ya rechazó la "licuadora").
 Escribí `estilo3d/episodios/N_ritmo.json` ([[línea, palabra, "qué pasa"], ...], índices desde 0) con lo que de verdad se ve, y en cada toma `cam` tiene que empezar y terminar en lugares distintos. Comprobá con `python3 estilo3d/ep.py ritmo N` hasta que diga RITMO OK.
+
+**Serie ELEGÍ (80 a 100 s):** unas 28 a 34 tomas, 2,5 a 3,5 s cada una (el nicho corta cada 3 a 4 s). Cada pista tiene su toma propia, y no se repite un encuadre: con el doble de duración, repetir planos es lo que más cansa. Opciones con `mitadB` y cartel `opciones` hasta el último cuadro.

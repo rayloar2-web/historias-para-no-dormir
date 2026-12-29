@@ -69,14 +69,7 @@ luces.js: `foco(sc,color,i,pos,obj,{ang,pen,dist,decay,sombra})`, `punto(sc,colo
 | reloj | [0,3.6,7.5]→[0,5.3,-5] 40 | — |
 B = A ~10 % más cerca.
 Punto de vista (sin probar): p=ojos (Pulga y2.2), ocultar al dueño.
-## Errores ya cometidos → arreglo
-- Piel distinta entre cara y mano suelta: mismo hex en cara, manos y brazos de cada personaje (tabla); ambos Noel iguales.
-- Dedos como alambres / huecos de noche: `liso:true`, `gordos(mano,1.3–1.4)`, piel con `emissive` 0x4a271c, relleno de palma (manoTelefono ya lo trae).
-- Parpadeo sobre palabra clave o corte: usar `parpadeo()`.
-- Mano flotando sin manga: siempre `brazo()` con hombro FUERA de cuadro (`suelto`).
-- Dos carteles encimados: un solo cartel superior por toma (gancho/carta/grande comparten zona); num/globo lejos del subtítulo; gancho solo t<2.3.
-- Huellas ilegibles: y≥.04 (sobre alfombra), picado, luzCara fuerte, aparecer una a una (`h.visible`, scale 1.3→1).
-- Segunda mitad con luz pareja/plana: desde el giro `azul:1`, expo .62–.75, luzCara fría (0xbcccff/0xc4d4ff) y `borde`, distinta por toma.
+## Errores ya cometidos → `python3 ep.py errores ROL` (registro único: .claude/skills/video-3d/ERRORES.md)
 - `--uno` sin `--tomas` borra build/N/uno; sin ambos borra build/N/cuadros. Abre 3 navegadores (`--procesos 2`).
 ## caja_viva.js (122; todo mira a +z)
 - `cajaViva()` → `{g,abrir(0..1),ojos(k),dientes(k),respirar(t),crecer(k),tapa,nudo}`: alto ≈2.75 (borde y1.7), ancho 1.95, origen en el piso. Llamar abrir() cada cuadro. `correa()` → `{g,poner(a,b,{tension 0..1,piso}),cortar(k)}`: a=mano (lazo), b=en la caja (local y≈1.75, z≤.6). `apoyar(obj)` → apertura mínima para que la tapa apoye sin atravesar; `subirOjos(dy)`. `coco().traseras` = patas traseras con bisagra; `living().estado({fiesta 0..1, estable})` baja fuegos/árbol (1 = como siempre).

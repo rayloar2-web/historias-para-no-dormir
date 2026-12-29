@@ -2,7 +2,7 @@
 Usuario: historias por partes con opciones; al terminar cada parte se dan las opciones, la gente elige en los comentarios, la más votada se hace, y así siguen las partes. Combinado con terror. Protagonistas y estilo de siempre: Pulga y Coco, 3D, leyendas.
 
 ## Cada parte
-- 50-58 s y se entiende sola: el feed de Shorts no muestra las partes en orden. Los primeros 3 s son amenaza en movimiento, no resumen. En las partes 2 y siguientes, la decisión votada se ve ACTUANDO desde el cuadro 0 ("Eligieron la puerta. Y la puerta se abrió sola").
+- **80 a 100 s (ideal 90; pedido del usuario del 29/12, ver DURACIÓN)** y se entiende sola: el feed de Shorts no muestra las partes en orden. Los primeros 3 s son amenaza en movimiento, no resumen. En las partes 2 y siguientes, la decisión votada se ve ACTUANDO desde el cuadro 0 ("Eligieron la puerta. Y la puerta se abrió sola").
 - Termina en el peor momento, con **2 opciones** (A y B), las dos peligrosas y tentadoras, según el **MODELO DEL NICHO** de abajo (manda sobre lo demás).
 - La decisión cambia de verdad lo que pasa. Nada de opciones que llevan a lo mismo.
 - Aquí el final es el corte en suspenso: no hace falta que la última línea empalme con la primera.
@@ -40,3 +40,19 @@ Referencias (vistas y comentarios al 29/12): Elige Tu Destino, GNTgzMLk5tM "Tu b
 **Idea para la parte 1 (127):** "Coco duerme en sus brazos. ¿Quién ladra afuera?" Dos Cocos; la leyenda es El Pombero, que según la tradición imita sonidos de animales (verificar en 2 fuentes antes del guion; que tome la forma de Coco es invento nuestro y se presenta como tal).
 
 **Votos (29/12):** se cuentan YouTube + Instagram juntos (ver INSTAGRAM.md).
+
+## DURACIÓN (medida el 29/12/2026, unos 80 Shorts, a pedido del usuario)
+| Vistas | Comentarios | Dura | Video |
+|---|---|---|---|
+| 108.382 | 72 | 1:35 | elecciónmaldita, HnxmkdzCzLE "Somos 24. Salimos 25" |
+| 62.247 | 114 | 1:42 | Elige Tu Destino, GNTgzMLk5tM |
+| 22.829 | 12 | 1:02 | El Juego de las Dos Opciones, hRXp7BuRDlo |
+| 20.988 | 138 | 1:50 | Elige Tu Destino, 8dMMlrLMKbM |
+| 12.687 | 11 | 0:50 | El Juego, ESxYNkPx1DI (parte 2) |
+| 9.991 | 29 | 2:35 | elecciónmaldita, 5Z5EObuFitc (parte 2) |
+| 9.189 | 21 | 0:49 | El Juego, RmlTikL0bJI |
+- Tres de los cuatro más vistos duran entre 1:35 y 1:50, y los dos con más comentarios son de ese grupo. Pero también hay muchos de 1:15 a 1:55 con 1.200 a 2.000 vistas: **la duración sola no hace explotar un video**; deja lugar para más pistas, y eso da comentarios.
+- Los cortos (0:44 a 1:02) también anduvieron en El Juego: 60 s es aceptable si no hay 6 pistas buenas.
+- Repeticiones en el de 108.382 vistas: máximo en los primeros 2 s, baja todo el video y vuelve a subir en los últimos 15 s (las opciones).
+- Narración medida: 269 palabras en 1:42; 137 en 0:49. Corte cada 3 a 5 s. Nosotros hablamos a unas 3 palabras por segundo.
+- Partes 2 y 3: 75 a 95 s.

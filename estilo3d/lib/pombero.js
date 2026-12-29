@@ -336,6 +336,8 @@ export function manoPeluda({ tam = 1.35 } = {}) {
   mesh(esfera(0.125, 20, 16), M.piel, [0, -L, 0], brazo);
   vello(brazo, M.vello, 620, enCilindro(0, -L * 0.98, 0.29, 0.12), [0, -0.9, 0], 0.16, 0.01, R);
   const m = manoGorda(M, tam, R); todo.add(m.g);
+  const mUna = new THREE.MeshStandardMaterial({ color: 0x9a8a6a, roughness: 0.25, emissive: 0x1c1a14 });
+  m.dedos.forEach((d, i) => { const u = d.at(-1); mesh(esfera(1, 16, 12), mUna, [0, 0.038, u.userData.L * 0.95], u, { s: [0.03, 0.017, 0.07] }); });
   let A = V(-3, 1, 0), B = V(), O = {}, k = 0;
   const aplicar = () => {
     g.updateWorldMatrix(true, false);
@@ -345,18 +347,18 @@ export function manoPeluda({ tam = 1.35 } = {}) {
     let y = V().crossVectors(z, eje).normalize(); const arriba = O.arriba ? V(...O.arriba) : V(0, 0.4, -1); if (y.dot(arriba) < 0) y.negate();
     const x = V().crossVectors(y, z), r = O.radio ?? 0.13;
     m.g.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z));
-    const c = suave(0, 1, k);
+    const c = suave(0, 1, k), cd = i => O.escalona ? suave(0, 1, clamp((k - i * 0.17) / 0.32)) : c;
     // la palma queda apoyada sobre el antebrazo; abierta, un poco más arriba
     m.g.position.copy(b).addScaledVector(y, r + 0.07 * tam + 0.12 * (1 - c)).addScaledVector(z, -0.21 * tam);
-    for (let i = 0; i < 4; i++) { m.curvar(i, [lerp(0.08, 0.8, c), lerp(0.18, 1.15, c), lerp(0.15, 1.05, c)]); m.dedos[i][0].parent.rotation.y = [-0.14, -0.05, 0.05, 0.16][i] * lerp(2, 0.5, c); }
+    for (let i = 0; i < 4; i++) { const q = cd(i), ab = O.escalona ? 1 : 0; m.curvar(i, [lerp(0.08 - 0.3 * ab, 0.8, q), lerp(0.18 - 0.1 * ab, 1.15, q), lerp(0.15 - 0.1 * ab, 1.05, q)]); m.dedos[i][0].parent.rotation.y = [-0.14, -0.05, 0.05, 0.16][i] * lerp(2, 0.5 + 0.5 * ab, q); }
     const t = m.dedos[4][0].parent, sx = Math.sign(m.dedos[4][0].parent.position.x || -1);
-    t.rotation.set(lerp(0.1, 0.85, c), sx * lerp(1.1, 0.7, c), 0); m.curvar(4, [lerp(0.1, 0.6, c), lerp(0.1, 0.9, c)]);
+    const p4 = cd(4); t.rotation.set(lerp(0.1, 0.85, p4), sx * lerp(1.1, 0.7, p4), 0); m.curvar(4, [lerp(0.1, 0.6, p4), lerp(0.1, 0.9, p4)]);
     const muneca = m.g.position.clone().addScaledVector(z, 0.02 * tam), d = muneca.clone().sub(a);
     brazo.position.copy(a); brazo.quaternion.setFromUnitVectors(V(0, -1, 0), d.clone().normalize()); brazo.scale.set(1, d.length() / L, 1);
   };
   g.pj = { nombre: 'manoPeluda', g };
   aplicar();
-  return { g, mano: m, poner: (desde, hasta, o = {}) => { A = Array.isArray(desde) ? V(...desde) : desde.clone(); B = Array.isArray(hasta) ? V(...hasta) : hasta.clone(); O = o; aplicar(); }, cerrar: (q = 1) => { k = q; aplicar(); } };
+  return { g, mano: m, poner: (desde, hasta, o = {}) => { A = Array.isArray(desde) ? V(...desde) : desde.clone(); B = Array.isArray(hasta) ? V(...hasta) : hasta.clone(); O = o; aplicar(); }, cerrar: (q = 1) => { k = q; aplicar(); }, borde: (q = 1) => { M.uBorde.value = q; } };
 }
 
 // ---------- huella de pie descalzo, ancha, hundida en barro (malla baja sobre el piso, con borde levantado) ----------
@@ -387,12 +389,48 @@ const matHuella = () => _barro || (_barro = Object.assign(new THREE.MeshStandard
 export function huellaPie(mat, lado = 1) {
   const m = new THREE.Mesh(geometriaHuella(lado < 0 ? -1 : 1), mat || matHuella()); m.receiveShadow = true; return m;
 }
-// huellas(sc, [[x,z],...], {ver, y, tam, sep}) -> {g, pasos, ver(k 0..1)}: en fila, alternando pie, orientadas al punto siguiente
-export function huellas(sc, puntos, { ver = 1, y = 0, tam = 1, sep = 0.2, mat } = {}) {
+// calco de pie descalzo (textura): talón, arco hundido por dentro, planta y 5 dedos separados. Punta hacia +z; lado = pie (+1 en +x)
+const calcos = new Map();
+function calco(lado) {
+  if (calcos.has(lado)) return calcos.get(lado);
+  const forma = (c, dx = 0, dy = 0) => {
+    const X = x => 128 - lado * x + dx, Y = y => y + dy;   // x>0 = lado de adentro (dedo gordo)
+    c.beginPath(); c.moveTo(X(-4), Y(22));
+    c.bezierCurveTo(X(34), Y(20), X(52), Y(58), X(40), Y(100)); c.bezierCurveTo(X(22), Y(148), X(22), Y(170), X(56), Y(216));
+    c.bezierCurveTo(X(80), Y(248), X(60), Y(276), X(26), Y(272)); c.bezierCurveTo(X(-6), Y(266), X(-34), Y(270), X(-56), Y(254));
+    c.bezierCurveTo(X(-78), Y(232), X(-64), Y(188), X(-52), Y(150)); c.bezierCurveTo(X(-44), Y(104), X(-58), Y(28), X(-4), Y(22)); c.fill();
+    for (const [x, y, rx, ry] of [[42, 322, 25, 32], [3, 330, 14, 20], [-28, 320, 13, 18], [-54, 303, 12, 16], [-74, 281, 11, 15]]) { c.beginPath(); c.ellipse(X(x), Y(y), rx, ry, lado * x * 0.004, 0, 7); c.fill(); }
+  };
+  const lienzo = () => Object.assign(document.createElement('canvas'), { width: 256, height: 384 });
+  const tex = cv => { const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+  // el hueco: marrón apenas más oscuro que el piso, más hondo en talón y planta
+  const h = lienzo(), c = h.getContext('2d');
+  c.filter = 'blur(2px)'; c.fillStyle = 'rgba(58,24,10,0.78)'; forma(c);
+  c.filter = 'none'; c.globalCompositeOperation = 'source-atop';
+  for (const [x, y, r] of [[128, 75, 62], [128 - lado * 4, 232, 76], [128 - lado * 42, 322, 34]]) { const g = c.createRadialGradient(x, y, 4, x, y, r); g.addColorStop(0, 'rgba(30,10,4,0.5)'); g.addColorStop(1, 'rgba(30,10,4,0)'); c.fillStyle = g; c.fillRect(x - r, y - r, 2 * r, 2 * r); }
+  // la luz: filo cálido del lado del fondo y brillos de agua en lo hondo (suma)
+  const l = lienzo(), d = l.getContext('2d');
+  d.filter = 'blur(1.5px)'; d.fillStyle = 'rgba(255,182,104,1)'; forma(d, 0, 0);
+  d.globalCompositeOperation = 'destination-out'; d.fillStyle = '#000'; forma(d, 7, -9);
+  d.globalCompositeOperation = 'source-over'; d.filter = 'blur(5px)'; d.fillStyle = 'rgba(255,226,190,0.75)';
+  for (const [x, y, rx, ry, a] of [[116, 64, 15, 9, -0.5], [112, 214, 24, 10, -0.4], [134, 244, 8, 5, 0], [128 - lado * 36, 314, 8, 6, 0]]) { d.beginPath(); d.ellipse(x, y, rx, ry, a, 0, 7); d.fill(); }
+  const r = { hueco: tex(h), luz: tex(l) }; calcos.set(lado, r); return r;
+}
+// huellas(sc, [[x,z],...], {ver, y, tam, sep, barro}) -> {g, pasos, ver(k 0..1)}: en fila, alternando pie, orientadas al punto siguiente
+// barro: true usa el calco pintado; cada paso trae .luz(k) para encender el filo y el brillo
+export function huellas(sc, puntos, { ver = 1, y = 0, tam = 1, sep = 0.2, mat, barro = false } = {}) {
   const g = new THREE.Group(); sc.add(g);
   const pasos = puntos.map((p, i) => {
     const lado = i % 2 ? 1 : -1, a = puntos[Math.max(0, i - 1)], b = puntos[Math.min(puntos.length - 1, i + 1)], ang = Math.atan2(b[0] - a[0], b[1] - a[1]) || 0;
-    const h = huellaPie(mat, lado); h.position.set(p[0] + Math.cos(ang) * lado * sep, y, p[1] - Math.sin(ang) * lado * sep); h.rotation.y = ang + lado * 0.14; h.scale.setScalar(tam); g.add(h); return h;
+    let h;
+    if (barro) {
+      h = new THREE.Group(); const t = calco(lado);
+      const capa = (map, extra, orden) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.75).rotateX(-PI / 2), Object.assign(new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, ...extra }), { userData: { sinRealce: true } })); m.userData.noZ = true; m.renderOrder = orden; h.add(m); return m; };
+      // el calco tiene los dedos abajo del lienzo: al acostar el plano quedan en +z
+      capa(t.hueco, {}, 3); const luz = capa(t.luz, { blending: THREE.AdditiveBlending, fog: false, opacity: 0.4 }, 4); luz.position.y = 0.002;
+      h.luz = k => { luz.material.opacity = k; };
+    } else h = huellaPie(mat, lado);
+    h.position.set(p[0] + Math.cos(ang) * lado * sep, y, p[1] - Math.sin(ang) * lado * sep); h.rotation.y = ang + lado * 0.14; h.scale.setScalar(tam); g.add(h); return h;
   });
   const mostrar = (k = 1) => pasos.forEach((h, i) => { const u = clamp(k * pasos.length - i); h.visible = u > 0; h.scale.setScalar(tam * (1 + 0.3 * (1 - u))); });
   mostrar(ver);
