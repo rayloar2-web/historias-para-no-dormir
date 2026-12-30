@@ -12,6 +12,7 @@ Tradición: se le deja miel, tabaco o caña de noche, y si se olvida la ofrenda 
 **La parte 2 lo dice antes de los 15 s, en palabras simples, en cualquiera de las dos ramas,** y se entiende sin haber visto la parte 1. Sin revelar cuál es él hasta que la rama lo muestre.
 
 ## Parte 2
+**Guiones escritos (30/12): `pipeline/elegi/128_A.txt` y `128_B.txt`, con sus fichas; mandan sobre las dos ramas de abajo.** A: sin la mano por la cerradura (parecían dos monstruos), la llave gira sola. B: el embarrado ya se sabe que es Coco; la elección es salvar a mamá ahora o ir por la miel. Antes de empezar la voz, mirar el último resultado del tribunal en `estilo3d/build/guion/128_*v3*`.
 - **Gana A (casa, con el limpio):** arranca "Ganó la A" con la llave girando. Pulga queda encerrada con el limpio; el embarrado rasca la puerta y llora. El limpio se para en dos patas a oscuras, le pide miel con voz de hombre. La mano peluda aparece por el ojo de la cerradura... pero del lado de afuera. Opciones: A darle la miel / B abrirle al embarrado.
 - **Gana B (monte, con el embarrado):** arranca "Ganó la B" corriendo. El embarrado la guía; atrás, en la ventana de la casa, se prende la luz y Pulga se ve a sí misma saludando: ahora copió a Pulga y la mamá le abre. Opciones: A volver a la casa / B seguir a Coco hasta el rancho de la abuela.
 
