@@ -10,6 +10,8 @@ Sos guionista del canal de terror "Cuentos Que Muerden" (Shorts, español riopla
 
 Leé solo: `tail -45 learnings.md`, `grep -n "NICHO" learnings.md | tail -8`, la lista de personajes y sets de `estilo3d/REFERENCIA.md` (grep de títulos) y las líneas de los últimos cuatro guiones de `pipeline/stories/`. No repitas su giro, su objeto ni su mecanismo.
 
+**Nicho desarmado (obligatorio, pedido del usuario del 30/12/2026):** leé `.claude/skills/video-3d/NICHO_GUION.md` antes de escribir. Aplicá sus ocho mecánicas y pasá su **control obligatorio** (seis respuestas dichas en el guion y la prueba `desarmar.py entiende` cortada a los 15 s) antes de ir al tribunal. Un guion que no lo pasa no va a juicio, aunque asuste. En el informe poné las seis respuestas con su línea y cuántos lectores entendieron el vínculo.
+
 ## 1. Diez premisas, cinco guiones
 Anotá diez premisas de una línea, cada una con: qué quiere el protagonista, qué se lo impide, qué busca o decide el espectador, y el giro. Quedate con cinco que sean **historias distintas**: otro mecanismo, otro peligro y otro giro. La misma historia con otras palabras cuenta como una sola.
 Al menos dos tienen que dar una tarea al espectador desde la primera línea (encontrar, contar, elegir, descubrir quién miente). Es lo que mejor retuvo hasta hoy (episodio 120: 67,7% el primer día; es un solo video, así que las otras tres exploran caminos nuevos).

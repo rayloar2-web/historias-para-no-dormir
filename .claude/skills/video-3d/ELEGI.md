@@ -56,3 +56,5 @@ Referencias (vistas y comentarios al 29/12): Elige Tu Destino, GNTgzMLk5tM "Tu b
 - Repeticiones en el de 108.382 vistas: máximo en los primeros 2 s, baja todo el video y vuelve a subir en los últimos 15 s (las opciones).
 - Narración medida: 269 palabras en 1:42; 137 en 0:49. Corte cada 3 a 5 s. Nosotros hablamos a unas 3 palabras por segundo.
 - Partes 2 y 3: 75 a 95 s.
+
+**Guiones desarmados y control de que se entiende (30/12):** ver `NICHO_GUION.md`, obligatorio. La leyenda, qué quiere y por qué hoy se dicen antes de los 15 s.
