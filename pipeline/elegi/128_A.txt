@@ -1,5 +1,5 @@
 Texto en pantalla: ¿A QUIÉN ENCERRÓ?
-1. Ganó la A: Pulga echa llave, con un perro adentro que quizá sea un duende.
+1. Ganó la opción A. Pulga echa llave, con un perro adentro que quizá sea un duende.
 2. Es El Pombero. La abuela le deja miel cada noche, y hoy su nieta Pulga se la comió.
 3. Por eso vino a cobrarse, y copió a Coco: porque a Coco, Pulga siempre le abre.
 4. Pero afuera quedó otro Coco, embarrado, que llora y rasca la puerta.
@@ -16,6 +16,6 @@ Texto en pantalla: ¿A QUIÉN ENCERRÓ?
 15. Él la sigue, parado, sin hacer un solo ruido con los pies.
 16. Pero la llave empieza a girar sola, y afuera el embarrado vuelve a llorar.
 17. Pulga queda en el medio: atrás, el que pide miel; adelante, la llave que se mueve sola.
-18. La A: darle la miel al de adentro. Si no le alcanza, queda encerrada con él.
-19. La B: abrirle al embarrado. Si tampoco es Coco, quedan los dos adentro.
+18. Opción A: darle la miel al de adentro. Si no le alcanza, queda encerrada con él.
+19. Opción B: abrirle al embarrado. Si tampoco es Coco, quedan los dos adentro.
 20. Comentá A o B. Lo que más se vote pasa en la parte tres.

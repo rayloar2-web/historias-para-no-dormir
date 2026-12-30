@@ -1,5 +1,5 @@
 Texto en pantalla: MAMÁ, ESA NO SOY YO
-1. Ganó la B: Pulga corre al monte con el embarrado. Pero en su casa suena su voz.
+1. Ganó la opción B. Pulga corre al monte con el embarrado. Pero en su casa suena su voz.
 2. Es El Pombero, un duende. La abuela le deja miel cada noche, y hoy su nieta Pulga se la comió.
 3. Por eso copió a Coco: para sacar a Pulga de la casa. Y ahora la copia a ella.
 4. En la ventana hay otra Pulga. Y mamá le está peinando el pelo.
@@ -15,6 +15,6 @@ Texto en pantalla: MAMÁ, ESA NO SOY YO
 14. Atrás, Coco tira hacia el rancho de la abuela. Ahí queda miel.
 15. Pero hay que cruzar el monte a oscuras. Y adentro se apaga la luz.
 16. La persiana sube un poquito. La otra le sonríe, y le muestra la cuchara.
-17. La A: entrar por la ventana. Mamá va a ver dos Pulgas, y puede elegir mal.
-18. La B: correr a buscar la miel. Pero mamá queda sola con él.
+17. Opción A: entrar por la ventana. Mamá va a ver dos Pulgas, y puede elegir mal.
+18. Opción B: correr a buscar la miel. Pero mamá queda sola con él.
 19. Comentá A o B. Lo que más se vote pasa en la parte tres.

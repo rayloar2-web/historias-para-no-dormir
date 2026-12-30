@@ -57,3 +57,4 @@ Una línea por error, hasta 300 caracteres, regla general y no la anécdota. Si 
 - [utilero] sendero pintado (transparente, sin depthWrite) invisible bajo sueloReflejo | el charco se dibuja encima | calcas sobre barro con reflejo: opacas con alphaTest y algo por encima del charco
 - [utilero] sombra en la pared ilegible con lámpara de mesa | relleno fuerte la lava y el personaje tapa su propia sombra | lámpara corrida al costado y baja (spot con sombra), relleno débil, y probar la toma con el personaje puesto
 - [utilero] llave grande leída como aldaba | cabeza plana contra la puerta | cabeza en el plano del eje y cámara en 3/4: al girar se ve vertical o acostada
+- [voz] 'La A:' y 'La B:' sonaban 'La...' y la letra se perdía | CosyVoice se come una letra suelta después de artículo | escribir 'Opción A:' y 'Opción B:' y transcribir con Gemini lite siempre (no hay whisper)

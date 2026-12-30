@@ -1,0 +1,176 @@
+{
+ "title": "¿A quién encerró? Parte 2 | Terror #shorts",
+ "hook": [
+  "¿A QUIÉN",
+  "ENCERRÓ?"
+ ],
+ "lines": [
+  "Ganó la opción A. Pulga echa llave, con un perro adentro que quizá sea un duende.",
+  "Es El Pombero. La abuela le deja miel cada noche, y hoy su nieta Pulga se la comió.",
+  "Por eso vino a cobrarse, y copió a Coco: porque a Coco, Pulga siempre le abre.",
+  "Pero afuera quedó otro Coco, embarrado, que llora y rasca la puerta.",
+  "Por eso Pulga prueba al de adentro: le tira su pelota preferida.",
+  "Él ni la mira. Y Coco no deja pasar una pelota ni dormido.",
+  "Entonces Pulga espía por la ventana al embarrado, que no para de gemir.",
+  "Pero detrás de él, en el barro, hay huellas de pies descalzos.",
+  "De pronto alguien silba en el techo, y el embarrado sale corriendo.",
+  "Vuelve con la correa de Coco en la boca, y la pasa bajo la puerta.",
+  "Pulga agarra la llave para abrirle. Justo ahí se corta la luz.",
+  "En la oscuridad, el perro limpio se para en dos patas.",
+  "Y con voz de hombre, bajito, le susurra: Quiero mi miel.",
+  "Pulga corre a la alacena. Queda un frasco, con una sola cucharada.",
+  "Él la sigue, parado, sin hacer un solo ruido con los pies.",
+  "Pero la llave empieza a girar sola, y afuera el embarrado vuelve a llorar.",
+  "Pulga queda en el medio: atrás, el que pide miel; adelante, la llave que se mueve sola.",
+  "Opción A: darle la miel al de adentro. Si no le alcanza, queda encerrada con él.",
+  "Opción B: abrirle al embarrado. Si tampoco es Coco, quedan los dos adentro.",
+  "Comentá A o B. Lo que más se vote pasa en la parte tres."
+ ],
+ "style": "clean",
+ "pad": 0.12,
+ "lead": 0.0,
+ "tail": 1.0,
+ "hard_cut": true,
+ "directed": true,
+ "keywords": [
+  "ENCERRÓ",
+  "LLAVE",
+  "POMBERO",
+  "MIEL",
+  "LUZ",
+  "OSCURIDAD",
+  "HUELLAS",
+  "CUCHARADA",
+  "VENTANA",
+  "PELOTA",
+  "BARRO",
+  "CORREA",
+  "FAROL",
+  "ALACENA",
+  "ELEGÍS",
+  "LETRA"
+ ],
+ "scare_line": 12,
+ "sfx": {
+  "rain": false,
+  "subbass": 12
+ },
+ "bed_gain": 0.2,
+ "voice_gain": 1.5,
+ "engine": "vidiq",
+ "voice_dir": "pipeline/voice/128_A",
+ "voice_tempo": 1.35,
+ "audio": "soft",
+ "max_pause": {
+  "0": 0.24,
+  "1": 0.24,
+  "2": 0.24,
+  "3": 0.24,
+  "4": 0.24,
+  "5": 0.24,
+  "6": 0.24,
+  "7": 0.24,
+  "8": 0.24,
+  "9": 0.24,
+  "10": 0.24,
+  "11": 0.24,
+  "12": 0.24,
+  "13": 0.24,
+  "14": 0.24,
+  "15": 0.24,
+  "16": 0.24,
+  "17": 0.24,
+  "18": 0.24,
+  "19": 0.24
+ },
+ "gaps": {
+  "10": 0.35,
+  "11": 0.9,
+  "15": 0.3
+ },
+ "cues": [
+  {
+   "type": "sub",
+   "line": 12,
+   "word": 7,
+   "gain": 0.35
+  },
+  {
+   "type": "tap",
+   "line": 16,
+   "word": 0,
+   "dt": 0.0,
+   "gain": 0.22
+  }
+ ],
+ "voz": {
+  "0": {
+   "seed": 7
+  },
+  "1": {
+   "seed": 7
+  },
+  "2": {
+   "seed": 7
+  },
+  "3": {
+   "seed": 7
+  },
+  "4": {
+   "seed": 7
+  },
+  "5": {
+   "seed": 7
+  },
+  "6": {
+   "seed": 7
+  },
+  "7": {
+   "seed": 7
+  },
+  "8": {
+   "seed": 7
+  },
+  "9": {
+   "seed": 7
+  },
+  "10": {
+   "seed": 7
+  },
+  "11": {
+   "seed": 7
+  },
+  "12": {
+   "seed": 7,
+   "speed": 0.9
+  },
+  "13": {
+   "seed": 7
+  },
+  "14": {
+   "seed": 7
+  },
+  "15": {
+   "seed": 7
+  },
+  "16": {
+   "seed": 7
+  },
+  "17": {
+   "seed": 7,
+   "speed": 1.0
+  },
+  "18": {
+   "seed": 7
+  },
+  "19": {
+   "seed": 7,
+   "speed": 1.0
+  }
+ },
+ "tempo_linea": {
+  "12": 1.1,
+  "19": 1.35
+ },
+ "serie": "elegi"
+}
