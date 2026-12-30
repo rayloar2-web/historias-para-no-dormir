@@ -51,3 +51,9 @@ Una línea por error, hasta 300 caracteres, regla general y no la anécdota. Si 
 - [guionista] 128: desarmar.py entiende no devolvió nada con timeout 110 (gemini-3.5-flash sin cupo 429 y 3.8 colgado, sin corte HTTP) | el script imprime recién al final | correr la misma prueba desde el scratchpad solo con los modelos lite y corte de 40 s, y avisarlo
 - [guionista] 128: líneas 1-3 sumaban 52 palabras y lo del porqué caía después de los 15 s | conté líneas y no palabras | sumar palabras de las líneas 1-3: 45 a 47 como máximo
 - [guionista] 128 rama B: al escribir 'la miel que le dejan' la claridad a los 15 s bajó de 9 a 6 | no decir quién deja la miel a quién | decir 'la abuela le deja miel, y Pulga se la comió hoy'
+- [utilero] 128: al parar en dos patas al Coco, las patas delanteras quedaron metidas en la panza | se dejó el hombro donde estaba en cuatro patas | correr los hombros hacia afuera y adelante según se para y mirarlo de frente
+- [utilero] 128: peine y manos invisibles al peinar | la pasada iba a un radio menor que el pelo y por detrás de la cabeza | radio >= 0,8 en cabeza de Pulga y pasada por el costado que ve la cámara
+- [utilero] 128: miel y leche salieron granuladas como arcilla | realce.js aplica ruido fino a todo material | en líquidos userData: { relieve: 0 }
+- [utilero] sendero pintado (transparente, sin depthWrite) invisible bajo sueloReflejo | el charco se dibuja encima | calcas sobre barro con reflejo: opacas con alphaTest y algo por encima del charco
+- [utilero] sombra en la pared ilegible con lámpara de mesa | relleno fuerte la lava y el personaje tapa su propia sombra | lámpara corrida al costado y baja (spot con sombra), relleno débil, y probar la toma con el personaje puesto
+- [utilero] llave grande leída como aldaba | cabeza plana contra la puerta | cabeza en el plano del eje y cámara en 3/4: al girar se ve vertical o acostada
