@@ -222,3 +222,10 @@ Investigado a pedido del usuario. Los tres que pegaron (62.247, 22.822 y 20.988 
 - 31/12 (10:24Z), Instagram: 127 (84 s) 1.777 vistas, 93 me gusta (5,2 %), 7 comentarios, 30,4 s vistos en promedio (36 %), 29,7 % lo salta en 3 s. 126 (53 s): 1.986, 79 (4 %), 1, 19,9 s (37 %), 34,3 %. El video largo se mira en igual proporción y suma 10 s más por persona. YouTube, 124 El Silbón: 46,3 % visto el primer día (123: 84,9 %).
 - 31/12/2026 NICHO, 6 pares del mismo canal mirados cuadro por cuadro (estilo3d/nicho.py): el tema pesa más que la forma (mismo molde: 453 mil contra 10,6 mil); los 3 pares con "¿cuál es mi verdadera mamá?" pegaron. Guía vigente: .claude/skills/video-3d/NICHO_GUION.md. Sin audio ni retención ajena: pistas, no pruebas. Falta comprobar en nuestros videos desde el 129.
 - 31/12/2026 GANCHOS virales, 17 videos con audio e imagen (estilo3d/estudios/GANCHOS_1 y 2.md): el gancho es misterio, no daño; siempre una pregunta abierta y la promesa pagada pasado el 55 %. NICHO: velocidad, pausas, A/B y estilo NO separan virales de flojos.
+
+## Análisis 2026-12-31 (22:13Z; Windsor tiene YouTube hasta el 29/12: del 127 todavía no hay retención)
+- YouTube público, a las 22 h: 127 LOS DOS COCOS 1.120 vistas, 14 me gusta, 2 comentarios (no creció desde las 6 h). 126: 13. 125: 24. 124: 1.221. 123: 1.198.
+- Retención del primer día: 123 84,9 % · 124 46,3 % (661 vistas con interés de 1.167). 126 60,4 %, pero son 6 vistas: no sirve para concluir.
+- Instagram: 127 1.795 vistas, 96 me gusta (5,3 %), 8 comentarios, 8 guardados, 30,5 s de 84 (36 %). 126 1.988 vistas, 79 me gusta (4,0 %), 1 comentario, 2 guardados, 19,8 s de 53 (37 %).
+- Lectura (un video de cada tipo, no es prueba): pedir A o B trajo 8 comentarios contra 1 y 8 guardados contra 2, con menos vistas. El largo no bajó el porcentaje mirado. El freno en ~1.100-1.250 vistas de YouTube sigue.
+- 129: cadena de curiosidad (`ep.py curiosidad`), sin párrafo que explique, promesa pagada dentro del video, volumen -15 LUFS.
