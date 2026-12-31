@@ -4,3 +4,4 @@
 - Epígrafe: primera línea = la contradicción o pregunta del título (sin #shorts); después la pregunta para comentar; "Historia de terror para adultos. Contenido ficticio. Narración y animaciones generadas con IA."; 3 a 5 etiquetas (#terror #leyendas #cuentosdeterror #historiasdeterror y el nombre de la leyenda). Sin enlaces (no se pueden tocar): "El canal completo está en YouTube: Cuentos Que Muerden".
 - Serie ELEGÍ: los votos de Instagram se suman a los de YouTube, uno por persona y por red. Leer los comentarios de las dos antes de contar.
 - Publicar UNA sola vez por episodio: mirar `IG:` en videos.md y `get_action_history` antes. Si la llamada da error o se corta, mirar primero si salió.
+- La llamada de publicar puede cortarse a los 60 s y aun así salir (pasó con el 127): esperar 45 s y mirar `get_action_history` y los datos de Instagram; no repetir si figura.
