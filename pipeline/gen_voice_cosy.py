@@ -32,16 +32,9 @@ def cortar(w,txt):  # corta la toma larga en la pausa que mejor coincide con el 
         if not op: sys.exit('no encuentro la pausa entre líneas: otra seed_parrafo')
         hz=lambda z:hab[int(z[0]/.02)]-e; z=max(op,key=lambda z:min(z[1],.8)-abs(hz(z))); cor.append(z[0]); pau.append((round(hz(z),2),round(z[1],2)))
     cor.append(b*.02+.06); return [x[max(0,int(p*24000)):int(f*24000)] for p,f in zip(cor,cor[1:])],pau
-def oido(f):   # lo que se entiende (Gemini); None si no hay cupo
-    global _g
-    try:
-        if '_g' not in globals():
-            sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import gemini_review as g; _g=(g,g.genai.Client(api_key=os.environ['GEMINI_API_KEY']))
-        g,c=_g
-    except Exception: return None
-    for m in ('gemini-3.5-flash-lite','gemini-3.1-flash-lite'):
-        try: return c.models.generate_content(model=m,contents=[g.types.Part.from_bytes(data=open(f,'rb').read(),mime_type='audio/mp3'),'Transcribí literal este audio en español. Solo el texto.']).text
-        except Exception: pass
+def oido(f):   # lo que se entiende, con el transcriptor local
+    sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from escucha import escuchar
+    return escuchar([f])[0]
 def igual(a,b):
     import difflib,unicodedata
     N={'1':'uno','2':'dos','3':'tres','4':'cuatro','5':'cinco'}; n=lambda z:[N.get(w,w) for w in re.sub(r'[^a-z0-9 ]',' ',unicodedata.normalize('NFD',z.lower()).encode('ascii','ignore').decode()).split()]

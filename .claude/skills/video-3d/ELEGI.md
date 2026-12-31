@@ -8,7 +8,7 @@ Usuario: historias por partes con opciones; al terminar cada parte se dan las op
 - Aquí el final es el corte en suspenso: no hace falta que la última línea empalme con la primera.
 - Título: "[Leyenda]: ¿A o B? Vos decidís | Parte N | Terror #shorts" (hasta 100 caracteres). La descripción repite las opciones y nombra la parte anterior.
 - Historia de **3 partes** (en el nicho las vistas caen mucho después de la primera; después, historia nueva), con el final escrito de antemano en líneas generales y las dos ramas de cada parte en 3 líneas (`pipeline/elegi/HISTORIA.md`). Nunca se lastima a Pulga ni a Coco en pantalla.
-- Siguen valiendo la regla de ritmo (algo cada 2 s, cámara en movimiento), tribunal, revisión y Gemini 9.
+- Siguen valiendo la regla de ritmo (algo cada 2 s, cámara en movimiento), jurado y revisión.
 
 ## Calendario
 - 29/12, 12:37: se arma la parte 1. Se sube el 30 desde las 5:00 y sale el 30 a las 21:00.

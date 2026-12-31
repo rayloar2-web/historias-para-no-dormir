@@ -1,0 +1,332 @@
+{
+ "centro": "Cuentos Que Muerden",
+ "actualizado": "31/12/2026",
+ "ramas": [
+  {
+   "nombre": "Cómo trabaja Claude",
+   "roles": [
+    "direccion"
+   ],
+   "hojas": [
+    [
+     "Respuestas cortas",
+     "puntual, gastar lo mínimo en escritura (regla de oro)"
+    ],
+    [
+     "Opus dirige, los baratos hacen",
+     "Haiku lo mecánico; Sonnet código 3D, guion, gancho, imágenes y jurado; nunca Opus de ayudante; un agente por tarea"
+    ],
+    [
+     "Todo error corregido se anota",
+     "con número y toma: ep.py aprender ROL; no se repite"
+    ],
+    [
+     "Toda indicación nueva entra acá",
+     "se agrega a mapa/mapa.json el mismo día y se rehace la imagen con python3 mapa/dibujar.py"
+    ],
+    [
+     "Honestidad",
+     "decir qué quedó flojo y qué no se comprobó"
+    ],
+    [
+     "Sin Shopify, sin gastar",
+     "la tienda está cerrada: no mencionarla; no gastar créditos de vidIQ"
+    ]
+   ]
+  },
+  {
+   "nombre": "Jurado",
+   "roles": [
+    "todos"
+   ],
+   "hojas": [
+    [
+     "Gemini no opina más",
+     "no se le pide nota, crítica ni transcripción; solo presta las voces de los personajes"
+    ],
+    [
+     "Solo debate el jurado",
+     "agente v3d-jurado: 10 críticos y un juez"
+    ],
+    [
+     "Críticos según lo que haga falta",
+     "se eligen 4 a 10 para el tema: gancho, guion, imagen, voz o video entero"
+    ],
+    [
+     "Cada crítica trae solución",
+     "por qué está mal + arreglo ya escrito"
+    ],
+    [
+     "El juez conoce el video",
+     "lee la ficha, el guion y el plan antes de aprobar"
+    ],
+    [
+     "Lo que aprueba el juez se aplica",
+     "y lo que rechaza no se toca"
+    ]
+   ]
+  },
+  {
+   "nombre": "Idea e historia",
+   "roles": [
+    "guionista",
+    "gancho",
+    "guion"
+   ],
+   "hojas": [
+    [
+     "Ideas del nicho",
+     "lo que funciona en terror con A o B, no lo que funcionó en el canal; se copia la mecánica, no las historias"
+    ],
+    [
+     "Pulga y su perro Coco",
+     "protagonistas; nunca se los lastima en pantalla"
+    ],
+    [
+     "Leyendas verificadas",
+     "2 fuentes o más; lo inventado no se presenta como tradición"
+    ],
+    [
+     "Navidad terminó",
+     "nada navideño"
+    ],
+    [
+     "Se entiende antes de 15 s",
+     "qué es, qué quiere, por qué copia y por qué hoy; cada elemento raro se explica"
+    ],
+    [
+     "Algo escondido para señalar",
+     "que nadie lo nombre"
+    ],
+    [
+     "Terror para adultos",
+     "tono, descripción y etiqueta"
+    ]
+   ]
+  },
+  {
+   "nombre": "Serie Elegí",
+   "roles": [
+    "direccion",
+    "guionista",
+    "gancho",
+    "guion",
+    "armador",
+    "revisor"
+   ],
+   "hojas": [
+    [
+     "Historias por partes",
+     "el público vota y se hace la opción más votada"
+    ],
+    [
+     "A y B en pantalla",
+     "las dos opciones escritas y a la vista; una pregunta sola no alcanza"
+    ],
+    [
+     "Votos de YouTube + Instagram",
+     "sumados, uno por persona"
+    ],
+    [
+     "80 a 100 s",
+     "partes 2 y 3: 75 a 95 s; historias sueltas: 50 a 58 s"
+    ],
+    [
+     "\"Dale me gusta\"",
+     "nunca \"like\"; \"comentá abajo\""
+    ]
+   ]
+  },
+  {
+   "nombre": "Gancho y ritmo",
+   "roles": [
+    "guionista",
+    "gancho",
+    "guion",
+    "armador",
+    "animador",
+    "revisor"
+   ],
+   "hojas": [
+    [
+     "Amenaza desde el cuadro 0",
+     "grande y en movimiento"
+    ],
+    [
+     "Segundos 3 a 8 siempre suben",
+     "no volver atrás ni calmarse"
+    ],
+    [
+     "Algo pasa cada 2 segundos",
+     "un suceso que se entienda sin sonido"
+    ],
+    [
+     "Cámara siempre en movimiento",
+     "suave, sin sacudir"
+    ],
+    [
+     "El gancho coincide con el final",
+     "el último segundo lleva al primero, o a la elección"
+    ]
+   ]
+  },
+  {
+   "nombre": "Voces",
+   "roles": [
+    "voz",
+    "guion"
+   ],
+   "hojas": [
+    [
+     "Narrador: el de siempre",
+     "hombre, voz local; no se toca"
+    ],
+    [
+     "Cada personaje, su voz",
+     "mujeres femenina, hombres masculina; siempre la misma"
+    ],
+    [
+     "Personajes humanos, actuados",
+     "con emoción distinta en cada frase"
+    ],
+    [
+     "Monstruos: susurro incómodo",
+     "pero que se entienda"
+    ],
+    [
+     "No clonar a personas reales",
+     "voces de catálogo"
+    ]
+   ]
+  },
+  {
+   "nombre": "Sonido",
+   "roles": [
+    "voz"
+   ],
+   "hojas": [
+    [
+     "Sonidos reales",
+     "pack de pipeline/sonidos: ambiente del lugar y objetos"
+    ],
+    [
+     "Bajo y de fondo",
+     "nunca tapa la voz"
+    ],
+    [
+     "Sin ruido tipo VHS",
+     "ni lluvia o siseo constante"
+    ]
+   ]
+  },
+  {
+   "nombre": "Imagen",
+   "roles": [
+    "armador",
+    "utilero",
+    "revisor"
+   ],
+   "hojas": [
+    [
+     "Muñecos 3D, cuento oscuro",
+     "estilo oficial"
+    ],
+    [
+     "Lugares distintos",
+     "al menos la mitad afuera; nunca siempre en la casa"
+    ],
+    [
+     "Profundidad, luz y sombras",
+     "tamaños según la distancia; luces que parpadean con motivo"
+    ],
+    [
+     "Las 10 técnicas",
+     "ruido procedural, normales, rugosidad, oclusión, sombras suaves, subsuperficial, reflejos, contorno, foco, tono"
+    ],
+    [
+     "Monstruo oscuro",
+     "sin cuadro rojo alrededor"
+    ],
+    [
+     "Guardar y usar el catálogo",
+     "todo personaje, lugar y animación queda guardado; si falta algo, se agrega"
+    ]
+   ]
+  },
+  {
+   "nombre": "Animación",
+   "roles": [
+    "armador",
+    "animador",
+    "revisor"
+   ],
+   "hojas": [
+    [
+     "Se ve lo que dice la voz",
+     "si dice \"parado\", está parado"
+    ],
+    [
+     "Nada tiembla",
+     "movimiento vivo, no licuadora"
+    ],
+    [
+     "Transformarse = comprimirse",
+     "se achica y de ahí sale lo nuevo"
+    ],
+    [
+     "Boca cerrada si no habla",
+     "y la cara cambia según la frase"
+    ]
+   ]
+  },
+  {
+   "nombre": "Control antes de entregar",
+   "roles": [
+    "todos"
+   ],
+   "hojas": [
+    [
+     "Ojos y oídos",
+     "cada agente mira en movimiento y escucha su parte: estilo3d/sentidos.py"
+    ],
+    [
+     "Aprender del nicho",
+     "descomponer secuencia por secuencia los videos que pegaron"
+    ],
+    [
+     "Todo lo marcado se arregla",
+     "antes de publicar, no en el siguiente"
+    ]
+   ]
+  },
+  {
+   "nombre": "Publicar",
+   "roles": [
+    "direccion"
+   ],
+   "hojas": [
+    [
+     "Uno por día, 21:00",
+     "hora argentina; privado y programado"
+    ],
+    [
+     "YouTube e Instagram",
+     "el mismo video en los dos"
+    ],
+    [
+     "Sube solo si el jurado aprueba",
+     "si después de 2 vueltas no aprueba, se le pregunta al usuario"
+    ],
+    [
+     "Aviso de IA",
+     "\"Contenido ficticio. Narración y animaciones generadas con IA.\"; no es para niños"
+    ],
+    [
+     "Título hasta 100 letras",
+     "buscarlo antes: que no exista igual"
+    ],
+    "Etiquetas separadas por comas"
+   ]
+  }
+ ]
+}

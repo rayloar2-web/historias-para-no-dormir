@@ -1,5 +1,5 @@
 # Guiones del nicho desarmados (30/12/2026, pedido del usuario)
-Se compararon Shorts que pegaron con otros flojos **del mismo canal o formato**. Transcripción línea por línea: `estilo3d/build/nicho/ID.json` (se rehace con `python3 estilo3d/desarmar.py video ID`). Se copia la mecánica, nunca frases ni historias. Transcribió Gemini; su retención no es pública. El "por qué funciona" es lectura nuestra, no un dato.
+Se compararon Shorts que pegaron con otros flojos **del mismo canal o formato**. Transcripción línea por línea: `estilo3d/build/nicho/ID.json` (hecha el 30/12; ya no se rehace con Gemini). Se copia la mecánica, nunca frases ni historias. Transcribió Gemini; su retención no es pública. El "por qué funciona" es lectura nuestra, no un dato.
 
 | Vistas al 30/12 | Video | Amenaza y vínculo claros en |
 |---|---|---|
@@ -24,6 +24,6 @@ Se compararon Shorts que pegaron con otros flojos **del mismo canal o formato**.
 - "No se entiende qué tiene que ver el segundo perro con El Pombero." Aparece en la línea 9 (0:30), en una sola frase, sin decir **qué quiere, por qué copia a Coco ni por qué esa noche**. Las huellas, la voz y la mano son pistas sueltas.
 - Con el guion entero, cinco lectores de Gemini lo entendieron (8 a 10): **ese número engaña**, un texto entero lo entiende cualquiera. Cortado en la línea 4 (0:15), tres de cinco dijeron "no se dice" del vínculo.
 
-## Control obligatorio antes del tribunal
+## Control obligatorio antes del jurado
 Ficha de seis respuestas de hasta 10 palabras, con el número de línea que las DICE: qué es · qué quiere · por qué copia a ese ser querido · por qué justo hoy · qué regla tiene · qué cambia entre A y B. Las cuatro primeras, antes de 0:15. Si una no está dicha, se reescribe.
-Después: `python3 estilo3d/desarmar.py entiende GUION.txt L`, con L = la última línea que cae antes de los 15 s. Al menos 4 de 5 lectores tienen que decir bien AMENAZA y VÍNCULO. El guion entero también se prueba, pero no alcanza.
+Después lo comprueba `v3d-jurado` a ciegas, cortado en la última línea que cae antes de los 15 s: tiene que poder decir la AMENAZA y el VÍNCULO sin leer la ficha.

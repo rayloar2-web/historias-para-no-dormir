@@ -7,15 +7,14 @@ Pedido del usuario (31/12/2026): "creá una skill que les dé oídos y ojos a lo
 
 Desde la raíz del repo:
 1. **OJOS** · `python3 estilo3d/sentidos.py ver N a5a,a5b` → una tira de 8 cuadros seguidos por toma (`estilo3d/build/N/ver/a5a.jpg`, abrila con Read), un clip con sonido (`a5a.mp4`) y cuánto se mueve. Con el render ya hecho agregá `--hecho`: es casi inmediato.
-2. **OÍDOS** · `python3 estilo3d/sentidos.py oir N 7,10` → por línea y por personaje: qué se entiende sin pistas, volumen contra el resto, tono y a quién suena. Sin líneas, escucha todo el episodio.
-3. **JUICIO CIEGO** · `python3 estilo3d/sentidos.py juzgar N a5a,a5b` (después de `ver`) → Gemini, sin saber el cuento, dice qué pasa, quién habla, si la boca coincide y qué está roto.
+2. **OÍDOS** · `python3 estilo3d/sentidos.py oir N 7,10` → por línea y por personaje: qué se entiende sin pistas (transcriptor en la máquina, sin cupo), volumen contra el resto y tono. Sin líneas, escucha todo el episodio.
+3. **MIRADA CIEGA** · abrí la tira y, antes de releer el plan, escribí en una línea qué pasa, quién habla y qué está roto. El fallo lo da `v3d-jurado`; a Gemini no se le pregunta nada (usuario, 31/12/2026).
 
-4. **OÍDO SIN CUPO** · `python3 pipeline/reconoce.py a.mp3` → qué suena (viento, puerta, perro...), local y gratis. Para sonidos anda mejor que Gemini; no transcribe palabras.
-5. **¿SUENA HUMANO?** · `python3 pipeline/humana.py toma_a.mp3 toma_b.mp3` → compara tomas a ciegas.
+4. **QUÉ SONIDO ES** · `python3 pipeline/reconoce.py a.mp3` → qué suena (viento, puerta, perro...), local y gratis. No transcribe palabras.
 
 ## Cómo leerlo
-- Compará lo que contó el juicio ciego con tu plan. Si no contó la acción principal, no se entiende: corregí la toma, no la explicación.
-- Gemini se equivoca: lo "roto" se confirma en la tira antes de tocar nada. Lo que no confirmes, decilo como no confirmado.
+- Compará lo que contó la mirada ciega con tu plan. Si no contó la acción principal, no se entiende: corregí la toma, no la explicación.
+- Lo "roto" se confirma en la tira antes de tocar nada. Lo que no confirmes, decilo como no confirmado.
 - "tramos quietos" de más de la mitad = la cámara o el personaje están congelados. "salto mayor" muy por encima del medio = golpe a propósito o defecto: mirá ese segundo.
 - Oído: menos de 85 % entendido, o más de 5 dB de diferencia, se rehace. Mujer, hombre, nena o monstruo tienen que sonar a eso; un monstruo incomoda pero se entiende.
 - El tono en Hz falla con susurros (0 = sin tono).
@@ -24,10 +23,10 @@ Desde la raíz del repo:
 | Agente | Antes de entregar |
 |---|---|
 | v3d-armador | `ver` de todas sus tomas, de a 4 |
-| v3d-animador | `ver` antes y después de cada corrección; `juzgar` de golpes, sustos y transformaciones |
+| v3d-animador | `ver` antes y después de cada corrección; mirada ciega de golpes, sustos y transformaciones |
 | v3d-voz | `oir` de todo el episodio |
 | v3d-utilero | tira propia de la pieza en movimiento |
-| v3d-revisor | `ver --hecho`, `oir` y `juzgar` del gancho, el susto y el final |
-| v3d-gancho | `juzgar` de la primera toma: ¿cuenta la amenaza sin saber nada? |
+| v3d-revisor | `ver --hecho`, `oir` y mirada ciega del gancho, el susto y el final |
+| v3d-gancho | mirada ciega de la primera toma: ¿cuenta la amenaza sin saber nada? |
 
 Ahorro: solo tus tomas, máximo 2 rondas, y una tira por vez. En el informe poné qué miraste, qué escuchaste y qué no.

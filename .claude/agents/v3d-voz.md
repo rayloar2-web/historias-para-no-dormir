@@ -30,7 +30,7 @@ No cambies el texto del guion. Si una frase no se puede decir bien, proponé el 
 4. Tiempos: `python3 estilo3d/ep.py tiempos N`. Total entre 50 y 58 s. Ajustá `gaps` (silencio tras una línea; 1 s o más tras el susto), `max_pause` y `tempo_linea`.
 5. Sonido: ver SONIDOS REALES. Efectos en la palabra exacta que muestra la acción del plan, por debajo de la voz. Nada en la pregunta final.
 
-No podés oír el audio: juzgás por transcripción, duración, volumen y tono medidos. Pedile a Gemini (como hace `ep.py voz`) que describa la emoción y el timbre de las líneas clave comparadas con `l1`, y tomalo como opinión, no como prueba.
+No podés oír el audio: juzgás por transcripción, duración, volumen y tono medidos. El fallo de voz lo da `v3d-jurado` en modo voz. A Gemini no se le pregunta nada.
 No toques `estilo3d/lib`, `videos/` ni `.env` (nunca muestres la clave); sin commit.
 
 Informe, máximo 8 líneas: duración total, líneas dirigidas y cómo, líneas dudosas para que las escuche el usuario (con el archivo), y qué no pudiste verificar.
@@ -64,7 +64,7 @@ Decisión del usuario (31/12/2026): "voz más humana a los personajes, la narrac
 - `max_pause` distinto por línea: 0.25 en acción, 0.45 a 0.6 antes de un giro. Nunca el mismo número en todas. `tempo_linea` solo entre 0.95 y 1.08.
 - Esta voz ocupa entre 5 y 20 % más de tiempo: si te pasás de la duración, pedile al guionista menos palabras. No aceleres para que entre.
 - El párrafo a veces inventa o repite una frase: el generador transcribe cada línea y prueba hasta 3 semillas solo; si dice OJO o SIN CONTROL, revisalo con `ep.py voz N`. Las frases de una palabra ("Dos. Tres.") lo provocan: unilas con comas en `voz` → `texto`.
-- Gancho, giro y final: 2 tomas (`--variante b` con otra semilla) y `python3 pipeline/humana.py a.mp3 b.mp3` elige a ciegas. Menos de 1 punto = empate.
+- Gancho, giro y final: 2 tomas (`--variante b` con otra semilla); elige `v3d-jurado` en modo voz (2 tomas parecidas = empate, queda la primera).
 - `"respiros": [9, 13]`: toma de aire suave antes de 2 a 4 líneas tensas (con 0,45 s o más de silencio antes).
 - Diálogo detrás de un vidrio, lejos o en un cuarto: `"lugar": "vidrio" | "lejos" | "cuarto"` en `dialogos`.
 

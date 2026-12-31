@@ -65,10 +65,8 @@ def actuar(d, salida):
         except Exception as e: print("  ", m, getattr(e, "code", type(e).__name__)); time.sleep(5); continue
         x = recortar(x)
         if len(x) / SR > 2.5 + 0.17 * len(d["texto"]): print("  ", m, "leyó la indicación, descarto"); continue
-        guardar(salida + ".t.wav", x); a = base64.b64encode(open(salida + ".t.wav", "rb").read()).decode(); os.remove(salida + ".t.wav"); o = None
-        for g in ("gemini-3.5-flash-lite", "gemini-3.1-flash-lite"):
-            try: o = pide(g, {"contents": [{"parts": [{"inlineData": {"mimeType": "audio/wav", "data": a}}, {"text": "Transcribí literal este audio en español. Solo el texto."}]}]})["text"]; break
-            except Exception: pass
+        guardar(salida + ".t.wav", x); sys.path.insert(0, "pipeline"); from escucha import escuchar
+        o = escuchar([salida + ".t.wav"])[0]; os.remove(salida + ".t.wav")
         p = difflib.SequenceMatcher(None, n(o), n(d["texto"])).ratio() if o else 0.5; print("  ", m, f"entendido {p:.2f}" if o else "SIN CONTROL (sin cupo)", (o or "").strip()[:80])
         if p > mejor[0]: mejor = (p, x)
         if p >= 0.9: break

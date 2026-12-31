@@ -8,7 +8,7 @@ Reparto: **vos (Opus) dirigís y decidís**; los agentes Sonnet leen, programan 
 
 **DESDE EL 29/12/2026: serie "ELEGÍ"** (pedido del usuario): historias por partes en las que el público vota A o B en los comentarios y se hace la más votada. Leé `ELEGI.md` (en esta carpeta) antes del paso 1: cambia el calendario y el final de cada guion.
 
-**MEMORIA DE ERRORES (usuario, 29/12/2026), también para vos que dirigís:** antes de empezar, `python3 estilo3d/ep.py errores direccion`. Cada agente lee los suyos al arrancar y guarda lo que corrigió al terminar (`aprender`). Cada vez que rechaces algo de un agente, lo marque Gemini o lo diga el usuario, guardalo en el rol que debió evitarlo. Si un error se repite, no alcanza con anotarlo: agregá un control a `ep.py control`. `control N` corre solo antes de la voz y frena el render.
+**MEMORIA DE ERRORES (usuario, 29/12/2026), también para vos que dirigís:** antes de empezar, `python3 estilo3d/ep.py errores direccion`. Cada agente lee los suyos al arrancar y guarda lo que corrigió al terminar (`aprender`). Cada vez que rechaces algo de un agente, lo marque el jurado o lo diga el usuario, guardalo en el rol que debió evitarlo. Si un error se repite, no alcanza con anotarlo: agregá un control a `ep.py control`. `control N` corre solo antes de la voz y frena el render.
 **DURACIÓN:** serie ELEGÍ, 80 a 100 s (`"serie": "elegi"` en el JSON); historias sueltas, 50 a 58 s.
 
 ## Reglas de ahorro
@@ -20,9 +20,9 @@ Reparto: **vos (Opus) dirigís y decidís**; los agentes Sonnet leen, programan 
 - No esperes activamente: los renders van en segundo plano.
 
 ## Pasos (N = número; ver `tail -3 videos.md`)
-1. **Encargo (vos)**, según el nicho (`grep -n "NICHO" learnings.md`): tema, fecha, límites y qué se quiere probar, en 3 líneas. El encargo dice también la historia completa con su verdad oculta, los lugares y qué se ve al principio y al final: con eso se arma la ficha que lee el juez del tribunal.
-   **Guion:** `v3d-guionista` con ese encargo. Escribe cinco guiones distintos y los lleva a juicio (`estilo3d/tribunal.py --guion`: 10 críticos dicen en qué línea se irían, debaten, y un juez separa al que retiene del que es pura fachada). Leé vos el ganador entero antes de aceptarlo: si la historia no se entiende o la lógica falla, decidís vos, y lo decís. Guardá las buenas ideas de los perdedores en `pipeline/ideas_banco.md`.
-   **Gancho y final:** `v3d-gancho` con el guion ganador, solo si el juez marcó flojo el principio o el final. Lleva 4 opciones a su propio tribunal. No cambies después la primera ni la última línea sin volver a leerlas de corrido.
+1. **Encargo (vos)**, según el nicho (`grep -n "NICHO" learnings.md`): tema, fecha, límites y qué se quiere probar, en 3 líneas. El encargo dice también la historia completa con su verdad oculta, los lugares y qué se ve al principio y al final: con eso se arma la ficha que lee el juez del jurado.
+   **Guion:** `v3d-guionista` con ese encargo. Escribe cinco guiones distintos y deja `N_opciones.txt` y `ficha.md`. Después lanzás **vos** a `v3d-jurado` ("modo guion, N, rutas"): los críticos dicen en qué línea se irían, debaten, y el juez separa al que retiene del que es pura fachada. Leé vos el ganador entero antes de aceptarlo: si la historia no se entiende o la lógica falla, decidís vos, y lo decís. Guardá las buenas ideas de los perdedores en `pipeline/ideas_banco.md`.
+   **Gancho y final:** `v3d-gancho` con el guion ganador, solo si el juez marcó flojo el principio o el final. Deja 4 opciones y las juzga `v3d-jurado` en modo gancho. No cambies después la primera ni la última línea sin volver a leerlas de corrido.
    **JSON (vos):** `pipeline/stories/N_titulo.json` copiando la forma de `121_dos_papa_noel.json` (sin `scenes` ni `cuts`). `gaps` de 1 s o más tras el susto; `cues` para efectos puntuales (clin, sub, whoosh, ring, tap). La última toma repite el encuadre de la primera.
    **Corrección:** `v3d-guion` ("Episodio N") antes de grabar la voz; revisa que cada diálogo sea lo que contestaría una persona real, la continuidad y el final. Aplicá lo GRAVE y MEDIO.
 2. **Plan (vos):** `estilo3d/episodios/N.md`, máximo 60 líneas: personajes y set (mirá la lista en `estilo3d/REFERENCIA.md`), luz por tramo y una línea por toma: `a4b | "huellas" | qué se ve, encuadre, qué se mueve, cartel`. Si falta un personaje o lugar, lanzá uno o dos `v3d-utilero` en paralelo con la voz.
@@ -31,9 +31,9 @@ Reparto: **vos (Opus) dirigís y decidís**; los agentes Sonnet leen, programan 
    **Animar:** `v3d-animador` ("Episodio N") sobre lo que dejó el armador: peso, arrastre, pasos y gestos, medido con `ep.py fluidez N` (no renderiza).
 5. **Revisar hoja:** `v3d-revisor` ("N, etapa hoja"). Mandá al armador lo GRAVE y MEDIO en una tanda.
 6. **Render:** `python3 estilo3d/ep.py render N` en segundo plano (~15 min). Para corregir después: `render N a4b,a12`, solo esas tomas.
-7. **Revisión final, en paralelo:** `python3 estilo3d/ep.py revisar N` y `v3d-revisor` ("N, etapa final"; pedile que compare el primer cuadro con el último). Mirá `final.jpg`. Los "saltos" pueden ser destellos: confirmalos con el revisor.
-8. **Cerrar:** commit y push (nunca `.env`), `SendUserFile` con el MP4 y resumen corto: qué modelo dio cada nota, qué quedó flojo, qué no se verificó.
-9. **Subir** con Windsor si algún modelo da 9 o más; si ninguno llega, preguntarle al usuario. Cuenta 172166, privado, `publish_at` próximo 00:00Z libre, categoría 24, no es para niños, título del JSON de hasta 100 caracteres, "Contenido ficticio. Narración y animaciones generadas con IA.". Una subida por día (cupo desde 08:00Z). Antes, revisá `get_action_history`. Registrá en `videos.md`.
+7. **Revisión final, en paralelo:** `python3 estilo3d/ep.py revisar N` y `v3d-revisor`; con eso, `v3d-jurado` ("modo video, N") da el fallo ("N, etapa final"; pedile que compare el primer cuadro con el último). Mirá `final.jpg`. Los "saltos" pueden ser destellos: confirmalos con el revisor.
+8. **Cerrar:** commit y push (nunca `.env`), `SendUserFile` con el MP4 y resumen corto: qué falló el jurado, qué quedó flojo, qué no se verificó.
+9. **Subir** con Windsor si `v3d-jurado` APRUEBA; si después de 2 vueltas de arreglos no aprueba, preguntarle al usuario. Cuenta 172166, privado, `publish_at` próximo 00:00Z libre, categoría 24, no es para niños, título del JSON de hasta 100 caracteres, "Contenido ficticio. Narración y animaciones generadas con IA.". Una subida por día (cupo desde 08:00Z). Antes, revisá `get_action_history`. Registrá en `videos.md`.
 
 **Agentes baratos (pedido del usuario, 2026-12-26):** Haiku para lo mecánico (voz, armador, buscar o leer datos, comandos); Sonnet solo para programar 3D, guion, gancho y revisar imágenes; nunca Opus como ayudante. Un agente por tarea, sin lanzar otros agentes, con archivos concretos y límite de líneas en el informe. Retomar un agente solo si le queda poco contexto; si ya pasó ~200 mil tokens, abrir uno nuevo con el plan en archivo. Máximo una revisión final por episodio.
 
@@ -52,4 +52,4 @@ La animación muestra lo que dice la voz. Sin temblor. Transformaciones por comp
 
 **Voz por personaje (usuario, 31/12/2026):** cada personaje habla con su voz; los monstruos, en susurros incómodos. Ver `v3d-voz` y `estilo3d/voces.py`.
 
-**Ojos y oídos (usuario, 31/12/2026):** skill `ojos-y-oidos` (`estilo3d/sentidos.py ver|oir|juzgar`). Todo agente la usa antes de entregar; no aceptes un informe que no diga qué vio y qué escuchó.
+**Ojos y oídos (usuario, 31/12/2026):** skill `ojos-y-oidos` (`estilo3d/sentidos.py ver|oir`). Todo agente la usa antes de entregar; no aceptes un informe que no diga qué vio y qué escuchó.

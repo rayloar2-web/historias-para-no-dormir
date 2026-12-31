@@ -93,3 +93,4 @@ Una línea por error, hasta 300 caracteres, regla general y no la anécdota. Si 
 - [voz] Al partir un párrafo grabado, 'mamá' quedó en la línea siguiente | el corte se calculaba contando los silencios | ya corregido en gen_voice_cosy.py (cuenta solo tiempo hablado); mirar que cada línea dé 0.95 o más
 - [voz] Personajes robóticos (128) | referencia sintética y audio apretado en el hueco del narrador | voz_personajes actuada, con 'actua' en cada diálogo, y dejar que dure lo que dura
 - [voz] gemini-3.8-flash-tts leyó la indicación en voz alta y duró 14 s | ese modelo no separa indicación de texto | usar 3.1-flash-tts-preview o 2.5-flash-preview-tts, como ya hace voces.py
+- [direccion] Las reglas del usuario estaban repartidas en 6 archivos y se contradecían (CLAUDE.md mandaba consultar a Gemini) | se sumaban sin sacar lo viejo | cada indicación va a mapa/mapa.json y se borra lo que la contradice
