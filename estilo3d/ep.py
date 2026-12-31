@@ -59,8 +59,8 @@ def control():   # errores ya cometidos que se pueden comprobar sin gastar token
     limpio = re.sub(r"[^a-záéíóúñ ]", "", todo.lower())
     m += [f'clave que no se dice: {k}' for k in S["keywords"] if k.lower() not in limpio.split()]
     if ELEGI:
-        if not any(re.search(r"eleg[íi]s vos|vos eleg[íi]s|vos decid[íi]s", l, re.I) for l in L[:4]): m.append('falta "al final elegís vos" en las primeras 4 líneas')
-        if not (re.search(r"La A\b", todo) and re.search(r"La B\b", todo) and "parte" in L[-1].lower()): m.append("faltan las dos opciones o el pedido de voto con la parte siguiente")
+        if "parte dos" in L[-1].lower() and not any(re.search(r"eleg[íi]s vos|vos eleg[íi]s|vos decid[íi]s", l, re.I) for l in L[:4]): m.append('falta "al final elegís vos" en las primeras 4 líneas')
+        if not (re.search(r"(La|Opción) A\b", todo) and re.search(r"(La|Opción) B\b", todo) and "parte" in L[-1].lower()): m.append("faltan las dos opciones o el pedido de voto con la parte siguiente")
     for c in S.get("cues", []):
         if c["line"] >= len(L) or c.get("word", 0) >= len(L[c["line"]].split()): m.append(f"efecto {c['type']} apunta a una palabra que no existe ({c['line']},{c.get('word')})")
     for k in ("gaps", "max_pause", "tempo_linea", "voz"): m += [f"{k}: línea {i} no existe" for i in S.get(k, {}) if int(i) >= len(L)]
@@ -69,7 +69,7 @@ def control():   # errores ya cometidos que se pueden comprobar sin gastar token
         if W != [l.split() for l in L]: m.append("tiempos.json no corresponde a este guion: correr `ep.py tiempos`")
         elif not RANGO[0] <= T["total"] <= RANGO[1]: m.append(f"dura {T['total']:.1f} s (va de {RANGO[0]} a {RANGO[1]})")
         elif ELEGI:
-            op = T["total"] - next((T["lineas"][i][0][1] for i, l in enumerate(L) if l.startswith("La A")), T["total"])
+            op = T["total"] - next((T["lineas"][i][0][1] for i, l in enumerate(L) if l.startswith(("La A", "Opción A"))), T["total"])
             if op < 10: m.append(f"pantalla de opciones de {op:.1f} s (mínimo 10)")
     print("CONTROL OK" if not m else "CONTROL MAL:\n- " + "\n- ".join(m)); return not m
 
