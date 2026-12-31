@@ -17,6 +17,10 @@
      "Haiku lo mecánico; Sonnet código 3D, guion, gancho, imágenes y jurado; nunca Opus de ayudante; un agente por tarea"
     ],
     [
+     "Dos agentes por tarea",
+     "se puede duplicar un agente para partir su trabajo y terminar antes, sin que los dos lean lo mismo ni toquen el mismo archivo"
+    ],
+    [
      "Todo error corregido se anota",
      "con número y toma: ep.py aprender ROL; no se repite"
     ],
@@ -290,8 +294,12 @@
      "cada agente mira en movimiento y escucha su parte: estilo3d/sentidos.py"
     ],
     [
-     "Aprender del nicho",
-     "descomponer secuencia por secuencia los videos que pegaron"
+     "Entrenar con el nicho",
+     "comparar cuadro por cuadro el video que pegó con el flojo del mismo canal (estilo3d/nicho.py)"
+    ],
+    [
+     "Olvidar lo que no sirve",
+     "al aprender algo nuevo se borra la regla que lo contradice o que los datos no respaldan"
     ],
     [
      "Todo lo marcado se arregla",
