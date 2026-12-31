@@ -185,8 +185,8 @@ export default async function (T) {
         return { lugar: 'cocina', apert: 1.0, expo: 1.1, foco: cam.position.distanceTo(V(1.15, 2.1, -3.6)), luzCara: luz([0.4, 3, -2.0], [1.15, 2.1, -4], 4, 0x80b8ff), borde: [AZUL(), NARANJA(-1.8, -0.4)] }; } },
     { id: 'a5b', en: [5, 6], foto: 0.4, pose: ({ t, tg, k }) => {
         const solo = W(5, 9), osc = W(5, 12);
-        poner(mama, 0.3, -0.3, 0.05, PI); const b = ant(osc - 0.15, osc + 0.35, tg), e = sube(solo - 0.1, tg, 0.3);
-        caraEn(mama, t, [[0, 'terror'], [solo - B.t0 - 0.1, 'confundida'], [osc - B.t0, 'neutra']], { mira: [0, -0.7 * b] }); mama.ojos.forEach(o => o.abrir(1 - 0.48 * e - 0.1 * b));
+        poner(mama, 0.3, -0.3, 0.05, PI); const b = 0.45 * suave(osc + 0.3, osc + 0.7, tg), e = sube(solo - 0.1, tg, 0.3);
+        caraEn(mama, t, [[0, 'terror'], [solo - B.t0 - 0.1, 'terror'], [osc - B.t0 + 0.1, 'confundida']], { mira: [0, -0.7 * b] }); mama.ojos.forEach(o => o.abrir(1.02 - 0.12 * e));
         mama.cab.rotation.set(-0.05 + 0.3 * b, 0.12 * Math.sin((tg - B.t0) * 1.6) * (1 - b), 0); mama.torso.rotation.x = 0.12 * e;
         brazo(mama, 0, [0.7, 1.2, -0.55], { curva: 0.8 }); brazo(mama, 1, [-0.1, 1.2, -0.55], { curva: 0.8 });
         C([0.8, 3.05, -3.34], [0.45, 2.9, -2.8], [0.3, 2.62, 0.05], [0.3, 2.58, 0.05], k, 42);

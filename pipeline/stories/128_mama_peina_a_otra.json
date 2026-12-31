@@ -343,5 +343,28 @@
   }
  },
  "tempo_linea": {},
- "serie": "elegi"
+ "serie": "elegi",
+ "dialogos": [
+  {
+   "line": 7,
+   "de": 11,
+   "a": 14,
+   "quien": "otra",
+   "texto": "Quiero con miel, mamá."
+  },
+  {
+   "line": 10,
+   "de": 6,
+   "a": 12,
+   "quien": "nena",
+   "texto": "¡Mamá, soy yo! ¡Yo odio la leche!"
+  },
+  {
+   "line": 11,
+   "de": 7,
+   "a": 17,
+   "quien": "otra",
+   "texto": "No abras, mamá. Afuera hay algo que me copia la voz."
+  }
+ ]
 }

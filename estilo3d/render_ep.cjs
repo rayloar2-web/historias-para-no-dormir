@@ -8,7 +8,7 @@ module.exports = async ({ N, args, abrir, guardar, puerto, raiz, fs, FPS }) => {
     fs.writeFileSync(`${B}/movimiento.json`, JSON.stringify({ fps: FPS, cuadros })); console.log(`medidos ${cuadros.length} cuadros en ${((Date.now() - t0) / 1000).toFixed(0)} s`); return;
   }
   const sel = val('--tomas') && val('--tomas').split(','), n = +(val('--procesos') || 3);
-  const dir = `${B}/${uno ? 'uno' : 'cuadros'}`; fs.mkdirSync(dir, { recursive: true }); if (!sel && !val('--cuadros')) { fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true }); }
+  const dir = `${B}/${val('--dir') || (uno ? 'uno' : 'cuadros')}`; fs.mkdirSync(dir, { recursive: true }); if (!sel && !val('--cuadros')) { fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true }); }
   const total = JSON.parse(fs.readFileSync(`${B}/tiempos.json`)).total, t0 = Date.now(); let hechos = 0, lista;
   await Promise.all([...Array(n)].map(async (_, k) => {
     const { b, p } = await abrir(puerto); const tomas = await p.evaluate(n => window.prepararEp(n), N);

@@ -36,3 +36,5 @@ Salió de partir 15 Shorts en secuencias y comparar los que pegaron con los floj
 3. CONTRASTE. ¿La nena usa las manos y la amenaza llega a tocarla al menos una vez? (PcKb 26,5).
 4. MEDIA. En cada secuencia: ¿qué se sabe nuevo y qué duda queda? Si no cambia nada visible, rehacer.
 5. MEDIA. En cada giro: ¿se ve la prueba en el cuadro (no solo se dice) y el efecto coincide? (6yy 33-47; o3w 45-52).
+
+**OJOS Y OÍDOS (obligatorio, usuario 31/12/2026):** antes de entregar, leé `.claude/skills/ojos-y-oidos/SKILL.md` y mirá en movimiento y escuchá tu parte con `estilo3d/sentidos.py`. Sin eso no está terminado.

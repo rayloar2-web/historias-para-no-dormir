@@ -118,6 +118,16 @@ for i in range(len(LINES)):
         nf = w.getnframes(); sr = w.getframerate()
         raw = np.frombuffer(w.readframes(nf), dtype="<i2").astype(float) / 32768
     raw = np.interp(np.arange(int(nf * SR / sr)) * sr / SR, np.arange(nf), raw)
+    for _k, _d in enumerate(STORY.get("dialogos", [])):   # voz por personaje (estilo3d/voces.py): ocupa el hueco del narrador, sin mover tiempos
+        if _d["line"] != i: continue
+        _a, _b = int(wtimes[i][_d["de"]][1] * SR), min(len(raw), int(wtimes[i][_d["a"]][2] * SR)); _f = os.path.join(REPO, STORY["voice_dir"], "d%d.wav" % _k)
+        with wave.open(_f) as w: _len = w.getnframes() / w.getframerate()
+        _v = min(1.6, max(0.8, _len / ((_b - _a) / SR)))
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", _f, "-af", "atempo=%.4f" % _v, "-ar", str(SR), "-ac", "1", "dlg.wav"], check=True)
+        with wave.open("dlg.wav") as w: _x = np.frombuffer(w.readframes(w.getnframes()), dtype="<i2").astype(float) / 32768
+        _r = lambda q: np.sqrt(np.mean(q[np.abs(q) > 0.02 * np.max(np.abs(q))] ** 2)); _x = _x * min(_r(raw[_a:_b]) / _r(_x) * _d.get("gain", 1.0), 0.95 / np.max(np.abs(_x)))
+        _e = np.ones(len(raw)); _m = min(int(0.012 * SR), _a); _e[_a:_b] = 0; _e[_a - _m:_a] = np.linspace(1, 0, _m); raw = raw * _e
+        raw = np.pad(raw, (0, max(0, _a + len(_x) - len(raw)))); raw[_a:_a + len(_x)] += _x; print("dialogo", _k, "hueco %.2f, voz %.2f, velocidad %.2f" % ((_b - _a) / SR, _len, _v))
     o = int(starts[i] * SR); voice[o:o + len(raw)] += raw[: n - o]
 tt = np.arange(n) / SR
 music = 0.05 * np.sin(2 * np.pi * 55 * tt) + 0.04 * np.sin(2 * np.pi * 82.4 * tt + np.sin(tt * 0.7)) \

@@ -61,3 +61,5 @@ Salió de partir 15 Shorts en secuencias y comparar los que pegaron con los floj
 3. Nombrar el vínculo (mamá, papá, hermano) en la primera o segunda frase. MEDIA (3henFF 0-2, 5kup 0-2, PcKb 0-4,5; los flojos lo dicen más tarde o sin peligro).
 4. En formato juego, monstruo que ya se conoce o de temporada. MEDIA (jDRBZ 0-7, 0Dxr 0-8; no: i-CEQ 0-7).
 5. "Si ves X, no hagas Y" sirve solo si X es cotidiano (BNUqq 0-8, 6yy 0-8). La forma sola no explica: w5iz la usa y no pegó. DÉBIL.
+
+**OJOS Y OÍDOS (obligatorio, usuario 31/12/2026):** antes de entregar, leé `.claude/skills/ojos-y-oidos/SKILL.md` y mirá en movimiento y escuchá tu parte con `estilo3d/sentidos.py`. Sin eso no está terminado.

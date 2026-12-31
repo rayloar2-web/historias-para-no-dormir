@@ -89,3 +89,5 @@ Salió de partir 15 Shorts en secuencias y comparar los que pegaron con los floj
 | 60-75 | El personaje actúa y eso tiene un precio | 2 tomas |
 | 75-85 | Segundo giro o peligro nuevo | 8 s |
 | Últimos 10 s | Dos opciones cortas, con la amenaza todavía moviéndose | 10 s |
+
+**Voz por personaje (usuario, 31/12/2026):** mujeres con voz femenina, hombres con voz masculina, monstruos con susurros incómodos. Escribí 3 a 5 frases cortas dichas por personajes (mínimo una del monstruo), cada una al final de su línea y después de dos puntos, para poder cambiarle la voz.

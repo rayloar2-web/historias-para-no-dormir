@@ -82,7 +82,8 @@ def componer(jpg):
     for o in meta["ov"]: cartel(img, o, t)
     if meta["subHasta"] is None or t < meta["subHasta"]: subtitulo(img, t, meta["sub"])
     return img, meta
-if "--hoja" in sys.argv:
+if "--nada" in sys.argv: pass   # sentidos.py solo usa componer()
+elif "--hoja" in sys.argv:
     fs = sorted(glob.glob(B + "/uno/*.jpg")); cols = 8; S = Image.new("RGB", (cols * 360, ((len(fs) + cols - 1) // cols) * 640))
     for i, f in enumerate(fs):
         img, m = componer(f); img = img.resize((360, 640), Image.LANCZOS); d = ImageDraw.Draw(img); d.rectangle([0, 0, 76, 30], fill=(0, 0, 0)); d.text((6, 4), m["id"], font=F(20), fill=(0, 255, 160)); S.paste(img, ((i % cols) * 360, (i // cols) * 640))

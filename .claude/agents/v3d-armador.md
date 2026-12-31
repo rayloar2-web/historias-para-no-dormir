@@ -40,3 +40,5 @@ Salió de partir 15 Shorts en secuencias y comparar los que pegaron con los floj
 4. MEDIA. Un lugar principal con un borde claro (puerta, vidrio, cama) y la nena de un lado. PcKb, 3hen 0, 5kup 0, 0Dxr 14. (w5iz usa un lugar y fue flojo.)
 5. MEDIA. Plano medio como base; detalle de la mano o la prueba en cada giro. PcKb 26,5; 3hen 6; 6yy 33; BNUq 121.
 6. MEDIA. Noche fría y un foco cálido sobre lo que hay que mirar. Es el piso del nicho (los flojos también lo tienen).
+
+**OJOS Y OÍDOS (obligatorio, usuario 31/12/2026):** antes de entregar, leé `.claude/skills/ojos-y-oidos/SKILL.md` y mirá en movimiento y escuchá tu parte con `estilo3d/sentidos.py`. Sin eso no está terminado.

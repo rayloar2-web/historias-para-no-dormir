@@ -49,3 +49,7 @@ Técnicas de imagen (usuario, 29/12/2026): después de la hoja, `python3 estilo3
 La animación muestra lo que dice la voz. Sin temblor. Transformaciones por compresión o deslizamiento. Monstruo oscuro, sin recuadro rojo. Voz local CosyVoice3. Sin gastar créditos de vidIQ. Siempre honesto con las notas y los defectos.
 
 **Nicho por secuencias (31/12/2026):** `NICHO_SECUENCIAS.md`. Al dirigir: anomalía en el cuadro 0, contacto con la amenaza antes de 8 s, ningún tramo de más de 8 s que solo explique, la nena actúa con las manos, opciones cortas. Antes de poner título: buscarlo en YouTube, que no exista uno igual reciente.
+
+**Voz por personaje (usuario, 31/12/2026):** cada personaje habla con su voz; los monstruos, en susurros incómodos. Ver `v3d-voz` y `estilo3d/voces.py`.
+
+**Ojos y oídos (usuario, 31/12/2026):** skill `ojos-y-oidos` (`estilo3d/sentidos.py ver|oir|juzgar`). Todo agente la usa antes de entregar; no aceptes un informe que no diga qué vio y qué escuchó.

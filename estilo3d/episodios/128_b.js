@@ -323,8 +323,8 @@ export default function tomasB(T, B) {
         otraP.cab.rotation.z = -0.1 * ant(un + 0.3, un + 0.9, tg);
         const d0 = ant(sb - 0.3, sb - 0.02, tg), d1 = ant(sb - 0.08, sb + 0.2, tg);
         otraP.brazos.forEach((q, i) => q.mano.g.scale.setScalar(0.66 * suave(0.02, 0.3, i ? d1 : d0) + 0.001));
-        brazo(otraP, 0, [-0.36, lerp(1.0, 1.45, d0), lerp(-3.75, -3.3, d0)], { curva: 0.55 + 0.5 * campana(un + 0.2, un + 0.7, tg), dir: [0.1, 0.45, 1], codo: [-0.2, -0.3, -0.1] });
-        brazo(otraP, 1, [0.36, lerp(1.0, 1.45, d1), lerp(-3.75, -3.3, d1)], { curva: 0.55 + 0.5 * campana(un + 0.35, un + 0.85, tg), dir: [-0.1, 0.45, 1], codo: [0.2, -0.3, -0.1] });
+        brazo(otraP, 0, [-0.36, lerp(1.4, 1.45, d0), lerp(-3.95, -3.3, Math.max(0, d0))], { curva: 0.55 + 0.5 * campana(un + 0.2, un + 0.7, tg), dir: [0.1, 0.45, 1], codo: [-0.2, -0.3, -0.1] });
+        brazo(otraP, 1, [0.36, lerp(1.4, 1.45, d1), lerp(-3.95, -3.3, Math.max(0, d1))], { curva: 0.55 + 0.5 * campana(un + 0.35, un + 0.85, tg), dir: [-0.1, 0.45, 1], codo: [0.2, -0.3, -0.1] });
         C([0, 1.9, 0.6], [0, 1.66, -0.55], [0, 1.72, -3.4], [0, 1.62, -3.4], k, 33);
         cam.fov -= 3.5 * sube(un + 0.04, tg, 0.14);
         return { lugar: 'afuera', farol: 0, lunaK: 0.3, persiana, expo: 1.1, apert: 0.6, foco: cam.position.distanceTo(V(0, 1.55, -3.6)), sub: 0.82, luzCara: luz([1.4, 1.9, -2.2], [0, 1.6, -3.8], 0.5 + 1.8 * ab, 0x4f86ff), borde: [rim([-2, 2.6, -2.4], 3, 0x3060c0), rim([1.6, 1.5, -2.6], 2, 0x3060c0)] }; } },

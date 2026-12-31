@@ -59,3 +59,5 @@ Salió de partir 15 Shorts en secuencias y comparar los que pegaron con los floj
 3. MEDIA. La amenaza avanza por pasos que se miden: huellas, mano bajo la puerta, punto en el mapa. o3w 45-52; 5kup 29-40; 3hen 6-11; 148d 21-25.
 4. MEDIA. Cada giro es un cambio de cuerpo visible: dedos que cuentan, pezuñas, ojos que cambian, mano escondida. o3w 7-22; 6yy 33 y 67; BNUq 121.
 5. MEDIA. Entre golpes, amenaza lenta y rígida (PcKb 25, BNUq 15, 6yy 22); el golpe rápido solo al atrapar (0Dxr 21).
+
+**OJOS Y OÍDOS (obligatorio, usuario 31/12/2026):** antes de entregar, leé `.claude/skills/ojos-y-oidos/SKILL.md` y mirá en movimiento y escuchá tu parte con `estilo3d/sentidos.py`. Sin eso no está terminado.

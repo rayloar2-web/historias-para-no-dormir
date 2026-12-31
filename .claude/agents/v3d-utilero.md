@@ -24,3 +24,5 @@ Salió de partir 15 Shorts en secuencias y comparar los que pegaron con los floj
 1. MEDIA. Un objeto que la nena tiene en la mano y vuelve todo el video, y que prueba o habla. Radio en 3hen y 5kup (~8 veces); reloj en 148d. Contra: i-CE repite el calendario y fue flojo.
 2. MEDIA. Prueba física de la amenaza, legible en detalle: huella mojada, mancha, marca. o3w 45-76; BNUq 121; 6yy 76-94.
 3. DÉBIL. No confiar la regla a un papel o número en pantalla: nota wUZO 16; reloj w5iz 0.
+
+**OJOS Y OÍDOS (obligatorio, usuario 31/12/2026):** antes de entregar, leé `.claude/skills/ojos-y-oidos/SKILL.md` y mirá en movimiento y escuchá tu parte con `estilo3d/sentidos.py`. Sin eso no está terminado.
