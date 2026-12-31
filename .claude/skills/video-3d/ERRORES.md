@@ -62,3 +62,11 @@ Una línea por error, hasta 300 caracteres, regla general y no la anécdota. Si 
 - [voz] Preguntar si el tono de una frase es inquietante daba siempre que sí, aun en audios sin esa frase | la pregunta sugería la respuesta | pedir solo la transcripción; el tono se juzga con pregunta abierta y audio de control
 - [guion] el título y el grito de la parte 2 eran iguales a un Short de 55 mil vistas de dos días antes | no se buscó el título en YouTube | buscar título y frase clave antes del tribunal
 - [guion] Pulga gritaba 'esa no soy yo', que no prueba nada | no se usó la pista ya sembrada | en el pedido de ayuda, usar la pista (odio la leche)
+- [armador] brazo() hacia el vidrio/cara con manos de escala >1.2 tapaban caras y los dedos parecían huesos | falanges finas vistas de cerca | en primer plano: manos 0.85-1.15 y dedos con cápsulas (ver 128_base)
+- [armador] sillas del set de cocina tapaban a la Otra y el peine se veía de canto (invisible) | el peine() está en el plano XY, dientes -y | apagar muebles que crucen al personaje y orientar el largo del peine de frente a cámara
+- [armador] Pulga de espaldas o con la cabeza girada queda como un bulto de pelo que tapa la manija | la cabeza mide 1.2 de ancho | acciones en puerta: de perfil al lado de la manija y la cámara entre la puerta y la cara
+- [armador] frasco de miel y cocina de noche quemados (luma 135) | luzCara 3-4 sumada al farol | en planos de mesa cerrados usar expo 0.8-0.9, farol 0.7 y luzCara <=2
+- [armador] Palmas de vaho en el vidrio parecían calcomanías blancas (128) | textura blanca a opacidad 0.4 con luz de luna | marcas celestes a opacidad menor de 0.2 y mirarlas en un primer plano
+- [armador] Cara tapada de perfil: solo se veía pelo (128, a10a) | cámara detrás del personaje y el pelo largo cubre los costados | calcular el ángulo cara-cámara y dejarlo en 50-60 grados, no en perfil puro
+- [armador] Cuchara mostrada de espaldas: disco negro sin miel (128) | mostrar() de otraPulga deja la pala mirando atrás | girar cuchara.g.rotation.z = PI para que se vea la miel
+- [direccion] la casa quedaba iluminada después de apagarse la luz (128, a15) | el plan no decía la luz de las tomas siguientes | anotar en el plan el estado de la luz desde cada cambio
