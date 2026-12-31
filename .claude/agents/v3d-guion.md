@@ -28,6 +28,7 @@ Tabla mental de nombres, cantidades, objetos y lugares, línea por línea.
 Cada línea se dice de una respiración, sin trabalenguas ni palabras que un argentino no usaría. "Dale me gusta", nunca "like"; "comentá abajo", no "comentame". Voseo parejo.
 
 ## 4. Efecto
+**Curiosidad (USUARIO):** corré `python3 estilo3d/ep.py curiosidad N` y comprobá que las preguntas anotadas nazcan de verdad de esas líneas. GRAVE: una línea que resume o explica a la criatura, una pregunta que se cierra sin otra abierta, la promesa del gancho sin pagar, o la amenaza lastimando a la nena.
 Cada línea agrega algo; cada giro cambia a quién creerle o acerca el peligro (si solo suma información, proponé rehacerlo). El giro se entiende a la primera y hay una pista justa antes. La pregunta final se contesta con una palabra o un número que se ve en el video. Última + primera suenan naturales. Corré `python3 estilo3d/ep.py control N` (palabras, largo de línea, palabras que la voz dice mal).
 
 **Serie ELEGÍ:** además, al menos 6 pistas y cada una mueve la sospecha hacia el otro lado; ninguna contradice `pipeline/elegi/HISTORIA.md`; las opciones dicen "La A:" y "La B:" con lugar y riesgo; ninguna línea se puede borrar sin perder una pista.

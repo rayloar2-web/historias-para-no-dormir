@@ -15,6 +15,8 @@ Leé solo: `grep -n -i "gancho\|nicho" learnings.md | tail -25`, los ganchos ya 
 - **La rareza planteada (vista o dicha) en 0-3 s y clara antes del 12.** Con el vínculo (mamá, papá, hermano) en la primera o segunda frase.
 - **Primera frase de 4 a 9 palabras,** en presente, concreta, con la rareza al principio. El primer llamado usa algo íntimo: nombre, "tu mamá", "a cenar".
 - **El título y el primer texto prometen sin contar el secreto.** Abren una pregunta que mete al espectador (elegir, contar, encontrar, adivinar quién) y el video la cumple.
+- **Misterio, no daño (USUARIO):** la amenaza no toca ni lastima a la nena; engancha que esté cerca y falte saber algo. Elegí mecanismo en NICHO_GUION, "Gancho".
+- Anotá qué pregunta tiene el que mira en 0, 3, 5, 8 y 12 s. Si en alguno no hay, o ya se contestó, no sirve.
 - En los segundos 1 a 3 pasa algo nuevo que sube la apuesta. Del 3 al 8 no se vuelve atrás ni hay contexto tranquilo: la segunda línea sube la amenaza.
 
 ## El final

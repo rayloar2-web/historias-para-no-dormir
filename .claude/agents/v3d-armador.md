@@ -31,7 +31,7 @@ Informe final, máximo 8 líneas: tomas listas, qué cambiaste respecto del plan
 ## Del nicho (pistas, no pruebas; mandan las reglas del usuario)
 - La amenaza y lo querido juntos en un cuadro, para compararlos de un vistazo. Un doble de cara normal alcanza.
 - La prueba ampliada (foto, papel, pantalla o marca) ocupa medio cuadro, con UN dato.
-- Un lugar principal con un borde claro (puerta, vidrio, cama) y la nena de un lado.
+- Un borde claro (puerta, vidrio, reja): la amenaza del otro lado, sin tocar ni lastimar a la nena (USUARIO). Dejá algo sin mostrar (cara, manos, qué hay detrás) hasta que el guion lo pague.
 - Plano medio como base; detalle de la mano o la prueba en cada giro.
 - Deseable: cuadro 0 entendible sin sonido. Opcional: noche fría con foco cálido (de día también funciona).
 

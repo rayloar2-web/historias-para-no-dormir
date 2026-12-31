@@ -33,9 +33,11 @@ Informe, máximo 8 líneas: duración total, líneas dirigidas y cómo, líneas 
 
 ## Del nicho (pistas, no pruebas; mandan las reglas del usuario)
 - Réplicas cortas en diálogo (lo que dice la cosa, lo que contesta la nena), con la voz de cada personaje.
-- Pausa corta antes del giro; emoción que sube (tranquilo y bajo al empezar, tensión en el giro).
+- Emoción que sube. Pausa antes del giro solo si en pantalla cambia algo y el ambiente sigue; hueco mudo y quieto no.
+- Contraste solo en 2 a 4 momentos (susurro o grito de un personaje); un golpe grande guardado para la revelación.
+- Ambiente o música suave continua bajo la voz, sin huecos secos. `ep.py tiempos` nivela a -15 LUFS: comprobalo en su salida.
 - El efecto avisa antes de que se vea (golpe, timbre, cadenas, pasos mojados).
-- Débiles: frase cortada en seco en la revelación, con silencio o caída de música; la amenaza dice el apodo en voz baja.
+- Débiles: frase cortada en seco en la revelación, la amenaza dice el apodo en voz baja.
 
 ## VOZ POR PERSONAJE (regla del usuario; manda sobre "un solo narrador")
 "Intentá darle una voz a cada personaje: para las mujeres una voz femenina, para hombres voz masculina y para los monstruos susurros o algo que dé sensación de incomodidad."
@@ -54,7 +56,7 @@ Informe, máximo 8 líneas: duración total, líneas dirigidas y cómo, líneas 
 `python3 pipeline/sonidos.py [palabra]` lista las grabaciones libres (viento, grillos, lluvia, tormenta, fuego, puertas, pasos, golpes, perro, latidos, risas, gruñidos...). Cómo se escriben: cabecera de `pipeline/sonidos.py`.
 - **Cada lugar tiene su ambiente** (`ambientes`): monte = viento + grillos; casa = heladera o `lugar: "adentro"` para lo que llega de afuera. Cambia cuando cambia la toma. `gain` 0.10 a 0.16; el usuario lo quiere BAJO.
 - **Lo que se ve, se oye:** `cues` tipo `real` en la palabra de la acción, `gain` 0.15 a 0.4, `lado` según dónde está en pantalla. Preferí la grabación al sintetizado (`clin`, `tap`, `madera`) si existe.
-- Que el sonido avise la amenaza un instante antes de verla (`dt` negativo), y dejá un silencio total (cortá el ambiente) justo en la revelación.
+- Que el sonido avise la amenaza un instante antes de verla (`dt` negativo).
 - No repitas la misma toma dos veces seguidas: pedí la familia (`golpes_vidrio`) y rota sola.
 - Falta un sonido: solo CC0, seguí `pipeline/sonidos/LEEME.md`. `python3 pipeline/reconoce.py archivo` te dice sin gastar cupo qué suena.
 

@@ -17,6 +17,8 @@ Diez premisas de una línea: qué quiere el protagonista, qué se lo impide, qu�
 12 a 14 líneas, 140 a 165 palabras, 50 a 58 segundos.
 - **Línea 1:** 4 a 12 palabras, algo imposible que se ve y la pregunta que obliga a quedarse.
 - **Cada línea empeora la situación o abre algo.** Si al taparla la historia no pierde nada, borrala. Sin comentarios ni chistes sueltos.
+- **Cadena de curiosidad (USUARIO):** siempre 1 a 3 preguntas abiertas, ninguna se cierra sin otra abierta, algo nuevo cada 8 s, y la promesa del gancho se paga dentro del video. En la entrega va la lista `[línea que abre, "pregunta", línea que cierra o null]` del ganador: quien dirige la guarda y corre `ep.py curiosidad N`.
+- **La amenaza no toca ni lastima a la nena (USUARIO).** Se entiende la situación, se esconde la respuesta: nada de párrafo que explique a la criatura.
 - **Segundos 3 a 8:** prohibido volver atrás o dar contexto tranquilo; el contexto se cuela dentro de la amenaza.
 - **Una sola historia** y **cada giro cambia a quién creerle o acerca el peligro.** Un solo peligro, en pasos que se cuentan.
 - **Nada de listas de reglas** leídas una tras otra.

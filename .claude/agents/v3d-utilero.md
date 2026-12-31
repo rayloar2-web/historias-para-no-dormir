@@ -22,5 +22,6 @@ Informe final, máximo 5 líneas: archivo, controles, ruta de la imagen de muest
 ## Del nicho (pistas, no pruebas; mandan las reglas del usuario)
 - Un objeto que la nena tiene en la mano, vuelve todo el video y prueba o habla (radio, reloj).
 - La prueba (foto, papel, pantalla, huella o marca) se lee ampliada: ocupa medio cuadro, con UN dato.
+- Un objeto que siembra temprano y paga al final, legible las dos veces; una barrera a la vista (reja, vidrio, puerta).
 
 **OJOS Y OÍDOS (obligatorio, USUARIO):** antes de entregar, leé `.claude/skills/ojos-y-oidos/SKILL.md` y mirá en movimiento y escuchá tu parte con `estilo3d/sentidos.py`. Sin eso no está terminado.

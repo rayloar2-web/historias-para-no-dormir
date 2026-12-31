@@ -45,6 +45,8 @@ Si un tipo de agente `v3d-*` no aparece como disponible, usá `general-purpose` 
 El plan (paso 2) lista el suceso de cada tramo de 2 s; antes del render, `python3 estilo3d/ep.py ritmo N` tiene que decir RITMO OK. El control comprueba la lista y la cámara; que el suceso se vea de verdad lo confirma el revisor.
 Técnicas de imagen (usuario, 29/12/2026): después de la hoja, `python3 estilo3d/ep.py tecnicas N` tiene que decir TECNICAS OK. Lo que hay que poner a mano: un reflejo planar visible (`sueloReflejo`, ver REFERENCIA.md), `borde` y `apert`/`foco` en las tomas.
 
+**Curiosidad (usuario, 31/12/2026):** antes de la voz, `estilo3d/episodios/N_curiosidad.json` y `python3 estilo3d/ep.py curiosidad N` = CURIOSIDAD OK (y otra vez después de `tiempos`). El gancho es misterio, no daño.
+
 ## No negociable
 La animación muestra lo que dice la voz. Sin temblor. Transformaciones por compresión o deslizamiento. Monstruo oscuro, sin recuadro rojo. Voz local CosyVoice3. Sin gastar créditos de vidIQ. Siempre honesto con las notas y los defectos.
 

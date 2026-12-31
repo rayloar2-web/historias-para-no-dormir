@@ -4,6 +4,7 @@
   ep.py tiempos N             audio final con efectos + tiempos por palabra (no hace falta el video 2D)
   ep.py fluidez N [a3,a7]     movimiento sin renderizar: tirones, temblor, partes congeladas, pies que patinan, sin arrastre
   ep.py ritmo N               regla del usuario: un suceso cada 2 s (episodios/N_ritmo.json) y cámara nunca quieta (mide de nuevo)
+  ep.py curiosidad N          cadena de preguntas (episodios/N_curiosidad.json): misterio abierto hasta el final; correr ANTES de la voz y después de tiempos
   ep.py tecnicas N            las 10 técnicas de imagen del usuario (después de una hoja): tiene que decir TECNICAS OK
   ep.py hoja N [a3,a7]        un cuadro por toma (o solo esas) -> build/N/hoja.jpg o mirar.png
   ep.py render N [a3,a7]      cuadros (todos o solo esas tomas) + montaje -> videos/N_*_3d.mp4
@@ -41,6 +42,7 @@ def fluidez():   # no necesita historia: sirve también para demos
     if r.returncode or "medidos" not in r.stdout or "ERR" in r.stdout: sys.exit("FALLÓ medir:\n" + (r.stdout + r.stderr)[-1500:])
     subprocess.run(["python3", "fluidez.py", N] + ([tomas] if tomas else []), cwd=A, check=True)
 if paso == "fluidez": fluidez(); sys.exit()
+if paso == "curiosidad": sys.exit(subprocess.run(["python3", "curiosidad.py", N], cwd=A).returncode)
 if paso == "ritmo":
     r = subprocess.run(["node", "render.cjs", "ep", N, "--medir"], cwd=A, capture_output=True, text=True)
     if r.returncode or "medidos" not in r.stdout or "ERR" in r.stdout: sys.exit("FALLÓ medir:\n" + (r.stdout + r.stderr)[-1500:])
@@ -133,6 +135,7 @@ def sin_registrar():   # usuario, 31/12/2026: todo error corregido queda registr
 def revisar():
     falta = sin_registrar()
     if falta: sys.exit(f"FALTA REGISTRAR lo que se corrigió en: {', '.join(falta)}\nPor cada una: ep.py aprender ROL \"qué falló ({N}, TOMA) | por qué | qué hacer\". Después repetí revisar.")
+    if int(re.sub(r"\D", "", N) or 0) >= 129 and subprocess.run(["python3", "curiosidad.py", N], cwd=A).returncode: sys.exit("revisar se frena: arreglá la cadena de curiosidad")
     import numpy as np
     from PIL import Image
     J = json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type,width,height,avg_frame_rate:format=duration,size", "-of", "json", VID]))

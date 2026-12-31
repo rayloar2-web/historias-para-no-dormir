@@ -26,6 +26,7 @@ Respuesta, máximo 12 líneas, de más grave a menos:
 ## Del nicho (pistas, no pruebas; mandan las reglas del usuario)
 - La rareza se plantea (vista o dicha) en 0-3 s y queda clara antes del segundo 12; cortar lo que antes sea solo presentación.
 - Cada giro cambia a quién creerle o acerca el peligro; si solo suma información, rehacer.
+- **Curiosidad (USUARIO):** con `N_curiosidad.json` en la mano, comprobá que cada pregunta se entienda en imagen. GRAVE: más de 8 s sin nada nuevo, promesa sin pagar, criatura explicada de entrada, hueco mudo y quieto, o la amenaza tocando o lastimando a la nena.
 - En cada giro, la prueba se ve en el cuadro (no solo se dice) y el efecto coincide.
 - Coco se lee sin sonido (orejas, lomo, dientes, avanza o retrocede) y reacciona distinto en cada giro.
 - Deseable: cuadro 0 mudo que muestre qué está mal y quién está en peligro.

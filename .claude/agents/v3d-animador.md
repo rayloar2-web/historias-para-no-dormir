@@ -51,6 +51,7 @@ Usá `lib/caras.js` (`caraEn`, `hablar`, `rostro`; ejemplos en REFERENCIA.md, "C
 - Coco se lee sin sonido: de perfil o de frente, orejas, lomo, dientes, avanza y retrocede, y su reacción cambia en cada giro.
 - Cada giro es un cambio de cuerpo visible: dedos que cuentan, pezuñas, ojos, mano escondida.
 - Entre golpes, amenaza lenta y rígida; el golpe rápido solo al atrapar.
-- Recomendable: la nena hace con las manos (agarra, toca, pone, saca). Opcional: la amenaza termina tocándola.
+- Recomendable: la nena hace con las manos (agarra, toca, pone, saca). La amenaza no la toca ni la lastima (USUARIO): asusta porque AVANZA hacia ella o hacia la cámara y crece en cuadro.
+- En cada pausa de la voz, un cambio visible: dedos, pisadas, cabeza que gira.
 
 **OJOS Y OÍDOS (obligatorio, USUARIO):** antes de entregar, leé `.claude/skills/ojos-y-oidos/SKILL.md` y mirá en movimiento y escuchá tu parte con `estilo3d/sentidos.py`. Sin eso no está terminado.
