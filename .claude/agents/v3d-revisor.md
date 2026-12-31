@@ -28,3 +28,11 @@ Respuesta, máximo 12 líneas, de más grave a menos:
 En la etapa final mirá un cuadro por segundo contra `episodios/N_ritmo.json`: marcá GRAVE todo suceso anotado que no se vea y todo tramo de más de 2 s sin novedad.
 
 **Serie ELEGÍ (80 a 100 s):** fijate si entre el segundo 20 y el 60 hay dos tomas seguidas que muestran lo mismo o un tramo de 6 s sin pista nueva, si cada pista se entiende sin sonido, y si la pantalla de opciones se lee en un celular y dura 10 s o más.
+
+## Aprendido desarmando el nicho (31/12/2026, pedido del usuario)
+Salió de partir 15 Shorts en secuencias y comparar los que pegaron con los flojos del MISMO canal. CONTRASTE = los que pegaron lo hacen y los flojos no (1 o 2 pares: pista fuerte, no ley). Las reglas del usuario mandan. Detalle y tabla de videos: `.claude/skills/video-3d/NICHO_SECUENCIAS.md`.
+1. CONTRASTE. Mudo, cuadro 0 y 0-3 s: ¿se entiende qué está mal y quién está en peligro? (PcKb 0 sí; w5iz 0 no).
+2. CONTRASTE. ¿Alguna secuencia antes del segundo 10 es solo presentación? Cortarla (wUZO 7-29).
+3. CONTRASTE. ¿La nena usa las manos y la amenaza llega a tocarla al menos una vez? (PcKb 26,5).
+4. MEDIA. En cada secuencia: ¿qué se sabe nuevo y qué duda queda? Si no cambia nada visible, rehacer.
+5. MEDIA. En cada giro: ¿se ve la prueba en el cuadro (no solo se dice) y el efecto coincide? (6yy 33-47; o3w 45-52).

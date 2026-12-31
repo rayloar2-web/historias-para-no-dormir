@@ -51,3 +51,11 @@ Usá `lib/caras.js` (`caraEn`, `hablar`, `rostro`; ejemplos en REFERENCIA.md, "C
 Cada suceso de `episodios/N_ritmo.json` tiene que verse con claridad en su palabra. Al terminar, `python3 estilo3d/ep.py ritmo N` tiene que decir RITMO OK.
 
 **Serie ELEGÍ (80 a 100 s):** el tramo que más se cae es el del medio (segundos 20 a 60): poné ahí el mismo cuidado que en el gancho, con una reacción distinta de Pulga por pista.
+
+## Aprendido desarmando el nicho (31/12/2026, pedido del usuario)
+Salió de partir 15 Shorts en secuencias y comparar los que pegaron con los flojos del MISMO canal. CONTRASTE = los que pegaron lo hacen y los flojos no (1 o 2 pares: pista fuerte, no ley). Las reglas del usuario mandan. Detalle y tabla de videos: `.claude/skills/video-3d/NICHO_SECUENCIAS.md`.
+1. CONTRASTE. La nena HACE con las manos: agarra, toca, pone, saca. Cuenta más que la cara. PcKb 4,5 y 11,5 vs w5iz 26-32 y wUZO 37-40 (quietos).
+2. CONTRASTE. La amenaza termina tocando a la nena (mano, tobillo, brazo), no solo mira o espera. PcKb 26,5 vs wUZO 29-59 (vidrio) y w5iz 26-32 (va por la madre).
+3. MEDIA. La amenaza avanza por pasos que se miden: huellas, mano bajo la puerta, punto en el mapa. o3w 45-52; 5kup 29-40; 3hen 6-11; 148d 21-25.
+4. MEDIA. Cada giro es un cambio de cuerpo visible: dedos que cuentan, pezuñas, ojos que cambian, mano escondida. o3w 7-22; 6yy 33 y 67; BNUq 121.
+5. MEDIA. Entre golpes, amenaza lenta y rígida (PcKb 25, BNUq 15, 6yy 22); el golpe rápido solo al atrapar (0Dxr 21).

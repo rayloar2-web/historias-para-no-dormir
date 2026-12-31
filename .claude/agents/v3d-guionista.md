@@ -59,3 +59,33 @@ Después: el guion ganador entero con líneas numeradas, el giro en una frase, l
 En el guion: ninguna línea se queda explicando sin acción; marcá al costado qué se ve cada 2 s.
 
 **Si el encargo es de la serie ELEGÍ (público vota A o B), esto manda sobre lo de arriba:** 80 a 100 segundos (ideal 90), 18 a 22 líneas, 235 a 300 palabras. Medido en el nicho el 29/12/2026: los que explotaron duran 1:35 (108.382 vistas), 1:42 (62.247), 1:02 (22.829) y 1:50 (20.988), y juntan más comentarios cuanto más pistas dan. Reparto: 0-3 s contradicción imposible con alguien querido · antes de 10 s "al final elegís vos" · 10-75 s una pista nueva cada 6 a 10 s que cambia al sospechoso (una contra uno, la siguiente contra el otro; mínimo 6 pistas, ninguna línea de relleno) · susto fuerte entre el 60 y el 70 % · últimos 12 a 16 s: las dos opciones con su riesgo y el pedido de voto. Largo sin pistas nuevas es peor que corto: si no llegás a 6 pistas buenas, quedate en 60 s y avisá. Sin empalme con el principio: termina en la votación. Leé `.claude/skills/video-3d/ELEGI.md`.
+
+## Aprendido desarmando el nicho (31/12/2026, pedido del usuario)
+Salió de partir 15 Shorts en secuencias y comparar los que pegaron con los flojos del MISMO canal. CONTRASTE = los que pegaron lo hacen y los flojos no (1 o 2 pares: pista fuerte, no ley). Las reglas del usuario mandan. Detalle y tabla de videos: `.claude/skills/video-3d/NICHO_SECUENCIAS.md`.
+1. Ningún tramo de más de 8 s que solo explique. CONTRASTE (no: wUZOi 7-29; hOg 30-35 frena igual).
+2. El protagonista hace algo (toca, agarra, abre), no solo mira. CONTRASTE (PcKb 4,5 y 11,5; no: w5iz 26-31,7, wUZOi 36,7-40).
+3. Una regla, sembrada temprano y usada pronto (7-15 s después). MEDIA (PcKb 4,5→11,5; 78C6 9→102; wUZOi también siembra, pero la usa a los 21 s).
+4. Giro hacia la mitad y otro antes de votar. MEDIA (PcKb 18,5 y 26,5; 6yy 67; BNUqq 121; o3wm 52).
+5. Parte 2: primera frase en plena crisis y una regla nueva. MEDIA (3henFF 0-2).
+6. Personajes que hablan: no es la causa (6yy y BNUqq, solo narrador, pegaron; los flojos tienen diálogo). Usar narrador + 1 frase corta de personaje en los momentos fuertes (o3wm, 3henFF). DÉBIL.
+7. 10-18 palabras por secuencia, 2 a 2,6 por segundo. DÉBIL: pegados 1,8-2,7 y flojos 2,2-2,7, se pisan.
+
+**Interacción y final**
+1. A/B no trae vistas: los flojos piden lo mismo (w5iz, wUZOi). Sirve para comentar, no para pegar. CONTRASTE.
+2. Cada opción en 6 palabras o menos, sin explicar riesgos; todo el bloque en 10 s o menos. MEDIA (PcKb 32-41; no: wUZOi 58,7-75).
+3. Pedir "A o B" (o una palabra) y decir que lo más votado pasa en la parte siguiente; cortar con peligro abierto. MEDIA (o3wm 83-96, 3henFF 54-63, 5kup 60-74).
+4. "Vidas" da muchos más comentarios: 0,9-1,7 % de las vistas (jDRBZ 237, 0Dxr 414, 8tHW 110, i-CEQ 19) contra 0,02-0,1 % en los relatos. MEDIA para comentar; NO da vistas (i-CEQ). Probarla en un video aparte, no en la parte 2.
+5. "Sígueme" no cambia nada (PcKb y w5iz lo dicen igual). Nada de pedidos en el medio de un relato. DÉBIL.
+
+**Mapa de 80 a 100 s**
+| Segundos | Trabajo | Dura |
+|---|---|---|
+| 0-3 | Anomalía visible con un ser querido | 3 s |
+| 3-8 | Qué es la amenaza y contra quién va | 5 s |
+| 8-15 | Una regla: qué quiere / qué no hacer | 7 s |
+| 15-25 | Primer contacto físico; el personaje prueba la regla | 2 tomas de 5 s |
+| 25-45 | Escalada: cada 6-8 s algo cambia y empeora | 3 tomas |
+| 45-60 | Giro: lo que creías seguro no lo es; se usa la pista sembrada | 15 s |
+| 60-75 | El personaje actúa y eso tiene un precio | 2 tomas |
+| 75-85 | Segundo giro o peligro nuevo | 8 s |
+| Últimos 10 s | Dos opciones cortas, con la amenaza todavía moviéndose | 10 s |

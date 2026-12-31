@@ -60,3 +60,5 @@ Una línea por error, hasta 300 caracteres, regla general y no la anécdota. Si 
 - [voz] 'La A:' y 'La B:' sonaban 'La...' y la letra se perdía | CosyVoice se come una letra suelta después de artículo | escribir 'Opción A:' y 'Opción B:' y transcribir con Gemini lite siempre (no hay whisper)
 - [voz] 'ma.' al final sonaba 'abrasma' o 'habrá asma' | CosyVoice pega la sílaba suelta a la palabra anterior | escribir 'mamá' entero
 - [voz] Preguntar si el tono de una frase es inquietante daba siempre que sí, aun en audios sin esa frase | la pregunta sugería la respuesta | pedir solo la transcripción; el tono se juzga con pregunta abierta y audio de control
+- [guion] el título y el grito de la parte 2 eran iguales a un Short de 55 mil vistas de dos días antes | no se buscó el título en YouTube | buscar título y frase clave antes del tribunal
+- [guion] Pulga gritaba 'esa no soy yo', que no prueba nada | no se usó la pista ya sembrada | en el pedido de ayuda, usar la pista (odio la leche)

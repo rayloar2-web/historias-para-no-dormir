@@ -36,3 +36,11 @@ No toques `estilo3d/lib`, `videos/` ni `.env` (nunca muestres la clave); sin com
 Informe, máximo 8 líneas: duración total, líneas dirigidas y cómo, líneas dudosas para que las escuche el usuario (con el archivo), y qué no pudiste verificar.
 
 **Serie ELEGÍ:** el total va de 80 a 100 s (no 50 a 58) y la pantalla de opciones dura 10 s o más; `python3 estilo3d/ep.py control N` lo comprueba. Con videos largos no estires pausas para llegar: si falta tiempo, avisá.
+
+## Aprendido desarmando el nicho (31/12/2026, pedido del usuario)
+Salió de partir 15 Shorts en secuencias y comparar los que pegaron con los flojos del MISMO canal. CONTRASTE = los que pegaron lo hacen y los flojos no (1 o 2 pares: pista fuerte, no ley). Las reglas del usuario mandan. Detalle y tabla de videos: `.claude/skills/video-3d/NICHO_SECUENCIAS.md`.
+1. MEDIA. Meter réplicas cortas (lo que dice la cosa, lo que contesta la nena) con el MISMO narrador: cambiar ritmo, volumen y pausa. 3hen 0 y 15; 5kup 40-56; PcKb 11-19. Los flojos también dialogan.
+2. MEDIA. Pausa corta antes del giro. PcKb 18; 5kup 43; BNUq 71. (w5iz y wUZO también pausan: sola no alcanza.)
+3. MEDIA. El efecto avisa antes de que se vea: golpe, timbre, cadenas, pasos mojados. jDRB 13; 6yy 39; o3w 45; BNUq 15.
+4. MEDIA. Emoción que sube: tranquilo y bajo al empezar, tensión en el giro. PcKb 0, 12, 30; BNUq; 78C6 pasa a pánico en 44.
+5. DÉBIL. Un silencio o caída de música justo en la revelación. BNUq 71; 3hen 6. Música alegre al principio: w5iz (flojo, un caso).

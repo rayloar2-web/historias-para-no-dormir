@@ -18,3 +18,9 @@ No toques `pipeline/`, `videos/`, `.env` ni `episodios/`; sin commit.
 Informe final, máximo 5 líneas: archivo, controles, ruta de la imagen de muestra y qué quedó flojo.
 
 **Serie ELEGÍ (80 a 100 s, varias partes):** la pieza vuelve en la parte siguiente y en las dos ramas: dejala con controles para actuar, no solo para posar.
+
+## Aprendido desarmando el nicho (31/12/2026, pedido del usuario)
+Salió de partir 15 Shorts en secuencias y comparar los que pegaron con los flojos del MISMO canal. CONTRASTE = los que pegaron lo hacen y los flojos no (1 o 2 pares: pista fuerte, no ley). Las reglas del usuario mandan. Detalle y tabla de videos: `.claude/skills/video-3d/NICHO_SECUENCIAS.md`.
+1. MEDIA. Un objeto que la nena tiene en la mano y vuelve todo el video, y que prueba o habla. Radio en 3hen y 5kup (~8 veces); reloj en 148d. Contra: i-CE repite el calendario y fue flojo.
+2. MEDIA. Prueba física de la amenaza, legible en detalle: huella mojada, mancha, marca. o3w 45-76; BNUq 121; 6yy 76-94.
+3. DÉBIL. No confiar la regla a un papel o número en pantalla: nota wUZO 16; reloj w5iz 0.

@@ -53,3 +53,11 @@ Después el segundo en votos, en 3 líneas, y la ruta del acta.
 **Regla con datos del 122 (Studio, 26/12: 42 % deslizó):** amenaza grande y en movimiento desde el cuadro 0; en los segundos 3-8 está prohibido volver atrás o dar contexto tranquilo (nada de "ya habíamos…"): la segunda línea sube la amenaza y el contexto se cuela dentro de ella. Pedido final corto, con algo pasando en pantalla.
 
 **Serie ELEGÍ (A o B, 80 a 100 s):** el gancho es la contradicción con alguien querido (está acá y también allá), y antes del segundo 10 se dice "al final elegís vos". El final no empalma: son las dos opciones con su riesgo, 12 a 16 s, hasta el último cuadro. En el éxito de 108.382 vistas (1:35) lo más repetido son los primeros 2 segundos, y vuelve a subir en la pantalla de opciones: ahí va el mayor cuidado.
+
+## Aprendido desarmando el nicho (31/12/2026, pedido del usuario)
+Salió de partir 15 Shorts en secuencias y comparar los que pegaron con los flojos del MISMO canal. CONTRASTE = los que pegaron lo hacen y los flojos no (1 o 2 pares: pista fuerte, no ley). Las reglas del usuario mandan. Detalle y tabla de videos: `.claude/skills/video-3d/NICHO_SECUENCIAS.md`.
+1. 0-4 s: algo concreto que no cierra y se ve en un solo cuadro. CONTRASTE (PcKb 0-4,5; no: w5iz 0-4,7, wUZOi 0-3,7).
+2. Antes de 8 s la amenaza toca o roza al protagonista o a su familia; nada de presentaciones. CONTRASTE (PcKb 0-11,5; no: wUZOi 7-29, w5iz 16,7).
+3. Nombrar el vínculo (mamá, papá, hermano) en la primera o segunda frase. MEDIA (3henFF 0-2, 5kup 0-2, PcKb 0-4,5; los flojos lo dicen más tarde o sin peligro).
+4. En formato juego, monstruo que ya se conoce o de temporada. MEDIA (jDRBZ 0-7, 0Dxr 0-8; no: i-CEQ 0-7).
+5. "Si ves X, no hagas Y" sirve solo si X es cotidiano (BNUqq 0-8, 6yy 0-8). La forma sola no explica: w5iz la usa y no pegó. DÉBIL.

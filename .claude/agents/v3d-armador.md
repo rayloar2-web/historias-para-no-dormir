@@ -31,3 +31,12 @@ Caras: siempre con `lib/caras.js` (`caraEn`, `hablar`); boca abierta sostenida s
 Escribí `estilo3d/episodios/N_ritmo.json` ([[línea, palabra, "qué pasa"], ...], índices desde 0) con lo que de verdad se ve, y en cada toma `cam` tiene que empezar y terminar en lugares distintos. Comprobá con `python3 estilo3d/ep.py ritmo N` hasta que diga RITMO OK.
 
 **Serie ELEGÍ (80 a 100 s):** unas 28 a 34 tomas, 2,5 a 3,5 s cada una (el nicho corta cada 3 a 4 s). Cada pista tiene su toma propia, y no se repite un encuadre: con el doble de duración, repetir planos es lo que más cansa. Opciones con `mitadB` y cartel `opciones` hasta el último cuadro.
+
+## Aprendido desarmando el nicho (31/12/2026, pedido del usuario)
+Salió de partir 15 Shorts en secuencias y comparar los que pegaron con los flojos del MISMO canal. CONTRASTE = los que pegaron lo hacen y los flojos no (1 o 2 pares: pista fuerte, no ley). Las reglas del usuario mandan. Detalle y tabla de videos: `.claude/skills/video-3d/NICHO_SECUENCIAS.md`.
+1. CONTRASTE. Cuadro 0 con la rareza física ya armada, entendible sin sonido (algo que sobra o falta, junto a la nena). PcKb 0 vs w5iz 0 (reloj).
+2. CONTRASTE. Sin presentación: ni lugar, familia o nota antes de la rareza; la regla se dice mientras pasa algo. wUZO 7-29 y w5iz 0-17 vs PcKb 0-4,5.
+3. CONTRASTE (con la salvedad de i-CE). La amenaza es un ser con cuerpo y cara que llega a donde está la nena, no solo un objeto embrujado. 0Dxr 14, jDRB 13 vs i-CE 11-43.
+4. MEDIA. Un lugar principal con un borde claro (puerta, vidrio, cama) y la nena de un lado. PcKb, 3hen 0, 5kup 0, 0Dxr 14. (w5iz usa un lugar y fue flojo.)
+5. MEDIA. Plano medio como base; detalle de la mano o la prueba en cada giro. PcKb 26,5; 3hen 6; 6yy 33; BNUq 121.
+6. MEDIA. Noche fría y un foco cálido sobre lo que hay que mirar. Es el piso del nicho (los flojos también lo tienen).
