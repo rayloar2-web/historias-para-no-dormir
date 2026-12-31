@@ -22,3 +22,4 @@ En las dos ramas: Pulga entiende que no se le gana, se le paga: deja tabaco y mi
 ## Votos
 | Parte | Hora | A | B | Dudosos |
 |---|---|---|---|---|
+| 1 | 2026-12-31 15:37Z | 1 | 7 | 1 (broma "c") |
