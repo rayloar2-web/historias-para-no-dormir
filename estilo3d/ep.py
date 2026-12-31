@@ -99,7 +99,9 @@ def tiempos():
     aux = f"{B}/{os.path.basename(hist)}"   # el motor 2D exige escenas: relleno solo en la copia
     json.dump({**S, "scenes": S.get("scenes") or ["negro"] * len(S["lines"]), "allow_legacy": True, "sub_cy": S.get("sub_cy", 985)}, open(aux, "w"), ensure_ascii=False)
     correr("audio", ["python3", "-I", R + "/pipeline/make_video.py", aux, B + "/x.mp4", w], R, {"SOLO_TIEMPOS": "1"})
-    shutil.copy(w + "/audio.wav", B + "/audio.wav"); print(correr("tiempos", ["python3", "preparar_ep.py", N]).strip())
+    shutil.copy(w + "/audio.wav", B + "/audio.wav")
+    if int(re.sub(r"\D", "", N) or 0) >= 129: import nivel; print(nivel.nivelar(w + "/audio.wav", B + "/audio.wav"))   # antes del 129 queda como se publicó
+    print(correr("tiempos", ["python3", "preparar_ep.py", N]).strip())
     T = json.load(open(B + "/tiempos.json"))
     if not RANGO[0] <= T["total"] <= RANGO[1]: print("OJO: fuera de %d-%d s" % RANGO)
     for i, li in enumerate(T["lineas"]): print(i, "%.2f" % li[0][1], " ".join(w for w, _, _ in li))

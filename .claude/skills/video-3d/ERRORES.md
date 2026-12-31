@@ -75,3 +75,4 @@ Una línea por error, hasta 300 caracteres, regla general y no la anécdota. Si 
 - [voz] diálogo recortado a mano quedó con resto de otra frase y aceleró 1,45 (128, voz-d0): se oyó comer por miel | se cortó el audio en vez de rehacerlo | regenerar la frase; velocidad final entre 0,8 y 1,2
 - [voz] La voz le sonó robótica al usuario (127, 128) x2 | personajes con referencia sintética y audio apretado en el hueco del narrador | voz_personajes actuada, con 'actua' en cada diálogo, y que dure lo que dura; el narrador está bien, no tocarlo
 - [direccion] Las reglas del usuario estaban repartidas en 6 archivos y se contradecían (CLAUDE.md mandaba consultar a Gemini) | se sumaban sin sacar lo viejo | cada indicación va a mapa/mapa.json y se borra lo que la contradice
+- [voz] Todos nuestros videos salían a -21 LUFS y el nicho entre -13 y -16 (124 a 128) | nunca se midió contra otros | ep.py tiempos ya nivela a -15 desde el 129; comprobar con estilo3d/nivel.py
