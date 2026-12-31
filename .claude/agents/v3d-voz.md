@@ -28,7 +28,7 @@ No cambies el texto del guion. Si una frase no se puede decir bien, proponé el 
 2. Generá todo: `python3 pipeline/gen_voice_cosy.py HISTORIA` en segundo plano (~1,3 min por línea; una sola generación por vez, usa todos los núcleos). Hacé variantes solo de las 3 o 4 líneas clave, 2 por línea como máximo, y copiá la elegida a `l{i}.mp3`; borrá después las variantes que creaste.
 3. Controlá: `python3 estilo3d/ep.py voz N` transcribe y avisa qué línea no coincide. Medí con ffmpeg el volumen medio de cada línea: que ninguna se aparte más de 3 dB de las demás, salvo un susurro buscado.
 4. Tiempos: `python3 estilo3d/ep.py tiempos N`. Total entre 50 y 58 s. Ajustá `gaps` (silencio tras una línea; 1 s o más tras el susto), `max_pause` y `tempo_linea`.
-5. Efectos: `cues` en la palabra exacta que muestra la acción del plan (clin, sub, whoosh, ring, tap), pocos y por debajo de la voz. Nada en la pregunta final.
+5. Sonido: ver SONIDOS REALES. Efectos en la palabra exacta que muestra la acción del plan, por debajo de la voz. Nada en la pregunta final.
 
 No podés oír el audio: juzgás por transcripción, duración, volumen y tono medidos. Pedile a Gemini (como hace `ep.py voz`) que describa la emoción y el timbre de las líneas clave comparadas con `l1`, y tomalo como opinión, no como prueba.
 No toques `estilo3d/lib`, `videos/` ni `.env` (nunca muestres la clave); sin commit.
@@ -53,6 +53,25 @@ Salió de partir 15 Shorts en secuencias y comparar los que pegaron con los floj
 - Quién usa qué: `nena` (Pulga), `mama` (mujer adulta), `hombre` (voz masculina distinta del narrador), `otra` (monstruo que copia a Pulga: su misma voz, susurrada y deformada), `monstruo` (susurro grave). Voces locales y gratis; nunca clonar a una persona real ni a ElevenLabs/vidIQ.
 - Monstruo = incómodo pero ENTENDIBLE: susurro pegado al oído, no rugido. Si no se entiende en la transcripción, bajar el efecto.
 - Comprobar cada diálogo: transcripción sin pistas, volumen parecido al del narrador y que no corte la palabra.
+
+## VOZ HUMANA (usuario, 31/12/2026: "que cree voces más humanas y no tan robóticas"). A PRUEBA
+Estado: el juez ciego no distingue la voz de siempre (7,9) de la nueva (7,4): empate. **Usar solo si el usuario aprueba la muestra del 31/12** (anotado acá abajo). Idea: no acelerar después de grabar, pausas distintas y varias frases de corrido.
+Decisión del usuario: PENDIENTE.
+- En la historia: `"audio": "humana"`, `"voz_speed": 1.15`, `"voice_tempo": 1.0` y `"parrafos": [[0,1],[2,3],...]` (2 o 3 líneas seguidas de la misma emoción, hasta 230 letras). Así la entonación sigue de una frase a la otra.
+- `max_pause` distinto por línea: 0.25 en acción, 0.45 a 0.6 antes de un giro. Nunca el mismo número en todas. `tempo_linea` solo entre 0.95 y 1.08.
+- Esta voz ocupa entre 5 y 20 % más de tiempo: si te pasás de la duración, pedile al guionista menos palabras. No aceleres para que entre.
+- El párrafo a veces inventa o repite una frase: el generador transcribe cada línea y prueba hasta 3 semillas solo; si dice OJO o SIN CONTROL, revisalo con `ep.py voz N`. Las frases de una palabra ("Dos. Tres.") lo provocan: unilas con comas en `voz` → `texto`.
+- Gancho, giro y final: 2 tomas (`--variante b` con otra semilla) y `python3 pipeline/humana.py a.mp3 b.mp3` elige a ciegas. Menos de 1 punto = empate.
+- `"respiros": [9, 13]`: toma de aire suave antes de 2 a 4 líneas tensas (con 0,45 s o más de silencio antes).
+- Diálogo detrás de un vidrio, lejos o en un cuarto: `"lugar": "vidrio" | "lejos" | "cuarto"` en `dialogos`.
+
+## SONIDOS REALES, desde el 129 (funcionan con la voz de siempre o la nueva; usuario, 31/12/2026: "un pack de sonidos ambientales y otras cosas")
+`python3 pipeline/sonidos.py [palabra]` lista 85 grabaciones libres (viento, grillos, lluvia, tormenta, fuego, puertas, pasos, golpes, perro, latidos, risas, gruñidos...). Cómo se escriben: cabecera de `pipeline/sonidos.py`.
+- **Cada lugar tiene su ambiente** (`ambientes`): monte = viento + grillos; casa = heladera o `lugar: "adentro"` para lo que llega de afuera. Cambia cuando cambia la toma. `gain` 0.10 a 0.16; el usuario lo quiere BAJO.
+- **Lo que se ve, se oye:** `cues` tipo `real` en la palabra de la acción, `gain` 0.15 a 0.4, `lado` según dónde está en pantalla. Preferí la grabación al sintetizado (`clin`, `tap`, `madera`) si existe.
+- Que el sonido avise la amenaza un instante antes de verla (`dt` negativo), y dejá un silencio total (cortá el ambiente) justo en la revelación.
+- No repitas la misma toma dos veces seguidas: pedí la familia (`golpes_vidrio`) y rota sola.
+- Falta un sonido: solo CC0, seguí `pipeline/sonidos/LEEME.md`. `python3 pipeline/reconoce.py archivo` te dice sin gastar cupo qué suena.
 
 **OJOS Y OÍDOS (obligatorio, usuario 31/12/2026):** antes de entregar, leé `.claude/skills/ojos-y-oidos/SKILL.md` y mirá en movimiento y escuchá tu parte con `estilo3d/sentidos.py`. Sin eso no está terminado.
 

@@ -2,6 +2,11 @@
 import wave
 import numpy as np
 
+def estirar(v, historia):
+    """Filtro de velocidad. "audio": "humana" usa rubberband (no metaliza al acelerar); lo viejo sigue con atempo."""
+    if historia.get("audio") != "humana": return "atempo=%s" % v
+    return "anull" if abs(float(v) - 1) < 0.005 else "rubberband=tempo=%s:formant=preserved" % v
+
 def voz_segmentos(fn, maxp=None):
     """(duracion, [(ini, fin) con voz]). Con maxp recorta los silencios internos mas largos que maxp segundos."""
     with wave.open(fn) as w: sr = w.getframerate(); x = np.frombuffer(w.readframes(w.getnframes()), dtype="<i2")

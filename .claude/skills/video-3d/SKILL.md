@@ -26,7 +26,7 @@ Reparto: **vos (Opus) dirigís y decidís**; los agentes Sonnet leen, programan 
    **JSON (vos):** `pipeline/stories/N_titulo.json` copiando la forma de `121_dos_papa_noel.json` (sin `scenes` ni `cuts`). `gaps` de 1 s o más tras el susto; `cues` para efectos puntuales (clin, sub, whoosh, ring, tap). La última toma repite el encuadre de la primera.
    **Corrección:** `v3d-guion` ("Episodio N") antes de grabar la voz; revisa que cada diálogo sea lo que contestaría una persona real, la continuidad y el final. Aplicá lo GRAVE y MEDIO.
 2. **Plan (vos):** `estilo3d/episodios/N.md`, máximo 60 líneas: personajes y set (mirá la lista en `estilo3d/REFERENCIA.md`), luz por tramo y una línea por toma: `a4b | "huellas" | qué se ve, encuadre, qué se mueve, cartel`. Si falta un personaje o lugar, lanzá uno o dos `v3d-utilero` en paralelo con la voz.
-3. **Voz y sonido:** `v3d-voz` ("Episodio N") en segundo plano (~25 min). Dirige cada línea según guion y plan, y deja audio y tiempos listos (`build/N/`). El armador puede empezar por sets y encuadres, pero los cortes necesitan `tiempos.json`.
+3. **Voz y sonido** (desde el 129: pack de sonidos reales `pipeline/sonidos/`, reglas en `v3d-voz.md`)**:** `v3d-voz` ("Episodio N") en segundo plano (~25 min). Dirige cada línea según guion y plan, y deja audio y tiempos listos (`build/N/`). El armador puede empezar por sets y encuadres, pero los cortes necesitan `tiempos.json`.
 4. **Armar:** `v3d-armador` ("Episodio N, plan en estilo3d/episodios/N.md").
    **Animar:** `v3d-animador` ("Episodio N") sobre lo que dejó el armador: peso, arrastre, pasos y gestos, medido con `ep.py fluidez N` (no renderiza).
 5. **Revisar hoja:** `v3d-revisor` ("N, etapa hoja"). Mandá al armador lo GRAVE y MEDIO en una tanda.

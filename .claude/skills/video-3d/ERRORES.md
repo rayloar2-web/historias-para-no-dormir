@@ -86,3 +86,8 @@ Una línea por error, hasta 300 caracteres, regla general y no la anécdota. Si 
 - [guionista] borradores 128_A y 128_B en pipeline/stories rompían ep.py (128) | el programa toma el primer archivo con ese número | guardar las ramas en pipeline/elegi y dejar una sola historia por número
 - [voz] la primera pista duró 71,5 s y la serie pide 75 a 95 (128) | se eligió velocidad sin medir | correr ep.py tiempos antes de armar tomas y ajustar voice_tempo y gaps
 - [voz] diálogo recortado a mano quedó con resto de otra frase y aceleró 1,45 (128, voz-d0): se oyó comer por miel | se cortó el audio en vez de rehacerlo | regenerar la frase; velocidad final entre 0,8 y 1,2
+- [voz] Al usuario la voz le sonó robótica (127, 128) | causa no probada; sospecha: se acelera después de grabar y todas las pausas duran lo mismo | receta VOZ HUMANA de v3d-voz.md, solo si el usuario aprueba la muestra
+- [voz] Creí que limpiar el audio y sumar agudos bastaba para humanizar | la prueba a ciegas dio 6,9 contra 7,5 de la voz vieja | comparar siempre con pipeline/humana.py antes de decir que una voz mejoró
+- [voz] En un párrafo la voz inventó la palabra 'toque' | texto con 'Dos... Tres.' y 6 frases seguidas | párrafos de hasta 230 letras, transcribir siempre y rehacer con otra seed_parrafo
+- [voz] Gemini lite no reconoce sonidos sueltos (dijo tren a la lluvia y ambulancia a un lobo) | es malo sin contexto y tiene cupo | usar pipeline/reconoce.py, local y gratis
+- [voz] Al partir un párrafo grabado, 'mamá' quedó en la línea siguiente | el corte se calculaba contando los silencios | ya corregido en gen_voice_cosy.py (cuenta solo tiempo hablado); mirar que cada línea dé 0.95 o más

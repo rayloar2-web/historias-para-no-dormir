@@ -10,6 +10,9 @@ Desde la raíz del repo:
 2. **OÍDOS** · `python3 estilo3d/sentidos.py oir N 7,10` → por línea y por personaje: qué se entiende sin pistas, volumen contra el resto, tono y a quién suena. Sin líneas, escucha todo el episodio.
 3. **JUICIO CIEGO** · `python3 estilo3d/sentidos.py juzgar N a5a,a5b` (después de `ver`) → Gemini, sin saber el cuento, dice qué pasa, quién habla, si la boca coincide y qué está roto.
 
+4. **OÍDO SIN CUPO** · `python3 pipeline/reconoce.py a.mp3` → qué suena (viento, puerta, perro...), local y gratis. Para sonidos anda mejor que Gemini; no transcribe palabras.
+5. **¿SUENA HUMANO?** · `python3 pipeline/humana.py toma_a.mp3 toma_b.mp3` → compara tomas a ciegas.
+
 ## Cómo leerlo
 - Compará lo que contó el juicio ciego con tu plan. Si no contó la acción principal, no se entiende: corregí la toma, no la explicación.
 - Gemini se equivoca: lo "roto" se confirma en la tira antes de tocar nada. Lo que no confirmes, decilo como no confirmado.

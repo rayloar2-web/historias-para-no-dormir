@@ -93,7 +93,7 @@ for i, t in enumerate(LINES):
     words = t.split()
     if VIDIQ:
         src = os.path.join(REPO, STORY["voice_dir"], "l%d.mp3" % i)
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-af", "atempo=%s" % STORY.get("tempo_linea", {}).get(str(i), STORY.get("voice_tempo", 0.9)), "-ar", "24000", "-ac", "1", f"l{i}.wav"], check=True)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-af", _voz.estirar(STORY.get("tempo_linea", {}).get(str(i), STORY.get("voice_tempo", 0.9)), STORY), "-ar", "24000", "-ac", "1", f"l{i}.wav"], check=True)
         d, _vz = _voz.voz_segmentos(f"l{i}.wav", STORY.get("max_pause", {}).get(str(i)))
         durs.append(d); wtimes.append(_voz.alinear(words, _vz, d)); continue
     else:
@@ -113,22 +113,26 @@ print("total", TOTAL)
 SR = 22050
 n = int(TOTAL * SR)
 voice = np.zeros(n)
+HUMANA = STORY.get("audio") == "humana"; VSR = 24000 if HUMANA else SR; vozhd = np.zeros(int(TOTAL * VSR) + 1)   # la voz sale a 24 kHz del motor: sin remuestrear
+_LUGAR = {"vidrio": ",lowpass=f=2600,equalizer=f=900:t=q:w=1:g=3", "lejos": ",highpass=f=250,lowpass=f=3200,aecho=0.8:0.5:55|110:0.25|0.12", "cuarto": ",aecho=0.9:0.6:17|29:0.16|0.09"}   # desde donde habla el personaje
 for i in range(len(LINES)):
     with wave.open(f"l{i}.wav") as w:
         nf = w.getnframes(); sr = w.getframerate()
         raw = np.frombuffer(w.readframes(nf), dtype="<i2").astype(float) / 32768
-    raw = np.interp(np.arange(int(nf * SR / sr)) * sr / SR, np.arange(nf), raw)
+    if not (HUMANA and sr == VSR): raw = np.interp(np.arange(int(nf * VSR / sr)) * sr / VSR, np.arange(nf), raw)
     for _k, _d in enumerate(STORY.get("dialogos", [])):   # voz por personaje (estilo3d/voces.py): ocupa el hueco del narrador, sin mover tiempos
         if _d["line"] != i: continue
-        _a, _b = int(wtimes[i][_d["de"]][1] * SR), min(len(raw), int(wtimes[i][_d["a"]][2] * SR)); _f = os.path.join(REPO, STORY["voice_dir"], "d%d.wav" % _k)
+        _a, _b = int(wtimes[i][_d["de"]][1] * VSR), min(len(raw), int(wtimes[i][_d["a"]][2] * VSR)); _f = os.path.join(REPO, STORY["voice_dir"], "d%d.wav" % _k)
         with wave.open(_f) as w: _len = w.getnframes() / w.getframerate()
-        _v = min(1.6, max(0.8, _len / ((_b - _a) / SR)))
-        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", _f, "-af", "atempo=%.4f" % _v, "-ar", str(SR), "-ac", "1", "dlg.wav"], check=True)
+        _v = min(1.6, max(0.8, _len / ((_b - _a) / VSR)))
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", _f, "-af", _voz.estirar("%.4f" % _v, STORY) + _LUGAR.get(_d.get("lugar"), ""), "-ar", str(VSR), "-ac", "1", "dlg.wav"], check=True)
         with wave.open("dlg.wav") as w: _x = np.frombuffer(w.readframes(w.getnframes()), dtype="<i2").astype(float) / 32768
         _r = lambda q: np.sqrt(np.mean(q[np.abs(q) > 0.02 * np.max(np.abs(q))] ** 2)); _x = _x * min(_r(raw[_a:_b]) / _r(_x) * _d.get("gain", 1.0), 0.95 / np.max(np.abs(_x)))
-        _e = np.ones(len(raw)); _m = min(int(0.012 * SR), _a); _e[_a:_b] = 0; _e[_a - _m:_a] = np.linspace(1, 0, _m); raw = raw * _e
-        raw = np.pad(raw, (0, max(0, _a + len(_x) - len(raw)))); raw[_a:_a + len(_x)] += _x; print("dialogo", _k, "hueco %.2f, voz %.2f, velocidad %.2f" % ((_b - _a) / SR, _len, _v))
-    o = int(starts[i] * SR); voice[o:o + len(raw)] += raw[: n - o]
+        _e = np.ones(len(raw)); _m = min(int(0.012 * VSR), _a); _e[_a:_b] = 0; _e[_a - _m:_a] = np.linspace(1, 0, _m); raw = raw * _e
+        raw = np.pad(raw, (0, max(0, _a + len(_x) - len(raw)))); raw[_a:_a + len(_x)] += _x; print("dialogo", _k, "hueco %.2f, voz %.2f, velocidad %.2f" % ((_b - _a) / VSR, _len, _v))
+    o = int(starts[i] * VSR); vozhd[o:o + len(raw)] += raw[: len(vozhd) - o]
+voice = vozhd[:n] if VSR == SR else np.interp(np.arange(n) * VSR / SR, np.arange(len(vozhd)), vozhd)   # copia para medir cuando habla
+if len(voice) < n: voice = np.pad(voice, (0, n - len(voice)))
 tt = np.arange(n) / SR
 music = 0.05 * np.sin(2 * np.pi * 55 * tt) + 0.04 * np.sin(2 * np.pi * 82.4 * tt + np.sin(tt * 0.7)) \
     + 0.025 * np.sin(2 * np.pi * 110.7 * tt + 2 * np.sin(tt * 0.3))
@@ -188,10 +192,10 @@ if SFX:
         env = np.minimum(1, u / 0.35) * np.exp(-u * 0.75)
         sb = (np.sin(2 * np.pi * 36 * u) + 0.5 * np.sin(2 * np.pi * 54 * u + 1)) * env
         _put(music, sb, ts, 0.62)
-def wr(path, x):
+def wr(path, x, sr=None):
     x = np.clip(x, -1, 1)
     with wave.open(path, "w") as w:
-        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr or SR)
         w.writeframes((x * 32767).astype("<i2").tobytes())
 # --- cues puntuales por (linea, palabra): se suman a music compensando bed_gain ---
 # --- silbido de El Silbon: siete notas que suben, silbado por una persona. Va en pista aparte (ni bed_gain ni recorte en music.wav) ---
@@ -416,7 +420,12 @@ def _cue(kind, t0, g):
         return
     o = int(t0 * SR)
     if 0 <= o < n: music[o:o + L] += (x * g / STORY.get("bed_gain", 0.4))[: n - o]
+_REAL = None
+if STORY.get("ambientes") or any(q["type"] == "real" for q in STORY.get("cues", [])):
+    _sp = _iu.spec_from_file_location("sonidos", os.path.join(os.path.dirname(os.path.abspath(__file__)), "sonidos.py")); _son = _iu.module_from_spec(_sp); _sp.loader.exec_module(_son)
+    _REAL = _son.pista(STORY, starts, wtimes, TOTAL, vozhd, VSR); _son.guardar("reales.wav", _REAL)
 for _c in STORY.get("cues", []):
+    if _c["type"] == "real": continue   # lo pone sonidos.pista
     _wt = wtimes[_c["line"]]; _w = _wt[min(_c.get("word", 0), len(_wt) - 1)]
     _t0 = starts[_c["line"]] + _w[1] + _c.get("dt", 0.0)
     if _c["type"] == "silbido": _put(silb, _silbido(int(_c.get("dist", 0))), _t0, _c.get("gain", 0.6) * 0.6); continue   # gain*0.6 = pico final
@@ -444,15 +453,19 @@ for _c in STORY.get("cues", []):
            "madera": lambda: _madera(int(_c.get("var", 0)))}.get(_c["type"])
     if _fx: _put(silb, _fx(), _t0, _c.get("gain", 0.4) * 0.6); continue
     _cue(_c["type"], _t0, _c.get("gain", 0.3))
-wr("voice_raw.wav", voice * 0.95); wr("music.wav", music * 0.9)
-SOFT = STORY.get("audio") == "soft"
+wr("voice_raw.wav", vozhd[:int(TOTAL * VSR)] * 0.95, VSR); wr("music.wav", music * 0.9)
+SOFT = STORY.get("audio") in ("soft", "humana")
 VF_SOFT = "[0]highpass=f=70,lowpass=f=7800,equalizer=f=3500:t=q:w=1.2:g=-3,acompressor=threshold=0.08:ratio=2,volume=%s[v];" % STORY.get("voice_gain", 1.5)
+if HUMANA: VF_SOFT = "[0]highpass=f=70,equalizer=f=220:t=q:w=1:g=1.5,deesser=i=0.3,acompressor=threshold=0.1:ratio=2:attack=15:release=180,volume=%s[v];" % STORY.get("voice_gain", 1.5)   # sin tapar agudos: el aire y la s hacen a la voz humana
 HAY_SILB = bool(silb.any())
 if HAY_SILB: wr("silbido.wav", silb)
 VF = VF_SOFT if SOFT else ("[0]highpass=f=90,lowpass=f=9000,acompressor=threshold=0.05:ratio=3,aecho=0.8:0.7:90:0.18,volume=%s[v];" % STORY.get("voice_gain", 1.7 if STORY.get("style") == "analog" else 1.4) if KOKORO else "[0]highpass=f=140,lowpass=f=5200,acompressor=threshold=0.05:ratio=4,aecho=0.8:0.6:70|140:0.28|0.14,volume=1.5[v];")
-subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", "voice_raw.wav", "-i", "music.wav", *(["-i", "silbido.wav"] if HAY_SILB else []), "-filter_complex",
-                VF +
-                "[1]volume=%.2f[m];[v][m]%samix=inputs=%d:normalize=0,afade=t=out:st=%.2f:d=%.2f,alimiter=limit=0.95[a]" % (STORY.get("bed_gain", 0.4 if STORY.get("style") == "analog" else 0.8), "[2]" if HAY_SILB else "", 3 if HAY_SILB else 2, TOTAL - (0.03 if STORY.get("hard_cut") else 0.4), 0.03 if STORY.get("hard_cut") else 0.4),
+_ent = ["silbido.wav"] * HAY_SILB + ["reales.wav"] * (_REAL is not None); _k = 2 + len(_ent); _st = "aformat=channel_layouts=stereo" if _REAL is not None else "anull"
+subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", "voice_raw.wav", "-i", "music.wav", *[x for f in _ent for x in ("-i", f)], "-filter_complex",
+                VF + "[1]volume=%.2f[m];" % STORY.get("bed_gain", 0.4 if STORY.get("style") == "analog" else 0.8) +
+                "".join("%s%s,aresample=48000[e%d];" % (q, _st, z) for z, q in enumerate(["[v]", "[m]"] + ["[%d]" % (2 + z) for z in range(len(_ent))])) * (_REAL is not None) +
+                ("".join("[e%d]" % z for z in range(_k)) if _REAL is not None else "[v][m]" + "[2]" * HAY_SILB) +
+                "amix=inputs=%d:normalize=0,afade=t=out:st=%.2f:d=%.2f,alimiter=limit=0.95[a]" % (_k, TOTAL - (0.03 if STORY.get("hard_cut") else 0.4), 0.03 if STORY.get("hard_cut") else 0.4),
                 "-map", "[a]", "-ar", "44100", "audio.wav"], check=True)
 
 # --- subtitle chunks ---

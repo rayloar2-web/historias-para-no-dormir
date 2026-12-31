@@ -1,0 +1,767 @@
+{
+"amb_fogon_1": {
+"es": "fuego que crepita",
+"dur": 24.0,
+"titulo": "camp fire.",
+"autor": "aaustinphotos",
+"fuente": "https://freesound.org/s/488236/",
+"licencia": "CC0",
+"oido": 0.37
+},
+"amb_fogon_2": {
+"es": "fuego que crepita",
+"dur": 24.0,
+"titulo": "Fireplace snappy.",
+"autor": "cribbler",
+"fuente": "https://freesound.org/s/592380/",
+"licencia": "CC0",
+"oido": 0.28
+},
+"amb_heladera_1": {
+"es": "motor de heladera",
+"dur": 24.0,
+"titulo": "Refrigerator Noise 2.",
+"autor": "Joao_Janz",
+"fuente": "https://freesound.org/s/473711/",
+"licencia": "CC0",
+"oido": 0.27
+},
+"amb_lluvia_techo_1": {
+"es": "lluvia sobre un techo de chapa",
+"dur": 24.0,
+"titulo": "rain medium on terrasse roof.",
+"autor": "kyles",
+"fuente": "https://freesound.org/s/450360/",
+"licencia": "CC0",
+"oido": 0.79
+},
+"amb_lluvia_techo_2": {
+"es": "lluvia sobre un techo de chapa",
+"dur": 24.0,
+"titulo": "Raindrops on roof after the rain.",
+"autor": "cynical2207",
+"fuente": "https://freesound.org/s/431349/",
+"licencia": "CC0",
+"oido": 0.29
+},
+"amb_lluvia_ventana_1": {
+"es": "lluvia contra una ventana",
+"dur": 24.0,
+"titulo": "Rain behind window.",
+"autor": "Mjeno",
+"fuente": "https://freesound.org/s/399282/",
+"licencia": "CC0",
+"oido": 0.42
+},
+"amb_lluvia_ventana_2": {
+"es": "lluvia contra una ventana",
+"dur": 20.1,
+"titulo": "rain against window.",
+"autor": "bastipictures",
+"fuente": "https://freesound.org/s/243774/",
+"licencia": "CC0",
+"oido": 0.17
+},
+"amb_tormenta_1": {
+"es": "tormenta con lluvia y truenos",
+"dur": 24.0,
+"titulo": "Rain Thunder From Window 01.",
+"autor": "chrisw92",
+"fuente": "https://freesound.org/s/159689/",
+"licencia": "CC0",
+"oido": 0.95
+},
+"amb_tormenta_2": {
+"es": "tormenta con lluvia y truenos",
+"dur": 24.0,
+"titulo": "Distant Thunder and Rain from Half Open Window 2.",
+"autor": "RutgerMuller",
+"fuente": "https://freesound.org/s/158691/",
+"licencia": "CC0",
+"oido": 0.85
+},
+"amb_viento_arboles_1": {
+"es": "viento entre árboles",
+"dur": 24.0,
+"titulo": "fran freesound winterforest windy.",
+"autor": "Fran Freesound",
+"fuente": "https://freesound.org/s/623726/",
+"licencia": "CC0",
+"oido": 0.2
+},
+"amb_viento_aulla_1": {
+"es": "viento fuerte que aúlla",
+"dur": 24.0,
+"titulo": "Wind winter trees gusty cold 77mel 190120.",
+"autor": "TRP",
+"fuente": "https://freesound.org/s/574564/",
+"licencia": "CC0",
+"oido": 0.28
+},
+"amb_viento_aulla_2": {
+"es": "viento fuerte que aúlla",
+"dur": 24.0,
+"titulo": "Strong wind blowing and howling in the middle of the desert of Atacama, in the \"moon valley\" (Chile).",
+"autor": "felix.blume",
+"fuente": "https://freesound.org/s/146914/",
+"licencia": "CC0",
+"oido": 0.17
+},
+"caja_musical_1": {
+"es": "cajita de música",
+"dur": 7.1,
+"titulo": "Music Box \"My Way\".",
+"autor": "timgormly",
+"fuente": "https://freesound.org/s/162810/",
+"licencia": "CC0",
+"oido": 0.66
+},
+"caja_musical_2": {
+"es": "cajita de música",
+"dur": 7.1,
+"titulo": "Music box vertical.",
+"autor": "dwareing",
+"fuente": "https://freesound.org/s/169373/",
+"licencia": "CC0",
+"oido": 0.64
+},
+"caja_musical_3": {
+"es": "cajita de música",
+"dur": 0.2,
+"titulo": "music box - wind up 01.",
+"autor": "Anthousai",
+"fuente": "https://freesound.org/s/336608/",
+"licencia": "CC0",
+"oido": 0.35
+},
+"golpe_horror_1": {
+"es": "golpe grave de tráiler de terror",
+"dur": 2.5,
+"titulo": "as ab os metal deep hit 1.",
+"autor": "Clusman",
+"fuente": "https://freesound.org/s/543066/",
+"licencia": "CC0",
+"oido": 0.49
+},
+"golpe_horror_2": {
+"es": "golpe grave de tráiler de terror",
+"dur": 2.2,
+"titulo": "as ab os metal deep hit 2.",
+"autor": "Clusman",
+"fuente": "https://freesound.org/s/543065/",
+"licencia": "CC0",
+"oido": 0.28
+},
+"golpe_horror_3": {
+"es": "golpe grave de tráiler de terror",
+"dur": 5.0,
+"titulo": "as ab os metal deep hit 4.",
+"autor": "Clusman",
+"fuente": "https://freesound.org/s/543063/",
+"licencia": "CC0",
+"oido": 0.18
+},
+"golpes_puerta_1": {
+"es": "golpes a una puerta",
+"dur": 0.8,
+"titulo": "Knock On Door 1 2.",
+"autor": "Joao_Janz",
+"fuente": "https://freesound.org/s/485167/",
+"licencia": "CC0",
+"oido": 0.95
+},
+"golpes_puerta_2": {
+"es": "golpes a una puerta",
+"dur": 1.2,
+"titulo": "Knocking door.",
+"autor": "deleted_user_6939479",
+"fuente": "https://freesound.org/s/372573/",
+"licencia": "CC0",
+"oido": 0.94
+},
+"golpes_puerta_3": {
+"es": "golpes a una puerta",
+"dur": 0.5,
+"titulo": "Knocking Knock on Door 2.",
+"autor": "deleted_user_7146007",
+"fuente": "https://freesound.org/s/383756/",
+"licencia": "CC0",
+"oido": 0.82
+},
+"gotera_1": {
+"es": "gotas de agua",
+"dur": 1.8,
+"titulo": "Running and Dripping Tap.",
+"autor": "dannydandanshababaloo",
+"fuente": "https://freesound.org/s/593193/",
+"licencia": "CC0",
+"oido": 0.2
+},
+"grito_1": {
+"es": "grito",
+"dur": 2.1,
+"titulo": "boy's scream.",
+"autor": "saraonsins",
+"fuente": "https://freesound.org/s/219665/",
+"licencia": "CC0",
+"oido": 0.15
+},
+"grunido_1": {
+"es": "gruñido de una bestia",
+"dur": 3.1,
+"titulo": "Sick Zombie 02.",
+"autor": "Massivecarcrash",
+"fuente": "https://freesound.org/s/341519/",
+"licencia": "CC0",
+"oido": 0.4
+},
+"grunido_2": {
+"es": "gruñido de una bestia",
+"dur": 3.1,
+"titulo": "Growl (With Reverb).",
+"autor": "morganpurkis",
+"fuente": "https://freesound.org/s/396228/",
+"licencia": "CC0",
+"oido": 0.33
+},
+"grunido_3": {
+"es": "gruñido de una bestia",
+"dur": 1.6,
+"titulo": "Burp monster.",
+"autor": "1pjladd2",
+"fuente": "https://freesound.org/s/142932/",
+"licencia": "CC0",
+"oido": 0.18
+},
+"latido_1": {
+"es": "latidos de corazón",
+"dur": 5.1,
+"titulo": "heartbeat (fast but inconsistent).",
+"autor": "ultraaxvii",
+"fuente": "https://freesound.org/s/533909/",
+"licencia": "CC0",
+"oido": 0.94
+},
+"latido_2": {
+"es": "latidos de corazón",
+"dur": 1.6,
+"titulo": "Heart Beat.",
+"autor": "mrrap4food",
+"fuente": "https://freesound.org/s/619037/",
+"licencia": "CC0",
+"oido": 0.85
+},
+"latido_3": {
+"es": "latidos de corazón",
+"dur": 0.5,
+"titulo": "HeartBeatNEW.",
+"autor": "Woodingp",
+"fuente": "https://freesound.org/s/116642/",
+"licencia": "CC0",
+"oido": 0.81
+},
+"llave_1": {
+"es": "llave en una cerradura",
+"dur": 3.1,
+"titulo": "Car Keys Electrical Window Opening Switches.",
+"autor": "RutgerMuller",
+"fuente": "https://freesound.org/s/50899/",
+"licencia": "CC0",
+"oido": 0.27
+},
+"pasos_hojas_1": {
+"es": "pasos sobre hojas",
+"dur": 5.0,
+"titulo": "Steps: Sneakers on Leaves 2.",
+"autor": "Sheyvan",
+"fuente": "https://freesound.org/s/524234/",
+"licencia": "CC0",
+"oido": 0.5
+},
+"pasos_hojas_2": {
+"es": "pasos sobre hojas",
+"dur": 5.1,
+"titulo": "Walking in Grass Past Cyclist in Evening.",
+"autor": "deleted_user_5437135",
+"fuente": "https://freesound.org/s/321445/",
+"licencia": "CC0",
+"oido": 0.23
+},
+"pasos_hojas_3": {
+"es": "pasos sobre hojas",
+"dur": 5.1,
+"titulo": "forestwalk2.",
+"autor": "pborel",
+"fuente": "https://freesound.org/s/474336/",
+"licencia": "CC0",
+"oido": 0.22
+},
+"pasos_madera_1": {
+"es": "pasos sobre madera",
+"dur": 5.1,
+"titulo": "Footstep - wood - parquet - flooring - squeak - RUNNING.",
+"autor": "ValentinPetiteau",
+"fuente": "https://freesound.org/s/557200/",
+"licencia": "CC0",
+"oido": 0.18
+},
+"picaporte_1": {
+"es": "picaporte",
+"dur": 0.7,
+"titulo": "wood shutter inner door with antique handle lock open close shut hit frame rattle and handle turn squeaks end various on offmic ext terrasse perspective.",
+"autor": "kyles",
+"fuente": "https://freesound.org/s/450377/",
+"licencia": "CC0",
+"oido": 0.44
+},
+"picaporte_2": {
+"es": "picaporte",
+"dur": 3.1,
+"titulo": "door knob rattling from other side of wood door roomy.",
+"autor": "kyles",
+"fuente": "https://freesound.org/s/452590/",
+"licencia": "CC0",
+"oido": 0.33
+},
+"picaporte_3": {
+"es": "picaporte",
+"dur": 0.2,
+"titulo": "Door Handles in various small rooms.",
+"autor": "RobertMThomas",
+"fuente": "https://freesound.org/s/192568/",
+"licencia": "CC0",
+"oido": 0.27
+},
+"portazo_1": {
+"es": "portazo",
+"dur": 0.9,
+"titulo": "R09-19-Squeaky Door SLam.",
+"autor": "craigsmith",
+"fuente": "https://freesound.org/s/483346/",
+"licencia": "CC0",
+"oido": 0.58
+},
+"portazo_2": {
+"es": "portazo",
+"dur": 0.6,
+"titulo": "R17-10-Door Slam and Rustle.",
+"autor": "craigsmith",
+"fuente": "https://freesound.org/s/483223/",
+"licencia": "CC0",
+"oido": 0.27
+},
+"portazo_3": {
+"es": "portazo",
+"dur": 0.4,
+"titulo": "Ignis Door Slam.",
+"autor": "Fester993",
+"fuente": "https://freesound.org/s/563934/",
+"licencia": "CC0",
+"oido": 0.22
+},
+"porton_1": {
+"es": "portón que chirría",
+"dur": 1.1,
+"titulo": "MetalGateUnlock.",
+"autor": "TampaJoey",
+"fuente": "https://freesound.org/s/588504/",
+"licencia": "CC0",
+"oido": 0.59
+},
+"porton_2": {
+"es": "portón que chirría",
+"dur": 2.5,
+"titulo": "Creaking Gate.",
+"autor": "piermic",
+"fuente": "https://freesound.org/s/397687/",
+"licencia": "CC0",
+"oido": 0.23
+},
+"porton_3": {
+"es": "portón que chirría",
+"dur": 1.5,
+"titulo": "Ethan Celata 001 woodengateclose.",
+"autor": "ec3638",
+"fuente": "https://freesound.org/s/619997/",
+"licencia": "CC0",
+"oido": 0.21
+},
+"puerta_chirria_1": {
+"es": "puerta que chirría",
+"dur": 2.7,
+"titulo": "10-DoorSqueak.",
+"autor": "cazadordoblekatana",
+"fuente": "https://freesound.org/s/429140/",
+"licencia": "CC0",
+"oido": 0.34
+},
+"puerta_chirria_2": {
+"es": "puerta que chirría",
+"dur": 2.9,
+"titulo": "Door squeak  (long and strong squeak) - 02.",
+"autor": "bolkmar",
+"fuente": "https://freesound.org/s/505650/",
+"licencia": "CC0",
+"oido": 0.23
+},
+"risa_nena_1": {
+"es": "risa de nena",
+"dur": 2.7,
+"titulo": "Possessed Laugh.",
+"autor": "AgentA1cr",
+"fuente": "https://freesound.org/s/559107/",
+"licencia": "CC0",
+"oido": 0.37
+},
+"risa_nena_2": {
+"es": "risa de nena",
+"dur": 0.9,
+"titulo": "0524laugh.",
+"autor": "sagetyrtle",
+"fuente": "https://freesound.org/s/73123/",
+"licencia": "CC0",
+"oido": 0.31
+},
+"risa_nena_3": {
+"es": "risa de nena",
+"dur": 5.1,
+"titulo": "R16-05-Children Laughing.",
+"autor": "craigsmith",
+"fuente": "https://freesound.org/s/479837/",
+"licencia": "CC0",
+"oido": 0.26
+},
+"trueno_1": {
+"es": "trueno",
+"dur": 7.1,
+"titulo": "Rain and Thunder - Short Loop.",
+"autor": "vdr3",
+"fuente": "https://freesound.org/s/393703/",
+"licencia": "CC0",
+"oido": 0.78
+},
+"trueno_2": {
+"es": "trueno",
+"dur": 7.1,
+"titulo": "Rain and Thunder 2.",
+"autor": "FlatHill",
+"fuente": "https://freesound.org/s/237725/",
+"licencia": "CC0",
+"oido": 0.72
+},
+"trueno_3": {
+"es": "trueno",
+"dur": 7.1,
+"titulo": "Dry rolling thunder Mexican jungle.",
+"autor": "aurelien.leveque",
+"fuente": "https://freesound.org/s/417527/",
+"licencia": "CC0",
+"oido": 0.7
+},
+"vidrio_roto_1": {
+"es": "vidrio que se rompe",
+"dur": 0.7,
+"titulo": "glass-shattering 02.",
+"autor": "C_Rogers",
+"fuente": "https://freesound.org/s/203374/",
+"licencia": "CC0",
+"oido": 0.66
+},
+"vidrio_roto_2": {
+"es": "vidrio que se rompe",
+"dur": 0.6,
+"titulo": "Breaking Glass #2.",
+"autor": "abstraktgeneriert",
+"fuente": "https://freesound.org/s/233606/",
+"licencia": "CC0",
+"oido": 0.64
+},
+"vidrio_roto_3": {
+"es": "vidrio que se rompe",
+"dur": 1.7,
+"titulo": "window small trailer rv glass smash with an axe debris fall metal grill.",
+"autor": "kyles",
+"fuente": "https://freesound.org/s/452670/",
+"licencia": "CC0",
+"oido": 0.64
+},
+"amb_arroyo_1": {
+"es": "arroyo",
+"dur": 24.0,
+"titulo": "Stream.",
+"autor": "supersoundgeek",
+"fuente": "https://freesound.org/s/531848/",
+"licencia": "CC0",
+"oido": "ok"
+},
+"amb_arroyo_2": {
+"es": "arroyo",
+"dur": 24.0,
+"titulo": "Stream 1.",
+"autor": "richwise",
+"fuente": "https://freesound.org/s/528429/",
+"licencia": "CC0",
+"oido": "ok"
+},
+"amb_grillos_1": {
+"es": "grillos",
+"dur": 24.0,
+"titulo": "Crickets At Night - Clean sound.",
+"autor": "Defelozedd94",
+"fuente": "https://freesound.org/s/522298/",
+"licencia": "CC0",
+"oido": "ok"
+},
+"amb_grillos_2": {
+"es": "grillos",
+"dur": 24.0,
+"titulo": "120724 Night tree crickets, summer, urban residential, Toronto.",
+"autor": "TRP",
+"fuente": "https://freesound.org/s/616609/",
+"licencia": "CC0",
+"oido": "ok"
+},
+"amb_monte_noche_1": {
+"es": "insectos en el campo de noche",
+"dur": 24.0,
+"titulo": "crickets night field diverse +distant village voices Putti, Uganda1 MS.",
+"autor": "kyles",
+"fuente": "https://freesound.org/s/450994/",
+"licencia": "CC0",
+"oido": "ok"
+},
+"amb_sapos_1": {
+"es": "sapos y ranas",
+"dur": 24.0,
+"titulo": "Wisconsin Frogs WAV.",
+"autor": "Danjocross",
+"fuente": "https://freesound.org/s/579253/",
+"licencia": "CC0",
+"oido": "ok"
+},
+"amb_sapos_2": {
+"es": "sapos y ranas",
+"dur": 24.0,
+"titulo": "long night frogs dogs donkey.",
+"autor": "Crashsite",
+"fuente": "https://freesound.org/s/79538/",
+"licencia": "CC0",
+"oido": "ok"
+},
+"amb_susurros_1": {
+"es": "voces susurrando",
+"dur": 17.1,
+"titulo": "Four Voices Whispering 3.",
+"autor": "geoneo0",
+"fuente": "https://freesound.org/s/193810/",
+"licencia": "CC0",
+"oido": "ok"
+},
+"amb_tenebroso_1": {
+"es": "fondo oscuro de película de terror",
+"dur": 24.0,
+"titulo": "Scary Ambience 3.",
+"autor": "dotY21",
+"fuente": "https://freesound.org/s/342902/",
+"licencia": "CC0",
+"oido": "ok"
+},
+"amb_tenebroso_2": {
+"es": "fondo oscuro de película de terror",
+"dur": 19.5,
+"titulo": "Dark Fantasy Horror Soundscape Ambient 200913 0052.",
+"autor": "szegvari",
+"fuente": "https://freesound.org/s/534873/",
+"licencia": "CC0",
+"oido": "ok"
+},
+"aullido_1": {
+"es": "lobo aullando",
+"dur": 2.4,
+"titulo": "33-WolfDown.",
+"autor": "cazadordoblekatana",
+"fuente": "https://freesound.org/s/429122/",
+"licencia": "CC0",
+"oido": "ok"
+},
+"campana_1": {
+"es": "campanas de iglesia",
+"dur": 8.0,
+"titulo": "European church bells.",
+"autor": "marfack",
+"fuente": "https://freesound.org/s/362763/",
+"licencia": "CC0",
+"oido": "ok"
+},
+"celular_1": {
+"es": "celular vibrando",
+"dur": 3.0,
+"titulo": "FX LuMu cellphone vibrating buzzing Huawei Y6 hand 2000 ms.",
+"autor": "LudwigMueller",
+"fuente": "https://freesound.org/s/459075/",
+"licencia": "CC0",
+"oido": "ok"
+},
+"cuchara_vaso_1": {
+"es": "cuchara en una taza",
+"dur": 3.0,
+"titulo": "Spoon Stirring Cup.",
+"autor": "bolkmar",
+"fuente": "https://freesound.org/s/424488/",
+"licencia": "CC0",
+"oido": "ok"
+},
+"gallo_1": {
+"es": "gallo",
+"dur": 4.0,
+"titulo": "rooster calls some saturation.",
+"autor": "kyles",
+"fuente": "https://freesound.org/s/452518/",
+"licencia": "CC0",
+"oido": "ok"
+},
+"golpes_vidrio_1": {
+"es": "golpes en el vidrio de una ventana",
+"dur": 1.7,
+"titulo": "Glass Window Knocking 1.",
+"autor": "RutgerMuller",
+"fuente": "https://freesound.org/s/104339/",
+"licencia": "CC0",
+"oido": "ok"
+},
+"golpes_vidrio_2": {
+"es": "golpes en el vidrio de una ventana",
+"dur": 3.0,
+"titulo": "knockingatawindow.",
+"autor": "BiancaDrey",
+"fuente": "https://freesound.org/s/543562/",
+"licencia": "CC0",
+"oido": "ok"
+},
+"ladrido_1": {
+"es": "perro ladrando",
+"dur": 3.0,
+"titulo": "Small Dog Barking.",
+"autor": "Jofae",
+"fuente": "https://freesound.org/s/361544/",
+"licencia": "CC0",
+"oido": "ok"
+},
+"ladrido_2": {
+"es": "perro ladrando",
+"dur": 3.0,
+"titulo": "Dog barking.",
+"autor": "UnaJoy",
+"fuente": "https://freesound.org/s/489110/",
+"licencia": "CC0",
+"oido": "ok"
+},
+"lechuza_1": {
+"es": "lechuza",
+"dur": 2.2,
+"titulo": "owl hooting 000102 0145S3 002-070 000-002 007-015.",
+"autor": "Gerent",
+"fuente": "https://freesound.org/s/558398/",
+"licencia": "CC0",
+"oido": "ok"
+},
+"moscas_1": {
+"es": "moscas que zumban",
+"dur": 4.0,
+"titulo": "Flies buzzing.",
+"autor": "Mafon2",
+"fuente": "https://freesound.org/s/443047/",
+"licencia": "CC0",
+"oido": "ok"
+},
+"olfateo_1": {
+"es": "alguien olfateando",
+"dur": 2.6,
+"titulo": "Sniffing.",
+"autor": "Puerta118m",
+"fuente": "https://freesound.org/s/471679/",
+"licencia": "CC0",
+"oido": "ok"
+},
+"perro_llora_1": {
+"es": "perro que llora",
+"dur": 4.0,
+"titulo": "Dog Whining 1.",
+"autor": "Filmscore",
+"fuente": "https://freesound.org/s/516874/",
+"licencia": "CC0",
+"oido": "ok"
+},
+"rasgunos_1": {
+"es": "uñas que rasguñan madera",
+"dur": 4.0,
+"titulo": "SFX - Scratches on Wood.",
+"autor": "fattirewhitey",
+"fuente": "https://freesound.org/s/397127/",
+"licencia": "CC0",
+"oido": "ok"
+},
+"respiro_pesado_1": {
+"es": "respiración pesada",
+"dur": 2.1,
+"titulo": "6 veryheavybreath.",
+"autor": "mariiao2",
+"fuente": "https://freesound.org/s/238494/",
+"licencia": "CC0",
+"oido": "ok"
+},
+"servir_1": {
+"es": "líquido que se sirve en un vaso",
+"dur": 3.0,
+"titulo": "Pour into Glass No Ice FF358.",
+"autor": "martinimeniscus",
+"fuente": "https://freesound.org/s/199488/",
+"licencia": "CC0",
+"oido": "ok"
+},
+"crujido_madera_1": {
+"es": "madera que cruje",
+"dur": 0.7,
+"titulo": "kenney_rpgaudio (Kenney)",
+"autor": "kenney_rpgaudio (Kenney)",
+"fuente": "https://github.com/Robj1925/free-sfx-library",
+"licencia": "CC0",
+"oido": 0.17
+},
+"subida_1": {
+"es": "sonido que sube de tensión",
+"dur": 6.0,
+"titulo": "Scary Hits & Risers, freesound 396160/396161",
+"autor": "Scary Hits & Risers, freesound 396160/396161",
+"fuente": "https://github.com/Robj1925/free-sfx-library",
+"licencia": "CC0",
+"oido": 0.5
+},
+"subida_2": {
+"es": "sonido que sube de tensión",
+"dur": 6.0,
+"titulo": "Scary Hits & Risers, freesound 396160/396161",
+"autor": "Scary Hits & Risers, freesound 396160/396161",
+"fuente": "https://github.com/Robj1925/free-sfx-library",
+"licencia": "CC0",
+"oido": 0.5
+},
+"respiro_monstruo_1": {
+"es": "jadeo de criatura",
+"dur": 0.7,
+"titulo": "80 CC0 creature SFX (rubberduck)",
+"autor": "80 CC0 creature SFX (rubberduck)",
+"fuente": "https://github.com/Robj1925/free-sfx-library",
+"licencia": "CC0",
+"oido": 0.5
+},
+"respiro_monstruo_2": {
+"es": "jadeo de criatura",
+"dur": 0.4,
+"titulo": "80 CC0 creature SFX (rubberduck)",
+"autor": "80 CC0 creature SFX (rubberduck)",
+"fuente": "https://github.com/Robj1925/free-sfx-library",
+"licencia": "CC0",
+"oido": 0.5
+}
+}
