@@ -89,6 +89,14 @@ export default function crearBase(T) {
   const ojosOtra = (k = 1) => { irisO.forEach(m => { m.emissiveIntensity = 1.5 * k; }); haloO.forEach(q => { q.visible = k > 0.02; q.material.opacity = clamp(0.28 * k, 0, 0.8); }); };
   const sonreir = (k = 1) => { otraP.cara('neutra'); otra.sonrisa(k); };
 
+  // luz de luna sobre la Otra (susto): base() la devuelve a 0
+  const matsO = []; { const v = new Map(), fuera = new Set(); [otra.vaso.g, otra.cuchara.g].forEach(g => g.traverse(o => fuera.add(o)));
+    otraP.g.traverse(o => { if (!o.isMesh || fuera.has(o) || !o.material.color || o.material.transparent || irisO.includes(o.material)) return; let m = v.get(o.material);
+      if (!m) { m = o.material.clone(); m.onBeforeCompile = o.material.onBeforeCompile; m.customProgramCacheKey = o.material.customProgramCacheKey; v.set(o.material, m); matsO.push({ m, c: m.color.clone() }); }
+      o.material = m; }); }
+  let lunaO = 0;
+  const azulOtra = (k = 0) => { if (!k && !lunaO) return; lunaO = k; matsO.forEach(({ m, c }) => m.color.copy(c).multiply(new THREE.Color(1, 1, 1).lerp(new THREE.Color(0.3, 0.5, 0.95), k))); };
+
   // ---------- ojos sueltos, vaho y marcas de palma ----------
   const par = () => { const g = grupo(null, actores); for (const s of [-1, 1]) { const a = sprite(new THREE.Color(5, 3.4, 0.6), 1, g); a.position.x = s * 0.17; a.scale.set(0.2, 0.13, 1); const b = sprite(new THREE.Color(1.2, 0.7, 0.1), 0.55, g); b.position.x = s * 0.17; b.scale.setScalar(0.42); } return extra(g); };
   const sueltos = [par(), par(), par(), par()];
@@ -140,11 +148,11 @@ export default function crearBase(T) {
     matas.forEach(m => { m.rotation.set(0, 0, 0); m.scale.setScalar(1); m.visible = true; });
     for (const o of [frasco.g, cu.g, vaso.g]) { o.quaternion.identity(); o.scale.setScalar(1); }
     frasco.nivel(1); frasco.brillo(1); vaso.nivel(0.85); cu.miel(0);
-    azul(1); barroPu(true); ojosOtra(1); sillas(false);
+    azul(1); barroPu(true); ojosOtra(1); azulOtra(0); sillas(false);
     for (const p of [pu, otraP, ma]) p.brazos.forEach(b => b.mano.g.scale.setScalar(1));
   };
   const verMarcas = tg => marcas.forEach(({ q, desde }) => { q.visible = tg >= desde; });
 
-  Object.assign(B, { sillas, T, cam, sc, sm, coc, monte, actores, pu, otra, otraP, mama: ma, mp, coB, pom, mano, frasco, cu, vaso, sombra, verSombra, base, extra, C, luz, rim, W, at: W, sube, golpe, campana, poner, brazo, coco: coco_, azul, barroPu, ojosOtra, sonreir, marca, verMarcas, vaho, ojos, matas, agitar, estirar, sprite, VID, ESC, mundo, lerp, clamp, suave });
+  Object.assign(B, { sillas, T, cam, sc, sm, coc, monte, actores, pu, otra, otraP, mama: ma, mp, coB, pom, mano, frasco, cu, vaso, sombra, verSombra, base, extra, C, luz, rim, W, at: W, sube, golpe, campana, poner, brazo, coco: coco_, azul, azulOtra, barroPu, ojosOtra, sonreir, marca, verMarcas, vaho, ojos, matas, agitar, estirar, sprite, VID, ESC, mundo, lerp, clamp, suave });
   return B;
 }
