@@ -3,19 +3,19 @@ Uso (dirección y todos los agentes): **antes de empezar** `python3 estilo3d/ep.
 Una línea por error, hasta 300 caracteres, regla general y no la anécdota. Si ya está, el comando avisa: si se repitió, sumale `x2` y pasalo a control automático (`ep.py control N`, `ritmo`, `tecnicas` o `fluidez`) para que salte solo. Roles: todos, direccion, guionista, gancho, guion, voz, armador, animador, utilero, revisor.
 
 - [todos] Leer archivos enteros o imágenes de más | cada lectura se vuelve a pagar en todo el historial | grep o tramo; una sola lámina por ronda; correcciones en una tanda.
-- [todos] Suponer que algo quedó bien sin mirarlo | se descubre después del render | mirar tira de cuadros de lo tocado y decir qué no se verificó.
+- [todos] Dar algo por bueno con hoja quieta o nota alta (127; 128, a15a, a5b) x3 | un cuadro por toma no muestra tirones, reflejos ni lo que no se entiende | mirar tiras seguidas de TODAS las tomas (sentidos.py ver) antes del render y de publicar; decir qué no se verificó.
 - [direccion] Plan que deja un objeto o perro en brazos en una toma, sentado en la siguiente y otra vez en brazos (127) | no se siguió la continuidad entre tomas | anotar en el plan dónde está cada personaje al empezar y terminar cada tramo.
 - [direccion] Armar el episodio antes de fijar la duración (127 se armó en 54 s y hubo que alargarlo) | se midió el nicho después | duración, formato y referencias cerrados antes del guion.
 - [direccion] Pedirle a un armador tomas con cosas que el catálogo no tiene | improvisa manchas | primero el utilero, con lámina aprobada; después el armador.
-- [guionista] Exponer la leyenda en una línea explicativa a mitad del video | corta la tensión | contarla en una frase mientras el monstruo hace algo.
+- [guionista] La leyenda explicada tarde o en una línea suelta: cortó la tensión y no se entendió el segundo perro (127) x2 | llegaba a los 30 s | antes de los 15 s: qué es, qué quiere, por qué copia y por qué hoy, mientras el monstruo hace algo; releer cortado a los 15 s
 - [guionista] Volver atrás o dar contexto tranquilo en los segundos 3 a 8 (122: 42 % deslizó) | se pierde la amenaza | cada línea empeora la anterior.
 - [guionista] Casi todas las tomas dentro de la casa (rechazado por el usuario) | rutina | la mitad o más afuera o en lugares distintos.
 - [guion] Diálogo que contesta algo que el personaje no oyó (122: "¿qué perro?") | se escribió desde el autor | contestar solo con lo que esa persona acaba de escuchar.
-- [guion] "A: entra…" leído en voz alta parece la preposición "a" | la voz no lee dos puntos | escribir "La A:" y "La B:".
+- [guion] 'A: entra' sonaba preposición y 'La A:' se perdía como 'La...' | la voz no lee dos puntos y se come la letra suelta tras un artículo | escribir 'Opción A:' y 'Opción B:' y transcribir siempre
 - [guion] Escribir "like" o "comentame" | la voz los pronuncia mal | "dale me gusta", "comentá abajo", "comentá la letra".
 - [gancho] Texto del gancho que repite la primera frase | se desperdicia el primer segundo | el texto pregunta, la voz muestra lo imposible.
 - [gancho] Conector del empalme con dos "que" | suena trabado | 1 a 4 palabras. En ELEGÍ no hay empalme: termina en la votación.
-- [voz] Indicaciones de actuación en líneas largas | deforman palabras y cambian el volumen | modo normal con seed 7; actuar con pausas y velocidad.
+- [voz] La indicación de actuación se leyó en voz alta, deformó palabras o cambió el volumen (128) x3 | instruct con referencia sintética, líneas largas o gemini-3.8-flash-tts | narrador sin dir, con seed, pausas y velocidad; personajes con 'actua' por voces.py
 - [voz] Regenerar todas las líneas por un cambio | 1 a 2 min por línea | `--lineas` solo las nuevas y reutilizar los mp3 de las que no cambiaron.
 - [armador] Tiempos en segundos fijos | al cambiar la voz se corre todo | atar cada suceso a [línea, palabra].
 - [armador] Dos carteles o subtítulo encima de lo importante | misma zona | un cartel superior por toma y mover `sub` cuando el dato está abajo.
@@ -33,7 +33,6 @@ Una línea por error, hasta 300 caracteres, regla general y no la anécdota. Si 
 - [utilero] Huellas como manchas negras con borde (127) | hundido con relieve en vez de pintadas | textura de pie con 5 dedos, tono apenas más oscuro que el piso, filo claro, separadas y alternadas.
 - [utilero] Relieve demasiado fuerte en la piel | mapa de normales igual que en la tela | piel 0,14.
 - [utilero] Monstruo negro sin forma | sin luz de borde | silueta legible en negro, ojos y contorno.
-- [revisor] Dar por buena una hoja de cuadros sueltos | no muestra tirones ni reflejos que cambian | pedir tiras de cuadros seguidos en gancho, susto y final.
 - [revisor] Marcar como salto un destello buscado | no se leyó el plan | cruzar con el plan antes de marcar.
 - [armador] Cámara puesta dentro/detrás de la casa del patio y salió una pared | el rancho es caja cerrada con fondo en z -9 y la hoja de la puerta tapa el vano | cámara interior entre z -8.9 y -8.4 con f 62-66, puerta desde 1.15 rad y ocultar el fondo cálido (z -7.6)
 - [armador] Dedo que toca algo salió como puño | brazo.poner curva todos los dedos y cachea la pose, curvar() a mano no dura | usar brazo.poner(..., {curva:1.5, indice:0.05, dir})
@@ -41,56 +40,38 @@ Una línea por error, hasta 300 caracteres, regla general y no la anécdota. Si 
 - [animador] Paneo entre los dos perros pasó por la cara enorme de Pulga y el brazo tapó el arranque de un arco | la trayectoria no se revisó contra lo que hay en el medio | correr a Pulga atrás o el arco por delante y mirar tira de 6 cuadros de cada cámara que viaja
 - [armador] Hundir la manta del set patio/adentro no se veía o asomaba la sábana como almohada | había otra malla DoubleSide antes (el techo) y la sábana es una caja debajo | buscar la manta por 1681 vértices y hundir a la vez una sábana de malla fina
 - [direccion] Pista que delata una sola opción de la votación (ojos brillando en la A) | se quiso subir el miedo | las dos opciones igual de sospechosas en pantalla; si no, todos votan lo mismo
-- [revisor] Gemini dio 9 y 9 y había dos tomas que no se entendían (127) | mira pocos cuadros por segundo | la nota no reemplaza la revisión con tiras de cuadros antes de publicar
 - [armador] Hocico embarrado en primer plano parecía un tubo negro (127, b7a) | barro nivel 1 brilloso tapa el hocico y se veía de perfil tras dedos | en primeros planos bajar barro.poner a 0.5, encuadrar de tres cuartos y sin nada delante
-- [armador] Halo, disco o aros translúcidos alrededor de un detalle del piso se leen como interfaz (127, huella) | formas geométricas perfectas | charco con alphaMap de borde irregular apenas más oscuro, sin toros ni círculos
+- [todos] Aros, discos o halos como detalle o impacto se leen como botón de interfaz (127, huella; 128, a5a) x2 | formas geométricas perfectas | charco o vaho de borde irregular apenas distinto del fondo; el golpe se marca con más recorrido hacia atrás y vaho, sin toros ni círculos
 - [armador] Caída de orejas no se veía en cenital (127, a6b) | desde arriba la oreja parada queda de canto y coco().orejas sola es chica | cámara a unos 55 grados de frente al perro y agrandar las orejas para ese gesto
 - [armador] Se corrigió solo la primera rama de casa() y la cuenta regresiva siguió igual (127, a12) | la toma usa la rama else con otra pose | antes de editar una mitad partida, revisar todas las ramas por tiempo y mirar a10, a11 y a12
 - [gancho] El Cadejo (125): solo 27 % se quedó a mirar en el feed (muestra de unas 11 personas) | posible arranque que no se entiende en 2 s | que la amenaza y la pregunta se entiendan sin sonido en los primeros 2 s; revisar los cuadros 0, 1 y 2 s antes de aprobar
-- [guionista] 127: no se entendía qué tenía que ver el segundo perro con El Pombero | la leyenda aparecía a los 30 s en una frase, sin decir qué quiere, por qué copia a Coco ni por qué hoy | decir esas tres cosas antes de los 15 s y probar con desarmar.py entiende cortado a los 15 s
-- [guionista] 128: desarmar.py entiende no devolvió nada con timeout 110 (gemini-3.5-flash sin cupo 429 y 3.8 colgado, sin corte HTTP) | el script imprime recién al final | correr la misma prueba desde el scratchpad solo con los modelos lite y corte de 40 s, y avisarlo
 - [guionista] 128: líneas 1-3 sumaban 52 palabras y lo del porqué caía después de los 15 s | conté líneas y no palabras | sumar palabras de las líneas 1-3: 45 a 47 como máximo
-- [guionista] 128 rama B: al escribir 'la miel que le dejan' la claridad a los 15 s bajó de 9 a 6 | no decir quién deja la miel a quién | decir 'la abuela le deja miel, y Pulga se la comió hoy'
+- [guionista] 128 rama B: 'la miel que le dejan' no se entendía antes de los 15 s | no decía quién deja la miel a quién | decir 'la abuela le deja miel, y Pulga se la comió hoy'
 - [utilero] 128: al parar en dos patas al Coco, las patas delanteras quedaron metidas en la panza | se dejó el hombro donde estaba en cuatro patas | correr los hombros hacia afuera y adelante según se para y mirarlo de frente
 - [utilero] 128: peine y manos invisibles al peinar | la pasada iba a un radio menor que el pelo y por detrás de la cabeza | radio >= 0,8 en cabeza de Pulga y pasada por el costado que ve la cámara
 - [utilero] 128: miel y leche salieron granuladas como arcilla | realce.js aplica ruido fino a todo material | en líquidos userData: { relieve: 0 }
 - [utilero] sendero pintado (transparente, sin depthWrite) invisible bajo sueloReflejo | el charco se dibuja encima | calcas sobre barro con reflejo: opacas con alphaTest y algo por encima del charco
 - [utilero] sombra en la pared ilegible con lámpara de mesa | relleno fuerte la lava y el personaje tapa su propia sombra | lámpara corrida al costado y baja (spot con sombra), relleno débil, y probar la toma con el personaje puesto
 - [utilero] llave grande leída como aldaba | cabeza plana contra la puerta | cabeza en el plano del eje y cámara en 3/4: al girar se ve vertical o acostada
-- [voz] 'La A:' y 'La B:' sonaban 'La...' y la letra se perdía | CosyVoice se come una letra suelta después de artículo | escribir 'Opción A:' y 'Opción B:' y transcribir con Gemini lite siempre (no hay whisper)
 - [voz] 'ma.' al final sonaba 'abrasma' o 'habrá asma' | CosyVoice pega la sílaba suelta a la palabra anterior | escribir 'mamá' entero
-- [voz] Preguntar si el tono de una frase es inquietante daba siempre que sí, aun en audios sin esa frase | la pregunta sugería la respuesta | pedir solo la transcripción; el tono se juzga con pregunta abierta y audio de control
-- [guion] el título y el grito de la parte 2 eran iguales a un Short de 55 mil vistas de dos días antes | no se buscó el título en YouTube | buscar título y frase clave antes del tribunal
+- [guion] el título y el grito de la parte 2 eran iguales a un Short de 55 mil vistas de dos días antes | no se buscó el título en YouTube | buscar título y frase clave antes de mandarlo al jurado
 - [guion] Pulga gritaba 'esa no soy yo', que no prueba nada | no se usó la pista ya sembrada | en el pedido de ayuda, usar la pista (odio la leche)
 - [armador] brazo() hacia el vidrio/cara con manos de escala >1.2 tapaban caras y los dedos parecían huesos | falanges finas vistas de cerca | en primer plano: manos 0.85-1.15 y dedos con cápsulas (ver 128_base)
-- [armador] sillas del set de cocina tapaban a la Otra y el peine se veía de canto (invisible) | el peine() está en el plano XY, dientes -y | apagar muebles que crucen al personaje y orientar el largo del peine de frente a cámara
-- [armador] Pulga de espaldas o con la cabeza girada queda como un bulto de pelo que tapa la manija | la cabeza mide 1.2 de ancho | acciones en puerta: de perfil al lado de la manija y la cámara entre la puerta y la cara
+- [armador] Objeto clave invisible: sillas tapaban a la Otra, peine de canto y cuchara de espaldas como disco negro (128) x2 | se armó sin mirar de qué lado muestra | apagar muebles que crucen, orientar el objeto de frente (cuchara.g.rotation.z = PI para ver la miel)
+- [todos] La cabeza enorme de Pulga o la Otra, de espaldas o de perfil puro, era puro pelo y tapaba la acción (128, a3b, a10a) x3 | mide 1,2 de ancho | cuerpo de perfil junto a la puerta u objeto, cámara a 50-60 grados de la cara y girar solo la cabeza
 - [armador] frasco de miel y cocina de noche quemados (luma 135) | luzCara 3-4 sumada al farol | en planos de mesa cerrados usar expo 0.8-0.9, farol 0.7 y luzCara <=2
 - [armador] Palmas de vaho en el vidrio parecían calcomanías blancas (128) | textura blanca a opacidad 0.4 con luz de luna | marcas celestes a opacidad menor de 0.2 y mirarlas en un primer plano
-- [armador] Cara tapada de perfil: solo se veía pelo (128, a10a) | cámara detrás del personaje y el pelo largo cubre los costados | calcular el ángulo cara-cámara y dejarlo en 50-60 grados, no en perfil puro
-- [armador] Cuchara mostrada de espaldas: disco negro sin miel (128) | mostrar() de otraPulga deja la pala mirando atrás | girar cuchara.g.rotation.z = PI para que se vea la miel
 - [direccion] la casa quedaba iluminada después de apagarse la luz (128, a15) | el plan no decía la luz de las tomas siguientes | anotar en el plan el estado de la luz desde cada cambio
-- [animador] a3b: la Otra giraba el cuerpo entero a la puerta y quedaba puro pelo | la nena tiene la cabeza enorme: de espaldas tapa toda la acción | cuerpo de perfil y girar solo la cabeza a cámara; para manos en puertas, ubicar al personaje de perfil
 - [animador] a5a: el puño que retrocedía para anticipar quedaba tapado por la cabeza o fuera de cuadro | retroceder hacia atrás (z) no se ve de frente | anticipar en el plano de la pantalla (arriba o al costado dentro del cuadro) y marcar el impacto con un anillo
 - [animador] a9a: tres pares de manos amontonados y bajo la mesa | se pusieron todas las manos en el mismo punto | una mano protagonista abierta, las otras en las dos puntas, por encima de la tapa, y mirar cuadro antes de seguir
-- [animador] anillo blanco al golpear el vidrio (128, a5a) | se lee como botón de interfaz | impacto con marca de vaho irregular, sin aros
 - [animador] Usé en mamá caras que no existen ('preocupada', 'miedo') y falló medir | caraEn solo tiene las expresiones de cada personaje en lib/caras.js | mirar porPersonaje antes de nombrar una cara
 - [animador] Apagar el farol no dejaba la casa a oscuras: fondo naranja y la cara cálida | en 'afuera' el interior lo sigue iluminando el ambiente | fondo negro detrás de la ventana, figura de atrás con material propio oscuro y tinte azul en el personaje
 - [animador] Tela estirada con un tubo grueso parecía una pierna estirada | la forma cilíndrica del mismo pijama se lee como miembro | usar una lámina fina plegada, de tobillo a dientes, con la pierna apoyada a la vista
-- [animador] Puñetazos al vidrio y golpe de cuchara no se entendían sin sonido | la mano de perfil casi no cambia en pantalla | aro de impacto que crece en la posición real de la mano u objeto, más recorrido hacia atrás antes de pegar
-- [voz] la voz de personaje leía en voz alta la indicación de actuación (128) | modo instruct con referencia sintética | no usar dir en dialogos; la actuación va con signos, efecto y velocidad
 - [animador] mano que atraviesa la pared al asomar por la ventana (128, a15a) | arrancaba más abajo que el alféizar y la anticipación la sacaba hacia adelante | arrancar a la altura del alféizar y más adentro; mirar la tira de sentidos.py
 - [animador] mamá con los ojos cerrados justo cuando 'solo ve lo oscuro' (128, a5b) | la cara confundida ya baja los párpados y además se los cerraba con abrir() | si la frase dice que ve algo, ojos abiertos; no sumar abrir() a una cara que ya entrecierra
-- [direccion] el video tenía defectos que la hoja de imágenes quietas no mostraba (128, a15a y a5b) | se revisó un solo cuadro por toma | mirar la tira de sentidos.py ver de TODAS las tomas antes del render final
-- [direccion] afirmé que el guion nuevo era mejor y el tribunal prefirió el viejo dos veces (128) | hablé antes de medir | no anunciar mejoras al usuario sin el resultado del juez
+- [direccion] afirmé que el guion nuevo era mejor y el juez prefirió el viejo dos veces (128) | hablé antes de medir | no anunciar mejoras al usuario sin el fallo de v3d-jurado
 - [guionista] borradores 128_A y 128_B en pipeline/stories rompían ep.py (128) | el programa toma el primer archivo con ese número | guardar las ramas en pipeline/elegi y dejar una sola historia por número
 - [voz] la primera pista duró 71,5 s y la serie pide 75 a 95 (128) | se eligió velocidad sin medir | correr ep.py tiempos antes de armar tomas y ajustar voice_tempo y gaps
 - [voz] diálogo recortado a mano quedó con resto de otra frase y aceleró 1,45 (128, voz-d0): se oyó comer por miel | se cortó el audio en vez de rehacerlo | regenerar la frase; velocidad final entre 0,8 y 1,2
-- [voz] Al usuario la voz le sonó robótica (127, 128) | causa no probada; sospecha: se acelera después de grabar y todas las pausas duran lo mismo | receta VOZ HUMANA de v3d-voz.md, solo si el usuario aprueba la muestra
-- [voz] Creí que limpiar el audio y sumar agudos bastaba para humanizar | la prueba a ciegas dio 6,9 contra 7,5 de la voz vieja | comparar siempre con pipeline/humana.py antes de decir que una voz mejoró
-- [voz] En un párrafo la voz inventó la palabra 'toque' | texto con 'Dos... Tres.' y 6 frases seguidas | párrafos de hasta 230 letras, transcribir siempre y rehacer con otra seed_parrafo
-- [voz] Gemini lite no reconoce sonidos sueltos (dijo tren a la lluvia y ambulancia a un lobo) | es malo sin contexto y tiene cupo | usar pipeline/reconoce.py, local y gratis
-- [voz] Al partir un párrafo grabado, 'mamá' quedó en la línea siguiente | el corte se calculaba contando los silencios | ya corregido en gen_voice_cosy.py (cuenta solo tiempo hablado); mirar que cada línea dé 0.95 o más
-- [voz] Personajes robóticos (128) | referencia sintética y audio apretado en el hueco del narrador | voz_personajes actuada, con 'actua' en cada diálogo, y dejar que dure lo que dura
-- [voz] gemini-3.8-flash-tts leyó la indicación en voz alta y duró 14 s | ese modelo no separa indicación de texto | usar 3.1-flash-tts-preview o 2.5-flash-preview-tts, como ya hace voces.py
+- [voz] La voz le sonó robótica al usuario (127, 128) x2 | personajes con referencia sintética y audio apretado en el hueco del narrador | voz_personajes actuada, con 'actua' en cada diálogo, y que dure lo que dura; el narrador está bien, no tocarlo
 - [direccion] Las reglas del usuario estaban repartidas en 6 archivos y se contradecían (CLAUDE.md mandaba consultar a Gemini) | se sumaban sin sacar lo viejo | cada indicación va a mapa/mapa.json y se borra lo que la contradice
