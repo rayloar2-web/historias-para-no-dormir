@@ -91,3 +91,5 @@ Salió de partir 15 Shorts en secuencias y comparar los que pegaron con los floj
 | Últimos 10 s | Dos opciones cortas, con la amenaza todavía moviéndose | 10 s |
 
 **Voz por personaje (usuario, 31/12/2026):** mujeres con voz femenina, hombres con voz masculina, monstruos con susurros incómodos. Escribí 3 a 5 frases cortas dichas por personajes (mínimo una del monstruo), cada una al final de su línea y después de dos puntos, para poder cambiarle la voz.
+
+**Registro sin excepción (usuario, 31/12/2026):** cada error que corrijas se guarda con número y toma, por ejemplo "(128, a5b)". `ep.py revisar` se frena si rehiciste una toma o una voz y no está anotada.

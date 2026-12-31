@@ -81,3 +81,8 @@ Una línea por error, hasta 300 caracteres, regla general y no la anécdota. Si 
 - [voz] la voz de personaje leía en voz alta la indicación de actuación (128) | modo instruct con referencia sintética | no usar dir en dialogos; la actuación va con signos, efecto y velocidad
 - [animador] mano que atraviesa la pared al asomar por la ventana (128, a15a) | arrancaba más abajo que el alféizar y la anticipación la sacaba hacia adelante | arrancar a la altura del alféizar y más adentro; mirar la tira de sentidos.py
 - [animador] mamá con los ojos cerrados justo cuando 'solo ve lo oscuro' (128, a5b) | la cara confundida ya baja los párpados y además se los cerraba con abrir() | si la frase dice que ve algo, ojos abiertos; no sumar abrir() a una cara que ya entrecierra
+- [direccion] el video tenía defectos que la hoja de imágenes quietas no mostraba (128, a15a y a5b) | se revisó un solo cuadro por toma | mirar la tira de sentidos.py ver de TODAS las tomas antes del render final
+- [direccion] afirmé que el guion nuevo era mejor y el tribunal prefirió el viejo dos veces (128) | hablé antes de medir | no anunciar mejoras al usuario sin el resultado del juez
+- [guionista] borradores 128_A y 128_B en pipeline/stories rompían ep.py (128) | el programa toma el primer archivo con ese número | guardar las ramas en pipeline/elegi y dejar una sola historia por número
+- [voz] la primera pista duró 71,5 s y la serie pide 75 a 95 (128) | se eligió velocidad sin medir | correr ep.py tiempos antes de armar tomas y ajustar voice_tempo y gaps
+- [voz] diálogo recortado a mano quedó con resto de otra frase y aceleró 1,45 (128, voz-d0): se oyó comer por miel | se cortó el audio en vez de rehacerlo | regenerar la frase; velocidad final entre 0,8 y 1,2

@@ -40,3 +40,5 @@ Cada propuesta mantiene un largo parecido. Si una frase está bien, no la toques
 No edites archivos.
 
 **Serie ELEGÍ (80 a 100 s, 235 a 300 palabras):** además controlá que haya al menos 6 pistas y que cada una mueva la sospecha hacia el otro lado; que ninguna contradiga la verdad escrita en `pipeline/elegi/HISTORIA.md`; que las opciones digan "La A:" y "La B:" con lugar y riesgo; y que ninguna línea se pueda borrar sin perder una pista. Corré `python3 estilo3d/ep.py control N`.
+
+**Registro sin excepción (usuario, 31/12/2026):** cada error que corrijas se guarda con número y toma, por ejemplo "(128, a5b)". `ep.py revisar` se frena si rehiciste una toma o una voz y no está anotada.

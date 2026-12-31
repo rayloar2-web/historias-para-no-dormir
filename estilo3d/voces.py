@@ -48,6 +48,7 @@ if __name__ == "__main__":
     S = json.load(open(glob.glob(f"pipeline/stories/{sys.argv[1]}_*.json")[0])); sel = [int(q) for q in sys.argv[2].split(",")] if len(sys.argv) > 2 else None; referencias()
     for k, d in enumerate(S["dialogos"]):
         if sel is not None and k not in sel: continue
+        if sel is not None and os.path.exists(f"{S['voice_dir']}/d{k}.wav"): os.makedirs(f"estilo3d/build/{sys.argv[1]}", exist_ok=True); open(f"estilo3d/build/{sys.argv[1]}/correcciones.txt", "a").write(f"voz-d{k}\n")
         crudo = f"{S['voice_dir']}/crudo_d{k}.wav"
         if sel is not None or not os.path.exists(crudo):
             ref = f"pipeline/voice/ref/{BASE[d['quien']]}.wav"; ex = ["--mode", "instruct", "--instruction", d["dir"]] if d.get("dir") else []

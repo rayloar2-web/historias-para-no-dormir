@@ -55,3 +55,5 @@ Salió de partir 15 Shorts en secuencias y comparar los que pegaron con los floj
 - Comprobar cada diálogo: transcripción sin pistas, volumen parecido al del narrador y que no corte la palabra.
 
 **OJOS Y OÍDOS (obligatorio, usuario 31/12/2026):** antes de entregar, leé `.claude/skills/ojos-y-oidos/SKILL.md` y mirá en movimiento y escuchá tu parte con `estilo3d/sentidos.py`. Sin eso no está terminado.
+
+**Registro sin excepción (usuario, 31/12/2026):** cada error que corrijas se guarda con número y toma, por ejemplo "(128, a5b)". `ep.py revisar` se frena si rehiciste una toma o una voz y no está anotada.

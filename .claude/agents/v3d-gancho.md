@@ -63,3 +63,5 @@ Salió de partir 15 Shorts en secuencias y comparar los que pegaron con los floj
 5. "Si ves X, no hagas Y" sirve solo si X es cotidiano (BNUqq 0-8, 6yy 0-8). La forma sola no explica: w5iz la usa y no pegó. DÉBIL.
 
 **OJOS Y OÍDOS (obligatorio, usuario 31/12/2026):** antes de entregar, leé `.claude/skills/ojos-y-oidos/SKILL.md` y mirá en movimiento y escuchá tu parte con `estilo3d/sentidos.py`. Sin eso no está terminado.
+
+**Registro sin excepción (usuario, 31/12/2026):** cada error que corrijas se guarda con número y toma, por ejemplo "(128, a5b)". `ep.py revisar` se frena si rehiciste una toma o una voz y no está anotada.

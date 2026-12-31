@@ -26,3 +26,5 @@ Salió de partir 15 Shorts en secuencias y comparar los que pegaron con los floj
 3. DÉBIL. No confiar la regla a un papel o número en pantalla: nota wUZO 16; reloj w5iz 0.
 
 **OJOS Y OÍDOS (obligatorio, usuario 31/12/2026):** antes de entregar, leé `.claude/skills/ojos-y-oidos/SKILL.md` y mirá en movimiento y escuchá tu parte con `estilo3d/sentidos.py`. Sin eso no está terminado.
+
+**Registro sin excepción (usuario, 31/12/2026):** cada error que corrijas se guarda con número y toma, por ejemplo "(128, a5b)". `ep.py revisar` se frena si rehiciste una toma o una voz y no está anotada.

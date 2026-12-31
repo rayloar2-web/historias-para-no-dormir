@@ -130,7 +130,12 @@ def render():
     print(correr("render", ["node", "render.cjs", "ep", N, "--procesos", "4"] + (["--tomas", tomas] if tomas else [])).strip().splitlines()[-1])
     print(correr("montar", ["python3", "montar_ep.py", N]).strip().splitlines()[-1])
 
+def sin_registrar():   # usuario, 31/12/2026: todo error corregido queda registrado
+    f = B + "/correcciones.txt"; reg = [l for l in open(REG) if re.search(rf"\b{N}\b", l)]
+    return [c for c in dict.fromkeys(open(f).read().split()) if not any(re.search(rf"\b{re.escape(c)}\b", l) for l in reg)] if os.path.exists(f) else []
 def revisar():
+    falta = sin_registrar()
+    if falta: sys.exit(f"FALTA REGISTRAR lo que se corrigió en: {', '.join(falta)}\nPor cada una: ep.py aprender ROL \"qué falló ({N}, TOMA) | por qué | qué hacer\". Después repetí revisar.")
     import numpy as np
     from PIL import Image
     J = json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type,width,height,avg_frame_rate:format=duration,size", "-of", "json", VID]))

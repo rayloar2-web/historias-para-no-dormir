@@ -10,6 +10,9 @@ module.exports = async ({ N, args, abrir, guardar, puerto, raiz, fs, FPS }) => {
   const sel = val('--tomas') && val('--tomas').split(','), n = +(val('--procesos') || 3);
   const dir = `${B}/${val('--dir') || (uno ? 'uno' : 'cuadros')}`; fs.mkdirSync(dir, { recursive: true }); if (!sel && !val('--cuadros')) { fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true }); }
   const total = JSON.parse(fs.readFileSync(`${B}/tiempos.json`)).total, t0 = Date.now(); let hechos = 0, lista;
+  if (sel && !uno && !val('--dir')) { // toma ya hecha que se rehace = corrección: ep.py revisar exige que esté en ERRORES.md
+    const hechas = new Set(fs.readdirSync(dir).filter(f => f.endsWith('.json')).map(f => { try { return JSON.parse(fs.readFileSync(`${dir}/${f}`)).id; } catch { return ''; } }));
+    sel.filter(x => hechas.has(x)).forEach(x => fs.appendFileSync(`${B}/correcciones.txt`, x + '\n')); }
   await Promise.all([...Array(n)].map(async (_, k) => {
     const { b, p } = await abrir(puerto); const tomas = await p.evaluate(n => window.prepararEp(n), N);
     if (!lista) { lista = []; if (uno) tomas.forEach((q, i) => lista.push({ i, t: q.t0 + (q.t1 - q.t0) * q.foto, g: i, id: q.id }));
