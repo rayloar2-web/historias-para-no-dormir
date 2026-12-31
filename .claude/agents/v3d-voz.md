@@ -48,15 +48,18 @@ Salió de partir 15 Shorts en secuencias y comparar los que pegaron con los floj
 ## VOZ POR PERSONAJE (regla del usuario, 31/12/2026; manda sobre "un solo narrador")
 "Intentá darle una voz a cada personaje: para las mujeres una voz femenina, para hombres voz masculina y para los monstruos susurros o algo que dé sensación de incomodidad."
 - El **narrador** sigue siendo el hombre de siempre. Solo cambian las palabras que dice un personaje.
-- En la historia, cada diálogo se marca así: `"dialogos": [{"line": 7, "de": 11, "a": 14, "quien": "otra", "texto": "Quiero con miel, mamá."}]` (`de` y `a` = índice de la primera y la última palabra). NO pongas `dir`: con estas voces lee la indicación en voz alta.
-- Generar: `python3 estilo3d/voces.py N` y después `python3 estilo3d/ep.py tiempos N`. Los diálogos ocupan el hueco que ya tenía el narrador: los tiempos y la boca no se mueven.
-- Quién usa qué: `nena` (Pulga), `mama` (mujer adulta), `hombre` (voz masculina distinta del narrador), `otra` (monstruo que copia a Pulga: su misma voz, susurrada y deformada), `monstruo` (susurro grave). Voces locales y gratis; nunca clonar a una persona real ni a ElevenLabs/vidIQ.
-- Monstruo = incómodo pero ENTENDIBLE: susurro pegado al oído, no rugido. Si no se entiende en la transcripción, bajar el efecto.
+- **Voz ACTUADA, obligatoria desde el 129** (a ciegas: monstruo 8,1 contra 4,4 de la vieja; Pulga 8,5 contra 6,7). En la historia: `"voz_personajes": "actuada"` y cada diálogo así:
+  `"dialogos": [{"line": 10, "de": 6, "a": 12, "quien": "nena", "texto": "¡Mamá, soy yo!", "actua": "desesperada, al borde del llanto, golpeando una ventana"}]` (`de` y `a` = primera y última palabra).
+- `actua` = qué siente y qué está haciendo en ESA toma, en una frase. Nunca vacío: es lo que la hace humana. Cambialo en cada diálogo según lo que pasa.
+- Personajes: `nena` (Pulga), `mama`, `abuela`, `hombre`, `otra` (copia de Pulga, susurro dulce y vacío), `monstruo` (susurro grave). Siempre la misma voz por personaje en toda la serie. Uno nuevo se agrega en `ACTOR` de `estilo3d/voces.py`. Son voces de catálogo de Gemini, gratis; nunca clonar a una persona real.
+- Generar: `python3 estilo3d/voces.py N` (o `N 1` para rehacer el diálogo 1) y después `ep.py tiempos N`, ANTES de armar tomas: cada diálogo dura lo que dura la actuación y corre lo que sigue (unos 4 s más por episodio con 3 diálogos).
+- Hay cupo diario: máximo 6 diálogos por episodio y no regenerar por gusto. Si dice "va la voz local", avisalo en el informe.
+- "Sho" por "yo" es acento argentino, no un error. Monstruo = incómodo pero ENTENDIBLE.
 - Comprobar cada diálogo: transcripción sin pistas, volumen parecido al del narrador y que no corte la palabra.
 
-## VOZ HUMANA (usuario, 31/12/2026: "que cree voces más humanas y no tan robóticas"). A PRUEBA
+## NARRADOR CORRIDO, DESCARTADO (usuario, 31/12/2026: "que cree voces más humanas y no tan robóticas"). A PRUEBA
 Estado: el juez ciego no distingue la voz de siempre (7,9) de la nueva (7,4): empate. **Usar solo si el usuario aprueba la muestra del 31/12** (anotado acá abajo). Idea: no acelerar después de grabar, pausas distintas y varias frases de corrido.
-Decisión del usuario: PENDIENTE.
+Decisión del usuario (31/12/2026): "voz más humana a los personajes, la narración está bien". **NO usar esta receta en el narrador: sigue la voz de siempre** (`"audio": "soft"`, línea por línea).
 - En la historia: `"audio": "humana"`, `"voz_speed": 1.15`, `"voice_tempo": 1.0` y `"parrafos": [[0,1],[2,3],...]` (2 o 3 líneas seguidas de la misma emoción, hasta 230 letras). Así la entonación sigue de una frase a la otra.
 - `max_pause` distinto por línea: 0.25 en acción, 0.45 a 0.6 antes de un giro. Nunca el mismo número en todas. `tempo_linea` solo entre 0.95 y 1.08.
 - Esta voz ocupa entre 5 y 20 % más de tiempo: si te pasás de la duración, pedile al guionista menos palabras. No aceleres para que entre.

@@ -91,3 +91,5 @@ Una línea por error, hasta 300 caracteres, regla general y no la anécdota. Si 
 - [voz] En un párrafo la voz inventó la palabra 'toque' | texto con 'Dos... Tres.' y 6 frases seguidas | párrafos de hasta 230 letras, transcribir siempre y rehacer con otra seed_parrafo
 - [voz] Gemini lite no reconoce sonidos sueltos (dijo tren a la lluvia y ambulancia a un lobo) | es malo sin contexto y tiene cupo | usar pipeline/reconoce.py, local y gratis
 - [voz] Al partir un párrafo grabado, 'mamá' quedó en la línea siguiente | el corte se calculaba contando los silencios | ya corregido en gen_voice_cosy.py (cuenta solo tiempo hablado); mirar que cada línea dé 0.95 o más
+- [voz] Personajes robóticos (128) | referencia sintética y audio apretado en el hueco del narrador | voz_personajes actuada, con 'actua' en cada diálogo, y dejar que dure lo que dura
+- [voz] gemini-3.8-flash-tts leyó la indicación en voz alta y duró 14 s | ese modelo no separa indicación de texto | usar 3.1-flash-tts-preview o 2.5-flash-preview-tts, como ya hace voces.py

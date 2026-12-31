@@ -9,7 +9,8 @@ for i, texto in enumerate(S["lines"]):
     f = f"{B}/l{i}.wav"
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", f"{RAIZ}/{S['voice_dir']}/l{i}.mp3", "-af", voz.estirar(S.get('tempo_linea', {}).get(str(i), S['voice_tempo']), S), "-ar", "24000", "-ac", "1", f], check=True)
     d, seg = voz.voz_segmentos(f, S.get("max_pause", {}).get(str(i)))
-    ini.append(t); lineas.append([(w, round(t + a, 3), round(t + b, 3)) for w, a, b in voz.alinear(texto.split(), seg, d)])
+    d, wt = voz.encajar(f, voz.alinear(texto.split(), seg, d), d, S, i, RAIZ)
+    ini.append(t); lineas.append([(w, round(t + a, 3), round(t + b, 3)) for w, a, b in wt])
     fin = t + d; t = fin + S.get("pad", 0.15) + S.get("gaps", {}).get(str(i), 0)
 total = fin + S["tail"]
 json.dump({"total": total, "inicios": ini, "lineas": lineas, "claves": S["keywords"], "gancho": S["hook"]}, open(B + "/tiempos.json", "w"), ensure_ascii=False)

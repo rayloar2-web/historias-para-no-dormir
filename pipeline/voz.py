@@ -62,3 +62,28 @@ def alinear(words, seg, d):
         k0, v0 = k + 1, v1
     out[0] = (out[0][0], 0.0, out[0][2]); out[-1] = (out[-1][0], out[-1][1], d)
     return out
+
+def encajar(fn, wt, d, S, i, raiz):
+    """Voz actuada ("voz_personajes": "actuada"): mete cada diálogo de la línea i con SU duración (sin acelerarlo) y corre las palabras que siguen.
+    La usan igual preparar_ep.py y make_video.py: por eso los tiempos coinciden. Devuelve (duracion, palabras)."""
+    D = [(k, q) for k, q in enumerate(S.get("dialogos", [])) if q["line"] == i]
+    if S.get("voz_personajes") != "actuada" or not D: return d, wt
+    import os
+    def leer(f):
+        with wave.open(f) as w: assert w.getframerate() == 24000 and w.getnchannels() == 1, f; return np.frombuffer(w.readframes(w.getnframes()), dtype="<i2").astype(float) / 32768
+    x = leer(fn); sr = 24000; wt = [tuple(w) for w in wt]; rms = lambda q: np.sqrt(np.mean(q[np.abs(q) > 0.02 * np.max(np.abs(q))] ** 2)) + 1e-9; ref = rms(x)
+    def quieto(t):   # el punto más callado cerca del corte: no muerde la palabra vecina
+        h = 240; c = int(t * sr); op = [c + h * j for j in range(-15, 16) if h <= c + h * j <= len(x) - h]
+        return min(op, key=lambda p: np.mean(x[p - h:p + h] ** 2) * (1 + abs(p - c) / sr)) if op else c
+    for k, q in sorted(D, key=lambda z: -z[1]["de"]):
+        f = os.path.join(raiz, S["voice_dir"], f"d{k}.wav"); y = leer(f); y = y * min(ref / rms(y) * q.get("gain", 1.0), max(0.6, np.max(np.abs(x))) / np.max(np.abs(y)))
+        a = 0 if q["de"] == 0 else quieto(wt[q["de"]][1]); b = len(x) if q["a"] == len(wt) - 1 else quieto(wt[q["a"]][2]); m = 240
+        izq, der = x[:a].copy(), x[b:].copy()
+        if len(izq) > m: izq[-m:] *= np.linspace(1, 0, m)
+        if len(der) > m: der[:m] *= np.linspace(0, 1, m)
+        pre = int(0.10 * sr) if len(izq) else 0; pos = int(0.12 * sr) if len(der) else 0; t0 = (len(izq) + pre) / sr
+        dw = alinear([w[0] for w in wt[q["de"]:q["a"] + 1]], voz_segmentos(f)[1], len(y) / sr); cor = (len(izq) + pre + len(y) + pos - b) / sr
+        wt = wt[:q["de"]] + [(w, t0 + u, t0 + v) for w, u, v in dw] + [(w, u + cor, v + cor) for w, u, v in wt[q["a"] + 1:]]
+        x = np.concatenate([izq, np.zeros(pre), y, np.zeros(pos), der])
+    with wave.open(fn, "wb") as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); w.writeframes((np.clip(x, -1, 1) * 32767).astype("<i2").tobytes())
+    return len(x) / sr, wt

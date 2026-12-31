@@ -44,14 +44,55 @@ def efecto(quien, x):
     eco = np.zeros(L); d = int(0.031 * SR); eco[:-d] = s[d:]; mezcla += 0.28 * eco                                                   # el susurro llega un instante ANTES que la voz
     return ff(mezcla / np.max(np.abs(mezcla)) * 0.8, "highpass=f=110,acompressor=threshold=0.1:ratio=3")
 
+# --- voz actuada (usuario 31/12/2026: "voz más humana a los personajes"): "voz_personajes": "actuada" en la historia ---
+ACTOR = {   # voz de catálogo de Gemini TTS (gratis, no imita a nadie real) + cómo es el personaje
+ "nena": ("Leda", "Actuá como una nena argentina de 8 años, voz aguda y real, {}"), "mama": ("Sulafat", "Actuá como una mamá argentina de 35 años, voz femenina cálida, {}"),
+ "abuela": ("Gacrux", "Actuá como una abuela argentina de campo de 75 años, voz femenina gastada, {}"), "hombre": ("Algenib", "Actuá como un hombre argentino de campo de 50 años, voz masculina grave y áspera, {}"),
+ "otra": ("Leda", "Susurrá pegada al micrófono, con voz de nena dulce pero vacía, sin emoción humana, inquietante, como algo que imita a una nena, {}"),
+ "monstruo": ("Algenib", "Susurrá pegado al micrófono, voz de criatura vieja, grave y rasposa, muy lenta, con aire, amenazante, {}")}
+LUGAR = {"vidrio": "lowpass=f=2600,equalizer=f=900:t=q:w=1:g=3", "lejos": "highpass=f=250,lowpass=f=3200,aecho=0.8:0.5:55|110:0.25|0.12", "cuarto": "aecho=0.9:0.6:17|29:0.16|0.09"}
+def _clave():
+    for l in open(".env"):
+        if "=" in l: k, v = l.strip().split("=", 1); os.environ.setdefault(k, v.strip("\"'"))
+def actuar(d, salida):
+    """Graba el diálogo actuado. Prueba 2 modelos y comprueba lo que se entiende: a veces leen la indicación en voz alta."""
+    import base64, urllib.request, urllib.error, difflib, re, unicodedata, time
+    _clave(); voz, base = ACTOR[d["quien"]]; dire = base.format(d.get("actua", "hablando natural")) + ". Español rioplatense. Decí solo esto:"; U = "https://generativelanguage.googleapis.com/v1beta/models/"
+    def pide(m, c, t=60): return json.load(urllib.request.urlopen(urllib.request.Request(U + m + ":generateContent", json.dumps(c).encode(), {"x-goog-api-key": os.environ["GEMINI_API_KEY"], "Content-Type": "application/json"}), timeout=t))["candidates"][0]["content"]["parts"][0]
+    n = lambda z: re.sub(r"[^a-z0-9 ]", " ", unicodedata.normalize("NFD", z.lower()).encode("ascii", "ignore").decode().replace("show", "yo").replace("sho", "yo")).split(); mejor = (0, None)   # "sho" = yo rioplatense, está bien dicho
+    for m in ("gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts") * 2:
+        try: x = np.frombuffer(base64.b64decode(pide(m, {"contents": [{"parts": [{"text": dire + "\n\n" + d["texto"]}]}], "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": d.get("voz", voz)}}}}})["inlineData"]["data"]), "<i2").astype(float) / 32768
+        except Exception as e: print("  ", m, getattr(e, "code", type(e).__name__)); time.sleep(5); continue
+        x = recortar(x)
+        if len(x) / SR > 2.5 + 0.17 * len(d["texto"]): print("  ", m, "leyó la indicación, descarto"); continue
+        guardar(salida + ".t.wav", x); a = base64.b64encode(open(salida + ".t.wav", "rb").read()).decode(); os.remove(salida + ".t.wav"); o = None
+        for g in ("gemini-3.5-flash-lite", "gemini-3.1-flash-lite"):
+            try: o = pide(g, {"contents": [{"parts": [{"inlineData": {"mimeType": "audio/wav", "data": a}}, {"text": "Transcribí literal este audio en español. Solo el texto."}]}]})["text"]; break
+            except Exception: pass
+        p = difflib.SequenceMatcher(None, n(o), n(d["texto"])).ratio() if o else 0.5; print("  ", m, f"entendido {p:.2f}" if o else "SIN CONTROL (sin cupo)", (o or "").strip()[:80])
+        if p > mejor[0]: mejor = (p, x)
+        if p >= 0.9: break
+    if mejor[1] is None or mejor[0] < 0.5: return False
+    guardar(salida, mejor[1]); return True
+def efecto_actuada(quien, x, lugar=None):
+    if quien in ("otra", "monstruo"):   # la actuación manda; debajo, una copia grave muy baja: incomoda sin tapar
+        L = len(x); baja = ff(x, "rubberband=pitch=0.7"); baja = np.pad(baja, (0, max(0, L - len(baja))))[:L]; x = x / rms(x) + 0.28 * baja / rms(baja); x = x / np.max(np.abs(x)) * 0.8
+    return ff(x, LUGAR[lugar]) if lugar else x
+
 if __name__ == "__main__":
     S = json.load(open(glob.glob(f"pipeline/stories/{sys.argv[1]}_*.json")[0])); sel = [int(q) for q in sys.argv[2].split(",")] if len(sys.argv) > 2 else None; referencias()
+    ACT = S.get("voz_personajes") == "actuada"
     for k, d in enumerate(S["dialogos"]):
         if sel is not None and k not in sel: continue
         if sel is not None and os.path.exists(f"{S['voice_dir']}/d{k}.wav"): os.makedirs(f"estilo3d/build/{sys.argv[1]}", exist_ok=True); open(f"estilo3d/build/{sys.argv[1]}/correcciones.txt", "a").write(f"voz-d{k}\n")
         crudo = f"{S['voice_dir']}/crudo_d{k}.wav"
+        if ACT:
+            crudo = f"{S['voice_dir']}/actuado_d{k}.wav"
+            if (sel is None and os.path.exists(crudo)) or actuar(d, crudo):
+                y = efecto_actuada(d["quien"], leer(crudo), d.get("lugar")); guardar(f"{S['voice_dir']}/d{k}.wav", y); print(k, d["quien"], d["texto"], f"{len(y) / SR:.2f} s", flush=True); continue
+            print("OJO", k, "sin voz actuada (cupo): va la voz local", flush=True); crudo = f"{S['voice_dir']}/crudo_d{k}.wav"
         if sel is not None or not os.path.exists(crudo):
-            ref = f"pipeline/voice/ref/{BASE[d['quien']]}.wav"; ex = ["--mode", "instruct", "--instruction", d["dir"]] if d.get("dir") else []
+            ref = f"pipeline/voice/ref/{BASE.get(d['quien'], 'mama')}.wav"; ex = ["--mode", "instruct", "--instruction", d["dir"]] if d.get("dir") else []
             subprocess.run([V + "/cosyvoice.cpp/build/bin/cosyvoice-cli", "--cpu", "--model", M + "/CosyVoice3-2512_Q8_0.gguf", "--speech-tokenizer", M + "/frontend-onnx/speech_tokenizer_v3.int8.onnx", "--campplus", M + "/frontend-onnx/campplus.int8.onnx",
                 "--prompt-audio", ref, "--prompt-text", TXT, "--text", d["texto"], "--output", crudo + ".tmp.wav", "--seed", str(d.get("seed", 7)), "--threads", os.environ.get("CV_THREADS", "4")] + ex, check=True, capture_output=True)
             subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", crudo + ".tmp.wav", "-ar", str(SR), "-ac", "1", crudo], check=True); os.remove(crudo + ".tmp.wav")

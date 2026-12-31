@@ -95,7 +95,7 @@ for i, t in enumerate(LINES):
         src = os.path.join(REPO, STORY["voice_dir"], "l%d.mp3" % i)
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-af", _voz.estirar(STORY.get("tempo_linea", {}).get(str(i), STORY.get("voice_tempo", 0.9)), STORY), "-ar", "24000", "-ac", "1", f"l{i}.wav"], check=True)
         d, _vz = _voz.voz_segmentos(f"l{i}.wav", STORY.get("max_pause", {}).get(str(i)))
-        durs.append(d); wtimes.append(_voz.alinear(words, _vz, d)); continue
+        d, _wt = _voz.encajar(f"l{i}.wav", _voz.alinear(words, _vz, d), d, STORY, i, REPO); durs.append(d); wtimes.append(_wt); continue
     else:
         d = synth(t, f"l{i}.wav"); durs.append(d)
         ends = []
@@ -121,7 +121,7 @@ for i in range(len(LINES)):
         raw = np.frombuffer(w.readframes(nf), dtype="<i2").astype(float) / 32768
     if not (HUMANA and sr == VSR): raw = np.interp(np.arange(int(nf * VSR / sr)) * sr / VSR, np.arange(nf), raw)
     for _k, _d in enumerate(STORY.get("dialogos", [])):   # voz por personaje (estilo3d/voces.py): ocupa el hueco del narrador, sin mover tiempos
-        if _d["line"] != i: continue
+        if _d["line"] != i or STORY.get("voz_personajes") == "actuada": continue   # actuada: ya la puso voz.encajar
         _a, _b = int(wtimes[i][_d["de"]][1] * VSR), min(len(raw), int(wtimes[i][_d["a"]][2] * VSR)); _f = os.path.join(REPO, STORY["voice_dir"], "d%d.wav" % _k)
         with wave.open(_f) as w: _len = w.getnframes() / w.getframerate()
         _v = min(1.6, max(0.8, _len / ((_b - _a) / VSR)))
