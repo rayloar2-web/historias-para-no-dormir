@@ -163,7 +163,7 @@ export function setAbuela(sc) {
     for (const [a, b] of [[X0 - .03, d0 - .24], [d1 + .24, X1 + .03]]) bloque(A, a, b, 0, 0.55, 0, 0.05, zocalo);
     marco(A, FX, -0.1, 0.36);
     mesh(caja(DW + 0.5, 0.06, 0.6, 0.02), std({ color: 0x8a6c60, roughness: 0.6 }), [FX, 0.02, -0.05], A);   // umbral
-    hojaF = puertaDe(A, FX, -0.06, 0.24);
+    hojaF = puertaDe(A, FX, -0.06, 0.42);
     cadF = cadenaDe(A, FX, -0.06, -1);
     // --- ventana: marco, travesaños, postigos abiertos ---
     const vy = (VY0 + VY1) / 2, vh = VY1 - VY0;
@@ -206,11 +206,11 @@ export function setAbuela(sc) {
     const shader = frag => new THREE.ShaderMaterial({ uniforms: u, transparent: true, depthWrite: false, fog: false, blending: THREE.AdditiveBlending, vertexShader: 'varying vec2 q; void main(){ q=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }', fragmentShader: 'uniform float uS,uO,uK; varying vec2 q;\n' + frag });
     // franja de la rendija (lo que se ve por debajo de la hoja): brilla, y la sombra es un bulto negro con dos pies
     const franja = new THREE.ShaderMaterial({ uniforms: u, fog: false, vertexShader: 'varying vec2 q; void main(){ q=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
-      fragmentShader: `uniform float uS,uO,uK; varying vec2 q; void main(){ float x=q.x*2.-1.; float d=abs(x-uS*1.15); float s=uO*max(1.-smoothstep(.07,.13,abs(d-.16)),(1.-smoothstep(.18,.34,d))*smoothstep(.45,.9,q.y));
-        vec3 c=vec3(3.2,1.65,.55)*uK*(.75+.25*(1.-q.y)); gl_FragColor=vec4(mix(c,vec3(.015,.006,.002),s),1.); }` });
-    franjaM = plano(DW, 0.25, franja, [FX, 0.17, -0.2], A);
+      fragmentShader: `uniform float uS,uO,uK; varying vec2 q; void main(){ float x=q.x*2.-1.; float d=abs(x-uS*1.15); float piernas=1.-smoothstep(.085,.11,abs(d-.17)); float pies=smoothstep(.015,.045,d)*(1.-smoothstep(.29,.34,d))*(1.-smoothstep(.24,.36,q.y)); float s=uO*max(piernas,pies);
+        vec3 c=vec3(3.2,1.65,.55)*uK*(.75+.25*(1.-q.y)); gl_FragColor=vec4(mix(c,vec3(.006,.002,.001),s),1.); }` });
+    franjaM = plano(DW, 0.46, franja, [FX, 0.23, -0.2], A);
     const abanico = shader(`void main(){ float d=1.-q.y; float x=(q.x-.5)*4.4; float w=1.+d*.75; float a=(1.-smoothstep(w-.25,w+.12,abs(x)))*pow(1.-d,1.5);
-        float s=uO*(1.-smoothstep(.2,.42+d*.3,abs(x-uS*1.15*(1.+d*.7)))); gl_FragColor=vec4(vec3(1.,.52,.17)*a*uK*.62*(1.-.92*s),1.); }`);
+        float s=uO*(1.-smoothstep(.4,.62+d*.3,abs(x-uS*1.15*(1.+d*.7)))); gl_FragColor=vec4(vec3(1.,.52,.17)*a*uK*.62*(1.-.97*s),1.); }`);
     const ab = sinZ(plano(4.4, 2.3, abanico, [FX, 0.075, 1.12], A, [-PI / 2, 0, 0])); ab.renderOrder = 2;
     // --- pasto junto a la puerta (para apoyar el frasco) y matitas al pie de la pared ---
     pasto(A, 130, r => { const a = r() * TAU, q = Math.sqrt(r()), x = 0.05 + Math.cos(a) * q * 0.62, z = 1.1 + Math.sin(a) * q * 0.5; return [x, z, q < 0.45 ? 0.1 + r() * 0.06 : 0.22 + r() * 0.16]; }, { seed: 73, color: 0xa8d090 });
@@ -323,23 +323,23 @@ export function setAbuela(sc) {
     const geo = paramet(() => V(), NU, NV, 1, 1);
     colcha = mesh(geo, mc, null, B); colcha.frustumCulled = false;
     const g2 = (x, z, cx, cz, rx, rz) => Math.exp(-Math.pow(((x - cx) / rx) ** 2 + ((z - cz) / rz) ** 2, 1.6));
-    colcha.userData.poner = (t, bulto, resp, gira, hk, lev) => {
-      const b = clamp(bulto) * (1 - suave(0, 0.3, lev)), r = 1 + resp * 0.13 * Math.sin(t * 2.6), g = suave(0, 1, gira), sube = Math.sin(PI * clamp(lev)), cae = suave(0.1, 1, lev);
+    colcha.userData.poner = (t, bulto, resp, gira, hk, lev, aire, patada = 0) => {
+      const b = clamp(bulto) * (1 - suave(0, 0.3, lev)), r = 1 + (aire ?? resp * 0.65 * Math.sin(t * 2.6)) * 0.2, g = suave(0, 1, gira), sube = Math.sin(PI * clamp(lev)), cae = suave(0.1, 1, lev);
       const P = geo.attributes.position, top = BZ1 - BZ0;
-      // cuerpo chico de costado, todo unido: cabeza redonda, cuello, hombro, cintura, cadera, rodilla doblada adelante y pies
-      const o2 = (x, z, cx, cz, rx, rz, h) => { const d = ((x - cx) / rx) ** 2 + ((z - cz) / rz) ** 2; return d >= 1 ? 0 : h * Math.pow(1 - d, 0.75); };
-      const alto = (x, z) => b * Math.pow(
-        o2(x, z, HX + 0.06, lerp(-2.4, -1.95, g), 0.44, 0.48, lerp(0.68, 0.88, g)) ** 6 +
-        o2(x, z, 1.9, lerp(-2.52, -2.32, g), 0.52, 0.72, 0.6 * r) ** 6 +
-        o2(x, z, 1.5, -2.6, 0.62, 0.6, 0.36 * r) ** 6 +
-        o2(x, z, 1.18, -2.55, 0.48, 0.68, 0.5 * r) ** 6 +
-        o2(x, z, lerp(0.95, 1.05, g), lerp(-2.05, -1.92, g), 0.36, 0.5, 0.48) ** 6 +
-        o2(x, z, 0.7, -2.55, 0.55, 0.4, 0.26) ** 6, 1 / 6);
+      // un solo cuerpo chico de costado: un lomo continuo (pies, rodillas, cadera alta, cintura hundida, hombro alto, cuello); la cabeza va aparte, en la almohada
+      const lomo = (x, c, w, h) => h * Math.exp(-(((x - c) / w) ** 4));   // lomas anchas y redondas
+      const perfil = x => (lomo(x, 2.38, 0.34, 0.66) ** 5 + lomo(x, 1.62, 0.33, 0.55) ** 5 + lomo(x, 1.8, 0.75, 0.33) ** 5 + lomo(x, 1.06, 0.2, 0.25) ** 5) ** 0.2 * suave(0.72, 0.95, x) * (1 - suave(2.68, 2.92, x));
+      const alto = (x, z) => {
+        const zc = -2.5 + 0.34 * Math.exp(-(((x - 1.3) / 0.22) ** 2)) + g * 0.42 * Math.exp(-(((x - 2.4) / 0.38) ** 2));   // rodillas adelante; al girar el hombro rueda al frente
+        const d = ((z - zc) / 0.44) ** 2; if (d >= 1) return 0;
+        const pecho = suave(1.15, 1.75, x);
+        return b * perfil(x) * lerp(1, r, pecho) * Math.pow(1 - d, 0.55) + b * g * 0.12 * Math.exp(-(((x - HX - 0.02) / 0.3) ** 2 + ((z - zc) / 0.4) ** 2));
+      };
       for (let j = 0; j <= NV; j++) for (let i = 0; i <= NU; i++) {
         const u = i / NU, v = j / NV, xa = 0.15 + u * 2.85, s = v * (top + 0.62);   // xa<BX0 cuelga a los pies; s>top cuelga al frente
         const pie = Math.max(0, BX0 - xa), x = Math.max(xa, BX0 - 0.03 - 0.12 * pie), campana = Math.exp(-Math.pow((xa - HX) / 0.5, 4)) * hk;
         const arr = 1.18 + 0.028 * Math.sin(xa * 11 + s * 5) * Math.sin(s * 7) + alto(x, BZ0 + Math.min(s, top)) * (1 - 0.15 * campana);
-        let y = arr, z = BZ0 + Math.min(s, top);
+        let y = arr + patada * 0.85 * Math.exp(-(((xa - 0.85) / 0.25) ** 2 + ((BZ0 + Math.min(s, top) + 1.7) / 0.35) ** 2)), z = BZ0 + Math.min(s, top);
         const frente = suave(top - 0.75, top, s);
         y += campana * 0.52 * frente;
         if (s > top) { const d = (s - top) / 0.62, fin = lerp(0.62 + 0.05 * Math.sin(xa * 9), 1.69 + 0.035 * Math.sin(t * 7), campana); y = lerp(y, fin, d); z = BZ1 + 0.02 + 0.06 * Math.sin(d * PI) + 0.05 * Math.sin(xa * 17) * d * (1 - campana) + 0.1 * campana * d; }
@@ -381,7 +381,7 @@ export function setAbuela(sc) {
   let actual = 'frente';
   // estado(t,{lugar, sombra:null|-1..1, matas, puerta, cadena, llama, farol, silla2, bulto, respira, gira, hueco, levantar, huellas:0..7, viento, niebla, luzCara, borde, destello})
   const estado = (t, o = {}) => {
-    const { lugar = actual, sombra = null, matas: mt = 0, puerta = 0, cadena = 0, llama = 0, farol: fa = 1, silla2: bal = 0, bulto = 0, respira = 1, gira = 0, hueco: hk = 0, levantar = 0, huellas = 0, viento = 1, niebla: nb = 1 } = o;
+    const { lugar = actual, sombra = null, matas: mt = 0, puerta = 0, cadena = 0, llama = 0, farol: fa = 1, silla2: bal = 0, bulto = 0, respira = 1, gira = 0, hueco: hk = 0, levantar = 0, huellas = 0, viento = 1, niebla: nb = 1, aire, sillaT, sillaAmp = 0.16, patada = 0 } = o;
     actual = lugar; const F = lugar === 'frente';
     A.visible = F; B.visible = !F; charco.visible = F;
     sc.fog.density = F ? 0.016 : 0.004;
@@ -401,8 +401,8 @@ export function setAbuela(sc) {
     } else {
       hojaA.rotation.y = -ang; cadA(ang, clamp(cadena));
       farolM.poner(clamp(fa), t, llama); llamaAire.material.opacity = 0.3 * f * (1 - 0.4 * clamp(llama));
-      silla2.piv.rotation.x = -clamp(bal) * 0.16 * (0.5 + 0.5 * Math.sin(t * 3.6));
-      colcha.userData.poner(t, bulto, respira, gira, clamp(hk), clamp(levantar));
+      silla2.piv.rotation.x = -clamp(bal) * sillaAmp * (0.5 + 0.5 * Math.sin((sillaT ?? t) * 3.6));
+      colcha.userData.poner(t, bulto, respira, gira, clamp(hk), clamp(levantar), aire, patada);
       const h = clamp(hk) * (1 - suave(0, 0.3, levantar)); hueco.visible = h > 0.03; hueco.scale.set(0.58, 0.6 * h, 0.5);
       pies.ver(huellas / pies.pasos.length);
       nocheM.color.setScalar(ang > 0.005 ? 1 : 0.4);

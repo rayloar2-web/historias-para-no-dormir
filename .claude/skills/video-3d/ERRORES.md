@@ -101,3 +101,10 @@ Una línea por error, hasta 300 caracteres, regla general y no la anécdota. Si 
 - [armador] La silla 2 del set tapaba a Pulga y a la abuela (129, 9a-12a) | puse cámaras sin mirar los muebles del set | tirar hoja temprano y ocultar el mueble que estorba en la toma
 - [armador] El susto mostraba al Pombero entero y reventaba 11b-11c (129, 11a) | no calculé su alto sobre la cama | mirar el último cuadro de la tira: en el asomo solo sombrero
 - [armador] Sombra negra pegada a todo desde el primer cuadro (129, 14b) | la puse visible antes de su momento | encender lo que aparece recién en su palabra y hacerlo subir
+- [animador] pantalla partida: el cartel tapaba la cara y los pies quedaban abajo (129, 20) | la mitad B reusaba el encuadre de la toma entera | cámara propia para 1080x960: nada clave en el 22% de arriba, sin personajes que compitan
+- [animador] silueta con MeshBasic negro era una mancha sin sombrero (129, 14b) | el ala es de torno y con una sola cara desaparece | material de dos caras, filo de contraluz y halo detrás
+- [animador] miel como bolitas en las garras (129, 15b) | esferas en todos los dedos sin frasco | frasco en una mano y baño brillante en un solo dedo levantado, con luz propia
+- [animador] Brazo de la abuela cortado o atravesando puerta y marco en la rendija (129, 4b) | se usó el brazo del muñeco con el hombro detrás de la hoja y el marco | ocultar los dos brazos y hacer uno que nazca dentro de la rendija; mirar la toma desde la cámara
+- [animador] Piel 'blanca' que no se aclaraba y arrugas celestes (129, 5a) | se teñía material.color y la piel usa colores por vértice (color blanco): solo cambiaban arrugas y orejas | aclarar en el shader después de color_fragment y dejar las arrugas
+- [animador] Manos juntas que se leían como un bloque con bolas de miel (129, 1c) | puños pegados y a escala 1 | palmas enfrentadas con giro, dedos arriba, separadas, escala 0.72 e hilos finos
+- [animador] Bulto de la cama que eran tres lomas sueltas y huellas gigantes (129, 7a/7b) | elipses separadas y escala de huella agrandada | un lomo continuo hombro-cintura-cadera más cabeza real en la almohada; huella de nena

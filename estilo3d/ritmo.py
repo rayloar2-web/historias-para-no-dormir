@@ -7,7 +7,8 @@ AQUI = os.path.dirname(os.path.abspath(__file__)); N = sys.argv[1]; MAX = 2.0
 QUIETA, VENT = 0.02, 0.5   # la cámara tiene que correrse o girar más que esto en medio segundo
 T = json.load(open(f"{AQUI}/build/{N}/tiempos.json")); f = f"{AQUI}/episodios/{N}_ritmo.json"; mal = 0
 if os.path.exists(f):
-    S = sorted((T["lineas"][l][w][1], q) for l, w, q in json.load(open(f))); P = [(0.0, "inicio")] + S + [(T["total"], "final")]
+    # [segundo, null, "qué"] para lo que pasa sin palabra
+    S = sorted((T["lineas"][l][w][1] if w is not None else float(l), q) for l, w, q in json.load(open(f))); P = [(0.0, "inicio")] + S + [(T["total"], "final")]
     hue = [(a, b) for a, b in zip(P, P[1:]) if b[0] - a[0] > MAX + 1e-6]; mal += len(hue)
     print(f"sucesos: {len(S)} | huecos de más de {MAX:.0f} s: {len(hue)}")
     for (a, qa), (b, qb) in hue: print(f"  {a:.1f}-{b:.1f} s ({b - a:.1f} s): entre «{qa}» y «{qb}»")

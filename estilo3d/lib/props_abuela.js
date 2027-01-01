@@ -144,11 +144,15 @@ function mantelCuadros() {
 
 // ---------- pie chico, descalzo y peludo: origen en el piso bajo el talón, dedos hacia +z, largo .46. s = lado ----------
 function piePeludo(s) {
-  const g = new THREE.Group(), R = azar(40 + s), piel = arcilla('#b98a68', { rough: 0.75 }), pelo = std({ color: 0x24140c, roughness: 0.6 }), una = std({ color: 0x1c120c, roughness: 0.35 });
+  const g = new THREE.Group(), R = azar(40 + s), piel = arcilla('#6f5a3c', { rough: 0.75 }), pelo = std({ color: 0x24140c, roughness: 0.6 }), una = std({ color: 0x1c120c, roughness: 0.35 });
   mesh(esculpir(esfera(1, 32, 24), p => { const z = p.z; p.x *= 0.105 * (1 + 0.28 * z); p.y *= p.y > 0 ? 0.095 * (1 - 0.4 * Math.max(0, z)) : 0.045; p.z *= 0.2; }), piel, [0, 0.045, 0.18], g);
   // 5 dedos: el gordo hacia adentro
-  [[-0.082, 0.052, 0.345], [-0.032, 0.033, 0.375], [0.012, 0.03, 0.372], [0.052, 0.027, 0.36], [0.088, 0.025, 0.338]].forEach(([x, r, z]) => {
-    mesh(esfera(r, 16, 12), piel, [x * s, r, z], g, { s: [1, 0.9, 1.15] }); mesh(esfera(r * 0.26, 10, 8), una, [x * s, r * 1.6, z + r * 0.72], g, { s: [1, 0.5, 0.9], cast: false });
+  // cada dedo en su bisagra para poder moverlo (g.userData.dedos)
+  g.userData.dedos = [[-0.082, 0.052, 0.345], [-0.032, 0.033, 0.375], [0.012, 0.03, 0.372], [0.052, 0.027, 0.36], [0.088, 0.025, 0.338]].map(([x, r, z]) => {
+    const z0 = z - r - 0.03, d = grupo([x * s, r, z0], g);
+    mesh(tubo([V(0, 0, -0.02), V(0, 0, (z - z0) * 0.5), V(0, 0, z - z0)], r * 0.8, 6, 10), piel, null, d);
+    mesh(esfera(r, 16, 12), piel, [0, 0, z - z0], d, { s: [1, 0.9, 1.15] }); mesh(esfera(r * 0.26, 10, 8), una, [0, r * 0.6, z - z0 + r * 0.72], d, { s: [1, 0.5, 0.9], cast: false });
+    return d;
   });
   mesh(tubo([V(0, 0.07, 0.08), V(0, 0.25, 0.03), V(-0.02 * s, 0.6, -0.05)], t => 0.085 + 0.02 * t, 16, 16), piel, null, g);
   const L = [], mata = (p, n, largo) => { const q = p.clone().addScaledVector(n, largo); q.z += 0.04 * R(); q.y += 0.015 * R(); L.push(tubo([p, p.clone().lerp(q, 0.6).add(V((R() - .5) * .03, 0.028, 0)), q], t => 0.0085 * (1 - t) + 0.0014, 6, 4)); };
@@ -168,7 +172,7 @@ export function cocinaDia(sc) {
   const mx = -1.25, mz = -1.45, mt = mantelCuadros(); mt.g.position.set(mx, 0, mz); A.add(mt.g);
   // PIES: del lado de la silla 2, apenas bajo el borde delantero del mantel
   const PIES = V(-0.72, 0, -1.02), gp = grupo([PIES.x, 0, PIES.z], A, [0, 0.22, 0]);
-  [-1, 1].forEach(s => { const p = piePeludo(s); p.position.set(s * 0.15, 0.004, -0.17 + (s > 0 ? 0.02 : 0)); p.rotation.y = s * 0.13; gp.add(p); });
+  const dedos = []; [-1, 1].forEach(s => { const p = piePeludo(s); dedos.push(p.userData.dedos); p.position.set(s * 0.15, 0.004, -0.17 + (s > 0 ? 0.02 : 0)); p.rotation.y = s * 0.13; gp.add(p); });
   gp.scale.setScalar(1.15);
   const y = 1.366, VASO1 = V(-1.72, y, -1.3), VASO2 = V(-0.55, y, -1.17);
   const vasos = [VASO1, VASO2].map(p => { const v = vasoLeche(); v.g.position.copy(p); A.add(v.g); v.nivel(0.85); return v; });
@@ -178,7 +182,7 @@ export function cocinaDia(sc) {
   const pies = (k = 1) => { k = clamp(k); gp.visible = k > 0.01; gp.position.set(PIES.x - 0.16 * (1 - k), 0, PIES.z - 0.72 * (1 - k)); };
   const estado = (t, o = {}) => set.estado(t, { ...o, lugar: 'cocina', farol: 0, dia: true });
   estado(0);
-  return { set, estado, mantel: mt.mover, pies, vasos, pan: pn, silla2, PIES, VASO1, VASO2, MESA: set.MESA, SILLA1: set.SILLA1, SILLA2: V(0.62, 0.87, -0.98), VENTANA: set.VENTANA };
+  return { set, estado, mantel: mt.mover, pies, piesG: gp, dedos, grupo: A, vasos, pan: pn, silla2, PIES, VASO1, VASO2, MESA: set.MESA, SILLA1: set.SILLA1, SILLA2: V(0.62, 0.87, -0.98), VENTANA: set.VENTANA };
 }
 
 // ---------- recolor de un set nocturno a la mañana (solo materiales propios de la escena) ----------
@@ -219,12 +223,24 @@ export function casaDia(sc) {
   const ladrillo = arcilla('#9a4a30'), X = -0.9, Z = -6.9, BOCA = V(X, 7.55, Z);
   mesh(caja(0.75, 1.9, 0.75, 0.06), ladrillo, [X, 6.45, Z], A); mesh(caja(0.95, 0.18, 0.95, 0.05), ladrillo, [X, 7.42, Z], A); mesh(caja(0.45, 0.04, 0.45, 0.01), std({ color: 0x120804 }), [X, 7.52, Z], A, { cast: false });
   for (let i = 0; i < 6; i++) mesh(caja(0.3, 0.12, 0.04, 0.015), arcilla('#b8603c'), [X + (i % 2 ? .18 : -.16), 5.95 + i * 0.24, Z + 0.375], A, { cast: false });
-  const humo = vapor(A, [X, 7.65, Z], { n: 28, alto: 3.0, tam: 0.7, color: 0x7c706c, op: 1, deriva: 0.35, vel: 0.14, perfil: u => Math.min(1, u * 14) * (1 - u) ** 0.7 });
+  const humo = vapor(A, [X, 7.65, Z], { n: 28, alto: 3.0, tam: 0.7, color: 0x4e4644, op: 1, deriva: 0.42, vel: 0.17, perfil: u => Math.min(1, u * 14) * (1 - u) ** 0.7 });
   const disco = solDe(sc, [4.6, 9.3, -18], 8);
   for (const [x, op] of [[-2, 0.1], [1.5, 0.07], [4, 0.09]]) haz(sc, [7, 10.5, -13], [x - 3, 0, 1], 0.2, 1.3, 0xffd890, op);
+  // cielo de amanecer con más color que el de amanecer() (azul hondo arriba, naranja sobre el monte)
+  const cielo = textura(64, 1024, c => { const g = c.createLinearGradient(0, 0, 0, 1024); [[0, '#1d4f96'], [.3, '#3f7fc4'], [.4, '#8fb8dc'], [.46, '#ffd08a'], [.52, '#ff9a48'], [.6, '#c06a48'], [1, '#503020']].forEach(([a, k]) => g.addColorStop(a, k)); c.fillStyle = g; c.fillRect(0, 0, 64, 1024); });
+  sc.children.forEach(o => { if (o.isMesh && o.geometry.type === 'SphereGeometry' && o.geometry.parameters.radius > 60) o.material.map = cielo; });
+  // dos pájaros que cruzan: ala de paleta con bisagra en el cuerpo
+  const pluma = new THREE.MeshBasicMaterial({ color: 0x1a0e0a, side: THREE.DoubleSide, fog: false });
+  const ala = new THREE.Shape(); ala.moveTo(0, 0.14); ala.quadraticCurveTo(0.5, 0.3, 1.0, -0.06); ala.quadraticCurveTo(0.5, 0.0, 0, -0.16);
+  const pajaros = [0, 1].map(i => { const g = grupo(null, sc); mesh(esfera(0.16, 14, 10), pluma, null, g, { s: [1.7, 0.75, 0.8], cast: false }); mesh(esfera(0.09, 10, 8), pluma, [0.3, 0.06, 0], g, { cast: false }); mesh(new THREE.ConeGeometry(0.035, 0.14, 8), pluma, [0.42, 0.05, 0], g, { r: [0, 0, -PI / 2], cast: false });
+    const alas = [-1, 1].map(s => { const a = grupo([0, 0.04, 0], g); mesh(new THREE.ShapeGeometry(ala), pluma, null, a, { cast: false }); a.scale.x = s; return a; }); g.scale.setScalar(i ? 0.6 : 0.85); g.userData.alas = alas; return g; });
+  const vuelo = u => pajaros.forEach((g, i) => { const v = u - i * 0.22; g.visible = u >= 0; g.position.set(-3.4 + 4.6 * v, 8.0 - i * 0.7 + 0.25 * Math.sin(v * 4), -6.0 - i); g.userData.alas.forEach((a, j) => a.rotation.z = (j ? 1 : -1) * (0.15 + 0.6 * Math.sin(v * 11 + i * 2))); });
   const estado = (t, o = {}) => {
-    set.estado(t, { ...o, lugar: 'patio', farol: 0, luciernagas: 0, niebla: o.niebla ?? 0.6 });
+    set.estado(t, { ...o, lugar: 'patio', farol: 0, luciernagas: 0, niebla: o.niebla ?? 0.3 });
     set.luna.visible = false; luzManana(sc); humo(t, o.humo ?? 1); disco.visible = true;
+    const hemi = sc.children.find(q => q.isHemisphereLight), [sol, contra] = sc.children.filter(q => q.isDirectionalLight);
+    hemi.intensity = 0.75; hemi.color.set(0xbcd0ff); sol.color.set(0xffa848); sol.intensity = 4.6; contra.color.set(0xff8830); contra.intensity = 3.4; sc.fog.density = 0.006;
+    vuelo(o.vuelo ?? -1);
   };
   estado(0);
   return { set, estado, CHIMENEA: BOCA };
