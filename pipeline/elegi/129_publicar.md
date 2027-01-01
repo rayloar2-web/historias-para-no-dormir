@@ -1,8 +1,9 @@
 # 129 · datos para subir
-YouTube: pendiente.
+YouTube: subido, TVxid383YMk, publica 2027-01-02T00:00Z.
+Video: videos/129_quien_llego_antes_3d.mp4 (94,6 s, 73,6 MB).
 
 Instagram:
-Su abuela le dijo que Pulga YA había llegado… ¿quién está adentro? 😨 FINAL
+Su abuela no le abre: "Mi nieta ya está acá"… 😨 ¿Quién está adentro? FINAL
 
 🅰️ Él se fue
 🅱️ Sigue en la cocina

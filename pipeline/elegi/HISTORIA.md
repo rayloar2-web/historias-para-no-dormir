@@ -24,3 +24,6 @@ En las dos ramas: Pulga entiende que no se le gana, se le paga: deja tabaco y mi
 |---|---|---|---|---|
 | 1 | 2026-12-31 15:37Z | 1 | 7 | 1 (broma "c") |
 | 2 | 2027-01-01 15:37Z | 0 | 0 | 0 (sin comentarios en YouTube ni Instagram; eligió la dirección: B) |
+
+## Cierre (129, 01/01/2027)
+Rama B. La abuela ya tenía "una Pulga" adentro: era El Pombero. Se le dejó la miel en el pasto, no en la mano, y se fue. Cierre abierto: mamá sirve un vaso para "tu hermana" y hay pies peludos bajo la mesa. Pregunta: A él se fue / B sigue en la cocina. No hay parte 4 prevista; si votan mucho, puede volver.
