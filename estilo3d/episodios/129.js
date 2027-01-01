@@ -22,7 +22,7 @@ import { textura, arcilla } from '../lib/materiales.js';
 import { mano } from '../lib/personajes.js';
 import { camara, avance, mundo, cortes, parpadeo, ant } from '../lib/episodio.js';
 import { rostro, caraEn, hablar } from '../lib/caras.js';
-import { articular, vivo, pista, trotar } from '../lib/movimiento.js';
+import { articular, vivo, pista, trotar, sigue } from '../lib/movimiento.js';
 
 export default async function (T) {
   const PI = Math.PI, ESC = 0.72;
@@ -155,6 +155,9 @@ export default async function (T) {
   const enCama = pulga(); const cabCama = extra(grupo(null, sc)); cabCama.add(enCama.cab); enCama.cab.position.set(0, 0, 0); enCama.cara('aliviada');
   const cabezaCama = g => { cabCama.visible = true; cabCama.position.set(2.96, 1.72, lerp(-2.46, -2.02, g)); cabCama.scale.setScalar(0.64); cabCama.rotation.set(0, lerp(PI - 0.15, 0.05, suave(0, 1, g)), lerp(-1.15, -0.6, g), 'YXZ'); };
 
+  // peso que pasa lento de un pie al otro (0,35 Hz, en óvalo: nunca se clava del todo)
+  const alma = (pj, tg, fase = 0, k = 1) => { const w = 2.2 * tg + fase; pj.torso.position.x += 0.024 * k * Math.sin(w); pj.torso.position.z += 0.02 * k * Math.cos(w); };
+
   // ---------- luz ----------
   const AZUL = (x, y, z, i = 12) => rim([x, y, z], i, 0x6ab0ff), NAR = (x, y, z, i = 10) => rim([x, y, z], i, 0xff9a48);
   const miraA = (p, x, y) => p.ojos.forEach(o => o.mirar(x, y));
@@ -167,11 +170,12 @@ export default async function (T) {
         const g1 = W(0, 1) + 0.05, g2 = W(0, 3) + 0.08, para = W(0, 6);
         poner(pu, -2.2, 0, 0.86, PI - 0.8); azul(0.85);
         // puño atrás y golpe seco en la puerta, dos veces
-        const atras = g => suave(g - 0.34, g - 0.14, tg) * (1 - suave(g - 0.08, g, tg)), pega = g => suave(g - 0.08, g, tg) * (1 - suave(g + 0.06, g + 0.22, tg));
+        const atras = (g, x = tg) => suave(g - 0.34, g - 0.14, x) * (1 - suave(g - 0.08, g, x)), pega = g => suave(g - 0.08, g, tg) * (1 - suave(g + 0.06, g + 0.22, tg));
         const a = Math.max(atras(g1), atras(g2), 1 - suave(0, g1 - 0.08, tg)), h = Math.max(pega(g1), pega(g2));
         brazo(pu, 1, V(-1.72, 2.0, 0.24).add(V(0.3 * a - 0.04 * h, 0.42 * a, 0.42 * a - 0.17 * h)), { curva: 1.3, codo: [0.3, -0.2, 0], dir: [0, 0.9, -0.4] });
-        pu.torso.rotation.x = 0.17 * h - 0.09 * a; const m = suave(para, para + 0.4, tg); pu.cab.rotation.x = 0.24 * m; pu.cab.rotation.y = -0.74 + 0.12 * m; pu.cara('asustada', [-0.25, -0.4 * m]);
-        poner(co, -0.3, 0, 1.5, PI - 0.75); co.cara(m > 0.5 ? 'alerta' : 'neutra', [0, -0.3 * m]); co.menear(tg, 0.3 * (1 - m)); co.orejas(m); co.cuello.rotation.x = 0.35 * m;
+        const eco = g => suave(g - 0.18, g + 0.04, tg) * (1 - suave(g + 0.08, g + 0.42, tg));
+        pu.torso.rotation.x = 0.13 * Math.max(eco(g1), eco(g2)) - 0.08 * sigue(x => Math.max(atras(g1, x), atras(g2, x), 1 - suave(0, g1 - 0.08, x)), tg, 0.05, 0.16); alma(pu, tg, 3.6, 0.7); const m = suave(para, para + 0.4, tg); pu.cab.rotation.x = 0.24 * m; pu.cab.rotation.y = -0.74 + 0.12 * m; pu.cara('asustada', [-0.25, -0.4 * m]);
+        poner(co, -0.3, 0, 1.5, PI - 0.75); co.cara(m > 0.5 ? 'alerta' : 'neutra', [0, -0.3 * m]); co.menear(tg, 0.3 * (1 - m)); co.orejas(m); co.cuello.rotation.x = 0.35 * m; alma(co, tg, 1.2);
         const sombra = pista(tg, [[0, -0.26, 0.4], [para + 0.05, 0.18, 0], [T.total, 0.18]]);
         C([0.75, 2.2, 9.3], [0.1, 1.65, 7.5], [-1.25, 1.1, 0.4], [-1.42, 1.0, 0.3], k, 39);
         return { lugar: 'frente', sombra, ov: [{ tipo: 'gancho' }], sub: 0.84, apert: 0.7, expo: 1.15, foco: cam.position.distanceTo(V(-1.4, 1.8, 0.4)), luzCara: luz([1.5, 3.2, 3.0], [-1.7, 2.0, 0.8], 5, 0x9cc8ff), borde: [AZUL(-4.0, 3.4, 1.8, 13), NAR(-1.5, 0.5, 0.9, 5)] }; } },
@@ -183,8 +187,8 @@ export default async function (T) {
         poner(pu, -1.5, 0, 0.53 + 0.14 * salta, 1.55 - 0.5 * m); azul(0.35);
         pu.cab.rotation.set(0.03 - 0.14 * salta, -0.1 + 0.2 * m, -0.27 + 0.17 * m + 0.16 * salta);
         caraEn(pu, t, [[0, 'concentrada'], [cont - W(0, 7), 'preocupada'], [mi - W(0, 7) + 0.35, 'enormes', { dur: 0.6 }]], { mira: [0, 0] });
-        miraA(pu, lerp(-0.45, 0.3, m), lerp(-0.35, 0.0, m));
-        brazo(pu, 1, V(-1.25, 1.65, 0.08), { curva: 1.0, codo: [-0.3, -0.2, 0], dir: [0.1, 1, -0.2] });
+        miraA(pu, lerp(-0.45, 0.3, m), lerp(-0.35, 0.0, m)); alma(pu, tg, 0.6);
+        brazo(pu, 1, V(-1.25, 1.65 - 0.09 * suave(cont - 0.2, aca, tg), 0.08), { curva: 1.0, codo: [-0.3, -0.2, 0], dir: [0.1, 1, -0.2] });
         const p = V(-1.52, 2.22, 0.68);
         C([2.6, 2.4, 1.9], [1.6, 2.3, 1.4], [-1.4, 2.0, 0.25], [-1.45, 2.1, 0.3], k, 37);
         return { lugar: 'frente', sombra: 0.18, apert: 1.4, expo: 0.98, foco: cam.position.distanceTo(p) - 0.45, luzCara: luz([-1.1, 0.35, 2.3], [-1.5, 2.1, 0.6], 2 + 10 * luzR, 0xff9a40), borde: [AZUL(-3.6, 3.4, 1.2, 11), NAR(-0.4, 1.0, 0.5, 3 + 6 * luzR)] }; } },
@@ -192,7 +196,7 @@ export default async function (T) {
         const le = W(1, 2), miel = W(1, 5);
         poner(pu, -1.25, 0, 2.55, PI); azul(0.5); const e = sube(miel - 0.25, tg, 0.3);
         caraEn(pu, t, [[0, 'miedo'], [le - W(1, 0) - 0.05, 'grito']], { mira: [0, 0.05] }); hablar(pu, tg, T, 1, 2, 9, { fuerza: 2.1 });
-        pu.cab.rotation.set(-0.04 + 0.05 * Math.sin(tg * 5), 0.06 * Math.sin(tg * 2.2), 0);
+        pu.cab.rotation.set(-0.04 + 0.05 * Math.sin(tg * 5), 0.06 * Math.sin(tg * 2.2), 0); alma(pu, tg, 2); pu.torso.rotation.x = 0.07 * e;
         for (const [i, s] of [[0, -1], [1, 1]]) { mieles[i].visible = e > 0.05; const q = V(-1.25 - s * lerp(0.55, 0.29, e), lerp(0.9, 1.68, e), lerp(2.4, 1.62, e)); brazo(pu, i, q, { curva: 0.9, codo: [s * 0.3, -0.25, 0], dir: [0, 1, -0.1], giro: 0 }); mieles[i].position.copy(q).add(V(s * 0.12, 0.19, -0.24)); }
         cerradura.visible = true; cerradura.position.y = 0.012;
         C([-1.18, 2.22, 0.12], [-1.25, 2.12, 0.45], [-1.25, 2.07, 2.2], [-1.25, 2.03, 2.2], k, 52);
@@ -232,7 +236,7 @@ export default async function (T) {
         poner(ab, -0.8, 0, -2.9, -0.35);
         caraEn(ab, t, [[0, 'asustada'], [nieta - W(2, 4), 'seria']], { mira: [0, 0] }); hablar(ab, tg, T, 2, 4, 13, { fuerza: 0.9 });
         miraA(ab, lerp(-0.1, 0.75, m), -0.05 * m); ab.cab.rotation.set(0.08, -0.22 + 0.3 * m, 0.08);
-        brazo(ab, 1, V(-0.35, 2.15, -2.35), { curva: 0.9, codo: [0.35, -0.3, 0], dir: [-0.6, 0.6, 0] });
+        alma(ab, tg, 1); brazo(ab, 1, V(-0.35, 2.15 + 0.07 * m, -2.35), { curva: 0.9, codo: [0.35, -0.3, 0], dir: [-0.6, 0.6, 0] });
         C([1.0, 2.9, 1.5], [0.4, 2.8, 0.55], [-0.75, 2.5, -2.9], [-0.78, 2.6, -2.9], k, 36);
         return { cadena: 1, apert: 1.8, expo: 1.0, foco: cam.position.distanceTo(V(-0.75, 2.75, -2.4)), luzCara: luz([-1.9, 3.2, -0.6], [-0.8, 2.7, -2.8], 3.5, 0xffb060), borde: [NAR(-2.6, 3.4, -3.2, 10), AZUL(0.8, 3.4, -3.3, 8)] }; } },
     { id: '3a', en: [3, 0], foto: 0.75, pose: ({ tg, k }) => {
@@ -242,8 +246,9 @@ export default async function (T) {
         const tapa = sube(del - 0.3, tg, 0.35);
         const pFr = enMundo(ab.g, [0.18, 1.33, 0.68]), rep = enMundo(ab.g, [0.66, 1.34, 0.2]);
         brazo(ab, 1, rep.lerp(pFr, tapa).add(V(0, 0, 0.18 * campana(del - 0.3, del + 0.05, tg))), { curva: lerp(0.35, 1.2, tapa), codo: [0.34, -0.2, 0], dir: [lerp(0.1, -1, tapa), lerp(-1, -0.35, tapa), 0.25] });
-        poner(pu, 0.18, 0.14 + 0.05 * campana(fr - 0.4, fr + 0.4, tg), 1.15, PI + 0.6); azul(0.8); pu.cab.rotation.set(-0.12, -0.12, 0); pu.cara('curiosa', [0.2, 0.1]);
-        brazo(pu, 1, V(0.75, 1.42, 0.22), { curva: 0.8, codo: [0.3, -0.2, 0], dir: [0, 0.3, -1] });
+        alma(ab, tg, 0.4);
+        poner(pu, 0.18, 0.14 + 0.05 * campana(fr - 0.4, fr + 0.4, tg), 1.15, PI + 0.6); azul(0.8); const asoma = suave(fr - 0.3, del + 0.2, tg); pu.cab.rotation.set(-0.12 - 0.05 * asoma, -0.12, 0.09 * asoma); pu.cara('curiosa', [0.2, 0.1]); alma(pu, tg, 2.6);
+        brazo(pu, 1, V(0.75, 1.42 + 0.06 * asoma, 0.22), { curva: 0.8, codo: [0.3, -0.2, 0], dir: [0, 0.3, -1] });
         C([0.55, 3.15, 7.6], [1.15, 2.75, 5.6], [0.95, 2.2, -0.6], [1.15, 2.1, -1.0], k, 38);
         return { lugar: 'frente', ov: tg - W(3, 0) < 2.5 ? [{ tipo: 'carta', l1: 'NADIE SE ANIMÓ', l2: 'A ELEGIR' }] : [], sub: 0.83, apert: 0.8, expo: 1.08, foco: cam.position.distanceTo(V(1.2, 2.2, -1.0)), luzCara: luz([0.4, 2.6, -0.4], [1.25, 2.0, -1.3], 1.6, 0xffb060), borde: [AZUL(-2.8, 3.4, 2.2, 11), NAR(2.9, 3.4, -2.2, 8)] }; } },
     { id: '3b', en: [3, 11], foto: 0.85, pose: ({ tg, k }) => {
@@ -266,7 +271,7 @@ export default async function (T) {
         co.g.visible = true; co.g.quaternion.copy(q); co.g.position.copy(ancla.sub(piv.clone().applyQuaternion(q)));
         const ritmo = tg < rasca - 0.35 ? 9 : 16, w = Math.sin(tg * ritmo), fin = 1 - 0.75 * suave(abre, abre + 0.3, tg);
         co.cuatro[0].q.rotation.x = -0.75 - 0.5 * w * fin; co.cuatro[1].q.rotation.x = -0.75 + 0.5 * w * fin;
-        co.cuello.rotation.x = 0.35; co.cab.rotation.y = 0.45 * (1 - suave(abre, abre + 0.3, tg)); co.cara(tg > abre ? 'alerta' : 'neutra', [0, 0.3]); co.boca(0.35 + 0.2 * Math.abs(w)); co.menear(tg, 0.9);
+        co.cuello.rotation.x = 0.35; co.cab.rotation.y = 0.45 * (1 - suave(abre, abre + 0.3, tg)); co.cara(tg > abre ? 'alerta' : 'neutra', [0, 0.3]); co.boca(0.45); co.mandibula.rotation.x = 0.55 * (0.35 + 0.2 * Math.abs(w)); co.menear(tg, 0.9); alma(co, tg, 0.5); co.cuello.rotation.x += 0.07 * Math.sin(2.4 * tg);
         const R2 = azar(41); astillas.forEach((m, i) => { const u = ((tg * 1.9 + R2()) % 1), a = R2() * 2 - 1, v = R2(); const on = tg > rasca - 0.2 && tg < abre; m.visible = on; m.position.set(-1.3 + a * (0.25 + 0.8 * u), 1.0 + v * 0.5 + 0.9 * u - 2.1 * u * u, 0.1 + 0.5 * u * R2()); m.rotation.set(u * 9 * a, u * 5, u * 7 + a); });
         const o = suave(ella, abre + 0.35, tg);
         C([2.1, 0.9, 3.0], [1.35, 1.0, 2.5], [-1.55, 1.15, 0.6], [-1.4, 1.35, 0.4], k, 40);
@@ -276,6 +281,7 @@ export default async function (T) {
         poner(ab, -0.56, 0, -0.78, 0.05);
         const baja = suave(cad, le - 0.05, tg), l = sube(le, tg, 0.3), lam = Math.sin((tg - le) * 9) * l;
         ab.cara(tg > lame ? 'sonrisa' : 'asustada', [0.1, -0.5 * baja]); ab.cab.rotation.set(0.16 * baja, 0.05, -0.04);
+        alma(ab, tg, 1.5, 0.8);
         // un solo brazo: nace en la rendija y baja; los otros dos no se ven (atravesaban la puerta y el marco)
         ab.brazos.forEach(b => b.ver(false));
         const mano = V(-0.6, 2.0, -0.35).lerp(V(-0.6, 1.36, 0.34), baja); mano.y += 0.025 * lam;
@@ -283,7 +289,9 @@ export default async function (T) {
         // Coco de perfil: la lengua llega justo a los dedos
         poner(co, 0, 0, 0.5, -1.25); co.cuello.rotation.x = -0.1 + 0.08 * lam; co.cab.rotation.set(-0.12 * l + 0.1 * lam, 0.12, 0); co.cara('neutra', [0, 0.5]); co.boca(0.2 + 0.6 * l * (0.75 + 0.25 * lam)); co.menear(tg, 0.4 + 1.4 * l);
         lengua.scale.set(1.35, 1, 1 + l * (0.22 + 0.22 * lam)); lengua.rotation.x = -l * (0.12 + 0.3 * lam);
-        co.g.updateMatrixWorld(true); const pico = enMundo(co.mandibula, [0, 0.0, 0.43]);
+        // el apoyo se calcula con la cabeza sin el lengüeteo: si no, el cuerpo entero iba y venía
+        const cx = co.cuello.rotation.x, hx = co.cab.rotation.x; co.cuello.rotation.x = -0.1; co.cab.rotation.x = -0.12 * l;
+        const boca = co.mandibula.rotation.x; co.boca(0.2 + 0.45 * l); co.g.updateMatrixWorld(true); const pico = enMundo(co.mandibula, [0, 0.0, 0.43]); co.mandibula.rotation.x = boca; co.cuello.rotation.x = cx; co.cab.rotation.x = hx;
         const llega = suave(cad + 0.1, le + 0.05, tg), meta = V(-0.47, 1.18, 0.4);
         co.g.position.x += (meta.x - pico.x) + 0.35 * (1 - llega); co.g.position.z += meta.z - pico.z;
         C([1.45, 2.35, 4.3], [0.95, 2.1, 3.55], [-0.35, 1.72, 0.1], [-0.42, 1.55, 0.2], k, 38);
@@ -292,7 +300,7 @@ export default async function (T) {
         const bl = W(5, 4), e = sube(bl - 0.2, tg, 0.5);
         poner(ab, -0.6, 0, -0.9, 0.05); blanca(e);
         ab.cara(tg > bl - 0.15 ? 'asustada' : 'seria', [0, -0.15]); if (e > 0.02) { ab.ojos.forEach(o => { o.abrir(1.25 + 0.2 * e); o.mirar(0, -0.05); }); for (const m of Object.values(ab.bocas)) m.visible = false; ab.bocas.asustada.visible = true; }
-        ab.ojos.forEach(o => o.g.scale.setScalar(1 + 0.22 * e)); ab.cab.rotation.set(-0.08 * e, 0.06, 0.03);
+        ab.ojos.forEach(o => o.g.scale.setScalar(1 + 0.22 * e)); ab.cab.rotation.set(-0.08 * e, 0.06, 0.03); alma(ab, tg, 2.4, 0.8);
         co.g.visible = false;
         const rap = clamp(k * 1.25);
         C([-0.25, 2.85, 3.3], [-0.5, 2.72, 1.95], [-0.65, 2.65, -0.9], [-0.66, 2.72, -0.9], rap, 36);
@@ -305,7 +313,7 @@ export default async function (T) {
         return { silla2: 0, apert: 2.6, expo: 1.0, farol: 0.8, foco: lerp(cam.position.distanceTo(V(-1.05, 1.3, 0.8)), cam.position.distanceTo(V(-0.05, 0.15, 1.5)), f), luzCara: luz([1.2, 3.4, 2.4], [-0.1 - 0.9 * (1 - f), 0.3, 1.4], 3 + 5 * f, 0xcfe4ff), borde: [AZUL(-2.6, 2.2, 2.4, 9), AZUL(1.6, 1.8, 0.0, 7)] }; } },
     { id: '6a', en: [5, 9, 1], foto: 0.85, pose: ({ tg, k, t0 }) => {
         const suelta = suave(t0 + 0.12, t0 + 0.42, tg), abre = suave(t0 + 0.4, W(6, 0) + 0.15, tg);
-        poner(ab, 0.98, 0, -2.75, -0.75); ab.cara('asustada', [0, 0]); ab.cab.rotation.set(0.14 * suelta, -0.15, 0);
+        poner(ab, 0.98, 0, -2.75, -0.75); ab.cara('asustada', [0, 0]); ab.cab.rotation.set(0.14 * suelta, -0.15, 0); alma(ab, tg, 0.2);
         brazo(ab, 0, V(0.3, 2.5, -3.08).lerp(V(0.52, 2.16, -2.75), suave(t0 + 0.2, t0 + 0.6, tg)), { curva: 0.7, codo: [-0.3, -0.25, 0], dir: [-1, 0.1 - 0.5 * suelta, -0.4] });
         frascoBolsillo(1);
         C([0.35, 2.85, 2.1], [0.05, 2.7, 1.1], [0.55, 2.3, -3.2], [0.25, 2.3, -3.2], k, 40);
@@ -314,6 +322,7 @@ export default async function (T) {
         const silla = W(6, 2), para = t0 + 1.5;
         poner(pu, -1.12, 0, -3.7, 0.25); azul(0.7); pu.cara('asustada'); pu.cab.rotation.set(0.06, -0.38 * sube(silla - 0.1, tg, 0.4) + 0.75 * sube(W(6, 7) - 0.2, tg, 0.4), 0);
         poner(co, -0.45, 0, -2.45, -0.3); co.cara('alerta'); co.orejas(0.6 + 0.4 * sube(para, tg, 0.15)); co.menear(tg, 0.15);
+        alma(pu, tg, 0.9, 0.8); alma(co, tg, 2.2); co.cuello.rotation.x = 0.12 * suave(silla - 0.2, silla + 0.5, tg) + 0.03 * Math.sin(2 * tg); co.cab.rotation.z = 0.12 * sube(para + 0.1, tg, 0.5);
         const e = sube(silla - 0.15, tg, 0.5);
         C([-0.5, 4.5, -6.6], [-0.5, 4.25, -6.05], [-0.3, 1.4, -0.8], [-0.08, 0.9, 0.1], k, 50, 47);
         // se balancea fuerte y se clava inclinada, en seco

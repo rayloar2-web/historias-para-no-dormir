@@ -78,7 +78,7 @@ export default function (ctx) {
   // abrazo: la abuela atrás, Pulga pegada a su costado, de frente a `ry`
   const abrazo = (x, z, ry, tg, tiembla = 0) => {
     const h = (dx, y, dz) => V(x + dx * Math.cos(ry) + dz * Math.sin(ry), y, z - dx * Math.sin(ry) + dz * Math.cos(ry));
-    const s = tiembla * 0.012 * Math.sin(tg * 23);
+    const s = tiembla * 0.012 * Math.sin(tg * 4);
     poner(ab, x, 0, z, ry); frascoBolsillo(1); const P = h(-0.55 + s, 0, 0.6); poner(pu, P.x, 0, P.z, ry + 0.35);
     brazo(ab, 0, h(-0.85, 1.65, 0.75), { curva: 0.9, codo: [-0.25, -0.1, 0.1] });
     brazo(ab, 1, h(-0.25, 1.35, 0.85), { curva: 0.9, codo: [0.1, -0.25, 0.15] });
@@ -125,10 +125,14 @@ export default function (ctx) {
   for (const x of [-0.31, 0.31]) mesh(caja(0.5, 1.45, 0.05, 0.02), std({ color: 0x3a2010, roughness: 0.75 }), [x, 0, 0.05], fondoVaso);
   let parp = null;
   const sillaCasa = coc.silla2.position.clone();
-  const quien = new THREE.Vector3();
+  // peso que se reparte muy lento (círculo chico, nunca vibra): nadie queda como estatua
+  const deriva = (o, tg, fase, a = 0.022) => { o.position.x += a * Math.sin(tg * 2.1 + fase); o.position.z += 0.8 * a * Math.cos(tg * 2.1 + fase); };
+  const ladear = (p, tg, fase) => { p.cab.rotation.z += 0.025 * Math.sin(tg * 1.7 + fase); p.cab.rotation.y += 0.03 * Math.cos(tg * 1.7 + fase); };
+  const base2 = [pu2, ma2].map(p => [p, p.torso.position.clone()]);
   const brazoK = (pj, i, p, o = {}) => brazo(pj, i, p, o);
   // la cocina viva: Pulga sentada, mamá, Coco sentado al costado, los pies quietos bajo el mantel
   const cocinaViva = (tg, { mantel = 0.18, n1 = 0.85, n2 = 0.85, vasos = true, pies = true } = {}) => {
+    for (const [p, b] of base2) p.torso.position.copy(b);
     for (const p of [pu2, ma2]) { p.cab.rotation.set(0, 0, 0); p.torso.rotation.set(0, 0, 0); p.g.visible = true; }
     co2.g.visible = true; fondoVaso.visible = false; coc.grupo.scale.y = 1; coc.piesG.scale.setScalar(1.15); coc.silla2.position.copy(sillaCasa); coc.silla2.rotation.y = -0.75; coc.pan.g.visible = true;
     coc.dedos.flat().forEach(d => { d.rotation.x = 0; d.userData.x ??= d.position.x; d.position.x = d.userData.x; });
@@ -190,13 +194,14 @@ export default function (ctx) {
     // agarra la escoba y la cruza delante de Pulga
     { id: '9b', en: [9, 3], foto: 0.7, pose: ({ t, tg, k }) => {
         const esc = W(9, 5), cierra = W(9, 8), pul = W(9, 12);
-        const cruza = ant(esc - 0.05, cierra + 0.2, tg), adel = 0.18 * campana(cierra, cierra + 0.7, tg);
-        poner(ab, 0.9 - adel, 0, -0.65, -0.8); frascoBolsillo(1); ab.cara('seria', [-0.2, -0.15]); ab.cab.rotation.y = 0.15; ab.torso.rotation.x = 0.12 * campana(cierra - 0.1, cierra + 0.6, tg);
+        const cruza = suave(esc - 0.3, cierra + 0.4, tg), adel = 0.18 * campana(cierra, cierra + 0.7, tg);
+        poner(ab, 0.9, 0, -0.65, -0.8); ab.torso.position.z += adel; frascoBolsillo(1); ab.cara('seria', [-0.2, -0.15]); ab.cab.rotation.y = 0.15; ab.torso.rotation.x = 0.12 * campana(cierra - 0.1, cierra + 0.6, tg);
         escoba.g.visible = true; escoba.enManos(ab, clamp(cruza, 0, 1.05));
         const atras = ant(pul - 0.12, pul + 0.3, tg);
         poner(pu, -1.2 - 0.35 * atras, 0.06 * campana(pul - 0.1, pul + 0.25, tg), 0.05 + 0.05 * atras, 0.8);
         caraEn(pu, t, [[0, 'preocupada'], [cierra - W(9, 3), 'sorpresa'], [pul - W(9, 3) + 0.25, 'puchero']], { mira: [0.3, 0.15] }); pu.torso.rotation.x = -0.14 * atras; pu.cab.rotation.y = -0.1;
-        brazo(pu, 0, V(-1.7 - 0.35 * atras, 0.65 + 0.6 * atras, 0.05), { curva: 0.4 }); brazo(pu, 1, V(-0.9 - 0.4 * atras, 0.65 + 0.65 * atras, 0.25), { curva: 0.4 });
+        const encoge = 0.14 * suave(esc - 0.4, cierra, tg);
+        brazo(pu, 0, V(-1.7 - 0.35 * atras + encoge, 0.65 + 0.6 * atras + encoge, 0.05), { curva: 0.4 }); brazo(pu, 1, V(-0.9 - 0.4 * atras, 0.65 + 0.65 * atras, 0.25), { curva: 0.4 });
         C([-0.5, 3.2, 7.4], [-0.15, 2.95, 6.5], [-0.3, 1.85, -0.35], [-0.3, 1.8, -0.3], k, 40);
         return { ...ADENTRO, apert: 1.2, foco: dist([0, 2.1, -0.2]), luzCara: calida([-1.4, 3.2, 3]), borde: [NARANJA(2.6, -2), AZUL(-2.4, -2.4)] }; } },
     // Pulga niega despacio y abre la puerta del todo: viento, hojas, luna
@@ -205,10 +210,11 @@ export default function (ctx) {
         const niega = sube(W(10, 1) - 0.1, tg, 0.25) * (1 - sube(deja - 0.2, tg, 0.2));
         const puerta = lerp(0.42, 1, emp), ang = puerta * 1.9;
         const canto = V(-1.6 + 1.75 * Math.cos(ang), 1.55, -3.5 + 1.75 * Math.sin(ang));
-        poner(pu, -0.25, 0, -2.2, lerp(0.15, -1.45, sube(deja - 0.3, tg, 0.3)) + 1.55 * sube(abierta - 0.25, tg, 0.35));
+        const giro = lerp(0.15, -1.45, suave(deja - 0.6, deja + 0.2, tg)) + 1.55 * suave(abierta - 0.4, abierta + 0.4, tg);
+        poner(pu, -0.25, 0, -2.2, 0.15 + 0.35 * (giro - 0.15)); pu.torso.rotation.y = 0.65 * (giro - 0.15);
         caraEn(pu, t, [[0, 'preocupada'], [deja - W(10, 0), 'concentrada'], [abierta - W(10, 0) + 0.2, 'neutra']], { mira: [0, 0] });
         pu.cab.rotation.y = 0.62 * Math.sin((tg - W(10, 0)) * 7.5) * niega;
-        const toca = sube(deja - 0.25, tg, 0.2) * (1 - sube(deja + 0.35, tg, 0.3));
+        const toca = suave(deja - 0.55, deja + 0.02, tg) * (1 - suave(deja + 0.3, deja + 0.95, tg));
         brazo(pu, 0, V(-0.62, 0.85, -2.1).lerp(canto, toca), { curva: lerp(0.45, 0.2, toca) }); brazo(pu, 1, V(0.15, 0.85, -2.1), { curva: 0.45 });
         C([0.55, 2.7, 4.6], [0.05, 2.4, 3.3], [-0.55, 1.95, -2.9], [-0.6, 1.9, -2.9], k, 46);
         return { ...ADENTRO, puerta, viento: 1 + emp, llama: 0.35 * emp, apert: 1.0, foco: dist([-0.3, 2, -2.2]), luzCara: calida([1.2, 3.4, 1.4], 5), borde: [AZUL(-1.6, -4.4, 14), NARANJA(2.4, -1.5)] }; } },
@@ -276,7 +282,7 @@ export default function (ctx) {
         po.mirar(-0.2 * sube(mano, tg), 0.02); if (tg > est - 0.12) palma(1, 0, clamp(s));
         abrazo(-1.05, -0.35, 0.4, tg, 1); ab.cara('asustada', [0.35, 0.15]); ab.cab.rotation.y = 0.1; caraEn(pu, tg, [[0, 'miedo']], { mira: [0.4, 0.2] }); pu.cab.rotation.y = 0.2 * sube(est, tg);
         ab.torso.rotation.x = -0.1 * sube(est, tg); pu.torso.rotation.x = -0.1 * sube(est, tg);
-        poner(co, -0.25, 0, 1.55, 2.5); co.cara('alerta'); co.cab.rotation.x = -0.2 * sube(est, tg); co.g.position.z += 0.2 * campana(est, est + 0.7, tg); co.menear(tg, 0.1);
+        poner(co, -0.25, 0, 1.55, 2.5); co.cara('alerta'); co.cab.rotation.x = -0.2 * sube(est, tg); co.g.position.z += 0.2 * campana(est + 0.2, est + 1.0, tg); co.menear(tg, 0.1);
         C([0.1, 3.5, 9.4], [0.25, 2.9, 7.7], [0.05, 1.85, -0.5], [0.15, 1.85, -0.3], k, 44);
         return { ...ADENTRO, puerta: 1, bulto: 0, levantar: 1, llama: 0.25, viento: 1.8, apert: 0.9, foco: dist([0, 2, -0.2]), luzCara: calida([-1.8, 3.6, 3.4], 7), borde: [AZUL(0.6, -3.4, 14), NARANJA(3.2, -1, 10)] }; } },
     // detalle: la mano temblando de la abuela con el frasco y la palma peluda, las dos en el centro
@@ -295,15 +301,16 @@ export default function (ctx) {
     // Pulga se mete en el medio y agarra el frasco; la palma se cierra vacía
     { id: '13b', en: [13, 8], foto: 0.65, pose: ({ t, tg, k }) => {
         const salta = W(13, 9), no = W(13, 13), queda = W(13, 16);
-        const en = ant(salta - 0.28, salta + 0.22, tg), agarra = sube(salta + 0.05, tg, 0.22), tira = ant(W(13, 11), W(13, 11) + 0.4, tg);
-        poner(pu, -0.55 + 0.45 * clamp(en, 0, 1.08), 0.28 * campana(salta - 0.26, salta + 0.2, tg), 0.05 + 0.15 * en, 0.5 - 0.65 * suave(W(13, 12), no + 0.2, tg));
+        const agarra = sube(salta + 0.02, tg, 0.38), tira = ant(W(13, 11) - 0.05, W(13, 11) + 0.6, tg);
+        const vuela = suave(salta - 0.2, salta + 0.15, tg);   // avanza solo con los pies en el aire
+        poner(pu, -0.55 + 0.45 * vuela, 0.28 * campana(salta - 0.26, salta + 0.2, tg), 0.05 + 0.15 * vuela, 0.5 - 0.65 * suave(W(13, 12), no + 0.2, tg));
         caraEn(pu, t, [[0, 'miedo'], [salta - W(13, 8) + 0.1, 'esfuerzo']], { mira: [0.15, 0.05] }); hablar(pu, tg, T, 13, 10, 16, { fuerza: 1.2 });
         const F = V(0.18, 1.62, 0.55).lerp(V(-0.28, 1.35, 0.82), tira);
         frasco.g.visible = true; frasco.g.scale.setScalar(0.66); frasco.g.position.copy(V(0.3, 1.5, 0.3).lerp(F.clone().add(V(0, -0.2, 0)), agarra)); frasco.brillo(1.6);
         const fp = frasco.g.position.clone().add(V(0, 0.2, 0));
         brazo(pu, 0, fp.clone().add(V(-0.24, -0.14, -0.16)), { curva: lerp(0.3, 1.1, agarra) }); brazo(pu, 1, fp.clone().add(V(0.24, -0.14, -0.16)), { curva: lerp(0.3, 1.1, agarra) });
         const a = sube(salta - 0.1, tg, 0.4);
-        poner(ab, -1.5 - 0.2 * a, 0, -0.75, 0.8); ab.cara('asustada', [0.2, -0.2]); brazo(ab, 0, V(-1.35, 1.65, 0.1), { curva: 0.3 });
+        poner(ab, -1.5, 0, -0.75, 0.8); ab.torso.position.z -= 0.16 * a; ab.torso.rotation.x = -0.1 * a; ab.cara('asustada', [0.2, -0.2]); brazo(ab, 0, V(-1.35, 1.65, 0.1), { curva: 0.3 });
         elPombero(1.45, 0, -0.35, -0.75, tg); po.ojos(1.25); po.sonreir(0.35 * (1 - sube(queda, tg))); po.borde(2);
         po.brazo(1, [0.6 + 0.25 * suave(salta, no, tg), 1.5 - 0.15 * suave(salta, no, tg), 0.85], 0.82);
         const ladea = sube(queda - 0.1, tg, 0.4); po.mirar(-0.15, -0.12 * ladea); po.cab.rotation.z = -0.38 * ladea;
@@ -329,9 +336,9 @@ export default function (ctx) {
         return { lugar: 'frente', puerta: 1, cadena: 0, apert: 1.5, expo: 1.08, foco: dist([-0.2, 0.9, 1]), luzCara: luz([0.9, 2.2, 2.6], [0, 0.8, 1], 7, 0xffc050), borde: [rim([1.6, 1.8, -0.2], 11, 0xffb040), AZUL(-3.4, -0.5, 10)] }; } },
     // las dos de espaldas a la puerta, ojos cerrados; detrás, borrosa, la sombra sale
     { id: '14b', en: [14, 7], foto: 0.9, pose: ({ t, tg, k }) => {
-        const vu = W(14, 10), fin = W(15, 0), g = ant(W(14, 7) - 0.1, vu - 0.1, tg), cierra = sube(W(14, 9), tg, 0.22);
-        poner(ab, 0.05, 0, 2.0, lerp(PI - 0.4, -0.1, g)); frascoBolsillo(0); frasco.g.visible = false;
-        poner(pu, -2.15, 0, 2.25, lerp(PI + 0.4, 0.2, g));
+        const vu = W(14, 10), fin = W(15, 0), x = clamp((tg - W(14, 7) + 0.15) / (vu + 0.25 - W(14, 7))), g = suave(0.12, 0.88, x), salto = 0.17 * Math.sin(PI * x), x2 = clamp(x * 1.12 - 0.12), g2 = suave(0.12, 0.88, x2), cierra = sube(W(14, 9), tg, 0.22);
+        poner(ab, 0.05, salto, 2.0, lerp(PI - 0.4, -0.1, g)); frascoBolsillo(0); frasco.g.visible = false;
+        poner(pu, -2.15, 0.17 * Math.sin(PI * x2), 2.25, lerp(PI + 0.4, 0.2, g2));
         ab.cara(cierra > 0.6 ? 'neutra' : 'asustada', [0, -0.1]); caraEn(pu, t, [[0, 'miedo'], [vu - W(14, 7) - 0.2, 'neutra']]); ab.ojos.forEach(o => o.abrir(1 - cierra)); pu.ojos.forEach(o => o.abrir(1 - cierra)); cerrados.forEach(c => c.visible = cierra > 0.8);
         const sale = suave(W(14, 8) - 0.3, fin, tg);
         sombra.g.visible = tg > W(14, 8) - 0.35; sombra.g.position.set(-1.25 + 0.15 * sale, 0.5 - 1.3 * (1 - sale), -0.9 + 0.7 * sale); sombra.g.rotation.set(0, 0.1, 0); sombra.caminar(1.6 * sale); sombra.g.scale.setScalar(0.95 + 0.25 * sale); sombra.respirar(tg); sombra.ojos(0);
@@ -358,16 +365,16 @@ export default function (ctx) {
     { id: '15b', en: [15, 7], foto: 0.55, pose: ({ tg, k }) => {
         const tu = W(15, 9), casa_ = W(15, 10), tuya = W(15, 12), fin = W(16, 0);
         const va = suave(tuya + 0.25, fin - 0.25, tg), X = 4.95, Z = lerp(3.5, 0.9, va);
-        elPombero(X, 0, Z, lerp(-0.22, -2.9, suave(0, 0.35, va)), tg); if (va > 0) po.caminar(4.2 * va);
+        elPombero(X, 0, Z, lerp(-0.22, -2.9, suave(0, 0.6, va)), tg); po.caminar(4.2 * va); deriva(po.g, tg, 1.3);
         po.ojos(tg < tuya + 0.15 ? 1 + 0.7 * sube(tu, tg, 0.2) : 1.7 * (1 - sube(tuya + 0.15, tg, 0.3))); po.sonreir(0.25 + 0.3 * sube(tu - 0.5, tg)); po.borde(2.4);
         // boca: se abre con cada palabra de la frase
         let ab_ = 0; for (let j = 9; j <= 12; j++) { const a = W(15, j), b = W(15, j, 1); if (tg > a && tg < b) ab_ = Math.max(ab_, Math.abs(Math.sin((tg - a) / (b - a) * PI * (b - a > 0.7 ? 2 : 1))) * 0.75); }
         po.mandibula(ab_); po.mirar(-0.12 * (1 - va), 0.03); po.cab.rotation.z = 0.14 * sube(casa_, tg, 0.5) * (1 - va);
-        const lame = 1 - va;
-        if (lame > 0.05) {
-          po.brazo(-1, [X - 0.75, 1.8, Z + 1.1], 0.86 * lame);
+        const lame = 1 - suave(0, 0.75, va);
+        if (lame > 0.001) {
+          po.brazo(-1, [X - 0.75 + 0.02 * Math.cos(tg * 2.1), 1.8 + 0.028 * Math.sin(tg * 2.1), Z + 1.1], 0.86 * lame);
           po.brazo(1, [X + 0.62, 1.38 + 0.16 * sube(W(15, 8), tg) + 0.04 * Math.sin(tg * 2.3), Z + 1.35], 0.86 * lame);
-          for (let j = 0; j < 5; j++) po.brazos[0].m.curvar(j, [0.5, 0.75, 0.7]);
+          const c = suave(0, 0.5, lame); for (let j = 0; j < 5; j++) po.brazos[0].m.curvar(j, [lerp(0.1, 0.5, c), lerp(0.14, 0.75, c), lerp(0.1, 0.7, c)]);
           indiceArriba(lame);
         }
         po.g.updateMatrixWorld(true);
@@ -393,8 +400,12 @@ export default function (ctx) {
         brazoK(ma2, 0, P.clone().add(V(0.3, 0.06, -0.05)).lerp(V(-0.6, 1.75, -2.0), suelta), { curva: 0.9, codo: [-0.25, -0.15, 0.1] });
         brazoK(ma2, 1, V(0.2, 1.4, -2.1), { curva: 0.5 }); ma2.torso.rotation.x = 0.16 * Math.sin(PI * s * 0.8); ma2.cab.rotation.y = -0.25;
         caraEn(ma2, tg, [[0, 'sonrisa']], { mira: [-0.4, -0.25] });
-        caraEn(pu2, tg, [[0, 'aliviada']], {}); if (tg > des - 0.2) caraEn(pu2, tg, [[0, 'aliviada'], [des - 0.2, 'sonrisa']], { mira: [0.1, -0.3] });
-        pu2.cab.rotation.z = 0.1 * Math.sin(tg * 3.2);
+        // Pulga: los ojos van al pan, la nariz lo sigue y huele dos veces; recién ahí sonríe y levanta la vista a mamá
+        const olor = suave(sirve - 0.2, sirve + 0.35, tg), huele = campana(sirve + 0.05, sirve + 0.45, tg) + campana(sirve + 0.45, sirve + 0.85, tg), gusta = suave(des - 0.1, des + 0.4, tg);
+        caraEn(pu2, tg, [[0, 'neutra', { mira: [0.4, -0.3] }], [des - 0.15, 'sonrisa', { mira: [0.4, -0.25] }], [des + 0.5, 'sonrisa', { mira: [0.55, 0.15] }]]);
+        pu2.torso.rotation.x = 0.07 * olor * (1 - gusta); pu2.torso.rotation.z = -0.06 * olor * (1 - 0.5 * gusta);
+        pu2.cab.rotation.set(0.09 * olor * (1 - gusta) - 0.08 * huele - 0.04 * gusta, 0.2 * olor, -0.04 * olor + 0.09 * gusta);
+        ma2.cab.rotation.z = 0.08 * sube(des - 0.1, tg, 0.6); ma2.cab.rotation.x = 0.05 * campana(sirve - 0.2, des + 0.2, tg);
         vidaK(tg);
         C([0.75, 2.85, 7.2], [0.1, 2.5, 5.9], [-0.95, 1.6, -1.6], [-1.0, 1.55, -1.55], k, 40);
         return DIA(dist([-1, 1.7, -1.9])); } },
@@ -403,12 +414,12 @@ export default function (ctx) {
         const pone = W(17, 0), dos = W(17, 1), vasos = W(17, 2);
         cocinaViva(tg, { vasos: true, mantel: 0.14 });
         coc.pan.g.position.set(-1.12, 1.366, -1.5);
-        const s1 = suave(pone - 0.15, dos - 0.05, tg), s2 = suave(dos + 0.15, vasos + 0.35, tg);
+        const s1 = suave(pone - 0.15, dos - 0.2, tg), s2 = suave(dos + 0.12, vasos + 0.6, tg);
         const alto = V(-0.55, 2.3, -1.75);
         const v1 = V(-1.1, 2.05, -1.6).lerp(coc.VASO1, s1), v2 = alto.clone().lerp(coc.VASO2, s2); v2.y += 0.16 * Math.sin(PI * s2);
-        coc.vasos[0].g.position.copy(v1); coc.vasos[1].g.position.copy(v2); coc.vasos[1].g.visible = tg > dos - 0.05;
-        const va = s1 < 1 && tg < dos + 0.1 ? v1 : v2, m = va.clone().add(V(0.16, 0.22, -0.02));
-        brazoK(ma2, 0, m.lerp(V(-0.45, 1.75, -1.95), sube(vasos + 0.35, tg, 0.4)), { curva: 1.05, codo: [-0.2, -0.1, 0.15] }); brazoK(ma2, 1, V(0.25, 1.4, -2.1), { curva: 0.5 });
+        coc.vasos[0].g.position.copy(v1); coc.vasos[1].g.position.copy(v2); coc.vasos[1].g.visible = tg > dos + 0.08;
+        const va = v1.clone().lerp(v2, suave(dos - 0.22, dos + 0.2, tg)), m = va.clone().add(V(0.16, 0.22, -0.02));
+        brazoK(ma2, 0, m.lerp(V(-0.45, 1.75, -1.95), sube(vasos + 0.6, tg, 0.4)), { curva: 1.05, codo: [-0.2, -0.1, 0.15] }); brazoK(ma2, 1, V(0.25, 1.4, -2.1), { curva: 0.5 });
         ma2.torso.rotation.x = 0.2; ma2.cab.rotation.set(0.2, -0.15, 0);
         caraEn(ma2, tg, [[0, 'sonrisa']], { mira: [-0.1, -0.5] });
         caraEn(pu2, tg, [[0, 'aliviada'], [dos + 0.1, 'neutra']], { mira: [0.45 * sube(dos, tg), -0.35 * sube(dos, tg)] });
@@ -435,7 +446,9 @@ export default function (ctx) {
         caraEn(pu2, tg, [[0, 'preocupada'], [herm - 0.05, 'trago'], [herm + 0.7, 'miedo']], { mira: [0.55 * reojo, -0.22 * reojo] });
         pu2.cab.rotation.set(0.14 * traga, 0.16 * sube(W(18, 2), tg, 0.5), 0); pu2.torso.position.y = 0.78 + 0.05 * traga;
         brazoK(ma2, 0, V(-0.5, 1.6, -2.0), { curva: 0.6 }); brazoK(ma2, 1, V(0.25, 1.4, -2.1), { curva: 0.5 });
-        caraEn(ma2, tg, [[0, 'sonrisa']], { mira: [-0.4, -0.2] });
+        const mm = suave(W(18, 2) - 0.2, W(18, 2) + 0.7, tg);
+        caraEn(ma2, tg, [[0, 'sonrisa', { mira: [-0.4, -0.2] }], [W(18, 2), 'sonrisa', { mira: [0.1, -0.35] }]]);
+        ma2.cab.rotation.set(0.05 * mm, -0.18 + 0.28 * mm, 0.07 * sube(no, tg, 0.8));
         vidaK(tg);
         C([-0.75, 2.35, 4.3], [-0.95, 2.2, 3.35], [-1.2, 1.3, -1.6], [-1.2, 1.28, -1.6], k, 38);
         return DIA(dist([-1.5, 1.9, -2.0]), { apert: 1.2 }); } },
@@ -446,6 +459,17 @@ export default function (ctx) {
     // las dos mitades vivas y la cuenta de 5 a 1
     { id: '20', en: [20, 0], foto: 0.6, pose: ({ tg }) => { const falta = T.total - 0.25 - tg; return partida(tg, null, falta <= 5 ? Math.max(0, falta) : null); } },
   ];
+  // vida de fondo en todas las tomas (base() resetea a los compartidos antes de cada pose)
+  for (const q of tomas) { const pose = q.pose; q.pose = a => {
+    const o = pose(a), tg = a.tg;
+    if (o.escena === 'cocina') { deriva(pu2.torso, tg, 0.4); deriva(ma2.torso, tg, 2.6, 0.025); deriva(co2.g, tg, 4.1); }
+    else if (!o.escena) {
+      if (pu.g.visible) { deriva(pu.torso, tg, 0.4); ladear(pu, tg, 0.9); }
+      if (ab.g.visible) { deriva(ab.torso, tg, 2.6); ladear(ab, tg, 3.4); }
+      if (co.g.visible) deriva(co.g, tg, 4.1);
+      if (po.g.visible && q.id !== '15b') deriva(po.g, tg, 1.3);
+    }
+    return o; }; }
   function avanceSusto(k, salta) { return clamp(0.35 * k + 0.5 * salta + 0.15 * k * k); }
 
   const escenas = {

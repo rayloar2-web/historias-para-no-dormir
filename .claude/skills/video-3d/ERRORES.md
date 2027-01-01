@@ -108,3 +108,8 @@ Una línea por error, hasta 300 caracteres, regla general y no la anécdota. Si 
 - [animador] Piel 'blanca' que no se aclaraba y arrugas celestes (129, 5a) | se teñía material.color y la piel usa colores por vértice (color blanco): solo cambiaban arrugas y orejas | aclarar en el shader después de color_fragment y dejar las arrugas
 - [animador] Manos juntas que se leían como un bloque con bolas de miel (129, 1c) | puños pegados y a escala 1 | palmas enfrentadas con giro, dedos arriba, separadas, escala 0.72 e hilos finos
 - [animador] Bulto de la cama que eran tres lomas sueltas y huellas gigantes (129, 7a/7b) | elipses separadas y escala de huella agrandada | un lomo continuo hombro-cintura-cadera más cabeza real en la almohada; huella de nena
+- [animador] perro temblando entero y torso vibrando (129, 4a/4b) | boca() con lengüeteo cambiaba la frecuencia de respirar() y el cuerpo se ubicaba según la boca que oscilaba | boca() con valor estable; oscilar solo mandibula.rotation y medir el apoyo sin la oscilación
+- [animador] abrazo temblaba a 3,6 Hz (129, 12a) | sin(tg*23) como temblor de miedo | nunca por encima de 2 Hz; el miedo va en cara, hombros y respiración
+- [animador] casi todas las tomas con congelados (129, 9a-18a) | solo se movía lo que actuaba | deriva lenta de torso y cabeza para todos los visibles desde el principio (deriva/ladear en 129_b.js)
+- [animador] pies patinando al girar en el lugar (129, 10a, 14b) | se rotaba pj.g entero rápido con los pies apoyados | girar con el torso o con un saltito que levante los pies mientras dura el giro
+- [animador] Pulga parecía dormida sobre la mesa (129, 16b) | cabeza ladeada en vaivén y cara sin intención | darle una acción: mirar el pan, olerlo, sonreír con ojos abiertos
