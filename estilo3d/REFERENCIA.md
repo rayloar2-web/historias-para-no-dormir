@@ -174,3 +174,9 @@ Punto de vista (sin probar): p=ojos (Pulga y2.2), ocultar al dueño.
 - afuera (la puerta queda a la izquierda): VENTANA_A [0,2.6,-3.4] · PUERTA_A/HENDIJA_A [-2.3,0|.1,-3.4] · ADENTRO1/2 [-.55,0,-4.4] / [.55,0,-4.7] · BANCO_A [0,.45,-3.05] · RANCHO_LEJOS [5.3,0,-19].
 - Cámaras p→l f: general [0,4,19]→[0,2.6,-2] 44 · mesa [-.6,3.4,9.5]→[-1.2,2.3,-2] 40 · alacena [-2.2,2.9,6]→[-3.2,2.3,-3] 40 · llave [1.2,2.45,-.9]→[3.02,1.9,-2.95] 32 · sombra [-.6,3.2,8.5]→[-1.2,2.5,-2.5] 40 · ventana [1,2.8,6.2]→[1.3,2.4,-3.4] 44 · apaisada [0,3.6,12.5]→[0,2.3,-2] 34 · afuera [.6,3.4,10.5]→[0,2.4,-3.4] 42 · puerta desde afuera [-.9,3.2,12]→[-1.2,2.2,-3.4] 44 · sendero [-.5,3.6,12]→[2.2,2,-6] 46.
 - No hacer primer plano de la llave con `puerta`>0 (parece flotar). Preferir planos cerrados: el general 9:16 deja mucha pared y piso.
+
+## Abuela, farol y platito (lib/abuela.js, 129; miran a +z; lámina build/abuela/lamina.png, `node build/abuela/render.cjs && python3 build/abuela/armar.py`)
+- `abuela()` alto ≈3.4, ojos y≈2.75: como `mama()` (`reposo/cara/respirar/brazos/ojos`); caras neutra|sonrisa|asustada|seria|quieta; sirve con `rostro/caraEn/hablar`.
+- `delantal(bool)`, `manosDelantal(0..1)` (bulto), `manosPeludas(0..1)`, `mechon(0..1)` (se ve en plano medio, de frente o 3/4); `reposo()` apaga manos y mechón, no repone el delantal.
+- `farolMano()` → `{g,llama(k,t),luz}` (llamar `llama` cada cuadro); `abuela().sostener(farol.g, 0|1)` lo cuelga de la mano y lo sigue; `sostener(null)` y `farol.g.visible=false` para quitarlo.
+- `platitoAzul()` → `{g,miel(0..1)}`: diámetro 0.7, base y=0.

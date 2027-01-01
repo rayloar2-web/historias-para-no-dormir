@@ -77,3 +77,10 @@ Una línea por error, hasta 300 caracteres, regla general y no la anécdota. Si 
 - [direccion] Las reglas del usuario estaban repartidas en 6 archivos y se contradecían (CLAUDE.md mandaba consultar a Gemini) | se sumaban sin sacar lo viejo | cada indicación va a mapa/mapa.json y se borra lo que la contradice
 - [voz] Todos nuestros videos salían a -21 LUFS y el nicho entre -13 y -16 (124 a 128) | nunca se midió contra otros | ep.py tiempos ya nivela a -15 desde el 129; comprobar con estilo3d/nivel.py
 - [guionista] 128: entre 3,6 y 15 s un párrafo contó qué es El Pombero, qué hace, la miel y su plan; 24 s sin ninguna duda nueva | se leyó 'se entiende antes de 15 s' como explicar todo | mostrar la situación, esconder la respuesta y pasar ep.py curiosidad
+- [guionista] 129 rama B, líneas 0-19: los primeros borradores salieron con 300 y 320 palabras (tope 260) | escribí sin contar | contar palabras por línea con un script antes de releer: 12 por línea de promedio
+- [guionista] 129 rama B, línea 17: el borrador nombraba las manos bajo el delantal en la toma de la pista del A/B | la respuesta quedaba dicha | la pista visible se siembra dicha antes (línea 3) y en la última toma solo se dibuja
+- [guionista] 129 rama A, ambos guiones enteros: primer borrador con 325-329 palabras contra un tope de 260 | escribí líneas de dos frases con 2 citas y detalle de escena | presupuestar 13 palabras por línea y contar antes de pulir; el detalle visual va en la ficha
+- [utilero] manos peludas flotando sobre la muñeca (129, abuela) | manoPeluda().mano.g ya viene movida y girada por su brazo | al reusar esa mano en otro brazo, poner position 0 y quaternion identidad
+- [utilero] borde de pelo aserrado en la frente (129, abuela) | casquete() hunde vértices y los mechones terminan en tubo abierto | casquete liso por paramet según azimut y arrancar los mechones detrás del borde
+- [utilero] hombro blanco saliendo de la pañoleta (129, abuela) | capa angosta para la manga | mirar de perfil y ensanchar la capa a los lados
+- [utilero] mechón de pelo leído como escoba (129, abuela) | muchos pelos rectos en abanico parejo | menos pelos, ondulados y de largo desparejo
