@@ -88,7 +88,7 @@ export function cocina(sc) {
 
   // =================== COCINA (interior) ===================
   const puertas = [], llamas = [];
-  let perA, hojaA, llaveG, lunaFuera, halo, mVidrioF, mLlama, charcoLuz;
+  let perA, hojaA, llaveG, lunaFuera, halo, mVidrioF, mLlama, charcoLuz, farolG, monteVentana;
   {
     plano(14, 14, mPiso, [0, 0, 3.6], A, [-PI / 2, 0, 0]).receiveShadow = true;
     pared(A, -4.7, 5.0, 12, VX, PX, muro);
@@ -111,7 +111,7 @@ export function cocina(sc) {
     // lo de afuera (ventana y hendija): cielo, monte y barro
     plano(8, 8, basico({ map: tNoche }), [2.0, 2.4, -7.4], A);
     lunaFuera = A.children[A.children.length - 1].material;
-    plano(8, 3.4, basico({ map: sils[1], color: 0x06222a, alphaTest: 0.5 }), [2.0, 1.55, -6.6], A);
+    monteVentana = plano(8, 3.4, basico({ map: sils[1], color: 0x06222a, alphaTest: 0.5 }), [2.0, 1.55, -6.6], A);
     plano(7, 4.4, std({ color: 0x3a2418, roughness: 0.35 }), [2.2, -0.01, -5.6], A, [-PI / 2, 0, 0]);
     mesh(caja(2.3, 0.44, 0.7, 0.09), mmad2, [VX, 0.22, -4.15], A);   // banco de afuera, bajo la ventana
 
@@ -166,7 +166,7 @@ export function cocina(sc) {
       for (const pz of [-0.3, 0.3]) mesh(tubo([V(-0.3, 0.35, pz), V(0.3, 0.35, pz)], 0.028, 2, 6), mmad2, null, c);
     }
     // ---------- farol de mesa (no proyecta sombra: la luz sale de adentro) ----------
-    const lata = metal(0x8a6a3a, 0.45), fx = -1.85, fz = -1.15, far = grupo([fx, 1.35, fz], A);
+    const lata = metal(0x8a6a3a, 0.45), fx = -1.85, fz = -1.15, far = grupo([fx, 1.35, fz], A); farolG = far;
     mesh(torno([[0.02, 0], [0.26, 0], [0.27, 0.05], [0.13, 0.1], [0.2, 0.19], [0.17, 0.25], [0.02, 0.26]], 24), lata, null, far);
     mVidrioF = std({ color: 0xffe0a8, emissive: 0xffa040, emissiveIntensity: 0.5, transparent: true, opacity: 0.3, roughness: 0.1, depthWrite: false });
     mesh(torno([[0.14, 0.26], [0.21, 0.4], [0.2, 0.56], [0.11, 0.72]], 24), mVidrioF, null, far).userData.noZ = true;
@@ -264,10 +264,25 @@ export function cocina(sc) {
   luzPiso = foco(sc, 0xffa048, 0, [VXa, 3.4, -4.3], [VXa, 0, -0.6], { ang: 0.62, pen: 0.6, dist: 12, decay: 0.8, sombra: 512 });
   const toma = lucesDeToma(sc);
 
+  // ---------- la cocina a la MAÑANA (estado(t,{dia:true}), 129): solo cambia colores y objetos; al volver a false queda como de noche ----------
+  let esDia = false, guardado = null;
+  const ponerDia = v => {
+    esDia = v;
+    if (!guardado) {
+      const cielo = textura(512, 512, c => { const g = c.createLinearGradient(0, 0, 0, 512); [[0, '#6fb4e8'], [.45, '#b8def2'], [.68, '#fff0c8'], [1, '#ffd89a']].forEach(([a, k]) => g.addColorStop(a, k)); c.fillStyle = g; c.fillRect(0, 0, 512, 512);
+        const s = c.createRadialGradient(300, 170, 0, 300, 170, 120); s.addColorStop(0, 'rgba(255,255,240,1)'); s.addColorStop(.18, 'rgba(255,240,180,.95)'); s.addColorStop(1, 'rgba(255,220,140,0)'); c.fillStyle = s; c.fillRect(0, 0, 512, 512); });
+      const colores = [[sc.fog.color, 0xe8c090], [sc.background, 0xbfe0f0], [hemi.color, 0xfff1dc], [hemi.groundColor, 0x9a6038], [lunaV.color, 0xffd48a], [lunaA.color, 0xffe6c8], [frente.color, 0xffd9b0], [monteVentana.material.color, 0x3a5a2a], [perA.vidrio.material.color, 0xfff4dc]];
+      guardado = { cielo, noche: lunaFuera.map, colores: colores.map(([c, d]) => [c, c.clone(), new THREE.Color(d)]) };
+    }
+    guardado.colores.forEach(([c, n, d]) => c.copy(v ? d : n));
+    lunaFuera.map = v ? guardado.cielo : guardado.noche;
+    farolG.visible = halo.visible = charcoLuz.visible = !v;
+  };
+
   let actual = 'cocina';
-  // estado(t,{lugar, farol 0..1, persiana 0..1, alacena 0..1, llave (vueltas), puerta 0..1, lunaK, luzCara, borde, destello})
+  // estado(t,{lugar, dia (bool, solo interior), farol 0..1, persiana 0..1, alacena 0..1, llave (vueltas), puerta 0..1, lunaK, luzCara, borde, destello})
   const estado = (t, o = {}) => {
-    const { lugar = actual, farol = 1, persiana = 0, alacena = 0, llave = 0, puerta = 0, lunaK = 1 } = o;
+    const { lugar = actual, farol = 1, persiana = 0, alacena = 0, llave = 0, puerta = 0, lunaK = 1, dia = false } = o;
     actual = lugar; const c = lugar === 'cocina';
     A.visible = c; B.visible = !c; charco.visible = !c;
     sc.fog.density = c ? 0.004 : 0.015;
@@ -289,6 +304,11 @@ export function cocina(sc) {
     sol.visible = contra.visible = dentro.visible = dentroBajo.visible = luzPiso.visible = !c;
     lunaFuera.color.setScalar(0.3 + 0.7 * lunaK);
     lejosHalo.material.opacity = 0.65 + 0.06 * Math.sin(t * 7.3) + 0.04 * Math.sin(t * 2.1);
+    if (!!dia !== esDia) ponerDia(!!dia);
+    if (dia) {
+      halo.visible = false; llamas.forEach(l => { l.visible = false; }); lunaFuera.color.setScalar(1.15);
+      if (c) { hemi.intensity = 1.05; lunaV.intensity = 34; lunaA.intensity = 0.75; frente.intensity = 7; farolSombra.intensity = farolAire.intensity = 0; farolSombra.visible = farolAire.visible = false; }
+    }
     charco.material.uniforms && charco.material.uniforms.uT && (charco.material.uniforms.uT.value = t * 0.4);
     toma(o);
   };

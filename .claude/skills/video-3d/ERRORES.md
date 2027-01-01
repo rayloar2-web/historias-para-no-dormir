@@ -84,3 +84,9 @@ Una línea por error, hasta 300 caracteres, regla general y no la anécdota. Si 
 - [utilero] borde de pelo aserrado en la frente (129, abuela) | casquete() hunde vértices y los mechones terminan en tubo abierto | casquete liso por paramet según azimut y arrancar los mechones detrás del borde
 - [utilero] hombro blanco saliendo de la pañoleta (129, abuela) | capa angosta para la manga | mirar de perfil y ensanchar la capa a los lados
 - [utilero] mechón de pelo leído como escoba (129, abuela) | muchos pelos rectos en abanico parejo | menos pelos, ondulados y de largo desparejo
+- [utilero] escoba parada: el brazo libre cruzaba la cintura y parecía suelto (129, 9b) | las dos manos puestas en un palo vertical a un costado | parado lo sostiene una mano; la otra llega recién al cruzarlo
+- [utilero] bajo el mantel asomaban las pantuflas de Pulga y se confundían con los pies peludos (129, 16b) | ruedo alto en todo el frente | ruedo alto solo donde va lo que hay que ver; el resto hasta el piso
+- [utilero] planos oscuros gigantes delante de la cámara en el claro de día (129, 18b) | hojas instanciadas del set pegadas al lente | al reusar un set con cámara nueva, anular las instancias cercanas y mirar el primer plano
+- [utilero] cadena de la puerta invisible desde afuera (129, 4b) | anclada en el borde de la hoja que se va al fondo, quedaba escorzada | por la cara que ve la cámara, anclarla a media hoja para que cruce toda la rendija
+- [utilero] hueco bajo la colcha con media bola negra asomando debajo de la cama (129, 8b) | la cavidad era un elipsoide entero | media cúpula apoyada en el colchón y mirarlo desde abajo del borde
+- [utilero] abuela en la ventana sin bolsillo del delantal a la vista y cabeza cortada (129, 3a) | alféizar alto y piso interior subido a ojo | calcular alto de cabeza y de bolsillo contra el alféizar antes de fijar la ventana

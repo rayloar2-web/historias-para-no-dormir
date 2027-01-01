@@ -180,3 +180,16 @@ Punto de vista (sin probar): p=ojos (Pulga y2.2), ocultar al dueño.
 - `delantal(bool)`, `manosDelantal(0..1)` (bulto), `manosPeludas(0..1)`, `mechon(0..1)` (se ve en plano medio, de frente o 3/4); `reposo()` apaga manos y mechón, no repone el delantal.
 - `farolMano()` → `{g,llama(k,t),luz}` (llamar `llama` cada cuadro); `abuela().sostener(farol.g, 0|1)` lo cuelga de la mano y lo sigue; `sostener(null)` y `farol.g.visible=false` para quitarlo.
 - `platitoAzul()` → `{g,miel(0..1)}`: diámetro 0.7, base y=0.
+## Props abuela y mañana (129, lib/props_abuela.js; lámina build/props_abuela/lamina.png: `node build/props_abuela/render.cjs && python3 build/props_abuela/armar.py`)
+- `escoba()` → `{g,enManos(abuela(),k 0 parada a su lado..1 cruzada)}` (después de reposo/cara) · `plato()` → `{g,humo(t,k)}` r .34 · `platoPerro()` r .37 · `pan()`; base y=0. Escoba: [0,2.3,8]→[0,1.7,0] 30.
+- `cocinaDia(sc)` → `{estado(t,o),mantel(k,t),pies(k 1 a la vista..0 escondidos),vasos[pulga,vacía].nivel(v),PIES [-.72,0,-1.02],VASO1 [-1.72,1.37,-1.3],VASO2 [-.55,1.37,-1.17]}`; expo 1. Pulga [-1.55,-.28,-2.38], mamá [-.28,0,-2.42]. set_cocina acepta `dia:true`.
+- cocina: servir [-.5,3.3,7.6]→[-.95,1.65,-1.6] 40 · ras [-.2,.75,3.4]→[-.82,.55,-1.2] 36 · vasos [.3,3.5,3.6]→[-.9,1.25,-1.3] 38 · panel 1080×960 [.1,1.5,4.4]→[-.95,.85,-1.3] 34.
+- `casaDia(sc)` → `{estado(t,{humo}),CHIMENEA}` [.3,3.2,14.5]→[.5,4.3,-6] 46 · `pastoDia(sc)` → `{estado(t,k huellas de a una),FRASCO}` panel [1.5,3.6,8.6]→[.15,.2,2] 36. Cada escena en su propia THREE.Scene.
+
+## Set abuela (129, lib/set_abuela.js; adobe rosado; lámina build/set_abuela/lamina.png: `node build/set_abuela/render.cjs && python3 build/set_abuela/armar.py` desde estilo3d/)
+- `setAbuela(sc)` → `{estado,grupos:{frente,adentro},anclas,reflejo,luna}`; far ≥160, expo 1. `estado(t,{lugar:'frente'|'adentro', luzCara,borde,destello,viento 1 (2 = entran hojas adentro),niebla})`.
+- frente: `sombra` null|-1..1 · `matas` 0..1 · `puerta` 0..1 + `cadena` 0|1 (puesta, tope en .42; de afuera solo se ve puesta) · `farol` 0..1. adentro: además `llama` 0..1 acostada · `silla2` balanceo · `bulto` · `respira` · `gira` · `hueco` · `levantar` 0..1 (cae a los pies) · `huellas` 0..7.
+- anclas frente (pared z=0): PUERTA [-1.5,0,0] · RENDIJA y.14 · GOLPE [-1.25,2.3,0] · HUECO_PUERTA [-.85,0,-1.35] (abuela en la rendija) · VENTANA [1.6,2.6,0] (2.2×2.5) · ABUELA_VENTANA [1.45,.4,-1.9] · MESA_VENTANA [2.05,1.5,-1.15] · PASTO [.05,0,1.1] · CHARCO [-.4,0,3.9] · MATAS [5,0,2.4].
+- anclas adentro (puerta en z=-3.6, paredes x±3.5 de una cara): PUERTA_A [-.6,0,-3.6] · MESA [-2.15,1.4,.1] · FAROL [-2.15,1.75,-.18] · SILLA1/2 [-3|-1.05,1.06,.05|.9] · CAMA [1.98,1.18,-2.53] · CABEZA_BULTO [2.45,1.8,-1.95] · HUECO [2.45,1.4,-1.56] (ojos en z-.08, mostrarlos solo con hueco>.8) · BORDE [2.45,1.7,-1.36] (dedos).
+- frente p→l f: general [.6,3.4,16]→[0,2.9,0] 44 · puerta/sombra [.2,2.2,8.4]→[-1.4,1.5,0] 40 (personajes a los costados) · ventana [1,3.9,8.2]→[1.5,2.55,-.4] 40 (Pulga [.6,.12,1]) · rendija [.5,2.6,5]→[-.9,2.25,-.3] 30 · matas [3,2.8,13]→[4.6,1.9,1.5] 40.
+- adentro: general [.3,4.6,11.4]→[-.1,1.7,-1.4] 46 · cadena [1.2,3.1,4.2]→[-.45,2.3,-3.4] 40 · mesa [.9,4.4,5.4]→[-1.9,1.35,.2] 40 · bulto [-1.1,3.9,4.8]→[1.6,1.3,-2.1] 40 · hueco [1.7,2.05,2.2]→[2.3,1.45,-1.7] 36 · umbral [-.5,3.7,-7.2]→[-.2,1.7,-1] 44.
