@@ -326,11 +326,15 @@ export function setAbuela(sc) {
     colcha.userData.poner = (t, bulto, resp, gira, hk, lev) => {
       const b = clamp(bulto) * (1 - suave(0, 0.3, lev)), r = 1 + resp * 0.13 * Math.sin(t * 2.6), g = suave(0, 1, gira), sube = Math.sin(PI * clamp(lev)), cae = suave(0.1, 1, lev);
       const P = geo.attributes.position, top = BZ1 - BZ0;
-      const alto = (x, z) => b * Math.max(
-        g2(x, z, HX, lerp(-2.6, -1.95, g), 0.4, 0.42) * lerp(0.74, 0.92, g),
-        g2(x, z, 1.72, lerp(-2.55, -2.35, g), 0.6, 0.55) * 0.62 * r,
-        g2(x, z, lerp(2.2, 2.05, g), lerp(-2.95, -2.0, g), 0.35, 0.35) * 0.62 * r,
-        g2(x, z, 1.0, -2.45, 0.5, 0.4) * 0.42);
+      // cuerpo chico de costado, todo unido: cabeza redonda, cuello, hombro, cintura, cadera, rodilla doblada adelante y pies
+      const o2 = (x, z, cx, cz, rx, rz, h) => { const d = ((x - cx) / rx) ** 2 + ((z - cz) / rz) ** 2; return d >= 1 ? 0 : h * Math.pow(1 - d, 0.75); };
+      const alto = (x, z) => b * Math.pow(
+        o2(x, z, HX + 0.06, lerp(-2.4, -1.95, g), 0.44, 0.48, lerp(0.68, 0.88, g)) ** 6 +
+        o2(x, z, 1.9, lerp(-2.52, -2.32, g), 0.52, 0.72, 0.6 * r) ** 6 +
+        o2(x, z, 1.5, -2.6, 0.62, 0.6, 0.36 * r) ** 6 +
+        o2(x, z, 1.18, -2.55, 0.48, 0.68, 0.5 * r) ** 6 +
+        o2(x, z, lerp(0.95, 1.05, g), lerp(-2.05, -1.92, g), 0.36, 0.5, 0.48) ** 6 +
+        o2(x, z, 0.7, -2.55, 0.55, 0.4, 0.26) ** 6, 1 / 6);
       for (let j = 0; j <= NV; j++) for (let i = 0; i <= NU; i++) {
         const u = i / NU, v = j / NV, xa = 0.15 + u * 2.85, s = v * (top + 0.62);   // xa<BX0 cuelga a los pies; s>top cuelga al frente
         const pie = Math.max(0, BX0 - xa), x = Math.max(xa, BX0 - 0.03 - 0.12 * pie), campana = Math.exp(-Math.pow((xa - HX) / 0.5, 4)) * hk;

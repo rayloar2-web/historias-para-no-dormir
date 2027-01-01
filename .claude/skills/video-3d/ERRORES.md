@@ -90,3 +90,14 @@ Una línea por error, hasta 300 caracteres, regla general y no la anécdota. Si 
 - [utilero] cadena de la puerta invisible desde afuera (129, 4b) | anclada en el borde de la hoja que se va al fondo, quedaba escorzada | por la cara que ve la cámara, anclarla a media hoja para que cruce toda la rendija
 - [utilero] hueco bajo la colcha con media bola negra asomando debajo de la cama (129, 8b) | la cavidad era un elipsoide entero | media cúpula apoyada en el colchón y mirarlo desde abajo del borde
 - [utilero] abuela en la ventana sin bolsillo del delantal a la vista y cabeza cortada (129, 3a) | alféizar alto y piso interior subido a ojo | calcular alto de cabeza y de bolsillo contra el alféizar antes de fijar la ventana
+- [armador] 1a salió negra/marrón (129, 1a) | la cámara 'por la cerradura' quedó dentro de la hoja (z<0) | cámara delante de la puerta y viñeta hija de cam; mirar foto antes de seguir
+- [armador] 0a Pulga de espaldas y rendija tapada (129, 0a) | cámara detrás y subtítulo encima de la luz | gancho en 3/4 con la pista (luz/sombra) entre y .5 y .65, sin nada encima
+- [armador] bulto de cama parecía lomas (129, 7b) | campanas separadas en set_abuela | un solo cuerpo con norma p (cabeza, hombro, cintura, rodilla, pies) y pelo en la almohada
+- [armador] miel invisible (129, 1a/1c) | colgada de la mano o fuera del círculo de la cerradura | props chicos en coordenadas de mundo, delante de la mano y dentro del cuadro útil; verificar en foto
+- [armador] Coco cortado por el borde (129, 4a/0a) | cámara cerrada en 9:16 sin proyectar su ancho | en vertical, personajes a menos de ±0.25*distancia del eje de cámara
+- [armador] En 14a Pulga no aparecía al caminar (129, 14a) | caminar() no enciende visible y base() oculta todo | poner pj.g.visible=true al usar caminar()
+- [armador] Cortes y gestos corridos una palabra (129, 9b/11a/11c) | conté índices de palabra a ojo | imprimir índice:palabra de tiempos.json antes de escribir en y W()
+- [armador] Opción B con vasos y pies tapados o al borde (129, 19b) | encuadré sin contar el cartel B (180 px) ni la interfaz de abajo | en pantalla partida dejar la prueba entre el 25% y el 80% del panel
+- [armador] La silla 2 del set tapaba a Pulga y a la abuela (129, 9a-12a) | puse cámaras sin mirar los muebles del set | tirar hoja temprano y ocultar el mueble que estorba en la toma
+- [armador] El susto mostraba al Pombero entero y reventaba 11b-11c (129, 11a) | no calculé su alto sobre la cama | mirar el último cuadro de la tira: en el asomo solo sombrero
+- [armador] Sombra negra pegada a todo desde el primer cuadro (129, 14b) | la puse visible antes de su momento | encender lo que aparece recién en su palabra y hacerlo subir
