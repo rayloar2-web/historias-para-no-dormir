@@ -25,12 +25,13 @@ export const avance = k => 0.65 * k + 0.35 * k * k * (3 - 2 * k);
 // parpadeo determinista. quienes: [[personaje, periodo s, fase s, radioOjo para línea de pestañas (0 = ya tiene)]]
 // nunca parpadea en un corte ni sobre una palabra clave. Devuelve parpadear(tg, saltar = índice de quién no)
 export function parpadeo(T, tomas, quienes) {
-  const parpados = quienes.map(([q, per, fase, r = 0]) => ({ per, fase, ojos: q.ojos.map(o => { const real0 = o.abrir;
+  const parpados = quienes.map(([q, per, fase, r = 0]) => ({ per, fase, q, puse: false, ojos: q.ojos.map(o => { const real0 = o.abrir;
     // párpado cerrado con línea de pestañas (los Noel no tienen)
     const linea = r && mesh(tubo([V(-r * 0.8, r * 0.05, r * 0.82), V(0, -r * 0.2, r * 1.16), V(r * 0.8, r * 0.05, r * 0.82)], r * 0.07, 16, 6), new THREE.MeshStandardMaterial({ color: 0x1a0d08 }), null, o.g);
     const real = k => { real0(k); if (linea) linea.visible = k < 0.2; }, e = { k: 1, real }; o.abrir = k => { e.k = k; real(k); }; return e; }) }));
   const DUR = 0.15, limpia = w => w.replace(/[.,:¿?¡!“”]/g, '').toUpperCase();
   let vedado = null; // [desde, hasta] donde no se parpadea
   const zonas = () => vedado || (vedado = [...tomas.map(q => [q.t0 - 0.15, q.t0 + 0.15]), ...T.lineas.flat().filter(w => T.claves.includes(limpia(w[0]))).map(w => [w[1] - 0.05, w[2] + 0.05])]);
-  return (t, saltar = -1) => parpados.forEach((p, n) => { if (n === saltar) return; const ini = t - ((t + p.fase) % p.per), u = (t - ini) / DUR; if (u >= 1 || zonas().some(([a, b]) => ini < b && ini + DUR > a)) return; const c = Math.sin(u * Math.PI); p.ojos.forEach(e => e.real(e.k * (1 - c))); });
+  // Pulga no tiene línea en el párpado: se le prestan las de ojos cerrados durante el parpadeo (si no, parecen ojos en blanco)
+  return (t, saltar = -1) => parpados.forEach((p, n) => { if (p.puse) { p.q.felices.forEach(m => { m.visible = p.antes; }); p.puse = false; } if (n === saltar) return; const ini = t - ((t + p.fase) % p.per), u = (t - ini) / DUR; if (u >= 1 || zonas().some(([a, b]) => ini < b && ini + DUR > a)) return; const c = Math.sin(u * Math.PI); p.ojos.forEach(e => e.real(e.k * (1 - c))); if (p.q.felices && c > 0.8) { p.antes = p.q.felices[0].visible; p.puse = true; p.q.felices.forEach(m => { m.visible = true; }); } });
 }

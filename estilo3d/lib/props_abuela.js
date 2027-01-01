@@ -144,21 +144,25 @@ function mantelCuadros() {
 
 // ---------- pie chico, descalzo y peludo: origen en el piso bajo el talón, dedos hacia +z, largo .46. s = lado ----------
 function piePeludo(s) {
-  const g = new THREE.Group(), R = azar(40 + s), piel = arcilla('#6f5a3c', { rough: 0.75 }), pelo = std({ color: 0x24140c, roughness: 0.6 }), una = std({ color: 0x1c120c, roughness: 0.35 });
+  const g = new THREE.Group(), R = azar(40 + s), piel = arcilla('#a8905c', { rough: 0.7 }), pelo = std({ color: 0x503418, roughness: 0.6 }), una = std({ color: 0x4a2c14, roughness: 0.12 });
+  piel.emissive.set(0x1e1608);
   mesh(esculpir(esfera(1, 32, 24), p => { const z = p.z; p.x *= 0.105 * (1 + 0.28 * z); p.y *= p.y > 0 ? 0.095 * (1 - 0.4 * Math.max(0, z)) : 0.045; p.z *= 0.2; }), piel, [0, 0.045, 0.18], g);
   // 5 dedos: el gordo hacia adentro
   // cada dedo en su bisagra para poder moverlo (g.userData.dedos)
-  g.userData.dedos = [[-0.082, 0.052, 0.345], [-0.032, 0.033, 0.375], [0.012, 0.03, 0.372], [0.052, 0.027, 0.36], [0.088, 0.025, 0.338]].map(([x, r, z]) => {
+  g.userData.dedos = [[-0.092, 0.054, 0.385], [-0.028, 0.034, 0.415], [0.026, 0.031, 0.41], [0.074, 0.029, 0.393], [0.118, 0.027, 0.365]].map(([x, r, z]) => {
     const z0 = z - r - 0.03, d = grupo([x * s, r, z0], g);
     mesh(tubo([V(0, 0, -0.02), V(0, 0, (z - z0) * 0.5), V(0, 0, z - z0)], r * 0.8, 6, 10), piel, null, d);
-    mesh(esfera(r, 16, 12), piel, [0, 0, z - z0], d, { s: [1, 0.9, 1.15] }); mesh(esfera(r * 0.26, 10, 8), una, [0, r * 0.6, z - z0 + r * 0.72], d, { s: [1, 0.5, 0.9], cast: false });
+    mesh(esfera(r, 16, 12), piel, [0, 0, z - z0], d, { s: [1, 0.9, 1.15] });
+    // uña: plaquita apaisada arriba de la punta (redonda se leía como ojo o botón)
+    mesh(caja(r * 1.05, r * 0.48, r * 0.3, r * 0.14), una, [0, r * 0.5, z - z0 + r * 0.98], d, { r: [-0.45, 0, 0], cast: false });
     return d;
   });
   mesh(tubo([V(0, 0.07, 0.08), V(0, 0.25, 0.03), V(-0.02 * s, 0.6, -0.05)], t => 0.085 + 0.02 * t, 16, 16), piel, null, g);
-  const L = [], mata = (p, n, largo) => { const q = p.clone().addScaledVector(n, largo); q.z += 0.04 * R(); q.y += 0.015 * R(); L.push(tubo([p, p.clone().lerp(q, 0.6).add(V((R() - .5) * .03, 0.028, 0)), q], t => 0.0085 * (1 - t) + 0.0014, 6, 4)); };
-  for (let i = 0; i < 170; i++) { const a = R() * 2.6 - 1.3, z = R() * 2 - 1.1, q = Math.sqrt(Math.max(0, 1 - z * z)), n = V(Math.sin(a) * q, Math.cos(a) * q, z * 0.5).normalize(); if (z > 0.62) continue;
-    mata(V(Math.sin(a) * q * 0.105 * (1 + 0.28 * z), 0.045 + Math.cos(a) * q * 0.095 * (1 - 0.4 * Math.max(0, z)), 0.18 + z * 0.2), n, 0.045 + R() * 0.06); }
-  for (let i = 0; i < 130; i++) { const a = R() * TAU, h = R(), n = V(Math.sin(a), 0.1, Math.cos(a)); mata(V(Math.sin(a) * 0.088, 0.1 + h * 0.42, 0.07 - h * 0.11 + Math.cos(a) * 0.088), n, 0.04 + R() * 0.07); }
+  // pocos pelos, cortos y acostados sobre el empeine (y algunos en la canilla): que no parezcan erizos
+  const L = [], mata = (p, dir, n, largo) => { const q = p.clone().addScaledVector(dir, largo).addScaledVector(n, 0.012); L.push(tubo([p, p.clone().lerp(q, 0.5).addScaledVector(n, 0.01), q], t => 0.0042 * (1 - t) + 0.0008, 5, 4)); };
+  for (let i = 0; i < 36; i++) { const a = R() * 1.9 - 0.95, z = R() * 1.2 - 0.75, q = Math.sqrt(1 - z * z), n = V(Math.sin(a) * q, Math.cos(a), 0).normalize();
+    mata(V(Math.sin(a) * q * 0.105 * (1 + 0.28 * z), 0.045 + Math.cos(a) * q * 0.095 * (1 - 0.4 * Math.max(0, z)), 0.18 + z * 0.2), V(Math.sin(a) * 0.4, -0.15, 1).normalize(), n, 0.03 + R() * 0.025); }
+  for (let i = 0; i < 45; i++) { const a = R() * TAU, h = R(), n = V(Math.sin(a), 0, Math.cos(a)); mata(V(Math.sin(a) * 0.088, 0.16 + h * 0.4, 0.06 - h * 0.1 + Math.cos(a) * 0.088), V(0, -1, 0), n, 0.035 + R() * 0.035); }
   mesh(mergeGeometries(L), pelo, null, g);
   return g;
 }

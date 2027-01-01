@@ -58,21 +58,21 @@ export function setAbuela(sc) {
 
   // ---------- cadena: del marco (F) a la hoja; cadena 1 puesta, 0 colgando ----------
   const cadenaDe = (parent, cx, zBis, dir) => {   // dir: hacia dónde abre la hoja en z (+1 hacia +z)
-    const H = V(cx - DW / 2, 0, zBis), y = dir > 0 ? 2.5 : 2.12, zc = 0.08 * dir, F = dir > 0 ? V(cx + DW / 2 + 0.1, y, zBis + 0.3) : V(cx + DW / 2 - 0.02, y, zBis + 0.1);
-    const local = V(dir > 0 ? DW - 0.08 : 0.95, y, dir > 0 ? zc : 0.04);   // afuera: cruza toda la rendija
+    const H = V(cx - DW / 2, 0, zBis), y = dir > 0 ? 2.5 : 2.08, F = dir > 0 ? V(cx + DW / 2 + 0.1, y, zBis + 0.3) : V(cx + DW / 2 + 0.02, y, zBis - 0.34);
+    const local = dir > 0 ? V(DW - 0.08, y, 0.08) : V(DW - 0.25, y, -0.2);   // de frente va por la cara de adentro: la puerta cerrada la tapa
     const enHoja = a => V(H.x + local.x * Math.cos(a) - local.z * Math.sin(a) * dir, y, H.z + local.x * Math.sin(a) * dir + local.z * Math.cos(a));
     const L = enHoja(0.8).distanceTo(F) + 0.04, N = Math.ceil(L / 0.125);
     const geo = new THREE.TorusGeometry(0.066, 0.023, 8, 16); geo.scale(1.35, 1, 1);
     const m = std({ color: 0xaab0bc, metalness: 0.75, roughness: 0.32, emissive: 0x181a20 });
     const links = Array.from({ length: N }, () => mesh(geo, m, null, parent));
-    const placa = mesh(caja(0.16, 0.3, 0.07, 0.025), hierro, [F.x + 0.03, F.y, F.z - 0.06 * dir], parent);
+    const placa = mesh(caja(0.16, 0.3, 0.07, 0.025), hierro, [F.x + 0.03, F.y, F.z - 0.06 * dir * (dir > 0 ? 1 : -1)], parent);
     const tope = mesh(esfera(0.075, 12, 10), m, null, parent);
     const ex = V(1, 0, 0), q = new THREE.Quaternion();
     return (ang, k) => {
       const P = enHoja(ang), cuelga = F.clone().add(V(-0.06, -L, 0.03 * dir));
-      const E = cuelga.clone().lerp(P, k); if (k > 0 && k < 1) E.z += 0.2 * dir * Math.sin(k * PI);
-      const d = F.distanceTo(E), panza = Math.sqrt(Math.max(0, L * L - d * d)) * 0.42 * k;
-      const c = new THREE.QuadraticBezierCurve3(F.clone(), F.clone().lerp(E, 0.5).add(V(0, -panza * 1.4, (dir > 0 ? 0.3 : 0.08) * k)), E);
+      const E = dir > 0 ? cuelga.clone().lerp(P, k) : V(cx + 0.25, y, zBis - 0.21); if (dir > 0 && k > 0 && k < 1) E.z += 0.2 * dir * Math.sin(k * PI);
+      const d = F.distanceTo(E), panza = dir > 0 ? Math.sqrt(Math.max(0, L * L - d * d)) * 0.42 * k : 0.07;
+      const c = new THREE.QuadraticBezierCurve3(F.clone(), F.clone().lerp(E, 0.5).add(V(0, -panza * (dir > 0 ? 1.4 : 0.5), (dir > 0 ? 0.3 : -0.08) * k)), E);
       links.forEach((l, i) => { const u = (i + 0.5) / N; l.position.copy(c.getPoint(u)); q.setFromUnitVectors(ex, c.getTangent(u).normalize()); l.quaternion.copy(q); l.rotateX(i % 2 ? PI / 2 : 0.15); });
       tope.position.copy(E);
       for (const o of [...links, tope, placa]) o.visible = dir > 0 || k > 0.5;   // de afuera solo se ve puesta
@@ -202,12 +202,18 @@ export function setAbuela(sc) {
     malvon(A, -3.15, 0, 0.55, 1.15, 91); malvon(A, 3.15, 0, 0.6, 1.0, 92); malvon(A, 2.35, 0, 0.5, 0.8, 93); malvon(A, 2.5, VY0 + 0.02, 0.06, 0.46, 94);
     mesh(caja(1.3, 0.12, 0.42, 0.04), mmad, [1.35, 0.45, 0.38], A); for (const x of [0.85, 1.85]) mesh(caja(0.14, 0.42, 0.34, 0.04), mmad2, [x, 0.2, 0.38], A);   // banco bajo la ventana
     // --- luz de la rendija y sombra que pasa ---
-    const u = uRend = { uS: { value: 0 }, uO: { value: 0 }, uK: { value: 1 } };
+    const u = uRend = { uS: { value: 0 }, uO: { value: 0 }, uK: { value: 1 }, uP: { value: 0 }, uA: { value: 0 } };
     const shader = frag => new THREE.ShaderMaterial({ uniforms: u, transparent: true, depthWrite: false, fog: false, blending: THREE.AdditiveBlending, vertexShader: 'varying vec2 q; void main(){ q=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }', fragmentShader: 'uniform float uS,uO,uK; varying vec2 q;\n' + frag });
-    // franja de la rendija (lo que se ve por debajo de la hoja): brilla, y la sombra es un bulto negro con dos pies
+    // franja de la rendija (lo que se ve por debajo de la hoja): brilla, y la sombra es una figura de dos piernas cortas y anchas que camina (uP paso, uA cuánto anda)
     const franja = new THREE.ShaderMaterial({ uniforms: u, fog: false, vertexShader: 'varying vec2 q; void main(){ q=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
-      fragmentShader: `uniform float uS,uO,uK; varying vec2 q; void main(){ float x=q.x*2.-1.; float d=abs(x-uS*1.15); float piernas=1.-smoothstep(.085,.11,abs(d-.17)); float pies=smoothstep(.015,.045,d)*(1.-smoothstep(.29,.34,d))*(1.-smoothstep(.24,.36,q.y)); float s=uO*max(piernas,pies);
-        vec3 c=vec3(3.2,1.65,.55)*uK*(.75+.25*(1.-q.y)); gl_FragColor=vec4(mix(c,vec3(.006,.002,.001),s),1.); }` });
+      fragmentShader: `uniform float uS,uO,uK,uP,uA; varying vec2 q;
+        float pierna(float d, float s){ float ph=uP+(s>0.?3.14159:0.); float dx=d-s*.22-.11*sin(ph)*uA; float alza=.15*max(0.,cos(ph))*uA;
+          float tibia=(1.-smoothstep(.15,.175,abs(dx)))*smoothstep(alza+.06,alza+.1,q.y)*(1.-smoothstep(.62,.66,q.y));
+          float pie=1.-smoothstep(.9,1.05,length(vec2((dx+.07)/.23,(q.y-alza-.11)/.115)));
+          return max(tibia,pie); }
+        void main(){ float x=q.x*2.-1.; float d=x-uS*1.15; float cuerpo=1.-smoothstep(.96,1.04,length(vec2(d/.52,(q.y-1.02)/.56)));
+        float s=uO*max(max(pierna(d,-1.),pierna(d,1.)),cuerpo); float penumbra=uO*.4*(1.-smoothstep(.45,.72,abs(d)));
+        vec3 c=vec3(3.2,1.65,.55)*uK*(.75+.25*(1.-q.y))*(1.-penumbra); gl_FragColor=vec4(mix(c,vec3(.006,.002,.001),s),1.); }` });
     franjaM = plano(DW, 0.46, franja, [FX, 0.23, -0.2], A);
     const abanico = shader(`void main(){ float d=1.-q.y; float x=(q.x-.5)*4.4; float w=1.+d*.75; float a=(1.-smoothstep(w-.25,w+.12,abs(x)))*pow(1.-d,1.5);
         float s=uO*(1.-smoothstep(.4,.62+d*.3,abs(x-uS*1.15*(1.+d*.7)))); gl_FragColor=vec4(vec3(1.,.52,.17)*a*uK*.62*(1.-.97*s),1.); }`);
@@ -381,15 +387,19 @@ export function setAbuela(sc) {
   let actual = 'frente';
   // estado(t,{lugar, sombra:null|-1..1, matas, puerta, cadena, llama, farol, silla2, bulto, respira, gira, hueco, levantar, huellas:0..7, viento, niebla, luzCara, borde, destello})
   const estado = (t, o = {}) => {
-    const { lugar = actual, sombra = null, matas: mt = 0, puerta = 0, cadena = 0, llama = 0, farol: fa = 1, silla2: bal = 0, bulto = 0, respira = 1, gira = 0, hueco: hk = 0, levantar = 0, huellas = 0, viento = 1, niebla: nb = 1, aire, sillaT, sillaAmp = 0.16, patada = 0 } = o;
+    const { lugar = actual, sombra = null, sombraPaso = 0, sombraAnda = 0, matas: mt = 0, puerta = 0, cadena = 0, llama = 0, farol: fa = 1, silla2: bal = 0, bulto = 0, respira = 1, gira = 0, hueco: hk = 0, levantar = 0, huellas = 0, viento = 1, niebla: nb = 1, aire, sillaT, sillaAmp = 0.16, patada = 0 } = o;
     actual = lugar; const F = lugar === 'frente';
     A.visible = F; B.visible = !F; charco.visible = F;
     sc.fog.density = F ? 0.016 : 0.004;
     const fl = 1 + 0.05 * Math.sin(t * 9.1) + 0.04 * Math.sin(t * 14.7) + 0.02 * Math.sin(t * 4.3), f = clamp(fa) * fl;
     const ang = angulo(puerta, cadena);
     if (F) {
-      hojaF.rotation.y = ang; cadF(ang, clamp(cadena)); franjaM.visible = ang < 0.06;
-      uRend.uS.value = sombra ?? 0; uRend.uO.value = sombra == null ? 0 : 1; uRend.uK.value = fl;
+      const trabada = cadena > 0.5 ? clamp(puerta / 0.2) : 0;   // de frente, con cadena, la hoja deja una rendija de verdad del lado del marco
+      hojaF.position.x = FX - DW / 2 - 0.42 * trabada; hojaF.rotation.y = ang * (1 - 0.75 * trabada); cadF(ang, clamp(cadena)); franjaM.visible = ang < 0.06;
+      uRend.uS.value = sombra ?? 0; uRend.uO.value = sombra == null ? 0 : 1; uRend.uK.value = fl; uRend.uP.value = sombraPaso; uRend.uA.value = sombraAnda;
+      // con sombra, la rendija de abajo es más alta: la hoja se acorta desde abajo (el borde de arriba no se mueve)
+      const alto = sombra == null ? 0.42 : 0.85, ky = (DH - alto) / (DH - 0.42);
+      hojaF.scale.y = ky; hojaF.position.y = alto - 0.42 * ky; franjaM.scale.y = sombra == null ? 1 : 0.86 / 0.46; franjaM.position.y = sombra == null ? 0.23 : 0.43;
       farolAlero.poner(0.85 * clamp(fa), t); farolAlero.g.rotation.z = 0.04 * viento * Math.sin(t * 1.5);
       farolV.poner(clamp(fa), t + 2, llama);
       matas.forEach(({ g, s, x }) => { const k = suave(0, 1, mt); g.position.x = x + s * 0.85 * k; g.rotation.z = -s * 0.22 * k + 0.012 * viento * Math.sin(t * 1.9 + s); });
