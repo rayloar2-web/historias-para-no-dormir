@@ -52,8 +52,9 @@ export default function (ctx) {
   const asoma = po.sombrero.clone(true); sc.add(asoma); extra(asoma); asoma.visible = false;
   // la cara que queda en sombra bajo el ala, con sus dos ojos
   const bajoAla = grupo(null, sc); extra(bajoAla);
-  mesh(esfera(1, 24, 18), new THREE.MeshBasicMaterial({ color: 0x050302, fog: false }), null, bajoAla, { s: [0.33, 0.17, 0.24], cast: false });
-  const ojosAla = [-1, 1].map(s => mesh(esfera(0.05, 14, 10), new THREE.MeshBasicMaterial({ color: new THREE.Color(5, 2.6, 0.2), fog: false }), [s * 0.13, 0.015, 0.225], bajoAla, { cast: false }));
+  // la cabeza real del Pombero (copia), corrida para que su sombrero coincida con `asoma`
+  const cabAsoma = po.cab.clone(true); cabAsoma.position.set(0, 0, 0); cabAsoma.rotation.set(0, 0, 0); bajoAla.add(cabAsoma);
+  { po.g.updateMatrixWorld(true); const d = po.cab.worldToLocal(po.sombrero.getWorldPosition(new THREE.Vector3())); cabAsoma.position.copy(d).negate(); }
   const colcha = set.grupos.adentro.children.find(m => m.isMesh && !m.frustumCulled);
   const inflar = k => { const P = colcha.geometry.attributes.position; for (let i = 0; i < P.count; i++) { const y = P.getY(i); if (y > 1.2) P.setY(i, 1.2 + (y - 1.2) * (1 + 0.55 * k)); } P.needsUpdate = true; colcha.geometry.computeVertexNormals(); };
   // la colcha (grilla 73x57 de set_abuela) descansa sobre el ala/copa del sombrero (h = su centro) y después resbala por encima y cae a los pies de la cama
@@ -205,7 +206,7 @@ export default function (ctx) {
     pu2.g.visible = ma2.g.visible = co2.g.visible = false; coc.pan.g.visible = false; coc.vasos[0].g.visible = false;
     coc.grupo.scale.y = K; fondoVaso.visible = true;
     const v = coc.vasos[1].g; v.position.set(-0.84, 1.366, -0.95); v.scale.set(2.05, 1.72 / K, 2.05);
-    const S = 2.3; coc.piesG.position.set(-0.84, 0, -0.7); coc.piesG.scale.set(S, S / K, S);
+    const S = 2.3; coc.piesG.position.set(-0.84, 0, -1.12); coc.piesG.scale.set(S, S / K, S);
     coc.silla2.position.set(0.16, 0, -0.95); coc.silla2.rotation.y = -0.6;
     // último segundo: los dedos de los dos pies se encogen, de a uno
     coc.dedos.forEach((pie, n) => pie.forEach((d, j) => { const m = suave(fin - 1.0 + j * 0.05 + n * 0.08, fin - 0.55 + j * 0.05 + n * 0.08, tg); d.rotation.x = 0.5 * m; d.position.y += 0.03 * m; d.position.z -= 0.035 * m; d.scale.z = 1 - 0.45 * m; }));
@@ -268,11 +269,11 @@ export default function (ctx) {
     { id: '11a', en: [10, 11, 1], foto: 0.88, pose: ({ t, tg, k }) => {
         const y0 = W(11, 0) - 0.15, salta = suave(y0, y0 + 0.28, tg), ini = tg - t;
         const infla = suave(ini, y0 - 0.5, tg), acuesta = 0.3 + 0.7 * suave(ini, y0 - 0.25, tg);
-        const e = suave(y0 - 0.95, y0 - 0.1, tg), cae = clamp((tg - (y0 - 0.08)) / 0.46), sube_ = suave(y0 + 0.05, y0 + 0.36, tg);
+        const e = suave(y0 - 0.95, y0 - 0.1, tg), cae = 0.3 * clamp((tg - (y0 - 0.08)) / 0.46), sube_ = suave(y0 + 0.05, y0 + 0.36, tg);
         const h = V(2.2, 1.15 + 0.12 * e + 0.22 * sube_, -2.3 + 0.72 * e + 0.06 * sube_);
-        asoma.visible = e > 0.04; asoma.position.copy(h); asoma.rotation.set(0.2 - 0.3 * sube_, 0.15, -0.07); asoma.scale.set(0.62, 0.62 * (0.22 + 0.78 * suave(0, 0.5, cae)), 0.62);   // aplastado mientras tiene la colcha encima
-        bajoAla.visible = sube_ > 0.35; bajoAla.position.set(h.x, h.y - 0.08, h.z + 0.27); bajoAla.scale.set(0.8, 0.62, 0.85);
-        const abre = suave(y0 + 0.2, y0 + 0.34, tg); ojosAla.forEach(o => o.scale.set(1, 0.05 + 0.95 * abre, 0.6));
+        asoma.visible = e > 0.04; asoma.position.copy(h); asoma.rotation.set(0.2 - 0.3 * sube_, 0.15, -0.07); asoma.scale.set(0.62, 0.62 * (0.22 + 0.78 * suave(0, 0.28, cae)), 0.62);   // aplastado mientras tiene la colcha encima
+        bajoAla.visible = sube_ > 0.12; asoma.visible = e > 0.04 && !bajoAla.visible;
+        bajoAla.position.copy(h); bajoAla.rotation.copy(asoma.rotation); bajoAla.scale.copy(asoma.scale);
         velaK(acuesta, tg);
         const tira = golpe(y0 + 0.08, tg);
         C([0.0, 2.9, 4.8], [0.7, 2.7, 3.2], [1.5, 1.7, -2.3], [2.0, 1.6, -2.1], avanceSusto(k, salta), 38, 35);

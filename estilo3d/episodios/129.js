@@ -170,7 +170,8 @@ export default async function (T) {
 
   // la cabeza de Pulga en la almohada (solo cabeza y pelo): de nuca en 7b, en 8a rueda hacia cámara con los ojos cerrados
   const enCama = pulga(); const cabCama = extra(grupo(null, sc)); cabCama.add(enCama.cab); enCama.cab.position.set(0, 0, 0); enCama.cara('aliviada');
-  const cabezaCama = (g, h = 0) => { (enCama.cejas || []).forEach(c => { c.visible = g > 0.72; }); cabCama.visible = h < 0.9; cabCama.position.set(lerp(2.96, 2.4, h), 1.72 - 0.5 * h * h, lerp(lerp(-2.46, -2.02, g), -2.36, h)); cabCama.scale.setScalar(0.64 - 0.3 * h * h); cabCama.rotation.set(0.5 * h, lerp(PI - 0.15, 0.05, 0.16 * suave(0, 0.5, g) + 0.68 * suave(0.42, 0.62, g) + 0.16 * suave(0.55, 1, g)), lerp(-1.15, -0.6, g) + 0.55 * h, 'YXZ'); };
+  const cabezaCama = (g, h = 0) => { (enCama.cejas || []).forEach(c => { c.visible = g > 0.72; }); cabCama.visible = false;   // jurado 2ª vuelta: bajo la colcha solo hay un bulto, la cabeza se veía y desaparecía
+     cabCama.position.set(lerp(2.96, 2.4, h), 1.72 - 0.5 * h * h, lerp(lerp(-2.46, -2.02, g), -2.36, h)); cabCama.scale.setScalar(0.64 - 0.3 * h * h); cabCama.rotation.set(0.5 * h, lerp(PI - 0.15, 0.05, 0.16 * suave(0, 0.5, g) + 0.68 * suave(0.42, 0.62, g) + 0.16 * suave(0.55, 1, g)), lerp(-1.15, -0.6, g) + 0.55 * h, 'YXZ'); };
 
   // peso que pasa lento de un pie al otro (0,35 Hz, en óvalo: nunca se clava del todo)
   const alma = (pj, tg, fase = 0, k = 1) => { const w = 2.2 * tg + fase; pj.torso.position.x += 0.024 * k * Math.sin(w); pj.torso.position.z += 0.02 * k * Math.cos(w); };
