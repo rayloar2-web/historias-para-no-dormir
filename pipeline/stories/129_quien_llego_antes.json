@@ -5,7 +5,7 @@
   "LLEGÓ ANTES?"
  ],
  "lines": [
-  "Pulga golpea la puerta de su abuela, y ella contesta desde adentro: Pulga ya vino.",
+  "Pulga golpea la puerta de su abuela, y ella contesta desde adentro: Mi nieta ya está acá.",
   "Pulga grita: ¡Le comí la miel a un duende, y ahora quiere mi lugar! ¡Dame otra!",
   "La abuela no abre: Mi nieta me avisó que ibas a decir eso.",
   "Adentro está sola, con un frasquito de miel en el delantal. Pero sirve dos platos.",
@@ -23,18 +23,18 @@
   "Él pasa sin tocarlas, agarra la miel, y dice: Tu casa es tuya.",
   "Al amanecer, en casa, mamá le sirve el desayuno.",
   "Pone dos vasos de leche, y dice: El otro es para tu hermana.",
-  "Pulga no tiene hermana. Opción A: él se fue. Opción B: sigue en la cocina.",
+  "Pulga no tiene hermana.",
+  "Opción A: él se fue. Opción B: sigue en la cocina.",
   "Mirá la cocina. Comentá A o B, y dale me gusta."
  ],
  "style": "clean",
  "pad": 0.12,
  "lead": 0.0,
- "tail": 1.0,
+ "tail": 2.4,
  "hard_cut": true,
  "directed": true,
  "keywords": [
   "ABUELA",
-  "VINO",
   "MIEL",
   "DUENDE",
   "LUGAR",
@@ -64,7 +64,7 @@
  "voice_gain": 1.5,
  "engine": "vidiq",
  "voice_dir": "pipeline/voice/129",
- "voice_tempo": 1.18,
+ "voice_tempo": 1.27,
  "audio": "soft",
  "max_pause": {
   "0": 0.24,
@@ -86,20 +86,501 @@
   "16": 0.24,
   "17": 0.24,
   "18": 0.24,
-  "19": 0.24
+  "19": 0.24,
+  "20": 0.24
  },
  "gaps": {
   "2": 0.15,
-  "5": 1.3,
+  "5": 1.1,
   "7": 0.3,
   "8": 0.2,
-  "10": 1.4,
+  "10": 1.1,
   "12": 0.2,
   "13": 0.4,
-  "15": 0.5,
-  "17": 0.2,
-  "18": 0.2
+  "15": 0.3,
+  "18": 0.35
  },
  "serie": "elegi",
- "final": true
+ "final": true,
+ "dialogos": [
+  {
+   "line": 0,
+   "de": 12,
+   "a": 16,
+   "quien": "abuela",
+   "texto": "Mi nieta ya está acá.",
+   "actua": "hablando fuerte y muy claro a través de una puerta cerrada, desconfiada, sin gritar"
+  },
+  {
+   "line": 1,
+   "de": 2,
+   "a": 15,
+   "quien": "nena",
+   "texto": "¡Le comí la miel a un duende, y ahora quiere mi lugar! ¡Dame otra!",
+   "actua": "desesperada y sin aire, gritándole a una puerta cerrada en plena noche"
+  },
+  {
+   "line": 2,
+   "de": 4,
+   "a": 12,
+   "quien": "abuela",
+   "texto": "Mi nieta me avisó que ibas a decir eso.",
+   "actua": "con miedo, susurrando pegada a la puerta, convencida de que del otro lado hay algo malo"
+  },
+  {
+   "line": 8,
+   "de": 8,
+   "a": 14,
+   "quien": "otra",
+   "texto": "Abuela, la de afuera es el duende.",
+   "actua": "acostada bajo una colcha, dulce y tranquila, acusando a otra",
+   "lugar": "cuarto"
+  },
+  {
+   "line": 13,
+   "de": 10,
+   "a": 16,
+   "quien": "nena",
+   "texto": "¡En la mano no, o se queda!",
+   "actua": "un grito de advertencia, rápido y urgente, para frenar a su abuela"
+  },
+  {
+   "line": 15,
+   "de": 9,
+   "a": 12,
+   "quien": "monstruo",
+   "texto": "Tu casa es tuya.",
+   "actua": "satisfecho, lento, cumpliendo un trato"
+  },
+  {
+   "line": 17,
+   "de": 7,
+   "a": 12,
+   "quien": "mama",
+   "texto": "El otro es para tu hermana.",
+   "actua": "de buen humor a la mañana, totalmente natural, sirviendo el desayuno"
+  }
+ ],
+ "voz_personajes": "actuada",
+ "voz": {
+  "0": {
+   "seed": 7
+  },
+  "1": {
+   "seed": 7
+  },
+  "2": {
+   "seed": 7
+  },
+  "3": {
+   "seed": 7
+  },
+  "4": {
+   "seed": 7
+  },
+  "5": {
+   "seed": 7
+  },
+  "6": {
+   "seed": 7
+  },
+  "7": {
+   "seed": 7
+  },
+  "8": {
+   "seed": 7
+  },
+  "9": {
+   "seed": 7
+  },
+  "10": {
+   "seed": 7
+  },
+  "11": {
+   "seed": 7
+  },
+  "12": {
+   "seed": 7
+  },
+  "13": {
+   "seed": 7
+  },
+  "14": {
+   "seed": 7
+  },
+  "15": {
+   "seed": 7
+  },
+  "16": {
+   "seed": 7
+  },
+  "17": {
+   "seed": 7
+  },
+  "18": {
+   "seed": 7
+  },
+  "19": {
+   "seed": 7
+  },
+  "20": {
+   "seed": 11
+  }
+ },
+ "cues": [
+  {
+   "type": "real",
+   "son": "golpes_puerta",
+   "line": 0,
+   "word": 0,
+   "gain": 0.42,
+   "dt": 0,
+   "lado": 0
+  },
+  {
+   "type": "real",
+   "son": "crujido_madera",
+   "line": 0,
+   "word": 9,
+   "gain": 0.25,
+   "dt": -0.2,
+   "lado": 0
+  },
+  {
+   "type": "sub",
+   "line": 1,
+   "word": 13,
+   "gain": 0.3,
+   "dt": 0
+  },
+  {
+   "type": "real",
+   "son": "golpes_puerta",
+   "line": 1,
+   "word": 14,
+   "gain": 0.3,
+   "dt": 0,
+   "lado": 0
+  },
+  {
+   "type": "real",
+   "son": "crujido_madera",
+   "line": 2,
+   "word": 3,
+   "gain": 0.25,
+   "dt": 0,
+   "lado": 0
+  },
+  {
+   "type": "real",
+   "son": "cuchara_vaso",
+   "line": 3,
+   "word": 14,
+   "gain": 0.25,
+   "dt": -0.2,
+   "lado": 0
+  },
+  {
+   "type": "real",
+   "son": "rasgunos",
+   "line": 4,
+   "word": 3,
+   "gain": 0.3,
+   "dt": 0,
+   "lado": 0
+  },
+  {
+   "type": "real",
+   "son": "puerta_chirria",
+   "line": 4,
+   "word": 4,
+   "gain": 0.25,
+   "dt": 0,
+   "lado": 0
+  },
+  {
+   "type": "sub",
+   "line": 5,
+   "word": 4,
+   "gain": 0.3,
+   "dt": 0
+  },
+  {
+   "type": "real",
+   "son": "puerta_chirria",
+   "line": 5,
+   "word": 9,
+   "gain": 0.35,
+   "dt": 0.5,
+   "lado": 0
+  },
+  {
+   "type": "real",
+   "son": "crujido_madera",
+   "line": 6,
+   "word": 7,
+   "gain": 0.25,
+   "dt": 0,
+   "lado": 0
+  },
+  {
+   "type": "real",
+   "son": "pasos_madera",
+   "line": 7,
+   "word": 0,
+   "gain": 0.18,
+   "dt": 0,
+   "lado": 0.3
+  },
+  {
+   "type": "real",
+   "son": "respiro_pesado",
+   "line": 7,
+   "word": 10,
+   "gain": 0.25,
+   "dt": 0.1,
+   "lado": 0.4
+  },
+  {
+   "type": "real",
+   "son": "crujido_madera",
+   "line": 8,
+   "word": 2,
+   "gain": 0.25,
+   "dt": 0,
+   "lado": 0.3
+  },
+  {
+   "type": "real",
+   "son": "perro_llora",
+   "line": 8,
+   "word": 14,
+   "gain": 0.18,
+   "dt": 0,
+   "lado": -0.5
+  },
+  {
+   "type": "real",
+   "son": "golpes_puerta",
+   "line": 9,
+   "word": 3,
+   "gain": 0.2,
+   "dt": 0,
+   "lado": 0
+  },
+  {
+   "type": "real",
+   "son": "amb_viento_arboles",
+   "line": 10,
+   "word": 6,
+   "gain": 0.2,
+   "dt": 0,
+   "lado": 0
+  },
+  {
+   "type": "real",
+   "son": "subida",
+   "line": 10,
+   "word": 11,
+   "gain": 0.25,
+   "dt": -0.6,
+   "lado": 0
+  },
+  {
+   "type": "real",
+   "son": "golpe_horror",
+   "line": 11,
+   "word": 0,
+   "gain": 0.4,
+   "dt": -0.15,
+   "lado": 0
+  },
+  {
+   "type": "sub",
+   "line": 11,
+   "word": 6,
+   "gain": 0.35,
+   "dt": 0
+  },
+  {
+   "type": "real",
+   "son": "grunido",
+   "line": 12,
+   "word": 6,
+   "gain": 0.25,
+   "dt": 0,
+   "lado": 0
+  },
+  {
+   "type": "real",
+   "son": "latido",
+   "line": 13,
+   "word": 2,
+   "gain": 0.35,
+   "dt": 0,
+   "lado": 0
+  },
+  {
+   "type": "real",
+   "son": "pasos_hojas",
+   "line": 14,
+   "word": 3,
+   "gain": 0.22,
+   "dt": 0,
+   "lado": 0
+  },
+  {
+   "type": "real",
+   "son": "pasos_hojas",
+   "line": 15,
+   "word": 1,
+   "gain": 0.25,
+   "dt": 0,
+   "lado": -0.5
+  },
+  {
+   "type": "real",
+   "son": "grunido",
+   "line": 15,
+   "word": 4,
+   "gain": 0.18,
+   "dt": 0,
+   "lado": 0
+  },
+  {
+   "type": "real",
+   "son": "gallo",
+   "line": 16,
+   "word": 0,
+   "gain": 0.22,
+   "dt": -0.3,
+   "lado": 0.5,
+   "lugar": "lejos"
+  },
+  {
+   "type": "real",
+   "son": "servir",
+   "line": 17,
+   "word": 2,
+   "gain": 0.3,
+   "dt": 0,
+   "lado": 0
+  },
+  {
+   "type": "sub",
+   "line": 17,
+   "word": 12,
+   "gain": 0.35,
+   "dt": 0.1
+  },
+  {
+   "type": "real",
+   "son": "pasos_hojas",
+   "line": 19,
+   "word": 4,
+   "gain": 0.15,
+   "dt": 0,
+   "lado": 0
+  },
+  {
+   "type": "real",
+   "son": "crujido_madera",
+   "line": 19,
+   "word": 10,
+   "gain": 0.2,
+   "dt": 0,
+   "lado": 0
+  },
+  {
+   "type": "tap",
+   "line": 20,
+   "word": 3,
+   "gain": 0.2,
+   "dt": 0
+  },
+  {
+   "type": "tap",
+   "line": 20,
+   "word": 3,
+   "gain": 0.2,
+   "dt": 1
+  },
+  {
+   "type": "tap",
+   "line": 20,
+   "word": 3,
+   "gain": 0.2,
+   "dt": 2
+  },
+  {
+   "type": "tap",
+   "line": 20,
+   "word": 3,
+   "gain": 0.2,
+   "dt": 3
+  }
+ ],
+ "ambientes": [
+  {
+   "son": "amb_grillos",
+   "desde": [
+    0,
+    0
+   ],
+   "hasta": [
+    5,
+    9
+   ],
+   "gain": 0.12
+  },
+  {
+   "son": "amb_viento_arboles",
+   "desde": [
+    0,
+    0
+   ],
+   "hasta": [
+    5,
+    9
+   ],
+   "gain": 0.1
+  },
+  {
+   "son": "amb_grillos",
+   "desde": [
+    6,
+    0
+   ],
+   "hasta": [
+    13,
+    15
+   ],
+   "gain": 0.1,
+   "lugar": "adentro"
+  },
+  {
+   "son": "amb_tenebroso",
+   "desde": [
+    6,
+    0
+   ],
+   "hasta": [
+    13,
+    15
+   ],
+   "gain": 0.1
+  },
+  {
+   "son": "amb_monte_noche",
+   "desde": [
+    14,
+    0
+   ],
+   "hasta": [
+    15,
+    12
+   ],
+   "gain": 0.13
+  }
+ ]
 }
