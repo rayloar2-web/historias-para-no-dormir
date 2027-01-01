@@ -67,7 +67,7 @@ def control():   # errores ya cometidos que se pueden comprobar sin gastar token
     m += [f'clave que no se dice: {k}' for k in S["keywords"] if k.lower() not in limpio.split()]
     if ELEGI:
         if "parte dos" in L[-1].lower() and not any(re.search(r"eleg[íi]s vos|vos eleg[íi]s|vos decid[íi]s", l, re.I) for l in L[:4]): m.append('falta "al final elegís vos" en las primeras 4 líneas')
-        if not (re.search(r"(La|Opción) A\b", todo) and re.search(r"(La|Opción) B\b", todo) and "parte" in L[-1].lower()): m.append("faltan las dos opciones o el pedido de voto con la parte siguiente")
+        if not (re.search(r"(La|Opción) A\b", todo) and re.search(r"(La|Opción) B\b", todo) and ("parte" in L[-1].lower() or (S.get("final") and "coment" in L[-1].lower()))): m.append("faltan las dos opciones o el pedido de voto con la parte siguiente")
     for c in S.get("cues", []):
         if c["line"] >= len(L) or c.get("word", 0) >= len(L[c["line"]].split()): m.append(f"efecto {c['type']} apunta a una palabra que no existe ({c['line']},{c.get('word')})")
     for k in ("gaps", "max_pause", "tempo_linea", "voz"): m += [f"{k}: línea {i} no existe" for i in S.get(k, {}) if int(i) >= len(L)]
