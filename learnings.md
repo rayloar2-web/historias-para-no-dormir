@@ -232,3 +232,10 @@ Investigado a pedido del usuario. Los tres que pegaron (62.247, 22.822 y 20.988 
 - **01/01 (10:24Z):** 128 MAMÁ PEINA A OTRA: YouTube 60 vistas, 2 me gusta, 0 comentarios a las 9,4 h (el 127 tenía 1.122 a las 6,4 h). Instagram 289 vistas, 262 personas, 6 me gusta, 0 comentarios, 2 guardados, 27,9 s de 82 (34 %) a las 10 h; el 127 llegó a 1.777 en un tiempo parecido. Salió en Nochevieja: no se puede separar eso del arranque del video ni de ser una parte 2. Sin votos todavía.
 - 01/01 15:23Z: 128 llegó a 100 vistas recién a las 15 h (123, 124 y 127 las pasaron antes de las 7 h). Instagram, 562 en 14 h. Sospecha, sin retención que lo pruebe: el párrafo que explica todo entre 3,6 y 15 s.
 - 01/01 21:12Z: 128 pasó de 127 a 587 vistas en YouTube entre las 15 y las 21 h de publicado (9 me gusta, 0 comentarios). El reparto puede llegar tarde: no juzgar un video por sus primeras 10 h. Sin dato de retención, no se sabe qué lo movió.
+
+## Análisis 2027-01-01 (22:13Z; primer dato de retención de la serie ELEGÍ)
+- YouTube, visto en promedio: 123 80,7 % (62 s) · 127 57,8 % (58,3 s de 84, con repeticiones) · 124 45,8 % (30 s). Vistas: 1.198, 1.122, 1.221. Suscriptores: 3, 3, 6. El 128 todavía no tiene retención (587 vistas públicas a las 21 h).
+- **Curva del 127:** de 129 % a 74 % en los primeros 13 s (ahí se va casi toda la gente que se va); del segundo 13 al 71 pierde solo 32 puntos más; 40 % llega a la pantalla A/B. La historia larga sostiene: lo que hay que mejorar son los segundos 5 a 11 (caída más fuerte: 113 % a 77 %).
+- Instagram: 128 849 vistas, 30 me gusta (3,5 %), 0 comentarios, 4 guardados, 33,2 s de 82 (40 %, el mejor de los tres). 127 1.811, 98 (5,4 %), 9, 8, 30,5 s (36 %). 126 1.994, 79 (4 %), 1, 2, 19,9 s (37 %).
+- Lectura, sin prueba: el 128 se mira más pero nadie votó. En el 127 la elección se contestaba con una pista visible (los charcos); en el 128 eran dos planes de acción. La pregunta del 129 (¿sigue en la cocina?) vuelve a la pista visible: comparar comentarios.
+- Para el 130: entre los 5 y 11 s, nada de explicación; un hecho nuevo que empeore la situación. Elección = pista para descubrir, no plan. La mitad afuera.
