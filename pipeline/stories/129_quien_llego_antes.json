@@ -30,7 +30,7 @@
  "style": "clean",
  "pad": 0.12,
  "lead": 0.0,
- "tail": 2.4,
+ "tail": 3.15,
  "hard_cut": true,
  "directed": true,
  "keywords": [
