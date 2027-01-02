@@ -27,3 +27,4 @@
 - 2026-12-31 06:23Z: 127 «Los dos Cocos» pasó 1.000 vistas AVISADO (1.122, 14 me gusta, 2 comentarios, a las 6,4 h). Próximo: 5.000.
 - 2027-01-01 15:23Z: 128 «Mamá peina a otra» (Maq857cTtnU) pasó 100 vistas AVISADO (127, 2 me gusta, 0 comentarios, a las 15,4 h; arranque lento). Próximo: 500.
 - 2027-01-01 21:12Z: 128 «Mamá peina a otra» pasó 500 vistas AVISADO (587, 9 me gusta, a las 21 h). Próximo: 1.000. Suscriptores: 61.
+- 2027-01-02 03:23Z: 129 «Su abuela no le abre» (TVxid383YMk) pasó 100, 500 y 1.000 vistas AVISADO (1.149, 38 me gusta, 1 comentario: voto B, a las 3,4 h). Próximo: 5.000. Suscriptores: 67 (61 tres horas antes).
